@@ -27,3 +27,20 @@ FTZ/DAZの意味は[Intel公式資料](https://www.intel.com/content/www/us/en/d
 小さな差は周波数変動・測定揺れを含む。Windows/MSVCと実DAWの速度は未測定。通常発音の高速化ではなく、消音後の負荷増大対策として採用する。
 
 [生データ](DSP-optimization-2026-10-21-raw)
+
+## 2. 無音処理の省略（PR #17）
+
+本体9行、回帰テスト57行追加、依存変更なし。停止済み発振器と無入力・無履歴のSVFのみ省略。release完了・新規ノート・リセットを先に反映し、無音attackや第2段に残る残響を維持。releaseテスト43件、Clippy、format成功。両構成とも256操作ごとのFTZ/DAZ保存・復元あり。
+
+| ケース | 前段 ns/sample | 今回 ns/sample | 短縮率 |
+|---|---:|---:|---:|
+| filter/LowPass2/modulated | 19.371 | 19.926 | -2.87% |
+| filter/LowPass2/zero-state | 15.274 | 4.094 | 73.20% |
+| filter/LowPass2/decayed-tail | 15.265 | 4.094 | 73.18% |
+| oscillator/idle/u7 | 15.930 | 7.403 | 53.53% |
+| synth/p32/u7/render | 2761.814 | 2748.139 | 0.50% |
+| synth/p32/u7/unchanged | 2764.876 | 2750.903 | 0.51% |
+| synth/p32/u7/automation | 2839.874 | 2823.914 | 0.56% |
+| synth/p32/u7/idle | 760.712 | 279.840 | 63.21% |
+| synth/p32/u7/released | 875.386 | 290.908 | 66.77% |
+| synth/p32/u7/sine | 4005.694 | 3986.249 | 0.49% |
