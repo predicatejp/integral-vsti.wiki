@@ -12,7 +12,7 @@ Linux x86_64 / Intel Core i9-14900K / CPU0固定 / governor powersave（周波�
 
 processスコープ内（イベント・パラメーターキュー呼出しを含む）でFTZ/DAZを有効にし、終了時に元のMXCSR全体を復元する。DSP状態の極小値をゼロへ落とすため、非正規化数域の残響は一致を要求しない。Miriはレジスタ操作を行わない。通常のdebug/releaseテスト41件、Clippy、format成功。
 
-FTZ/DAZの意味は[Intel公式資料](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2026-0/set-the-ftz-and-daz-flags.html)を参照。本体追加は96行（レジスタ単体テスト含む）、統合テスト2行、計測・手順19行追加/2行削除。依存関係変更なし。
+FTZ/DAZの意味は[Intel公式資料](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2026-0/set-the-ftz-and-daz-flags.html)を参照。本体実装と単体テスト94行、統合テスト2行、計測・手順21行追加/2行削除。依存関係変更なし。
 
 | ケース | 対策前 ns/sample | 対策後 ns/sample | 短縮率 |
 |---|---:|---:|---:|
@@ -142,7 +142,42 @@ Detune −100〜100 centを1 cent間隔201値、正弦波1/4周期1024区間/102
 | [#16](https://github.com/predicatejp/sample-vsti/pull/16) | +61 / −0 | +34 / −0 |
 | [#17](https://github.com/predicatejp/sample-vsti/pull/17) | +9 / −0 | +57 / −0 |
 | [#18](https://github.com/predicatejp/sample-vsti/pull/18) | +65 / −28 | +30 / −0 |
-| [#19](https://github.com/predicatejp/sample-vsti/pull/19) | +68 / −9 | +49 / −0 |
+| [#19](https://github.com/predicatejp/sample-vsti/pull/19) | +68 / −9 | +52 / −0 |
 | [#20](https://github.com/predicatejp/sample-vsti/pull/20) | +30 / −2 | +43 / −4 |
 
 全改善前からの本体ロジック・コメントの差分は+231/−37行。別途テーブル319行、生成器41行、計測・手順を追加。依存関係・VST3 ABI・パラメーター・保存形式・GUIの変更なし。共有テーブルは9808 bytes。キャッシュは固定長のStateに保持し、音声処理中の確保はない。Windows/DAWでの速度・聴感は未測定。
+
+### Miriの比較精度
+
+CIのMiriで、独立に再計算したtanの末尾数bitの違いにより完全一致のassertが失敗した。Miriは精度保証のない演算へ誤差を加える（[公式READMEの説明](https://github.com/rust-lang/miri#available--zmiri-flags)）。この1テストに限りMiriで `1e-12 * (1 + |expected|)` の許容差を設定し、通常CPUでは完全一致を維持。修正後、固定nightlyで当該テストが成功。実装・音声・速度測定への変更はない。
+
+### 最終比較の再実行
+
+以下をリポジトリ直下でPythonとして実行する。生成物はtarget以下。CPU0を利用できない環境ではtaskset指定を変更し、条件を記録する。2構成へ同じ最終計測コードを使用する。
+
+```python
+from pathlib import Path
+import subprocess
+
+out = Path("target/dsp-replay")
+out.mkdir(parents=True, exist_ok=True)
+def get(rev, path):
+    return subprocess.check_output(["git", "show", f"{rev}:{path}"])
+
+final = "b50a6c1"
+for name, rev in [("before", "bc84079"), ("after", final)]:
+    dest = out / name
+    paths = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", rev, "src"]).decode().splitlines()
+    for path in paths:
+        p = dest / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(get(rev, path))
+    (dest / "src/float_mode.rs").write_bytes(get(final, "src/float_mode.rs"))
+    (dest / "bench.rs").write_bytes(get(final, "benchmarks/dsp.rs").replace(b"../src/", b"src/"))
+    subprocess.run(["rustc", "--edition=2024", "-D", "warnings", "-C", "opt-level=3", "-C", "panic=abort", "-C", "codegen-units=16", str(dest / "bench.rs"), "-o", str(dest / "bench")], check=True)
+for repeat in range(3):
+    for rate in [48000, 96000]:
+        for name in ["before", "after"][::1 if repeat % 2 == 0 else -1]:
+            with (out / f"{name}-{rate}-{repeat}.csv").open("w") as output:
+                subprocess.run(["taskset", "-c", "0", str(out / name / "bench"), str(rate), "synth/p32/u7/", "--scoped-ftz" if name == "after" else ""], stdout=output, check=True)
+```
