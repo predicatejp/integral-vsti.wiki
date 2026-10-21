@@ -456,177 +456,524 @@ synth/p32/u7/released,sample,131072,282.725,282.792,282.858
 synth/p32/u7/sine,sample,8192,2601.079,2604.103,2606.944
 ```
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## stage3-vs-stage4-stage3-filter-LowPass2-0.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-filter/LowPass2,sample,2097152,15.834,15.838,15.843
-filter/LowPass2/modulated,sample,1048576,19.918,19.923,19.942
-filter/LowPass2/zero-state,sample,8388608,4.092,4.094,4.099
-filter/LowPass2/decayed-tail,sample,8388608,4.092,4.095,4.097
+filter/LowPass2,sample,2097152,15.833,15.836,15.843
+filter/LowPass2/modulated,sample,1048576,19.919,19.924,19.998
+filter/LowPass2/zero-state,sample,8388608,4.091,4.092,4.095
+filter/LowPass2/decayed-tail,sample,8388608,4.093,4.095,4.097
 ```
 
 ## stage3-vs-stage4-stage3-filter-LowPass2-1.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-filter/LowPass2,sample,2097152,15.831,15.834,15.842
-filter/LowPass2/modulated,sample,1048576,19.913,19.926,19.927
-filter/LowPass2/zero-state,sample,8388608,4.090,4.095,4.146
-filter/LowPass2/decayed-tail,sample,8388608,4.094,4.094,4.097
+filter/LowPass2,sample,2097152,15.830,15.834,15.837
+filter/LowPass2/modulated,sample,1048576,19.916,19.924,19.932
+filter/LowPass2/zero-state,sample,8388608,4.089,4.093,4.098
+filter/LowPass2/decayed-tail,sample,8388608,4.093,4.096,4.098
 ```
 
 ## stage3-vs-stage4-stage3-filter-LowPass2-2.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-filter/LowPass2,sample,2097152,15.833,15.835,15.839
-filter/LowPass2/modulated,sample,1048576,19.922,19.928,19.933
-filter/LowPass2/zero-state,sample,8388608,4.090,4.093,4.099
-filter/LowPass2/decayed-tail,sample,8388608,4.091,4.092,4.096
+filter/LowPass2,sample,2097152,15.833,15.835,15.844
+filter/LowPass2/modulated,sample,1048576,19.916,19.921,19.932
+filter/LowPass2/zero-state,sample,8388608,4.092,4.094,4.097
+filter/LowPass2/decayed-tail,sample,8388608,4.092,4.093,4.095
 ```
 
 ## stage3-vs-stage4-stage3-svf-0.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-svf/one-stage,sample,4194304,9.286,9.301,9.310
+svf/one-stage,sample,4194304,9.276,9.297,9.303
 ```
 
 ## stage3-vs-stage4-stage3-svf-1.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-svf/one-stage,sample,4194304,9.285,9.299,9.315
+svf/one-stage,sample,4194304,9.284,9.301,9.330
 ```
 
 ## stage3-vs-stage4-stage3-svf-2.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-svf/one-stage,sample,4194304,9.292,9.298,9.317
+svf/one-stage,sample,4194304,9.289,9.304,9.316
 ```
 
 ## stage3-vs-stage4-stage3-synth-p32-u7-0.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-synth/p32/u7/render,sample,16384,1274.693,1275.289,1276.297
-synth/p32/u7/unchanged,sample,16384,1278.290,1278.600,1278.979
-synth/p32/u7/automation,sample,16384,1354.846,1355.250,1355.345
-synth/p32/u7/idle,sample,131072,252.402,252.467,253.091
-synth/p32/u7/released,sample,131072,282.725,282.742,283.098
-synth/p32/u7/sine,sample,8192,2603.406,2605.889,2610.390
+synth/p32/u7/render,sample,16384,1274.741,1274.991,1275.400
+synth/p32/u7/unchanged,sample,16384,1277.962,1278.193,1278.533
+synth/p32/u7/automation,sample,16384,1354.658,1354.888,1355.125
+synth/p32/u7/idle,sample,131072,252.419,252.476,252.530
+synth/p32/u7/released,sample,131072,282.687,282.710,283.424
+synth/p32/u7/sine,sample,8192,2597.489,2599.562,2602.932
 ```
 
 ## stage3-vs-stage4-stage3-synth-p32-u7-1.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-synth/p32/u7/render,sample,16384,1293.225,1293.685,1293.833
-synth/p32/u7/unchanged,sample,16384,1296.422,1296.888,1297.316
-synth/p32/u7/automation,sample,16384,1373.411,1373.881,1374.307
-synth/p32/u7/idle,sample,131072,252.697,252.801,252.861
-synth/p32/u7/released,sample,131072,283.221,283.296,283.338
-synth/p32/u7/sine,sample,8192,2619.498,2624.141,2628.081
+synth/p32/u7/render,sample,16384,1274.629,1274.811,1275.133
+synth/p32/u7/unchanged,sample,16384,1277.942,1278.304,1286.665
+synth/p32/u7/automation,sample,16384,1354.068,1354.347,1354.904
+synth/p32/u7/idle,sample,131072,252.343,252.392,252.557
+synth/p32/u7/released,sample,131072,282.695,282.733,282.846
+synth/p32/u7/sine,sample,8192,2597.284,2598.923,2602.975
 ```
 
 ## stage3-vs-stage4-stage3-synth-p32-u7-2.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-synth/p32/u7/render,sample,16384,1274.809,1275.146,1275.313
-synth/p32/u7/unchanged,sample,16384,1278.298,1278.413,1279.237
-synth/p32/u7/automation,sample,16384,1354.683,1355.311,1355.546
-synth/p32/u7/idle,sample,131072,252.401,252.509,252.623
-synth/p32/u7/released,sample,131072,282.709,282.762,282.858
-synth/p32/u7/sine,sample,8192,2596.775,2600.268,2601.809
+synth/p32/u7/render,sample,16384,1274.530,1274.634,1274.928
+synth/p32/u7/unchanged,sample,16384,1277.636,1278.002,1278.541
+synth/p32/u7/automation,sample,16384,1354.146,1354.423,1354.815
+synth/p32/u7/idle,sample,131072,252.418,252.465,252.563
+synth/p32/u7/released,sample,131072,282.735,282.809,282.861
+synth/p32/u7/sine,sample,8192,2591.865,2596.970,2600.279
 ```
 
 ## stage3-vs-stage4-stage4-filter-LowPass2-0.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-filter/LowPass2,sample,4194304,9.336,9.338,9.340
-filter/LowPass2/modulated,sample,2097152,18.753,18.756,18.784
-filter/LowPass2/zero-state,sample,8388608,3.557,3.558,3.561
-filter/LowPass2/decayed-tail,sample,8388608,3.558,3.560,3.565
+filter/LowPass2,sample,4194304,9.141,9.143,9.153
+filter/LowPass2/modulated,sample,2097152,18.776,18.781,18.787
+filter/LowPass2/zero-state,sample,8388608,3.481,3.482,3.483
+filter/LowPass2/decayed-tail,sample,8388608,3.482,3.482,3.482
 ```
 
 ## stage3-vs-stage4-stage4-filter-LowPass2-1.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-filter/LowPass2,sample,4194304,9.335,9.337,9.339
-filter/LowPass2/modulated,sample,2097152,18.749,18.777,18.785
-filter/LowPass2/zero-state,sample,8388608,3.558,3.558,3.560
-filter/LowPass2/decayed-tail,sample,8388608,3.558,3.558,3.560
+filter/LowPass2,sample,4194304,9.141,9.143,9.149
+filter/LowPass2/modulated,sample,2097152,18.776,18.781,18.785
+filter/LowPass2/zero-state,sample,8388608,3.482,3.482,3.484
+filter/LowPass2/decayed-tail,sample,8388608,3.482,3.482,3.484
 ```
 
 ## stage3-vs-stage4-stage4-filter-LowPass2-2.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-filter/LowPass2,sample,4194304,9.337,9.338,9.367
-filter/LowPass2/modulated,sample,2097152,18.747,18.768,18.795
-filter/LowPass2/zero-state,sample,8388608,3.558,3.559,3.560
-filter/LowPass2/decayed-tail,sample,8388608,3.557,3.559,3.559
+filter/LowPass2,sample,4194304,9.142,9.143,9.144
+filter/LowPass2/modulated,sample,2097152,18.778,18.784,18.787
+filter/LowPass2/zero-state,sample,8388608,3.482,3.482,3.483
+filter/LowPass2/decayed-tail,sample,8388608,3.482,3.482,3.482
 ```
 
 ## stage3-vs-stage4-stage4-svf-0.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-svf/one-stage,sample,4194304,7.119,7.125,7.128
+svf/one-stage,sample,4194304,7.092,7.096,7.097
 ```
 
 ## stage3-vs-stage4-stage4-svf-1.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-svf/one-stage,sample,4194304,7.121,7.124,7.127
+svf/one-stage,sample,4194304,7.091,7.096,7.101
 ```
 
 ## stage3-vs-stage4-stage4-svf-2.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-svf/one-stage,sample,4194304,7.120,7.123,7.132
+svf/one-stage,sample,4194304,7.088,7.091,7.097
 ```
 
 ## stage3-vs-stage4-stage4-synth-p32-u7-0.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-synth/p32/u7/render,sample,32768,1039.315,1039.623,1039.876
-synth/p32/u7/unchanged,sample,32768,1042.277,1042.915,1043.076
-synth/p32/u7/automation,sample,16384,1590.297,1591.195,1591.712
-synth/p32/u7/idle,sample,65536,344.935,347.296,350.841
-synth/p32/u7/released,sample,65536,373.699,374.127,375.184
-synth/p32/u7/sine,sample,16384,2366.323,2372.271,2376.355
+synth/p32/u7/render,sample,32768,987.631,987.927,988.124
+synth/p32/u7/unchanged,sample,32768,990.208,990.551,990.700
+synth/p32/u7/automation,sample,16384,1324.914,1325.992,1326.620
+synth/p32/u7/idle,sample,131072,267.780,267.805,267.827
+synth/p32/u7/released,sample,131072,297.657,297.704,297.864
+synth/p32/u7/sine,sample,16384,2330.585,2337.367,2340.776
 ```
 
 ## stage3-vs-stage4-stage4-synth-p32-u7-1.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-synth/p32/u7/render,sample,32768,1039.021,1039.421,1040.925
-synth/p32/u7/unchanged,sample,32768,1042.181,1042.454,1042.610
-synth/p32/u7/automation,sample,16384,1587.508,1588.857,1590.086
-synth/p32/u7/idle,sample,65536,338.094,341.301,345.029
-synth/p32/u7/released,sample,65536,371.363,371.579,372.156
-synth/p32/u7/sine,sample,16384,2361.882,2368.029,2373.451
+synth/p32/u7/render,sample,32768,987.469,987.632,987.905
+synth/p32/u7/unchanged,sample,32768,990.263,990.472,990.720
+synth/p32/u7/automation,sample,16384,1324.424,1325.576,1325.936
+synth/p32/u7/idle,sample,131072,267.772,267.840,267.892
+synth/p32/u7/released,sample,131072,297.657,297.774,297.931
+synth/p32/u7/sine,sample,16384,2334.738,2340.348,2344.446
 ```
 
 ## stage3-vs-stage4-stage4-synth-p32-u7-2.csv
 
 ```csv
 case,unit,iterations,min_ns,median_ns,max_ns
-synth/p32/u7/render,sample,32768,1039.022,1039.180,1039.780
-synth/p32/u7/unchanged,sample,32768,1042.473,1042.970,1057.380
-synth/p32/u7/automation,sample,16384,1589.101,1589.317,1590.222
-synth/p32/u7/idle,sample,65536,339.305,341.051,342.339
-synth/p32/u7/released,sample,65536,370.326,371.350,371.964
-synth/p32/u7/sine,sample,16384,2363.101,2370.620,2379.034
+synth/p32/u7/render,sample,32768,987.325,987.669,995.276
+synth/p32/u7/unchanged,sample,32768,990.500,991.078,992.484
+synth/p32/u7/automation,sample,16384,1324.733,1325.299,1326.980
+synth/p32/u7/idle,sample,131072,267.856,267.876,267.936
+synth/p32/u7/released,sample,131072,297.658,297.767,297.937
+synth/p32/u7/sine,sample,16384,2330.758,2338.880,2342.421
 ```
 
+## stage4-lut-baseline-vs-stage5-stage4-lut-baseline-oscillator-Sine-u7-0.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+oscillator/Sine/u7/d30,sample,524288,57.319,57.355,57.437
+oscillator/Sine/u7/d0,sample,1048576,19.372,19.383,19.387
+oscillator/Sine/u7/detune-changing,sample,262144,91.089,91.232,91.325
+```
+
+## stage4-lut-baseline-vs-stage5-stage4-lut-baseline-oscillator-Sine-u7-1.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+oscillator/Sine/u7/d30,sample,524288,57.357,57.393,57.675
+oscillator/Sine/u7/d0,sample,1048576,19.375,19.386,19.404
+oscillator/Sine/u7/detune-changing,sample,262144,91.008,91.061,91.092
+```
+
+## stage4-lut-baseline-vs-stage5-stage4-lut-baseline-oscillator-Sine-u7-2.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+oscillator/Sine/u7/d30,sample,524288,57.327,57.403,57.430
+oscillator/Sine/u7/d0,sample,1048576,19.381,19.394,19.412
+oscillator/Sine/u7/detune-changing,sample,262144,91.058,91.130,91.205
+```
+
+## stage4-lut-baseline-vs-stage5-stage4-lut-baseline-synth-p32-u7-0.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,987.237,987.439,987.638
+synth/p32/u7/unchanged,sample,32768,990.226,990.411,990.701
+synth/p32/u7/automation,sample,16384,1323.047,1323.592,1333.432
+synth/p32/u7/idle,sample,131072,267.967,268.005,268.060
+synth/p32/u7/released,sample,131072,298.516,298.550,298.626
+synth/p32/u7/sine,sample,16384,2318.016,2323.846,2337.753
+synth/p32/u7/detune,sample,8192,3421.213,3433.455,3448.343
+```
+
+## stage4-lut-baseline-vs-stage5-stage4-lut-baseline-synth-p32-u7-1.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,987.439,987.638,992.138
+synth/p32/u7/unchanged,sample,32768,990.339,990.550,990.970
+synth/p32/u7/automation,sample,16384,1323.395,1324.268,1324.901
+synth/p32/u7/idle,sample,131072,267.953,268.038,268.657
+synth/p32/u7/released,sample,131072,298.547,298.563,299.194
+synth/p32/u7/sine,sample,16384,2323.152,2333.599,2341.494
+synth/p32/u7/detune,sample,8192,3422.236,3435.564,3438.418
+```
+
+## stage4-lut-baseline-vs-stage5-stage4-lut-baseline-synth-p32-u7-2.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,987.097,987.538,987.758
+synth/p32/u7/unchanged,sample,32768,990.619,990.987,1000.077
+synth/p32/u7/automation,sample,16384,1323.301,1324.365,1325.483
+synth/p32/u7/idle,sample,131072,267.935,268.050,268.072
+synth/p32/u7/released,sample,131072,298.439,298.524,298.642
+synth/p32/u7/sine,sample,16384,2317.175,2323.111,2329.834
+synth/p32/u7/detune,sample,8192,3422.319,3434.545,3437.229
+```
+
+## stage4-lut-baseline-vs-stage5-stage5-oscillator-Sine-u7-0.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+oscillator/Sine/u7/d30,sample,524288,46.079,46.150,46.175
+oscillator/Sine/u7/d0,sample,2097152,18.398,18.423,18.431
+oscillator/Sine/u7/detune-changing,sample,524288,67.715,67.751,67.796
+```
+
+## stage4-lut-baseline-vs-stage5-stage5-oscillator-Sine-u7-1.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+oscillator/Sine/u7/d30,sample,524288,46.254,46.271,46.313
+oscillator/Sine/u7/d0,sample,2097152,18.388,18.414,18.596
+oscillator/Sine/u7/detune-changing,sample,524288,67.701,67.713,67.850
+```
+
+## stage4-lut-baseline-vs-stage5-stage5-oscillator-Sine-u7-2.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+oscillator/Sine/u7/d30,sample,524288,46.107,46.149,46.157
+oscillator/Sine/u7/d0,sample,2097152,18.415,18.428,18.434
+oscillator/Sine/u7/detune-changing,sample,524288,67.768,67.777,67.820
+```
+
+## stage4-lut-baseline-vs-stage5-stage5-synth-p32-u7-0.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.023,988.287,988.426
+synth/p32/u7/unchanged,sample,32768,991.612,991.801,995.567
+synth/p32/u7/automation,sample,16384,1326.203,1326.413,1327.109
+synth/p32/u7/idle,sample,131072,267.991,268.024,268.139
+synth/p32/u7/released,sample,131072,298.704,298.831,298.933
+synth/p32/u7/sine,sample,16384,1945.984,1952.995,1954.778
+synth/p32/u7/detune,sample,8192,2747.674,2749.431,2756.242
+```
+
+## stage4-lut-baseline-vs-stage5-stage5-synth-p32-u7-1.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.085,988.320,989.970
+synth/p32/u7/unchanged,sample,32768,991.595,991.790,992.462
+synth/p32/u7/automation,sample,16384,1326.320,1326.753,1326.951
+synth/p32/u7/idle,sample,131072,267.991,268.016,268.162
+synth/p32/u7/released,sample,131072,298.521,298.657,299.119
+synth/p32/u7/sine,sample,16384,1946.951,1952.559,1956.862
+synth/p32/u7/detune,sample,8192,2750.686,2757.355,2761.425
+```
+
+## stage4-lut-baseline-vs-stage5-stage5-synth-p32-u7-2.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.231,988.450,988.741
+synth/p32/u7/unchanged,sample,32768,991.576,991.720,991.849
+synth/p32/u7/automation,sample,16384,1326.383,1326.834,1327.039
+synth/p32/u7/idle,sample,131072,267.918,268.027,268.235
+synth/p32/u7/released,sample,131072,298.501,298.550,298.911
+synth/p32/u7/sine,sample,16384,1918.823,1924.440,1927.639
+synth/p32/u7/detune,sample,8192,2751.534,2761.709,2769.511
+```
+
+
+## audio-perf-filter-cache-working.csv
+
+```csv
+case,max_abs,rms_error
+0,9.137183731855458e-08,6.479569558196358e-08
+1,5.6621062838324576e-08,3.037113258302828e-08
+2,1.148068946577041e-06,3.9202150385786786e-07
+3,0.00032197077185092127,3.3461951410348356e-05
+4,9.136936346409996e-08,6.472909363593873e-08
+5,5.6638027379207756e-08,3.6738578637502566e-08
+6,9.980612478699413e-07,3.8387450521849124e-07
+7,0.00010817879747460069,1.6527275197177166e-05
+```
+
+## overall-baseline-final-48000-0.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,8192,2770.526,2772.550,2773.195
+synth/p32/u7/unchanged,sample,8192,2773.120,2775.245,2775.700
+synth/p32/u7/automation,sample,8192,2847.577,2848.512,2850.024
+synth/p32/u7/idle,sample,32768,766.989,768.077,768.349
+synth/p32/u7/released,sample,4096,6962.112,6963.192,6967.620
+synth/p32/u7/sine,sample,8192,4003.258,4004.501,4008.748
+synth/p32/u7/detune,sample,8192,4085.562,4093.460,4098.096
+```
+
+## overall-baseline-final-48000-1.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,8192,2793.629,2796.667,2797.559
+synth/p32/u7/unchanged,sample,8192,2797.939,2798.609,2800.966
+synth/p32/u7/automation,sample,8192,2870.990,2871.625,2874.319
+synth/p32/u7/idle,sample,32768,789.515,789.972,790.806
+synth/p32/u7/released,sample,4096,6973.209,6975.651,6979.909
+synth/p32/u7/sine,sample,8192,4029.290,4031.577,4035.951
+synth/p32/u7/detune,sample,8192,4108.517,4115.124,4120.224
+```
+
+## overall-baseline-final-48000-2.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,8192,2770.723,2772.382,2773.083
+synth/p32/u7/unchanged,sample,8192,2773.659,2774.565,2775.742
+synth/p32/u7/automation,sample,8192,2849.025,2849.845,2851.383
+synth/p32/u7/idle,sample,32768,767.095,767.833,769.149
+synth/p32/u7/released,sample,4096,6960.105,6969.663,6973.996
+synth/p32/u7/sine,sample,8192,3999.019,4001.546,4005.618
+synth/p32/u7/detune,sample,8192,4081.385,4088.478,4095.061
+```
+
+## overall-baseline-final-96000-0.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,8192,2756.224,2759.604,2761.788
+synth/p32/u7/unchanged,sample,8192,2759.658,2762.664,2765.320
+synth/p32/u7/automation,sample,8192,2831.470,2835.150,2838.201
+synth/p32/u7/idle,sample,32768,768.416,768.823,770.024
+synth/p32/u7/released,sample,4096,6833.328,6841.079,6844.819
+synth/p32/u7/sine,sample,8192,3827.903,3829.940,3844.349
+synth/p32/u7/detune,sample,8192,3904.231,3906.599,3911.670
+```
+
+## overall-baseline-final-96000-1.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,8192,2757.373,2760.815,2763.240
+synth/p32/u7/unchanged,sample,8192,2758.758,2760.599,2762.911
+synth/p32/u7/automation,sample,8192,2834.808,2837.988,2840.139
+synth/p32/u7/idle,sample,32768,768.357,769.109,770.149
+synth/p32/u7/released,sample,4096,6833.249,6837.475,6843.342
+synth/p32/u7/sine,sample,8192,3815.660,3816.730,3819.570
+synth/p32/u7/detune,sample,8192,3893.080,3895.122,3897.687
+```
+
+## overall-baseline-final-96000-2.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,8192,2695.758,2696.422,2709.765
+synth/p32/u7/unchanged,sample,8192,2697.585,2698.516,2700.171
+synth/p32/u7/automation,sample,8192,2771.648,2773.853,2774.864
+synth/p32/u7/idle,sample,32768,767.382,767.721,769.741
+synth/p32/u7/released,sample,4096,6828.767,6833.918,6835.675
+synth/p32/u7/sine,sample,8192,3753.300,3755.711,3757.465
+synth/p32/u7/detune,sample,8192,3829.481,3832.998,3834.869
+```
+
+## overall-stage5-48000-0.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.122,988.264,988.518
+synth/p32/u7/unchanged,sample,32768,991.329,991.567,991.931
+synth/p32/u7/automation,sample,16384,1326.612,1327.190,1327.525
+synth/p32/u7/idle,sample,131072,267.953,268.031,268.093
+synth/p32/u7/released,sample,131072,298.538,298.621,298.698
+synth/p32/u7/sine,sample,16384,1946.261,1953.163,1954.849
+synth/p32/u7/detune,sample,8192,2751.444,2755.288,2772.500
+```
+
+## overall-stage5-48000-1.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.079,988.231,988.734
+synth/p32/u7/unchanged,sample,32768,991.564,991.749,991.942
+synth/p32/u7/automation,sample,16384,1326.034,1326.681,1327.370
+synth/p32/u7/idle,sample,131072,268.009,268.051,268.115
+synth/p32/u7/released,sample,131072,298.536,298.628,298.748
+synth/p32/u7/sine,sample,16384,1922.406,1928.531,1932.070
+synth/p32/u7/detune,sample,8192,2754.415,2760.282,2765.281
+```
+
+## overall-stage5-48000-2.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.279,988.426,988.729
+synth/p32/u7/unchanged,sample,32768,991.774,991.928,997.597
+synth/p32/u7/automation,sample,16384,1326.244,1326.945,1327.252
+synth/p32/u7/idle,sample,131072,268.042,268.153,268.218
+synth/p32/u7/released,sample,131072,298.638,298.684,299.320
+synth/p32/u7/sine,sample,16384,1919.016,1925.326,1928.336
+synth/p32/u7/detune,sample,8192,2749.575,2755.810,2764.325
+```
+
+## overall-stage5-96000-0.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.023,988.323,988.861
+synth/p32/u7/unchanged,sample,32768,991.374,991.615,991.776
+synth/p32/u7/automation,sample,16384,1247.228,1247.348,1247.763
+synth/p32/u7/idle,sample,131072,267.994,268.020,268.158
+synth/p32/u7/released,sample,131072,298.490,298.594,299.329
+synth/p32/u7/sine,sample,16384,1799.595,1802.819,1803.975
+synth/p32/u7/detune,sample,8192,2643.465,2647.287,2650.811
+```
+
+## overall-stage5-96000-1.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.328,988.586,992.557
+synth/p32/u7/unchanged,sample,32768,991.775,991.945,993.018
+synth/p32/u7/automation,sample,16384,1246.976,1248.036,1249.169
+synth/p32/u7/idle,sample,131072,267.931,268.023,268.162
+synth/p32/u7/released,sample,131072,298.549,298.628,299.109
+synth/p32/u7/sine,sample,16384,1818.407,1822.041,1824.029
+synth/p32/u7/detune,sample,8192,2641.129,2644.443,2654.565
+```
+
+## overall-stage5-96000-2.csv
+
+```csv
+case,unit,iterations,min_ns,median_ns,max_ns
+synth/p32/u7/render,sample,32768,988.223,988.603,993.849
+synth/p32/u7/unchanged,sample,32768,991.658,991.773,995.471
+synth/p32/u7/automation,sample,16384,1247.145,1247.748,1248.181
+synth/p32/u7/idle,sample,131072,267.997,268.038,268.134
+synth/p32/u7/released,sample,131072,298.500,298.629,298.715
+synth/p32/u7/sine,sample,16384,1799.669,1802.498,1804.391
+synth/p32/u7/detune,sample,8192,2643.130,2648.872,2655.775
+```
+
+## audio-perf-dsp-silence-perf-oscillator-cache.csv
+
+```csv
+case,max_abs,rms_error
+0,0.0,0.0
+1,0.0,0.0
+2,0.0,0.0
+3,0.0,0.0
+4,0.0,0.0
+5,0.0,0.0
+6,0.0,0.0
+7,0.0,0.0
+```
+
+## audio-perf-oscillator-cache-perf-filter-cache.csv
+
+```csv
+case,max_abs,rms_error
+0,0.0,0.0
+1,0.0,0.0
+2,0.0,0.0
+3,0.0,0.0
+4,0.0,0.0
+5,0.0,0.0
+6,0.0,0.0
+7,0.0,0.0
+```
