@@ -44,3 +44,38 @@ FTZ/DAZの意味は[Intel公式資料](https://www.intel.com/content/www/us/en/d
 | synth/p32/u7/idle | 760.712 | 279.840 | 63.21% |
 | synth/p32/u7/released | 875.386 | 290.908 | 66.77% |
 | synth/p32/u7/sine | 4005.694 | 3986.249 | 0.49% |
+
+## 3. 発振器の定常計算キャッシュ（PR #18）
+
+周波数倍率・位相増分・√ボイス数をOscillatorStateに保持し、各入力が変化したサンプルで再計算する。キャッシュを含むState全体コピーは除去した。近似計算なし。小数cent・レート・基音・ユニゾン数をサンプルごとに変更して直接計算の位相と比較。release44テスト、Clippy、format成功。依存変更なし。
+
+| ケース | 前段 ns/sample | 今回 ns/sample | 短縮率 |
+|---|---:|---:|---:|
+| oscillator/Sawtooth/u7/d30 | 67.573 | 21.926 | 67.55% |
+| oscillator/Sawtooth/u7/d0 | 21.211 | 16.374 | 22.80% |
+| oscillator/Sine/u7/d30 | 101.067 | 57.399 | 43.21% |
+| oscillator/Sine/u7/d0 | 24.331 | 19.428 | 20.15% |
+| synth/p32/u7/render | 2746.223 | 1275.028 | 53.57% |
+| synth/p32/u7/unchanged | 2748.344 | 1278.231 | 53.49% |
+| synth/p32/u7/automation | 2823.417 | 1354.884 | 52.01% |
+| synth/p32/u7/idle | 274.512 | 252.496 | 8.02% |
+| synth/p32/u7/released | 290.994 | 282.792 | 2.82% |
+| synth/p32/u7/sine | 3979.784 | 2598.590 | 34.71% |
+
+## 4. SVF係数キャッシュ（PR #19）
+
+SvfStateに入力キー・計算済み係数を保持し、2段では係数だけを共用する。積分器は独立。Hz・Q・レートの変更時だけ更新し、サンプルごとの変調を維持。通常数の演算順序と除算を保持し、全6応答の変調テストで直接計算と完全一致。release45テスト、Clippy、format成功。依存変更なし。
+
+| ケース | 前段 ns/sample | 今回 ns/sample | 短縮率 |
+|---|---:|---:|---:|
+| filter/LowPass2 | 15.835 | 9.338 | 41.03% |
+| filter/LowPass2/modulated | 19.926 | 18.768 | 5.81% |
+| filter/LowPass2/zero-state | 4.094 | 3.558 | 13.09% |
+| filter/LowPass2/decayed-tail | 4.094 | 3.559 | 13.07% |
+| svf/one-stage | 9.299 | 7.124 | 23.39% |
+| synth/p32/u7/render | 1275.289 | 1039.421 | 18.50% |
+| synth/p32/u7/unchanged | 1278.600 | 1042.915 | 18.43% |
+| synth/p32/u7/automation | 1355.311 | 1589.317 | -17.27% |
+| synth/p32/u7/idle | 252.509 | 341.301 | -35.16% |
+| synth/p32/u7/released | 282.762 | 371.579 | -31.41% |
+| synth/p32/u7/sine | 2605.889 | 2370.620 | 9.03% |
