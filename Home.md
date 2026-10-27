@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [Oscillatorの条件分岐を計算式へ置き換える（2026-10-27）](Oscillator-formulas-2026-10-27)
+
 - [DSPコンポーネントの速度検証（2026-10-21）](DSP-performance-2026-10-21)
 - [測定結果の生データ](DSP-performance-2026-10-21-raw)
 - [数値テーブル参照の比較実験（2026-10-21）](Lookup-table-experiment-2026-10-21)
