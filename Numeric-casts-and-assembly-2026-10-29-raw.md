@@ -298,3 +298,77 @@ vst/f32/sine/p32/n256/detune-ramp,2084.981,2085.867,2086.709
 vst/f32/saw/p1/n256/q-ramp,59.386,59.438,59.497
 vst/f32/saw/p32/n256/no-queue,736.631,737.182,737.434
 ```
+
+# 対応レート制限と添字変換のPR: 生データ
+
+## PR / round 1 / before
+
+```csv
+case,min_ns,median_ns,max_ns
+vst/f32/sine/p1/n256/no-queue,47.180,47.195,47.208
+vst/f32/sine/p32/n256/no-queue,1452.894,1453.213,1454.013
+vst/f32/sine/p32/n256/detune-ramp,2083.031,2084.098,2084.567
+vst/f32/saw/p1/n256/q-ramp,59.184,59.282,59.322
+vst/f32/saw/p32/n256/no-queue,736.360,736.867,737.796
+vst/f32/saw/p32/n256/cutoff-ramp,749.724,749.892,749.944
+```
+
+## PR / round 1 / after
+
+```csv
+case,min_ns,median_ns,max_ns
+vst/f32/sine/p1/n256/no-queue,42.273,42.299,42.302
+vst/f32/sine/p32/n256/no-queue,1285.995,1286.841,1287.330
+vst/f32/sine/p32/n256/detune-ramp,1787.036,1788.294,1789.511
+vst/f32/saw/p1/n256/q-ramp,59.331,59.453,59.504
+vst/f32/saw/p32/n256/no-queue,739.119,739.369,739.721
+vst/f32/saw/p32/n256/cutoff-ramp,750.352,751.929,753.594
+```
+
+## PR / round 2 / before
+
+```csv
+case,min_ns,median_ns,max_ns
+vst/f32/sine/p1/n256/no-queue,47.195,47.199,47.206
+vst/f32/sine/p32/n256/no-queue,1452.974,1454.606,1455.315
+vst/f32/sine/p32/n256/detune-ramp,2080.993,2081.552,2081.847
+vst/f32/saw/p1/n256/q-ramp,59.114,59.141,59.259
+vst/f32/saw/p32/n256/no-queue,736.465,736.703,737.116
+vst/f32/saw/p32/n256/cutoff-ramp,749.473,749.769,750.092
+```
+
+## PR / round 2 / after
+
+```csv
+case,min_ns,median_ns,max_ns
+vst/f32/sine/p1/n256/no-queue,42.236,42.251,42.297
+vst/f32/sine/p32/n256/no-queue,1285.973,1286.368,1286.604
+vst/f32/sine/p32/n256/detune-ramp,1782.537,1783.018,1783.444
+vst/f32/saw/p1/n256/q-ramp,59.372,59.391,59.464
+vst/f32/saw/p32/n256/no-queue,738.908,739.579,740.872
+vst/f32/saw/p32/n256/cutoff-ramp,750.489,750.645,751.971
+```
+
+## PR / round 3 / before
+
+```csv
+case,min_ns,median_ns,max_ns
+vst/f32/sine/p1/n256/no-queue,47.193,47.206,47.234
+vst/f32/sine/p32/n256/no-queue,1454.248,1454.688,1454.877
+vst/f32/sine/p32/n256/detune-ramp,2084.105,2084.402,2085.565
+vst/f32/saw/p1/n256/q-ramp,59.064,59.138,59.209
+vst/f32/saw/p32/n256/no-queue,736.593,737.529,739.428
+vst/f32/saw/p32/n256/cutoff-ramp,749.830,750.307,750.492
+```
+
+## PR / round 3 / after
+
+```csv
+case,min_ns,median_ns,max_ns
+vst/f32/sine/p1/n256/no-queue,42.263,42.287,42.301
+vst/f32/sine/p32/n256/no-queue,1285.743,1286.166,1287.360
+vst/f32/sine/p32/n256/detune-ramp,1786.300,1790.778,1792.051
+vst/f32/saw/p1/n256/q-ramp,61.617,61.629,61.717
+vst/f32/saw/p32/n256/no-queue,738.939,739.067,739.565
+vst/f32/saw/p32/n256/cutoff-ramp,752.108,752.678,754.061
+```

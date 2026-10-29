@@ -135,3 +135,38 @@ floor/FMAの命令比較は小関数を`opt-level=3`でコンパイルし、標�
 3. floor/ceilなどCPU機能で実装が変わる演算を、機能判定を処理区間外に置いて比較する。
 
 今回、手書きasmがRustの範囲保証付き変換を明確に上回る結果は得られなかった。採用が必要になった演算を専用モジュールへ集約する方針とする。
+
+## 対応レート制限と添字変換のPR
+
+適用コミット: `6427d0ae2d1d8f82a27269be039e0aa178d1fbd7`。比較基準mainは`d692b8835259369da9c017e27f9e68a002d8b86d`。
+
+- Sine/Detune表の補間位置が有限の0〜1024に収まる内部契約を明記し、Rustの`to_int_unchecked::<i32>()`で変換。u32で添字を保持する。最終点はlen-2へ調整して隣接参照と補間値を維持。
+- VST3の`setupProcessing`は有限の44.1 kHz以上を受理。それ未満・NaN・無限大は`kInvalidArgument`を返し、直前の有効な設定を保持。
+- フィルタは同じ下限を検証し、具体的なカットオフを20〜20,000 Hzへクランプ。44.1 kHz以上なら20,000/sampleRate<0.49が成立するため、係数計算の追加のminを省略。
+
+VST3の[IAudioProcessor](https://steinbergmedia.github.io/vst3_doc/vstinterfaces/classSteinberg_1_1Vst_1_1IAudioProcessor.html)には対応レート範囲を事前列挙するAPIがない。ホストが`ProcessSetup.sampleRate`で提示した設定を`setupProcessing`の結果で受理・拒否する。`canProcessSampleSize`はfloat32/64の問い合わせである。
+
+最終コミットの通常Cargo releaseビルドを実VST3として測定。上記と同じCPU・コンパイラ、48 kHz、256 samples/block、Unison=7、LP2。mainと適用版を交互に3周し、各7バッチ中央値の中央値を使用。追加したCutoff条件はブロック末尾に変更点を渡し、既存仕様に従いその位置で値を切り替える。
+
+| ケース | main ns/sample | 適用後 ns/sample | 処理時間短縮 |
+| --- | ---: | ---: | ---: |
+| `vst/f32/sine/p1/n256/no-queue` | 47.199 | 42.287 | +10.4% |
+| `vst/f32/sine/p32/n256/no-queue` | 1454.606 | 1286.368 | +11.6% |
+| `vst/f32/sine/p32/n256/detune-ramp` | 2084.098 | 1788.294 | +14.2% |
+| `vst/f32/saw/p1/n256/q-ramp` | 59.141 | 59.453 | -0.5% |
+| `vst/f32/saw/p32/n256/no-queue` | 736.867 | 739.369 | -0.3% |
+| `vst/f32/saw/p32/n256/cutoff-ramp` | 749.892 | 751.929 | -0.3% |
+
+Saw・Q・Cutoff切替では差は0.5%以内であり、速度の改善・悪化が明確な値とは扱わない。大きな改善はSineのテーブル参照で確認した。
+
+検証:
+
+- `cargo test --locked`: 58件成功。レート下限の直前、有限性、拒否後の状態保持、補間の全整数境界・前後・中間点を含む。
+- `cargo fmt --check`、`cargo clippy --locked --all-targets -- -D warnings`: 成功。
+- 補間境界のMiriテスト: 成功。
+- 全4波形・全7フィルタ・1/4/32ボイス・44.1/48/96 kHz・定常/変調の2,064,384サンプル: mainとビット単位で一致。
+- SDK ABI smoke: 100インスタンス、float32/64、ノート、位相、オートメーション、状態、無音、ライフサイクルが成功。既存の低レート前提テストは対応レートへ変更し、音程・時間の換算で検証内容を保持。44.1 kHz直前等の拒否もSDKインターフェース経由で検証。
+- Validator: 47 tests passed, 0 tests failed。低レート試験（22.05/32 kHz等）に対するsetupProcessingの拒否はログへ記録される。
+- Linux x86_64/Windows x86_64 MSVCのreleaseビルド成功。
+
+変更量は本体3ファイル、Rust/SDKテスト、README/AGENTSの計7ファイル、115行追加・39行削除。
