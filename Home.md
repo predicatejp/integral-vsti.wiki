@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [アセンブリレベルの処理省略調査（2026-10-29）](Assembly-audit-2026-10-29)
+
 - [DSP追加改善の適用と再測定（2026-10-29）](DSP-followup-implementation-2026-10-29)
 
 - [DSP追加改善の比較実験（2026-10-28）](DSP-followup-performance-2026-10-28)
