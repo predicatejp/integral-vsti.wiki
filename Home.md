@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [数値キャスト・条件付きアセンブリ・動作範囲の調査（2026-10-29）](Numeric-casts-and-assembly-2026-10-29)
+
 - [アセンブリレベルの処理省略調査（2026-10-29）](Assembly-audit-2026-10-29)
 
 - [DSP追加改善の適用と再測定（2026-10-29）](DSP-followup-implementation-2026-10-29)
