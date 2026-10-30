@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [ホワイトノイズの生成方式・統計・速度検証（2026-10-30）](White-noise-2026-10-30)
+
 - [実装整理に伴うDSPの比較（2026-10-30）](Implementation-rationalization-2026-10-30)
 
 - [定位係数共通化とテーブル参照の併用比較（2026-10-30）](Stereo-shared-panning-LUT-2026-10-30)
