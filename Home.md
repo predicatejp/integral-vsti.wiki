@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [実装整理に伴うDSPの比較（2026-10-30）](Implementation-rationalization-2026-10-30)
+
 - [定位係数共通化とテーブル参照の併用比較（2026-10-30）](Stereo-shared-panning-LUT-2026-10-30)
 
 - [ステレオ化後の高速化調査（2026-10-30）](Stereo-optimization-investigation-2026-10-30)
