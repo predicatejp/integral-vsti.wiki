@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [Width・Pan追加時のDSP速度検証（2026-10-30）](Stereo-width-pan-2026-10-30)
+
 - [数値キャスト・条件付きアセンブリ・動作範囲の調査（2026-10-29）](Numeric-casts-and-assembly-2026-10-29)
 
 - [アセンブリレベルの処理省略調査（2026-10-29）](Assembly-audit-2026-10-29)
