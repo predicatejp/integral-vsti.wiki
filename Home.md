@@ -46,3 +46,7 @@ Welcome to the sample-vsti wiki!
 - [FM上限200%・負の周波数の検証（2026-10-31）](FM-200-percent-2026-10-31)
 
 - [位相変調・音量処理分離の検証（2026-10-31）](Phase-modulation-2026-10-31)
+
+## GUIの安定性
+
+- [Windowsタイマーリーク修正と再試験（2026-10-31）](Windows-GUI-timer-leak-2026-10-31)
