@@ -40,3 +40,5 @@ Welcome to the sample-vsti wiki!
 - [明示的SIMDの比較実験](SIMD-experiment-2026-10-21)
 
 - [3発振器化の動作・性能検証（2026-10-30）](Three-oscillators-2026-10-30)
+
+- [FM変調の動作・性能検証（2026-10-31）](Oscillator-FM-2026-10-31)
