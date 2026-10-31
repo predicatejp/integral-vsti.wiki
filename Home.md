@@ -44,3 +44,5 @@ Welcome to the sample-vsti wiki!
 - [FM変調の動作・性能検証（2026-10-31）](Oscillator-FM-2026-10-31)
 
 - [FM上限200%・負の周波数の検証（2026-10-31）](FM-200-percent-2026-10-31)
+
+- [位相変調・音量処理分離の検証（2026-10-31）](Phase-modulation-2026-10-31)
