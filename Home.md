@@ -51,3 +51,4 @@ Welcome to the sample-vsti wiki!
 
 - [Windowsタイマーリーク修正と再試験（2026-10-31）](Windows-GUI-timer-leak-2026-10-31)
 - [GUI描画の再入防止と回帰試験（2026-11-01）](GUI-draw-reentry-2026-11-01)
+- [ホストのOpenGLコンテキスト復元（2026-11-01）](GUI-GL-context-2026-11-01)
