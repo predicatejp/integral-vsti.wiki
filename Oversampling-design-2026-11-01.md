@@ -46,6 +46,10 @@ GUI上部へOversamplingのx1/x2/x4ドロップダウンを追加し、整数の
 
 検証は、DC利得、周波数応答、インパルス遅延、異なるブロック長での一致、モード切り替え中のAHDSR時間、sampleOffsetと補間、発音中・release中の切り替え、LPF残響の維持を行う。音質比較はSaw・Square・位相変調・Soft/Hardのスペクトルを中心に、48 kHzなどの出力レートを固定して行う。CPU負荷は1/32Voice、1/7Unison、静的設定とオートメーションありで測定する。全体DSPの演算回数は概ねR倍になり、出力LPFの費用が加わる。
 
+## 性能実験
+
+[性能実験の結果](Oversampling-performance-2026-11-01)：x1／x2／x4の全体DSPと、x4の1段・2段FIRを実測して比較した。
+
 ## 参照
 
 - [SciPy firwin](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.firwin.html): 窓法FIRと線形位相、係数正規化。
