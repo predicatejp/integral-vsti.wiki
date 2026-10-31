@@ -56,3 +56,7 @@ GUI上部へOversamplingのx1/x2/x4ドロップダウンを追加し、整数の
 - [SciPy kaiserord](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.kaiserord.html): 遷移帯域と減衰量による設計指針。
 - [SciPy upfirdn](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.upfirdn.html): FIRと間引きのポリフェーズ構成。
 - [VST3 IAudioProcessor::getLatencySamples](https://steinbergmedia.github.io/vst3_doc/vstinterfaces/classSteinberg_1_1Vst_1_1IAudioProcessor.html): 遅延申告とkLatencyChanged通知。
+
+## タップ数削減の追試
+
+[タップ数削減の追試](Oversampling-reduced-taps-2026-11-01)：129／65／33タップを比較し、窓の再調整と高域・阻止減衰・処理時間のトレードオフを測定した。

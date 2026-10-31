@@ -61,3 +61,4 @@ Welcome to the sample-vsti wiki!
 
 - [全体オーバーサンプリングと出力LPFの設計案（2026-11-01）](Oversampling-design-2026-11-01)
 - [全体オーバーサンプリングの性能実験（2026-11-01）](Oversampling-performance-2026-11-01)
+- [オーバーサンプリングFIRのタップ数削減（2026-11-01）](Oversampling-reduced-taps-2026-11-01)

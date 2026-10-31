@@ -107,3 +107,7 @@ PM条件はOsc2/3=Sine、Tune=0、Vol=-6 dB、各PM=50%（0.5回転）。Noise�
 - [全336測定のCSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-performance-2026-11-01/oversampling-performance.csv)
 - [112条件の集計CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-performance-2026-11-01/oversampling-performance-summary.csv)
 - [比較グラフ](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-performance-2026-11-01/oversampling-performance.png)
+
+## タップ数削減の追試
+
+[タップ数削減の追試](Oversampling-reduced-taps-2026-11-01)：129／65／33タップを比較し、窓の再調整と高域・阻止減衰・処理時間のトレードオフを測定した。
