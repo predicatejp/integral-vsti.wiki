@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [性能回帰の測定条件厳格化とPR #56の再評価（2026-11-01）](Performance-regression-strict-2026-11-01)
+
 - [パラメーター更新時の換算再利用（2026-11-01）](Parameter-conversions-2026-11-01)
 
 - [フィルタのクランプ後の係数再利用（2026-11-01）](Filter-clamp-reuse-2026-11-01)
