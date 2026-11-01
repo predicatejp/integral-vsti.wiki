@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [PR #56の対応比較による再測定と採用保留（2026-11-02）](Parameter-conversions-paired-2026-11-02)
+
 - [性能回帰スイートのburn-in短縮（2026-11-02）](Performance-duration-2026-11-02)
 
 - [無作為化ブロックによる性能比較と統計的妥当性（2026-11-02）](Paired-performance-statistics-2026-11-02)
