@@ -67,3 +67,5 @@ Welcome to the sample-vsti wiki!
 - [ディストーションのエイリアス周波数特性（2026-11-01）](Distortion-alias-analysis-2026-11-01)
 
 - [1次ADAAとオーバーサンプリングの併用・6条件比較（2026-11-01）](Distortion-ADAA-2026-11-01)
+
+- [ADAAの原始関数テーブル化（2026-11-01）](Distortion-ADAA-LUT-2026-11-01)
