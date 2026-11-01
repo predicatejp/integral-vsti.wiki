@@ -71,3 +71,5 @@ Welcome to the sample-vsti wiki!
 - [ADAAの原始関数テーブル化（2026-11-01）](Distortion-ADAA-LUT-2026-11-01)
 
 - [2次ADAA：エイリアス・負荷・誤差・遅延（2026-11-01）](Distortion-ADAA2-2026-11-01)
+
+- [Dryを保存した9通りの比較：x1/x2/x4 × ADAAなし/1次/2次（2026-11-01）](Distortion-ADAA-nine-combinations-2026-11-01)
