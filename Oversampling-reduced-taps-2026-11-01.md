@@ -71,3 +71,7 @@ LPF単体は入力生成・履歴書き込み・遅延を含む。音源全体�
 - [周波数特性・処理時間の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-reduced-2026-11-01/oversampling-reduced.png)
 - [係数応答のCSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-reduced-2026-11-01/oversampling-reduced-response.csv)
 - [全324測定のCSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-reduced-2026-11-01/oversampling-reduced-performance.csv)
+
+## 処理範囲を限定した追試
+
+[ディストーション限定方式の性能比較](Distortion-oversampling-performance-2026-11-01)：全体方式、Voice内で間引きまで行う部分方式、間引きLPFを共有する部分方式を比較した。
