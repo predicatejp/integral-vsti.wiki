@@ -69,3 +69,5 @@ Welcome to the sample-vsti wiki!
 - [1次ADAAとオーバーサンプリングの併用・6条件比較（2026-11-01）](Distortion-ADAA-2026-11-01)
 
 - [ADAAの原始関数テーブル化（2026-11-01）](Distortion-ADAA-LUT-2026-11-01)
+
+- [2次ADAA：エイリアス・負荷・誤差・遅延（2026-11-01）](Distortion-ADAA2-2026-11-01)
