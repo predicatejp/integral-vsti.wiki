@@ -90,3 +90,24 @@
 - [比較グラフ](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-oversampling-2026-11-01/distortion-oversampling-performance.png)
 - [270測定のCSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-oversampling-2026-11-01/distortion-oversampling-performance.csv)
 - [集計CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-oversampling-2026-11-01/distortion-oversampling-summary.csv)
+
+## UI接続後の試作実装
+
+対象: `a7aaaea9a4ba42caa080f85149e488f9af72132e`。Distortion内にOS（x1／x2／x4）を追加し、VST3パラメーター・状態保存・内部時刻のGain／Mix補間まで接続。全倍率の遅延は68ホストサンプル。再生中の切替は32サンプルのフェードアウト、136サンプルの履歴充填、32サンプルのフェードインを行う。
+
+48 kHz、Unison 7、上記と同じSaw／フィルタ／持続ノート設定。Rust 1.99.1、`rustc --edition=2024 -C opt-level=3`、標準x86_64。2000サンプルのウォームアップ後、24000サンプルを5回計測した中央値。CPU affinity・クロックは固定していない。オートメーションありは前述の20 ms三角軌跡を使う。以前の実験とは計測条件が異なるため、以下の同一計測内で倍率を比較する。
+
+| Voice数 | Clipper | 連続変更 | x1 (µs) | x2 (µs) | x4 (µs) |
+| --- | --- | --- | ---: | ---: | ---: |
+| 1 | Soft | なし | 0.116 | 0.142 | 0.171 |
+| 1 | Soft | あり | 0.198 | 0.273 | 0.314 |
+| 1 | Hard | なし | 0.061 | 0.111 | 0.119 |
+| 1 | Hard | あり | 0.174 | 0.235 | 0.257 |
+| 32 | Soft | なし | 2.770 | 4.072 | 4.863 |
+| 32 | Soft | あり | 3.135 | 4.399 | 5.234 |
+| 32 | Hard | なし | 2.043 | 2.990 | 3.185 |
+| 32 | Hard | あり | 2.391 | 3.405 | 3.659 |
+
+32 Voice・Softのx4は4.863 µs／ステレオ出力サンプルで、48 kHzの1コア時間予算の23.3%。連続変更時は5.234 µs、25.1%。
+
+検証: Rust 82テスト（Rust 1.95／1.99）、SDK ABI 100インスタンス、float32／64・44.1／48／96 kHz・実時間／オフライン・1／63／257サンプル分割の出力一致、倍率の実時間切替、GUI実入力と編集通知、SDK Validator 47項目が成功。ポリフェーズ出力はゼロ挿入と直接畳み込みによる参照値と比較し、共有間引きは独立Voiceの出力加算と比較した。
