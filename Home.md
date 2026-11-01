@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [パラメーター更新時の換算再利用（2026-11-01）](Parameter-conversions-2026-11-01)
+
 - [フィルタのクランプ後の係数再利用（2026-11-01）](Filter-clamp-reuse-2026-11-01)
 
 - [通常運用の標準性能回帰スイート（2026-11-01）](Standard-performance-suite-2026-11-01)
