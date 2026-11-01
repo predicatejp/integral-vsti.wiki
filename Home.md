@@ -63,3 +63,5 @@ Welcome to the sample-vsti wiki!
 - [全体オーバーサンプリングの性能実験（2026-11-01）](Oversampling-performance-2026-11-01)
 - [オーバーサンプリングFIRのタップ数削減（2026-11-01）](Oversampling-reduced-taps-2026-11-01)
 - [ディストーション限定オーバーサンプリングの性能（2026-11-01）](Distortion-oversampling-performance-2026-11-01)
+
+- [ディストーションのエイリアス周波数特性（2026-11-01）](Distortion-alias-analysis-2026-11-01)
