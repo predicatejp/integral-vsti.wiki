@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [無作為化ブロックによる性能比較と統計的妥当性（2026-11-02）](Paired-performance-statistics-2026-11-02)
+
 - [性能回帰の測定条件厳格化とPR #56の再評価（2026-11-01）](Performance-regression-strict-2026-11-01)
 
 - [パラメーター更新時の換算再利用（2026-11-01）](Parameter-conversions-2026-11-01)
