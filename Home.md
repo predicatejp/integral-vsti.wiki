@@ -75,3 +75,5 @@ Welcome to the sample-vsti wiki!
 - [Dryを保存した9通りの比較：x1/x2/x4 × ADAAなし/1次/2次（2026-11-01）](Distortion-ADAA-nine-combinations-2026-11-01)
 
 - [ADAA各方式の計算負荷：単体とシンセ全体（2026-11-01）](Distortion-ADAA-computational-cost-2026-11-01)
+
+- [実装合理化の調査と小規模比較（2026-11-01）](Implementation-rationalization-audit-2026-11-01)
