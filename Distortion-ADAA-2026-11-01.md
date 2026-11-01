@@ -95,3 +95,21 @@ x4の増加率は固定設定でSoft約2.9%、Hard約2.0%。20 ms周期でDetune
 - [線形応答・Dry/Wet整合](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/linear-response.csv)
 - [数値検算](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/validation.json)
 - [Gain／Mix変化の検算](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/dynamic-validation.json)
+
+## Dryを変化させない接続案
+
+Dryをディストーション直前のホストレートで分岐し、補間FIR・ADAA・平均フィルタ・間引きFIRを通さず、整数サンプルの純遅延だけを適用する。Wet側へADAAと遅延整合処理をまとめ、両方がホストレートへ揃った後でMixする。
+
+- Dry: フィルタ出力 → 69ホストサンプルの純遅延。
+- Wet: フィルタ出力 → 補間 → Gain／ADAA → 全Voice加算 → 前述の遅延整合 → 共有LPF／間引き。公称遅延69ホストサンプル。
+- 出力: `(1−Mix)×Dry + Mix×Wet`。
+
+全Voice共通のMixであるため、DryとWetそれぞれを加算してからホストレートで混合できる。Mixオートメーションもこの最終位置へ定義し直す設計になる。
+
+この構成のDryは振幅・波形を保ち、純遅延による時間移動だけを受ける。Mix=0なら元のサンプル列をそのまま再現する。Mixを上げたときの変化はWetとの混合によるものであり、Wet側の高域減衰を消す方式ではない。
+
+検証用の独立Dry分岐と既存のADAA＋遅延整合実験経路を接続し、48 kHz・約1／10／20 kHz、x1／x2／x4、Mix=0／50／100%の27条件を確認した。非クリップHard・Gain=0 dBで、Mix=0の全条件は69サンプル遅延した原音とサンプル単位で一致した。
+
+x4・約20 kHzでは、Dry単独は0.000 dB、Mix=50%は−0.461 dB、Wet単独は−0.949 dB。線形域の69サンプル純遅延からの残留位相差は数値丸めの範囲だった。
+
+[独立Dry分岐の測定CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/independent-dry.csv)
