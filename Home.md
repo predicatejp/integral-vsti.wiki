@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [フィルタのクランプ後の係数再利用（2026-11-01）](Filter-clamp-reuse-2026-11-01)
+
 - [通常運用の標準性能回帰スイート（2026-11-01）](Standard-performance-suite-2026-11-01)
 
 - [乱数生成器の統一と速度比較（2026-10-30）](Random-generator-unification-2026-10-30)
