@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 速度検証
 
+- [ディストーションのADAA・FIR高速化（2026-11-02）](Distortion-performance-2026-11-02)
+
 - [PR #56の対応比較による再測定と不採用（2026-11-02）](Parameter-conversions-paired-2026-11-02)
 
 - [性能回帰スイートのburn-in短縮（2026-11-02）](Performance-duration-2026-11-02)
