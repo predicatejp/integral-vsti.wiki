@@ -85,3 +85,34 @@ Mix 50%出力も、別途生成したDryとWetを0.5ずつ加算した値と完�
 - [averaging.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/averaging.csv)
 - [linear.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/linear.csv)
 - [dry-validation.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/dry-validation.csv)
+
+## 実装版の検証と速度
+
+対象: `3788554b2b64e5b091a26bf0a0fb57ccbd6ff14e`。Sample／ADAAを独立したVST3パラメーターとして公開し、9通りを実装した。Dryは69ホストサンプルの純遅延、Mixは出力時点の値で適用する。
+
+Core i9-14900K・Linux x86_64・Rust 1.99.1、CPU 0へ固定。`opt-level=3`、`panic=abort`、`codegen-units=16`。48 kHz、Saw、Unison 7、Detune 25 cent、LP2、Cutoff +1200 cent、Q=1、Phase Zero、Width 100%、Gain +12 dB、Mix 100%。ノート48からVoice数分を同時発音。2000サンプルのウォームアップ後、24,000サンプル×5回の中央値を取った。
+
+32 Voice、1ホストサンプル（ステレオ）当たりの時間。単位はµs。
+
+| Sample | ADAA | Soft | Hard |
+| --- | --- | ---: | ---: |
+| x1 | None | 2.749 | 1.888 |
+| x1 | 1st | 2.489 | 2.127 |
+| x1 | 2nd | 2.948 | 2.335 |
+| x2 | None | 3.926 | 2.756 |
+| x2 | 1st | 3.899 | 3.133 |
+| x2 | 2nd | 4.519 | 3.319 |
+| x4 | None | 4.863 | 3.150 |
+| x4 | 1st | 5.240 | 3.556 |
+| x4 | 2nd | 6.486 | 3.872 |
+
+Clipper=Noneは全選択で1.655〜1.671 µs。Sample／ADAA変更で出力が変化せず、フェードも起こらないことを回帰テストで確認した。
+
+CSVは1／32 Voice、None／Soft／Hard、9方式、定常／オートメーションの108条件を含む。オートメーション条件では960サンプル周期の三角波でDetune=5〜75 cent、Q=1.45〜8.1、Gain=4.8〜24 dB、Mix=25〜100%を毎サンプル更新し、既知のGainの次境界を内部時刻へ補間した。
+
+2次ADAAの原始関数を70桁精度で評価した独立参照との比較は、近接・同値・クリップ境界・テーブル境界・±100万を含む601ケース。最大絶対誤差はSoft=3.875×10⁻⁸、Hard=2.220×10⁻¹⁶。全出力が有限だった。
+
+Rust 1.95／1.99の88テスト、SDK ABIの100インスタンスとGUI実入力、SDK Validatorの47項目が成功。9方式でDryのサンプル単位の一致、可変Mix、共有処理とVoice別処理の一致、切替時のDry連続性を検証した。VST3経由でfloat32／64・44.1／48／96 kHz・実時間／オフライン・可変ブロックの出力一致を確認した。
+
+- [実装版の速度CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/production-performance.csv)
+- [実装版の精度JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/production-validation.json)
