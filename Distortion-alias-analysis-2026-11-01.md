@@ -15,7 +15,7 @@
 - 図の下限は−150 dBc（スペクトル線図は−140 dBc）。CSVには下限処理前の値、20 Hz〜20 kHz合計、全Nyquist帯域合計、最大1本のレベル、基本波レベルを保存した。
 - FIR係数は試作の129タップ＋17タップ。x1も68サンプル遅延で整合。定常スペクトルの振幅評価なので、遅延の位相差はエイリアスと数えない。
 
-![48 kHzの周波数掃引](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/alias-sweep-48000.png)
+[[assets/distortion-alias-2026-11-01/alias-sweep-48000.png|alt=48 kHzの周波数掃引]]
 
 ## Gain +12 dB、48 kHz
 
@@ -34,7 +34,7 @@
 
 以下の黒破線は連続時間の非線形処理から求めた本来の高調波、色線は折り返し成分。入力が約10 kHzなので、20 kHz以内の本来の成分は基本波だけになる。
 
-![約10 kHzの出力スペクトル](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/alias-spectrum-10000.png)
+[[assets/distortion-alias-2026-11-01/alias-spectrum-10000.png|alt=約10 kHzの出力スペクトル]]
 
 ## Gain +48 dB、48 kHz
 
@@ -70,7 +70,7 @@
 
 Soft +12 dB・約6 kHzでは、−88 dBc付近の残留は補間FIRの有限な阻止性能が主に制約する。これに対しHardや強い飽和では、理想FIRでも結果がほぼ変わらない。これらの条件を改善するには、内部倍率を上げるか、非線形処理自体で折り返しを抑える方式を検討する必要がある。
 
-![FIR理想化による原因分離](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/alias-sources.png)
+[[assets/distortion-alias-2026-11-01/alias-sources.png|alt=FIR理想化による原因分離]]
 
 ## サンプルレートとLPF
 
@@ -78,17 +78,17 @@ Soft +12 dB・約6 kHzでは、−88 dBc付近の残留は補間FIRの有限な�
 
 129タップFIR単体のホストNyquist以降の阻止域最大値は約−50.65 dB。20 kHzでの単体減衰は44.1 kHz時−0.0274 dB、48 kHz時−0.00398 dB。補間と間引きを往復する線形経路では、それぞれの振幅応答を掛け合わせる。フィルタの阻止域値と、非線形処理を含む最終エイリアス量は別の指標である。
 
-![FIR応答](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/fir-response.png)
+[[assets/distortion-alias-2026-11-01/fir-response.png|alt=FIR応答]]
 
-![44.1 kHz掃引](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/alias-sweep-44100.png)
+[[assets/distortion-alias-2026-11-01/alias-sweep-44100.png|alt=44.1 kHz掃引]]
 
-![96 kHz掃引](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/alias-sweep-96000.png)
+[[assets/distortion-alias-2026-11-01/alias-sweep-96000.png|alt=96 kHz掃引]]
 
 ## 折り返し先の周波数
 
 横軸が出力周波数、縦軸が入力正弦波の周波数。色は100 Hz帯域ごとの折り返し電力／基本波電力。正規高調波を除去している。
 
-![エイリアスの周波数マップ](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/alias-map.png)
+[[assets/distortion-alias-2026-11-01/alias-map.png|alt=エイリアスの周波数マップ]]
 
 ## 参照と検算
 
@@ -100,11 +100,11 @@ Noneの線形対照では、選択した約1／6／18／20 kHz・全倍率で基
 
 ## データ
 
-- [全4,896条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/alias-sweep.csv)
-- [原因分離2,176条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/stage-isolation.csv)
-- [代表条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/selected-results.csv)
-- [64倍／128倍参照の残留](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/reference-audit.json)
-- [連続時間参照の検算](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/distortion-alias-2026-11-01/ideal-reference-audit.json)
+- [全4,896条件](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/alias-sweep.csv)
+- [原因分離2,176条件](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/stage-isolation.csv)
+- [代表条件](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/selected-results.csv)
+- [64倍／128倍参照の残留](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/reference-audit.json)
+- [連続時間参照の検算](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/ideal-reference-audit.json)
 
 ## 技術資料
 

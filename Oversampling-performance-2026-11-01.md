@@ -10,7 +10,7 @@
 - 96 kHz・32 Voice・Unison 7では、x4のSoft静的設定が92.4%、連続変更が115.1%。後者は今回のCPUでもリアルタイム処理予算を超える。x1を初期値とし、x4は負荷に余裕がある場合の選択肢とする。
 - 少数VoiceではLPFの固定費が相対的に大きい。多声音での主要な費用は、既存DSPを内部レートで繰り返す部分にある。
 
-![処理時間と1コア予算](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-performance-2026-11-01/oversampling-performance.png)
+[[assets/oversampling-performance-2026-11-01/oversampling-performance.png|alt=処理時間と1コア予算]]
 
 ## 測定条件
 
@@ -104,9 +104,9 @@ PM条件はOsc2/3=Sine、Tune=0、Vol=-6 dB、各PM=50%（0.5回転）。Noise�
 
 ## 測定データ
 
-- [全336測定のCSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-performance-2026-11-01/oversampling-performance.csv)
-- [112条件の集計CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-performance-2026-11-01/oversampling-performance-summary.csv)
-- [比較グラフ](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-performance-2026-11-01/oversampling-performance.png)
+- [全336測定のCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance.csv)
+- [112条件の集計CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance-summary.csv)
+- [比較グラフ](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance.png)
 
 ## タップ数削減の追試
 

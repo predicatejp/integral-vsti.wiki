@@ -44,11 +44,11 @@ Linux x86_64、Intel Core i9-14900K、Rust 1.99.1/LLVM 23.1.1。同一コンパ�
 | BandPass1 | 0.2151% |
 | BandPass2 | 0.2033% |
 
-![固定設定の前後波形と差](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/fixed-waveform.png)
+[[assets/waveform-audit-2026-10-21/fixed-waveform.png|alt=固定設定の前後波形と差]]
 
 Cutoffを−2400/+9600 centへ64サンプルごとに切り替え、Q=10とした1秒の比較では、差分RMS比はLowPass2=3.986%、HighPass2=3.964%、BandPass2=4.011%。変更時刻・値は前後で同じだが、異なる入力波形がフィルタ履歴へ影響する。この数値だけで音質劣化や可聴性は判定しない。
 
-![急変時の前後波形と差](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/cutoff-step.png)
+[[assets/waveform-audit-2026-10-21/cutoff-step.png|alt=急変時の前後波形と差]]
 
 ## 振幅スペクトルと帯域パワー
 
@@ -65,7 +65,7 @@ Hann窓・50%重複のWelch PSDを使用。長時間の定常発音は先頭1秒
 
 全6フィルタの定常Q=10では振幅スペクトル差は約0.042〜0.127%。定常Q=1/√2では約0.035〜0.291%。主なスペクトル形状は重なるが、弱い成分や局所的な成分差は残る。最大bin差だけを強調すると、弱い成分の比を過大評価するため、帯域積分も併記する。
 
-![平均パワースペクトルとbin差](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/spectra.png)
+[[assets/waveform-audit-2026-10-21/spectra.png|alt=平均パワースペクトルとbin差]]
 
 | 帯域 | 定常HP2 Q=10 | Cutoff急変 BP2 Q=10 | 疎なCutoff段差 LP2 Q=10 |
 | --- | ---: | ---: | ---: |
@@ -78,7 +78,7 @@ Hann窓・50%重複のWelch PSDを使用。長時間の定常発音は先頭1秒
 
 512点Hann窓・32サンプルhopのスペクトログラムでも、全体形状はよく似ている一方、エッジ位置が変わる周辺に局所的な差が現れる。下段は前後の局所PSD比で、±3dBを越える値は表示上飽和させ、双方で共通最大値の−80dB以上の領域だけを表示する。これも聴感や新たな独立周波数成分の存在を単独で証明するものではない。
 
-![急変時の時間周波数比較](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/spectrogram.png)
+[[assets/waveform-audit-2026-10-21/spectrogram.png|alt=急変時の時間周波数比較]]
 
 一般走査の高音サイン波（MIDI 108、Unison=7、Detune=37.5）も対照にした。LP2では1〜10秒の波形差RMS比が0.495%であるのに対し、振幅スペクトル差は0.00786%。微小周波数差の累積が波形差を膨らませる例になっている。
 
@@ -90,7 +90,7 @@ Hann窓・50%重複のWelch PSDを使用。長時間の定常発音は先頭1秒
 
 256サンプルごとにランプ終点だけを与えた最初の4096サンプルでは、Cutoffは750 centの段差を16回生じ、Qは4096個の値へ補間する。先頭1点しか与えないケースではQも16個の値になる。正しく隣接2点で指定した段差は平滑化せず、その位置で切り替わる。
 
-![CutoffとQのサンプル別適用値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/parameter-steps.png)
+[[assets/waveform-audit-2026-10-21/parameter-steps.png|alt=CutoffとQのサンプル別適用値]]
 
 UIの整数保持と、ホストオートメーションの離散/連続指定は別の問題。Cutoffの連続化を検討する場合は、10 cent刻みの仕様、既存オートメーションとの対応、表示・保存値を含めて扱う必要がある。今回この仕様は変更していない。
 
@@ -107,11 +107,11 @@ python3 benchmarks/run-waveform-audit.py --automation
 python3 benchmarks/analyze-waveform-spectrum.py
 ```
 
-- [全条件の波形差CSV・メタデータ・パラメータ列](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/measurements.zip)
-- [スペクトル比較CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/spectrum-summary.csv)
-- [帯域パワーCSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/spectrum-bands.csv)
-- 急変BP2の音声：[最適化前](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/cutoff-step-before.wav) / [最適化後](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/cutoff-step-after.wav)
-- 固定HP2の音声：[最適化前](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/fixed-highpass-before.wav) / [最適化後](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/waveform-audit-2026-10-21/fixed-highpass-after.wav)
+- [全条件の波形差CSV・メタデータ・パラメータ列](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/measurements.zip)
+- [スペクトル比較CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/spectrum-summary.csv)
+- [帯域パワーCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/spectrum-bands.csv)
+- 急変BP2の音声：[最適化前](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/cutoff-step-before.wav) / [最適化後](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/cutoff-step-after.wav)
+- 固定HP2の音声：[最適化前](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/fixed-highpass-before.wav) / [最適化後](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/fixed-highpass-after.wav)
 
 音声ファイルのみ、前後の共通ピークに対して同じゲインを掛け、32-bit float mono WAVにした。個別の音量合わせはしていない。CSV・グラフは元の未正規化出力。
 

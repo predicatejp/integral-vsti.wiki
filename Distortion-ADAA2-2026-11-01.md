@@ -45,9 +45,9 @@ F2はabs(x)<=1でx³/6、外側で `sign(x)*(abs(x)²/2-abs(x)/2+1/6)`。試作�
 
 エイリアス指標は20 Hz〜20 kHz内で正規奇数次高調波ビンを除外した電力を、出力基本波電力に対するdBcで表示。正規高調波と同じビンに重なる折り返しは除外される。図は−150 dBcを下限とする。
 
-![1次と2次の比較](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa2-2026-11-01/alias.png)
+[[assets/adaa2-2026-11-01/alias.png|alt=1次と2次の比較]]
 
-[拡大用SVG](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa2-2026-11-01/alias.svg)
+[拡大用SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/alias.svg)
 
 約10,000.488 Hz・x4での代表値：
 
@@ -74,7 +74,7 @@ F2はabs(x)<=1でx³/6、外側で `sign(x)*(abs(x)²/2-abs(x)/2+1/6)`。試作�
 
 Hardの非クリップ域（入力ピーク1e−4）で遅延と応答を測定した。69サンプルを除いた残留位相はx2/x4の測定帯域内で最大約3.8e−12 rad。x1は16 kHz（48 kHz/3）に零点があり、その上では位相が反転する。整数遅延を揃えてもこの反転は除けず、Dryとの混合時に打ち消しが生じる。
 
-![線形域の応答と遅延整合](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa2-2026-11-01/linear.png)
+[[assets/adaa2-2026-11-01/linear.png|alt=線形域の応答と遅延整合]]
 
 約20 kHzでの振幅応答（既存の補間／間引きFIRを含み、1次に追加の平均フィルタは適用しない）：
 
@@ -140,8 +140,8 @@ Hardは区分的な式で安定化でき、今回の構成では2次化の追加
 - [Bilbao et al., Antiderivative antialiasing for memoryless nonlinearities（2017）](https://www.research.ed.ac.uk/en/publications/antiderivative-antialiasing-for-memoryless-nonlinearities/): 高階原始関数を使う方式。
 - [Werner, An Equivalent Circuit Interpretation of Antiderivative Antialiasing（2021）](https://dafx2020.mdw.ac.at/proceedings/papers/DAFx20in21_paper_42.pdf): 線形域での1次／2次ADAAのFIR応答。
 
-- [alias.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa2-2026-11-01/alias.csv)
-- [linear.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa2-2026-11-01/linear.csv)
-- [performance.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa2-2026-11-01/performance.csv)
-- [validation.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa2-2026-11-01/validation.json)
-- [stress.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa2-2026-11-01/stress.json)
+- [alias.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/alias.csv)
+- [linear.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/linear.csv)
+- [performance.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/performance.csv)
+- [validation.json](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/validation.json)
+- [stress.json](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/stress.json)

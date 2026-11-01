@@ -10,9 +10,9 @@
 
 縦軸は20 Hz〜20 kHzの正規奇数次高調波以外の成分の合計電力を、出力基本波電力に対して表したdBc。低いほどエイリアスが少ない。正常な高調波と同じビンへ重なる折り返しは除外される。−150 dBcより下は図の下端に表示する。
 
-![6条件の比較](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/adaa-six-configurations.png)
+[[assets/adaa-2026-11-01/adaa-six-configurations.png|alt=6条件の比較]]
 
-[拡大用SVG](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/adaa-six-configurations.svg)・[6条件の全測定CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/six-configurations.csv)
+[拡大用SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/adaa-six-configurations.svg)・[6条件の全測定CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/six-configurations.csv)
 
 約10,000.488 Hz、x4の代表値：
 
@@ -57,9 +57,9 @@
 
 追加の平均は全Voice加算後に共有できる。この整合案を含めた合計2,448条件も測定し、x4・約10 kHz・+48 dBのエイリアスはSoft −47.27、Hard −47.24 dBcとなった。これは1次ADAAへ線形平均を足した案であり、2次ADAAではない。
 
-![線形域の変化](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/adaa-linear-response.png)
+[[assets/adaa-2026-11-01/adaa-linear-response.png|alt=線形域の変化]]
 
-![遅延整合案のエイリアス](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/adaa-alignment-alias.png)
+[[assets/adaa-2026-11-01/adaa-alignment-alias.png|alt=遅延整合案のエイリアス]]
 
 2次ADAAも候補にはなるが、Softの高次原始関数にはdilogarithmなどの扱いが必要になる。[Faust公式資料](https://faustlibraries.grame.fr/libs/aanl/)もtanhの高次処理の複雑さを説明している。まず1次ADAAと低倍率オーバーサンプリングの組み合わせを評価する方針が適切。
 
@@ -90,11 +90,11 @@ x4の増加率は固定設定でSoft約2.9%、Hard約2.0%。20 ms周期でDetune
 
 ## データ
 
-- [遅延整合案を含む全条件（method=0:従来、1:1次ADAA、2:1次ADAA＋整合）](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/alias.csv)
-- [CPU測定](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/performance.csv)
-- [線形応答・Dry/Wet整合](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/linear-response.csv)
-- [数値検算](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/validation.json)
-- [Gain／Mix変化の検算](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/dynamic-validation.json)
+- [遅延整合案を含む全条件（method=0:従来、1:1次ADAA、2:1次ADAA＋整合）](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/alias.csv)
+- [CPU測定](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/performance.csv)
+- [線形応答・Dry/Wet整合](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/linear-response.csv)
+- [数値検算](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/validation.json)
+- [Gain／Mix変化の検算](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/dynamic-validation.json)
 
 ## Dryを変化させない接続案
 
@@ -112,4 +112,4 @@ Dryをディストーション直前のホストレートで分岐し、補間FI
 
 x4・約20 kHzでは、Dry単独は0.000 dB、Mix=50%は−0.461 dB、Wet単独は−0.949 dB。線形域の69サンプル純遅延からの残留位相差は数値丸めの範囲だった。
 
-[独立Dry分岐の測定CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-2026-11-01/independent-dry.csv)
+[独立Dry分岐の測定CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/independent-dry.csv)

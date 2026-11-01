@@ -32,9 +32,9 @@ Mixはホストレートの最後段で `(1−Mix)*Dry+Mix*Wet`。DryはGain、�
 
 灰=x1、青=x2、橙=x4。点線=ADAAなし、破線=1次＋整合用平均、実線=2次。
 
-![9通りのエイリアス](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-nine-2026-11-01/alias-nine.png)
+[[assets/adaa-nine-2026-11-01/alias-nine.png|alt=9通りのエイリアス]]
 
-[拡大用SVG](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-nine-2026-11-01/alias-nine.svg)
+[拡大用SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/alias-nine.svg)
 
 約10,000.488 Hz・x4の代表値：
 
@@ -61,9 +61,9 @@ Wetは非線形処理なので、この周波数応答は線形域について�
 
 1次の行はADAA自身の2点平均相当の特性に、遅延整合用の2点平均を直列接続したもの。2次の零点は内部サンプルレートの1/3に位置し、x1では16 kHz、その上で符号が反転する。遅延を揃えてもこの符号反転は残る。
 
-![Wetの平均化と全経路の応答](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-nine-2026-11-01/wet-response.png)
+[[assets/adaa-nine-2026-11-01/wet-response.png|alt=Wetの平均化と全経路の応答]]
 
-[拡大用SVG](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-nine-2026-11-01/wet-response.svg)
+[拡大用SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/wet-response.svg)
 
 約20 kHzのWet全経路の測定値：
 
@@ -81,7 +81,7 @@ Mix 50%出力も、別途生成したDryとWetを0.5ずつ加算した値と完�
 
 ## データ
 
-- [alias.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-nine-2026-11-01/alias.csv)
-- [averaging.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-nine-2026-11-01/averaging.csv)
-- [linear.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-nine-2026-11-01/linear.csv)
-- [dry-validation.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/adaa-nine-2026-11-01/dry-validation.csv)
+- [alias.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/alias.csv)
+- [averaging.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/averaging.csv)
+- [linear.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/linear.csv)
+- [dry-validation.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/dry-validation.csv)

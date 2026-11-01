@@ -10,7 +10,7 @@ x4のLPF処理時間は68.38 nsから41.13 nsへ減り、39.9%短縮。遅延は
 
 65タップで20 kHzまで通す候補は、阻止帯域の減衰が約29 dBになる。約62 dBまで確保する65タップ案は、16 kHzまでを平坦域として20 kHzを約15 dB下げる。これは高域の音色変化を伴う選択となる。
 
-![タップ削減比較](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-reduced-2026-11-01/oversampling-reduced.png)
+[[assets/oversampling-reduced-2026-11-01/oversampling-reduced.png|alt=タップ削減比較]]
 
 ## 設計・測定方法
 
@@ -68,9 +68,9 @@ LPF単体は入力生成・履歴書き込み・遅延を含む。音源全体�
 
 ## データ
 
-- [周波数特性・処理時間の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-reduced-2026-11-01/oversampling-reduced.png)
-- [係数応答のCSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-reduced-2026-11-01/oversampling-reduced-response.csv)
-- [全324測定のCSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/oversampling-reduced-2026-11-01/oversampling-reduced-performance.csv)
+- [周波数特性・処理時間の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced.png)
+- [係数応答のCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced-response.csv)
+- [全324測定のCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced-performance.csv)
 
 ## 処理範囲を限定した追試
 
