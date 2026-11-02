@@ -212,3 +212,5 @@ Sine・Noiseの経路を小さく保ち、帯域別の補間は専用ループ�
 その他の候補比較は10ブロック、条件は上記と同じ。測定データは対応するJSONへ保存した。
 
 [高速化の全測定・統計](assets/bandlimited-2026-11-02/optimized-standard.json) / [スイープ誤差](assets/bandlimited-2026-11-02/transitions.json)
+
+[帯域ID参照表・整数キャストの速度比較](Band-ID-lookup-2026-11-02)
