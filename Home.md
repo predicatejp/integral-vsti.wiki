@@ -51,6 +51,8 @@ Welcome to the sample-vsti wiki!
 
 ## 波形・音質の検証
 
+- [基本周期波の帯域制限・スペクトル・性能比較（2026-11-02）](Bandlimited-oscillators-2026-11-02)
+
 - [最適化前後の波形・スペクトル・疎な変更キュー](DSP-waveform-spectrum-audit-2026-10-21)
 
 - [明示的SIMDの比較実験](SIMD-experiment-2026-10-21)
