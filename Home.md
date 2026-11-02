@@ -53,6 +53,7 @@ Welcome to the sample-vsti wiki!
 
 - [基本周期波の帯域制限・スペクトル・性能比較（2026-11-02）](Bandlimited-oscillators-2026-11-02)
 - [帯域ID参照表・整数キャストの速度比較](Band-ID-lookup-2026-11-02)
+- [ピーク正規化の削除と処理時間](Peak-normalization-removal-2026-11-02)
 
 - [最適化前後の波形・スペクトル・疎な変更キュー](DSP-waveform-spectrum-audit-2026-10-21)
 
