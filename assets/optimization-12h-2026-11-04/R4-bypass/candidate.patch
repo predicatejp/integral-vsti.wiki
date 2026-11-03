@@ -1,0 +1,28 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index dac189e..ad40fe1 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -244,7 +244,9 @@ impl Synthesizer {
+         let mut dry = [0.0; 2];
+         let mut wet = [0.0; 2];
+         if clipper == ClipperType::None {
+-            dry = self.mix_sample();
++            let dry = self.mix_sample();
++            self.state.transition = self.state.transition.saturating_sub(1);
++            return std::mem::replace(&mut self.state.previous_dry, dry);
+         } else {
+             let mut distortion = self.state.distortion;
+             distortion.clipper = clipper;
+@@ -272,11 +274,7 @@ impl Synthesizer {
+             _ => (remaining - 35) as f64 / 32.0,
+         };
+         self.state.transition = remaining.saturating_sub(1);
+-        let mix = if clipper == ClipperType::None {
+-            0.0
+-        } else {
+-            self.state.distortion.mix
+-        };
++        let mix = self.state.distortion.mix;
+         // Dryをフェードやフィルタへ通さず、ホストレートで最後に混合する。
+         std::array::from_fn(|ch| dry[ch] * (1.0 - mix) + wet[ch] * mix * gain)
+     }

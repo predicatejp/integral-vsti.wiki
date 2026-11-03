@@ -42,3 +42,5 @@
 - [O4-table-pointers: テーブルの直接参照 — 約1〜3%短縮、69音声条件で完全一致。](Optimization-12h-O4-table-pointers-2026-11-04)
 
 - [O7-validated-input: 重複入力検証の省略 — 発音中約2.3〜7.1%短縮。](Optimization-12h-O7-validated-input-2026-11-04)
+
+- [R4: Clipper Noneの早期return](Optimization-12h-R4-bypass-2026-11-04) — 2ケースで約0.45%短縮、採用保留。
