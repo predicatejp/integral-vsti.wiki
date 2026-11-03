@@ -1,10 +1,10 @@
 # Mod表示と出力ピークメータ（2026-11-03）
 
-コミット：`f1da921bbd0b19ecf353677d5174db63b3e1c63b`。
+コミット：`6296a819b2bb9c93e12504bedd17d0e348666c4a`。
 
 Osc2/3のノブ・オーバーレイ・VST3公開名をModへ変更した。タイトルバーの発音数インジケータの上に、同じ254px幅のピークメータを配置した。
 
-Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFSで表示する。0 dBFSまでの部分は緑、超えた部分は赤。0 dBFSの境界線を表示する。描画間のピークを音声ブロック末尾にatomicへ蓄積し、GUIタイマーが読み出してクリアする。表示は24 dB/秒で減衰する。
+Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFSで表示する。0 dBFSまでの部分は明るい緑、超えた部分は明るい赤。発音数の点灯色も同じ緑に揃える。0 dBFSの境界線を表示する。描画間のピークを音声ブロック末尾にatomicへ蓄積し、GUIタイマーが読み出してクリアする。表示は48 dB/秒で減衰する。
 
 [[assets/mod-peak-meter-2026-11-03/gui-voices.png|alt=Modノブと発音数インジケータ上のピークメータ。0 dBFSより上は赤]]
 
@@ -30,3 +30,5 @@ Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFS�
 - [tests.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/tests.log)
 - [validator.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/validator.log)
 - [windows.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/windows.log)
+
+- [減衰変更後のGUI検証](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/decay-only-gui.log)
