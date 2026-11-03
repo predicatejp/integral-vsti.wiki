@@ -1,0 +1,17 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index 66ee3fb..af9f299 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -290,7 +290,11 @@ impl Voice {
+             let input = &mut self.state.oscillator_inputs[i];
+             input.phase_modulation = modulation;
+             input.phase_modulated = i < 2 && self.state.phase_depths[i] != 0.0;
+-            let current = self.state.oscillators[i].generate_sample(input, sample_rate);
++            // SAFETY: 定常設定は親が検証し、ノート周波数とレートはVoiceが検証する。
++            // 変調は単位波形と0〜2周期の深度から生成する有限の範囲内値。
++            let current = unsafe {
++                self.state.oscillators[i].generate_validated_sample::<true>(input, sample_rate)
++            };
+             modulation = current.values[0] * depths[i];
+             if self.state.oscillator_gains[i] != 0.0 {
+                 // 無音の変調源はrawだけを使い、音声用の定位・加算を省く。

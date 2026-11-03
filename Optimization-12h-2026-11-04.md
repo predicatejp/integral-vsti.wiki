@@ -38,3 +38,7 @@
 - [O8-f32-wavetable: 波形補間をf32へ変更 — 最大絶対誤差0.0425。](Optimization-12h-O8-f32-wavetable-2026-11-04)
 
 - [O9-linear-wavetable: 通常波形の2点補間 — 既存表密度では精度条件を超過。](Optimization-12h-O9-linear-wavetable-2026-11-04)
+
+- [O4-table-pointers: テーブルの直接参照 — 約1〜3%短縮、69音声条件で完全一致。](Optimization-12h-O4-table-pointers-2026-11-04)
+
+- [O7-validated-input: 重複入力検証の省略 — 発音中約2.3〜7.1%短縮。](Optimization-12h-O7-validated-input-2026-11-04)
