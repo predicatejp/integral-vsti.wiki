@@ -119,3 +119,5 @@ Welcome to the sample-vsti wiki!
 - [Mod表示と出力ピークメータ（2026-11-03）](Mod-peak-meter-2026-11-03)
 
 - [Sineプリセットの現行設定確認](Sine-preset-2026-11-03)
+
+- [実装の合理化と性能回帰](Implementation-cleanup-2026-11-03)
