@@ -55,3 +55,36 @@ E2はsine-monoで18.49%、saw-bassで11.31%短縮し、17ケースで有意短�
 - [reciprocal-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/reciprocal-error.csv)、[recurrence-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-error.csv)：Envelope単体の全精度条件。
 - [recurrence-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-audio/audio.json)：全57条件の最大誤差・RMS誤差。
 - [envelope-reproduction.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz)：比較用コード、候補差分、図生成コード。測定はリポジトリの `scripts/bench-standard.py` を使用。
+
+## Filter：プリワープの有理式化（F1）
+
+課題は、カットオフAHDSRや連続操作により係数が変わるときの `tan(π f / fs)` である。受理レートが44.1 kHz以上、内部周波数が20〜20,000 Hzなので、引数を0〜約1.4248へ限定できる。
+
+[NIST DLMF 4.25.1](https://dlmf.nist.gov/4.25.E1) のtan連分数を分母15までで打ち切り、有理多項式へ展開した。入力を `x`、`z=x²` とすると次式を使う。
+
+```text
+g = x × (2027025 − 270270z + 6930z² − 36z³)
+      / (2027025 − 945945z + 51975z² − 630z³ + z⁴)
+```
+
+全引数域100,001点でtanとの差は最大2.46×10⁻¹⁰。4レート（44.1/48/96/192 kHz）×全6応答×Q=0.5/1/5/10×4変化パターン（20kHz固定、20→20kHz対数スイープ、80/18kHzを32サンプル周期で切替、毎サンプルの大幅変更）のFilter単体384条件では、最大絶対出力差8.57×10⁻⁹だった。
+
+E2とF1を併用した全音源比較は、標準57条件で最大1.94×10⁻¹⁰、ストレス12条件で最大2.78×10⁻⁶。全条件で0.001未満を満たした。最終の101単体テストに成功した。
+
+E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、slow-padが8.27%、auto-cutoffが6.63%、auto-resonanceが6.31%短縮した。soft-bassには0.44%の有意悪化が残った。この数値はE2とF1の併用効果であり、F1単独の短縮率ではない。全値は `recurrence-rational-paired.json` に記録した。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/absolute-error.png|alt=F1 stress error]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/worst-error.png|alt=F1 stress worst error]]
+
+## Filter：float32化（F2、棄却）
+
+係数と積分器をfloat32で処理し、入口・出口でfloat64へ換算する候補を試した。384条件のFilter単体走査では最大差4.29×10⁻⁴だったが、全音源の高負荷ストレスでは全12条件で0.001を超えた。最大差は0.1217（44.1 kHz、Noiseを含む設定、Q=10、最大32 Voice、Master/Osc1 +12 dB）だった。出力の絶対誤差基準を満たさないため棄却した。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-component-error.png|alt=Filter component error]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/absolute-error.png|alt=F2 full-synth error]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/worst-error.png|alt=F2 worst error]]
+
+生データは `rational-filter-error.csv`、`f32-filter-error.csv`、`recurrence-rational-audio/audio.json`、`recurrence-rational-stress/audio.json`、`f32-stress/audio.json`。候補パッチと単体比較コードを [envelope-reproduction.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz) へ同梱した。
