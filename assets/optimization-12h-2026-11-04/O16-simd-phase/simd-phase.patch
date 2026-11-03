@@ -1,0 +1,40 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index e7d46d3..2e8eae6 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -453,14 +453,27 @@ impl Oscillator {
+ 
+     /// 発音中のサンプル生成後に、定常入力を用いて内部状態を1サンプル分進める。
+     fn update_sample(&mut self, input: &OscillatorInput) {
+-        // generate_sampleが発音中であることを確認してから呼ぶ。
+-        for (phase, increment) in self.state.phases[..input.rendered_voices()]
+-            .iter_mut()
+-            .zip(&self.state.phase_increments)
+-        {
+-            // 増分は[0, 1)、和は[0, 2)。周期境界を1回だけ補正する。
+-            let next = *phase + increment;
+-            *phase = next - f64::from((next >= 1.0) as u8);
++        use std::arch::x86_64::*;
++        let count = input.rendered_voices();
++        let paired = count & !1;
++        for k in (0..paired).step_by(2) {
++            // SAFETY: x86_64 guarantees SSE2. k+1 < count <= 7, so both
++            // unaligned loads and the store stay within their seven-element arrays.
++            unsafe {
++                let phase = _mm_loadu_pd(self.state.phases.as_ptr().add(k));
++                let increment = _mm_loadu_pd(self.state.phase_increments.as_ptr().add(k));
++                let next = _mm_add_pd(phase, increment);
++                let one = _mm_set1_pd(1.);
++                let wrap = _mm_and_pd(_mm_cmpge_pd(next, one), one);
++                _mm_storeu_pd(
++                    self.state.phases.as_mut_ptr().add(k),
++                    _mm_sub_pd(next, wrap),
++                );
++            }
++        }
++        if paired != count {
++            let next = self.state.phases[paired] + self.state.phase_increments[paired];
++            self.state.phases[paired] = next - f64::from((next >= 1.0) as u8);
+         }
+     }
+ }

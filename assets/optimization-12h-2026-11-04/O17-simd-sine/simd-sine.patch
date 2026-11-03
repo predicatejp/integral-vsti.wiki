@@ -1,0 +1,78 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index e7d46d3..7128173 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -85,6 +85,54 @@ fn sine_sample(phase: f64) -> f64 {
+     value * (1.0 - f64::from(quadrant & 2))
+ }
+ 
++/// # Safety
++/// Both phases must be finite and in [0, 1].
++#[inline(always)]
++unsafe fn sine_pair_sample(a: f64, b: f64) -> [f64; 2] {
++    use std::arch::x86_64::*;
++    // SAFETY: x86_64 guarantees SSE2. Both phases are finite and in [0,1].
++    // Table indices are clamped to [0,1023], and SINE has 1025 elements.
++    unsafe {
++        let position = _mm_mul_pd(_mm_set_pd(b, a), _mm_set1_pd(4.0));
++        let quadrant = _mm_cvttpd_epi32(position);
++        let fraction = _mm_sub_pd(position, _mm_cvtepi32_pd(quadrant));
++        let parity = _mm_cvtepi32_pd(_mm_and_si128(quadrant, _mm_set1_epi32(1)));
++        let folded = _mm_andnot_pd(_mm_set1_pd(-0.0), _mm_sub_pd(parity, fraction));
++        let table_position = _mm_mul_pd(folded, _mm_set1_pd(1024.0));
++        let raw_index = _mm_cvttpd_epi32(table_position);
++        let limit = _mm_set1_epi32(1023);
++        let over = _mm_cmpgt_epi32(raw_index, limit);
++        let index = _mm_or_si128(
++            _mm_and_si128(over, limit),
++            _mm_andnot_si128(over, raw_index),
++        );
++        let first = _mm_cvtsi128_si32(index) as usize;
++        let second = _mm_cvtsi128_si32(_mm_srli_si128::<4>(index)) as usize;
++        let lo = _mm_set_pd(
++            *tables::SINE.get_unchecked(second),
++            *tables::SINE.get_unchecked(first),
++        );
++        let hi = _mm_set_pd(
++            *tables::SINE.get_unchecked(second + 1),
++            *tables::SINE.get_unchecked(first + 1),
++        );
++        let value = _mm_add_pd(
++            lo,
++            _mm_mul_pd(
++                _mm_sub_pd(hi, lo),
++                _mm_sub_pd(table_position, _mm_cvtepi32_pd(index)),
++            ),
++        );
++        let sign = _mm_sub_pd(
++            _mm_set1_pd(1.0),
++            _mm_cvtepi32_pd(_mm_and_si128(quadrant, _mm_set1_epi32(2))),
++        );
++        let mut output = [0.; 2];
++        _mm_storeu_pd(output.as_mut_ptr(), _mm_mul_pd(value, sign));
++        output
++    }
++}
++
+ /// 周期波4種と一様分布のホワイトノイズ。
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum Waveform {
+@@ -331,10 +379,18 @@ impl Oscillator {
+         let cycles = unsafe { input.phase_modulation.to_int_unchecked::<i32>() };
+         let offset = input.phase_modulation - f64::from(cycles);
+         if offset == 0.0 {
++            let paired = if BANDED { 0 } else { count & !1 };
++            for k in (0..paired).step_by(2) {
++                // SAFETY: stored phases remain finite in [0,1] after each update.
++                let pair =
++                    unsafe { sine_pair_sample(self.state.phases[k], self.state.phases[k + 1]) };
++                values[k..k + 2].copy_from_slice(&pair);
++            }
+             for (k, (value, &phase)) in values[..count]
+                 .iter_mut()
+                 .zip(&self.state.phases)
+                 .enumerate()
++                .skip(paired)
+             {
+                 *value = if BANDED {
+                     self.state.bands[k].generate_sample(input.waveform, phase)

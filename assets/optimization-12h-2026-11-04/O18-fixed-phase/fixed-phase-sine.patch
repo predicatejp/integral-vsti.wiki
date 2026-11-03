@@ -1,0 +1,156 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index e7d46d3..7449cda 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -85,6 +85,35 @@ fn sine_sample(phase: f64) -> f64 {
+     value * (1.0 - f64::from(quadrant & 2))
+ }
+ 
++#[inline]
++fn phase_to_f64(phase: u64) -> f64 {
++    f64::from_bits((0x3ff_u64 << 52) | (phase >> 12)) - 1.
++}
++
++#[inline]
++fn phase_from_f64(phase: f64) -> u64 {
++    if phase == 1. {
++        0
++    } else {
++        (phase * 18446744073709551616.) as u64
++    }
++}
++
++/// Read Sine directly from the upper phase bits and the remaining fraction.
++#[inline]
++fn fixed_sine_sample(phase: u64) -> f64 {
++    let fraction = phase & ((1_u64 << 62) - 1);
++    let folded = if phase & (1_u64 << 62) == 0 {
++        fraction
++    } else {
++        (1_u64 << 62) - fraction
++    };
++    let index = (folded >> 52).min(1023) as usize;
++    let t = (folded - ((index as u64) << 52)) as f64 * (1. / 4503599627370496.);
++    let value = tables::SINE[index] + (tables::SINE[index + 1] - tables::SINE[index]) * t;
++    f64::from_bits(value.to_bits() ^ (phase & (1_u64 << 63)))
++}
++
+ /// 周期波4種と一様分布のホワイトノイズ。
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum Waveform {
+@@ -161,7 +190,7 @@ impl OscillatorInput {
+ pub struct OscillatorState {
+     /// 次に生成するサンプルの位相（周期単位、0以上1未満。境界の丸めで1となる場合もある）。
+     /// 初期値は0。Note On時はphase_modeに従い、release完了後と処理停止中は進めない。
+-    phases: [f64; 7],
++    phases: [u64; 7],
+     /// 同じ位相原点で表した直前2点の変調後位相。
+     history: [[f64; 2]; 7],
+     /// 現在の周波数に対応する原始関数テーブル。
+@@ -186,6 +215,8 @@ pub struct OscillatorState {
+     frequency_ratios: [f64; 7],
+     /// 各ユニゾンの1サンプル当たりの位相増分。周波数・レート変更時も更新する。
+     phase_increments: [f64; 7],
++    /// Fixed-point phase increment, one cycle is 2^64.
++    phase_steps: [u64; 7],
+ }
+ 
+ /// 同じサンプル時刻の、音量・定位適用前のユニゾン波形。
+@@ -206,7 +237,7 @@ impl Oscillator {
+     pub fn new() -> Self {
+         Self {
+             state: OscillatorState {
+-                phases: [0.0; 7],
++                phases: [0; 7],
+                 history: [[0.; 2]; 7],
+                 bank: [adaa::Bank::new(Waveform::Sine, 0.); 7],
+                 valid: false,
+@@ -219,6 +250,7 @@ impl Oscillator {
+                 bands: [wavetable::Selection::EMPTY; 7],
+                 frequency_ratios: [1.0; 7],
+                 phase_increments: [0.0; 7],
++                phase_steps: [0; 7],
+             },
+         }
+     }
+@@ -258,10 +290,10 @@ impl Oscillator {
+             self.state.valid = false;
+             match input.phase_mode {
+                 PhaseMode::Keep => {}
+-                PhaseMode::Zero => self.state.phases.fill(0.0),
++                PhaseMode::Zero => self.state.phases.fill(0),
+                 PhaseMode::Random => {
+                     for k in 0..self.state.phases.len() {
+-                        self.state.phases[k] = self.state.random.next_f64();
++                        self.state.phases[k] = phase_from_f64(self.state.random.next_f64());
+                     }
+                 }
+             }
+@@ -337,9 +369,9 @@ impl Oscillator {
+                 .enumerate()
+             {
+                 *value = if BANDED {
+-                    self.state.bands[k].generate_sample(input.waveform, phase)
++                    self.state.bands[k].generate_sample(input.waveform, phase_to_f64(phase))
+                 } else {
+-                    sine_sample(phase)
++                    fixed_sine_sample(phase)
+                 };
+             }
+         } else {
+@@ -348,7 +380,7 @@ impl Oscillator {
+                 .zip(&self.state.phases)
+                 .enumerate()
+             {
+-                let position = phase + offset;
++                let position = phase_to_f64(phase) + offset;
+                 let wrapped = position + f64::from((position < 0.0) as u8)
+                     - f64::from((position >= 1.0) as u8);
+                 *value = if BANDED {
+@@ -373,7 +405,7 @@ impl Oscillator {
+             self.state.history_count = count;
+         }
+         for (k, value) in values[..count].iter_mut().enumerate() {
+-            let phase = self.state.phases[k];
++            let phase = phase_to_f64(self.state.phases[k]);
+             let q = phase + input.phase_modulation;
+             let inc = self.state.phase_increments[k];
+             let [b, c] = if self.state.valid {
+@@ -386,7 +418,11 @@ impl Oscillator {
+             }
+             // 次サンプルで保持位相が巻き戻る量を履歴にも適用する。
+             // 変調量は折り返さず、周期を跨ぐ差商の距離を保持する。
+-            let wrap = f64::from((phase + inc >= 1.) as u8);
++            let wrap = f64::from(
++                self.state.phases[k]
++                    .overflowing_add(self.state.phase_steps[k])
++                    .1 as u8,
++            );
+             self.state.history[k] = [q - wrap, b - wrap];
+         }
+         self.state.valid = true;
+@@ -446,6 +482,7 @@ impl Oscillator {
+                 } else {
+                     hz % sample_rate
+                 } / sample_rate;
++                self.state.phase_steps[k] = phase_from_f64(*increment);
+             }
+             self.state.frequency_input = Some(frequency);
+         }
+@@ -453,14 +490,11 @@ impl Oscillator {
+ 
+     /// 発音中のサンプル生成後に、定常入力を用いて内部状態を1サンプル分進める。
+     fn update_sample(&mut self, input: &OscillatorInput) {
+-        // generate_sampleが発音中であることを確認してから呼ぶ。
+         for (phase, increment) in self.state.phases[..input.rendered_voices()]
+             .iter_mut()
+-            .zip(&self.state.phase_increments)
++            .zip(&self.state.phase_steps)
+         {
+-            // 増分は[0, 1)、和は[0, 2)。周期境界を1回だけ補正する。
+-            let next = *phase + increment;
+-            *phase = next - f64::from((next >= 1.0) as u8);
++            *phase = phase.wrapping_add(*increment);
+         }
+     }
+ }

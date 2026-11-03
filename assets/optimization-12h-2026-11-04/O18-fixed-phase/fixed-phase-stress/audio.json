@@ -1,0 +1,143 @@
+{
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "seconds": 6,
+  "block": 256,
+  "criterion": "maximum absolute stereo sample error < 0.001; no time alignment or amplitude fitting",
+  "harness_sha256": "52919be7d402688dc693618610df5b29ac05fe42ebc3913198b78e4a79614ea5",
+  "cases": [
+    {
+      "case": "stress-noise",
+      "rate": 44100,
+      "peak_error": 0.0,
+      "error_dbfs": null,
+      "rms_error": 0.0,
+      "reference_rms": 64.1605026258313,
+      "pass_target": true,
+      "identical": true
+    },
+    {
+      "case": "stress-noise",
+      "rate": 48000,
+      "peak_error": 0.0,
+      "error_dbfs": null,
+      "rms_error": 0.0,
+      "reference_rms": 63.85855182124088,
+      "pass_target": true,
+      "identical": true
+    },
+    {
+      "case": "stress-noise",
+      "rate": 96000,
+      "peak_error": 0.0,
+      "error_dbfs": null,
+      "rms_error": 0.0,
+      "reference_rms": 75.24452271323082,
+      "pass_target": true,
+      "identical": true
+    },
+    {
+      "case": "stress-overload",
+      "rate": 44100,
+      "peak_error": 4.1403850696841715e-06,
+      "error_dbfs": -107.65918532317573,
+      "rms_error": 3.071271170999732e-08,
+      "reference_rms": 73.38043836136421,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-overload",
+      "rate": 48000,
+      "peak_error": 2.3243910084680408e-05,
+      "error_dbfs": -92.67381626456434,
+      "rms_error": 1.2739767038429303e-07,
+      "reference_rms": 94.62804170144649,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-overload",
+      "rate": 96000,
+      "peak_error": 0.0007056864806069818,
+      "error_dbfs": -63.02776405216832,
+      "rms_error": 1.8815112510440035e-06,
+      "reference_rms": 126.44850939738807,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-smooth",
+      "rate": 44100,
+      "peak_error": 1.9640307122870126e-06,
+      "error_dbfs": -114.13703450539597,
+      "rms_error": 2.8952695146328224e-08,
+      "reference_rms": 34.471168528126086,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-smooth",
+      "rate": 48000,
+      "peak_error": 4.223073487352735e-06,
+      "error_dbfs": -107.48742722362547,
+      "rms_error": 3.3894694253649974e-08,
+      "reference_rms": 35.39813874817652,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-smooth",
+      "rate": 96000,
+      "peak_error": 8.873532843345355e-05,
+      "error_dbfs": -81.03806877832959,
+      "rms_error": 4.633152637866508e-07,
+      "reference_rms": 56.23067441233426,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-stepped",
+      "rate": 44100,
+      "peak_error": 1.2175545969855817e-05,
+      "error_dbfs": -98.29023110513413,
+      "rms_error": 5.549415954216318e-08,
+      "reference_rms": 20.091132077572027,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-stepped",
+      "rate": 48000,
+      "peak_error": 5.8900883344037425e-06,
+      "error_dbfs": -104.59756383988976,
+      "rms_error": 2.8382167880920637e-08,
+      "reference_rms": 19.546583389460256,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-stepped",
+      "rate": 96000,
+      "peak_error": 1.1359633688590165e-05,
+      "error_dbfs": -98.89271345980447,
+      "rms_error": 4.4225345291135827e-08,
+      "reference_rms": 25.76058438863776,
+      "pass_target": true,
+      "identical": false
+    }
+  ],
+  "seed_instrumentation": "initialization seed only; deterministic per-instance counter identical on both sides",
+  "before": {
+    "commit": "696e505051dd7bf2027debbb4768745f8cf86a69",
+    "source_sha256": "35161ca0ca6ef041859db481c0a0d073677942e5972a8df00977e8ff8d959149"
+  },
+  "after": {
+    "commit": "696e505051dd7bf2027debbb4768745f8cf86a69",
+    "source_sha256": "423d91870c4a6864c236df9bffe7822711088e1e450b15e865a9c7dc06b7d983"
+  },
+  "all_pass": true
+}

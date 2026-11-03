@@ -1,0 +1,13 @@
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -243,6 +243,10 @@
+             automation: None,
+         },
+     ];
++    for (name, count) in [("sine-unison-2", 2.), ("sine-unison-3", 3.), ("sine-unison-5", 5.), ("sine-unison-7", 7.)] {
++        let settings: &'static [(usize, f64)] = Box::leak(vec![(0, 0.), (6, count), (7, 15.), (20, 70.)].into_boxed_slice());
++        cases.push(Case { name, phrase: Phrase::Chord, settings: CHORD, extra: settings, automation: None });
++    }
+     for (name, index, low, high, seconds) in [
+         ("auto-cutoff", 10, 1200., 4800., 4.),
+         ("auto-resonance", 11, 0.7, 2.5, 4.),

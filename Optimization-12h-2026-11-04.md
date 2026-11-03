@@ -84,3 +84,9 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [R13-active-cursors: 実際に変化しているVST3カーソルだけを更新する](Optimization-12h-R13-active-cursors-2026-11-04)
 
 - [R14-batched-muted: 消音中の補助発振器の更新を系列へまとめる](Optimization-12h-R14-batched-muted-2026-11-04)
+
+- [O16: 保持位相更新のSSE2並列化](Optimization-12h-O16-simd-phase-2026-11-04)
+
+- [O17: 通常Sine読出しのSSE2並列化](Optimization-12h-O17-simd-sine-2026-11-04)
+
+- [O18: 64bit固定小数点位相と整数LUT索引](Optimization-12h-O18-fixed-phase-2026-11-04)

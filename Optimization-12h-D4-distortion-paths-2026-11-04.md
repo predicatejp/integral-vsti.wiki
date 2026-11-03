@@ -58,3 +58,5 @@ Hard leadが1.26%、Soft bassが0.19%短縮した。単体では高GainのHard�
 - [定数乗算の単体測定](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D4-distortion-paths/assets/distortion-paths/constants-component-paired.json)
 
 - [3次Taylor数値走査用の派生形](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D4-distortion-paths/assets/distortion-paths/soft-lazy3-stable.patch)、[走査結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D4-distortion-paths/assets/distortion-paths/soft-lazy3-accuracy.log)
+
+3次Taylorの数値走査は、基準と`soft-lazy3-stable.patch`適用後のリポジトリを引数にして、[再現スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D4-distortion-paths/assets/distortion-paths/reproduce-taylor-accuracy.py)を`python3 reproduce-taylor-accuracy.py BEFORE AFTER`で実行する。[Rustハーネス](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D4-distortion-paths/assets/distortion-paths/soft-lazy3-accuracy.rs)を同じディレクトリへ保存する。
