@@ -44,3 +44,5 @@
 - [O7-validated-input: 重複入力検証の省略 — 発音中約2.3〜7.1%短縮。](Optimization-12h-O7-validated-input-2026-11-04)
 
 - [R4: Clipper Noneの早期return](Optimization-12h-R4-bypass-2026-11-04) — 2ケースで約0.45%短縮、採用保留。
+
+- [D2: 差商キャッシュとSoft表範囲の削減](Optimization-12h-D2-distortion-cache-2026-11-04) — 差商再利用には速度回帰、表容量半減は速度差を検出せず。
