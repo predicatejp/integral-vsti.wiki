@@ -1,0 +1,16 @@
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 5c3590d..7908130 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -29,8 +29,9 @@ impl Table {
+         let t = position - f64::from(index);
+         let at = self.offset + index as usize * 16;
+         let bytes: &[u8; 16] = COEFFICIENTS[at..at + 16].try_into().unwrap();
+-        let coefficient = |i| f64::from(f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()));
+-        coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12)))
++        let coefficient = |i| f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap());
++        let t = t as f32;
++        f64::from(coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12))))
+     }
+ }
+ 

@@ -1,0 +1,19 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..e6f551d 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -102,7 +102,13 @@ impl Table {
+     fn loc<const FOLDED: bool>(self, q: f64) -> (usize, f64, f64) {
+         // Large tables store the positive half cycle: F2 is odd and F1 is even.
+         // Small tables retain a full cycle to avoid reflection in the common path.
+-        let phase = q - (q + if FOLDED { 0.5 } else { 0.0 }).floor();
++        let shifted = q + if FOLDED { 0.5 } else { 0.0 };
++        // Validated i32 modulation keeps this offset in a binade whose spacing
++        // is exactly one. The addition rounds to an integer; correcting a value
++        // above shifted then gives floor without integer conversion.
++        const INTEGER_GRID: f64 = 6755399441055744.0;
++        let rounded = (shifted + INTEGER_GRID) - INTEGER_GRID;
++        let phase = q - (rounded - f64::from((shifted < rounded) as u8));
+         let x = if FOLDED { phase.abs() } else { phase } * self.n;
+         // SAFETY: Oscillator supplies finite, bounded modulated phases. Folding
+         // gives |phase| <= 1/2 for large tables (n <= 131072), or phase <= 1

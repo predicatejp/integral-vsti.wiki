@@ -32,3 +32,9 @@
 - [D1: Hard積分式とSoft小区間近似](Optimization-12h-D1-distortion-2026-11-04) — 誤差と速度を比較し、最大約1.6%の短縮。
 
 - [R3: Thin LTOとコード生成単位の集約](Optimization-12h-R3-thinlto-2026-11-04) — 最大7.47%短縮、位相変調では11.68%悪化。
+
+- [O5-magic-floor: 浮動小数点格子による周期除去 — 0.93%悪化。](Optimization-12h-O5-magic-floor-2026-11-04)
+
+- [O8-f32-wavetable: 波形補間をf32へ変更 — 最大絶対誤差0.0425。](Optimization-12h-O8-f32-wavetable-2026-11-04)
+
+- [O9-linear-wavetable: 通常波形の2点補間 — 既存表密度では精度条件を超過。](Optimization-12h-O9-linear-wavetable-2026-11-04)
