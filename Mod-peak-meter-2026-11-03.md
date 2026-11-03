@@ -1,12 +1,14 @@
 # Mod表示と出力ピークメータ（2026-11-03）
 
-コミット：`6296a819b2bb9c93e12504bedd17d0e348666c4a`。
+コミット：`1e1058f2547bc7476a84001cce19b39357063c81`。
 
-Osc2/3のノブ・オーバーレイ・VST3公開名をModへ変更した。タイトルバーの発音数インジケータの上に、同じ254px幅のピークメータを配置した。
+Osc2/3のノブ・オーバーレイ・VST3公開名をModへ変更した。タイトルバーの発音数インジケータの上に、同じ304.8px幅のピークメータを配置した。
 
-Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFSで表示する。0 dBFSまでの部分は明るい緑、超えた部分は明るい赤。発音数の点灯色も同じ緑に揃える。0 dBFSの境界線を表示する。描画間のピークを音声ブロック末尾にatomicへ蓄積し、GUIタイマーが読み出してクリアする。表示は48 dB/秒で減衰する。
+Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFSで表示する。0 dBFSまでの部分は明るい緑、超えた部分は明るい赤。発音数の点灯色も同じ緑に揃える。未点灯部分はRGB(224, 230, 224)の明るい色とし、点灯部分との明度差を広げた。0 dBFSの境界線を表示する。描画間のピークを音声ブロック末尾にatomicへ蓄積し、GUIタイマーが読み出してクリアする。表示は48 dB/秒で減衰する。
 
 [[assets/mod-peak-meter-2026-11-03/gui-voices.png|alt=Modノブと発音数インジケータ上のピークメータ。0 dBFSより上は赤]]
+
+UIは941×672物理ピクセル。784×560の論理配置を1.2倍で描画し、ポインター座標を同じ倍率で換算する。ノブ直径52.8px、標準文字21.6px、見出し28.8px。全ノブの操作・オーバーレイ範囲、選択リスト、再表示を拡大後の実ウィンドウで検証した。
 
 ## 検証
 
@@ -32,3 +34,11 @@ Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFS�
 - [windows.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/windows.log)
 
 - [減衰変更後のGUI検証](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/decay-only-gui.log)
+
+- [scale-gui.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-gui.log)
+
+- [scale-clippy.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-clippy.log)
+
+- [scale-windows.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-windows.log)
+
+- [scale-archive.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-archive.log)
