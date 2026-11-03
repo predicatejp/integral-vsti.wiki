@@ -113,3 +113,5 @@ Welcome to the sample-vsti wiki!
 - [位相変調の2階ADAA標準採用と検証（2026-11-03）](Phase-modulation-ADAA2-adoption-2026-11-03)
 
 - [ディストーションのADAA2固定と性能比較（2026-11-03）](Distortion-ADAA2-only-2026-11-03)
+
+- [位相変調ADAAのテーブル縮小と検証（2026-11-03）](Compact-PM-primitives-2026-11-03)
