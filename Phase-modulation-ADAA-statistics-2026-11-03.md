@@ -76,4 +76,4 @@ pが有意でないことは同等性を証明しない。無作為化とクー�
 | `pm-saw-2` | 166.44 ± 0.20 | 209.14 ± 1.21 | 42.69 ± 1.20 | [41.84, 43.55] | 112.806 | 1.72e-15 | 9.1e-14 |
 | `pm-chords-u3` | 400.40 ± 10.33 | 666.40 ± 2.15 | 266.00 ± 10.84 | [258.24, 273.75] | 77.624 | 4.95e-14 | 2.37e-12 |
 
-中央値・最小最大・全対応差・Shapiro–Wilk検定・ラグ1相関は[統計CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/pm-adaa-2026-11-03/timing-statistics.csv)と[全結果JSON](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/pm-adaa-2026-11-03/timing.json)を参照。
+中央値・最小最大・全対応差・Shapiro–Wilk検定・ラグ1相関は[統計CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/timing-statistics.csv)と[全結果JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/timing.json)を参照。
