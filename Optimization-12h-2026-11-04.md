@@ -90,3 +90,5 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [O17: 通常Sine読出しのSSE2並列化](Optimization-12h-O17-simd-sine-2026-11-04)
 
 - [O18: 64bit固定小数点位相と整数LUT索引](Optimization-12h-O18-fixed-phase-2026-11-04)
+
+- [R10: 完全な無音になったVoiceの休止](Optimization-12h-R10-dormant-2026-11-04)

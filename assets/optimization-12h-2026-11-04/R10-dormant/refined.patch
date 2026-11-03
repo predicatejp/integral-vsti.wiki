@@ -1,0 +1,156 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index d292678..dc7ecfc 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -49,6 +49,11 @@ impl Distortion {
+         self.state.input = [[0.0; 2]; 2];
+         self.state.integral = [[0.0; 2]; 2];
+     }
++    /// 入力0でADAAの遅延出力も0となる状態。
++    pub fn is_silent(&self) -> bool {
++        self.state.input == [[0.0; 2]; 2]
++    }
++
+     /// Wetだけを出力する。DryとMixはホストレートで独立して処理する。
+     #[inline]
+     pub fn process_sample(
+diff --git a/src/filter.rs b/src/filter.rs
+index bf411ea..89e8bb7 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -198,6 +198,15 @@ impl Filter {
+         }
+     }
+ 
++    /// 入力0で新しい出力を生まない、積分器の完全な無音状態。
++    pub fn is_silent(&self) -> bool {
++        self.state
++            .stages
++            .iter()
++            .flatten()
++            .all(|s| s.state.integrators == [0.0; 2])
++    }
++
+     #[inline]
+     pub fn process_sample(
+         &mut self,
+diff --git a/src/voice.rs b/src/voice.rs
+index 66ee3fb..4b687b3 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -22,6 +22,8 @@ pub struct Note {
+ 
+ /// 同時発音の1枠。入力・内部状態・ノートの対応を他の枠から独立させる。
+ pub struct VoiceState {
++    /// 両AHDSRが終了し、フィルタ・クリッパーの残響も完全に0になった状態。
++    dormant: bool,
+     /// Osc1・Osc2・Osc3の定常入力。Osc1だけがユニゾン設定を持つ。
+     pub(super) oscillator_inputs: [OscillatorInput; 3],
+     /// 発振器ごとに独立した位相・乱数の状態。
+@@ -79,6 +81,7 @@ impl Voice {
+         let values = parameters::defaults();
+         Self {
+             state: VoiceState {
++                dormant: true,
+                 oscillator_inputs: [OscillatorInput {
+                     waveform: Waveform::Sine,
+                     phase_mode: PhaseMode::Keep,
+@@ -128,6 +131,7 @@ impl Voice {
+         if !frequency_hz.is_finite() {
+             return false;
+         }
++        self.state.dormant = false;
+         self.state.note_generation = self.state.note_generation.wrapping_add(1);
+         for (input, ratio) in self
+             .state
+@@ -163,6 +167,8 @@ impl Voice {
+     }
+ 
+     pub fn stop(&mut self) {
++        // 次の1サンプルでEnvelopeと変調キャッシュの遅延リセットを完了する。
++        self.state.dormant = false;
+         // releaseとは区別し、次サンプルで即時消音する。位相は保持する。
+         self.state.gate = false;
+         self.state.reset_generation = self.state.reset_generation.wrapping_add(1);
+@@ -241,6 +247,9 @@ impl Voice {
+         mono_gains: &[f64; 2],
+         parameters: &DistortionParameters,
+     ) -> ([f64; 2], [f64; 2]) {
++        if self.state.dormant {
++            return ([0.0; 2], [0.0; 2]);
++        }
+         let input = self.generate_sample(sample_rate, gains, mono_gains);
+         let wet = self.state.distortion.process_sample(input, parameters);
+         (input, wet)
+@@ -253,6 +262,9 @@ impl Voice {
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
+     ) -> [f64; 2] {
++        if self.state.dormant {
++            return [0.0; 2];
++        }
+         if !(sample_rate.is_finite() & (sample_rate > 0.0)) {
+             return [0.0; 2];
+         }
+@@ -326,6 +338,15 @@ impl Voice {
+             sample_rate,
+             1.0,
+         );
++        // 完全に0の残響だけを休止し、微小な通常数の残響は継続して処理する。
++        if !active
++            && !self.state.cutoff_envelope.is_active()
++            && output == [0.0; 2]
++            && self.state.filter.is_silent()
++            && self.state.distortion.is_silent()
++        {
++            self.state.dormant = true;
++        }
+         output
+     }
+ }
+@@ -334,6 +355,45 @@ impl Voice {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn dormant_voices_preserve_tails_activity_and_retrigger_state() {
++        for filter in parameters::FILTER_TYPES {
++            for clipper in parameters::CLIPPER_TYPES {
++                for sustain in [0.0, 0.5] {
++                    let mut voice = Voice::new();
++                    let mut reference = Voice::new();
++                    let settings = DistortionParameters { clipper, gain: 4.0, mix: 1.0 };
++                    for v in [&mut voice, &mut reference] {
++                        v.set_parameters(Waveform::Sine, EnvelopeParameters {
++                            attack_ms: 0.0, hold_ms: 0.0, decay_ms: 1.0, sustain,
++                            release_ms: 1.0,
++                        }, 1, 0.0, PhaseMode::Keep);
++                        v.set_cutoff_envelope(EnvelopeParameters {
++                            attack_ms: 0.0, hold_ms: 0.0, decay_ms: 1.0,
++                            sustain: 0.0, release_ms: 1.0,
++                        }, 1200.0);
++                        v.set_filter(filter, 4800.0, 0.5);
++                    }
++                    let note = Note { id: 7, channel: 0, pitch: 69 };
++                    for at in 0..4096 {
++                        if at == 0 || at == 3072 {
++                            assert!(voice.note_on(note, 0.0, 0.8));
++                            assert!(reference.note_on(note, 0.0, 0.8));
++                        }
++                        if at == 100 { voice.note_off(note); reference.note_off(note); }
++                        if at == 2000 { voice.stop(); reference.stop(); }
++                        // 参照側は毎サンプル全処理を続け、休止後の再開も比較する。
++                        reference.state.dormant = false;
++                        assert_eq!(voice.generate_distorted_sample(48000.0, &[[1.0; 2]; 7], &[1.0; 2], &settings),
++                            reference.generate_distorted_sample(48000.0, &[[1.0; 2]; 7], &[1.0; 2], &settings),
++                            "sample={at}, filter={filter:?}, clipper={clipper:?}, sustain={sustain}");
++                        assert_eq!(voice.is_active(), reference.is_active());
++                    }
++                }
++            }
++        }
++    }
++
+     fn audio_values(oscillator: &mut Oscillator, input: &OscillatorInput, rate: f64) -> [f64; 7] {
+         oscillator.generate_sample(input, rate).values
+     }
