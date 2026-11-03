@@ -1,0 +1,174 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 0bf8988..0e7e955 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -254,7 +254,7 @@ impl Oscillator {
+             };
+         }
+         // SAFETY: 上の検証で入力とレートの全条件を満たすことを確認した。
+-        unsafe { self.generate_validated_sample::<OUTPUT>(input, sample_rate) }
++        unsafe { self.generate_validated_sample::<OUTPUT, false>(input, sample_rate) }
+     }
+ 
+     /// Voice内で検証済みの定常入力とレートから、生成と状態更新を行う。
+@@ -262,14 +262,16 @@ impl Oscillator {
+     ///
+     /// # Safety
+     /// input.is_valid()がtrue、sample_rateが有限の正数であること。
++    /// MONO=trueを使う発振器は、作成後のunison_voicesを常に1とすること。
+     /// 後段の高速整数変換と固定長配列の処理はこの範囲を前提とする。
+     #[inline]
+-    pub(super) unsafe fn generate_validated_sample<const OUTPUT: bool>(
++    pub(super) unsafe fn generate_validated_sample<const OUTPUT: bool, const MONO: bool>(
+         &mut self,
+         input: &OscillatorInput,
+         sample_rate: f64,
+     ) -> OscillatorSample {
+         debug_assert!(input.is_valid() && sample_rate.is_finite() && sample_rate > 0.0);
++        debug_assert!(!MONO || input.unison_voices == 1);
+         // ノート境界と位相モードを反映して生成した後、次サンプルへ進める。
+         // キャッシュを含むState全体のサンプルごとのコピーは行わない。
+         if input.note_generation != self.state.note_generation && input.active {
+@@ -293,52 +295,52 @@ impl Oscillator {
+                 count: 0,
+             };
+         }
+-        self.refresh_frequency(input, sample_rate);
+-        let sample = self.generate_waveform_sample::<OUTPUT>(input);
+-        self.update_sample(input);
++        self.refresh_frequency::<MONO>(input, sample_rate);
++        let sample = self.generate_waveform_sample::<OUTPUT, MONO>(input);
++        self.update_sample::<MONO>(input);
+         sample
+     }
+ 
+     /// 位相変調は読出し位置だけへ適用する。Noiseはユニゾンごとに乱数を一つ進める。
+     #[inline]
+-    fn generate_waveform_sample<const OUTPUT: bool>(
++    fn generate_waveform_sample<const OUTPUT: bool, const MONO: bool>(
+         &mut self,
+         input: &OscillatorInput,
+     ) -> OscillatorSample {
+         match input.waveform {
+             Waveform::Noise => {
+                 self.state.valid = false;
+-                let count = input.rendered_voices();
++                let count = if MONO { 1 } else { input.rendered_voices() };
+                 let mut values = [0.0; 7];
+                 for value in &mut values[..count] {
+                     *value = 2.0 * self.state.noise.next_f64() - 1.0;
+                 }
+                 OscillatorSample { values, count }
+             }
+-            Waveform::Sine => self.generate_periodic_sample::<false, OUTPUT>(input),
+-            _ => self.generate_bandlimited_sample::<OUTPUT>(input),
++            Waveform::Sine => self.generate_periodic_sample::<false, OUTPUT, MONO>(input),
++            _ => self.generate_bandlimited_sample::<OUTPUT, MONO>(input),
+         }
+     }
+ 
+     // 帯域別のループを分離してSine/Noiseを小さく保ち、ユニゾンごとの関数呼出しを省く。
+     #[inline(never)]
+-    fn generate_bandlimited_sample<const OUTPUT: bool>(
++    fn generate_bandlimited_sample<const OUTPUT: bool, const MONO: bool>(
+         &mut self,
+         input: &OscillatorInput,
+     ) -> OscillatorSample {
+-        self.generate_periodic_sample::<true, OUTPUT>(input)
++        self.generate_periodic_sample::<true, OUTPUT, MONO>(input)
+     }
+ 
+     /// 波形別に展開する周期波の読出し。位相変調の処理は両経路で共通にする。
+     #[inline(always)]
+-    fn generate_periodic_sample<const BANDED: bool, const OUTPUT: bool>(
++    fn generate_periodic_sample<const BANDED: bool, const OUTPUT: bool, const MONO: bool>(
+         &mut self,
+         input: &OscillatorInput,
+     ) -> OscillatorSample {
+-        let count = input.rendered_voices();
++        let count = if MONO { 1 } else { input.rendered_voices() };
+         let mut values = [0.0; 7];
+         if input.phase_modulated {
+-            return self.generate_antialiased_sample::<OUTPUT>(input);
++            return self.generate_antialiased_sample::<OUTPUT, MONO>(input);
+         }
+         self.state.valid = false;
+         if !OUTPUT {
+@@ -380,11 +382,11 @@ impl Oscillator {
+     }
+ 
+     #[inline(never)]
+-    fn generate_antialiased_sample<const OUTPUT: bool>(
++    fn generate_antialiased_sample<const OUTPUT: bool, const MONO: bool>(
+         &mut self,
+         input: &OscillatorInput,
+     ) -> OscillatorSample {
+-        let count = input.rendered_voices();
++        let count = if MONO { 1 } else { input.rendered_voices() };
+         let mut values = [0.; 7];
+         if self.state.history_count != count {
+             self.state.valid = false;
+@@ -422,10 +424,10 @@ impl Oscillator {
+ 
+     /// 定常入力が変わったサンプルでだけ周波数倍率・位相増分を再計算する。
+     #[inline]
+-    fn refresh_frequency(&mut self, input: &OscillatorInput, sample_rate: f64) {
++    fn refresh_frequency<const MONO: bool>(&mut self, input: &OscillatorInput, sample_rate: f64) {
+         let unison = (input.unison_voices, input.detune_cents);
+-        let changed = self.state.unison_input != Some(unison);
+-        let count = input.rendered_voices();
++        let changed = !MONO && self.state.unison_input != Some(unison);
++        let count = if MONO { 1 } else { input.rendered_voices() };
+         if changed {
+             for (k, ratio) in self.state.frequency_ratios[..count].iter_mut().enumerate() {
+                 *ratio = input.frequency_ratio(k);
+@@ -446,7 +448,11 @@ impl Oscillator {
+                 .zip(&self.state.frequency_ratios[..count])
+                 .enumerate()
+             {
+-                let hz = (input.frequency_hz * ratio).min(f64::MAX);
++                let hz = if MONO {
++                    input.frequency_hz
++                } else {
++                    (input.frequency_hz * ratio).min(f64::MAX)
++                };
+                 if !matches!(input.waveform, Waveform::Sine | Waveform::Noise) {
+                     self.state.bands[k] = wavetable::Selection::new(
+                         input.waveform,
+@@ -470,9 +476,10 @@ impl Oscillator {
+     }
+ 
+     /// 発音中のサンプル生成後に、定常入力を用いて内部状態を1サンプル分進める。
+-    fn update_sample(&mut self, input: &OscillatorInput) {
++    fn update_sample<const MONO: bool>(&mut self, input: &OscillatorInput) {
+         // generate_sampleが発音中であることを確認してから呼ぶ。
+-        for (phase, increment) in self.state.phases[..input.rendered_voices()]
++        let count = if MONO { 1 } else { input.rendered_voices() };
++        for (phase, increment) in self.state.phases[..count]
+             .iter_mut()
+             .zip(&self.state.phase_increments)
+         {
+diff --git a/src/voice.rs b/src/voice.rs
+index 66ee3fb..25132f3 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -290,7 +290,18 @@ impl Voice {
+             let input = &mut self.state.oscillator_inputs[i];
+             input.phase_modulation = modulation;
+             input.phase_modulated = i < 2 && self.state.phase_depths[i] != 0.0;
+-            let current = self.state.oscillators[i].generate_sample(input, sample_rate);
++            // SAFETY: 定常設定は親が検証し、ノート周波数とレートはVoiceが検証する。
++            // 変調は単位波形と0〜2周期の深度から生成する有限の範囲内値。
++            // Osc2/3のunison_voicesは初期値1から変更しない。
++            let current = unsafe {
++                if i == 0 {
++                    self.state.oscillators[i]
++                        .generate_validated_sample::<true, false>(input, sample_rate)
++                } else {
++                    self.state.oscillators[i]
++                        .generate_validated_sample::<true, true>(input, sample_rate)
++                }
++            };
+             modulation = current.values[0] * depths[i];
+             if self.state.oscillator_gains[i] != 0.0 {
+                 // 無音の変調源はrawだけを使い、音声用の定位・加算を省く。

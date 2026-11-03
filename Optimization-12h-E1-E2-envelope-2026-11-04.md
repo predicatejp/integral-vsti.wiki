@@ -97,3 +97,7 @@ E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、s
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-candidates.png|alt=Filter候補のケース別時間比]]
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-candidate.png|alt=Cutoff漸化式候補のケース別時間比]]
+
+## 線形区間の極小時間境界
+
+正のDecayが極小（例1e−14 ms）の場合、Attack+Holdへ加算した終了時刻が開始時刻と同じ浮動小数点値へ丸まる。E2初版では、その境界のピーク値をSustainとして保持する場合があった。実際にSustainへ到達したことを確認してから定常区間へ移る修正を12876f2へまとめた（本体7行追加、回帰テスト19行追加）。102テスト、fmt、clippyを通過し、統合候補へ反映した。
