@@ -71,7 +71,7 @@ g = x × (2027025 − 270270z + 6930z² − 36z³)
 
 E2とF1を併用した全音源比較は、標準57条件で最大1.94×10⁻¹⁰、ストレス12条件で最大2.78×10⁻⁶。全条件で0.001未満を満たした。最終の101単体テストに成功した。
 
-E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、slow-padが8.27%、auto-cutoffが6.63%、auto-resonanceが6.31%短縮した。soft-bassには0.44%の有意悪化が残った。この数値はE2とF1の併用効果であり、F1単独の短縮率ではない。全値は `recurrence-rational-paired.json` に記録した。
+E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、slow-padが8.27%、auto-cutoffが6.63%、auto-resonanceが6.31%短縮した。soft-bassには0.44%の有意悪化が残った。この数値はE2とF1の併用効果であり、F1単独の短縮率ではない。全値は [recurrence-rational-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-paired.json) に記録した。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/absolute-error.png|alt=F1 stress error]]
 
@@ -87,4 +87,4 @@ E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、s
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/worst-error.png|alt=F2 worst error]]
 
-生データは `rational-filter-error.csv`、`f32-filter-error.csv`、`recurrence-rational-audio/audio.json`、`recurrence-rational-stress/audio.json`、`f32-stress/audio.json`。候補パッチと単体比較コードを [envelope-reproduction.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz) へ同梱した。
+生データは [rational-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/rational-filter-error.csv)、[f32-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-filter-error.csv)、[recurrence-rational-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-audio/audio.json)、[recurrence-rational-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/audio.json)、[f32-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/audio.json)。候補パッチと単体比較コードを [envelope-reproduction.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz) へ同梱した。
