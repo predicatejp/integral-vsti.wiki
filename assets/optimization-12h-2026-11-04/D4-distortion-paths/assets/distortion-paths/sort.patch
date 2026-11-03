@@ -1,0 +1,24 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index d292678..df64d3a 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -78,14 +78,11 @@ impl Distortion {
+                     (previous, self.state.integral[0][ch]),
+                     (self.state.input[1][ch], self.state.integral[1][ch]),
+                 ];
+-                if v[0].0 > v[1].0 {
+-                    v.swap(0, 1);
+-                }
+-                if v[1].0 > v[2].0 {
+-                    v.swap(1, 2);
+-                }
+-                if v[0].0 > v[1].0 {
+-                    v.swap(0, 1);
++                // SoftのF2はF2′=log(cosh(x))≥0なので入力と同じ順序になる。
++                for (left, right) in [(0, 1), (1, 2), (0, 1)] {
++                    let (a, b) = (v[left], v[right]);
++                    v[left] = (a.0.min(b.0), a.1.min(b.1));
++                    v[right] = (a.0.max(b.0), a.1.max(b.1));
+                 }
+                 let [(a, ga), (b, gb), (c, gc)] = v;
+                 if !SOFT {

@@ -1,0 +1,62 @@
+{
+  "rates": [
+    44100,
+    96000
+  ],
+  "seconds": 44,
+  "block": 256,
+  "criterion": "maximum absolute stereo sample error < 0.001; no time alignment or amplitude fitting",
+  "harness_sha256": "5ece33d779523db6679662d15482d59180f3b4730f6952559766af6c848512f9",
+  "cases": [
+    {
+      "case": "long-hard-reverse",
+      "rate": 44100,
+      "peak_error": 4.356696901464119e-06,
+      "error_dbfs": -107.21685306385291,
+      "rms_error": 1.1286502338219123e-08,
+      "reference_rms": 29.043347157250054,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "long-hard-reverse",
+      "rate": 96000,
+      "peak_error": 2.8852001476842304e-05,
+      "error_dbfs": -90.79648108503632,
+      "rms_error": 8.264508965783027e-08,
+      "reference_rms": 30.226952075654307,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "long-soft-reverse",
+      "rate": 44100,
+      "peak_error": 4.238756628360818e-06,
+      "error_dbfs": -107.45523036169607,
+      "rms_error": 1.1249506077175856e-08,
+      "reference_rms": 29.042454374162954,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "long-soft-reverse",
+      "rate": 96000,
+      "peak_error": 2.6780857353969623e-05,
+      "error_dbfs": -91.4435104746819,
+      "rms_error": 8.174988409988545e-08,
+      "reference_rms": 30.22589769311251,
+      "pass_target": true,
+      "identical": false
+    }
+  ],
+  "seed_instrumentation": "initialization seed only; deterministic per-instance counter identical on both sides",
+  "before": {
+    "commit": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "source_sha256": "1e56218974cbd2680ad5ed6cfa97fad1287949ef8fd34b3b191a90d558e5bb4c"
+  },
+  "after": {
+    "commit": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "source_sha256": "fcd9c27966f0aac58208acf76cd780e5477de1f0d3a0fb7c872c7c1b54f7be3d"
+  },
+  "all_pass": true
+}

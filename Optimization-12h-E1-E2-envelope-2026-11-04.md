@@ -89,15 +89,87 @@ E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、s
 
 生データは [rational-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/rational-filter-error.csv)、[f32-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-filter-error.csv)、[recurrence-rational-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-audio/audio.json)、[recurrence-rational-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/audio.json)、[f32-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/audio.json)。候補パッチと単体比較コードを [envelope-reproduction.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz) へ同梱した。
 
+## 詳細統計
 
-## 全ケースの統計量
+[全ケースの前後平均・標準偏差・差・95%区間・t値・p値](Optimization-12h-Envelope-filter-statistics-2026-11-04)を掲載した。実行時間はステレオ1サンプルあたりのns。
 
-[全95ケースの平均・標準偏差・対応差・t検定](Optimization-12h-Envelope-filter-statistics-2026-11-04)
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-candidates.png|alt=Filter candidates]]
 
-[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-candidates.png|alt=Filter候補のケース別時間比]]
+## Filter：左右のSSE2処理（F3）
 
-[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-candidate.png|alt=Cutoff漸化式候補のケース別時間比]]
+左右のSVFは同じ係数を使い、履歴だけが独立している。float64の2 laneに左右を詰めて演算する。無効値はチャンネルごとに検出し、その履歴とlow/band/highを0にする。Filterが段数と出力を選び、Svfの内部メソッドが左右の状態を更新する構成とした。
 
-## 線形区間の極小時間境界
+Filter単体384条件で比較元とビット単位に一致した。全10件のFilter単体テストに成功した。E2併用の全音源ストレス12条件でも最大絶対差1.03×10⁻⁷だった。単体probeのアセンブリは、scalarの乗算18命令からpackedの乗算8命令＋scalar2命令へ変わる。
 
-正のDecayが極小（例1e−14 ms）の場合、Attack+Holdへ加算した終了時刻が開始時刻と同じ浮動小数点値へ丸まる。E2初版では、その境界のピーク値をSustainとして保持する場合があった。実際にSustainへ到達したことを確認してから定常区間へ移る修正を12876f2へまとめた（本体7行追加、回帰テスト19行追加）。102テスト、fmt、clippyを通過し、統合候補へ反映した。
+E2+F3の最初の標準10ブロック測定は18ケースで有意短縮し、有意悪化はなかった。saw-bass 13.91%、square-lead 13.23%、saw-chords 12.89%、auto-cutoff 11.69%、auto-resonance 9.92%、soft-bass 3.58%、hard-lead 6.89%、auto-drive 5.20%短縮した。auto-mixの2.40%短縮は有意差未検出だった。
+
+生データは [recurrence-sse2-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-sse2-paired.json)、[sse2-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-filter-error.csv)、[recurrence-sse2-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-sse2-stress/audio.json)。
+
+## Cutoff AHDSR：指数換算の区間内乗算（E3）
+
+E2でEnvelopeの増分が一定になる区間では、cent→周波数倍率の指数換算も等比数列として進められる。現在の倍率と、cent増分に対応する倍率を乗じて次サンプルを予測する。次の実際のcentをキーに照合し、一致しなければ元の指数計算に戻す。追加状態はVoiceごとのcent増分/倍率の16バイト、Envelopeには線形増分を読むgetterを置く。Amount=0の予測を省き、Note Onでは既存キャッシュの倍率を再計算してノートを跨ぐ丸め誤差の累積を区切る。
+
+標準57音声条件は最大差3.25×10⁻¹⁰、ストレス12条件は1.07×10⁻⁷だった。10秒ずつのAttack/Hold/Decay/Releaseを44秒生成する長時間検証は、8 Voice、7 Unison、Q=10、Master/Osc1 +12 dBで20 Hz/20 kHzのクランプ境界を跨ぐ3設定×44.1/96 kHzを比較し、最大差1.60×10⁻⁵だった。さらにBP2・Gain48 dBのSoft/Hardクリップを組み合わせた4条件でも最大差2.89×10⁻⁵で、すべて0.001未満だった。改訂版の全100単体テストに成功した。
+
+初版の標準性能測定はE2を含む候補全体で、saw-bassが12.89%、slow-padが6.28%短縮した。一方idle-padが2.25%、auto-mixが1.01%有意悪化した。無音を含む全32枠で追加処理を通る一方、指数計算を省けるのはカットオフが動く発音枠である。使用枠を絞る候補との併用時の追加効果を判断するため、独立候補として保持する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-candidate.png|alt=Cutoff recurrence performance]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long/absolute-error.png|alt=Long AHDSR error]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long-clip/absolute-error.png|alt=Long AHDSR with clipping error]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long-clip/worst-error.png|alt=Worst long AHDSR error with clipping]]
+
+生データは [cutoff-recurrence-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-paired.json)、[cutoff-final-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-final-audio/audio.json)、[cutoff-recurrence-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-stress/audio.json)、[cutoff-recurrence-long/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long/audio.json)、[cutoff-recurrence-long-clip/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long-clip/audio.json)。長時間比較の入力定義は再現archive内の `long-main.rs` と `long-clip-main.rs`。
+
+## Filter：履歴消去の段数キャッシュ（F5）
+
+None時の全履歴消去と1段時の未使用2段消去を毎サンプル繰り返さず、段数が変わるときだけ行う候補を試した。FilterStateへ直前段数8バイトを追加する。101単体テストに成功し、E2+F1併用のストレス12条件は最大差2.78×10⁻⁶だった。
+
+標準10ブロックで有意悪化はなかったが、E2+F1の測定に比べ大幅な上積みは現れなかった。候補全体の短縮率はsine-mono 15.73%、saw-bass 7.38%、slow-pad 8.53%、auto-cutoff 6.33%。状態と分岐の追加に対して採用を優先する改善幅ではなく、保留とする。生データは [filter-stage-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stage-cache-paired.json)、[filter-stage-cache-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stage-cache-stress/audio.json)。
+
+
+## E2の境界値：極小Decayの丸め落ち
+
+100 msのAttackと50 msのHoldに1e-14 msのDecayを加えると、倍精度の終了時刻は150 msへ丸められる。一方、元の式は150 msちょうどではピーク、その次のサンプルではSustainへ下がる。初版E2は境界を既にSustain区間と分類し、値1を保持する問題があった。
+
+Sustainの定常値へ到達していない境界では、次の1サンプルだけ元の式で再計算するよう修正した。4レート×2極小Decay（最小の正のfloat64と1e-14 ms）の8条件で、初版の最大差0.6に対し、修正版は最大1.06×10⁻¹³だった。通常のSustain区間に追加の毎サンプル処理は入らない。回帰テストを追加し、102単体テストに成功した。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/tiny-decay-boundary.png|alt=Tiny positive decay boundary]]
+
+生データは [tiny-decay-summary.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/tiny-decay-summary.json) と [tiny-decay.csv.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/tiny-decay.csv.gz)。修正差分と再現プログラムはarchive内の `E2-boundary-fix.patch`、`tiny-decay.py`。修正コミットは12876f2。
+
+## F1の次数削減：分母13までの連分数
+
+F1の乗算・加算をさらに1回ずつ減らす候補として、分母13までで打ち切った次式も精度確認した。
+
+```text
+g = x × (135135 − 17325z + 378z² − z³)
+      / (135135 − 62370z + 3150z² − 28z³), z=x²
+```
+
+全音源ストレス12条件では最大差3.43×10⁻⁴で0.001未満に収まった。分母15までのF1より誤差余裕は小さくなるため、現段階の採用優先度は低い。生データは [rational7-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/rational7-stress/audio.json)。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/rational7-stress/absolute-error.png|alt=Lower-order prewarp error]]
+
+## F3の責務分離と中間値の再読込み
+
+Svf自身のメソッドが状態を更新して3出力を返し、Filterが出力を選ぶ構成へ整理した後、初版SSE2との直接比較を行った。10ブロック測定ではFilterを使うケースの処理時間が概ね2.24〜7.09%増えた。これは比較元全体に対する悪化率ではなく、初版F3に対する追加差である。
+
+アセンブリでは、1段目の選択出力を中間領域へ格納し、2段目で読み直す処理が増えていた。Svfの責務を保ちながらFilter側の出力選択を定数化し、不要な出力の格納と中間値の再読込みを消せるか、追加候補を測定する。
+
+生データは [sse2-refined-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-refined-paired.json)。最終採否は責務分離を保った実装と他の改善を統合した測定で判断する。
+
+
+## Envelopeの設定反映を変更時へ移す（E4）
+
+E2で段内の数値計算を加算にした後も、各サンプルで5パラメーター・サンプルレート・ピークの組を比較していた。Envelopeの入力設定を `set_input` へ分離し、Voiceの既存setter・Note On・レート変更時に反映する。値の再計算は次のサンプル生成まで遅らせ、同じ位置のNote Onでは直前の音量を引き継ぐ。EnvelopeStateへ状態を追加せず、VoiceStateへ反映済みレート8バイトを追加する。処理本体の純増は33行。
+
+比較元をE2＋境界修正12876f2に固定した直接比較では、14ケースで0.79〜5.47%有意短縮した。three-osc-keys 4.03%、auto-cutoff 5.00%、auto-resonance 4.24%、auto-drive 4.38%、auto-mix 4.76%、auto-pan 4.62%、auto-volume 5.01%、auto-width 5.47%だった。idle-padは2.28%有意悪化し、4ケースは差未検出だった。無音Voiceを休止する別候補と統合した場合の追加効果を再測定する。
+
+標準57条件で最大差3.25×10⁻¹⁰、ストレス12条件で1.03×10⁻⁷。101単体テスト・clippyに成功した。候補コミットは9c59eb4。生データは [envelope-config-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-paired.json)、[envelope-config-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-audio/audio.json)、[envelope-config-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-stress/audio.json)。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-performance.png|alt=Envelope configuration performance]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-stress/absolute-error.png|alt=Envelope configuration precision]]

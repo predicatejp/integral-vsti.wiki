@@ -1,0 +1,746 @@
+{
+  "conditions": {
+    "schema": 4,
+    "suite_sha256": "db507d316d3281b8fb25ff4693328d6a3b695d2cb530d674c077c317b509f6d9",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+    "flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ],
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "cpu": "Intel(R) Core(TM) i9-14900K",
+    "affinity": [
+      0
+    ],
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "blocks": 10,
+    "burn_in_ms": 10,
+    "minimum_burn_in_cycles": 1,
+    "cooldown_seconds": 5,
+    "seed": 110405,
+    "cases": [
+      "phase-mod-bell",
+      "auto-phase-mod"
+    ],
+    "alternative": "two-sided",
+    "alpha": 0.05,
+    "correction": "holm"
+  },
+  "implementations": {
+    "before": {
+      "commit": "696e505051dd7bf2027debbb4768745f8cf86a69",
+      "dirty": false,
+      "source_sha256": "35161ca0ca6ef041859db481c0a0d073677942e5972a8df00977e8ff8d959149",
+      "binary_sha256": "487850e8220b5449d2ce2dd5c6fab547f5026a4cfb5af01654c4a10a469864da"
+    },
+    "after": {
+      "commit": "696e505051dd7bf2027debbb4768745f8cf86a69",
+      "dirty": true,
+      "source_sha256": "6e6441c83b6f0f1ed203da8258d7e1a1caeeb887eaa14a3b2aaf398e5d12e699",
+      "binary_sha256": "26f156621e9ed4e54442f5678d94d6a34b928d8b2b0d453cf9cfaa4b2d466bfb"
+    }
+  },
+  "blocks": [
+    {
+      "number": 1,
+      "started_ns": 2590,
+      "finished_ns": 463874150,
+      "runs": [
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 28294,
+          "finished_ns": 110600447,
+          "ns": 190.394396,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 72866769,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36555724,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 110604975,
+          "finished_ns": 239586899,
+          "ns": 218.964568,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 85121909,
+          "burn_in_cycles": 1,
+          "measurement_ns": 42041197,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 239591701,
+          "finished_ns": 342394801,
+          "ns": 175.819167,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67694952,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33757280,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 342427782,
+          "finished_ns": 463869187,
+          "ns": 206.266531,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79923795,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39603174,
+          "fingerprint": "84f3940b95e418df"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "started_ns": 5464027113,
+      "finished_ns": 5925160247,
+      "runs": [
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 5464065052,
+          "finished_ns": 5574635943,
+          "ns": 190.082594,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 72852808,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36495858,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 5574640272,
+          "finished_ns": 5676860114,
+          "ns": 174.666536,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67561586,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33535975,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 5676865079,
+          "finished_ns": 5804471292,
+          "ns": 218.685615,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 83987585,
+          "burn_in_cycles": 1,
+          "measurement_ns": 41987638,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 5804475764,
+          "finished_ns": 5925156771,
+          "ns": 206.111823,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79530230,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39573470,
+          "fingerprint": "84f3940b95e418df"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "started_ns": 10925316910,
+      "finished_ns": 11388984531,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 10925360804,
+          "finished_ns": 11048047337,
+          "ns": 207.55375,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 80790955,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39850320,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 11048051494,
+          "finished_ns": 11176702532,
+          "ns": 219.993375,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 84644599,
+          "burn_in_cycles": 1,
+          "measurement_ns": 42238728,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 11176707099,
+          "finished_ns": 11278952684,
+          "ns": 174.956682,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67565796,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33591683,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 11278956760,
+          "finished_ns": 11388981243,
+          "ns": 191.73987,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 72128274,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36814055,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "started_ns": 16389066087,
+      "finished_ns": 16856337136,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 16389156047,
+          "finished_ns": 16516415545,
+          "ns": 205.72287,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 83067650,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39498791,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 16516420022,
+          "finished_ns": 16643993600,
+          "ns": 218.457031,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 83966379,
+          "burn_in_cycles": 1,
+          "measurement_ns": 41943750,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 16643997022,
+          "finished_ns": 16745936964,
+          "ns": 174.374979,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67393616,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33479996,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 16745940161,
+          "finished_ns": 16856331849,
+          "ns": 191.48125,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 72498854,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36764400,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "started_ns": 21856398207,
+      "finished_ns": 22318568264,
+      "runs": [
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 21856441701,
+          "finished_ns": 21967683594,
+          "ns": 190.973016,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 73144406,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36666819,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 21967689136,
+          "finished_ns": 22094703773,
+          "ns": 216.824276,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 83378699,
+          "burn_in_cycles": 1,
+          "measurement_ns": 41630261,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 22094709864,
+          "finished_ns": 22215762846,
+          "ns": 205.507641,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79617615,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39457467,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 22215768241,
+          "finished_ns": 22318562358,
+          "ns": 174.899036,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67902107,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33580615,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "started_ns": 27318707164,
+      "finished_ns": 27781936770,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 27318755541,
+          "finished_ns": 27439856443,
+          "ns": 205.388385,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79612984,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39434570,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 27439862289,
+          "finished_ns": 27550703601,
+          "ns": 190.080406,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 73010468,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36495438,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 27550708406,
+          "finished_ns": 27679227918,
+          "ns": 219.189797,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 84619319,
+          "burn_in_cycles": 1,
+          "measurement_ns": 42084441,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 27679233484,
+          "finished_ns": 27781931174,
+          "ns": 175.02399,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67748542,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33604606,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "started_ns": 32782075411,
+      "finished_ns": 33246647423,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 32782117930,
+          "finished_ns": 32904298793,
+          "ns": 207.017068,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 80179382,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39747277,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 32904304549,
+          "finished_ns": 33007216274,
+          "ns": 175.195005,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67810975,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33637441,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 33007221498,
+          "finished_ns": 33135903129,
+          "ns": 219.004531,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 84561647,
+          "burn_in_cycles": 1,
+          "measurement_ns": 42048870,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 33135908774,
+          "finished_ns": 33246642057,
+          "ns": 190.192458,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 72868780,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36516952,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "started_ns": 38246788456,
+      "finished_ns": 38710998257,
+      "runs": [
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 38246832421,
+          "finished_ns": 38349951373,
+          "ns": 174.965109,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 68046747,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33593301,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 38349957104,
+          "finished_ns": 38471184495,
+          "ns": 206.238536,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79680934,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39597799,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 38471190224,
+          "finished_ns": 38599990179,
+          "ns": 220.509469,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 84439097,
+          "burn_in_cycles": 1,
+          "measurement_ns": 42337818,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 38599995599,
+          "finished_ns": 38710992747,
+          "ns": 189.981422,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 73101944,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36476433,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "started_ns": 43711137536,
+      "finished_ns": 44175885675,
+      "runs": [
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 43711180125,
+          "finished_ns": 43814341915,
+          "ns": 175.079828,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 68106688,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33615327,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 43814347428,
+          "finished_ns": 43942799962,
+          "ns": 219.283286,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 84401003,
+          "burn_in_cycles": 1,
+          "measurement_ns": 42102391,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 43942805611,
+          "finished_ns": 44065217885,
+          "ns": 208.843286,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 80231320,
+          "burn_in_cycles": 1,
+          "measurement_ns": 40097911,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 44065223260,
+          "finished_ns": 44175880377,
+          "ns": 190.271026,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 72801998,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36532037,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "started_ns": 49176031673,
+      "finished_ns": 49639149010,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 49176072826,
+          "finished_ns": 49304924335,
+          "ns": 220.130182,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 84488798,
+          "burn_in_cycles": 1,
+          "measurement_ns": 42264995,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 49304929941,
+          "finished_ns": 49415633137,
+          "ns": 190.440438,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 72836123,
+          "burn_in_cycles": 1,
+          "measurement_ns": 36564564,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 49415638627,
+          "finished_ns": 49536645711,
+          "ns": 205.398724,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79605675,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39436555,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 49536650749,
+          "finished_ns": 49639143688,
+          "ns": 174.700635,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67661415,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33542522,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    }
+  ],
+  "cases": {
+    "phase-mod-bell": {
+      "blocks": 10,
+      "before": {
+        "mean": 174.9680967,
+        "sd": 0.38160302254685907,
+        "median": 174.9608955,
+        "min": 174.374979,
+        "max": 175.819167
+      },
+      "after": {
+        "mean": 190.5636876,
+        "sd": 0.6204150276292972,
+        "median": 190.33271100000002,
+        "min": 189.981422,
+        "max": 191.73987
+      },
+      "difference": {
+        "mean": 15.5955909,
+        "sd": 0.8275224058469731,
+        "median": 15.303628000000003,
+        "min": 14.575229000000007,
+        "max": 17.106270999999992
+      },
+      "differences_ns": [
+        14.575229000000007,
+        15.416057999999992,
+        16.783187999999996,
+        17.106270999999992,
+        16.073980000000006,
+        15.056416000000013,
+        14.997452999999979,
+        15.016312999999997,
+        15.191198000000014,
+        15.739802999999995
+      ],
+      "df": 9,
+      "t": 59.59668082910513,
+      "p": 5.313440493236249e-13,
+      "ci95": [
+        15.003617032131908,
+        16.18756476786809
+      ],
+      "shapiro_p": 0.23671085491041133,
+      "lag1": 0.557347912017252,
+      "p_holm": 1.0626880986472498e-12,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "auto-phase-mod": {
+      "blocks": 10,
+      "before": {
+        "mean": 206.4048614,
+        "sd": 1.1100040472192716,
+        "median": 206.1751795,
+        "min": 205.388385,
+        "max": 208.843286
+      },
+      "after": {
+        "mean": 219.104213,
+        "sd": 1.0370351121759434,
+        "median": 219.097164,
+        "min": 216.824276,
+        "max": 220.509469
+      },
+      "difference": {
+        "mean": 12.6993516,
+        "sd": 1.309013980595251,
+        "median": 12.635914500000027,
+        "min": 10.439999999999998,
+        "max": 14.731458000000003
+      },
+      "differences_ns": [
+        12.698037000000028,
+        12.573792000000026,
+        12.439624999999978,
+        12.734161,
+        11.316634999999991,
+        13.801412,
+        11.987462999999991,
+        14.270932999999985,
+        10.439999999999998,
+        14.731458000000003
+      ],
+      "df": 9,
+      "t": 30.678721891909838,
+      "p": 2.0343510078665968e-10,
+      "ci95": [
+        11.762939408969038,
+        13.635763791030962
+      ],
+      "shapiro_p": 0.8727673318241793,
+      "lag1": -0.8969300244214548,
+      "p_holm": 2.0343510078665968e-10,
+      "audio_same": true,
+      "status": "slower"
+    }
+  }
+}

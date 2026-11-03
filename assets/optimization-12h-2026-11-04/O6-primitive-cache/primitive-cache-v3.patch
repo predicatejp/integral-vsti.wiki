@@ -1,0 +1,221 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index e7d46d3..0ff2ec8 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -164,6 +164,10 @@ pub struct OscillatorState {
+     phases: [f64; 7],
+     /// 同じ位相原点で表した直前2点の変調後位相。
+     history: [[f64; 2]; 7],
++    /// 同じ帯域で求めた2階原始関数の直前2点（豊富な帯域、隣の帯域）。
++    primitive_history: [[[f64; 2]; 2]; 7],
++    /// 原始関数キャッシュが現在の帯域と一致するか。
++    primitive_valid: bool,
+     /// 現在の周波数に対応する原始関数テーブル。
+     bank: [adaa::Bank; 7],
+     /// 履歴を連続使用できるか。ノート・波形・発音数変更時に破棄する。
+@@ -208,6 +212,8 @@ impl Oscillator {
+             state: OscillatorState {
+                 phases: [0.0; 7],
+                 history: [[0.; 2]; 7],
++                primitive_history: [[[0.; 2]; 2]; 7],
++                primitive_valid: false,
+                 bank: [adaa::Bank::new(Waveform::Sine, 0.); 7],
+                 valid: false,
+                 history_count: 0,
+@@ -382,7 +388,13 @@ impl Oscillator {
+                 [q - inc, q - 2. * inc]
+             };
+             if OUTPUT {
+-                *value = self.state.bank[k].generate_sample(q, b, c);
++                *value = self.state.bank[k].generate_cached_sample(
++                    q,
++                    b,
++                    c,
++                    &mut self.state.primitive_history[k],
++                    self.state.valid && self.state.primitive_valid,
++                );
+             }
+             // 次サンプルで保持位相が巻き戻る量を履歴にも適用する。
+             // 変調量は折り返さず、周期を跨ぐ差商の距離を保持する。
+@@ -390,6 +402,7 @@ impl Oscillator {
+             self.state.history[k] = [q - wrap, b - wrap];
+         }
+         self.state.valid = true;
++        self.state.primitive_valid = OUTPUT;
+         OscillatorSample { values, count }
+     }
+ 
+@@ -416,6 +429,7 @@ impl Oscillator {
+         }
+         let frequency = (input.frequency_hz, sample_rate, input.waveform);
+         if changed || self.state.frequency_input != Some(frequency) {
++            self.state.primitive_valid = false;
+             if self
+                 .state
+                 .frequency_input
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..3dc1d32 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -68,6 +68,7 @@ impl Bank {
+             }
+         })
+     }
++    #[cfg(test)]
+     fn blend(self, f: impl Fn(Table) -> f64) -> f64 {
+         let v = f(self.hi);
+         self.gain
+@@ -77,6 +78,30 @@ impl Bank {
+                 v + (f(self.lo) - v) * self.mix
+             }
+     }
++    pub fn generate_cached_sample(
++        self,
++        a: f64,
++        b: f64,
++        c: f64,
++        cached: &mut [[f64; 2]; 2],
++        valid: bool,
++    ) -> f64 {
++        let read = |table: Table, old: &mut [f64; 2]| {
++            if table.n == 4096. {
++                table.cached_second::<false>(a, b, c, old, valid)
++            } else {
++                table.cached_second::<true>(a, b, c, old, valid)
++            }
++        };
++        let high = read(self.hi, &mut cached[0]);
++        if self.mix == 0. {
++            return self.gain * high;
++        }
++        let low = read(self.lo, &mut cached[1]);
++        self.gain * (high + (low - high) * self.mix)
++    }
++
++    #[cfg(test)]
+     pub fn generate_sample(self, a: f64, b: f64, c: f64) -> f64 {
+         let (mut x, mut y, mut z) = (a, b, c);
+         if x > y {
+@@ -90,9 +115,9 @@ impl Bank {
+         }
+         self.blend(|t| {
+             if t.n == 4096. {
+-                t.second::<false>(x, y, z)
++                t.second::<false>(x, y, z, None)
+             } else {
+-                t.second::<true>(x, y, z)
++                t.second::<true>(x, y, z, None)
+             }
+         })
+     }
+@@ -140,13 +165,47 @@ impl Table {
+     #[inline(always)]
+     fn sec<const FOLDED: bool>(self, a: f64, b: f64, ga: f64, gb: f64) -> f64 {
+         let d = b - a;
+-        if d * self.n < 0.0001 {
++        if d.abs() * self.n < 0.0001 {
+             self.p1::<FOLDED>((a + b) * 0.5)
+         } else {
+             (gb - ga) / d
+         }
+     }
+-    fn second<const FOLDED: bool>(self, a: f64, b: f64, c: f64) -> f64 {
++    #[inline]
++    fn cached_second<const FOLDED: bool>(
++        self,
++        a: f64,
++        b: f64,
++        c: f64,
++        cached: &mut [f64; 2],
++        valid: bool,
++    ) -> f64 {
++        let ga = self.p2::<FOLDED>(a);
++        let [gb, gc] = if valid {
++            *cached
++        } else {
++            [self.p2::<FOLDED>(b), self.p2::<FOLDED>(c)]
++        };
++        *cached = [ga, gb];
++        let span = c - a;
++        if span.abs() * self.n >= 1.0 {
++            return 2.0 * (self.sec::<FOLDED>(b, c, gb, gc) - self.sec::<FOLDED>(a, b, ga, gb))
++                / span;
++        }
++        let (mut x, mut y, mut z) = ((a, ga), (b, gb), (c, gc));
++        if x.0 > y.0 {
++            std::mem::swap(&mut x, &mut y);
++        }
++        if y.0 > z.0 {
++            std::mem::swap(&mut y, &mut z);
++        }
++        if x.0 > y.0 {
++            std::mem::swap(&mut x, &mut y);
++        }
++        self.second::<FOLDED>(x.0, y.0, z.0, Some([x.1, y.1, z.1]))
++    }
++
++    fn second<const FOLDED: bool>(self, a: f64, b: f64, c: f64, cached: Option<[f64; 3]>) -> f64 {
+         let span = c - a;
+         if span * self.n < 1. {
+             let (i, x, sign) = self.loc::<FOLDED>(a);
+@@ -176,9 +235,13 @@ impl Table {
+             }
+             return y;
+         }
+-        let ga = self.p2::<FOLDED>(a);
+-        let gb = self.p2::<FOLDED>(b);
+-        let gc = self.p2::<FOLDED>(c);
++        let [ga, gb, gc] = cached.unwrap_or_else(|| {
++            [
++                self.p2::<FOLDED>(a),
++                self.p2::<FOLDED>(b),
++                self.p2::<FOLDED>(c),
++            ]
++        });
+         2. * (self.sec::<FOLDED>(b, c, gb, gc) - self.sec::<FOLDED>(a, b, ga, gb)) / span
+     }
+ }
+@@ -197,6 +260,43 @@ mod tests {
+     use crate::oscillator::Waveform;
+     use std::f64::consts::TAU;
+ 
++    #[test]
++    fn cached_primitives_preserve_samples_across_period_wraps() {
++        for wave in [
++            Waveform::Sine,
++            Waveform::Triangle,
++            Waveform::Square,
++            Waveform::Sawtooth,
++        ] {
++            for inc in [0.00002, 0.002, 0.02, 0.12, 0.49] {
++                let bank = Bank::new(wave, inc);
++                for amount in [1e-6, 0.05, 0.5, 2.6] {
++                    let mut phase = 0.99999;
++                    let mut history = [phase - inc, phase - 2. * inc];
++                    let mut cached = [[0.; 2]; 2];
++                    for i in 0..1024 {
++                        let q = phase + amount * (f64::from(i) * 0.071).sin();
++                        let expected = bank.generate_sample(q, history[0], history[1]);
++                        let actual = bank.generate_cached_sample(
++                            q,
++                            history[0],
++                            history[1],
++                            &mut cached,
++                            i != 0,
++                        );
++                        assert!(
++                            (actual - expected).abs() < 1e-6,
++                            "{wave:?}: {inc}, {amount}, {i}: {actual} != {expected}"
++                        );
++                        let wrap = f64::from((phase + inc >= 1.) as u8);
++                        phase = phase + inc - wrap;
++                        history = [q - wrap, history[0] - wrap];
++                    }
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn sine_divided_differences_match_analytic_primitives() {
+         let bank = Bank::new(Waveform::Sine, 0.02);

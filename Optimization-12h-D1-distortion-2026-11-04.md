@@ -16,7 +16,7 @@ HardのADAA2は、直近3入力をソートし、三角形重みによる積分�
 
 区間内の位置を `[0,1]` に正規化して積分すると、大きい値の引き算を回避できる。同じ220万組で最大差は `7.78e−16`。既存の3テストも成功した。
 
-[[assets/optimization-12h-2026-11-04/D1-distortion/hard-numerical-error.png|alt=Hardの数値差]]
+[[assets/optimization-12h-2026-11-04/D1-distortion/assets/distortion-first/hard-numerical-error.png|alt=Hardの数値差]]
 
 ## 実験3：Softの小区間を平均・分散で近似
 
@@ -24,14 +24,14 @@ HardのADAA2は、直近3入力をソートし、三角形重みによる積分�
 
 400万組の入力で元実装との差は最大 `3.33e−7`。標準19ケース×3レート×6秒の57比較では `7.50e−8`、32Voice・Gain48dB・Master+12dB・急速オートメーション等の12比較では `2.54e−6`（約−112 dBFS）だった。
 
-[[assets/optimization-12h-2026-11-04/D1-distortion/soft-taylor-audio-absolute-error.png|alt=小区間近似の標準音声誤差]]
-[[assets/optimization-12h-2026-11-04/D1-distortion/soft-taylor-stress-audio-absolute-error.png|alt=小区間近似の負荷条件での音声誤差]]
+[[assets/optimization-12h-2026-11-04/D1-distortion/assets/distortion-first/soft-taylor-audio-absolute-error.png|alt=小区間近似の標準音声誤差]]
+[[assets/optimization-12h-2026-11-04/D1-distortion/assets/distortion-first/soft-taylor-stress-audio-absolute-error.png|alt=小区間近似の負荷条件での音声誤差]]
 
 ## 処理時間
 
-48 kHz、256サンプル、1試行は4秒分の音声生成。CPU0に固定し、10ブロック、各実行10ms以上のburn-in、ブロック間5秒のcooldownを設けた。各ブロック内でbefore/afterとケースの順番を無作為化し、対応のある両側t検定とケース間のHolm補正を使用した。図の棒は各ケースの95%信頼区間で、多重比較補正後の信頼区間ではない。`not_detected`は同等性の証明ではない。
+48 kHz、256サンプル、1試行は4秒分の音声生成。CPU0に固定し、10ブロック、各実行10ms以上のburn-in、ブロック間5秒のcooldownを設けた。各ブロック内でbefore/afterとケースの順番を無作為化し、対応のある両側t検定とケース内のHolm補正を使用した。図の棒は各ケースの95%信頼区間で、多重比較補正後の信頼区間ではない。`not_detected`は同等性の証明ではない。
 
-[[assets/optimization-12h-2026-11-04/D1-distortion/runtime-screening.png|alt=処理時間の変化]]
+[[assets/optimization-12h-2026-11-04/D1-distortion/assets/distortion-first/runtime-screening.png|alt=処理時間の変化]]
 
 ### Hardの積分式：通常ケース
 
@@ -74,20 +74,6 @@ High-driveはGain24dBの単音、High-pitchは高音アルペジオ・Gain24dB�
 
 変更差分は `hard-cdf.patch` と `soft-taylor.patch`、強いクリップの追加ケースは `stress-cases.patch`。正規化CDFの数値比較は `rustc -O hard-accuracy.rs -o hard-accuracy && ./hard-accuracy`、Softの数値比較は `python3 reproduce-soft-accuracy.py <repository>` で再現できる。性能測定は基準 `27ecc45` から作った別worktreeへ各patchを適用し、既存の `scripts/bench-standard.py` を使う。通常ケースのseedはHard=120401、Soft=120402、追加ケースは120403。各JSONにはコンパイラー・CPU・計測条件・生成したソースのハッシュを記録した。
 
+## 追試で判明した近接点の注意
 
-添付データ：
-
-- [hard-accuracy.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/hard-accuracy.rs)
-- [hard-cdf-accuracy.log](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/hard-cdf-accuracy.log)
-- [hard-cdf-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/hard-cdf-paired.json)
-- [hard-cdf-stress-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/hard-cdf-stress-paired.json)
-- [hard-cdf.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/hard-cdf.patch)
-- [hard-positivepart-accuracy.log](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/hard-positivepart-accuracy.log)
-- [reproduce-soft-accuracy.py](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/reproduce-soft-accuracy.py)
-- [soft-accuracy.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/soft-accuracy.rs)
-- [soft-taylor-accuracy.log](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/soft-taylor-accuracy.log)
-- [soft-taylor-audio-audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/soft-taylor-audio-audio.json)
-- [soft-taylor-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/soft-taylor-paired.json)
-- [soft-taylor-stress-audio-audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/soft-taylor-stress-audio-audio.json)
-- [soft-taylor.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/soft-taylor.patch)
-- [stress-cases.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D1-distortion/stress-cases.patch)
+後続の最大負荷試験では、正規化CDFの初期実装を含む区間判定にFTZとの組合せによる問題が見つかった。`mid>lo`でも`mid−lo`が非正規化数となって0へflushされることがあり、区間の分母が0になる。入力値同士の大小ではなく、実際に算出した区間幅が0より大きい場合だけ積分する必要がある。通常振幅の220万組走査だけでは発見できず、リリース末尾の約1e−306の入力で再現した。初期コードはそのまま採用せず、追加の回帰テストと修正版を後続実験で評価する。

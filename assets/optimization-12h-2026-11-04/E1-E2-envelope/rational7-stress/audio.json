@@ -1,0 +1,143 @@
+{
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "seconds": 6,
+  "block": 256,
+  "criterion": "maximum absolute stereo sample error < 0.001; no time alignment or amplitude fitting",
+  "harness_sha256": "52919be7d402688dc693618610df5b29ac05fe42ebc3913198b78e4a79614ea5",
+  "cases": [
+    {
+      "case": "stress-noise",
+      "rate": 44100,
+      "peak_error": 0.0003433370907259814,
+      "error_dbfs": -69.2855855436317,
+      "rms_error": 4.889649994561392e-06,
+      "reference_rms": 64.1605026258313,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-noise",
+      "rate": 48000,
+      "peak_error": 5.461855022659279e-05,
+      "error_dbfs": -85.25319663571881,
+      "rms_error": 8.987732135887637e-07,
+      "reference_rms": 63.85855182124088,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-noise",
+      "rate": 96000,
+      "peak_error": 8.89086959610097e-08,
+      "error_dbfs": -141.02111519157782,
+      "rms_error": 1.8375514008105507e-10,
+      "reference_rms": 75.24452271323082,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-overload",
+      "rate": 44100,
+      "peak_error": 0.0002451104018477146,
+      "error_dbfs": -72.21276516057999,
+      "rms_error": 1.2949167153469716e-06,
+      "reference_rms": 73.38043836136421,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-overload",
+      "rate": 48000,
+      "peak_error": 8.577412935606432e-05,
+      "error_dbfs": -81.33287363046661,
+      "rms_error": 2.7325616398579765e-07,
+      "reference_rms": 94.62804170144649,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-overload",
+      "rate": 96000,
+      "peak_error": 6.956554443604546e-08,
+      "error_dbfs": -143.152116232633,
+      "rms_error": 1.6783590269878906e-10,
+      "reference_rms": 126.44850939738807,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-smooth",
+      "rate": 44100,
+      "peak_error": 7.907106857096835e-05,
+      "error_dbfs": -82.03964784164468,
+      "rms_error": 1.1516168719621627e-06,
+      "reference_rms": 34.471168528126086,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-smooth",
+      "rate": 48000,
+      "peak_error": 1.1965673238023555e-05,
+      "error_dbfs": -98.44125722336251,
+      "rms_error": 1.8637216442299272e-07,
+      "reference_rms": 35.39813874817652,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-smooth",
+      "rate": 96000,
+      "peak_error": 7.793081069351615e-08,
+      "error_dbfs": -142.16581611774444,
+      "rms_error": 2.833671425565982e-10,
+      "reference_rms": 56.23067441233426,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-stepped",
+      "rate": 44100,
+      "peak_error": 0.0001535017724529908,
+      "error_dbfs": -76.27773210899855,
+      "rms_error": 5.87639175619149e-07,
+      "reference_rms": 20.091132077572027,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-stepped",
+      "rate": 48000,
+      "peak_error": 5.804281274279788e-06,
+      "error_dbfs": -104.72503099805701,
+      "rms_error": 5.48762122668611e-08,
+      "reference_rms": 19.546583389460256,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "stress-stepped",
+      "rate": 96000,
+      "peak_error": 3.6783465162670836e-08,
+      "error_dbfs": -148.68694721476987,
+      "rms_error": 1.1232336610747171e-10,
+      "reference_rms": 25.76058438863776,
+      "pass_target": true,
+      "identical": false
+    }
+  ],
+  "seed_instrumentation": "initialization seed only; deterministic per-instance counter identical on both sides",
+  "before": {
+    "commit": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "source_sha256": "1e56218974cbd2680ad5ed6cfa97fad1287949ef8fd34b3b191a90d558e5bb4c"
+  },
+  "after": {
+    "commit": "12876f28d889cf399b2a4a757463d9986e4d9d52",
+    "source_sha256": "0d7e4c3824bc737bb3a7b7e543583702921ce98eb80bb82783fcf640eca70b07"
+  },
+  "all_pass": true
+}

@@ -1,0 +1,36 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index e7d46d3..247680f 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -276,6 +276,9 @@ impl Oscillator {
+             };
+         }
+         self.refresh_frequency(input, sample_rate);
++        if input.phase_modulated && input.waveform != Waveform::Noise {
++            return self.generate_antialiased_sample::<OUTPUT>(input);
++        }
+         let sample = self.generate_waveform_sample::<OUTPUT>(input);
+         self.update_sample(input);
+         sample
+@@ -319,9 +322,6 @@ impl Oscillator {
+     ) -> OscillatorSample {
+         let count = input.rendered_voices();
+         let mut values = [0.0; 7];
+-        if input.phase_modulated {
+-            return self.generate_antialiased_sample::<OUTPUT>(input);
+-        }
+         self.state.valid = false;
+         if !OUTPUT {
+             return OscillatorSample { values, count };
+@@ -386,8 +386,10 @@ impl Oscillator {
+             }
+             // 次サンプルで保持位相が巻き戻る量を履歴にも適用する。
+             // 変調量は折り返さず、周期を跨ぐ差商の距離を保持する。
+-            let wrap = f64::from((phase + inc >= 1.) as u8);
++            let next = phase + inc;
++            let wrap = f64::from((next >= 1.) as u8);
+             self.state.history[k] = [q - wrap, b - wrap];
++            self.state.phases[k] = next - wrap;
+         }
+         self.state.valid = true;
+         OscillatorSample { values, count }

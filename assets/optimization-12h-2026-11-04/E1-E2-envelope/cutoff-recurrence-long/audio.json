@@ -1,0 +1,82 @@
+{
+  "rates": [
+    44100,
+    96000
+  ],
+  "seconds": 44,
+  "block": 256,
+  "criterion": "maximum absolute stereo sample error < 0.001; no time alignment or amplitude fitting",
+  "harness_sha256": "a9451c7dcc788a6c3275b2cf63a6393549642656b0be9f40fefa2a3e15d47449",
+  "cases": [
+    {
+      "case": "long-high-clamp",
+      "rate": 44100,
+      "peak_error": 2.750913708382541e-06,
+      "error_dbfs": -111.21046064993857,
+      "rms_error": 8.126259092185477e-08,
+      "reference_rms": 215.54818380600736,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "long-high-clamp",
+      "rate": 96000,
+      "peak_error": 2.8857283993488636e-06,
+      "error_dbfs": -110.79489092995622,
+      "rms_error": 1.5632375876067245e-07,
+      "reference_rms": 341.9279413340425,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "long-low-clamp",
+      "rate": 44100,
+      "peak_error": 4.773926093548653e-06,
+      "error_dbfs": -106.4224861741699,
+      "rms_error": 2.5400421648812674e-07,
+      "reference_rms": 1036.6302191563545,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "long-low-clamp",
+      "rate": 96000,
+      "peak_error": 1.1188119742655545e-05,
+      "error_dbfs": -99.02485788337835,
+      "rms_error": 6.214748486607917e-07,
+      "reference_rms": 1036.641374279357,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "long-reverse",
+      "rate": 44100,
+      "peak_error": 3.5506768654158805e-06,
+      "error_dbfs": -108.99377699019594,
+      "rms_error": 1.6503340797855725e-07,
+      "reference_rms": 2359.932034654975,
+      "pass_target": true,
+      "identical": false
+    },
+    {
+      "case": "long-reverse",
+      "rate": 96000,
+      "peak_error": 1.599936149432324e-05,
+      "error_dbfs": -95.9179469781631,
+      "rms_error": 6.393803804259263e-07,
+      "reference_rms": 2360.7615065224304,
+      "pass_target": true,
+      "identical": false
+    }
+  ],
+  "seed_instrumentation": "initialization seed only; deterministic per-instance counter identical on both sides",
+  "before": {
+    "commit": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "source_sha256": "1e56218974cbd2680ad5ed6cfa97fad1287949ef8fd34b3b191a90d558e5bb4c"
+  },
+  "after": {
+    "commit": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "source_sha256": "fcd9c27966f0aac58208acf76cd780e5477de1f0d3a0fb7c872c7c1b54f7be3d"
+  },
+  "all_pass": true
+}

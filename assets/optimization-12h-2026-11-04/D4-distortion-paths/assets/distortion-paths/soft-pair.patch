@@ -1,0 +1,99 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index d292678..617cb36 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -31,6 +31,8 @@ struct DistortionState {
+     input: [[f64; 2]; 2],
+     /// 過去2点の原始関数。F2を保持する。
+     integral: [[f64; 2]; 2],
++    /// 直前2入力の第1差商。Softの連続するADAA2計算で再利用する。
++    divided: [f64; 2],
+ }
+ 
+ pub struct Distortion {
+@@ -42,12 +44,14 @@ impl Distortion {
+             state: DistortionState {
+                 input: [[0.0; 2]; 2],
+                 integral: [[0.0; 2]; 2],
++                divided: [0.0; 2],
+             },
+         }
+     }
+     pub fn reset(&mut self) {
+         self.state.input = [[0.0; 2]; 2];
+         self.state.integral = [[0.0; 2]; 2];
++        self.state.divided = [0.0; 2];
+     }
+     /// Wetだけを出力する。DryとMixはホストレートで独立して処理する。
+     #[inline]
+@@ -66,12 +70,48 @@ impl Distortion {
+     // ADAAの大きな計算経路を分離し、Noneの経路にレジスター退避を持ち込まない。
+     #[inline(never)]
+     fn process_adaa_sample<const SOFT: bool>(&mut self, input: [f64; 2], gain: f64) -> [f64; 2] {
++        if SOFT {
++            let x = input.map(|value| value * gain);
++            let delta: [f64; 2] = std::array::from_fn(|ch| x[ch] - self.state.input[0][ch]);
++            let outer: [f64; 2] = std::array::from_fn(|ch| x[ch] - self.state.input[1][ch]);
++            if (0..2).all(|ch| {
++                delta[ch].abs() >= 0.001
++                    && outer[ch].abs() >= 0.001
++                    && x[ch].abs() < 16.0
++                    && self.state.input[0][ch].abs() < 16.0
++            }) {
++                let integral = x.map(|value| soft::eval(value)[0]);
++                let first: [f64; 2] = std::array::from_fn(|ch| {
++                    (integral[ch] - self.state.integral[0][ch]) / delta[ch]
++                });
++                let out = std::array::from_fn(|ch| {
++                    2.0 * (first[ch] - self.state.divided[ch]) / outer[ch]
++                });
++                self.state.divided = first;
++                self.state.input[1] = self.state.input[0];
++                self.state.input[0] = x;
++                self.state.integral[1] = self.state.integral[0];
++                self.state.integral[0] = integral;
++                return out;
++            }
++        }
+         std::array::from_fn(|ch| {
+             let x = input[ch] * gain;
+             let previous = self.state.input[0][ch];
+             let values = if SOFT { soft::eval(x) } else { [0.0; 4] };
+             let integral = values[0];
+-            let out = {
++            let first = if SOFT {
++                if x <= previous {
++                    soft::secant(x, previous, integral, self.state.integral[0][ch])
++                } else {
++                    soft::secant(previous, x, self.state.integral[0][ch], integral)
++                }
++            } else {
++                0.
++            };
++            let out = if SOFT && (x - self.state.input[1][ch]).abs() >= 0.001 {
++                2. * (first - self.state.divided[ch]) / (x - self.state.input[1][ch])
++            } else {
+                 // 第2差商は入力の置換に対称。外側の分母を最大幅にして桁落ちを抑える。
+                 let mut v = [
+                     (x, integral),
+@@ -94,6 +134,7 @@ impl Distortion {
+                     soft::second(a, b, c, ga, gb, gc)
+                 }
+             };
++            self.state.divided[ch] = first;
+             self.state.input[1][ch] = previous;
+             self.state.input[0][ch] = x;
+             self.state.integral[1][ch] = self.state.integral[0][ch];
+diff --git a/src/distortion/soft.rs b/src/distortion/soft.rs
+index 7ae868d..0184f33 100644
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -72,7 +72,7 @@ fn local_second(a: f64, b: f64, c: f64) -> Option<f64> {
+     )
+ }
+ #[inline]
+-fn secant(a: f64, b: f64, ga: f64, gb: f64) -> f64 {
++pub(super) fn secant(a: f64, b: f64, ga: f64, gb: f64) -> f64 {
+     let d = b - a;
+     if a >= 16. {
+         return (a + b) * 0.5 - 16. + TABLE[1024][1];

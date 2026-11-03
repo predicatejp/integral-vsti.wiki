@@ -66,3 +66,13 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [C2: 第2統合候補 — 発音中6.66〜32.05%短縮](Optimization-12h-C2-combined-2026-11-04)
 
 - [R8: Q単独変更の換算省略 — 対象ケース3.07%短縮](Optimization-12h-R8-resonance-2026-11-04)
+
+- [O6: 位相変調ADAAのF2履歴再利用](Optimization-12h-O6-primitive-cache-2026-11-04)
+
+- [O14: 位相変調履歴と保持位相の同時更新](Optimization-12h-O14-pm-phase-update-2026-11-04)
+
+- [Distortion: 左右が同じときのADAA2計算共有](Optimization-12h-D3-distortion-mono-2026-11-04)
+
+- [Distortion: 差商・近接点・定数除算の計算経路比較](Optimization-12h-D4-distortion-paths-2026-11-04)
+
+- [Envelope / Filter：対応のある測定の全統計量](Optimization-12h-Envelope-filter-statistics-2026-11-04)
