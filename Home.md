@@ -103,3 +103,7 @@ Welcome to the sample-vsti wiki!
 - [ADAA各方式の計算負荷：単体とシンセ全体（2026-11-01）](Distortion-ADAA-computational-cost-2026-11-01)
 
 - [実装合理化の調査と小規模比較（2026-11-01）](Implementation-rationalization-audit-2026-11-01)
+
+## 実験記録の保管
+
+- [測定資料・図・聴取用音声の保管庫（2026-11-03）](Experiment-records-2026-11-03)
