@@ -184,3 +184,24 @@ Filter側に出力番号を定数引数とする内部メソッドを置き、Sv
 Filter単体384条件は比較元とビット単位に一致し、最終差分で102単体テスト・clippy・fmtに成功した。候補コミットはf6c2db4。生データは [sse2-constant-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-paired.json) と [sse2-constant-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-error.csv)。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-performance.png|alt=Constant response selection]]
+
+
+## F6：検証済み係数の取り出しを先行（保留）
+
+係数キャッシュの入力と一致した場合は設定検証を省き、音声の有限値だけを毎サンプル検証する案を試した。係数のOptionを先に取り出し、キャッシュ失効時だけHz・Q・レートの検証と係数計算を行う。Filter単体384条件で比較元とビット一致し、ストレス12条件の最大差は1.03×10⁻⁷だった。
+
+責務分離SSE2版との直接10ブロックでは、5ケースの0.40〜1.93%有意短縮に対し、auto-resonanceが1.15%、idle-padが11.11%有意悪化した。全設定が連続変化する場合と無音で不利となるため、この構成は採用候補から外す。後続のステレオSVFで、全履歴0の省略判定と検証の配置を簡潔にまとめる別案を検討する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-performance.png|alt=Cached validation performance]]
+
+生データは [filter-validation-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-paired.json)、[filter-validation-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-error.csv)、[filter-validation-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-stress/audio.json)。
+
+## F7：Qの逆数キャッシュ（棄却）
+
+Cutoffだけが変わる際の1/Qの除算を省くため、計算済み係数にQの逆数8バイトを追加し、同じQなら再利用する案を試した。Filter単体384条件で比較元とビット一致し、ストレス12条件の最大差は1.03×10⁻⁷だった。
+
+責務分離SSE2版との直接10ブロックでは有意短縮はなく、auto-mixのみ0.38%有意悪化した。状態・分岐を増やす効果が認められないため棄却する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-performance.png|alt=Cached reciprocal Q performance]]
+
+生データは [filter-q-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-paired.json)、[filter-q-cache-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-error.csv)、[filter-q-cache-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-stress/audio.json)。
