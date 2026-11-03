@@ -88,3 +88,12 @@ E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、s
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/worst-error.png|alt=F2 worst error]]
 
 生データは [rational-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/rational-filter-error.csv)、[f32-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-filter-error.csv)、[recurrence-rational-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-audio/audio.json)、[recurrence-rational-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/audio.json)、[f32-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/audio.json)。候補パッチと単体比較コードを [envelope-reproduction.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz) へ同梱した。
+
+
+## 全ケースの統計量
+
+[全95ケースの平均・標準偏差・対応差・t検定](Optimization-12h-Envelope-filter-statistics-2026-11-04)
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-candidates.png|alt=Filter候補のケース別時間比]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-candidate.png|alt=Cutoff漸化式候補のケース別時間比]]

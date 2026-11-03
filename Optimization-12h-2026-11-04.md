@@ -46,3 +46,11 @@
 - [R4: Clipper Noneの早期return](Optimization-12h-R4-bypass-2026-11-04) — 2ケースで約0.45%短縮、採用保留。
 
 - [D2: 差商キャッシュとSoft表範囲の削減](Optimization-12h-D2-distortion-cache-2026-11-04) — 差商再利用には速度回帰、表容量半減は速度差を検出せず。
+
+- [R5-queues: VST3の変更キューを一度だけ列挙する](Optimization-12h-R5-queues-2026-11-04)
+
+- [R6-conversions: DistortionのMix変更でGainを再換算しない](Optimization-12h-R6-conversions-2026-11-04)
+
+- [R7-block: Voiceごとに短いサンプル系列を処理する](Optimization-12h-R7-block-2026-11-04)
+
+- [C1-combined: 第1統合候補：不要な発音処理とテーブル参照の整理](Optimization-12h-C1-combined-2026-11-04)

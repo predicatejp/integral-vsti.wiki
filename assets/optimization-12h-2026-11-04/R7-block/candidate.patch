@@ -1,0 +1,152 @@
+diff --git a/src/plugin.rs b/src/plugin.rs
+index a6bda3f..2410a87 100644
+--- a/src/plugin.rs
++++ b/src/plugin.rs
+@@ -1020,8 +1020,13 @@ fn generate_output_samples(
+             nonzero |= write(offset as usize, synth.generate_sample());
+         }
+     } else {
+-        for offset in range {
+-            nonzero |= write(offset as usize, synth.generate_sample());
++        let mut samples = [[0.0; 2]; 32];
++        for start in (range.start..range.end).step_by(samples.len()) {
++            let count = (range.end - start).min(samples.len() as i32) as usize;
++            synth.generate_samples(&mut samples[..count]);
++            for (offset, &sample) in samples[..count].iter().enumerate() {
++                nonzero |= write(start as usize + offset, sample);
++            }
+         }
+     }
+     nonzero
+diff --git a/src/synth.rs b/src/synth.rs
+index dac189e..0386b1c 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -281,6 +281,67 @@ impl Synthesizer {
+         std::array::from_fn(|ch| dry[ch] * (1.0 - mix) + wet[ch] * mix * gain)
+     }
+ 
++    /// パラメーターとノートが一定の区間を、Voiceごとのサンプル系列で加算する。
++    pub fn generate_samples(&mut self, output: &mut [[f64; 2]]) {
++        if output.is_empty() {
++            return;
++        }
++        if self.state.transition != 0 || self.state.processing != self.state.requested_processing {
++            for out in output {
++                *out = self.generate_sample();
++            }
++            return;
++        }
++        self.state.started = true;
++        let clipper = self.state.processing;
++        let gain = self.state.master_gain;
++        output.fill([0.0; 2]);
++        if clipper == ClipperType::None {
++            for voice in &mut self.state.voices[..self.state.polyphony] {
++                for out in output.iter_mut() {
++                    let value = voice.generate_sample(
++                        self.state.sample_rate,
++                        &self.state.panning_gains,
++                        &self.state.mono_gains,
++                    );
++                    out[0] += value[0];
++                    out[1] += value[1];
++                }
++            }
++            for out in output {
++                let current = out.map(|v| v * gain);
++                *out = std::mem::replace(&mut self.state.previous_dry, current);
++            }
++        } else {
++            for chunk in output.chunks_mut(32) {
++                let mut dry = [[0.0; 2]; 32];
++                let mut distortion = self.state.distortion;
++                distortion.clipper = clipper;
++                for voice in &mut self.state.voices[..self.state.polyphony] {
++                    for (out, dry) in chunk.iter_mut().zip(&mut dry) {
++                        let (input, wet) = voice.generate_distorted_sample(
++                            self.state.sample_rate,
++                            &self.state.panning_gains,
++                            &self.state.mono_gains,
++                            &distortion,
++                        );
++                        for ch in 0..2 {
++                            dry[ch] += input[ch];
++                            out[ch] += wet[ch];
++                        }
++                    }
++                }
++                for (out, dry) in chunk.iter_mut().zip(dry) {
++                    let dry =
++                        std::mem::replace(&mut self.state.previous_dry, dry.map(|v| v * gain));
++                    *out = std::array::from_fn(|ch| {
++                        dry[ch] * (1.0 - distortion.mix) + (out[ch] * gain) * distortion.mix
++                    });
++                }
++            }
++        }
++    }
++
+     /// フィルタまでのVoice出力を加算しMasterを適用する。
+     fn mix_sample(&mut self) -> [f64; 2] {
+         let mut sum = [0.0; 2];
+@@ -316,6 +377,59 @@ mod tests {
+         Note { id, channel, pitch }
+     }
+ 
++    #[test]
++    fn block_outputs_match_single_samples_through_parameter_and_note_changes() {
++        for rate in [44100.0, 48000.0, 96000.0] {
++            let mut scalar = Synthesizer::new();
++            let mut series = Synthesizer::new();
++            scalar.set_sample_rate(rate);
++            series.set_sample_rate(rate);
++            let mut values = parameters::defaults();
++            values[12] = parameters::to_normalized(12, 1.0);
++            let mut output = [[0.0; 2]; 257];
++            for block in 0..180 {
++                let count = [1, 3, 31, 32, 33, 257][block % 6];
++                if block % 3 == 0 {
++                    for (index, value) in [
++                        (0, (block % 4) as f64),
++                        (6, (1 + block % 7) as f64),
++                        (7, 25.0),
++                        (8, (1 + block % 32) as f64),
++                        (9, (block % 7) as f64),
++                        (10, (block % 13) as f64 * 1000.0 - 2400.0),
++                        (11, 10.0),
++                        (31, ((block / 3) % 3) as f64),
++                        (32, (block % 49) as f64),
++                        (33, (block % 101) as f64),
++                    ] {
++                        values[index] = parameters::to_normalized(index, value);
++                    }
++                    scalar.set_parameters(values);
++                    series.set_parameters(values);
++                }
++                if block % 4 == 0 {
++                    let note = note(block as i32, 0, 36 + (block % 60) as i16);
++                    scalar.note_on(note, 0.0, 0.8);
++                    series.note_on(note, 0.0, 0.8);
++                }
++                if block % 4 == 2 {
++                    let note = note((block - 2) as i32, 0, 36 + ((block - 2) % 60) as i16);
++                    scalar.note_off(note);
++                    series.note_off(note);
++                }
++                if block == 90 {
++                    scalar.stop();
++                    series.stop();
++                }
++                series.generate_samples(&mut output[..count]);
++                for actual in &output[..count] {
++                    assert_eq!(*actual, scalar.generate_sample());
++                }
++                assert_eq!(series.active_voice_count(), scalar.active_voice_count());
++            }
++        }
++    }
++
+     #[test]
+     fn voice_count_tracks_allocation_release_limits_and_stop() {
+         let mut synth = unfiltered();

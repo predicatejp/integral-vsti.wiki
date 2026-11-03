@@ -1,0 +1,21 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index dac189e..ac1ffb2 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -169,11 +169,13 @@ impl Synthesizer {
+                 );
+             }
+         }
+-        if values[31..34] != previous[31..34] {
+-            let distortion = parameters::distortion(&values);
+-            self.state.distortion = distortion;
++        if values[32] != previous[32] {
++            self.state.distortion.gain = 10.0_f64.powf(parameters::to_plain(32, values[32]) / 20.0);
+         }
++        self.state.distortion.mix = values[33];
+         if values[31] != previous[31] {
++            self.state.distortion.clipper =
++                parameters::CLIPPER_TYPES[parameters::to_plain(31, values[31]) as usize];
+             self.state.requested_processing = self.state.distortion.clipper;
+             if !self.state.started {
+                 self.state.processing = self.state.requested_processing;
