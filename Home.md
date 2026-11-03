@@ -53,6 +53,8 @@ Welcome to the sample-vsti wiki!
 
 ## 波形・音質の検証
 
+- [位相変調のエイリアス抑制：手法調査（2026-11-03）](Phase-modulation-antialiasing-2026-11-03)
+
 - [基本周期波の帯域制限・スペクトル・性能比較（2026-11-02）](Bandlimited-oscillators-2026-11-02)
 - [帯域ID参照表・整数キャストの速度比較](Band-ID-lookup-2026-11-02)
 - [ピーク正規化の削除と処理時間](Peak-normalization-removal-2026-11-02)
