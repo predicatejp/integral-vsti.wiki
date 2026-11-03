@@ -1,0 +1,41 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index 66ee3fb..b3ede28 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -197,11 +197,16 @@ impl Voice {
+         detune: f64,
+         phase_mode: PhaseMode,
+     ) {
++        let previous = self.state.oscillator_inputs[0];
+         self.state.oscillator_inputs[0].waveform = waveform;
+         self.state.envelope_parameters = envelope;
+         self.state.oscillator_inputs[0].unison_voices = unison;
+         self.state.oscillator_inputs[0].detune_cents = detune;
+-        self.refresh_volume(0);
++        if waveform != previous.waveform
++            || self.state.oscillator_inputs[0].rendered_voices() != previous.rendered_voices()
++        {
++            self.refresh_volume(0);
++        }
+         for input in &mut self.state.oscillator_inputs {
+             input.phase_mode = phase_mode;
+         }
+@@ -209,13 +214,17 @@ impl Voice {
+ 
+     /// 設定変更時だけ親が換算したTune倍率・音量を配送する。
+     pub fn set_oscillator(&mut self, index: usize, waveform: Waveform, tune_ratio: f64, gain: f64) {
++        let volume_changed = self.state.oscillator_volumes[index] != gain
++            || self.state.oscillator_inputs[index].waveform != waveform;
+         self.state.oscillator_volumes[index] = gain;
+         self.state.tune_ratios[index] = tune_ratio;
+         let base_hz = self.state.oscillator_inputs[0].frequency_hz;
+         let input = &mut self.state.oscillator_inputs[index];
+         input.waveform = waveform;
+         input.frequency_hz = (base_hz * tune_ratio).min(f64::MAX);
+-        self.refresh_volume(index);
++        if volume_changed {
++            self.refresh_volume(index);
++        }
+     }
+ 
+     fn refresh_volume(&mut self, index: usize) {

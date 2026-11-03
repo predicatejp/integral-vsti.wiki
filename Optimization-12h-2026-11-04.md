@@ -76,3 +76,11 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [Distortion: 差商・近接点・定数除算の計算経路比較](Optimization-12h-D4-distortion-paths-2026-11-04)
 
 - [Envelope / Filter：対応のある測定の全統計量](Optimization-12h-Envelope-filter-statistics-2026-11-04)
+
+- [R9-volume-refresh: 音量補正の再計算を変更時だけに限定する](Optimization-12h-R9-volume-refresh-2026-11-04)
+
+- [R12-enabled-settings: 設定変更の配送先を有効なPolyphonyへ絞る](Optimization-12h-R12-enabled-settings-2026-11-04)
+
+- [R13-active-cursors: 実際に変化しているVST3カーソルだけを更新する](Optimization-12h-R13-active-cursors-2026-11-04)
+
+- [R14-batched-muted: 消音中の補助発振器の更新を系列へまとめる](Optimization-12h-R14-batched-muted-2026-11-04)

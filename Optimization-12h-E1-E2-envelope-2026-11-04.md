@@ -173,3 +173,14 @@ E2で段内の数値計算を加算にした後も、各サンプルで5パラ�
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-performance.png|alt=Envelope configuration performance]]
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-stress/absolute-error.png|alt=Envelope configuration precision]]
+
+
+## F3：出力選択を定数化する
+
+Filter側に出力番号を定数引数とする内部メソッドを置き、Svfが返した3出力から選ぶ位置をコンパイル時に決定する。Svfの責務を保ったまま、使用しない出力の格納と1段目から2段目への中間値の再読込みを除く。追加は15行、削除1行。Voice生成関数の機械語は12,322→12,912バイトとなり、出力ごとの処理を展開することでデータの往復を減らす。
+
+責務分離SSE2版からの直接10ブロック比較では14ケースで1.52〜5.79%有意短縮、有意悪化はなかった。saw-bass 4.93%、square-lead 5.42%、saw-chords 5.68%、slow-pad 4.56%、soft-bass 3.62%、hard-lead 5.79%、auto-resonance 5.62%、auto-drive 4.12%、auto-pan 5.06%、auto-volume 4.59%、auto-width 5.48%短縮。5ケースは差未検出だった。
+
+Filter単体384条件は比較元とビット単位に一致し、最終差分で102単体テスト・clippy・fmtに成功した。候補コミットはf6c2db4。生データは [sse2-constant-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-paired.json) と [sse2-constant-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-error.csv)。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-performance.png|alt=Constant response selection]]
