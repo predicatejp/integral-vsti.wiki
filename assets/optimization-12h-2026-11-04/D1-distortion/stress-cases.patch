@@ -1,0 +1,145 @@
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -146,136 +146,12 @@
+ }
+ 
+ fn cases() -> Vec<Case> {
+-    let mut cases = vec![
+-        Case {
+-            name: "sine-mono",
+-            phrase: Phrase::Mono,
+-            settings: &[],
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "saw-bass",
+-            phrase: Phrase::Bass,
+-            settings: BASS,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "triangle-pluck",
+-            phrase: Phrase::Arpeggio,
+-            settings: &[
+-                (0, 1.),
+-                (1, 2.),
+-                (3, 250.),
+-                (4, 0.),
+-                (5, 180.),
+-                (8, 4.),
+-                (9, 1.),
+-            ],
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "square-lead",
+-            phrase: Phrase::Mono,
+-            settings: LEAD,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "saw-chords",
+-            phrase: Phrase::Chord,
+-            settings: CHORD,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "slow-pad",
+-            phrase: Phrase::Chord,
+-            settings: PAD,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "three-osc-keys",
+-            phrase: Phrase::Chord,
+-            settings: &[
+-                (0, 3.),
+-                (5, 400.),
+-                (8, 8.),
+-                (9, 1.),
+-                (22, -6.),
+-                (23, 1.),
+-                (24, -1200.),
+-                (25, -12.),
+-                (28, -18.),
+-            ],
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "phase-mod-bell",
+-            phrase: Phrase::Arpeggio,
+-            settings: BELL,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "soft-bass",
+-            phrase: Phrase::Bass,
+-            settings: BASS,
+-            extra: &[(31, 1.), (32, 9.), (33, 40.)],
+-            automation: None,
+-        },
+-        Case {
+-            name: "hard-lead",
+-            phrase: Phrase::Mono,
+-            settings: LEAD,
+-            extra: &[(31, 2.), (32, 6.), (33, 25.)],
+-            automation: None,
+-        },
+-        Case {
+-            name: "idle-pad",
+-            phrase: Phrase::Idle,
+-            settings: PAD,
+-            extra: &[],
+-            automation: None,
+-        },
+-    ];
+-    for (name, index, low, high, seconds) in [
+-        ("auto-cutoff", 10, 1200., 4800., 4.),
+-        ("auto-resonance", 11, 0.7, 2.5, 4.),
+-        ("auto-drive", 32, 3., 15., 4.),
+-        ("auto-mix", 33, 10., 50., 4.),
+-        ("auto-pan", 21, -40., 40., 4.),
+-        ("auto-volume", 13, -12., 0., 4.),
+-        ("auto-width", 20, 20., 80., 4.),
+-        ("auto-phase-mod", 29, 10., 40., 4.),
+-    ] {
+-        let distortion = index == 32 || index == 33;
+-        cases.push(Case {
+-            name,
+-            phrase: if index == 29 {
+-                Phrase::Arpeggio
+-            } else {
+-                Phrase::Chord
+-            },
+-            settings: if index == 29 { BELL } else { CHORD },
+-            extra: if distortion {
+-                &[(31, 1.), (32, 9.), (33, 40.)]
+-            } else {
+-                &[]
+-            },
+-            automation: Some(Automation {
+-                index,
+-                low,
+-                high,
+-                period_seconds: seconds,
+-            }),
+-        });
+-    }
+-    cases
++    vec![
++        Case { name:"hard-high-drive", phrase:Phrase::Mono, settings:LEAD, extra:&[(31,2.),(32,24.),(33,100.)], automation:None },
++        Case { name:"hard-high-pitch", phrase:Phrase::Arpeggio, settings:BELL, extra:&[(0,3.),(29,0.),(30,0.),(31,2.),(32,24.),(33,100.)], automation:None },
++        Case { name:"hard-chords", phrase:Phrase::Chord, settings:CHORD, extra:&[(31,2.),(32,12.),(33,100.),(8,32.),(13,12.)], automation:None },
++        Case { name:"soft-chords", phrase:Phrase::Chord, settings:CHORD, extra:&[(31,1.),(32,12.),(33,100.),(8,32.),(13,12.)], automation:None },
++    ]
+ }
+ 
+ struct Event {

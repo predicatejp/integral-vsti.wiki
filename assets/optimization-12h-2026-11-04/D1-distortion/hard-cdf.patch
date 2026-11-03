@@ -1,0 +1,66 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index d292678..07a26d6 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -103,42 +103,28 @@ impl Distortion {
+     }
+ }
+ 
+-// 区分的な一次クリップ関数を三角形重みで厳密積分する。
++// 三角形分布の生存関数を[-1,1]で積分する。大きい入力同士の差引きを避ける。
+ fn hard_second(a: f64, b: f64, c: f64) -> f64 {
+-    if a >= 1. {
+-        return 1.;
++    if a >= 1. { return 1.; }
++    if c <= -1. { return -1.; }
++    if a >= -1. && c <= 1. { return (a + b + c) / 3.; }
++    let lo = a.max(-1.);
++    let hi = c.min(1.);
++    let mid = b.clamp(lo, hi);
++    let mut out = lo;
++    if mid > lo {
++        let span = b - a;
++        let x = (lo - a) / span;
++        let y = (mid - a) / span;
++        out += (mid - lo) * (1. - (x*x + x*y + y*y) * (span / (c-a)) / 3.);
+     }
+-    if c <= -1. {
+-        return -1.;
++    if hi > mid {
++        let span = c - b;
++        let x = (c - mid) / span;
++        let y = (c - hi) / span;
++        out += (hi - mid) * (x*x + x*y + y*y) * (span / (c-a)) / 3.;
+     }
+-    if a >= -1. && c <= 1. {
+-        return (a + b + c) / 3.;
+-    }
+-    let span = c - a;
+-    let integrate = |lo: f64, hi: f64, rising: bool| {
+-        if hi == lo {
+-            return 0.;
+-        }
+-        let mut sum = 0.;
+-        let mut l = lo;
+-        for r in [(-1.0_f64).clamp(lo, hi), 1.0_f64.clamp(lo, hi), hi] {
+-            let d = r - l;
+-            if d > 0. {
+-                let mid = l + d * 0.5;
+-                let val = mid.clamp(-1., 1.);
+-                let slope = if l >= -1. && r <= 1. { 1. } else { 0. };
+-                let (weight, ws) = if rising {
+-                    (((l - lo) + d * 0.5) / (hi - lo), 1. / (hi - lo))
+-                } else {
+-                    (((hi - r) + d * 0.5) / (hi - lo), -1. / (hi - lo))
+-                };
+-                sum += d * (val * weight + slope * ws * d * d / 12.);
+-            }
+-            l = r;
+-        }
+-        sum
+-    };
+-    2. * (integrate(a, b, true) + integrate(b, c, false)) / span
++    out
+ }
+ 
+ #[cfg(test)]

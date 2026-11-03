@@ -1,0 +1,59 @@
+diff --git a/src/distortion/soft.rs b/src/distortion/soft.rs
+index 7ae868d..a07b66f 100644
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -54,24 +54,6 @@ pub(super) fn eval(x: f64) -> [f64; 4] {
+     ]
+ }
+ #[inline]
+-fn local_second(a: f64, b: f64, c: f64) -> Option<f64> {
+-    if a < 0. || c >= 16. {
+-        return None;
+-    }
+-    let i = (a / H) as u32;
+-    if i != (c / H) as u32 {
+-        return None;
+-    }
+-    let x = a / H - f64::from(i);
+-    let y = b / H - f64::from(i);
+-    let z = c / H - f64::from(i);
+-    let [_, _, p2, p3, p4] = coefficients(i as usize);
+-    Some(
+-        2. / (H * H)
+-            * (p2 + p3 * (x + y + z) + p4 * (x * x + y * y + z * z + x * y + x * z + y * z)),
+-    )
+-}
+-#[inline]
+ fn secant(a: f64, b: f64, ga: f64, gb: f64) -> f64 {
+     let d = b - a;
+     if a >= 16. {
+@@ -104,24 +86,12 @@ pub(super) fn second(
+     if a >= 16. {
+         return sign;
+     }
+-    if let Some(y) = local_second(a, b, c) {
+-        return sign * y;
+-    }
+     let span = c - a;
+-    if span < 0.001 {
+-        // 区間境界をまたぐ近接3点は5次精度の三角形求積。重みの合計は1。
+-        let mut y = 0.225 * eval((a + b + c) / 3.)[2];
+-        for (t, w) in [
+-            (0.059715871789770, 0.132394152788506),
+-            (0.797426985353087, 0.125939180544827),
+-        ] {
+-            let s = (1. - t) * 0.5;
+-            y += w
+-                * (eval(t * a + s * (b + c))[2]
+-                    + eval(t * b + s * (a + c))[2]
+-                    + eval(t * c + s * (a + b))[2]);
+-        }
+-        return sign * y;
++    if span < 0.05 {
++        let mean = (a + b + c) / 3.;
++        let [_, _, value, derivative] = eval(mean);
++        let variance = ((a - b) * (a - b) + (a - c) * (a - c) + (b - c) * (b - c)) / 36.;
++        return sign * value * (1. - derivative * variance);
+     }
+     sign * 2. * (secant(b, c, gb, gc) - secant(a, b, ga, gb)) / span
+ }
