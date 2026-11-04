@@ -1,0 +1,47 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 5a5052c..2d8ddff 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -241,6 +241,8 @@ fn valid_input(sample: f64, parameters: &FilterParameters, sample_rate: f64) ->
+ pub struct FilterState {
+     /// [左右][段]のSVF。左右の履歴を独立させ、未使用の段は消去する。
+     stages: [[Svf; 2]; 2],
++    /// 直前に処理した有効段数。初期化・reset後は0。
++    active_stages: u8,
+ }
+ 
+ /// Filterの処理を担当し、専用のStateを所有するコンポーネント。
+@@ -255,6 +257,7 @@ impl Filter {
+         Self {
+             state: FilterState {
+                 stages: std::array::from_fn(|_| [Svf::default(), Svf::default()]),
++                active_stages: 0,
+             },
+         }
+     }
+@@ -264,6 +267,7 @@ impl Filter {
+         for stage in self.state.stages.iter_mut().flatten() {
+             stage.state.integrators = [0.0; 2];
+         }
++        self.state.active_stages = 0;
+     }
+ 
+     #[inline(always)]
+@@ -289,11 +293,13 @@ impl Filter {
+         let kind = filter_type as usize - 1;
+         let count = 1 + (kind & 1);
+         let output_index = kind / 2;
+-        let keep_second = 0_u64.wrapping_sub((count - 1) as u64);
+-        for channel in &mut self.state.stages {
+-            for value in &mut channel[1].state.integrators {
+-                *value = f64::from_bits(value.to_bits() & keep_second);
++        if count != usize::from(self.state.active_stages) {
++            if count == 1 {
++                for channel in &mut self.state.stages {
++                    channel[1].state.integrators = [0.0; 2];
++                }
+             }
++            self.state.active_stages = count as u8;
+         }
+         if samples == [0.0; 2]
+             && self.state.stages.iter().all(|channel| {

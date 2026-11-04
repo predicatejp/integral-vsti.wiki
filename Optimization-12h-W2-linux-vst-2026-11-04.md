@@ -6,7 +6,7 @@ DSP単独ではなく、実際の共有ライブラリをVST3 process経由で�
 
 ## 判断
 
-全19ケースで有意に短縮した。固定音色10ケースは39.41〜62.07%、連続操作8ケースは23.25〜39.51%、未発音は98.40%短縮した。Sine・Triangle・Mod・Soft・Hardで半減目標を超えた。全ケースの出力fingerprintは一致した。これは途中候補の結果であり、最終候補のWindows/Linux両経路で改めて測定する。
+全19ケースで有意に短縮した。固定音色10ケースは39.41〜62.07%、連続操作8ケースは23.25〜39.51%、未発音は98.40%短縮した。Sine・Triangle・Mod・Soft・Hardで半減目標を超えた。18ケースの出力fingerprintは一致し、Hardだけ相違した。実VST3の57音声条件を全サンプル比較した最大絶対差は5.55112e−17（Hard）、f32出力の差は0だった。これは途中候補の結果であり、最終候補のWindows/Linux両経路で改めて測定する。
 
 全実装・ケースをブロック内で無作為に実行し、各実行は最低10 msかつシナリオ1周のburn-in、ブロック間は5秒。48 kHz・4秒分生成、準備2秒分。Intel Core i9-14900K CPU 0、Rust 1.99.1、標準設定はopt-level=3・codegen-units=16（コンパイラ比較の変更は上記とmetadataへ記載）。対応差の両側t検定、比較ごとの全ケースへHolm補正α=0.05。差未検出は同等性の証明ではない。
 
@@ -38,10 +38,17 @@ DSP単独ではなく、実際の共有ライブラリをVST3 process経由で�
 | auto-width | 20 | 441.462 ± 1.849 | 279.276 ± 1.786 | -162.186 ± 2.697 | -163.448 … -160.924 | -269 (19) | 1.736e-35 | 1.389e-34 | True |
 | auto-phase-mod | 20 | 246.638 ± 1.367 | 166.400 ± 2.004 | -80.238 ± 1.526 | -80.952 … -79.524 | -235.1 (19) | 2.231e-34 | 1.339e-33 | True |
 
+## 波形比較 audio
+
+57条件、最大絶対誤差5.55111512e-17。時間・振幅の合わせ込みなし。
+
+[[assets/optimization-12h-2026-11-04/W2-linux-vst/audio/absolute-error.png|alt=最大絶対誤差]]
+
 ## 生データ・再現資料
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
 - [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W2-linux-vst/after.patch)
+- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W2-linux-vst/audio/audio.json)
 - [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W2-linux-vst/before.patch)
 - [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W2-linux-vst/paired.json)

@@ -585,3 +585,39 @@ production正味35行増、回帰テスト36行追加、State・unsafe・依存�
 Linux x86_64の単独Voiceプローブでは、generate_sampleの静的命令数2054→2039、分岐179→174、通常系列は1832→1819、PM系列は1997→1990となった。しかしba2b8f2との23ケース・10ブロック（seed=61075）では有意短縮0、auto-cutoff +1.32%、auto-pan +0.82%、auto-volume +1.10%の3条件が有意悪化し、20条件は差未検出だった。命令数減少を性能向上と同一視せず、この候補は採用しない。測定結果に合わせた変更・再選別は行わない。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-finite-performance.png|alt=F14 finite-frequency entry performance]]
+
+
+## E10：PM系列のEnvelope処理をコンポーネント内へ集約
+
+課題はPM系列内でAmpとCutoffのupdate_sampleを各サンプルごとに呼ぶ費用。4830985ではEnvelope.generate_samplesを設け、値生成後・状態更新前のactiveを数えて返す。既存の更新式を共有する内部メソッドを系列内へ展開し、Envelopeを区間だけローカル保持する。VoiceはAmpとCutoffそれぞれの系列を生成してから発振器へ進む。production正味21行増、境界回帰テスト49行追加、State・unsafe・依存の追加0。
+
+111単体テスト・clippy成功。4レート×4シナリオ、320000区間・116095120サンプルで、単発処理との値to_bits・active数・全19word状態が一致した。0/奇数長、release完了、10秒の各段階、非整数レート、0ms・極小Decay、不正入力からの復帰、設定変更後のpending処理を含む。音源の1431552サンプル・49152区間のscalar/series出力to_bitsとFilter全状態も一致し、系列69音声条件は両精度で数値として全サンプル一致した。
+
+アセンブリでは通常更新の呼出しをサンプルごとから区間ごとへ移せたが、ローカル状態は一部stackに残り、区間前後で136バイトずつコピーする。ba2b8f2との23ケース・10ブロック（seed=61076）では有意短縮0、sine-mono +10.01%、phase-mod-bell +2.47%の2条件が有意悪化し、21条件は差未検出だった。この構成は採用しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-series-performance.png|alt=E10 envelope series performance]]
+
+scalar update_sampleへ加えたinline(never)がインライン選択を変えた可能性も調べた。実際の測定バイナリでは通常Voiceの生成命令数とupdate_sampleの呼出し数は変化していない。さらに、この属性1行だけを除いたc5d144fを同じflags・harnessでビルドすると、4830985と.text全372992バイトが一致した（SHA256: 86ab7ef8f06a72ba1747cb3b8993f0a59fa259bcb406f9a2ea34fb57e70696a5）。この対照は実行コードが同じなので追加の時間測定を行わず、悪化をインライン有無によるものと断定しない。根拠はenvelope-series-measured-assembly.jsonとenvelope-series-default-inline-text.jsonに保存した。
+
+## 条件付きcastの追加調査：明示ゼロ化
+
+以前の符号付き高速castの悪化要因として、cvtsi2sdの出力レジスタに残る依存を検討した。SSE2 intrinsicでゼロ初期値を渡しても、LLVMは上位laneが使われないためゼロ化を除去する。xorpsとcvtsi2sdを明示するinline assemblyなら、Linux/Windows x86_64の両方でゼロ化が保持された。通常範囲は符号付き変換、u64上半分はsticky bitを残す縮小変換と2倍を用い、10524288値で標準castとto_bits一致した。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-cast-zero-instructions.png|alt=Conditional cast instruction sequences]]
+
+図は通常のi64範囲で実行する静的命令数であり、速度差ではない。元の条件付きRust版の実測結果は棄却のまま保持する。このASM案は数値・命令列の調査結果として保持する。
+
+
+## R29再評価：Voice 0のAHDSR実値を再利用
+
+課題は、DetuneやSustainだけの変更でも同じAHDSRグループの時間値をすべてpow換算し直すこと。0faf609を比較元に、常に有効なVoice 0が保持する既存のAmp/Cutoff設定を借り、変更されたフィールドだけ実単位へ換算する。両グループが不変なら借用・コピーも省く。既存の所有関係を維持し、SynthesizerStateのサイズは変わらない。
+
+初期設定の丸めには注意が必要だった。VoiceはAttackを実値10.0で初期化するが、この環境の既存の正規化値からの換算結果は10.000000000000005（3 ULP差）になる。借りた設定がDEFAULT_ENVELOPEと等しいときは、従来どおりグループ全体を既存の変換関数へ通す。これによって最初の配送の丸めを保ち、通常は次回以降に差分換算へ進む。新しいフラグやStateは追加しない。
+
+0e90ec2はproduction正味48行増、回帰テスト28行追加、追加State・unsafe・依存0。111単体テスト・clippyに成功した。既定値／Sineの復帰、端点、変更なし、Polyphony縮小・拡大を混ぜた10万回の更新で、全32Voice×10フィールドが常に全換算する対照とto_bits一致した。正規化値−0も含めた別走査では877545回のフィールド比較で±0の符号差があったが、数値の差は0だった。数値として同じ正負0は変更判定で同一視されるためであり、先のビット一致試験の条件と区別する。
+
+系列69音声条件、block127のstress12条件、既定AHDSRのまま32同位相Voice・3OscとMaster各+12 dB・LP2 Q10・基音一致Cutoffの15条件は、float64/float32とも数値・bitsが一致した。共振条件の基準ピーク最大値は107191.944だった。音声比較では±0の相違も0だった。
+
+23ケース・10ブロック（seed=61077）の追加効果は、auto-phase-mod −1.01%、extra-auto-detune −2.91%、extra-auto-amp-sustain −3.46%が有意短縮し、有意悪化0、20条件は差未検出だった。saw-bassの平均+3.19%はばらつきが大きく差未検出であり、値を削除せず全統計表へ保存した。この候補を次の統合比較へ渡す。以前の異なる基点のR29結果とは独立に記録する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reuse-latest-performance.png|alt=R29 reuse of converted envelope parameters]]

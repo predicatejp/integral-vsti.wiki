@@ -17,7 +17,7 @@
 
 CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/8/10等へ分離する。CPU governorはpowersaveのまま測定する。統合候補の正式な再測定では他の重い処理を止め、事前に固定したブロック数を完走する。
 
-## 現在の検証状況（11月4日13:15 JST）
+## 現在の検証状況（11月4日13:07 JST）
 
 - 統合候補C12は固定基準との23ケース・20ブロック比較で、固定音色を39.17〜61.82%、連続操作を20.58〜37.69%短縮した。実VST3のLinux SAMPLE64経路でも、固定音色39.41〜62.07%、連続操作23.25〜39.51%短縮した。
 - 発振器ごとの準備済みビットを追加した0faf609は、C12以降の候補に対して連続操作を2.29〜9.23%さらに短縮した（20ブロック）。独立した約302万sampleの強制再計算との比較でも出力のbit差は0だった。
@@ -186,3 +186,15 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [R53-prepared-mask: 発振器ごとの再準備を20ブロックで再確認する](Optimization-12h-R53-prepared-mask-2026-11-04)
 
 - [W2-linux-vst: 実際のLinux VST3呼出しで統合版を比較する](Optimization-12h-W2-linux-vst-2026-11-04)
+
+- [R54-thinlto: 系列化後のThin LTOを再評価する](Optimization-12h-R54-thinlto-2026-11-04)
+
+- [O32: PM系列処理の重複した入力更新を除く](Optimization-12h-O32-pipeline-minimal-review-2026-11-04)
+
+- [L2: 系列生成を含む30分の連続演奏](Optimization-12h-L2-long-series-2026-11-04)
+
+- [O33: 最新統合版でフィルタの段数だけをキャッシュする](Optimization-12h-O33-filter-stage-count-cache-2026-11-04)
+
+- [Clipper切り替え先の重複状態を削除](Optimization-12h-D15-requested-state-2026-11-04)
+
+- [R55-envelope-reuse: 変わらないEnvelope実単位の再利用を20ブロックで確認する](Optimization-12h-R55-envelope-reuse-2026-11-04)

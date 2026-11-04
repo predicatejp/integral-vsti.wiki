@@ -18,7 +18,7 @@ rustc --edition=2024 -A warnings -C opt-level=3 -C panic=abort -C codegen-units=
 python tools/bench_plugin.py --before baseline.so --after candidate.so --binary harness/standard --harness harness/benchmarks/standard.rs --sample-precision 64 --output vst.json --blocks 20 --seed 12345
 ```
 
-先頭変更点はplugin-startpoint.rs、複数キュー・同時点・Programの精度試験はplugin-multiqueue.rsを使う。Windows用はplugin-windows64.rs／plugin-windows32.rsをWindows MSVC targetでビルドする。DLL本体はリポジトリのbuild-vst3.pyで生成する。Wineによる比較の環境・呼出し方法はW1のページへ記録した。
+先頭変更点はplugin-startpoint.rs、複数キュー・同時点・Programの精度試験はplugin-multiqueue.rsを使う。Windows用はplugin-windows64.rs／plugin-windows32.rsをWindows MSVC targetでビルドする。DLL本体はリポジトリのbuild-vst3.pyで生成する。Wineによる比較はbench_plugin_windows.py、音声比較はaudio_compare_windows.pyを用いる。Wine・prefix・MSVC SDK・LLVMの場所は引数または環境変数で指定する。詳細は同梱windows-README.mdと各--helpを参照する。
 
 `python tools/final_sensitivity.py result.json sensitivity.json` は、対応差の符号入替による補助検定を行う。主判定の対応t検定を置き換えず、差の正規性に対する感度を確認する。
 
