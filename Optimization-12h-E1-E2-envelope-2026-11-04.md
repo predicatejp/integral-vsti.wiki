@@ -308,6 +308,38 @@ Rustで1,000,001点を走査した相対誤差の最大値は、逆数乗算4.44
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-ratio-error.png|alt=E5 ratio precision]]
 
-急速パラメーター変化を含む12条件では、10次多項式がfloat64最大1.08×10⁻⁷・float32 0.000122、Hermite表が4.15×10⁻⁷・0.000244で目標内だった。一方、前節と同じ32 Voiceの巨大共振条件では、多項式のfloat64最大1.45×10⁻⁵、表は3.76×10⁻⁵だが、float32はいずれも最大0.0078125となった。float32出力の0.001以上の差は12条件合計で多項式2326サンプル、表6158サンプルだった。出力振幅によってはごく小さい近似誤差でもfloat32丸めの1 ULPが絶対差目標を超えるため、通常設定の精度と分けて扱う。
+急速パラメーター変化を含む12条件では、10次多項式がfloat64最大1.08×10⁻⁷・float32 0.000122、Hermite表が4.15×10⁻⁷・0.000244で目標内だった。一方、前節と同じ32 Voiceの巨大共振条件では、多項式のfloat64最大1.45×10⁻⁵、表は3.77×10⁻⁵だが、float32はいずれも最大0.0078125となった。float32出力の0.001以上の差は12条件合計で多項式2326サンプル、表6160サンプルだった。出力振幅によってはごく小さい近似誤差でもfloat32丸めの1 ULPが絶対差目標を超えるため、通常設定の精度と分けて扱う。
 
 係数生成・Rust走査・描画を再現する `exp2_precision.py`、全域の誤差集約 [exp2-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-precision.json)、描画用の10,001点 [exp2-precision.csv.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-precision.csv.gz)、多項式次数7〜10の比較 [exp2-polynomial-fit.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-polynomial-fit.json) を保存した。性能測定により、exp2呼び出しを除く効果と近似の算術・テーブル参照の費用を比較する。
+
+## F8：標準tanを維持する係数事前計算
+
+tanの近似を加えず、同じ `g=tan(πf/fs)` から `a1=1/(1+g(g+k))`、`a2=g×a1`、`a3=g×a2` を計算して保持する。bandとlowを並列の係数式で求める効果だけを取り出す。highの再構成には安全版と同じ有限性検証を行う。
+
+定数出力選択版F3との10ブロック比較（seed=61057）では10/19ケースで有意短縮、有意悪化0。saw-bass −5.34%、square-lead −3.17%、saw-chords −1.87%、slow-pad −2.65%、auto-cutoff −1.92%、auto-resonance −2.33%だった。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-performance.png|alt=F8 exact tan performance]]
+
+標準57条件ではfloat64最大2.35×10⁻¹⁰、float32 5.96×10⁻⁸。ストレス12条件ではfloat64最大1.38×10⁻⁷。巨大共振でfloat64の差は5.56×10⁻⁹に収まったが、float32では1ステレオフレームの0.0078125差が残った。102テスト・fmt・clippyに成功した。係数式だけの独立コミットは `d7539da`。
+
+統合候補 `21db175` へ適用した `44abdc7` も用意した。統合候補との差は標準57条件でfloat64 8.98×10⁻¹¹、float32 5.96×10⁻⁸、ストレス12条件でfloat64 1.02×10⁻⁷、float32 1.91×10⁻⁶。追加効果を23ケース・20ブロックで評価する。
+
+## F6：設定検証を係数準備へ統合した案（棄却）
+
+F9のステレオSvfを基点に、同じ設定のときの再検証を係数キャッシュ判定へ統合し、完全無音時は係数計算前に返す案を試した。積分器・出力の計算式はそのまま維持する。
+
+10ブロック（seed=61055）ではidle-padが17.38%短縮したが、8ケースが有意悪化した。saw-chords +5.49%、auto-drive +3.97%、auto-mix +4.19%、auto-volume +4.68%。したがってこの配置は採用しない。検証回数だけを減らしても、キャッシュ取得や分岐の配置により全体は遅くなり得る。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-unified-performance.png|alt=F6 unified validation]]
+
+## E6：ノート境界をEnvelopeへ配送する
+
+毎サンプル、各EnvelopeがNote On世代・停止世代・gateを比較して境界を検出していた。VoiceのNote On/Off/stop入口からEnvelopeの同名メソッドへ通知し、次サンプルで適用する小さなpendingビットだけを保持する案を作成した。サンプル生成ではpendingの有無を一度判定し、変更のないサンプルでは値をそのまま返す。
+
+ノート境界の適用を次の生成時まで遅延し、同位置のstop→Note Onは0からattack、Note On→stopは即時消音、Note On→Offは開始時点からreleaseとする。不正な入力設定中は変更を保留し、有効な入力に戻ってから適用する。重複Note Offで値を再計算し直さない。
+
+Envelopeは144→128バイト。Voiceからも停止世代8バイトを除き、計40バイト/Voice削減する。productionの変更は2ファイルで正味24行増、検証用テストは正味35行増。設定・演算は変えず、通知を発生点にまとめる変更である。
+
+`21db175` との標準57条件・ストレス12条件はfloat64/float32ともサンプルが完全一致した。同サンプルに1〜5件の無作為なNote On/Off/stopを配送する800万サンプルの比較でも、値の全ビットとactive状態が一致した。4レート×4シナリオで、パラメーター更新、0ms段階、極小Decay、不正パラメーター・不正レートの復帰を含む。107テスト・fmt・clippyに成功した。独立コミットは `bf990cc`。性能は追加効果を別測定する。
+
+生データは [envelope-events-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-precision.json)、再現コードは `envelope_events_precision.py`。全音源比較は [envelope-events-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-audio/audio.json)、[envelope-events-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-stress/audio.json) に保存した。

@@ -1,0 +1,22 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index 0cd18e9..b88f80e 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -276,7 +276,7 @@ impl Synthesizer {
+                         &self.state.mono_gains,
+                         &mut voice_output[..chunk.len()],
+                     );
+-                    for (out, value) in chunk.iter_mut().zip(voice_output) {
++                    for (out, value) in chunk.iter_mut().zip(&voice_output) {
+                         out[0] += value[0];
+                         out[1] += value[1];
+                     }
+@@ -309,7 +309,7 @@ impl Synthesizer {
+                         }
+                     }
+                 }
+-                for (out, dry) in chunk.iter_mut().zip(dry) {
++                for (out, dry) in chunk.iter_mut().zip(&dry) {
+                     let dry =
+                         std::mem::replace(&mut self.state.previous_dry, dry.map(|v| v * gain));
+                     *out = std::array::from_fn(|ch| {

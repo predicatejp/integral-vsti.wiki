@@ -1,0 +1,72 @@
+diff --git a/src/distortion/soft.rs b/src/distortion/soft.rs
+index 7ae868d..06541ec 100644
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -7,8 +7,8 @@ mod table;
+ use table::TABLE;
+ const H: f64 = 1.0 / 64.0;
+ // Hermite補間の積分多項式は入力値によらないため、コンパイル時に生成する。
+-static COEFFICIENTS: [[f64; 5]; 1024] = {
+-    let mut out = [[0.0; 5]; 1024];
++static COEFFICIENTS: [[f64; 5]; 512] = {
++    let mut out = [[0.0; 5]; 512];
+     let mut i = 0;
+     while i < out.len() {
+         let [g, f, v] = TABLE[i];
+@@ -32,17 +32,17 @@ fn coefficients(i: usize) -> [f64; 5] {
+ pub(super) fn eval(x: f64) -> [f64; 4] {
+     let a = x.abs();
+     let s = x.signum();
+-    if a >= 16. {
+-        let d = a - 16.;
++    if a >= 8. {
++        let d = a - 8.;
+         return [
+-            s * (TABLE[1024][0] + d * (TABLE[1024][1] + d * 0.5)),
+-            TABLE[1024][1] + d,
++            s * (TABLE[512][0] + d * (TABLE[512][1] + d * 0.5)),
++            TABLE[512][1] + d,
+             s,
+             0.,
+         ];
+     }
+     let u = a / H;
+-    // 有限入力の表インデックスは0..1024。u64相当のusizeとの浮動小数点変換を避ける。
++    // 有限入力の表インデックスは0..512。u64相当のusizeとの浮動小数点変換を避ける。
+     let i = u as u32;
+     let t = u - f64::from(i);
+     let [g, b, c, d, e] = coefficients(i as usize);
+@@ -55,7 +55,7 @@ pub(super) fn eval(x: f64) -> [f64; 4] {
+ }
+ #[inline]
+ fn local_second(a: f64, b: f64, c: f64) -> Option<f64> {
+-    if a < 0. || c >= 16. {
++    if a < 0. || c >= 8. {
+         return None;
+     }
+     let i = (a / H) as u32;
+@@ -74,11 +74,11 @@ fn local_second(a: f64, b: f64, c: f64) -> Option<f64> {
+ #[inline]
+ fn secant(a: f64, b: f64, ga: f64, gb: f64) -> f64 {
+     let d = b - a;
+-    if a >= 16. {
+-        return (a + b) * 0.5 - 16. + TABLE[1024][1];
++    if a >= 8. {
++        return (a + b) * 0.5 - 8. + TABLE[512][1];
+     }
+-    if b <= -16. {
+-        return -(a + b) * 0.5 - 16. + TABLE[1024][1];
++    if b <= -8. {
++        return -(a + b) * 0.5 - 8. + TABLE[512][1];
+     }
+     if d < 0.001 {
+         let v = eval((a + b) * 0.5);
+@@ -101,7 +101,7 @@ pub(super) fn second(
+         (ga, gb, gc) = (-gc, -gb, -ga);
+         sign = -1.;
+     }
+-    if a >= 16. {
++    if a >= 8. {
+         return sign;
+     }
+     if let Some(y) = local_second(a, b, c) {

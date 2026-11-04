@@ -1,0 +1,642 @@
+--------------------------------------------------------------------------------
+Profile data file '$CAMPAIGN/profiles/baseline-soft-bass.callgrind' (creator: callgrind-3.19.0)
+--------------------------------------------------------------------------------
+I1 cache: 
+D1 cache: 
+LL cache: 
+Timerange: Basic block 0 - 151255998
+Trigger: Program termination
+Profiled target:  $CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard 48000 256 4 soft-bass 10 (PID 5, part 1)
+Events recorded:  Ir
+Events shown:     Ir
+Event sort order: Ir
+Thresholds:       100
+Include dirs:     
+User annotated:   
+Auto-annotation:  off
+
+--------------------------------------------------------------------------------
+Ir                     
+--------------------------------------------------------------------------------
+1,097,735,750 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+Ir                    file:function
+--------------------------------------------------------------------------------
+626,276,338 (57.05%)  ???:<standard::voice::Voice>::generate_sample [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+182,605,308 (16.63%)  ???:<standard::distortion::Distortion>::process_adaa_sample::<true> [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+ 80,352,000 ( 7.32%)  ???:<standard::oscillator::Oscillator>::generate_bandlimited_sample [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+ 56,148,480 ( 5.11%)  ???:<standard::envelope::Envelope>::update_sample [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+ 53,568,000 ( 4.88%)  ???:<standard::synth::Synthesizer>::generate_sample [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+ 28,223,902 ( 2.57%)  ???:0x0000000000071ac0 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+ 23,618,050 ( 2.15%)  ???:exp2 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+ 19,008,000 ( 1.73%)  ???:<standard::voice::Voice>::generate_distorted_sample [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+ 12,137,416 ( 1.11%)  ???:<standard::Playback>::generate_samples [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+ 10,948,163 ( 1.00%)  ???:standard::main [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+  1,659,456 ( 0.15%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/generic/ceil.rs:ceil
+  1,106,304 ( 0.10%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/bit.rs:ceil
+    439,710 ( 0.04%)  ???:0x0000000000152a80 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+    276,576 ( 0.03%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/macros.rs:ceil
+    276,576 ( 0.03%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/support/float_traits.rs:ceil
+    276,576 ( 0.03%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cmp.rs:ceil
+    276,576 ( 0.03%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/f64.rs:ceil [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+    135,554 ( 0.01%)  ???:<standard::random::Random>::new [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+     56,749 ( 0.01%)  ???:0x0000000000008d60 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+     49,220 ( 0.00%)  ???:0x000000000005eb60 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+     45,221 ( 0.00%)  ???:0x000000000000dc20 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+     33,509 ( 0.00%)  ???:0x0000000000013970 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+     30,110 ( 0.00%)  ???:0x0000000000009970 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+     27,264 ( 0.00%)  ???:<standard::voice::Voice>::new [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+     22,026 ( 0.00%)  ???:__strtoul_internal [/usr/lib/x86_64-linux-gnu/libc.so.6]
+     17,271 ( 0.00%)  ???:0x00000000000224a0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      9,553 ( 0.00%)  ???:0x0000000000012350 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      9,254 ( 0.00%)  ???:0x0000000000008bc0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      6,048 ( 0.00%)  ???:<standard::oscillator::adaa::Bank>::new [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+      5,248 ( 0.00%)  ???:0x0000000000014de0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      5,118 ( 0.00%)  ???:0x00000000000065d0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      4,552 ( 0.00%)  ???:<standard::synth::Synthesizer>::set_parameters [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+      3,872 ( 0.00%)  ???:_IO_sputbackc [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      3,662 ( 0.00%)  ???:getdelim [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      2,697 ( 0.00%)  ???:0x0000000000097360 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      2,325 ( 0.00%)  ???:0x0000000000012cb0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      2,156 ( 0.00%)  ???:__isoc99_sscanf [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      1,951 ( 0.00%)  ???:0x0000000000152080 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      1,877 ( 0.00%)  ???:0x0000000000002270 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      1,857 ( 0.00%)  ???:0x000000000000a9a0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      1,832 ( 0.00%)  ???:0x000000000001bfc0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      1,760 ( 0.00%)  ???:0x0000000000084910 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      1,615 ( 0.00%)  ???:0x0000000000007eb0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+      1,584 ( 0.00%)  ???:<standard::oscillator::wavetable::Selection>::new [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+      1,532 ( 0.00%)  ???:0x000000000006f250 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+      1,520 ( 0.00%)  ???:0x00000000001535c0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      1,330 ( 0.00%)  ???:0x0000000000096120 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      1,247 ( 0.00%)  ???:_IO_setb [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      1,201 ( 0.00%)  ???:pthread_getattr_np [/usr/lib/x86_64-linux-gnu/libc.so.6]
+      1,085 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/imp/flt2dec/strategy/grisu.rs:core::num::imp::flt2dec::strategy::grisu::format_exact_opt [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+      1,015 ( 0.00%)  ???:0x000000000000ac50 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        997 ( 0.00%)  ???:0x0000000000083630 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        992 ( 0.00%)  ???:0x00000000000835c0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        919 ( 0.00%)  ???:core::slice::sort::stable::drift::sort::<standard::Event, <[standard::Event]>::sort_by_key<(usize, bool), standard::scenario::{closure#1}>::{closure#0}> [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        899 ( 0.00%)  ???:0x0000000000012d90 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        895 ( 0.00%)  ???:0x00000000000051b0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        857 ( 0.00%)  ???:0x00000000000952f0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        837 ( 0.00%)  ???:malloc [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        812 ( 0.00%)  ???:<standard::synth::Synthesizer>::new [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        782 ( 0.00%)  ???:0x0000000000022280 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        762 ( 0.00%)  ???:0x00000000000185d0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        748 ( 0.00%)  ???:0x0000000000023aa0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        666 ( 0.00%)  ???:0x0000000000004e10 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        648 ( 0.00%)  ???:__tunable_get_val [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        640 ( 0.00%)  ???:0x000000000001b770 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        576 ( 0.00%)  ???:0x0000000000085ff0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        559 ( 0.00%)  ???:realloc [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        540 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/fmod.rs:compiler_builtins::math::libm_math::fmod::fmod [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        528 ( 0.00%)  ???:0x000000000000a6e0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        513 ( 0.00%)  ???:free [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        504 ( 0.00%)  ???:0x0000000000015080 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        496 ( 0.00%)  ???:0x0000000000021710 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        474 ( 0.00%)  ???:0x0000000000010580 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        466 ( 0.00%)  ???:0x0000000000019770 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        454 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/memchr.rs:core::slice::memchr::memrchr_aligned [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        452 ( 0.00%)  ???:0x000000000000a800 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        428 ( 0.00%)  ???:0x0000000000098340 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        422 ( 0.00%)  ???:0x00000000000180a0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        413 ( 0.00%)  ???:0x0000000000021900 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        393 ( 0.00%)  ???:0x0000000000018fe0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        391 ( 0.00%)  ???:0x0000000000096b20 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        385 ( 0.00%)  ???:0x0000000000016730 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        384 ( 0.00%)  ???:0x000000000000fe10 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        384 ( 0.00%)  ???:0x0000000000086040 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        378 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/io/write.rs:<core::io::write::default_write_fmt::Adapter<std::io::stdio::StdoutLock> as core::fmt::Write>::write_str [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        363 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/io/stdio.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        363 ( 0.00%)  ???:0x00000000000238e0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        344 ( 0.00%)  ???:0x00000000000038c0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        338 ( 0.00%)  ???:0x0000000000004950 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        334 ( 0.00%)  ???:0x00000000000113a0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        331 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:core::slice::memchr::memrchr_aligned
+        324 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/mod.rs:core::fmt::write [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        324 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/str/validations.rs:core::str::converts::from_utf8
+        324 ( 0.00%)  ???:0x0000000000010680 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        320 ( 0.00%)  ???:pow [/usr/lib/x86_64-linux-gnu/libm.so.6]
+        315 ( 0.00%)  ???:0x0000000000003430 [/usr/lib/x86_64-linux-gnu/libgcc_s.so.1]
+        307 ( 0.00%)  ???:0x0000000000006170 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        302 ( 0.00%)  ???:_IO_file_underflow [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        290 ( 0.00%)  ???:0x00000000000195e0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        288 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/generic/fmod.rs:compiler_builtins::math::libm_math::fmod::fmod
+        280 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/non_null.rs:core::slice::memchr::memrchr_aligned
+        280 ( 0.00%)  ???:<alloc::raw_vec::RawVecInner>::finish_grow [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        279 ( 0.00%)  ???:0x00000000000039e0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        279 ( 0.00%)  ???:_dl_catch_exception [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        277 ( 0.00%)  ???:0x0000000000021720 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        270 ( 0.00%)  ???:0x0000000000020af0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        267 ( 0.00%)  ???:__libc_sigaction [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        264 ( 0.00%)  ???:0x00000000000046d0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        230 ( 0.00%)  ???:0x000000000006eda0 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+        229 ( 0.00%)  ???:0x00000000000149a0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        225 ( 0.00%)  ???:0x0000000000013950 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        224 ( 0.00%)  ???:__cxa_finalize [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        220 ( 0.00%)  ???:0x000000000000abb0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        201 ( 0.00%)  ???:0x0000000000019130 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        196 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/mod.rs:<core::fmt::Formatter>::pad_integral [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        190 ( 0.00%)  ???:__log10_finite [/usr/lib/x86_64-linux-gnu/libm.so.6]
+        187 ( 0.00%)  ???:0x0000000000015170 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        183 ( 0.00%)  ???:0x0000000000003e70 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        172 ( 0.00%)  ???:0x000000000000a540 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        171 ( 0.00%)  ???:0x0000000000005c90 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        171 ( 0.00%)  ???:0x0000000000020e90 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        170 ( 0.00%)  ???:0x0000000000005970 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        169 ( 0.00%)  ???:__underflow [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        168 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/imp/flt2dec/mod.rs:core::fmt::float::float_to_decimal_common_exact::<f64>
+        166 ( 0.00%)  ???:0x00000000000010e0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        164 ( 0.00%)  ???:0x0000000000019360 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        162 ( 0.00%)  ???:0x00000000000078e0 [/usr/lib/x86_64-linux-gnu/libgcc_s.so.1]
+        162 ( 0.00%)  ???:0x0000000000095ee0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        161 ( 0.00%)  ???:<alloc::vec::Vec<alloc::string::String> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<alloc::string::String, std::env::Args>>::from_iter [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        160 ( 0.00%)  ???:0x00000000000121c0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        160 ( 0.00%)  ???:0x0000000000020c90 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        156 ( 0.00%)  ???:0x00000000000104b0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        156 ( 0.00%)  ???:0x00000000000134c0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        155 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/mod.rs:<core::fmt::Formatter>::write_formatted_parts [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        154 ( 0.00%)  ???:calloc [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        153 ( 0.00%)  ???:0x000000000000a470 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        149 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/num.rs:<u128>::_fmt_inner [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        149 ( 0.00%)  ???:_dl_allocate_tls_init [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        144 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/macros.rs:fmod [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        144 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/bit.rs:compiler_builtins::math::libm_math::fmod::fmod
+        140 ( 0.00%)  ???:0x00000000000208b0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        136 ( 0.00%)  ???:0x0000000000002230 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        133 ( 0.00%)  ???:getauxval [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        132 ( 0.00%)  ???:getline [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        130 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/env.rs:<std::env::Args as core::iter::traits::iterator::Iterator>::next [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        128 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/num.rs:<usize as core::fmt::LowerHex>::fmt [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        125 ( 0.00%)  ???:__cpu_indicator_init [/usr/lib/x86_64-linux-gnu/libgcc_s.so.1]
+        120 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/alloc/unix.rs:__rustc::__rdl_alloc
+        120 ( 0.00%)  ???:<alloc::raw_vec::RawVec<standard::Event>>::grow_one [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        120 ( 0.00%)  ???:_IO_switch_to_get_mode [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        117 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/imp/flt2dec/strategy/grisu.rs:core::num::imp::flt2dec::strategy::grisu::format_exact_opt::possibly_round [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+        115 ( 0.00%)  ???:0x0000000000098210 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        114 ( 0.00%)  ???:0x000000000000daf0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        111 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/io/buffered/bufwriter.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+        108 ( 0.00%)  ???:0x00000000000111c0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        108 ( 0.00%)  ???:_IO_link_in [/usr/lib/x86_64-linux-gnu/libc.so.6]
+        107 ( 0.00%)  ???:0x0000000000019430 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        106 ( 0.00%)  ???:0x0000000000005b80 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+        105 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:core::slice::memchr::memrchr_aligned
+        101 ( 0.00%)  ???:0x00000000000838b0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         99 ( 0.00%)  ???:0x0000000000083b30 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         98 ( 0.00%)  ???:0x0000000000156200 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         97 ( 0.00%)  ???:0x0000000000012c30 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         96 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/mod.rs:core::slice::memchr::memrchr_aligned
+         93 ( 0.00%)  ???:(below main) [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         93 ( 0.00%)  ???:_IO_file_fopen [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         92 ( 0.00%)  ???:0x0000000000018530 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         91 ( 0.00%)  ???:__libc_early_init [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         90 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/time.rs:<std::sys::pal::unix::time::Timespec>::sub_timespec [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         90 ( 0.00%)  ???:0x000000000001b520 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         89 ( 0.00%)  ???:0x0000000000004a90 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         89 ( 0.00%)  ???:0x0000000000023a40 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         88 ( 0.00%)  ???:0x0000000000094990 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         87 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/mod.rs:core::slice::memchr::memrchr_aligned
+         87 ( 0.00%)  ???:0x00000000000949b0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         86 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/imp/flt2dec/mod.rs:core::num::imp::flt2dec::digits_to_dec_str [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         86 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/memchr.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         84 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cell.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         84 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/mod.rs:<core::fmt::Formatter>::pad_integral::write_prefix [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         84 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/str/converts.rs:core::str::converts::from_utf8 [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         84 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/alloc/unix.rs:__rustc::__rdl_realloc
+         82 ( 0.00%)  ???:0x000000000003e3f0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         81 ( 0.00%)  ???:0x0000000000006100 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         80 ( 0.00%)  ???:0x0000000000158b50 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         78 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/generic/floor.rs:floor
+         76 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/stack_overflow.rs:std::rt::lang_start_internal
+         76 ( 0.00%)  ???:0x0000000000020be0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         73 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/sync/once/futex.rs:<std::sys::sync::once::futex::Once>::call [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         72 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cmp.rs:compiler_builtins::math::libm_math::fmod::fmod
+         71 ( 0.00%)  ???:0x0000000000014800 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         70 ( 0.00%)  ???:_IO_un_link [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         70 ( 0.00%)  ???:sbrk [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         69 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/mod.rs:<core::fmt::Formatter>::pad_formatted_parts [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         67 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         66 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         65 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/time.rs:<std::sys::pal::unix::time::Timespec>::now [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         65 ( 0.00%)  ???:0x00000000000208d0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         61 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/non_null.rs:core::fmt::write
+         60 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/io/buffered/bufwriter.rs:<alloc::io::buffered::bufwriter::BufWriter<std::io::stdio::StdoutRaw>>::flush_buf [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         60 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/imp/flt2dec/decoder.rs:core::fmt::float::float_to_decimal_common_exact::<f64>
+         60 ( 0.00%)  ???:0x00000000000d45e0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         58 ( 0.00%)  ???:0x0000000000011e40 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         57 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/float.rs:core::fmt::float::float_to_decimal_common_exact::<f64> [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         56 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/io/stdio.rs:std::io::stdio::_print [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         55 ( 0.00%)  ???:fclose [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         54 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/time.rs:<std::time::Instant>::elapsed [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         54 ( 0.00%)  ???:0x0000000000003410 [/usr/lib/x86_64-linux-gnu/libgcc_s.so.1]
+         54 ( 0.00%)  ???:0x0000000000011b30 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         53 ( 0.00%)  ???:0x000000000001bec0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         52 ( 0.00%)  ???:_IO_file_close_it [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         50 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/io/buffered/linewritershim.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         50 ( 0.00%)  ???:_IO_file_doallocate [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         50 ( 0.00%)  ???:clock_gettime [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         48 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/num.rs:<u128 as core::fmt::Display>::fmt [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         48 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:std::env::args_os
+         48 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/alloc.rs:__rustc::__rdl_realloc [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         48 ( 0.00%)  ???:0x0000000000018f00 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         48 ( 0.00%)  ???:<alloc::raw_vec::RawVec<standard::Case>>::grow_one [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         48 ( 0.00%)  ???:strlen [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         48 ( 0.00%)  ???:strnlen [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         48 ( 0.00%)  ???:sysconf [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         48 ( 0.00%)  ???:wcschr [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         46 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/bit.rs:floor
+         46 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/stack_overflow.rs:std::sys::pal::unix::stack_overflow::imp::make_handler [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         46 ( 0.00%)  ???:bcmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         46 ( 0.00%)  ???:memset [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         45 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/f64.rs:core::fmt::float::float_to_decimal_common_exact::<f64>
+         44 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:core::fmt::write
+         44 ( 0.00%)  ???:fopen [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         44 ( 0.00%)  ???:wmemchr [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         43 ( 0.00%)  ???:0x00000000000270e0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         42 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/mod.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         42 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/io/stdio.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         42 ( 0.00%)  ???:memcpy [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         42 ( 0.00%)  ???:memmove [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         41 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/raw_vec/mod.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         41 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:core::fmt::write
+         41 ( 0.00%)  ???:0x000000000000a910 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         41 ( 0.00%)  ???:0x0000000000019670 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         40 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/bit.rs:round
+         40 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/bit.rs:trunc
+         39 ( 0.00%)  ???:__cxa_atexit [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         39 ( 0.00%)  ???:core::slice::sort::stable::driftsort_main::<standard::Event, <[standard::Event]>::sort_by_key<(usize, bool), standard::scenario::{closure#1}>::{closure#0}, alloc::vec::Vec<standard::Event>> [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         39 ( 0.00%)  ???:pthread_mutex_lock [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         38 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/mod.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         38 ( 0.00%)  ???:0x0000000000003f10 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         38 ( 0.00%)  ???:0x0000000000006570 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         38 ( 0.00%)  ???:0x0000000000152320 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         37 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/raw_vec/mod.rs:std::env::args_os
+         37 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:<std::env::Args as core::iter::traits::iterator::Iterator>::next
+         36 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/mod.rs:fmod
+         36 ( 0.00%)  ???:0x0000000000010fb0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         36 ( 0.00%)  ???:pthread_attr_setaffinity_np [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         36 ( 0.00%)  ???:wmemset [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         35 ( 0.00%)  ???:0x0000000000153480 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         35 ( 0.00%)  ???:pthread_mutex_unlock [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         35 ( 0.00%)  ???:sigaction [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         34 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/io/stdio.rs:std::io::stdio::print_to_buffer_if_capture_used [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         34 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/mod.rs:std::rt::lang_start_internal
+         34 ( 0.00%)  ???:0x000000000001a2d0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         34 ( 0.00%)  ???:0x000000000009fc80 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         34 ( 0.00%)  ???:standard::parameters::to_plain [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         33 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:<core::fmt::Formatter>::write_formatted_parts
+         33 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/random/linux.rs:std::sys::random::linux::getrandom [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         33 ( 0.00%)  ???:_IO_file_open [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         33 ( 0.00%)  ???:signal [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         32 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/generic/trunc.rs:round
+         32 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/generic/trunc.rs:trunc
+         32 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/f64.rs:round
+         32 ( 0.00%)  ???:0x00000000000020c0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         32 ( 0.00%)  ???:0x0000000000011ae0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         32 ( 0.00%)  ???:mmap [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         31 ( 0.00%)  ???:0x0000000000023c40 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         31 ( 0.00%)  ???:0x000000000003dd40 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         30 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/string.rs:<std::env::Args as core::iter::traits::iterator::Iterator>::next
+         30 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/imp/flt2dec/strategy/grisu.rs:core::fmt::float::float_to_decimal_common_exact::<f64>
+         30 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:core::slice::memchr::memrchr_aligned
+         30 ( 0.00%)  ???:0x0000000000002070 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         30 ( 0.00%)  ???:0x0000000000020d00 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         29 ( 0.00%)  ???:0x000000000001b140 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         28 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/num.rs:<i32 as core::fmt::Display>::fmt [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         27 ( 0.00%)  ???:0x00000000000b0a60 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         26 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/alloc.rs:std::env::args_os
+         26 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/io/buffered/bufwriter.rs:<<alloc::io::buffered::bufwriter::BufWriter<_>>::flush_buf::BufGuard as core::ops::drop::Drop>::drop [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         26 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/alloc/unix.rs:__rustc::__rdl_alloc_zeroed
+         26 ( 0.00%)  ???:0x000000000008b9b0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         26 ( 0.00%)  ???:__sigsetjmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         25 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/range.rs:std::env::args_os
+         25 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/args/unix.rs:std::env::args_os
+         25 ( 0.00%)  ???:0x0000000000020a00 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         25 ( 0.00%)  ???:0x00000000000271d0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         25 ( 0.00%)  ???:_IO_doallocbuf [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         25 ( 0.00%)  ???:_IO_file_read [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         25 ( 0.00%)  ???:__read_nocancel [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         24 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/macros.rs:round [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         24 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/support/float_traits.rs:round
+         24 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/support/float_traits.rs:trunc
+         24 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/rt.rs:core::fmt::write
+         24 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/io/write.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt
+         24 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/imp/traits.rs:core::fmt::float::float_to_decimal_common_exact::<f64>
+         24 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:std::rt::lang_start_internal
+         24 ( 0.00%)  ???:0x00000000000167f0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         24 ( 0.00%)  ???:0x00000000000169c0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         24 ( 0.00%)  ???:0x0000000000019080 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         24 ( 0.00%)  ???:__default_morecore [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         24 ( 0.00%)  ???:__open_nocancel [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         24 ( 0.00%)  ???:brk [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         24 ( 0.00%)  ???:memrchr [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         24 ( 0.00%)  ???:rindex [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         24 ( 0.00%)  ???:strchrnul [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         24 ( 0.00%)  ???:wcscmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         23 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:<core::fmt::Formatter>::write_formatted_parts
+         23 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/rt.rs:std::rt::lang_start_internal [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         23 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         23 ( 0.00%)  ???:0x0000000000001060 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         23 ( 0.00%)  ???:_dl_catch_error [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         23 ( 0.00%)  ???:wmemcmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         22 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/mod.rs:<core::fmt::Formatter>::pad [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         22 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/io/write.rs:<std::sys::stdio::unix::Stdout as core::io::write::Write>::write_all [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         22 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mut_ptr.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         22 ( 0.00%)  ???:memchr [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         22 ( 0.00%)  ???:rawmemchr [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         21 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:<std::sys::sync::once::futex::Once>::call
+         21 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+         21 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/env.rs:std::env::args_os [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         21 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/reentrant_lock.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+         21 ( 0.00%)  ???:mempcpy [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         20 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:std::env::args_os
+         20 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/non_null.rs:<std::env::Args as core::iter::traits::iterator::Iterator>::next
+         20 ( 0.00%)  ???:0x0000000000020b70 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         20 ( 0.00%)  ???:0x00000000001554e0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         20 ( 0.00%)  ???:log10 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+         20 ( 0.00%)  ???:pthread_getaffinity_np [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         20 ( 0.00%)  ???:strcasecmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         20 ( 0.00%)  ???:strcasecmp_l [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         20 ( 0.00%)  ???:strncasecmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         20 ( 0.00%)  ???:strncasecmp_l [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         20 ( 0.00%)  ???:strncmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         19 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cmp.rs:std::env::args_os
+         19 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/uint_macros.rs:core::slice::memchr::memrchr_aligned
+         19 ( 0.00%)  ???:0x0000000000010c90 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         19 ( 0.00%)  ???:0x0000000000016760 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         18 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ffi/c_str.rs:std::env::args_os
+         18 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/uint_macros.rs:core::str::converts::from_utf8
+         18 ( 0.00%)  ???:0x0000000000021440 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         18 ( 0.00%)  ???:0x0000000000086ee0 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         18 ( 0.00%)  ???:getrlimit [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         18 ( 0.00%)  ???:index [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         18 ( 0.00%)  ???:stpncpy [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         18 ( 0.00%)  ???:strcmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         18 ( 0.00%)  ???:strncpy [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         18 ( 0.00%)  ???:wcslen [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         18 ( 0.00%)  ???:wcsnlen [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         17 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:std::rt::lang_start_internal
+         17 ( 0.00%)  ???:__rustc::__rust_no_alloc_shim_is_unstable_v2 [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         16 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/maybe_uninit.rs:<usize as core::fmt::LowerHex>::fmt
+         16 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/f64.rs:trunc [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         16 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:<u128>::_fmt_inner
+         16 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt
+         16 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/once.rs:<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>
+         16 ( 0.00%)  ???:0x0000000000011de0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         16 ( 0.00%)  ???:0x00000000000168f0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         16 ( 0.00%)  ???:0x00000000000184d0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         16 ( 0.00%)  ???:__ctype_init [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         16 ( 0.00%)  ???:stpcpy [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         16 ( 0.00%)  ???:strcat [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         16 ( 0.00%)  ???:strcpy [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         15 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/float.rs:<f64 as core::fmt::Display>::fmt [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         15 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/mod.rs:<f64 as core::fmt::Display>::fmt
+         15 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:<std::time::Instant>::elapsed
+         15 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:core::ptr::drop_glue::<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>> [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         15 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/alloc.rs:__rustc::__rdl_alloc [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         15 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/alloc/unix.rs:__rustc::__rdl_dealloc [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         15 ( 0.00%)  ???:0x000000000001ab70 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         15 ( 0.00%)  ???:_IO_default_finish [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         15 ( 0.00%)  ???:__rustc::__rust_alloc [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         15 ( 0.00%)  ???:__rustc::__rust_dealloc [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         15 ( 0.00%)  ???:munmap [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         14 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/f64.rs:floor [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         14 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/uint_macros.rs:__floattidf
+         14 ( 0.00%)  ???:0x0000000000011dd0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         14 ( 0.00%)  ???:0x000000000001ac70 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         14 ( 0.00%)  ???:0x000000000001fc70 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         14 ( 0.00%)  ???:0x0000000002f5a030 [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         14 ( 0.00%)  ???:getrandom [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         14 ( 0.00%)  ???:write [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         13 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/into_iter.rs:<std::env::Args as core::iter::traits::iterator::Iterator>::next
+         13 ( 0.00%)  ???:0x00000000000010c0 [$CAMPAIGN/valgrind/root/usr/libexec/valgrind/vgpreload_core-amd64-linux.so]
+         13 ( 0.00%)  ???:0x0000000000004660 [/usr/lib/x86_64-linux-gnu/libgcc_s.so.1]
+         13 ( 0.00%)  ???:0x00000000000102b0 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+         13 ( 0.00%)  ???:pthread_attr_init [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         12 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cmp.rs:<std::sys::pal::unix::time::Timespec>::sub_timespec
+         12 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/imp/diy_float.rs:core::num::imp::flt2dec::strategy::grisu::format_exact_opt
+         12 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+         12 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/non_null.rs:<core::fmt::Formatter>::write_formatted_parts
+         12 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/alloc.rs:__rustc::__rdl_alloc_zeroed [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         12 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/random/linux.rs:std::sys::random::linux::hashmap_random_keys [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         12 ( 0.00%)  ???:0x0000000000001100 [$CAMPAIGN/valgrind/root/usr/libexec/valgrind/vgpreload_core-amd64-linux.so]
+         12 ( 0.00%)  ???:0x00000000000046a0 [/usr/lib/x86_64-linux-gnu/libgcc_s.so.1]
+         12 ( 0.00%)  ???:0x00000000000102f0 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+         12 ( 0.00%)  ???:0x0000000000020b90 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         12 ( 0.00%)  ???:0x0000000002f5a070 [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         12 ( 0.00%)  ???:_IO_file_finish [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         12 ( 0.00%)  ???:pthread_attr_destroy [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         11 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/once.rs:std::rt::lang_start_internal
+         11 ( 0.00%)  ???:0x0000000000010650 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         11 ( 0.00%)  ???:0x0000000000013800 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         11 ( 0.00%)  ???:0x0000000000027150 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         11 ( 0.00%)  ???:__call_tls_dtors [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         11 ( 0.00%)  ???:main [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+         10 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/float/conv.rs:__floattidf
+         10 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/macros.rs:floor
+         10 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/maybe_uninit.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+         10 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/reentrant_lock.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt
+         10 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/mod.rs:<std::sys::pal::unix::time::Timespec>::now
+         10 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/thread/current.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+         10 ( 0.00%)  ???:0x000000000001b730 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+         10 ( 0.00%)  ???:getpagesize [/usr/lib/x86_64-linux-gnu/libc.so.6]
+         10 ( 0.00%)  ???:sigaltstack [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          9 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/uint_macros.rs:core::num::imp::flt2dec::strategy::grisu::format_exact_opt
+          9 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          9 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/io/stdio.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          9 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/once.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0} [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          9 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/once.rs:<std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>::{closure#0}>::{closure#0} [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          9 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/time/unix.rs:<std::time::Instant>::elapsed
+          9 ( 0.00%)  ???:0x0000000000011040 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          9 ( 0.00%)  ???:0x0000000000019180 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          8 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/alloc.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          8 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/macros.rs:trunc
+          8 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/math/../../../libm/src/math/support/float_traits.rs:floor
+          8 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cmp.rs:floor
+          8 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/int_macros.rs:__floattidf
+          8 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/arith.rs:round
+          8 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/bit.rs:__floattidf [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          8 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:<core::fmt::Formatter>::pad_integral
+          8 ( 0.00%)  ???:0x00000000000209e0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          8 ( 0.00%)  ???:0x000000000002e730 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:0x0000000000081730 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          8 ( 0.00%)  ???:_IO_unsave_markers [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          8 ( 0.00%)  ???:__atan2_finite [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:__exp_finite [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:__log_finite [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:cos [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:cosf [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:exp2f [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:expf [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:expm1 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:log2 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:log2f [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:logf [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:powf [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:pthread_attr_getstack [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          8 ( 0.00%)  ???:sin [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:sincosf [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:sinf [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          8 ( 0.00%)  ???:tan [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          7 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/maybe_uninit.rs:<std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>::{closure#0}>::{closure#0}
+          7 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/const_ptr.rs:std::env::args_os
+          7 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/non_null.rs:std::rt::lang_start_internal
+          7 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:std::sys::random::linux::getrandom
+          7 ( 0.00%)  ???:0x000000000001fc40 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          7 ( 0.00%)  ???:__acos_finite [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          7 ( 0.00%)  ???:__asin_finite [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          7 ( 0.00%)  ???:__pow_finite [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          7 ( 0.00%)  ???:fstatat [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          7 ( 0.00%)  ???:poll [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          7 ( 0.00%)  ???:sincos [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/slice.rs:std::env::args_os
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/io/error/os_functions_atomic.rs:<alloc::io::buffered::bufwriter::BufWriter<std::io::stdio::StdoutRaw>>::flush_buf
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/int_macros.rs:<i32 as core::fmt::Display>::fmt
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/bit.rs:core::fmt::float::float_to_decimal_common_exact::<f64>
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:<std::env::Args as core::iter::traits::iterator::Iterator>::next
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:<std::sys::stdio::unix::Stdout as core::io::write::Write>::write_all
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:<u128 as core::fmt::Display>::fmt
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/time.rs:<std::sys::pal::unix::time::Timespec>::sub_timespec
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/reentrant_lock.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          6 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/sync/mutex/futex.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt
+          6 ( 0.00%)  ???:0x00000000030b9230 [???]
+          6 ( 0.00%)  ???:0x0000000004838000 [???]
+          6 ( 0.00%)  ???:0x000000000484f000 [???]
+          6 ( 0.00%)  ???:0x000000000487c000 [???]
+          6 ( 0.00%)  ???:0x0000000004972360 [???]
+          6 ( 0.00%)  ???:__errno_location [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          6 ( 0.00%)  ???:__rustc::__rust_realloc [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          6 ( 0.00%)  ???:fstat [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          6 ( 0.00%)  ???:std::rt::lang_start::<()>::{closure#0} [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          6 ( 0.00%)  ???:strcspn [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          6 ( 0.00%)  ???:strpbrk [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          6 ( 0.00%)  ???:strspn [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          6 ( 0.00%)  ???:wcscpy [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          5 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/fmt/mod.rs:<str as core::fmt::Display>::fmt [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          5 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:std::sys::pal::unix::stack_overflow::imp::make_handler
+          5 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:<std::sys::pal::unix::time::Timespec>::now
+          5 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:std::sys::random::linux::getrandom
+          5 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/weak/syscall.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          5 ( 0.00%)  ???:0x0000000000001050 [$CAMPAIGN/valgrind/root/usr/libexec/valgrind/vgpreload_core-amd64-linux.so]
+          5 ( 0.00%)  ???:0x00000000000045f0 [/usr/lib/x86_64-linux-gnu/libgcc_s.so.1]
+          5 ( 0.00%)  ???:0x0000000000010240 [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          5 ( 0.00%)  ???:0x0000000000011150 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          5 ( 0.00%)  ???:0x0000000000016710 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          5 ( 0.00%)  ???:0x0000000000020ce0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          5 ( 0.00%)  ???:0x0000000002f59fc0 [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          5 ( 0.00%)  ???:<&str as core::fmt::Display>::fmt [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          5 ( 0.00%)  ???:__close_nocancel [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          5 ( 0.00%)  ???:exit [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          5 ( 0.00%)  ???:fma [/usr/lib/x86_64-linux-gnu/libm.so.6]
+          5 ( 0.00%)  ???:mprotect [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/io/buffered/bufwriter.rs:<<alloc::io::buffered::bufwriter::BufWriter<_>>::flush_buf::BufGuard>::remaining [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/io/buffered/bufwriter.rs:core::ptr::drop_glue::<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/io/buffered/linewriter.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:<<alloc::io::buffered::bufwriter::BufWriter<_>>::flush_buf::BufGuard as core::ops::drop::Drop>::drop
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/mod.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/mod.rs:std::rt::lang_start_internal
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:<<alloc::io::buffered::bufwriter::BufWriter<_>>::flush_buf::BufGuard>::remaining
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:<i32 as core::fmt::Display>::fmt
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:std::rt::lang_start_internal
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:std::io::stdio::print_to_buffer_if_capture_used
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/panicking.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/once_lock.rs:<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/once_lock.rs:std::io::stdio::_print
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/poison.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/fd/unix.rs:<std::sys::stdio::unix::Stdout as core::io::write::Write>::write_all
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/mod.rs:<std::sys::stdio::unix::Stdout as core::io::write::Write>::write_all
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/time/unix.rs:<std::time::Instant>::now [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          4 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/thread/current.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt
+          4 ( 0.00%)  ???:0x000000000000a840 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          4 ( 0.00%)  ???:_Exit [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          4 ( 0.00%)  ???:_dl_audit_preinit [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          4 ( 0.00%)  ???:std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/alloc.rs:<std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>::{closure#0}>::{closure#0}
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/boxed.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/collections/btree/map.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/collections/btree/map/entry.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/raw_vec/mod.rs:<std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>::{closure#0}>::{closure#0}
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cell.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cmp.rs:std::sys::pal::unix::stack_overflow::imp::make_handler
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/uint_macros.rs:core::num::imp::flt2dec::strategy::grisu::format_exact_opt::possibly_round
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/arith.rs:__floattidf
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:<std::io::stdio::StdoutLock as core::io::write::Write>::write_all
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/str/mod.rs:<core::fmt::Formatter>::write_formatted_parts
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:std::env::args_os
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:std::sys::pal::unix::stack_overflow::imp::make_handler
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/exit.rs:std::rt::lang_start_internal
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/fd/unix.rs:<alloc::io::buffered::bufwriter::BufWriter<std::io::stdio::StdoutRaw>>::flush_buf
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/weak/syscall.rs:std::sys::random::linux::getrandom
+          3 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/thread/current.rs:std::rt::lang_start_internal
+          3 ( 0.00%)  ???:0x00000000030b9248 [???]
+          3 ( 0.00%)  ???:0x0000000004838278 [???]
+          3 ( 0.00%)  ???:0x00000000048658c8 [???]
+          3 ( 0.00%)  ???:0x00000000048ef3d8 [???]
+          3 ( 0.00%)  ???:0x0000000004972368 [???]
+          3 ( 0.00%)  ???:gettid [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/alloc.rs:core::ptr::drop_glue::<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/raw_vec/mod.rs:core::ptr::drop_glue::<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cell.rs:<&std::io::stdio::Stdout as core::io::write::Write>::write_fmt
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cell.rs:<std::sys::sync::once::futex::Once>::call
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/intrinsics/mod.rs:std::env::args_os
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/maybe_uninit.rs:<u128>::_fmt_inner
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/mod.rs:<std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>::{closure#0}>::{closure#0}
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/uint_macros.rs:std::env::args_os
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/uint_macros.rs:std::rt::lang_start_internal
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:<std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>::{closure#0}>::{closure#0}
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:std::io::stdio::print_to_buffer_if_capture_used
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:std::rt::lang_start_internal
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:<<alloc::io::buffered::bufwriter::BufWriter<_>>::flush_buf::BufGuard as core::ops::drop::Drop>::drop
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mod.rs:<alloc::io::buffered::bufwriter::BufWriter<std::io::stdio::StdoutRaw>>::flush_buf
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mut_ptr.rs:std::env::args_os
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:std::sys::random::linux::hashmap_random_keys
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/mod.rs:<std::sys::stdio::unix::Stdout as core::io::write::Write>::write_all
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:std::io::stdio::_print
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:std::sys::args::unix::imp::ARGV_INIT_ARRAY::init_wrapper
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/args/unix.rs:std::sys::args::unix::imp::ARGV_INIT_ARRAY::init_wrapper [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/conf.rs:std::rt::lang_start_internal
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/pal/unix/mod.rs:<alloc::io::buffered::bufwriter::BufWriter<std::io::stdio::StdoutRaw>>::flush_buf
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/sync/mutex/futex.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/sync/once/futex.rs:std::io::stdio::_print
+          2 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/thread/current.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          2 ( 0.00%)  ???:_IO_file_close [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          2 ( 0.00%)  ???:_IO_file_stat [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          2 ( 0.00%)  ???:__rustc::__rust_alloc_zeroed [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          2 ( 0.00%)  ???:_dl_debug_state [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          2 ( 0.00%)  ???:_setjmp [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          2 ( 0.00%)  ???:pthread_self [/usr/lib/x86_64-linux-gnu/libc.so.6]
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/collections/btree/node.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:<<alloc::io::buffered::bufwriter::BufWriter<_>>::flush_buf::BufGuard>::remaining
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/compiler-builtins/compiler-builtins/src/macros.rs:__floattidf
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cell.rs:std::rt::lang_start_internal
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cell.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/intrinsics/mod.rs:std::rt::lang_start_internal
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/io/error/os_functions_atomic.rs:<std::sys::stdio::unix::Stdout as core::io::write::Write>::write_all
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/mem/maybe_uninit.rs:<i32 as core::fmt::Display>::fmt
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/num/f64.rs:__floattidf
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/function.rs:std::rt::lang_start_internal
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/metadata.rs:std::rt::lang_start_internal
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mut_ptr.rs:<<alloc::io::buffered::bufwriter::BufWriter<_>>::flush_buf::BufGuard as core::ops::drop::Drop>::drop
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ptr/mut_ptr.rs:std::sys::pal::unix::stack_overflow::imp::make_handler
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:<<alloc::io::buffered::bufwriter::BufWriter<_>>::flush_buf::BufGuard as core::ops::drop::Drop>::drop
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:<usize as core::fmt::LowerHex>::fmt
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/index.rs:core::num::imp::flt2dec::digits_to_dec_str
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/sync/atomic.rs:<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !> [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/env.rs:std::env::args [$CAMPAIGN/bench-cache/1951dd7271ada1891c00d864b071ff84c7a5b13c070270884873c584ce73c6e9/standard]
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sync/once_lock.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/sync/mutex/futex.rs:std::sys::pal::unix::stack_overflow::thread_info::set_current_info
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/sync/once/futex.rs:<std::sync::once::Once>::call_once::<std::rt::cleanup::{closure#0}>::{closure#0}
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/sync/once/futex.rs:<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure#0}>::{closure#0}, !>
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/sys/sync/once/futex.rs:std::rt::lang_start_internal
+          1 ( 0.00%)  /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/thread/id.rs:std::rt::lang_start_internal
+          1 ( 0.00%)  ???:0x000000000001a390 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+          1 ( 0.00%)  ???:0x0000000004838030 [???]
+          1 ( 0.00%)  ???:0x000000000484f340 [???]
+          1 ( 0.00%)  ???:0x000000000487c220 [???]
+

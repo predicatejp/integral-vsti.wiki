@@ -1,0 +1,184 @@
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -128,6 +128,8 @@
+     Bass,
+     Arpeggio,
+     Chord,
++    Eight,
++    Full,
+     Idle,
+ }
+ #[derive(Clone, Copy)]
+@@ -146,136 +148,16 @@
+ }
+ 
+ fn cases() -> Vec<Case> {
+-    let mut cases = vec![
+-        Case {
+-            name: "sine-mono",
+-            phrase: Phrase::Mono,
+-            settings: &[],
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "saw-bass",
+-            phrase: Phrase::Bass,
+-            settings: BASS,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "triangle-pluck",
+-            phrase: Phrase::Arpeggio,
+-            settings: &[
+-                (0, 1.),
+-                (1, 2.),
+-                (3, 250.),
+-                (4, 0.),
+-                (5, 180.),
+-                (8, 4.),
+-                (9, 1.),
+-            ],
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "square-lead",
+-            phrase: Phrase::Mono,
+-            settings: LEAD,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "saw-chords",
+-            phrase: Phrase::Chord,
+-            settings: CHORD,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "slow-pad",
+-            phrase: Phrase::Chord,
+-            settings: PAD,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "three-osc-keys",
+-            phrase: Phrase::Chord,
+-            settings: &[
+-                (0, 3.),
+-                (5, 400.),
+-                (8, 8.),
+-                (9, 1.),
+-                (22, -6.),
+-                (23, 1.),
+-                (24, -1200.),
+-                (25, -12.),
+-                (28, -18.),
+-            ],
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "phase-mod-bell",
+-            phrase: Phrase::Arpeggio,
+-            settings: BELL,
+-            extra: &[],
+-            automation: None,
+-        },
+-        Case {
+-            name: "soft-bass",
+-            phrase: Phrase::Bass,
+-            settings: BASS,
+-            extra: &[(31, 1.), (32, 9.), (33, 40.)],
+-            automation: None,
+-        },
+-        Case {
+-            name: "hard-lead",
+-            phrase: Phrase::Mono,
+-            settings: LEAD,
+-            extra: &[(31, 2.), (32, 6.), (33, 25.)],
+-            automation: None,
+-        },
+-        Case {
+-            name: "idle-pad",
+-            phrase: Phrase::Idle,
+-            settings: PAD,
+-            extra: &[],
+-            automation: None,
+-        },
+-    ];
+-    for (name, index, low, high, seconds) in [
+-        ("auto-cutoff", 10, 1200., 4800., 4.),
+-        ("auto-resonance", 11, 0.7, 2.5, 4.),
+-        ("auto-drive", 32, 3., 15., 4.),
+-        ("auto-mix", 33, 10., 50., 4.),
+-        ("auto-pan", 21, -40., 40., 4.),
+-        ("auto-volume", 13, -12., 0., 4.),
+-        ("auto-width", 20, 20., 80., 4.),
+-        ("auto-phase-mod", 29, 10., 40., 4.),
+-    ] {
+-        let distortion = index == 32 || index == 33;
+-        cases.push(Case {
+-            name,
+-            phrase: if index == 29 {
+-                Phrase::Arpeggio
+-            } else {
+-                Phrase::Chord
+-            },
+-            settings: if index == 29 { BELL } else { CHORD },
+-            extra: if distortion {
+-                &[(31, 1.), (32, 9.), (33, 40.)]
+-            } else {
+-                &[]
+-            },
+-            automation: Some(Automation {
+-                index,
+-                low,
+-                high,
+-                period_seconds: seconds,
+-            }),
+-        });
+-    }
+-    cases
++    vec![
++Case { name: "drive9-4voices", phrase: Phrase::Chord, settings: CHORD, extra: &[(8,4.),(31,1.),(32,9.),(33,100.)], automation: None },
++Case { name: "drive9-8voices", phrase: Phrase::Eight, settings: CHORD, extra: &[(8,8.),(31,1.),(32,9.),(33,100.)], automation: None },
++Case { name: "drive24-4voices", phrase: Phrase::Chord, settings: CHORD, extra: &[(8,4.),(31,1.),(32,24.),(33,100.)], automation: None },
++Case { name: "drive24-8voices", phrase: Phrase::Eight, settings: CHORD, extra: &[(8,8.),(31,1.),(32,24.),(33,100.)], automation: None },
++Case { name: "drive36-4voices", phrase: Phrase::Chord, settings: CHORD, extra: &[(8,4.),(31,1.),(32,36.),(33,100.)], automation: None },
++Case { name: "drive36-8voices", phrase: Phrase::Eight, settings: CHORD, extra: &[(8,8.),(31,1.),(32,36.),(33,100.)], automation: None },
++Case { name: "drive48-4voices", phrase: Phrase::Chord, settings: CHORD, extra: &[(8,4.),(31,1.),(32,48.),(33,100.)], automation: None },
++Case { name: "drive48-8voices", phrase: Phrase::Eight, settings: CHORD, extra: &[(8,8.),(31,1.),(32,48.),(33,100.)], automation: None },
++    ]
+ }
+ 
+ struct Event {
+@@ -311,7 +193,7 @@
+         Phrase::Mono => (500, 400),
+         Phrase::Bass => (250, 190),
+         Phrase::Arpeggio => (250, 160),
+-        Phrase::Chord => (2000, 1750),
++        Phrase::Chord | Phrase::Eight | Phrase::Full => (2000, 1750),
+         Phrase::Idle => (2000, 0),
+     };
+     if !matches!(case.phrase, Phrase::Idle) {
+@@ -326,11 +208,15 @@
+                 Phrase::Arpeggio => &[60, 64, 67, 72, 67, 64, 62, 67][n % 8..n % 8 + 1],
+                 Phrase::Chord if n % 2 == 0 => &[48, 55, 60, 64],
+                 Phrase::Chord => &[53, 60, 65, 69],
++                Phrase::Eight if n % 2 == 0 => &[48, 55, 60, 64, 67, 72, 76, 79],
++                Phrase::Eight => &[53, 60, 65, 69, 72, 77, 81, 84],
++                Phrase::Full if n % 2 == 0 => &[48, 55, 60, 64, 67, 72, 76, 79, 48, 55, 60, 64, 67, 72, 76, 79, 48, 55, 60, 64, 67, 72, 76, 79, 48, 55, 60, 64, 67, 72, 76, 79],
++                Phrase::Full => &[53, 60, 65, 69, 72, 77, 81, 84, 53, 60, 65, 69, 72, 77, 81, 84, 53, 60, 65, 69, 72, 77, 81, 84, 53, 60, 65, 69, 72, 77, 81, 84],
+                 Phrase::Idle => unreachable!(),
+             };
+             for (i, &pitch) in pitches.iter().enumerate() {
+                 let note = Note {
+-                    id: (n * 4 + i + 1) as i32,
++                    id: (n * 32 + i + 1) as i32,
+                     channel: 0,
+                     pitch,
+                 };

@@ -118,3 +118,15 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [R18-sparse-cursors: 変更キューのあるパラメーターをビット集合で走査する](Optimization-12h-R18-sparse-cursors-2026-11-04)
 
 - [C4-combined: 第4統合候補](Optimization-12h-C4-combined-2026-11-04)
+
+- [R19-stereo-svf: ステレオSVF状態をまとめた場合の統合版での比較](Optimization-12h-R19-stereo-svf-2026-11-04)
+
+- [R20-adaa-sse41: ADAA関数全体をSSE4.1で特殊化する](Optimization-12h-R20-adaa-sse41-2026-11-04)
+
+- [O22: 発振器の定常入力準備とVoice系列生成](Optimization-12h-O22-prepared-series-2026-11-04)
+
+- [O20: 実ユニゾン数を設定変更時に保持する](Optimization-12h-O20-cached-unison-count-2026-11-04)
+
+- [Distortion: Softテーブルの次数・間隔・飽和範囲](Optimization-12h-D7-soft-tables-2026-11-04)
+
+- [P1: 実行命令数から残った処理を調べる](Optimization-12h-P1-instructions-2026-11-04)

@@ -67,8 +67,16 @@ float32では26条件、40,348,800チャンネルサンプル中5,262サンプ�
 
 [[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coherent/absolute-error-f32.png|alt=強い共振のfloat32差]]
 
+Sine専用入口へ分離した同じ演算式について、MIDI0/12/24・補助Tune−500/0/500cent・Mod=0.000001/0.1/10%・Cutoffを基音の3倍/5倍・Q10/LP2・32同位相高ゲイン・44.1/96kHz・3秒の低音108条件も確認した。f64最大差1.125×10⁻⁸、float32最大差0.00048828125で、全条件が0.001未満だった。
+
 101テストとClippyが成功した。共振条件を含めた全出力形式で目標を達成したとは扱わず、性能と精度の条件を分けて記録する。
 
 [最終20ブロック統計](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final.json)・[最終差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final.patch)・[PM追加ケース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/pm-wave-suite.patch)・[標準音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-standard/audio.json)・[stress音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-stress/audio.json)・[持続音](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-sustain/audio.json)・[位相走査](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short-grid/grid.json)・[共振96条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coherent/audio.json)
 
 初期3案: [h=1・幅0.05](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments.json)／[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-fundamental.patch)、[Sine・幅0.2](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-wide.json)／[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-wide.patch)、[7次・幅0.15・除算](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short.json)／[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short.patch)。
+
+[低音・共振108条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-low-coherent/audio.json)
+
+低いSquare/Saw/Triangleの急峻な変化へ変調源の微小差が伝わる条件も調べた。MIDI0/12/24、Osc1のMod=200%、SineのOsc2 Tune−500/0cent、Osc3 Tune+2400cent・Mod10/200%、32同位相・各Osc/Master+12dB・44.1/96kHz・3秒の72条件では、f64最大差0.00039345、float32最大差0.00036621で、全条件が0.001未満だった。
+
+[急峻な低音キャリア72条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-steep-carrier/audio.json)

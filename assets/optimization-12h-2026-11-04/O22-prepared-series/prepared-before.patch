@@ -1,0 +1,162 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 01f0dae..ac7f1ba 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -242,6 +242,22 @@ impl Oscillator {
+         self.generate_optional_sample::<false>(input, sample_rate);
+     }
+ 
++    /// 位相変調なしの定常入力を、出力を作らず指定サンプル数だけ進める。
++    /// 位相とNoiseは従来どおり1サンプルずつ同じ順序で更新する。
++    pub(super) fn advance_samples(&mut self, input: &OscillatorInput, rate: f64, count: usize) {
++        debug_assert!(!input.phase_modulated);
++        let mut input = *input;
++        input.active = count != 0;
++        let first = self.generate_optional_sample::<false>(&input, rate);
++        if first.count == 0 { return; }
++        for _ in 1..count {
++            if input.waveform == Waveform::Noise {
++                for _ in 0..first.count { self.state.noise.next_f64(); }
++            }
++            self.update_sample(&input);
++        }
++    }
++
+     #[inline]
+     fn generate_optional_sample<const OUTPUT: bool>(
+         &mut self,
+diff --git a/src/plugin.rs b/src/plugin.rs
+index a6bda3f..2410a87 100644
+--- a/src/plugin.rs
++++ b/src/plugin.rs
+@@ -1020,8 +1020,13 @@ fn generate_output_samples(
+             nonzero |= write(offset as usize, synth.generate_sample());
+         }
+     } else {
+-        for offset in range {
+-            nonzero |= write(offset as usize, synth.generate_sample());
++        let mut samples = [[0.0; 2]; 32];
++        for start in (range.start..range.end).step_by(samples.len()) {
++            let count = (range.end - start).min(samples.len() as i32) as usize;
++            synth.generate_samples(&mut samples[..count]);
++            for (offset, &sample) in samples[..count].iter().enumerate() {
++                nonzero |= write(start as usize + offset, sample);
++            }
+         }
+     }
+     nonzero
+diff --git a/src/synth.rs b/src/synth.rs
+index 93352c7..ce579cc 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -240,6 +240,50 @@ impl Synthesizer {
+             .count() as u32
+     }
+ 
++    /// パラメーターとノートが一定の区間を、Voiceごとのサンプル系列で加算する。
++    pub fn generate_samples(&mut self, output: &mut [[f64; 2]]) {
++        if output.is_empty() { return; }
++        if self.state.transition != 0 || self.state.processing != self.state.requested_processing {
++            for out in output { *out = self.generate_sample(); }
++            return;
++        }
++        self.state.started = true;
++        let clipper = self.state.processing;
++        let gain = self.state.master_gain;
++        output.fill([0.0; 2]);
++        if clipper == ClipperType::None {
++            for chunk in output.chunks_mut(32) {
++                let mut voice_output = [[0.0; 2]; 32];
++                for voice in &mut self.state.voices[..self.state.used_voices] {
++                    voice.generate_samples(self.state.sample_rate, &self.state.panning_gains, &self.state.mono_gains, &mut voice_output[..chunk.len()]);
++                    for (out, value) in chunk.iter_mut().zip(voice_output) {
++                        out[0] += value[0]; out[1] += value[1];
++                    }
++                }
++            }
++            for out in output {
++                let current = out.map(|v| v * gain);
++                *out = std::mem::replace(&mut self.state.previous_dry, current);
++            }
++        } else {
++            for chunk in output.chunks_mut(32) {
++                let mut dry = [[0.0; 2]; 32];
++                let mut distortion = self.state.distortion;
++                distortion.clipper = clipper;
++                for voice in &mut self.state.voices[..self.state.used_voices] {
++                    for (out, dry) in chunk.iter_mut().zip(&mut dry) {
++                        let (input, wet) = voice.generate_distorted_sample(self.state.sample_rate, &self.state.panning_gains, &self.state.mono_gains, &distortion);
++                        for ch in 0..2 { dry[ch] += input[ch]; out[ch] += wet[ch]; }
++                    }
++                }
++                for (out, dry) in chunk.iter_mut().zip(dry) {
++                    let dry = std::mem::replace(&mut self.state.previous_dry, dry.map(|v| v * gain));
++                    *out = std::array::from_fn(|ch| dry[ch] * (1.0 - distortion.mix) + (out[ch] * gain) * distortion.mix);
++                }
++            }
++        }
++    }
++
+     pub fn generate_sample(&mut self) -> [f64; 2] {
+         self.state.started = true;
+         if self.state.transition == 0 && self.state.processing != self.state.requested_processing {
+diff --git a/src/voice.rs b/src/voice.rs
+index df892c5..ff15a09 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -247,11 +247,42 @@ impl Voice {
+     }
+ 
+     /// Voiceの3発振器・音量AHDSR・SVFまでをホストレートで処理する。
++    #[inline]
+     pub fn generate_sample(
+-        &mut self,
+-        sample_rate: f64,
+-        gains: &PanningGains,
+-        mono_gains: &[f64; 2],
++        &mut self, sample_rate: f64, gains: &PanningGains, mono_gains: &[f64; 2],
++    ) -> [f64; 2] {
++        self.generate_one_sample::<true>(sample_rate, gains, mono_gains)
++    }
++
++    /// 消音・無変調の補助発振器は、定常入力の確認を系列で共用する。
++    pub fn generate_samples(
++        &mut self, sample_rate: f64, gains: &PanningGains, mono_gains: &[f64; 2],
++        output: &mut [[f64; 2]],
++    ) {
++        if output.is_empty() { return; }
++        if self.state.oscillator_gains[1..] == [0.0; 2]
++            && self.state.phase_depths == [0.0; 2]
++        {
++            let mut active = 0;
++            for value in output {
++                *value = self.generate_one_sample::<false>(sample_rate, gains, mono_gains);
++                active += usize::from(self.state.oscillator_inputs[0].active);
++            }
++            let last_active = self.state.oscillator_inputs[0].active;
++            for i in 1..3 {
++                let input = &mut self.state.oscillator_inputs[i];
++                input.active = last_active;
++                input.phase_modulation = 0.0;
++                input.phase_modulated = false;
++                self.state.oscillators[i].advance_samples(input, sample_rate, active);
++            }
++        } else {
++            for value in output { *value = self.generate_sample(sample_rate, gains, mono_gains); }
++        }
++    }
++
++    fn generate_one_sample<const AUX: bool>(
++        &mut self, sample_rate: f64, gains: &PanningGains, mono_gains: &[f64; 2],
+     ) -> [f64; 2] {
+         if !(sample_rate.is_finite() & (sample_rate > 0.0)) {
+             return [0.0; 2];
+@@ -285,7 +316,7 @@ impl Voice {
+         let depths = [0.0, self.state.phase_depths[0], self.state.phase_depths[1]];
+         let mut modulation = 0.0;
+         // 同じサンプル時刻の生波形をOsc3→Osc2→Osc1へ渡す。
+-        for i in (0..3).rev() {
++        for i in (0..if AUX { 3 } else { 1 }).rev() {
+             self.state.oscillator_inputs[i].active = active;
+             let input = &mut self.state.oscillator_inputs[i];
+             input.phase_modulation = modulation;
