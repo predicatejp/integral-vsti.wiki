@@ -1,0 +1,25 @@
+{
+  "family": "standard-control",
+  "source_commit": "4aa7f97eb39324644ef9dd13d0eba16ff00f8f51",
+  "started_utc": "2026-11-04T08:45:48.559048+00:00",
+  "ended_utc": "2026-11-04T08:53:33.701105+00:00",
+  "exit_code": 0,
+  "command": [
+    "<bench-venv>/bin/python",
+    "<campaign>/bench_prebuilt.py",
+    "--before",
+    "<campaign>-baseline",
+    "--after",
+    "<repository>",
+    "--build-cpu",
+    "10",
+    "--harness",
+    "<campaign>/block-control-standard.rs",
+    "--blocks",
+    "40",
+    "--seed",
+    "140001",
+    "--output",
+    "<campaign>/results/final2/standard-control/performance.json"
+  ]
+}
