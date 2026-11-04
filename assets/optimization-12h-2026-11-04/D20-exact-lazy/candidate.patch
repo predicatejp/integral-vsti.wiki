@@ -1,0 +1,148 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index 0dc27ff..e68400b 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -32,6 +32,8 @@ struct DistortionState {
+     input: [[f64; 2]; 2],
+     /// Soft用の過去2点の原始関数。Clipper切替時にresetする。
+     integral: [[f64; 2]; 2],
++    /// 直接評価で省いたF2履歴は、次の一般差商の直前に復元する。
++    integral_valid: [bool; 2],
+ }
+ 
+ #[cfg_attr(test, derive(Clone))]
+@@ -44,12 +46,14 @@ impl Distortion {
+             state: DistortionState {
+                 input: [[0.0; 2]; 2],
+                 integral: [[0.0; 2]; 2],
++                integral_valid: [true; 2],
+             },
+         }
+     }
+     pub fn reset(&mut self) {
+         self.state.input = [[0.0; 2]; 2];
+         self.state.integral = [[0.0; 2]; 2];
++        self.state.integral_valid = [true; 2];
+     }
+     /// Wetだけを出力する。DryとMixはホストレートで独立して処理する。
+     #[inline]
+@@ -118,43 +122,49 @@ impl Distortion {
+                 if SOFT {
+                     self.state.integral[0][1] = self.state.integral[0][0];
+                     self.state.integral[1][1] = self.state.integral[1][0];
++                    self.state.integral_valid[1] = self.state.integral_valid[0];
+                 }
+                 *value = left;
+                 continue;
+             }
+             let x = input[ch] * gain;
+             let previous = self.state.input[0][ch];
+-            let values = if SOFT { soft::eval(x) } else { [0.0; 4] };
+-            let integral = values[0];
+-            let out = {
+-                // 第2差商は入力の置換に対称。外側の分母を最大幅にして桁落ちを抑える。
+-                let mut v = [
+-                    (x, integral),
+-                    (previous, self.state.integral[0][ch]),
+-                    (self.state.input[1][ch], self.state.integral[1][ch]),
+-                ];
+-                if v[0].0 > v[1].0 {
+-                    v.swap(0, 1);
+-                }
+-                if v[1].0 > v[2].0 {
+-                    v.swap(1, 2);
+-                }
+-                if v[0].0 > v[1].0 {
+-                    v.swap(0, 1);
+-                }
+-                let [(a, ga), (b, gb), (c, gc)] = v;
+-                if !SOFT {
+-                    hard_second(a, b, c)
+-                } else {
+-                    soft::second(a, b, c, ga, gb, gc)
++            let older = self.state.input[1][ch];
++            // F2を計算する前に入力を並べる。添字は原順のF2履歴との対応を保つ。
++            let mut v = [(x, 0_usize), (previous, 1), (older, 2)];
++            if v[0].0 > v[1].0 {
++                v.swap(0, 1);
++            }
++            if v[1].0 > v[2].0 {
++                v.swap(1, 2);
++            }
++            if v[0].0 > v[1].0 {
++                v.swap(0, 1);
++            }
++            let [(a, ai), (b, bi), (c, ci)] = v;
++            let out = if !SOFT {
++                hard_second(a, b, c)
++            } else if let Some(out) = soft::direct_second(a, b, c) {
++                self.state.integral_valid[ch] = false;
++                out
++            } else {
++                if !self.state.integral_valid[ch] {
++                    self.state.integral[0][ch] = soft::eval(previous)[0];
++                    self.state.integral[1][ch] = soft::eval(older)[0];
+                 }
++                let integral = soft::eval(x)[0];
++                let integrals = [
++                    integral,
++                    self.state.integral[0][ch],
++                    self.state.integral[1][ch],
++                ];
++                self.state.integral[1][ch] = self.state.integral[0][ch];
++                self.state.integral[0][ch] = integral;
++                self.state.integral_valid[ch] = true;
++                soft::general_second(a, b, c, integrals[ai], integrals[bi], integrals[ci])
+             };
+             self.state.input[1][ch] = previous;
+             self.state.input[0][ch] = x;
+-            if SOFT {
+-                self.state.integral[1][ch] = self.state.integral[0][ch];
+-                self.state.integral[0][ch] = integral;
+-            }
+             left = out;
+             *value = out;
+         }
+diff --git a/src/distortion/soft.rs b/src/distortion/soft.rs
+index 7ae868d..cccbf7b 100644
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -86,8 +86,24 @@ fn secant(a: f64, b: f64, ga: f64, gb: f64) -> f64 {
+     }
+     (gb - ga) / d
+ }
++// 同一セルと完全飽和は、既存の式のままF2履歴を使わずに求める。
++// 入力はa<=b<=c。Noneの場合だけgeneral_secondを呼ぶ。
+ #[inline]
+-pub(super) fn second(
++pub(super) fn direct_second(mut a: f64, mut b: f64, mut c: f64) -> Option<f64> {
++    let mut sign = 1.;
++    if c <= 0. {
++        (a, b, c) = (-c, -b, -a);
++        sign = -1.;
++    }
++    if a >= 16. {
++        return Some(sign);
++    }
++    local_second(a, b, c).map(|y| sign * y)
++}
++
++// direct_secondがNoneとなった、F2の差商または近接点求積を処理する。
++#[inline]
++pub(super) fn general_second(
+     mut a: f64,
+     mut b: f64,
+     mut c: f64,
+@@ -101,12 +117,6 @@ pub(super) fn second(
+         (ga, gb, gc) = (-gc, -gb, -ga);
+         sign = -1.;
+     }
+-    if a >= 16. {
+-        return sign;
+-    }
+-    if let Some(y) = local_second(a, b, c) {
+-        return sign * y;
+-    }
+     let span = c - a;
+     if span < 0.001 {
+         // 区間境界をまたぐ近接3点は5次精度の三角形求積。重みの合計は1。

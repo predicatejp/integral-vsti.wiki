@@ -1,0 +1,48 @@
+{
+  "purpose": "Exploratory exact local-cell / saturation outputs with deferred F2 history; preserve the existing formulas and audio output; separate from all final validation families",
+  "commit": "f275c9d22f359d165926ec4cd58025d443965cac",
+  "standard": {
+    "cases": 23,
+    "blocks": 10,
+    "seed": 130111,
+    "harness": "standard-23.rs",
+    "harness_sha256": "ef80fbe63acc1900e24d90db57965cfae13b0e5c84a5ee7423281350a9e2e888"
+  },
+  "holdout": {
+    "cases": 8,
+    "blocks": 10,
+    "seed": 130112,
+    "harness": "holdout-series.rs",
+    "harness_sha256": "5d458929a674819cdbfb4169f78a55c30a96bab77e1cc52a312955f162552baf"
+  },
+  "protocol": {
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "burn_in_ms": 10,
+    "minimum_burn_in_cycles": 1,
+    "cooldown_seconds": 5,
+    "rate": 48000,
+    "buffer": 256,
+    "cpu": 0,
+    "build_cpu": 8,
+    "deterministic_initialization_seed": true,
+    "alternative": "two-sided",
+    "correction": "holm"
+  },
+  "build_only": false,
+  "measurements_started": false,
+  "build_started": false,
+  "acceptance": {
+    "accuracy": "all finite outputs numerically equal; report signed-zero differences separately; track input history and only currently valid F2 history bitwise",
+    "performance": "do not accept a significant regression in any tested case; report partial improvements and all regressions",
+    "scope": "no product source integration; temporary candidate only"
+  },
+  "precision_cases": [
+    "All existing distortion tests, same numeric tolerances",
+    "Deterministic input streams with previous/current/equal points at every i/64 cell boundary and its adjacent representable values, both signs",
+    "Saturation boundaries -16/+16 and repeated/monotonic/cross-sign inputs; 0 and signed zero; FTZ-normal/subnormal interval controls",
+    "mono -> stereo -> mono, Gain jumps and per-sample ramps, reset, Clipper changes through Synth transition",
+    "Standard57 + stress12 + coherent18 + high-Dry63 f64/f32 comparisons with fixed RNG",
+    "State: input history always matches; when integral_valid is true both F2 samples match reference; false may retain unobserved stale data until restored"
+  ]
+}

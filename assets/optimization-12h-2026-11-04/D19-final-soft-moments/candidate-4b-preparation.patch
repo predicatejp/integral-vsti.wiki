@@ -1,0 +1,174 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index 2312394..3200e11 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -32,6 +32,8 @@ struct DistortionState {
+     input: [[f64; 2]; 2],
+     /// Soft用の過去2点の原始関数。Clipper切替時にresetする。
+     integral: [[f64; 2]; 2],
++    /// 小振幅経路で省略した原始関数を、必要になった時点で左右別に復元する。
++    integral_valid: [bool; 2],
+ }
+ 
+ #[cfg_attr(test, derive(Clone))]
+@@ -44,12 +46,14 @@ impl Distortion {
+             state: DistortionState {
+                 input: [[0.0; 2]; 2],
+                 integral: [[0.0; 2]; 2],
++                integral_valid: [true; 2],
+             },
+         }
+     }
+     pub fn reset(&mut self) {
+         self.state.input = [[0.0; 2]; 2];
+         self.state.integral = [[0.0; 2]; 2];
++        self.state.integral_valid = [true; 2];
+     }
+     /// Wetだけを出力する。DryとMixはホストレートで独立して処理する。
+     #[inline]
+@@ -118,15 +122,27 @@ impl Distortion {
+                 if SOFT {
+                     self.state.integral[0][1] = self.state.integral[0][0];
+                     self.state.integral[1][1] = self.state.integral[1][0];
++                    self.state.integral_valid[1] = self.state.integral_valid[0];
+                 }
+                 *value = left;
+                 continue;
+             }
+             let x = input[ch] * gain;
+             let previous = self.state.input[0][ch];
+-            let values = if SOFT { soft::eval(x) } else { [0.0; 4] };
+-            let integral = values[0];
+-            let out = {
++            let older = self.state.input[1][ch];
++            let small = SOFT && x.abs() <= 0.4 && previous.abs() <= 0.4 && older.abs() <= 0.4;
++            if SOFT && !small && !self.state.integral_valid[ch] {
++                self.state.integral[0][ch] = soft::eval(previous)[0];
++                self.state.integral[1][ch] = soft::eval(older)[0];
++            }
++            let integral = if SOFT && !small {
++                soft::eval(x)[0]
++            } else {
++                0.0
++            };
++            let out = if small {
++                soft_polynomial(x, previous, older)
++            } else {
+                 // 第2差商は入力の置換に対称。外側の分母を最大幅にして桁落ちを抑える。
+                 let mut v = [
+                     (x, integral),
+@@ -152,6 +168,7 @@ impl Distortion {
+             self.state.input[1][ch] = previous;
+             self.state.input[0][ch] = x;
+             if SOFT {
++                self.state.integral_valid[ch] = !small;
+                 self.state.integral[1][ch] = self.state.integral[0][ch];
+                 self.state.integral[0][ch] = integral;
+             }
+@@ -162,6 +179,21 @@ impl Distortion {
+     }
+ }
+ 
++// |x|<=0.4のtanhを奇数5次多項式で近似し、ADAA2を対称多項式で評価する。
++// d_n = 2*c_n/((n+1)*(n+2))。履歴の順序と重複点に依存しない。
++#[inline]
++fn soft_polynomial(a: f64, b: f64, c: f64) -> f64 {
++    const D1: f64 = 0.9999785955104751 / 3.0;
++    const D3: f64 = -0.3322483648460848 / 10.0;
++    const D5: f64 = 0.1193944644031754 / 21.0;
++    let e1 = a + b + c;
++    let e2 = a * b + a * c + b * c;
++    let e3 = a * b * c;
++    let q = e1 * e1;
++    e1 * (D1 + D3 * (q - 2. * e2) + D5 * (q - e2) * (q - 3. * e2))
++        + e3 * (D3 + D5 * (3. * q - 2. * e2))
++}
++
+ // 三角形分布の生存関数を[-1,1]で積分する。
+ // 区間内の位置を正規化し、大きい入力同士の差引きと二乗のオーバーフローを避ける。
+ fn hard_second(a: f64, b: f64, c: f64) -> f64 {
+@@ -202,6 +234,52 @@ fn hard_second(a: f64, b: f64, c: f64) -> f64 {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    const SOFT_ERROR: f64 = 1.5e-6;
++
++    #[test]
++    fn small_amplitude_polynomial_and_cache_boundaries() {
++        for i in -4000..=4000 {
++            let x = f64::from(i) / 10000.;
++            assert!((soft_polynomial(x, x, x) - x.tanh()).abs() < SOFT_ERROR);
++        }
++        let mut distortion = Distortion::new();
++        let mut history = [[0.0; 2]; 2];
++        for (input, gain) in [
++            ([0.1, 0.1], 1.0),
++            ([0.2, 0.2], 1.0),
++            ([0.3, -0.25], 1.0),
++            ([0.5, 0.1], 2.0),
++            ([-0.3, 0.2], 1.0),
++            ([0.1, -0.2], 0.1),
++            ([0.2, 0.1], 1.0),
++            ([0.3, 0.3], 12.0),
++            ([0.0, 0.0], 1.0),
++        ] {
++            let parameters = DistortionParameters {
++                clipper: ClipperType::Soft,
++                gain,
++                mix: 1.0,
++            };
++            let current = input.map(|x| x * gain);
++            let actual = distortion.process_sample(input, &parameters);
++            for ch in 0..2 {
++                let mut x = [current[ch], history[0][ch], history[1][ch]];
++                x.sort_by(f64::total_cmp);
++                let [a, b, c] = x;
++                let expected = soft::second(
++                    a,
++                    b,
++                    c,
++                    soft::eval(a)[0],
++                    soft::eval(b)[0],
++                    soft::eval(c)[0],
++                );
++                assert!((actual[ch] - expected).abs() < SOFT_ERROR);
++            }
++            history[1] = history[0];
++            history[0] = current;
++        }
++    }
+     #[test]
+     #[cfg(not(miri))]
+     fn subnormal_interval_with_normal_endpoints_remains_finite() {
+@@ -303,8 +381,16 @@ mod tests {
+                 d.process_sample([x, -x], &p);
+                 d.process_sample([x, -x], &p);
+                 let out = d.process_sample([x, -x], &p);
+-                assert!((out[0] - expected).abs() < 7e-8, "{clipper:?} {x}: {out:?}");
+-                assert!((out[1] + expected).abs() < 7e-8);
++                let tolerance = if clipper == ClipperType::Soft && (x * p.gain).abs() <= 0.4 {
++                    SOFT_ERROR
++                } else {
++                    7e-8
++                };
++                assert!(
++                    (out[0] - expected).abs() < tolerance,
++                    "{clipper:?} {x}: {out:?}"
++                );
++                assert!((out[1] + expected).abs() < tolerance);
+             }
+         }
+     }
+@@ -358,6 +444,12 @@ mod tests {
+                 for x in input {
+                     out = d.process_sample([x, -x], &p);
+                 }
++                let tolerance =
++                    if clipper == ClipperType::Soft && input.iter().all(|x| x.abs() <= 0.4) {
++                        SOFT_ERROR
++                    } else {
++                        tolerance
++                    };
+                 assert!(
+                     (out[0] - expected).abs() < tolerance,
+                     "{clipper:?} {input:?}: {out:?} {expected}"

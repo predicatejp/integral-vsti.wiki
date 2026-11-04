@@ -1,0 +1,723 @@
+{
+  "plan": {
+    "before": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "after": "4aa7f97eb39324644ef9dd13d0eba16ff00f8f51",
+    "cpu": 4,
+    "groups": [
+      {
+        "group": "audio-standard",
+        "main": null,
+        "stress": false,
+        "seconds": 6,
+        "block": 256,
+        "rates": [
+          44100,
+          48000,
+          96000
+        ],
+        "cases": 69,
+        "compared_channel_samples": 51915600,
+        "harness_sha256": "723aeeb4c66356f2fef642ffe5ad06bd3e375596633355a3d219cf7939197233",
+        "case_keys": [
+          [
+            "auto-cutoff",
+            44100
+          ],
+          [
+            "auto-cutoff",
+            48000
+          ],
+          [
+            "auto-cutoff",
+            96000
+          ],
+          [
+            "auto-drive",
+            44100
+          ],
+          [
+            "auto-drive",
+            48000
+          ],
+          [
+            "auto-drive",
+            96000
+          ],
+          [
+            "auto-mix",
+            44100
+          ],
+          [
+            "auto-mix",
+            48000
+          ],
+          [
+            "auto-mix",
+            96000
+          ],
+          [
+            "auto-pan",
+            44100
+          ],
+          [
+            "auto-pan",
+            48000
+          ],
+          [
+            "auto-pan",
+            96000
+          ],
+          [
+            "auto-phase-mod",
+            44100
+          ],
+          [
+            "auto-phase-mod",
+            48000
+          ],
+          [
+            "auto-phase-mod",
+            96000
+          ],
+          [
+            "auto-resonance",
+            44100
+          ],
+          [
+            "auto-resonance",
+            48000
+          ],
+          [
+            "auto-resonance",
+            96000
+          ],
+          [
+            "auto-volume",
+            44100
+          ],
+          [
+            "auto-volume",
+            48000
+          ],
+          [
+            "auto-volume",
+            96000
+          ],
+          [
+            "auto-width",
+            44100
+          ],
+          [
+            "auto-width",
+            48000
+          ],
+          [
+            "auto-width",
+            96000
+          ],
+          [
+            "extra-auto-amp-sustain",
+            44100
+          ],
+          [
+            "extra-auto-amp-sustain",
+            48000
+          ],
+          [
+            "extra-auto-amp-sustain",
+            96000
+          ],
+          [
+            "extra-auto-detune",
+            44100
+          ],
+          [
+            "extra-auto-detune",
+            48000
+          ],
+          [
+            "extra-auto-detune",
+            96000
+          ],
+          [
+            "extra-auto-osc-tune",
+            44100
+          ],
+          [
+            "extra-auto-osc-tune",
+            48000
+          ],
+          [
+            "extra-auto-osc-tune",
+            96000
+          ],
+          [
+            "extra-auto-osc-volume",
+            44100
+          ],
+          [
+            "extra-auto-osc-volume",
+            48000
+          ],
+          [
+            "extra-auto-osc-volume",
+            96000
+          ],
+          [
+            "hard-lead",
+            44100
+          ],
+          [
+            "hard-lead",
+            48000
+          ],
+          [
+            "hard-lead",
+            96000
+          ],
+          [
+            "idle-pad",
+            44100
+          ],
+          [
+            "idle-pad",
+            48000
+          ],
+          [
+            "idle-pad",
+            96000
+          ],
+          [
+            "phase-mod-bell",
+            44100
+          ],
+          [
+            "phase-mod-bell",
+            48000
+          ],
+          [
+            "phase-mod-bell",
+            96000
+          ],
+          [
+            "saw-bass",
+            44100
+          ],
+          [
+            "saw-bass",
+            48000
+          ],
+          [
+            "saw-bass",
+            96000
+          ],
+          [
+            "saw-chords",
+            44100
+          ],
+          [
+            "saw-chords",
+            48000
+          ],
+          [
+            "saw-chords",
+            96000
+          ],
+          [
+            "sine-mono",
+            44100
+          ],
+          [
+            "sine-mono",
+            48000
+          ],
+          [
+            "sine-mono",
+            96000
+          ],
+          [
+            "slow-pad",
+            44100
+          ],
+          [
+            "slow-pad",
+            48000
+          ],
+          [
+            "slow-pad",
+            96000
+          ],
+          [
+            "soft-bass",
+            44100
+          ],
+          [
+            "soft-bass",
+            48000
+          ],
+          [
+            "soft-bass",
+            96000
+          ],
+          [
+            "square-lead",
+            44100
+          ],
+          [
+            "square-lead",
+            48000
+          ],
+          [
+            "square-lead",
+            96000
+          ],
+          [
+            "three-osc-keys",
+            44100
+          ],
+          [
+            "three-osc-keys",
+            48000
+          ],
+          [
+            "three-osc-keys",
+            96000
+          ],
+          [
+            "triangle-pluck",
+            44100
+          ],
+          [
+            "triangle-pluck",
+            48000
+          ],
+          [
+            "triangle-pluck",
+            96000
+          ]
+        ]
+      },
+      {
+        "group": "audio-stress",
+        "main": "stress-main.rs",
+        "stress": true,
+        "seconds": 6,
+        "block": 256,
+        "rates": [
+          44100,
+          48000,
+          96000
+        ],
+        "cases": 12,
+        "compared_channel_samples": 9028800,
+        "harness_sha256": "462bdfcfc92450a229c753cbf2fb86464dfb6adce0c571563429e33cc0a53e3d",
+        "case_keys": [
+          [
+            "stress-noise",
+            44100
+          ],
+          [
+            "stress-noise",
+            48000
+          ],
+          [
+            "stress-noise",
+            96000
+          ],
+          [
+            "stress-overload",
+            44100
+          ],
+          [
+            "stress-overload",
+            48000
+          ],
+          [
+            "stress-overload",
+            96000
+          ],
+          [
+            "stress-smooth",
+            44100
+          ],
+          [
+            "stress-smooth",
+            48000
+          ],
+          [
+            "stress-smooth",
+            96000
+          ],
+          [
+            "stress-stepped",
+            44100
+          ],
+          [
+            "stress-stepped",
+            48000
+          ],
+          [
+            "stress-stepped",
+            96000
+          ]
+        ]
+      },
+      {
+        "group": "audio-variable-block",
+        "main": "batch-stress-main.rs",
+        "stress": true,
+        "seconds": 6,
+        "block": 256,
+        "rates": [
+          44100,
+          48000,
+          96000
+        ],
+        "cases": 9,
+        "compared_channel_samples": 6771600,
+        "harness_sha256": "4461baf1dae84c1bccf43f031d484f13e1447f47348860d3f0a00900041450a7",
+        "case_keys": [
+          [
+            "batch-phase0",
+            44100
+          ],
+          [
+            "batch-phase0",
+            48000
+          ],
+          [
+            "batch-phase0",
+            96000
+          ],
+          [
+            "batch-phase1",
+            44100
+          ],
+          [
+            "batch-phase1",
+            48000
+          ],
+          [
+            "batch-phase1",
+            96000
+          ],
+          [
+            "batch-phase2",
+            44100
+          ],
+          [
+            "batch-phase2",
+            48000
+          ],
+          [
+            "batch-phase2",
+            96000
+          ]
+        ]
+      },
+      {
+        "group": "audio-coherent-attack",
+        "main": "coherent-attack-series-main.rs",
+        "stress": false,
+        "seconds": 12,
+        "block": 127,
+        "rates": [
+          44100,
+          48000,
+          96000
+        ],
+        "cases": 15,
+        "compared_channel_samples": 22572000,
+        "harness_sha256": "df2f0fb880e244e17bddd80d4ddbb37382087be341c9921864ed07543cea83b8",
+        "case_keys": [
+          [
+            "coherent-attack-note127",
+            44100
+          ],
+          [
+            "coherent-attack-note127",
+            48000
+          ],
+          [
+            "coherent-attack-note127",
+            96000
+          ],
+          [
+            "coherent-attack-note16",
+            44100
+          ],
+          [
+            "coherent-attack-note16",
+            48000
+          ],
+          [
+            "coherent-attack-note16",
+            96000
+          ],
+          [
+            "coherent-attack-note36",
+            44100
+          ],
+          [
+            "coherent-attack-note36",
+            48000
+          ],
+          [
+            "coherent-attack-note36",
+            96000
+          ],
+          [
+            "coherent-attack-note69",
+            44100
+          ],
+          [
+            "coherent-attack-note69",
+            48000
+          ],
+          [
+            "coherent-attack-note69",
+            96000
+          ],
+          [
+            "coherent-attack-note96",
+            44100
+          ],
+          [
+            "coherent-attack-note96",
+            48000
+          ],
+          [
+            "coherent-attack-note96",
+            96000
+          ]
+        ]
+      }
+    ],
+    "total_conditions": 105,
+    "total_compared_channel_samples": 90288000,
+    "measurement": "absolute sample error; no alignment, amplitude fitting, normalization or tolerance relaxation"
+  },
+  "commands": [
+    [
+      "<python>",
+      "<output>/audio-reproduction/audio_compare.py",
+      "--before",
+      "<before>",
+      "--after",
+      "<after>",
+      "--output",
+      "<output>/audio-standard",
+      "--harness",
+      "<output>/audio-reproduction/block-control-standard.rs",
+      "--rates",
+      "44100",
+      "48000",
+      "96000",
+      "--seconds",
+      "6",
+      "--block",
+      "256"
+    ],
+    [
+      "<python>",
+      "<output>/audio-reproduction/audio_compare.py",
+      "--before",
+      "<before>",
+      "--after",
+      "<after>",
+      "--output",
+      "<output>/audio-stress",
+      "--harness",
+      "<output>/audio-reproduction/block-control-standard.rs",
+      "--rates",
+      "44100",
+      "48000",
+      "96000",
+      "--seconds",
+      "6",
+      "--block",
+      "256",
+      "--main-source",
+      "<output>/audio-reproduction/stress-main.rs",
+      "--stress"
+    ],
+    [
+      "<python>",
+      "<output>/audio-reproduction/audio_compare.py",
+      "--before",
+      "<before>",
+      "--after",
+      "<after>",
+      "--output",
+      "<output>/audio-variable-block",
+      "--harness",
+      "<output>/audio-reproduction/block-control-standard.rs",
+      "--rates",
+      "44100",
+      "48000",
+      "96000",
+      "--seconds",
+      "6",
+      "--block",
+      "256",
+      "--main-source",
+      "<output>/audio-reproduction/batch-stress-main.rs",
+      "--stress"
+    ],
+    [
+      "<python>",
+      "<output>/audio-reproduction/audio_compare.py",
+      "--before",
+      "<before>",
+      "--after",
+      "<after>",
+      "--output",
+      "<output>/audio-coherent-attack",
+      "--harness",
+      "<output>/audio-reproduction/block-control-standard.rs",
+      "--rates",
+      "44100",
+      "48000",
+      "96000",
+      "--seconds",
+      "12",
+      "--block",
+      "127",
+      "--main-source",
+      "<output>/audio-reproduction/coherent-attack-series-main.rs"
+    ]
+  ],
+  "execute": true,
+  "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "affinity": [
+    4
+  ],
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "before": {
+    "commit": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "source_sha256": "1e56218974cbd2680ad5ed6cfa97fad1287949ef8fd34b3b191a90d558e5bb4c"
+  },
+  "after": {
+    "commit": "4aa7f97eb39324644ef9dd13d0eba16ff00f8f51",
+    "source_sha256": "5585ee779b0a131d7527c6ae20347aa7ac9184310a458e93f26cadf39ecfdec4"
+  },
+  "runs": [
+    {
+      "group": "audio-standard",
+      "started_utc": "2026-11-04T09:30:37.648539+00:00",
+      "command": [
+        "<python>",
+        "<output>/audio-reproduction/audio_compare.py",
+        "--before",
+        "<before>",
+        "--after",
+        "<after>",
+        "--output",
+        "<output>/audio-standard",
+        "--harness",
+        "<output>/audio-reproduction/block-control-standard.rs",
+        "--rates",
+        "44100",
+        "48000",
+        "96000",
+        "--seconds",
+        "6",
+        "--block",
+        "256"
+      ],
+      "returncode": 0,
+      "seconds": 19.58905950933695,
+      "finished_utc": "2026-11-04T09:30:57.237593+00:00"
+    },
+    {
+      "group": "audio-stress",
+      "started_utc": "2026-11-04T09:30:57.238166+00:00",
+      "command": [
+        "<python>",
+        "<output>/audio-reproduction/audio_compare.py",
+        "--before",
+        "<before>",
+        "--after",
+        "<after>",
+        "--output",
+        "<output>/audio-stress",
+        "--harness",
+        "<output>/audio-reproduction/block-control-standard.rs",
+        "--rates",
+        "44100",
+        "48000",
+        "96000",
+        "--seconds",
+        "6",
+        "--block",
+        "256",
+        "--main-source",
+        "<output>/audio-reproduction/stress-main.rs",
+        "--stress"
+      ],
+      "returncode": 0,
+      "seconds": 26.544071830809116,
+      "finished_utc": "2026-11-04T09:31:23.782240+00:00"
+    },
+    {
+      "group": "audio-variable-block",
+      "started_utc": "2026-11-04T09:31:23.782714+00:00",
+      "command": [
+        "<python>",
+        "<output>/audio-reproduction/audio_compare.py",
+        "--before",
+        "<before>",
+        "--after",
+        "<after>",
+        "--output",
+        "<output>/audio-variable-block",
+        "--harness",
+        "<output>/audio-reproduction/block-control-standard.rs",
+        "--rates",
+        "44100",
+        "48000",
+        "96000",
+        "--seconds",
+        "6",
+        "--block",
+        "256",
+        "--main-source",
+        "<output>/audio-reproduction/batch-stress-main.rs",
+        "--stress"
+      ],
+      "returncode": 0,
+      "seconds": 6.030909061431885,
+      "finished_utc": "2026-11-04T09:31:29.813623+00:00"
+    },
+    {
+      "group": "audio-coherent-attack",
+      "started_utc": "2026-11-04T09:31:29.814042+00:00",
+      "command": [
+        "<python>",
+        "<output>/audio-reproduction/audio_compare.py",
+        "--before",
+        "<before>",
+        "--after",
+        "<after>",
+        "--output",
+        "<output>/audio-coherent-attack",
+        "--harness",
+        "<output>/audio-reproduction/block-control-standard.rs",
+        "--rates",
+        "44100",
+        "48000",
+        "96000",
+        "--seconds",
+        "12",
+        "--block",
+        "127",
+        "--main-source",
+        "<output>/audio-reproduction/coherent-attack-series-main.rs"
+      ],
+      "returncode": 0,
+      "seconds": 33.517491072416306,
+      "finished_utc": "2026-11-04T09:32:03.331534+00:00"
+    }
+  ]
+}
