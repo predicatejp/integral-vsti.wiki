@@ -1,0 +1,74 @@
+Prepared before: 1e56218974cbd2680ad5ed6cfa97fad1287949ef8fd34b3b191a90d558e5bb4c
+Prepared after: bd762381872547684c0afc01371047faf29345d104f9edead36d716876dbe213
+Prepared both binaries; waiting for <campaign>/measurement.lock
+Acquired measurement lock on CPU 16
+Block 1/20: 16 randomized runs
+Block 2/20: 16 randomized runs
+Block 3/20: 16 randomized runs
+Block 4/20: 16 randomized runs
+Block 5/20: 16 randomized runs
+Block 6/20: 16 randomized runs
+Block 7/20: 16 randomized runs
+Block 8/20: 16 randomized runs
+Block 9/20: 16 randomized runs
+Block 10/20: 16 randomized runs
+Block 11/20: 16 randomized runs
+Block 12/20: 16 randomized runs
+Block 13/20: 16 randomized runs
+Block 14/20: 16 randomized runs
+Block 15/20: 16 randomized runs
+Block 16/20: 16 randomized runs
+Block 17/20: 16 randomized runs
+Block 18/20: 16 randomized runs
+Block 19/20: 16 randomized runs
+Block 20/20: 16 randomized runs
+Result: <campaign>/results/final/ecore/performance.json
+sine-mono: blocks=20, df=19, faster, audio=same
+  before     mean=84.3517 sd=0.8827 median=84.0837 min=83.0441 max=85.8262 ns
+  after      mean=29.3959 sd=0.1091 median=29.3755 min=29.2800 max=29.6831 ns
+  difference mean=-54.9559 sd=0.9237 median=-54.6512 min=-56.4841 max=-53.7357 ns
+  t=-266.067069656479 p(two-sided)=2.133658107119267e-35 p(Holm)=8.534632428477068e-35 CI95(per case)=[-55.3881835029284, -54.523559697071605]
+  diagnostics: Shapiro p=0.04233375098567212, difference lag-1 r=-0.09921286665551933
+saw-chords: blocks=20, df=19, faster, audio=same
+  before     mean=716.5354 sd=1.3856 median=716.3246 min=714.7146 max=720.7606 ns
+  after      mean=370.2563 sd=0.1270 median=370.2179 min=370.0778 max=370.5608 ns
+  difference mean=-346.2792 sd=1.4144 median=-346.0926 min=-350.5751 max=-344.3576 ns
+  t=-1094.8994450360356 p(two-sided)=4.537722624233315e-47 p(Holm)=3.630178099386652e-46 CI95(per case)=[-346.9411309937398, -345.61722740626016]
+  diagnostics: Shapiro p=0.038837768599194515, difference lag-1 r=-0.1785565467738551
+phase-mod-bell: blocks=20, df=19, faster, audio=same
+  before     mean=337.0634 sd=1.0454 median=336.7270 min=335.7701 max=339.2254 ns
+  after      mean=183.7649 sd=0.1666 median=183.7755 min=183.5184 max=184.1310 ns
+  difference mean=-153.2985 sd=1.0899 median=-152.9923 min=-155.6592 max=-152.0903 ns
+  t=-629.02197876819 p(two-sided)=1.6989141271405244e-42 p(Holm)=1.189239888998367e-41 CI95(per case)=[-153.8085893064524, -152.78841049354753]
+  diagnostics: Shapiro p=0.02675804513965318, difference lag-1 r=0.04381329858291038
+soft-bass: blocks=20, df=19, faster, audio=same
+  before     mean=152.7104 sd=1.0101 median=152.2545 min=151.2383 max=154.3850 ns
+  after      mean=85.8171 sd=0.0613 median=85.8136 min=85.7186 max=85.9378 ns
+  difference mean=-66.8933 sd=1.0115 median=-66.3700 min=-68.6664 max=-65.4681 ns
+  t=-295.7671513242346 p(two-sided)=2.8583046869069372e-36 p(Holm)=1.4291523434534687e-35 CI95(per case)=[-67.36672562033458, -66.41997147966542]
+  diagnostics: Shapiro p=0.024868584374921482, difference lag-1 r=-0.19333881676651976
+hard-lead: blocks=20, df=19, faster, audio=changed
+  before     mean=134.8092 sd=1.1661 median=134.3223 min=133.3932 max=137.2487 ns
+  after      mean=66.9773 sd=0.1026 median=66.9626 min=66.8227 max=67.3171 ns
+  difference mean=-67.8320 sd=1.1789 median=-67.4170 min=-70.2428 max=-66.4044 ns
+  t=-257.30945949992275 p(two-sided)=4.029247516975062e-35 p(Holm)=9.275122541157794e-35 CI95(per case)=[-68.38373638426414, -67.28020951573588]
+  diagnostics: Shapiro p=0.040680934347808215, difference lag-1 r=-0.1921269275340507
+auto-cutoff: blocks=20, df=19, faster, audio=same
+  before     mean=742.6648 sd=3.6372 median=742.0687 min=738.3446 max=749.3690 ns
+  after      mean=418.5220 sd=3.0251 median=417.8079 min=414.9547 max=426.1876 ns
+  difference mean=-324.1428 sd=4.5757 median=-324.6124 min=-331.7438 max=-314.8226 ns
+  t=-316.80757261934724 p(two-sided)=7.747318329885717e-37 p(Holm)=4.6483909979314306e-36 CI95(per case)=[-326.284277490893, -322.001307509107]
+  diagnostics: Shapiro p=0.6936590776167604, difference lag-1 r=0.11153195806315215
+auto-phase-mod: blocks=20, df=19, faster, audio=same
+  before     mean=392.1472 sd=4.3668 median=390.6894 min=387.8221 max=404.1003 ns
+  after      mean=253.7565 sd=4.4378 median=252.6729 min=251.0775 max=271.1712 ns
+  difference mean=-138.3908 sd=6.7940 median=-138.3856 min=-149.0854 max=-117.0123 ns
+  t=-91.09555127942936 p(two-sided)=1.46412498254706e-26 p(Holm)=1.46412498254706e-26 CI95(per case)=[-141.57043987416284, -135.2110694258372]
+  diagnostics: Shapiro p=0.01508484327996375, difference lag-1 r=0.022455627161200403
+extra-auto-osc-tune: blocks=20, df=19, faster, audio=same
+  before     mean=1008.4511 sd=3.6493 median=1007.5433 min=1004.5468 max=1019.0980 ns
+  after      mean=566.8264 sd=6.2742 median=564.4135 min=559.2263 max=589.0029 ns
+  difference mean=-441.6247 sd=7.5693 median=-442.7664 min=-456.0645 max=-419.3510 ns
+  t=-260.9223974534944 p(two-sided)=3.0917075137192646e-35 p(Holm)=9.275122541157794e-35 CI95(per case)=[-445.1672667118634, -438.0821627881368]
+  diagnostics: Shapiro p=0.028504081475984978, difference lag-1 r=0.08775535848341351
+not_detected means no detected difference, not equivalence or approval.

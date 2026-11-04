@@ -1,0 +1,50 @@
+{
+  "scope": "Sine Table::second and sine_average_sample arithmetic; excludes sort, selection guards, Bank mix/gain, integer address math, history updates and output mixing",
+  "constant_operands": [
+    "T2",
+    "T4",
+    "T6",
+    "n",
+    "scale",
+    "sign"
+  ],
+  "folding": "Only wholly constant expression trees; does not remove multiply-by-one/add-zero or perform CSE/FMA.",
+  "baseline_distinct_points": {
+    "add_sub": 30,
+    "multiply": 22,
+    "floor": 3,
+    "to_int": 3,
+    "to_float": 3,
+    "divide_variable": 3,
+    "coefficient_cell_reads": 3
+  },
+  "baseline_three_points_in_same_cell": {
+    "add_sub": 17,
+    "multiply": 18,
+    "floor": 1,
+    "to_int": 1,
+    "to_float": 1,
+    "coefficient_cell_reads": 1
+  },
+  "carrier_sine_moment": {
+    "add_sub": 23,
+    "multiply": 29,
+    "sign_change": 2,
+    "divide_constant": 3,
+    "floor": 1,
+    "to_int": 1,
+    "to_float": 1,
+    "coefficient_cell_reads": 1
+  },
+  "baseline_cell_crossing": {
+    "floor": 8,
+    "coefficient_cell_reads": 7,
+    "explanation": "One trial locator, then seven raw-waveform quadrature locations."
+  },
+  "moment_guards": {
+    "add_sub": 1,
+    "compare": 2,
+    "abs": 1
+  },
+  "instructions_measured": false
+}

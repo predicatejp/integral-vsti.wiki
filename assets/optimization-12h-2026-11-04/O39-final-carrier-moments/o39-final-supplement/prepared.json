@@ -1,0 +1,171 @@
+{
+  "base": "5548de0b01977699044555e7fa6bb9059e20c2cf",
+  "timing_performed": true,
+  "audio_scan_performed": true,
+  "timing": {
+    "before": {
+      "commit": "5548de0b01977699044555e7fa6bb9059e20c2cf",
+      "dirty": false,
+      "source_sha256": "2e9b47242becdf39d55f15ed6133d534307d580cf543dd14bd813aff62634cf6",
+      "harness_sha256": "ef80fbe63acc1900e24d90db57965cfae13b0e5c84a5ee7423281350a9e2e888",
+      "binary_sha256": "6cc5872e795dee225e9e892e59d2a733e38d390cfb4ff51260ee6bc772d8678c",
+      "cache_key": "a16fc62722f37604dc6e1071508b5f04315d2a011ad6893418af83ceda729876",
+      "patch_base_commit": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+      "binary": "standard"
+    },
+    "after": {
+      "commit": "5548de0b01977699044555e7fa6bb9059e20c2cf",
+      "dirty": true,
+      "source_sha256": "b9835287b2495c1e073786c1b20e2391d5825c4e8119bf5e1dc2b1fd840648db",
+      "harness_sha256": "ef80fbe63acc1900e24d90db57965cfae13b0e5c84a5ee7423281350a9e2e888",
+      "binary_sha256": "408a7f2b325c06208899e7e8dbb6b459a198da588a654d5f6c139262d20a9249",
+      "cache_key": "9118ee3b060c02b124675b978ba4ccdf91387cc52bb380d9dbcfa69552f321d5",
+      "patch_base_commit": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+      "binary": "standard"
+    }
+  },
+  "accuracy": {
+    "before": {
+      "binary": "before-accuracy",
+      "binary_sha256": "a09ae2512dbe8ecea06d9cdcfdd0a6796ca8aa6192378608865605053e0998a4",
+      "source_sha256": "94e69afe71768087c1bb30a80958b56a06fa3d1dd8c30aa447f0ec2f26078e3f",
+      "harness_sha256": "b130cfeca790141f79188c305afa9c38d6e16175fd41ed519bd10f0a226b7fc8",
+      "random_initialization": "deterministic per-instance counter, same source replacement for both sides"
+    },
+    "after": {
+      "binary": "after-accuracy",
+      "binary_sha256": "56f461dc91847f016f61f9888abc6b079f4a88251eb20c78e602017470deb8af",
+      "source_sha256": "d66f59761ffad8e748cbf51ebfa383a500e8009b65aea41de2ebf317cbe71e3e",
+      "harness_sha256": "b130cfeca790141f79188c305afa9c38d6e16175fd41ed519bd10f0a226b7fc8",
+      "random_initialization": "deterministic per-instance counter, same source replacement for both sides"
+    }
+  },
+  "fixtures": {
+    "standard": {
+      "main_sha256": "025cf6551e1c69a41623d92919acf1713486ac7f5c779ff0279488a892690969",
+      "planned_rates": [
+        44100,
+        48000,
+        96000
+      ],
+      "planned_seconds": 6,
+      "planned_comparisons": 69,
+      "completed_comparisons": 69
+    },
+    "stress": {
+      "main_sha256": "2075fd1e97d79b1bef5297231e41dd0e29a81452ceda07fdda542373786ce937",
+      "planned_rates": [
+        44100,
+        48000,
+        96000
+      ],
+      "planned_seconds": 6,
+      "planned_comparisons": 12,
+      "completed_comparisons": 12
+    },
+    "coherent": {
+      "main_sha256": "48ed72f16b6ae70aff3d901bb5fca33c7f84f47f352bf9e2e64a96a84ab45bc3",
+      "planned_rates": [
+        44100,
+        96000
+      ],
+      "planned_seconds": 3,
+      "planned_comparisons": 96,
+      "completed_comparisons": 96
+    },
+    "coincident-unison": {
+      "main_sha256": "8c1547d1bf7a6dc299d9cd0ab51fe0e8b16a9358390f3a6766c613acc0594538",
+      "planned_rates": [
+        44100,
+        96000
+      ],
+      "planned_seconds": 3,
+      "planned_comparisons": 8,
+      "completed_comparisons": 8
+    },
+    "sustain": {
+      "main_sha256": "9a0b7ef8abdc69046046359b175e6405eb1a69987738e90867f35fa1942566a1",
+      "planned_rates": [
+        44100,
+        48000,
+        96000
+      ],
+      "planned_seconds": 10,
+      "planned_comparisons": 18,
+      "completed_comparisons": 18
+    },
+    "low-coherent": {
+      "main_sha256": "b243ca7037b1d409a7b0460387709fa399895f0214f45b4db548d2f59a5bafcb",
+      "planned_rates": [
+        44100,
+        96000
+      ],
+      "planned_seconds": 3,
+      "planned_comparisons": 108,
+      "completed_comparisons": 108
+    },
+    "steep": {
+      "main_sha256": "c009303ec19b4a5bf7e828c36e635d30cb8f519199c3e1bbd929635112bee0c1",
+      "planned_rates": [
+        44100,
+        96000
+      ],
+      "planned_seconds": 3,
+      "planned_comparisons": 72,
+      "completed_comparisons": 72
+    },
+    "filtered-steep": {
+      "main_sha256": "0c47ef858b89698dcb16bdb142a9f5514f256ceec217e99a6ae5a515c69b8389",
+      "planned_rates": [
+        44100,
+        96000
+      ],
+      "planned_seconds": 3,
+      "planned_comparisons": 24,
+      "completed_comparisons": 24
+    },
+    "unison-steep": {
+      "main_sha256": "f50b6a25bf04d960f578bbe6f129c9f40cbcf95468d5c6b69eb3fb146bf406bf",
+      "planned_rates": [
+        44100,
+        96000
+      ],
+      "planned_seconds": 3,
+      "planned_comparisons": 48,
+      "completed_comparisons": 48
+    }
+  },
+  "build_affinity": [
+    4
+  ],
+  "timing_cases": [
+    "sine-mono",
+    "saw-bass",
+    "triangle-pluck",
+    "square-lead",
+    "saw-chords",
+    "slow-pad",
+    "three-osc-keys",
+    "phase-mod-bell",
+    "soft-bass",
+    "hard-lead",
+    "idle-pad",
+    "auto-cutoff",
+    "auto-resonance",
+    "auto-drive",
+    "auto-mix",
+    "auto-pan",
+    "auto-volume",
+    "auto-width",
+    "auto-phase-mod",
+    "extra-auto-detune",
+    "extra-auto-amp-sustain",
+    "extra-auto-osc-volume",
+    "extra-auto-osc-tune"
+  ],
+  "accuracy_selector": "SAMPLE_VSTI_ACCURACY_FIXTURE environment variable",
+  "accuracy_arguments": "OUTPUT_DIRECTORY SAMPLE_RATE SECONDS BLOCK_SIZE",
+  "status": "accuracy and fixed 20-block timing complete; candidate not adopted",
+  "final_reference_commit": "4f5df638c64e63d05e01129f7aa13f573cca38cb",
+  "base_relationship": "Prepared from 5548; subsequent source differences are test-only. Production DSP is identical; compiled binaries and their hashes remain the actual experimental artifacts."
+}

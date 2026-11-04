@@ -1,0 +1,26 @@
+{
+  "family": "heldout",
+  "source_commit": "0ff42a745a5ca7d50d4e41b2525bf13f17aca6a8",
+  "started_utc": "2026-11-04T06:57:59.209195+00:00",
+  "ended_utc": "2026-11-04T07:04:53.831143+00:00",
+  "exit_code": 0,
+  "command": [
+    "<bench-venv>/bin/python",
+    "<campaign>/bench_prebuilt.py",
+    "--before",
+    "<campaign>-baseline",
+    "--after",
+    "<repository>",
+    "--build-cpu",
+    "10",
+    "--harness",
+    "<campaign>/final-validation-standard.rs",
+    "--blocks",
+    "40",
+    "--seed",
+    "130002",
+    "--deterministic",
+    "--output",
+    "<campaign>/results/final/heldout/performance.json"
+  ]
+}

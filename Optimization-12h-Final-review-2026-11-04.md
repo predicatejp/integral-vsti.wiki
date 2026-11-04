@@ -37,3 +37,13 @@
 | `clipper_switches_do_not_fade_or_reset_dry` | 3000→1200 | 各300サンプルでNone→Soft→Hard→Noneを完走し、66サンプルの各遷移とDryの一致を検証。 |
 
 `interpolation_preserves_integer_boundaries_and_fractional_positions` の表全域・整数変換の端点検証、入力不正値・最高音・各波形、SVFの左右独立性は縮小しない。Envelopeの12000サンプル試験はNote Offが6789、releaseが最大約4160サンプル後に完了するため、単純な512/1024への置換は境界検証を失う。今回の最小案ではそのままとする。
+
+## 採用版4aa7f97の追加レビュー：停止後の系列省略
+
+中心版`4b310e3`から採用版`4aa7f97`までのDSP音声演算の変更は、R61の`Voice::generate_samples`への11行追加である。その他のDSPファイルの差分はテスト内にある。測定比較元`4f5df63`の製品DSPは中心版と同じで、測定候補と採用版のVoiceソースはバイト単位で一致する。この対応は[採用記録](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/adoption.json)に保存した。
+
+空系列は従来どおり状態を変更せず、非空系列は必ず最初の通常サンプルを生成する。その後、Filter=None・Amp/Cutoff両Envelopeが停止済み・Osc1入力もinactiveの全条件が揃うときだけ残りを0で埋める。通常サンプルで入力activeは3発振器同時に更新され、停止済みEnvelopeの時計は進まない。先頭サンプルの更新直後にreleaseが完了した場合は入力activeがtrueのため省略せず、次の通常処理による同期を保つ。片方のEnvelopeだけが動いている場合も省略しない。
+
+設定とノートは系列区間内で一定で、pending通知と設定再評価は先頭で従来の順に処理する。無効レート・無効Envelope設定では従来と同じく更新されない状態を保持し、復帰後の先頭サンプルが再評価する。Filter=Noneへの変更時の履歴消去は先頭で実施され、有効なFilterの残響はこの分岐へ入らない。Distortionの系列処理はVoice生成の外側で引き続き呼ばれるため、ゼロDryに対するADAA履歴、1サンプル遅延、混合は継続する。Synthesizerの使用済み枠数、未使用枠の遅延RESET、Polyphonyとノート割当は変更されない。
+
+既存の[Voice全状態照合](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/state-precision.json)は44.1/44.1005/48/96kHz・3位相・5波形・独立releaseの240設定、122,880区間・10,068,720frameで、出力と全状態のビット差が0だった。[Synthesizer全状態照合](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/synth-state-precision.json)も12設定・12,288区間・1,011,492frameで差0。空・奇数長・32境界、PM/消音、停止後の再発音、同時刻On/Off、Polyphony32→1→32、無効入力からの復帰を含む。音声69通常・12急変・9可変長の計67,716,000チャンネルサンプルもf64/f32・符号付きゼロまで一致した。これらは[R61の独立比較](Optimization-12h-R61-post-release-cold-2026-11-04)として、基準`27ecc45`対中心版`4b310e3`の精度資料と分けて保持する。今回の読み合わせでも追加修正を要する境界不一致は見つからなかった。

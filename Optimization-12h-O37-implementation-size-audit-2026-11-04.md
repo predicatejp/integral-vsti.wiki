@@ -1,8 +1,8 @@
 # O37: 実装規模と責務の監査
 
-固定main `27ecc45e105abaab7497e26146ca5a6d0c68dce4` と `4b310e3ee7d1452d22c0a61b43b7230290a0f8f2` の製品差分を監査した。製品コードは差引748行増え、32 Voiceを含むSynthesizerStateは27,128 bytes（19.17%）減った。主な追加は、定常区間をまとめる系列入口、設定変更時の準備、Envelopeの現在段の計算である。
+固定main `27ecc45e105abaab7497e26146ca5a6d0c68dce4` と `4aa7f97eb39324644ef9dd13d0eba16ff00f8f51` の製品差分を監査した。製品コードは差引759行増え、32 Voiceを含むSynthesizerStateは27,128 bytes（19.17%）減った。主な追加は、定常区間をまとめる系列入口、設定変更時の準備、Envelopeの現在段の計算である。
 
-[[assets/optimization-12h-2026-11-04/O37-implementation-size-audit/implementation-size-audit.png|alt=責務別の変更行とVoiceのState内訳]]
+[[assets/optimization-12h-2026-11-04/O37-implementation-size-audit/implementation-size-audit.png|alt=最終4aa版の変更行とVoiceのState内訳]]
 
 ## 変更行数
 
@@ -10,14 +10,15 @@
 
 | 区分 | 追加 | 削除 | 差引 |
 |---|---:|---:|---:|
-| 製品コード | 1,064 | 316 | +748 |
-| 回帰テスト | 643 | 32 | +611 |
+| 製品コード | 1,075 | 316 | +759 |
+| 回帰テスト | 711 | 52 | +659 |
 | 標準ベンチマーク | 53 | 15 | +38 |
-| README | 5 | 2 | +3 |
+| README | 11 | 3 | +8 |
+| 検証設定 | 2 | 2 | 0 |
 
 | 製品の担当範囲 | 本体追加 | 本体削除 | 主な理由 |
 |---|---:|---:|---|
-| Voice | 275 | 56 | 設定ごとの準備失効、定常区間とPM系列の生成 |
+| Voice | 286 | 56 | 設定ごとの準備失効、定常区間とPM系列の生成、完了後の無音区間の省略 |
 | Synthesizer | 197 | 44 | 有効枠への設定配送、未使用枠の省略、系列加算 |
 | Envelope | 172 | 38 | ノート通知、設定変更時の検証、絶対時刻から現在段だけを評価 |
 | Oscillatorと波形表 | 119 | 60 | 準備と生成の分離、消音時の状態更新、表の参照保持 |
@@ -49,12 +50,12 @@ ADAAの`Bank`は80→32 bytes（−48）、通常波形の`Selection`は24→32 
 
 | 場所 | 監査結果 |
 |---|---|
-| [Oscillatorの帯域入口](https://github.com/predicatejp/sample-vsti/blob/4b310e3ee7d1452d22c0a61b43b7230290a0f8f2/src/oscillator.rs#L338) | 転送だけの形だが、Sine/Noiseの生成本体へ帯域ループを展開しないための`inline(never)`境界。消音時だけ迂回したO35もSineなどで悪化したため維持する |
-| [Voiceの単発入口](https://github.com/predicatejp/sample-vsti/blob/4b310e3ee7d1452d22c0a61b43b7230290a0f8f2/src/voice.rs#L321) | 単発生成の大きい本体をSynthesizerへ重複展開しない。系列側は同じ`generate_one_sample`を準備済みとして使う。通常の単発／系列経路の数式を別実装へコピーしていない |
-| [DistortionのADAA入口](https://github.com/predicatejp/sample-vsti/blob/4b310e3ee7d1452d22c0a61b43b7230290a0f8f2/src/distortion.rs#L85) | 単発は非inlineの境界、系列は型選択後に共通innerをinlineする。両方で同じADAA式と履歴更新を共有する |
-| [Filterの出力選択](https://github.com/predicatejp/sample-vsti/blob/4b310e3ee7d1452d22c0a61b43b7230290a0f8f2/src/filter.rs#L308) | Low/High/Bandを段の外で選び、不要な出力計算を削除できるようconst値を渡す。SVFの式・Stateの所有はSVFに残る |
-| [VoiceのPM系列](https://github.com/predicatejp/sample-vsti/blob/4b310e3ee7d1452d22c0a61b43b7230290a0f8f2/src/voice.rs#L357) | scalarと系列でCutoffのcent→Hz式とFilter接続が重複する。定常区間のEnvelope先行処理とOsc3→2→1の依存順を保つため、ループ構成は異なる。将来の式変更時は両入口の同期が必要 |
-| [SVFの左右処理](https://github.com/predicatejp/sample-vsti/blob/4b310e3ee7d1452d22c0a61b43b7230290a0f8f2/src/filter.rs#L179) | scalar式とSSE2式の二つが存在する。既存の単体SVF入口と、左右の独立履歴を同時処理する実装として必要。新しい係数式は増やしていない |
+| [Oscillatorの帯域入口](https://github.com/predicatejp/sample-vsti/blob/4aa7f97eb39324644ef9dd13d0eba16ff00f8f51/src/oscillator.rs#L338) | 転送だけの形だが、Sine/Noiseの生成本体へ帯域ループを展開しないための`inline(never)`境界。消音時だけ迂回したO35もSineなどで悪化したため維持する |
+| [Voiceの単発入口](https://github.com/predicatejp/sample-vsti/blob/4aa7f97eb39324644ef9dd13d0eba16ff00f8f51/src/voice.rs#L321) | 単発生成の大きい本体をSynthesizerへ重複展開しない。系列側は同じ`generate_one_sample`を準備済みとして使う。通常の単発／系列経路の数式を別実装へコピーしていない |
+| [DistortionのADAA入口](https://github.com/predicatejp/sample-vsti/blob/4aa7f97eb39324644ef9dd13d0eba16ff00f8f51/src/distortion.rs#L85) | 単発は非inlineの境界、系列は型選択後に共通innerをinlineする。両方で同じADAA式と履歴更新を共有する |
+| [Filterの出力選択](https://github.com/predicatejp/sample-vsti/blob/4aa7f97eb39324644ef9dd13d0eba16ff00f8f51/src/filter.rs#L308) | Low/High/Bandを段の外で選び、不要な出力計算を削除できるようconst値を渡す。SVFの式・Stateの所有はSVFに残る |
+| [VoiceのPM系列](https://github.com/predicatejp/sample-vsti/blob/4aa7f97eb39324644ef9dd13d0eba16ff00f8f51/src/voice.rs#L357) | scalarと系列でCutoffのcent→Hz式とFilter接続が重複する。定常区間のEnvelope先行処理とOsc3→2→1の依存順を保つため、ループ構成は異なる。将来の式変更時は両入口の同期が必要 |
+| [SVFの左右処理](https://github.com/predicatejp/sample-vsti/blob/4aa7f97eb39324644ef9dd13d0eba16ff00f8f51/src/filter.rs#L179) | scalar式とSSE2式の二つが存在する。既存の単体SVF入口と、左右の独立履歴を同時処理する実装として必要。新しい係数式は増やしていない |
 
 既存の単体Oscillator/SVF入口はコンポーネント検証とベンチマークが使う。消音更新のテスト用入口は`cfg(test)`で限定されている。系列処理の作業配列は32要素の固定長で、Stateへ二重保持しない。標準ベンチマークのfallback traitは比較元に系列入口がない場合の測定用に置かれている。
 
@@ -73,7 +74,9 @@ Voiceの系列入口は「区間先頭で必要な準備を済ませる」と説
 [集計・描画スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O37-implementation-size-audit/implementation-size-audit.py)へリポジトリ、比較元commit、対象commit、出力先を渡す。Gitに保存されたソースを一時ディレクトリへ展開し、終了時に消去する。Python・NumPy・Matplotlib・Git・Rustを使用する。
 
 ```sh
-python implementation-size-audit.py REPOSITORY 27ecc45 4b310e3 OUTPUT_DIRECTORY
+python implementation-size-audit.py REPOSITORY 27ecc45 4aa7f97 OUTPUT_DIRECTORY
 ```
 
 [再現JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O37-implementation-size-audit/implementation-size-audit.json)に完全なcommit ID、コンパイラー、ファイル別の行数、Stateの各フィールドと変更、サイズ・整列を保存した。[生成表](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O37-implementation-size-audit/implementation-size-tables.md)も同時に更新する。最終commitを指定し直せば、行数・State・図を再生成できる。
+
+構造体のサイズは4b版で実測した。最終4aa版にはR61の無音区間省略が加わるが、同じRust 1.99.1で全7 StateとBank・Selectionの宣言が一致することを[宣言の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O37-implementation-size-audit/final4aa-build/layout-equivalence.json)で確認したため、サイズの実測値を引き継いだ。変更行数は4aa版で再集計した。

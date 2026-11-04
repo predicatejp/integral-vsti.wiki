@@ -1,0 +1,27 @@
+{
+  "family": "windows-sample32",
+  "source_commit": "4f5df638c64e63d05e01129f7aa13f573cca38cb",
+  "started_utc": "2026-11-04T07:38:49.140320+00:00",
+  "ended_utc": "2026-11-04T07:43:05.668994+00:00",
+  "exit_code": 0,
+  "command": [
+    "<bench-venv>/bin/python",
+    "<campaign>/bench_plugin_windows.py",
+    "--before",
+    "<campaign>/final-libs/baseline.dll",
+    "--after",
+    "<campaign>/final-libs/candidate.dll",
+    "--binary",
+    "<campaign>/plugin-windows/sample32.exe",
+    "--harness",
+    "<campaign>/reproduction-tools/plugin-windows32.rs",
+    "--sample-precision",
+    "32",
+    "--blocks",
+    "20",
+    "--seed",
+    "130009",
+    "--output",
+    "<campaign>/results/final/windows-sample32/performance.json"
+  ]
+}

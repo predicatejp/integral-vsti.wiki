@@ -22,18 +22,26 @@ python tools/bench_plugin.py --before baseline.so --after candidate.so --binary 
 
 `python tools/final_sensitivity.py result.json sensitivity.json` は、対応差の符号入替による補助検定を行う。主判定の対応t検定を置き換えず、差の正規性に対する感度を確認する。
 
-最終検証用の18ケースと計画はfinal-validation-*に固定した。元の14holdoutはPGO実験後には観測済みのケースとして扱う。新しい18ケースは候補の調整に使わず、最終候補の評価に使う。
+最終検証用の18ケースと計画はfinal-validation-*に固定した。元の14holdoutはPGO実験後には観測済みのケースとして扱う。追加18ケースは初回の候補固定前に定義し、初回評価後も同じ定義を保持した。R61採用後の最終確認は同じ18ケースを新しい無作為順序で再測定するため、未観測の新規ケースとは扱わない。
 
 ## ダウンロード
 
 - [checksums.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/checksums.json)
+- [final-execution-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-execution-plan.json)
+- [final-frozen-source-before-r61.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-frozen-source-before-r61.json)
+- [final-frozen-source.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-frozen-source.json)
 - [final-validation-manifest.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-validation-manifest.json)
 - [final-validation-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-validation-plan.json)
+- [final2-execution-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final2-execution-plan.json)
+- [measured-sources-manifest.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/measured-sources-manifest.json)
+- [measured-sources.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/measured-sources.tar.gz)
 - [reproduction-bases.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/reproduction-bases.tar.gz)
 - [reproduction-tools.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/reproduction-tools.tar.gz)
 
 ## 測定と最終検証の区別
 
-候補探索では多くの比較を行っているため、探索中のp値を最終的な性能保証とは扱わない。最終候補は固定基準との新しいブロック測定、および事前に固定した18ケースで確認する。t検定の診断量と全ブロックを保存し、差未検出を同等性とは解釈しない。
+measured-sources.tar.gzには性能測定時のcache keyに対応する実際のsrc patchと、固定乱数を挿入したharnessを保持する。各結果JSONのcache_keyから照合できる。
+
+候補探索では多くの比較を行っているため、探索中のp値を最終的な性能保証とは扱わない。最終候補は固定基準との新しいブロック測定、および事前に固定した追加18ケースで確認する。t検定の診断量と全ブロックを保存し、差未検出を同等性とは解釈しない。
 
 対応を保持する置換検定は [SciPy permutation_test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) のsamples方式を使用する。

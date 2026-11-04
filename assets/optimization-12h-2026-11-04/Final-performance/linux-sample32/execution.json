@@ -1,0 +1,27 @@
+{
+  "family": "linux-sample32",
+  "source_commit": "0ff42a745a5ca7d50d4e41b2525bf13f17aca6a8",
+  "started_utc": "2026-11-04T07:08:09.710696+00:00",
+  "ended_utc": "2026-11-04T07:11:25.618569+00:00",
+  "exit_code": 0,
+  "command": [
+    "<bench-venv>/bin/python",
+    "<campaign>/bench_plugin.py",
+    "--before",
+    "<campaign>/final-libs/baseline.so",
+    "--after",
+    "<campaign>/final-libs/candidate.so",
+    "--binary",
+    "<campaign>/plugin-sample32-harness/standard",
+    "--harness",
+    "<campaign>/plugin-sample32.rs",
+    "--sample-precision",
+    "32",
+    "--blocks",
+    "20",
+    "--seed",
+    "130004",
+    "--output",
+    "<campaign>/results/final/linux-sample32/performance.json"
+  ]
+}

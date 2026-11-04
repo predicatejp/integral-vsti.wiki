@@ -1,0 +1,31 @@
+{
+  "command": [
+    "<bench-venv>/bin/python",
+    "<campaign>/additional-confirmation20/measure_additional.py",
+    "--family",
+    "rate-buffer",
+    "--execute",
+    "--before",
+    "<campaign>-baseline",
+    "--after",
+    "<repository>",
+    "--before-commit",
+    "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "--after-commit",
+    "4f5df638c64e63d05e01129f7aa13f573cca38cb",
+    "--helper",
+    "<campaign>/bench_prebuilt.py",
+    "--cache",
+    "<campaign>/bench-cache",
+    "--lock",
+    "<campaign>/measurement.lock",
+    "--build-cpu",
+    "20",
+    "--output",
+    "<campaign>/results/final/robustness-rate-block-confirmation/performance.json"
+  ],
+  "started_utc": "2026-11-04T07:58:06.799800+00:00",
+  "finished_utc": "2026-11-04T08:02:03.065344+00:00",
+  "elapsed_seconds": 236.26553682982922,
+  "exit_code": 0
+}

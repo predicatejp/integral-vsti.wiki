@@ -1,0 +1,236 @@
+{
+  "reference": "before was frozen at 5548; production source is identical to final 4f5; this is an incremental candidate comparison, not main-to-final improvement",
+  "conditions": {
+    "schema": 4,
+    "deterministic_initialization_seed": false,
+    "suite_sha256": "ef80fbe63acc1900e24d90db57965cfae13b0e5c84a5ee7423281350a9e2e888",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+    "flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ],
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "cpu": "Intel(R) Core(TM) i9-14900K",
+    "affinity": [
+      0
+    ],
+    "build_affinity": [
+      4
+    ],
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "blocks": 20,
+    "burn_in_ms": 10,
+    "minimum_burn_in_cycles": 1,
+    "cooldown_seconds": 3,
+    "seed": 703639,
+    "cases": [
+      "sine-mono",
+      "saw-bass",
+      "triangle-pluck",
+      "square-lead",
+      "saw-chords",
+      "slow-pad",
+      "three-osc-keys",
+      "phase-mod-bell",
+      "soft-bass",
+      "hard-lead",
+      "idle-pad",
+      "auto-cutoff",
+      "auto-resonance",
+      "auto-drive",
+      "auto-mix",
+      "auto-pan",
+      "auto-volume",
+      "auto-width",
+      "auto-phase-mod",
+      "extra-auto-detune",
+      "extra-auto-amp-sustain",
+      "extra-auto-osc-volume",
+      "extra-auto-osc-tune"
+    ],
+    "alternative": "two-sided",
+    "alpha": 0.05,
+    "correction": "holm"
+  },
+  "status_counts": {
+    "slower": 1,
+    "not_detected": 20,
+    "faster": 2
+  },
+  "cases": {
+    "sine-mono": {
+      "change_percent": 8.147569731350579,
+      "status": "slower",
+      "before_mean_ns": 13.4589606,
+      "after_mean_ns": 14.5555388,
+      "p_holm": 6.235070764100655e-16
+    },
+    "saw-bass": {
+      "change_percent": 0.08636920544429216,
+      "status": "not_detected",
+      "before_mean_ns": 35.33001125,
+      "after_mean_ns": 35.3605255,
+      "p_holm": 1.0
+    },
+    "triangle-pluck": {
+      "change_percent": -0.22300832290306216,
+      "status": "not_detected",
+      "before_mean_ns": 55.8798651,
+      "after_mean_ns": 55.75524835,
+      "p_holm": 1.0
+    },
+    "square-lead": {
+      "change_percent": 0.5255656438117651,
+      "status": "not_detected",
+      "before_mean_ns": 33.6688294,
+      "after_mean_ns": 33.8457812,
+      "p_holm": 0.14261893002665232
+    },
+    "saw-chords": {
+      "change_percent": 0.16261296736317377,
+      "status": "not_detected",
+      "before_mean_ns": 187.7452979,
+      "after_mean_ns": 188.0505961,
+      "p_holm": 1.0
+    },
+    "slow-pad": {
+      "change_percent": 0.5281532103160735,
+      "status": "not_detected",
+      "before_mean_ns": 281.00190835,
+      "after_mean_ns": 282.48602895,
+      "p_holm": 0.950088950592252
+    },
+    "three-osc-keys": {
+      "change_percent": 0.44143214555794064,
+      "status": "not_detected",
+      "before_mean_ns": 184.98762680000002,
+      "after_mean_ns": 185.80422165,
+      "p_holm": 0.5846405909677139
+    },
+    "phase-mod-bell": {
+      "change_percent": -9.913044423204786,
+      "status": "faster",
+      "before_mean_ns": 82.53537915,
+      "after_mean_ns": 74.35361035,
+      "p_holm": 1.4711488359228646e-29
+    },
+    "soft-bass": {
+      "change_percent": 0.06969035218999942,
+      "status": "not_detected",
+      "before_mean_ns": 43.11636985,
+      "after_mean_ns": 43.1464178,
+      "p_holm": 1.0
+    },
+    "hard-lead": {
+      "change_percent": 0.30816066706729206,
+      "status": "not_detected",
+      "before_mean_ns": 35.8726508,
+      "after_mean_ns": 35.9831962,
+      "p_holm": 0.17062242815181594
+    },
+    "idle-pad": {
+      "change_percent": 0.20566511261652654,
+      "status": "not_detected",
+      "before_mean_ns": 0.9643833,
+      "after_mean_ns": 0.9663667,
+      "p_holm": 1.0
+    },
+    "auto-cutoff": {
+      "change_percent": 0.5124708473452921,
+      "status": "not_detected",
+      "before_mean_ns": 220.6338089,
+      "after_mean_ns": 221.76449285,
+      "p_holm": 1.0
+    },
+    "auto-resonance": {
+      "change_percent": -0.026851610489631028,
+      "status": "not_detected",
+      "before_mean_ns": 239.4353591,
+      "after_mean_ns": 239.37106685,
+      "p_holm": 1.0
+    },
+    "auto-drive": {
+      "change_percent": -0.1714143490625153,
+      "status": "not_detected",
+      "before_mean_ns": 460.55447184999997,
+      "after_mean_ns": 459.7650154,
+      "p_holm": 0.9213250790608303
+    },
+    "auto-mix": {
+      "change_percent": -0.06583714230160576,
+      "status": "not_detected",
+      "before_mean_ns": 459.1174365,
+      "after_mean_ns": 458.8151667,
+      "p_holm": 1.0
+    },
+    "auto-pan": {
+      "change_percent": -0.10305447038000404,
+      "status": "not_detected",
+      "before_mean_ns": 250.0793018,
+      "after_mean_ns": 249.8215839,
+      "p_holm": 1.0
+    },
+    "auto-volume": {
+      "change_percent": -0.38126444354723565,
+      "status": "not_detected",
+      "before_mean_ns": 236.2099365,
+      "after_mean_ns": 235.309352,
+      "p_holm": 1.0
+    },
+    "auto-width": {
+      "change_percent": -0.25293104945212086,
+      "status": "not_detected",
+      "before_mean_ns": 242.0957021,
+      "after_mean_ns": 241.4833669,
+      "p_holm": 1.0
+    },
+    "auto-phase-mod": {
+      "change_percent": -7.068286729203455,
+      "status": "faster",
+      "before_mean_ns": 150.54637365,
+      "after_mean_ns": 139.9053243,
+      "p_holm": 1.770002576886354e-17
+    },
+    "extra-auto-detune": {
+      "change_percent": -0.46752808259943324,
+      "status": "not_detected",
+      "before_mean_ns": 496.0960713,
+      "after_mean_ns": 493.77668285,
+      "p_holm": 1.0
+    },
+    "extra-auto-amp-sustain": {
+      "change_percent": 0.3782151011164636,
+      "status": "not_detected",
+      "before_mean_ns": 360.2382734,
+      "after_mean_ns": 361.60074895,
+      "p_holm": 1.0
+    },
+    "extra-auto-osc-volume": {
+      "change_percent": 0.2559533645018819,
+      "status": "not_detected",
+      "before_mean_ns": 263.4917112,
+      "after_mean_ns": 264.1661271,
+      "p_holm": 0.8906568893351843
+    },
+    "extra-auto-osc-tune": {
+      "change_percent": 0.27201051053440395,
+      "status": "not_detected",
+      "before_mean_ns": 293.02540495,
+      "after_mean_ns": 293.82246485,
+      "p_holm": 0.950088950592252
+    }
+  }
+}

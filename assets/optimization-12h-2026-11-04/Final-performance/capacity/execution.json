@@ -1,0 +1,38 @@
+{
+  "family": "capacity",
+  "command": [
+    "<bench-venv>/bin/python",
+    "<campaign>/additional-validation/measure_additional.py",
+    "--family",
+    "capacity",
+    "--execute",
+    "--before",
+    "<campaign>-baseline",
+    "--after",
+    "<repository>",
+    "--before-commit",
+    "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "--after-commit",
+    "f275c9d22f359d165926ec4cd58025d443965cac",
+    "--helper",
+    "<campaign>/bench_prebuilt.py",
+    "--cache",
+    "<campaign>/bench-cache",
+    "--lock",
+    "<campaign>/measurement.lock",
+    "--build-cpu",
+    "20",
+    "--output",
+    "<campaign>/results/final/capacity/performance.json"
+  ],
+  "workdir": "<campaign>/additional-validation",
+  "commits": {
+    "before": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "after": "f275c9d22f359d165926ec4cd58025d443965cac"
+  },
+  "started_utc": "2026-11-04T07:19:19.482261+00:00",
+  "state": "complete",
+  "finished_utc": "2026-11-04T07:26:56.852223+00:00",
+  "elapsed_seconds": 457.3698780760169,
+  "exit_code": 0
+}
