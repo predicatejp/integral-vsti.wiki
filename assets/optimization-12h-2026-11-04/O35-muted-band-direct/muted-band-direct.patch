@@ -1,0 +1,14 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index c286225..0d89c1e 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -331,7 +331,8 @@ impl Oscillator {
+                 OscillatorSample { values, count }
+             }
+             Waveform::Sine => self.generate_periodic_sample::<false, OUTPUT>(input),
+-            _ => self.generate_bandlimited_sample::<OUTPUT>(input),
++            _ if OUTPUT => self.generate_bandlimited_sample::<OUTPUT>(input),
++            _ => self.generate_periodic_sample::<true, false>(input),
+         }
+     }
+ 

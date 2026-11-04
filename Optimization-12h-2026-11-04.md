@@ -209,6 +209,12 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 
 - [統合後の残存処理：6条件のCallgrind比較](Optimization-12h-P3-residual-profile-2026-11-04)
 
-### 13:53 JST: 残存負荷と実行環境の確認
+### 13:47 JST: 残存負荷と実行環境の確認
 
 統合版のDSP状態は141,536から114,408バイトへ19.17%縮小した。残存負荷のCallgrind計測と、ADAA並べ替え・未使用テーブル準備・剰余計算の省略をWikiへ追記した。省略案には別ケースの有意な悪化があり、命令削減だけでは採用していない。現在はWindows用DLLの20ブロック比較と、エンベロープ・発振器設定の再換算削減を検証している。
+
+- [O35: 無出力の帯域波形helperだけを省く](Optimization-12h-O35-muted-band-direct-2026-11-04)
+
+- [W3-current-windows: 統合版をWindows用DLLで比較する](Optimization-12h-W3-current-windows-2026-11-04)
+
+- [R56-oscillator-conversions: 変わらないTune倍率と発振器音量の換算を省く](Optimization-12h-R56-oscillator-conversions-2026-11-04)
