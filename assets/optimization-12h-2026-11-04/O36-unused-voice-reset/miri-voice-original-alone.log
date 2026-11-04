@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (<target>/miri/x86_64-unknown-linux-gnu/debug/build/sample-vsti/4d331a57e0c0db8d/out/sample_vsti-4d331a57e0c0db8d)
+
+running 1 test
+test voice::tests::invalid_series_rate_preserves_voice_state ... FAILED
+
+failures:
+
+---- voice::tests::invalid_series_rate_preserves_voice_state stdout ----
+
+thread 'voice::tests::invalid_series_rate_preserves_voice_state' (1001) panicked at src/voice.rs:584:13:
+assertion `left == right` failed
+  left: [-0.092782811827983, -0.092782811827983]
+ right: [-0.09278281182798301, -0.09278281182798301]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have an effect
+
+
+failures:
+    voice::tests::invalid_series_rate_preserves_voice_state
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 108 filtered out; finished in 5.65s
+
+error: test failed, to rerun pass `--lib`

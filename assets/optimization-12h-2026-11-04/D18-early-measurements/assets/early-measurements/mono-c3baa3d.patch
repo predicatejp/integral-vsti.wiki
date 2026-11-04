@@ -1,0 +1,139 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index d292678..1994f74 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -66,40 +66,62 @@ impl Distortion {
+     // ADAAの大きな計算経路を分離し、Noneの経路にレジスター退避を持ち込まない。
+     #[inline(never)]
+     fn process_adaa_sample<const SOFT: bool>(&mut self, input: [f64; 2], gain: f64) -> [f64; 2] {
+-        std::array::from_fn(|ch| {
+-            let x = input[ch] * gain;
+-            let previous = self.state.input[0][ch];
+-            let values = if SOFT { soft::eval(x) } else { [0.0; 4] };
+-            let integral = values[0];
+-            let out = {
+-                // 第2差商は入力の置換に対称。外側の分母を最大幅にして桁落ちを抑える。
+-                let mut v = [
+-                    (x, integral),
+-                    (previous, self.state.integral[0][ch]),
+-                    (self.state.input[1][ch], self.state.integral[1][ch]),
+-                ];
+-                if v[0].0 > v[1].0 {
+-                    v.swap(0, 1);
+-                }
+-                if v[1].0 > v[2].0 {
+-                    v.swap(1, 2);
+-                }
+-                if v[0].0 > v[1].0 {
+-                    v.swap(0, 1);
+-                }
+-                let [(a, ga), (b, gb), (c, gc)] = v;
+-                if !SOFT {
+-                    hard_second(a, b, c)
+-                } else {
+-                    soft::second(a, b, c, ga, gb, gc)
+-                }
+-            };
+-            self.state.input[1][ch] = previous;
+-            self.state.input[0][ch] = x;
+-            self.state.integral[1][ch] = self.state.integral[0][ch];
+-            self.state.integral[0][ch] = integral;
+-            out
+-        })
++        // 入力3点が左右で一致すれば原始関数とADAA出力も同じになる。
++        let mono = input[0] == input[1]
++            && self.state.input[0][0] == self.state.input[0][1]
++            && self.state.input[1][0] == self.state.input[1][1];
++        let left = self.process_channel_sample::<SOFT>(0, input[0], gain);
++        let right = if mono {
++            self.state.input[0][1] = self.state.input[0][0];
++            self.state.input[1][1] = self.state.input[1][0];
++            self.state.integral[0][1] = self.state.integral[0][0];
++            self.state.integral[1][1] = self.state.integral[1][0];
++            left
++        } else {
++            self.process_channel_sample::<SOFT>(1, input[1], gain)
++        };
++        [left, right]
++    }
++
++    #[inline]
++    fn process_channel_sample<const SOFT: bool>(
++        &mut self,
++        ch: usize,
++        input: f64,
++        gain: f64,
++    ) -> f64 {
++        let x = input * gain;
++        let previous = self.state.input[0][ch];
++        let values = if SOFT { soft::eval(x) } else { [0.0; 4] };
++        let integral = values[0];
++        let out = {
++            // 第2差商は入力の置換に対称。外側の分母を最大幅にして桁落ちを抑える。
++            let mut v = [
++                (x, integral),
++                (previous, self.state.integral[0][ch]),
++                (self.state.input[1][ch], self.state.integral[1][ch]),
++            ];
++            if v[0].0 > v[1].0 {
++                v.swap(0, 1);
++            }
++            if v[1].0 > v[2].0 {
++                v.swap(1, 2);
++            }
++            if v[0].0 > v[1].0 {
++                v.swap(0, 1);
++            }
++            let [(a, ga), (b, gb), (c, gc)] = v;
++            if !SOFT {
++                hard_second(a, b, c)
++            } else {
++                soft::second(a, b, c, ga, gb, gc)
++            }
++        };
++        self.state.input[1][ch] = previous;
++        self.state.input[0][ch] = x;
++        self.state.integral[1][ch] = self.state.integral[0][ch];
++        self.state.integral[0][ch] = integral;
++        out
+     }
+ }
+ 
+@@ -145,6 +167,37 @@ fn hard_second(a: f64, b: f64, c: f64) -> f64 {
+ mod tests {
+     use super::*;
+     #[test]
++    fn matching_channels_preserve_history_when_stereo_returns() {
++        let mut stereo = Distortion::new();
++        let mut channels = [Distortion::new(), Distortion::new()];
++        for n in 0..2000 {
++            let clipper = [ClipperType::Soft, ClipperType::Hard, ClipperType::None][n / 97 % 3];
++            if n % 97 == 0 {
++                stereo.reset();
++                for channel in &mut channels {
++                    channel.reset();
++                }
++            }
++            let left = (n as f64 * 0.37).sin();
++            let right = if n % 29 < 15 {
++                (n as f64 * 0.51).cos()
++            } else {
++                left
++            };
++            let input = [left, right];
++            let parameters = DistortionParameters {
++                clipper,
++                gain: [1.0, 3.0, 251.188643150958][n / 11 % 3],
++                mix: 1.0,
++            };
++            let actual = stereo.process_sample(input, &parameters);
++            for ch in 0..2 {
++                let expected = channels[ch].process_sample([input[ch]; 2], &parameters)[0];
++                assert_eq!(actual[ch], expected, "sample={n}, ch={ch}, {clipper:?}");
++            }
++        }
++    }
++    #[test]
+     fn linear_response_gain_history_and_reset() {
+         let mut d = Distortion::new();
+         let mut history = [0.0; 2];

@@ -697,3 +697,85 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 |extra-auto-osc-tune|-0.120%|差未検出|
 
 生データは[frequency-remainder-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-paired.json)、命令カウンターは[frequency-remainder-counters.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-counters.json)と圧縮Callgrind、機械語は`frequency-remainder-prepare-assembly.txt`。精度結果は[frequency-remainder-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-precision.json)と`frequency-remainder-{audio,stress}/audio.json`。完全src差分と再現コードをarchiveへ保存した。
+
+## Sustainだけの変更で境界再計算を省く候補
+
+比較元`8c9754d`、候補`bc53699`。Sustain連続変更のプロファイルでEnvelopeのrefresh_valueが10.58%、set_inputが8.71%、ceilが1.44%を占めたため、時間・rate・peakが変わらず段の残りが2sample以上の場合に、値だけを生成時へ遅延再計算する候補を検証した。既存pendingの1bitを利用し、Stateは136byteのまま。本体純増43行と46行の回帰テストを追加した。
+
+設定時にcurrentは書き換えず、同位置Note Onの開始値を保持する。値の評価は従来の絶対時刻式を共用し、Release開始値も現在のSustainで再評価する。他設定・段境界・Note通知が重なる場合は全再準備する。Sustain更新後に同じ位置で時間設定も変わった場合は、値更新をNote Offとして解釈しない。
+
+7レート×6条件×80,000sample＝336万sampleで、出力・19wordのliveStateを生成直後と更新後に照合してbit一致。peakに±0を交える別336万sampleでも一致した。無効入力中にだけ残る候補専用のVALUE bitは状態比較から除いている。標準69条件・stress12条件のf64/f32出力はbit一致、112テストとClippyに成功した。
+
+23ケース×10block、seed61080、48kHz/256frame、burn-in10ms以上、cooldown5秒、CPU0排他。対象のSustainが9.78%、Sineが4.06%有意悪化したため見送る。有意短縮は0ケース、他21ケースは差未検出。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-performance.png|alt=Sustain候補の実時間]]
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|sine-mono|+4.056%|有意悪化|
+|saw-bass|-0.162%|差未検出|
+|triangle-pluck|-0.379%|差未検出|
+|square-lead|-0.244%|差未検出|
+|saw-chords|-0.330%|差未検出|
+|slow-pad|-0.112%|差未検出|
+|three-osc-keys|-0.036%|差未検出|
+|phase-mod-bell|-0.079%|差未検出|
+|soft-bass|+0.584%|差未検出|
+|hard-lead|-0.557%|差未検出|
+|idle-pad|+0.016%|差未検出|
+|auto-cutoff|-0.044%|差未検出|
+|auto-resonance|+0.053%|差未検出|
+|auto-drive|+0.465%|差未検出|
+|auto-mix|+0.459%|差未検出|
+|auto-pan|+0.451%|差未検出|
+|auto-volume|+0.143%|差未検出|
+|auto-width|-0.107%|差未検出|
+|auto-phase-mod|+0.217%|差未検出|
+|extra-auto-detune|+1.814%|差未検出|
+|extra-auto-amp-sustain|+9.779%|有意悪化|
+|extra-auto-osc-volume|-0.105%|差未検出|
+|extra-auto-osc-tune|+0.150%|差未検出|
+
+同じSustain条件のCallgrindでは総命令2.44%、書込み10.75%が減った一方、set_inputの命令が345,607,224→499,983,760（44.7%増）となり、モデル上の分岐誤予測が39.93%増えた。境界計算を省くための入力照合とpending分岐にも費用があり、総命令の減少だけでは実時間改善を判断できない。誤予測はシミュレーターの値であり、実CPUの誤予測件数を測定した結果ではない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-profile.png|alt=Sustain候補の命令カウンター]]
+
+生データは[envelope-sustain-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-paired.json)、全統計量は統計ページ。同条件の命令・関数内訳は[envelope-sustain-profile.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-profile.json)と前後の圧縮Callgrind。精度は`envelope-sustain-{precision,zero-precision}.json`と通常/stressのaudio.json。再現archiveへ完全src差分、最小差分、精度・図生成コードを保存した。
+
+## Voiceの定常系列を同じ段別処理へ統一する対照
+
+比較元`8c9754d`、候補`d6b0340`。Voiceの系列生成では最初の1sampleを通常経路で処理した後、PM時だけ発振器ごとの段別系列処理を使い、非PMでは1sample処理を繰り返していた。この分岐と非PMの繰返しを除き、全て同じ既存pipelineへ送る最小対照を検証した。Voice1ファイル+1/−9行、Stateと演算式は同じ。
+
+標準69条件とstress12条件でf64/f32出力bit一致。既存の143万frame・49,152区間（0/1/2/7/31/32/33/127frame）でも出力とFilter状態がbit一致した。さらにgain=0/復帰、Noise、0/負値/Inf/NaNのサンプルレートを追加し、全VoiceのFilter積分器/係数、3Oscの位相/ADAA履歴/位相RNG/NoiseRNG、両Envelope、cutoff cache、input flagsを比較した別の143万frameもbit一致。111テストとClippyに成功した。
+
+23ケース×10block、seed61081、48kHz/256frame、burn-in10ms以上、cooldown5秒、CPU0排他。Square9.76%、Hard9.56%、Soft1.08%、Pad0.42%が有意短縮した一方、Sine6.61%、Triangle14.98%が有意悪化したため全適用を見送る。その他17ケースは差未検出。コードを8行減らして系列へ統一できても、処理の組合せによって性能が変わり、全設定の改善にはならなかった。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-performance.png|alt=全系列統一の比較]]
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|sine-mono|+6.605%|有意悪化|
+|saw-bass|-0.273%|差未検出|
+|triangle-pluck|+14.979%|有意悪化|
+|square-lead|-9.759%|有意短縮|
+|saw-chords|+0.811%|差未検出|
+|slow-pad|-0.424%|有意短縮|
+|three-osc-keys|+0.676%|差未検出|
+|phase-mod-bell|-0.483%|差未検出|
+|soft-bass|-1.084%|有意短縮|
+|hard-lead|-9.558%|有意短縮|
+|idle-pad|+4.545%|差未検出|
+|auto-cutoff|+0.173%|差未検出|
+|auto-resonance|-6.000%|差未検出|
+|auto-drive|-0.169%|差未検出|
+|auto-mix|+0.145%|差未検出|
+|auto-pan|-0.127%|差未検出|
+|auto-volume|+0.021%|差未検出|
+|auto-width|+0.734%|差未検出|
+|auto-phase-mod|+0.583%|差未検出|
+|extra-auto-detune|-0.349%|差未検出|
+|extra-auto-amp-sustain|-0.218%|差未検出|
+|extra-auto-osc-volume|-0.029%|差未検出|
+|extra-auto-osc-tune|+0.048%|差未検出|
+
+生データは[pipeline-all-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-paired.json)、全統計量は統計ページ。精度は[pipeline-all-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-precision.json)、[pipeline-all-live-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-live-precision.json)、`pipeline-all-{audio,stress}/audio.json`。src差分、固定fixtureと追加State比較コードを再現archiveへ保存した。

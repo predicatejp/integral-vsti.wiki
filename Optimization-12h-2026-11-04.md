@@ -218,3 +218,11 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [W3-current-windows: 統合版をWindows用DLLで比較する](Optimization-12h-W3-current-windows-2026-11-04)
 
 - [R56-oscillator-conversions: 変わらないTune倍率と発振器音量の換算を省く](Optimization-12h-R56-oscillator-conversions-2026-11-04)
+
+- [純Wet・低Gainに限定したSoft小振幅近似](Optimization-12h-D17-wet-only-moments-2026-11-04)
+
+- [R57-wet-dry: 純Wet区間のDry加算を最終サンプルへ限定する](Optimization-12h-R57-wet-dry-2026-11-04)
+
+- [O36: 未使用Voiceに残る停止通知の時刻を回復する](Optimization-12h-O36-unused-voice-reset-2026-11-04)
+
+- [初期Distortion候補の補足測定6件](Optimization-12h-D18-early-measurements-2026-11-04)

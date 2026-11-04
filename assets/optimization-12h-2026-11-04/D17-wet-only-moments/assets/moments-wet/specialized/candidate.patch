@@ -1,0 +1,236 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index 2312394..c2422ea 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -32,6 +32,8 @@ struct DistortionState {
+     input: [[f64; 2]; 2],
+     /// Soft用の過去2点の原始関数。Clipper切替時にresetする。
+     integral: [[f64; 2]; 2],
++    /// 小振幅経路で省略したF2を、一般経路へ戻るとき左右別に復元する。
++    integral_valid: [bool; 2],
+ }
+ 
+ #[cfg_attr(test, derive(Clone))]
+@@ -44,12 +46,14 @@ impl Distortion {
+             state: DistortionState {
+                 input: [[0.0; 2]; 2],
+                 integral: [[0.0; 2]; 2],
++                integral_valid: [true; 2],
+             },
+         }
+     }
+     pub fn reset(&mut self) {
+         self.state.input = [[0.0; 2]; 2];
+         self.state.integral = [[0.0; 2]; 2];
++        self.state.integral_valid = [true; 2];
+     }
+     /// Wetだけを出力する。DryとMixはホストレートで独立して処理する。
+     #[inline]
+@@ -59,8 +63,11 @@ impl Distortion {
+         parameters: &DistortionParameters,
+     ) -> [f64; 2] {
+         match parameters.clipper {
+-            ClipperType::Soft => self.process_adaa_sample::<true>(input, parameters.gain),
+-            ClipperType::Hard => self.process_adaa_sample::<false>(input, parameters.gain),
++            ClipperType::Soft if parameters.mix == 1.0 && parameters.gain <= 4.0 => {
++                self.process_adaa_sample::<true, true>(input, parameters.gain)
++            }
++            ClipperType::Soft => self.process_adaa_sample::<true, false>(input, parameters.gain),
++            ClipperType::Hard => self.process_adaa_sample::<false, false>(input, parameters.gain),
+             ClipperType::None => input,
+         }
+     }
+@@ -75,32 +82,51 @@ impl Distortion {
+     ) {
+         debug_assert_eq!(input.len(), output.len());
+         match parameters.clipper {
+-            ClipperType::Soft => self.process_adaa_samples::<true>(input, output, parameters.gain),
+-            ClipperType::Hard => self.process_adaa_samples::<false>(input, output, parameters.gain),
++            ClipperType::Soft if parameters.mix == 1.0 && parameters.gain <= 4.0 => {
++                self.process_adaa_samples::<true, true>(input, output, parameters.gain)
++            }
++            ClipperType::Soft => {
++                self.process_adaa_samples::<true, false>(input, output, parameters.gain)
++            }
++            ClipperType::Hard => {
++                self.process_adaa_samples::<false, false>(input, output, parameters.gain)
++            }
+             ClipperType::None => output.copy_from_slice(input),
+         }
+     }
+ 
+     #[inline(never)]
+-    fn process_adaa_samples<const SOFT: bool>(
++    fn process_adaa_samples<const SOFT: bool, const APPROX: bool>(
+         &mut self,
+         input: &[[f64; 2]],
+         output: &mut [[f64; 2]],
+         gain: f64,
+     ) {
++        if SOFT && !APPROX {
++            self.restore_integral(0);
++            self.restore_integral(1);
++        }
+         for (input, output) in input.iter().zip(output) {
+-            *output = self.process_adaa_inner_sample::<SOFT>(*input, gain);
++            *output = self.process_adaa_inner_sample::<SOFT, APPROX>(*input, gain);
+         }
+     }
+ 
+     // ADAAの大きな計算経路を分離し、Noneの経路にレジスター退避を持ち込まない。
+     #[inline(never)]
+-    fn process_adaa_sample<const SOFT: bool>(&mut self, input: [f64; 2], gain: f64) -> [f64; 2] {
+-        self.process_adaa_inner_sample::<SOFT>(input, gain)
++    fn process_adaa_sample<const SOFT: bool, const APPROX: bool>(
++        &mut self,
++        input: [f64; 2],
++        gain: f64,
++    ) -> [f64; 2] {
++        if SOFT && !APPROX {
++            self.restore_integral(0);
++            self.restore_integral(1);
++        }
++        self.process_adaa_inner_sample::<SOFT, APPROX>(input, gain)
+     }
+ 
+     #[inline(always)]
+-    fn process_adaa_inner_sample<const SOFT: bool>(
++    fn process_adaa_inner_sample<const SOFT: bool, const APPROX: bool>(
+         &mut self,
+         input: [f64; 2],
+         gain: f64,
+@@ -118,12 +144,28 @@ impl Distortion {
+                 if SOFT {
+                     self.state.integral[0][1] = self.state.integral[0][0];
+                     self.state.integral[1][1] = self.state.integral[1][0];
++                    if APPROX {
++                        self.state.integral_valid[1] = self.state.integral_valid[0];
++                    }
+                 }
+                 *value = left;
+                 continue;
+             }
+             let x = input[ch] * gain;
+             let previous = self.state.input[0][ch];
++            let older = self.state.input[1][ch];
++            if SOFT && APPROX && x.abs() <= 0.4 && previous.abs() <= 0.4 && older.abs() <= 0.4 {
++                let out = soft_polynomial(x, previous, older);
++                self.state.input[1][ch] = previous;
++                self.state.input[0][ch] = x;
++                self.state.integral_valid[ch] = false;
++                left = out;
++                *value = out;
++                continue;
++            }
++            if SOFT && APPROX {
++                self.restore_integral(ch);
++            }
+             let values = if SOFT { soft::eval(x) } else { [0.0; 4] };
+             let integral = values[0];
+             let out = {
+@@ -160,6 +202,30 @@ impl Distortion {
+         }
+         output
+     }
++
++    /// 非適用の系列では入口で一度だけ、小振幅区間内では必要になった左右だけ復元する。
++    #[inline]
++    fn restore_integral(&mut self, ch: usize) {
++        if !self.state.integral_valid[ch] {
++            self.state.integral[0][ch] = soft::eval(self.state.input[0][ch])[0];
++            self.state.integral[1][ch] = soft::eval(self.state.input[1][ch])[0];
++            self.state.integral_valid[ch] = true;
++        }
++    }
++}
++
++// |x|<=0.4のtanhを奇数5次式で近似し、ADAA2を3点の対称多項式で求める。
++#[inline]
++fn soft_polynomial(a: f64, b: f64, c: f64) -> f64 {
++    const D1: f64 = 0.9999785955104751 / 3.0;
++    const D3: f64 = -0.3322483648460848 / 10.0;
++    const D5: f64 = 0.1193944644031754 / 21.0;
++    let e1 = a + b + c;
++    let e2 = a * b + a * c + b * c;
++    let e3 = a * b * c;
++    let q = e1 * e1;
++    e1 * (D1 + D3 * (q - 2. * e2) + D5 * (q - e2) * (q - 3. * e2))
++        + e3 * (D3 + D5 * (3. * q - 2. * e2))
+ }
+ 
+ // 三角形分布の生存関数を[-1,1]で積分する。
+@@ -293,7 +359,7 @@ mod tests {
+                 let p = DistortionParameters {
+                     clipper,
+                     gain: 2.0,
+-                    mix: 1.0,
++                    mix: 0.5,
+                 };
+                 let expected = match clipper {
+                     ClipperType::None => x,
+@@ -352,7 +418,7 @@ mod tests {
+                 let p = DistortionParameters {
+                     clipper,
+                     gain: 1.0,
+-                    mix: 1.0,
++                    mix: 0.5,
+                 };
+                 let mut out = [0.0; 2];
+                 for x in input {
+@@ -366,4 +432,42 @@ mod tests {
+             }
+         }
+     }
++
++    #[test]
++    fn small_wet_approximation_restores_exact_history_at_mix_and_gain_boundaries() {
++        let mut current = Distortion::new();
++        let mut exact = Distortion::new();
++        let mut approximated = false;
++        for n in 0..4000 {
++            if n % 197 == 0 {
++                current.reset();
++                exact.reset();
++            }
++            let parameters = DistortionParameters {
++                clipper: ClipperType::Soft,
++                gain: [1.0, 4.0, 4.0_f64.next_up(), 251.188643150958][n / 13 % 4],
++                mix: [1.0, 1.0_f64.next_down(), 0.5, 0.0][n / 7 % 4],
++            };
++            let left = [0.01, 0.08, -0.09, 0.399, -0.4, 0.401, 9.0][n % 7];
++            let input = [left, if n % 11 < 6 { left } else { -left * 0.73 }];
++            let reference = exact.process_sample(
++                input,
++                &DistortionParameters {
++                    mix: 0.5,
++                    ..parameters
++                },
++            );
++            let actual = current.process_sample(input, &parameters);
++            for ch in 0..2 {
++                if parameters.mix == 1.0 && parameters.gain <= 4.0 {
++                    assert!((actual[ch] - reference[ch]).abs() < 1.5e-6);
++                    approximated |= actual[ch] != reference[ch];
++                } else {
++                    assert_eq!(actual[ch].to_bits(), reference[ch].to_bits());
++                    assert!(current.state.integral_valid[ch]);
++                }
++            }
++        }
++        assert!(approximated);
++    }
+ }
+diff --git a/src/synth.rs b/src/synth.rs
+index 0421fa5..e8c70d9 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -1270,7 +1270,8 @@ mod distortion_tests {
+             dry.set_parameters(bypass);
+             for n in 0..500 {
+                 // Gainの段差・ランプ、Mixの急変。Mixは遅延前の値を使わない。
+-                p[32] = (n % 71) as f64 / 70.0;
++                // 純Wetの小振幅近似を使わないGainで、混合とDry遅延を厳密に照合する。
++                p[32] = parameters::to_normalized(32, 13.0 + (n % 71) as f64 * 0.5);
+                 wet.set_parameters(p);
+                 let mix = if n % 17 < 8 {
+                     0.0

@@ -1,0 +1,112 @@
+{
+  "runtime_commit": "02baa98405b3aeb230e2e96ac225b642f6c1d4c7",
+  "test_fix_commit": "d98d5fc1024e458477587a5f1836c07f5a3ad77d",
+  "toolchain": "nightly-2026-10-18",
+  "rustc": "1.101.0-nightly (8006091eb 2026-10-17)",
+  "miri": "0.1.0 (8006091eb7 2026-10-17)",
+  "cpu": 4,
+  "miriflags": "-Zmiri-strict-provenance",
+  "test_threads": 1,
+  "results": {
+    "filter::tests::bypass_is_exact_and_drops_old_tail": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "filter::tests::cached_coefficients_match_direct_calculation_during_modulation": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "filter::tests::extremes_and_modulation_remain_finite": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "filter::tests::frequencies_are_clamped_inside_filter_without_changing_input": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "filter::tests::invalid_values_do_not_poison_state": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "filter::tests::silence_keeps_tails_and_clears_unused_stages": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "filter::tests::state_survives_parameter_changes_and_unused_stage_is_cleared": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "filter::tests::stereo_channels_share_coefficients_but_not_history": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "filter::tests::svf_outputs_share_state_and_accept_samplewise_modulation": {
+      "status": "ok",
+      "log": "miri-filter.log"
+    },
+    "oscillator::adaa::tests::folded_lookup_covers_valid_phase_endpoints": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::cached_increments_follow_samplewise_input_changes_without_resetting_phase": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::frequency_changes_preserve_phase_and_modulation_is_not_accumulated": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::inactive_samples_preserve_phase_and_silent_active_samples_advance": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::invalid_inputs_preserve_state_and_never_emit_nonfinite_samples": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::phase_modes_apply_only_at_note_on_and_cover_all_unison_phases": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::phase_wraps_at_and_above_the_sample_rate": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::table_endpoints_and_quadrant_edges_are_continuous": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::unison_selects_each_band_after_detune_and_refreshes_on_input_changes": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::tests::waveform_changes_and_gate_preserve_phase": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "oscillator::wavetable::tests::generated_table_positions_fit_fast_integer_conversion": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "synth::tests::unused_stop_is_consumed_only_after_a_valid_sample": {
+      "status": "ok",
+      "log": "miri-oscillator.log"
+    },
+    "voice::tests::invalid_series_rate_preserves_voice_state": {
+      "status": "ok",
+      "log": "miri-voice-cloned.log"
+    }
+  },
+  "ignored": [
+    "filter::tests::responses_match_analog_transfer_with_bilinear_warping"
+  ],
+  "diagnosis": {
+    "original_test_result": "assertion failed by 1 ULP; no undefined-behavior diagnostic",
+    "sample_left": -0.092782811827983,
+    "sample_right": -0.09278281182798301,
+    "extra_rounding_disabled_result": "pass",
+    "deterministic_floats_result": "pass",
+    "repair": "clone one warmed-up Voice; preserve exact output assertion",
+    "repaired_default_rounding_result": "pass"
+  }
+}

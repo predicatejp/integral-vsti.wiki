@@ -1,0 +1,65 @@
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -31,6 +31,8 @@
+     input: [[f64; 2]; 2],
+     /// 過去2点の原始関数。F2を保持する。
+     integral: [[f64; 2]; 2],
++    /// 直前2入力の第1差商。Softの連続するADAA2計算で再利用する。
++    divided: [f64; 2],
+ }
+ 
+ pub struct Distortion {
+@@ -42,12 +44,14 @@
+             state: DistortionState {
+                 input: [[0.0; 2]; 2],
+                 integral: [[0.0; 2]; 2],
++                divided: [0.0; 2],
+             },
+         }
+     }
+     pub fn reset(&mut self) {
+         self.state.input = [[0.0; 2]; 2];
+         self.state.integral = [[0.0; 2]; 2];
++        self.state.divided = [0.0; 2];
+     }
+     /// Wetだけを出力する。DryとMixはホストレートで独立して処理する。
+     #[inline]
+@@ -71,7 +75,18 @@
+             let previous = self.state.input[0][ch];
+             let values = if SOFT { soft::eval(x) } else { [0.0; 4] };
+             let integral = values[0];
+-            let out = {
++            let first = if SOFT {
++                if x <= previous {
++                    soft::secant(x, previous, integral, self.state.integral[0][ch])
++                } else {
++                    soft::secant(previous, x, self.state.integral[0][ch], integral)
++                }
++            } else {
++                0.
++            };
++            let out = if SOFT && (x - self.state.input[1][ch]).abs() >= 0.001 {
++                2. * (first - self.state.divided[ch]) / (x - self.state.input[1][ch])
++            } else {
+                 // 第2差商は入力の置換に対称。外側の分母を最大幅にして桁落ちを抑える。
+                 let mut v = [
+                     (x, integral),
+@@ -94,6 +109,7 @@
+                     soft::second(a, b, c, ga, gb, gc)
+                 }
+             };
++            self.state.divided[ch] = first;
+             self.state.input[1][ch] = previous;
+             self.state.input[0][ch] = x;
+             self.state.integral[1][ch] = self.state.integral[0][ch];
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -72,7 +72,7 @@
+     )
+ }
+ #[inline]
+-fn secant(a: f64, b: f64, ga: f64, gb: f64) -> f64 {
++pub(super) fn secant(a: f64, b: f64, ga: f64, gb: f64) -> f64 {
+     let d = b - a;
+     if a >= 16. {
+         return (a + b) * 0.5 - 16. + TABLE[1024][1];

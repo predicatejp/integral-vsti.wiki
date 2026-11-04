@@ -1,0 +1,36 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (<target>/miri/x86_64-unknown-linux-gnu/debug/build/sample-vsti/4d331a57e0c0db8d/out/sample_vsti-4d331a57e0c0db8d)
+
+running 13 tests
+test oscillator::adaa::tests::folded_lookup_covers_valid_phase_endpoints ... ok
+test oscillator::tests::cached_increments_follow_samplewise_input_changes_without_resetting_phase ... ok
+test oscillator::tests::frequency_changes_preserve_phase_and_modulation_is_not_accumulated ... ok
+test oscillator::tests::inactive_samples_preserve_phase_and_silent_active_samples_advance ... ok
+test oscillator::tests::invalid_inputs_preserve_state_and_never_emit_nonfinite_samples ... ok
+test oscillator::tests::phase_modes_apply_only_at_note_on_and_cover_all_unison_phases ... ok
+test oscillator::tests::phase_wraps_at_and_above_the_sample_rate ... ok
+test oscillator::tests::table_endpoints_and_quadrant_edges_are_continuous ... ok
+test oscillator::tests::unison_selects_each_band_after_detune_and_refreshes_on_input_changes ... ok
+test oscillator::tests::waveform_changes_and_gate_preserve_phase ... ok
+test oscillator::wavetable::tests::generated_table_positions_fit_fast_integer_conversion ... ok
+test synth::tests::unused_stop_is_consumed_only_after_a_valid_sample ... ok
+test voice::tests::invalid_series_rate_preserves_voice_state ... FAILED
+
+failures:
+
+---- voice::tests::invalid_series_rate_preserves_voice_state stdout ----
+
+thread 'voice::tests::invalid_series_rate_preserves_voice_state' (1013) panicked at src/voice.rs:584:13:
+assertion `left == right` failed
+  left: [-0.092782811827983, -0.092782811827983]
+ right: [-0.09278281182798301, -0.09278281182798301]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have an effect
+
+
+failures:
+    voice::tests::invalid_series_rate_preserves_voice_state
+
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 96 filtered out; finished in 81.98s
+
+error: test failed, to rerun pass `--lib`

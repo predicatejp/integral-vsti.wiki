@@ -6,6 +6,8 @@
 
 ## 課題と比較方法
 
+同一候補内の系列化とVST3配送の整合性を比較した。元実装との停止・未使用枠の境界比較は[O36](https://github.com/predicatejp/sample-vsti/wiki/Optimization-12h-O36-unused-voice-reset-2026-11-04)を参照する。
+
 系列処理は、設定の照合や関数呼出しを複数サンプルで共有する。この区間内に発音終了やClipper切替が入ると、単発処理と状態の進み方が変わる危険がある。統合候補内の`generate_sample`と`generate_samples`を直接比較し、続いてVST3のイベント・パラメーター配送と出力バッファを独立に検証した。
 
 ### DSPの単発・系列比較
