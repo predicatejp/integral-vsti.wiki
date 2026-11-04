@@ -1,0 +1,34 @@
+==12== Callgrind, a call-graph generating cache profiler
+==12== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==12== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==12== Command: <campaign>/bench-cache/ef7b6a0965133800790abd8a6eb18745fb97dfb07ed6a8e09c3e30b0afdffa17/standard 48000 256 4 saw-chords 10
+==12== 
+--12-- warning: L3 cache found, using its data for the LL simulation.
+--12-- warning: specified LL cache: line_size 64  assoc 12  total_size 37,748,736
+--12-- warning: simulated LL cache: line_size 64  assoc 18  total_size 37,748,736
+==12== For interactive control, run 'callgrind_control -h'.
+case,ns,burn_in_ns,burn_in_cycles,measurement_ns,fingerprint,peak,rms
+saw-chords,68791.834062,25798201994,1,13208032140,a84fe9a802464640,1.800887877225,0.233038604001
+==12== 
+==12== Events    : Ir Dr Dw I1mr D1mr D1mw ILmr DLmr DLmw Bc Bcm Bi Bim
+==12== Collected : 4975313762 1126604468 561794488 2888 10285160 155421 2516 4429 79703 677838023 23134894 520729 542
+==12== 
+==12== I   refs:      4,975,313,762
+==12== I1  misses:            2,888
+==12== LLi misses:            2,516
+==12== I1  miss rate:          0.00%
+==12== LLi miss rate:          0.00%
+==12== 
+==12== D   refs:      1,688,398,956  (1,126,604,468 rd + 561,794,488 wr)
+==12== D1  misses:       10,440,581  (   10,285,160 rd +     155,421 wr)
+==12== LLd misses:           84,132  (        4,429 rd +      79,703 wr)
+==12== D1  miss rate:           0.6% (          0.9%   +         0.0%  )
+==12== LLd miss rate:           0.0% (          0.0%   +         0.0%  )
+==12== 
+==12== LL refs:          10,443,469  (   10,288,048 rd +     155,421 wr)
+==12== LL misses:            86,648  (        6,945 rd +      79,703 wr)
+==12== LL miss rate:            0.0% (          0.0%   +         0.0%  )
+==12== 
+==12== Branches:        678,358,752  (  677,838,023 cond +     520,729 ind)
+==12== Mispredicts:      23,135,436  (   23,134,894 cond +         542 ind)
+==12== Mispred rate:            3.4% (          3.4%     +         0.1%   )

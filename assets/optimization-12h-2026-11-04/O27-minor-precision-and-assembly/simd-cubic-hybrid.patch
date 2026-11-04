@@ -1,0 +1,26 @@
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 4afa136..dbf2e84 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -29,8 +29,19 @@ impl Table {
+         let t = position - f64::from(index);
+         let at = self.offset + index as usize * 16;
+         let bytes: &[u8; 16] = COEFFICIENTS[at..at + 16].try_into().unwrap();
+-        let coefficient = |i| f64::from(f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()));
+-        coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12)))
++        use std::arch::x86_64::*;
++        // SAFETY: x86_64はSSE2とlittle-endian IEEE754を保証する。
++        // 検証済み16バイトの先頭8バイトを、アラインメントを要求せずに読む。
++        let (c0, c1) = unsafe {
++            let pair = _mm_cvtps_pd(_mm_castsi128_ps(_mm_loadl_epi64(bytes.as_ptr().cast())));
++            (
++                _mm_cvtsd_f64(pair),
++                _mm_cvtsd_f64(_mm_unpackhi_pd(pair, pair)),
++            )
++        };
++        let c2 = f64::from(f32::from_le_bytes(bytes[8..12].try_into().unwrap()));
++        let c3 = f64::from(f32::from_le_bytes(bytes[12..16].try_into().unwrap()));
++        c0 + t * (c1 + t * (c2 + t * c3))
+     }
+ }
+ 

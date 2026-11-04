@@ -145,3 +145,39 @@ PMベルは11.57%、Modオートメーションは9.07%短縮し、他20ケー�
 [[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coherent/absolute-error-f32.png|alt=キャリア限定の高共振f32誤差]]
 
 [標準57条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-standard/audio.json) / [12ストレス条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-stress/audio.json) / [非Sine反例8条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coincident/audio.json) / [高共振96条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coherent/audio.json) / [候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.patch)
+
+
+## キャリア限定版の速度と結論
+
+`696e505`を基点に22ケース・20ブロックで測定した。測定条件は前節と同じ。
+
+| ケース | 変更前 ns/frame | 変更後 ns/frame | 差 ns/frame | 変化率 | t (df) | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| sine-mono | 37.040 ± 0.254 | 41.483 ± 0.338 | 4.444 ± 0.302 | +12.00% | 65.767 (19) | 1.542e-22 |
+| saw-bass | 61.814 ± 0.407 | 64.835 ± 0.523 | 3.021 ± 0.324 | +4.89% | 41.713 (19) | 7.177e-19 |
+| triangle-pluck | 113.879 ± 0.961 | 117.266 ± 1.697 | 3.387 ± 1.943 | +2.97% | 7.795 (19) | 7.376e-07 |
+| square-lead | 61.208 ± 0.534 | 64.094 ± 0.461 | 2.886 ± 0.350 | +4.72% | 36.858 (19) | 6.557e-18 |
+| saw-chords | 363.651 ± 3.582 | 373.956 ± 2.233 | 10.305 ± 2.371 | +2.83% | 19.436 (19) | 6.959e-13 |
+| slow-pad | 465.351 ± 3.135 | 477.627 ± 2.888 | 12.276 ± 2.475 | +2.64% | 22.181 (19) | 7.218e-14 |
+| three-osc-keys | 304.911 ± 1.995 | 309.010 ± 2.108 | 4.099 ± 1.811 | +1.34% | 10.121 (19) | 2.6e-08 |
+| phase-mod-bell | 174.894 ± 1.072 | 169.255 ± 1.301 | -5.639 ± 0.682 | -3.22% | -37.005 (19) | 6.446e-18 |
+| soft-bass | 86.684 ± 0.618 | 89.800 ± 0.663 | 3.116 ± 0.245 | +3.59% | 56.876 (19) | 2.294e-21 |
+| hard-lead | 72.240 ± 0.514 | 75.531 ± 0.550 | 3.291 ± 0.341 | +4.56% | 43.157 (19) | 3.984e-19 |
+| idle-pad | 139.159 ± 1.595 | 139.295 ± 1.102 | 0.136 ± 1.386 | +0.10% | 0.438 (19) | 0.6662 |
+| phase-mod-triangle | 189.840 ± 1.121 | 193.502 ± 1.512 | 3.662 ± 1.324 | +1.93% | 12.372 (19) | 1.236e-09 |
+| phase-mod-square | 190.078 ± 1.479 | 193.593 ± 1.276 | 3.515 ± 0.972 | +1.85% | 16.165 (19) | 1.759e-11 |
+| phase-mod-saw | 189.596 ± 4.621 | 193.329 ± 3.643 | 3.733 ± 5.894 | +1.97% | 2.833 (19) | 0.02127 |
+| auto-cutoff | 377.941 ± 3.988 | 388.137 ± 2.375 | 10.196 ± 2.965 | +2.70% | 15.378 (19) | 3.906e-11 |
+| auto-resonance | 418.876 ± 2.361 | 430.557 ± 2.440 | 11.682 ± 2.389 | +2.79% | 21.870 (19) | 8.727e-14 |
+| auto-drive | 606.267 ± 3.488 | 618.291 ± 3.535 | 12.024 ± 1.896 | +1.98% | 28.361 (19) | 8.233e-16 |
+| auto-mix | 606.775 ± 3.683 | 618.983 ± 6.535 | 12.207 ± 6.531 | +2.01% | 8.360 (19) | 3.468e-07 |
+| auto-pan | 409.687 ± 4.779 | 421.904 ± 4.138 | 12.217 ± 4.228 | +2.98% | 12.923 (19) | 6.602e-10 |
+| auto-volume | 391.304 ± 3.934 | 400.125 ± 1.525 | 8.822 ± 4.103 | +2.25% | 9.616 (19) | 4.928e-08 |
+| auto-width | 404.094 ± 4.444 | 414.258 ± 2.782 | 10.164 ± 3.262 | +2.52% | 13.936 (19) | 1.992e-10 |
+| auto-phase-mod | 206.616 ± 1.143 | 202.220 ± 1.875 | -4.396 ± 1.886 | -2.13% | -10.423 (19) | 1.884e-08 |
+
+[[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.png|alt=キャリア限定近似の速度]]
+
+PMベルは3.22%、Modオートメーションは2.13%短縮したが、通常Sineは12.0%、残る18ケースは1.34〜4.89%有意に遅くなった。Osc1と変調源で入口を分ける変更が通常経路のコード生成にも影響している。f32高共振条件での絶対誤差超過も残るため、この方式は採用しない。
+
+[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.patch)

@@ -1,0 +1,63 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 3370d61..f41273a 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -339,7 +339,7 @@ impl Oscillator {
+         let count = self.state.rendered_count;
+         let mut values = [0.0; 7];
+         if input.phase_modulated {
+-            return self.generate_antialiased_sample::<OUTPUT>(input);
++            return self.generate_antialiased_sample::<BANDED, OUTPUT>(input);
+         }
+         self.state.valid = false;
+         if !OUTPUT {
+@@ -381,7 +381,7 @@ impl Oscillator {
+     }
+ 
+     #[inline(never)]
+-    fn generate_antialiased_sample<const OUTPUT: bool>(
++    fn generate_antialiased_sample<const BANDED: bool, const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
+     ) -> OscillatorSample {
+@@ -397,7 +397,11 @@ impl Oscillator {
+                 [q - inc, q - 2. * inc]
+             };
+             if OUTPUT {
+-                *value = self.state.bank[k].generate_sample(q, b, c);
++                *value = if BANDED {
++                    self.state.bank[k].generate_sample(q, b, c)
++                } else {
++                    self.state.bank[k].generate_sine_sample(q, b, c)
++                };
+             }
+             // 次サンプルで保持位相が巻き戻る量を履歴にも適用する。
+             // 変調量は折り返さず、周期を跨ぐ差商の距離を保持する。
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..3206f0f 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -78,6 +78,12 @@ impl Bank {
+             }
+     }
+     pub fn generate_sample(self, a: f64, b: f64, c: f64) -> f64 {
++        self.generate_selected_sample::<false>(a, b, c)
++    }
++    pub fn generate_sine_sample(self, a: f64, b: f64, c: f64) -> f64 {
++        self.generate_selected_sample::<true>(a, b, c)
++    }
++    fn generate_selected_sample<const SINE: bool>(self, a: f64, b: f64, c: f64) -> f64 {
+         let (mut x, mut y, mut z) = (a, b, c);
+         if x > y {
+             std::mem::swap(&mut x, &mut y)
+@@ -88,6 +94,10 @@ impl Bank {
+         if x > y {
+             std::mem::swap(&mut x, &mut y)
+         }
++        if SINE {
++            // Sineは帯域混合・折り畳み・Nyquist減衰を必要としない。
++            return tables::SINE[0].second::<false>(x, y, z);
++        }
+         self.blend(|t| {
+             if t.n == 4096. {
+                 t.second::<false>(x, y, z)

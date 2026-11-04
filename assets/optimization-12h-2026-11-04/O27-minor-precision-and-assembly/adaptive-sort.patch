@@ -1,0 +1,35 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..5bbfac4 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -78,16 +78,20 @@ impl Bank {
+             }
+     }
+     pub fn generate_sample(self, a: f64, b: f64, c: f64) -> f64 {
+-        let (mut x, mut y, mut z) = (a, b, c);
+-        if x > y {
+-            std::mem::swap(&mut x, &mut y)
+-        }
+-        if y > z {
+-            std::mem::swap(&mut y, &mut z)
+-        }
+-        if x > y {
+-            std::mem::swap(&mut x, &mut y)
+-        }
++        // 単調な3点は2比較で確定する。同値の入力順は従来どおり維持する。
++        let (x, y, z) = if a > b {
++            if b > c {
++                (c, b, a)
++            } else if a > c {
++                (b, c, a)
++            } else {
++                (b, a, c)
++            }
++        } else if b > c {
++            if a > c { (c, a, b) } else { (a, c, b) }
++        } else {
++            (a, b, c)
++        };
+         self.blend(|t| {
+             if t.n == 4096. {
+                 t.second::<false>(x, y, z)

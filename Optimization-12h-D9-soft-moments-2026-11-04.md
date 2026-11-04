@@ -2,7 +2,9 @@
 
 Softの小振幅区間では、tanhを奇数5次式で近似し、ADAA2の値を3入力の対称多項式から直接求めた。固定比較元`861639c`に対して、原始関数を必要時だけ計算する版は標準のSoft条件で5.70〜12.15%短縮した。履歴を増やさないC1接続版は4.21〜6.28%短縮だった。
 
-87条件の音声比較では両版とも最大絶対差0.001未満だった。一方、非常に大きいDry信号に小さいWet信号を加える追加試験では、C1版のf32出力が63条件中21条件で目標を超えた。f64の差と最終f32の差は分けて評価する。
+87条件の音声比較では両版とも最大絶対差0.001未満だった。一方、非常に大きいDry信号に小さいWet信号を加える追加試験では、両版のf32出力がそれぞれ63条件中21条件で目標を超えた。f64の差と最終f32の差は分けて評価する。
+
+追加の8条件では、必要時F2版のNoise 0dBが25.70%短縮した一方、高Gainでは1.18〜1.72%悪化した。必要時F2版は統合を保留し、より広い悪化が出たC1版は不採用とする。
 
 [[assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/performance.png|alt=性能]]
 
@@ -57,6 +59,29 @@ CPU0、48kHz、256sample、4秒分生成、10ブロック。ケースと比較�
 
 Softの3条件は全ての比較で有意差が出た。Hardの差は有意ではなかった。C1接続で状態管理は簡略化できるが、小振幅のF2を毎回計算する費用が残った。
 
+## Noise・定位・高Gainの速度
+
+乱数の初期化を各Playback作成時に固定し、Noise、Width/Pan変更、高Gainを含む8ケースを別に比較した。前項と同じ10ブロック・各実行10ms以上burn-in・5秒cooldownとし、Holm補正は各版の8ケースへ適用した。
+
+[[assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/holdout.png|alt=追加性能条件]]
+
+| ケース | 必要時F2版 | Holm p | C1版 | Holm p |
+|---|---:|---:|---:|---:|
+| soft-noise0 | -25.70% | 3.61e-13 | -21.78% | 1.33e-16 |
+| soft-noise9 | -0.74% | 4.92e-06 | +3.99% | 2.43e-10 |
+| soft-stereo-normal | -4.68% | 5.55e-08 | -1.75% | 8.15e-09 |
+| soft-stereo-drive | +1.72% | 2.14e-05 | +4.12% | 5.96e-12 |
+| soft-drive-8voices | +1.19% | 1.54e-08 | +3.81% | 3.82e-12 |
+| soft-drive-32voices | +1.24% | 1.02e-06 | +3.58% | 1.58e-09 |
+| soft-width | -1.15% | 0.0194 | +1.09% | 0.000127 |
+| soft-pan | -2.19% | 1.94e-09 | +0.24% | 0.461 |
+
+必要時F2版はNoise 0dBで25.70%短縮し、Noise 9dB・通常ステレオ・Width/Pan変更でも短縮した。一方、Gain 36dBの3条件は1.18〜1.72%悪化した。C1版はNoise 9dB、高Gain、Width変更に有意な悪化が出た。
+
+C1版は不採用とする。必要時F2版のNoise 0dBにおける大幅改善は結果として残すが、高振幅f32の誤差条件と高Gainの悪化から、現在の統合候補への採用は保留する。
+
+[必要時F2版の全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/moments-bool-holdout-paired.json)、[C1版の全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/moments-c1-holdout-paired.json)、[測定ハーネス](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/holdout-harness.rs)に条件、全ブロック、入力の作成方法を保存した。対応する`-before.patch`と`-after.patch`は、乱数初期化の固定を含む実測ソースを`27ecc45`から復元する。
+
 ## 音声差
 
 44.1/48/96kHzで各6秒を生成した。
@@ -75,14 +100,26 @@ Softの3条件は全ての比較で有意差が出た。Hardの差は有意で�
 
 [[assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/high-output.png|alt=高振幅条件]]
 
-C1版はf64では63条件全てが0.001未満で、最大差8.06142e−5だった。しかしf32では21条件が目標を超え、最大差は0.0078125。基準信号の最大振幅は約10万で、f32の隣接値の間隔自体が0.001より大きい。小さいWet差が大きいDry信号の丸め境界をまたぐと、1段分の差として現れた。
+図はC1版の63条件。必要時F2版も同じ21条件でf32の目標を超えた。
+
+両版ともf64では63条件全てが0.001未満で、最大差8.06142e−5だった。しかしf32では21条件が目標を超え、最大差は0.0078125。基準信号の最大振幅は約10万で、f32の隣接値の間隔自体が0.001より大きい。小さいWet差が大きいDry信号の丸め境界をまたぐと、1段分の差として現れた。
 
 超過した21条件はいずれも、31個の大きいVoiceと1個の小さいVoiceを混在させた条件だった。同じベロシティの32Voiceを使う30条件とMix 0%の3対照条件は目標内だった。絶対差の判定を相対差へ置き換えず、この条件群は目標未達として記録する。
+
+## 原始関数の復元回数
+
+履歴復元に使うフラグをなくす案と、履歴2点を別々のbitで追跡する案も作成した。どちらも必要時F2版との単体比較は一致し、2bit版は100万サンプルのGain・左右・振幅切替でもbit単位で一致した。
+
+[[assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/cache-evaluations.png|alt=F2の評価回数]]
+
+フラグをなくす案では、絶対入力が0.4を超える場合だけF2を保持し、一般経路で必要になった小振幅の履歴を入力から復元する。Stateは元の64バイトになるが、Noise Gain 9dBでは1出力あたりのF2評価が0.996回から1.555回へ増えた。状態だけを減らすと、混在する入力で重複計算が増える。
+
+2bit版は、直前と2点前の履歴のうち未計算のF2だけを復元する。Stateは1フラグ版と同じ72バイトで、Noise Gain 9dBのF2評価は0.996回から0.976回へ減った。削減幅が2%程度なので、既存候補の速度評価を優先した。これらの回数はカウンタを加えた一時コードで測り、実行時間とは分けて扱った。
 
 ## 再現資料
 
 - [多項式の係数・誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/polynomial-fit.json)、[生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/fit-soft-polynomial.py)
 - [適用率の測定コード](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/profile-amplitude.py)、[標準](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/amplitude-standard.json)、[ステレオ・Noise](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/amplitude-stereo.json)
 - 性能: [必要時F2版](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/moments-channel-standard-paired.json)、[C1版](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/moments-c1-standard-paired.json)、[直接比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/moments-c1-vs-bool-paired.json)。同じファイル名の`-before.patch`と`-after.patch`は`27ecc45`からの比較ソース差分。
-- 音声: [標準](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/c1-standard-audio.json)、[stress](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/c1-stress-audio.json)、[同位相](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/c1-coherent-audio.json)、[高振幅](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/c1-high-output-audio.json)
+- 音声: [標準](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/c1-standard-audio.json)、[stress](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/c1-stress-audio.json)、[同位相](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/c1-coherent-audio.json)、[C1版の高振幅](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/c1-high-output-audio.json)、[必要時F2版の高振幅](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/bool-high-output-audio.json)
 - [高振幅試験](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/high-output-main.rs)、[同位相試験](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/coherent-main.rs)、[単体数値検証](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/moments-c1-accuracy.rs)

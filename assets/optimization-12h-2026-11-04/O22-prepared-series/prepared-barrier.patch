@@ -1,0 +1,320 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 10dd1b3..e56eb87 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -262,7 +262,7 @@ impl Filter {
+         }
+     }
+ 
+-    #[inline]
++    #[inline(always)]
+     pub fn process_sample(
+         &mut self,
+         samples: [f64; 2],
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 01f0dae..6bf4ba1 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -286,22 +286,40 @@ impl Oscillator {
+             }
+         }
+         self.state.note_generation = input.note_generation;
+-        // activeはVoiceの共通AHDSRから渡す。無音のattack中も位相を進める。
++        if input.active {
++            self.refresh_frequency(input, sample_rate);
++        }
++        // SAFETY: 上で同じ定常入力のノート境界と周波数を反映した。
++        unsafe { self.generate_prepared_sample::<OUTPUT>(input) }
++    }
++
++    /// 区間の先頭で反映した定常入力から1サンプルを生成する。
++    ///
++    /// # Safety
++    /// 直前のgenerate_validated_sampleとwaveform・frequency_hz・unison_voices・
++    /// detune_cents・note_generation・phase_mode・phase_modulatedが同じこと。
++    /// activeがfalseからtrueへ変わる場合は、改めてvalidated入口で準備すること。
++    /// phase_modulationは変化してよいが、有限のi32範囲内であること。
++    #[inline]
++    pub(super) unsafe fn generate_prepared_sample<const OUTPUT: bool>(
++        &mut self,
++        input: &OscillatorInput,
++    ) -> OscillatorSample {
++        debug_assert!(input.is_valid());
+         if !input.active {
+             self.state.valid = false;
+             return OscillatorSample {
+-                values: [0.0; 7],
++                values: [0.; 7],
+                 count: 0,
+             };
+         }
+-        self.refresh_frequency(input, sample_rate);
+         let sample = self.generate_waveform_sample::<OUTPUT>(input);
+         self.update_sample(input);
+         sample
+     }
+ 
+     /// 位相変調は読出し位置だけへ適用する。Noiseはユニゾンごとに乱数を一つ進める。
+-    #[inline]
++    #[inline(always)]
+     fn generate_waveform_sample<const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
+diff --git a/src/plugin.rs b/src/plugin.rs
+index 20f52aa..024db5f 100644
+--- a/src/plugin.rs
++++ b/src/plugin.rs
+@@ -1017,8 +1017,13 @@ fn generate_output_samples(
+             nonzero |= write(offset as usize, synth.generate_sample());
+         }
+     } else {
+-        for offset in range {
+-            nonzero |= write(offset as usize, synth.generate_sample());
++        let mut samples = [[0.0; 2]; 32];
++        for start in (range.start..range.end).step_by(samples.len()) {
++            let count = (range.end - start).min(samples.len() as i32) as usize;
++            synth.generate_samples(&mut samples[..count]);
++            for (offset, &sample) in samples[..count].iter().enumerate() {
++                nonzero |= write(start as usize + offset, sample);
++            }
+         }
+     }
+     nonzero
+diff --git a/src/synth.rs b/src/synth.rs
+index 75ce1c0..b88f80e 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -251,6 +251,75 @@ impl Synthesizer {
+             .count() as u32
+     }
+ 
++    /// パラメーターとノートが一定の区間を、Voiceごとのサンプル系列で加算する。
++    pub fn generate_samples(&mut self, output: &mut [[f64; 2]]) {
++        if output.is_empty() {
++            return;
++        }
++        if self.state.transition != 0 || self.state.processing != self.state.requested_processing {
++            for out in output {
++                *out = self.generate_sample();
++            }
++            return;
++        }
++        self.state.started = true;
++        let clipper = self.state.processing;
++        let gain = self.state.master_gain;
++        output.fill([0.0; 2]);
++        if clipper == ClipperType::None {
++            for chunk in output.chunks_mut(32) {
++                let mut voice_output = [[0.0; 2]; 32];
++                for voice in &mut self.state.voices[..self.state.used_voices] {
++                    voice.generate_samples(
++                        self.state.sample_rate,
++                        &self.state.panning_gains,
++                        &self.state.mono_gains,
++                        &mut voice_output[..chunk.len()],
++                    );
++                    for (out, value) in chunk.iter_mut().zip(&voice_output) {
++                        out[0] += value[0];
++                        out[1] += value[1];
++                    }
++                }
++            }
++            for out in output {
++                let current = out.map(|v| v * gain);
++                *out = std::mem::replace(&mut self.state.previous_dry, current);
++            }
++        } else {
++            for chunk in output.chunks_mut(32) {
++                let mut dry = [[0.0; 2]; 32];
++                let mut distortion = self.state.distortion;
++                distortion.clipper = clipper;
++                let mut voice_dry = [[0.0; 2]; 32];
++                let mut voice_wet = [[0.0; 2]; 32];
++                for voice in &mut self.state.voices[..self.state.used_voices] {
++                    voice.generate_distorted_samples(
++                        self.state.sample_rate,
++                        &self.state.panning_gains,
++                        &self.state.mono_gains,
++                        &distortion,
++                        &mut voice_dry[..chunk.len()],
++                        &mut voice_wet[..chunk.len()],
++                    );
++                    for i in 0..chunk.len() {
++                        for ch in 0..2 {
++                            dry[i][ch] += voice_dry[i][ch];
++                            chunk[i][ch] += voice_wet[i][ch];
++                        }
++                    }
++                }
++                for (out, dry) in chunk.iter_mut().zip(&dry) {
++                    let dry =
++                        std::mem::replace(&mut self.state.previous_dry, dry.map(|v| v * gain));
++                    *out = std::array::from_fn(|ch| {
++                        dry[ch] * (1.0 - distortion.mix) + (out[ch] * gain) * distortion.mix
++                    });
++                }
++            }
++        }
++    }
++
+     pub fn generate_sample(&mut self) -> [f64; 2] {
+         self.state.started = true;
+         if self.state.transition == 0 && self.state.processing != self.state.requested_processing {
+@@ -336,6 +405,66 @@ mod tests {
+         Note { id, channel, pitch }
+     }
+ 
++    #[test]
++    fn constant_input_series_matches_sample_processing_across_boundaries() {
++        let mut serial = Synthesizer::new();
++        let mut series = Synthesizer::new();
++        let mut values = parameters::sine_preset();
++        for (index, value) in [
++            (0, 3.),
++            (5, 1.),
++            (6, 3.),
++            (7, 25.),
++            (8, 4.),
++            (9, 2.),
++            (10, 1200.),
++            (11, 2.),
++            (12, 1.),
++            (23, 1.),
++            (25, -12.),
++            (26, 2.),
++            (28, -12.),
++            (29, 23.),
++            (30, 17.),
++            (32, 18.),
++            (33, 65.),
++        ] {
++            values[index] = parameters::to_normalized(index, value);
++        }
++        for synth in [&mut serial, &mut series] {
++            synth.set_sample_rate(48000.);
++            synth.set_parameters(values);
++            for id in 0..4 {
++                assert!(synth.note_on(note(id, 0, 60 + 3 * id as i16), 0., 0.8));
++            }
++        }
++        for step in 0..28 {
++            if step % 7 == 0 {
++                values[31] = parameters::to_normalized(31, (step / 7 % 3) as f64);
++                serial.set_parameters(values);
++                series.set_parameters(values);
++            }
++            if step == 15 {
++                for id in 0..4 {
++                    let n = note(id, 0, 60 + 3 * id as i16);
++                    serial.note_off(n);
++                    series.note_off(n);
++                }
++            }
++            if step == 22 {
++                serial.stop();
++                series.stop();
++            }
++            let count = [0, 1, 2, 7, 31, 32, 127][step % 7];
++            let mut output = [[0.; 2]; 127];
++            series.generate_samples(&mut output[..count]);
++            for value in &output[..count] {
++                assert_eq!(*value, serial.generate_sample(), "step={step}");
++            }
++            assert_eq!(series.active_voice_count(), serial.active_voice_count());
++        }
++    }
++
+     #[test]
+     fn increasing_polyphony_synchronizes_settings_changed_while_disabled() {
+         let mut delayed = Synthesizer::new();
+diff --git a/src/voice.rs b/src/voice.rs
+index 89679b1..05f19d5 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -269,12 +269,56 @@ impl Voice {
+         (input, wet)
+     }
+ 
++    /// 同じ長さのDry/Wet系列を、各Voice固有のADAA履歴を用いて生成する。
++    pub fn generate_distorted_samples(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++        parameters: &DistortionParameters,
++        dry: &mut [[f64; 2]],
++        wet: &mut [[f64; 2]],
++    ) {
++        debug_assert_eq!(dry.len(), wet.len());
++        self.generate_samples(sample_rate, gains, mono_gains, dry);
++        for (input, output) in dry.iter().zip(wet) {
++            *output = self.state.distortion.process_sample(*input, parameters);
++        }
++    }
++
+     /// Voiceの3発振器・音量AHDSR・SVFまでをホストレートで処理する。
++    #[inline(never)] // 大きい1サンプル本体をSynthesizerへ重複展開しない。
+     pub fn generate_sample(
+         &mut self,
+         sample_rate: f64,
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
++    ) -> [f64; 2] {
++        self.generate_one_sample::<false>(sample_rate, gains, mono_gains)
++    }
++
++    /// 定常入力が同じ区間の先頭で発振器を準備し、残りのサンプルを生成する。
++    pub fn generate_samples(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++        output: &mut [[f64; 2]],
++    ) {
++        if let Some((first, rest)) = output.split_first_mut() {
++            *first = self.generate_sample(sample_rate, gains, mono_gains);
++            for value in rest {
++                *value = self.generate_one_sample::<true>(sample_rate, gains, mono_gains);
++            }
++        }
++    }
++
++    #[inline]
++    fn generate_one_sample<const PREPARED: bool>(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
+     ) -> [f64; 2] {
+         if sample_rate != self.state.sample_rate {
+             if !(sample_rate.is_finite() & (sample_rate > 0.0)) {
+@@ -323,16 +367,26 @@ impl Voice {
+             if self.state.oscillator_gains[i] == 0.0 && depths[i] == 0.0 {
+                 // SAFETY: 定常設定は親、ノート周波数とレートはVoiceで検証済み。
+                 // 変調入力は有限の波形と0〜2周期の深度から生成し、i32範囲内に収まる。
++                // PREPAREDは同じ設定の区間の2サンプル目以降だけ。ノート変更はなく、
++                // activeはrelease完了でtrueからfalseへ変わることだけを許す。
+                 unsafe {
+-                    self.state.oscillators[i]
+-                        .generate_validated_sample::<false>(input, sample_rate);
++                    if PREPARED {
++                        self.state.oscillators[i].generate_prepared_sample::<false>(input);
++                    } else {
++                        self.state.oscillators[i]
++                            .generate_validated_sample::<false>(input, sample_rate);
++                    }
+                 }
+                 modulation = 0.0;
+                 continue;
+             }
+             // SAFETY: 上記と同じ検証済みの定常設定・周波数・レート・変調入力を使う。
+             let current = unsafe {
+-                self.state.oscillators[i].generate_validated_sample::<true>(input, sample_rate)
++                if PREPARED {
++                    self.state.oscillators[i].generate_prepared_sample::<true>(input)
++                } else {
++                    self.state.oscillators[i].generate_validated_sample::<true>(input, sample_rate)
++                }
+             };
+             modulation = current.values[0] * depths[i];
+             if self.state.oscillator_gains[i] != 0.0 {

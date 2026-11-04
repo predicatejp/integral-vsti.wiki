@@ -1,0 +1,40 @@
+{
+  "frozen_design": "2026-11-04T02:00Z",
+  "baseline": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+  "final_cpu0": {
+    "standard_and_control_cases": 23,
+    "blocks": 40,
+    "new_held_out_cases": 18,
+    "held_out_blocks": 40,
+    "sample_rate": 48000,
+    "block_size": 256,
+    "cooldown_seconds": 5,
+    "burn_in_min_ms": 10,
+    "minimum_burn_in_cycles": 1,
+    "preparation_audio_seconds": 2,
+    "measured_audio_seconds": 4,
+    "analysis": "paired two-sided t tests, Holm correction separately for predeclared standard/control and held-out families, mean/SD/difference/CI, diagnostics; exploration results not confirmatory"
+  },
+  "plugin": {
+    "Linux": [
+      "actual SAMPLE32",
+      "actual SAMPLE64"
+    ],
+    "Windows": [
+      "MSVC target DLL under Wine",
+      "actual SAMPLE32",
+      "actual SAMPLE64"
+    ],
+    "standard_blocks": 20
+  },
+  "robustness": [
+    "44.1/48/96 kHz",
+    "odd/short/typical/large host blocks",
+    "CPU architecture E-core subset",
+    "rapid automation and modulation",
+    "high coherent gain/resonance",
+    "fractional sample rates and envelope boundaries",
+    "long output drift"
+  ],
+  "error": "maximum unaligned absolute sample error <0.001 for f64 and f32, failures retained and reported"
+}

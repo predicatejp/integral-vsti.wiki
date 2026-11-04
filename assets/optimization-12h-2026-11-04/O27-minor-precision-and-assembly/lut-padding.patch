@@ -1,0 +1,124 @@
+diff --git a/scripts/generate-oscillator-tables.rs b/scripts/generate-oscillator-tables.rs
+index f9d6e27..a3a83b3 100644
+--- a/scripts/generate-oscillator-tables.rs
++++ b/scripts/generate-oscillator-tables.rs
+@@ -6,7 +6,7 @@
+ fn main() {
+     println!("// Copyright (C) 2026 Yusuke Oda\n// SPDX-License-Identifier: AGPL-3.0-only");
+     println!("// scripts/generate-oscillator-tables.rsによる生成値。手動編集しない。\n");
+-    for (name, values) in [
++    for (name, mut values) in [
+         (
+             "DETUNE",
+             (0..=200)
+@@ -20,6 +20,8 @@ fn main() {
+                 .collect(),
+         ),
+     ] {
++        // 終端でもindexとindex+1をそのまま読めるように末尾を複製する。
++        values.push(*values.last().unwrap());
+         println!(
+             "#[rustfmt::skip]\npub(super) static {name}: [f64; {}] = [",
+             values.len()
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 3370d61..3769d37 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -16,15 +16,16 @@ mod tables;
+ mod wavetable;
+ 
+ /// 等間隔テーブルの隣接点を線形補間する。
+-/// SAFETY: positionは有限の0〜1024。tableは2〜1025要素で、positionは最終位置以下。
++/// SAFETY: positionは有限の0〜1024で、table.len()-2以下。末尾は直前の値の複製。
+ unsafe fn interpolate(position: f64, table: &[f64]) -> f64 {
+-    debug_assert!((2..=1025).contains(&table.len()));
+-    debug_assert!((0.0..=(table.len() - 1) as f64).contains(&position));
++    debug_assert!((3..=1026).contains(&table.len()));
++    debug_assert!((0.0..=(table.len() - 2) as f64).contains(&position));
+     // SAFETY: 呼び出し元が保証する有限の0〜1024は、小数部を切り捨てるとi32に収まる。
+     let index = unsafe { position.to_int_unchecked::<i32>() } as u32;
+-    let index = index.min((table.len() - 2) as u32);
+     let at = index as usize;
+-    table[at] + (table[at + 1] - table[at]) * (position - f64::from(index))
++    // SAFETY: position<=len-2なので整数indexとその次の要素は表の範囲内。
++    let (a, b) = unsafe { (*table.get_unchecked(at), *table.get_unchecked(at + 1)) };
++    a + (b - a) * (position - f64::from(index))
+ }
+ 
+ /// ユニゾン7音分の左右倍率。Synthesizerが1組を保持し、各Voiceへ借用で渡す。
+@@ -50,7 +51,7 @@ pub fn panning_gains(count: usize, width: f64, pan: f64) -> PanningGains {
+             1.0 => [0.0, std::f64::consts::SQRT_2],
+             _ => {
+                 let x = (position + 1.0) * 512.0;
+-                // SAFETY: 有限のpositionを[-1,1]へ制限済み。両位置は0〜1024、表は1025要素。
++                // SAFETY: 有限のpositionを[-1,1]へ制限済み。両位置は0〜1024、表は終端複製を含む1026要素。
+                 let (left, right) = unsafe {
+                     (
+                         interpolate(1024.0 - x, &tables::SINE),
+@@ -69,7 +70,7 @@ pub fn panning_gains(count: usize, width: f64, pan: f64) -> PanningGains {
+ 
+ /// −100〜100 centの倍率。ホストの連続値やユニゾン配置の小数centも保持する。
+ fn detune_ratio(cents: f64) -> f64 {
+-    // SAFETY: 検証済みのDetuneとユニゾン配置からcentsは有限の−100〜100。表は201要素。
++    // SAFETY: 検証済みのDetuneとユニゾン配置からcentsは有限の−100〜100。表は終端複製を含む202要素。
+     unsafe { interpolate(cents + 100.0, &tables::DETUNE) }
+ }
+ 
+@@ -960,8 +961,8 @@ mod tests {
+     #[test]
+     fn interpolation_preserves_integer_boundaries_and_fractional_positions() {
+         for table in [&tables::SINE[..], &tables::DETUNE[..]] {
+-            let end = (table.len() - 1) as f64;
+-            for i in 0..table.len() {
++            let end = (table.len() - 2) as f64;
++            for i in 0..table.len() - 1 {
+                 let point = i as f64;
+                 for position in [
+                     point.next_down().max(0.0),
+@@ -969,10 +970,10 @@ mod tests {
+                     point.next_up().min(end),
+                     (point + 0.5).min(end),
+                 ] {
+-                    let index = (position as usize).min(table.len() - 2);
++                    let index = (position as usize).min(table.len() - 3);
+                     let expected = table[index]
+                         + (table[index + 1] - table[index]) * (position - index as f64);
+-                    // SAFETY: 201/1025要素の表に対し、有限の0〜最終位置を渡す。
++                    // SAFETY: 終端複製を含む表に対し、有限の0〜複製前の最終位置を渡す。
+                     let actual = unsafe { interpolate(position, table) };
+                     assert_eq!(actual.to_bits(), expected.to_bits(), "{position}");
+                 }
+diff --git a/src/oscillator_tables.rs b/src/oscillator_tables.rs
+index 0665458..6db8a00 100644
+--- a/src/oscillator_tables.rs
++++ b/src/oscillator_tables.rs
+@@ -3,7 +3,7 @@
+ // scripts/generate-oscillator-tables.rsによる生成値。手動編集しない。
+ 
+ #[rustfmt::skip]
+-pub(super) static DETUNE: [f64; 201] = [
++pub(super) static DETUNE: [f64; 202] = [
+     0.9438743126816935, 0.9444196733550676, 0.9449653491321162, 0.9455113401949027,
+     0.9460576467255959, 0.94660426890647, 0.9471512069199042, 0.9476984609483832,
+     0.9482460311744974, 0.9487939177809424, 0.9493421209505192, 0.949890640866135,
+@@ -54,11 +54,11 @@ pub(super) static DETUNE: [f64; 201] = [
+     1.0521448482007163, 1.0527527664533824, 1.0533610359548358, 1.0539696569080244,
+     1.0545786295160129, 1.0551879539819844, 1.0557976305092382, 1.056407659301192,
+     1.0570180405613803, 1.0576287744934558, 1.0582398613011887, 1.0588513011884666,
+-    1.0594630943592953,
++    1.0594630943592953, 1.0594630943592953,
+ ];
+ 
+ #[rustfmt::skip]
+-pub(super) static SINE: [f64; 1025] = [
++pub(super) static SINE: [f64; 1026] = [
+     0.0, 0.0015339801862847655, 0.003067956762965976, 0.0046019261204485705,
+     0.006135884649154475, 0.007669828739531097, 0.00920375478205982, 0.01073765916726449,
+     0.012271538285719925, 0.01380538852806039, 0.0153392062849881, 0.01687298794728171,
+@@ -315,5 +315,5 @@ pub(super) static SINE: [f64; 1025] = [
+     0.9998305817958234, 0.9998576410058239, 0.9998823474542126, 0.9999047010828529,
+     0.9999247018391445, 0.9999423496760239, 0.9999576445519639, 0.9999705864309741,
+     0.9999811752826011, 0.9999894110819284, 0.9999952938095762, 0.9999988234517019,
+-    1.0,
++    1.0, 1.0,
+ ];

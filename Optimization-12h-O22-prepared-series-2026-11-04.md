@@ -189,3 +189,36 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 追加の命令解析では、C5のSynthesizer 1サンプル本体は435行でVoiceを呼び出すのに対し、この版はVoice本体が展開され3183行になっていた。大きいVoice本体の展開範囲を固定する必要がある。
 
 [全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.patch) / [音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all-stress/audio.json)
+
+
+## 採用候補: 通常のVoice呼出し境界を保つ
+
+公開Voice::generate_sampleをinline(never)とし、通常経路をC5と同じ呼出し構造へ戻した。実バイナリのSynthesizer 1サンプル本体は435行、Voice本体は2591行となり、C5と同じ命令数・呼出し先になった。定常区間のprepared生成は維持する。比較元はC5 (`21db175`)、20ブロック・19ケース。
+
+| ケース | 変更前 ns/frame | 変更後 ns/frame | 差 ns/frame | 変化率 | t (df) | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| sine-mono | 23.055 ± 0.283 | 15.803 ± 0.166 | -7.252 ± 0.322 | -31.45% | -100.821 (19) | 2.995e-26 |
+| saw-bass | 45.318 ± 3.039 | 32.961 ± 1.621 | -12.357 ± 3.520 | -27.27% | -15.701 (19) | 2.212e-11 |
+| triangle-pluck | 78.193 ± 1.095 | 60.799 ± 1.061 | -17.393 ± 1.591 | -22.24% | -48.885 (19) | 1.904e-20 |
+| square-lead | 45.710 ± 0.150 | 33.572 ± 0.116 | -12.138 ± 0.108 | -26.55% | -503.372 (19) | 2.226e-39 |
+| saw-chords | 264.555 ± 0.545 | 201.229 ± 1.082 | -63.327 ± 1.162 | -23.94% | -243.791 (19) | 2.022e-33 |
+| slow-pad | 360.133 ± 2.528 | 287.736 ± 1.232 | -72.397 ± 2.903 | -20.10% | -111.545 (19) | 5.03e-27 |
+| three-osc-keys | 244.538 ± 2.014 | 199.302 ± 2.043 | -45.236 ± 3.070 | -18.50% | -65.888 (19) | 7.447e-23 |
+| phase-mod-bell | 149.405 ± 0.354 | 131.802 ± 0.976 | -17.603 ± 0.998 | -11.78% | -78.912 (19) | 2.67e-24 |
+| soft-bass | 70.651 ± 0.156 | 42.594 ± 1.536 | -28.057 ± 1.514 | -39.71% | -82.860 (19) | 1.147e-24 |
+| hard-lead | 58.015 ± 0.379 | 39.434 ± 0.177 | -18.581 ± 0.436 | -32.03% | -190.738 (19) | 2.019e-31 |
+| idle-pad | 2.236 ± 0.042 | 0.975 ± 0.027 | -1.261 ± 0.055 | -56.40% | -102.832 (19) | 2.206e-26 |
+| auto-cutoff | 278.248 ± 1.416 | 279.289 ± 4.106 | 1.041 ± 4.002 | +0.37% | 1.163 (19) | 1 |
+| auto-resonance | 302.505 ± 3.677 | 301.254 ± 0.846 | -1.251 ± 3.715 | -0.41% | -1.506 (19) | 0.8203 |
+| auto-drive | 520.181 ± 2.791 | 520.379 ± 4.812 | 0.198 ± 5.795 | +0.04% | 0.153 (19) | 1 |
+| auto-mix | 519.858 ± 3.530 | 518.477 ± 0.624 | -1.381 ± 3.762 | -0.27% | -1.641 (19) | 0.8203 |
+| auto-pan | 305.336 ± 0.761 | 306.606 ± 4.577 | 1.270 ± 5.037 | +0.42% | 1.128 (19) | 1 |
+| auto-volume | 293.095 ± 0.977 | 293.615 ± 2.670 | 0.519 ± 2.877 | +0.18% | 0.807 (19) | 1 |
+| auto-width | 299.210 ± 1.064 | 301.134 ± 4.660 | 1.924 ± 4.748 | +0.64% | 1.812 (19) | 0.6862 |
+| auto-phase-mod | 175.839 ± 2.536 | 174.930 ± 0.396 | -0.909 ± 2.537 | -0.52% | -1.602 (19) | 0.8203 |
+
+[[assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier.png|alt=通常呼出し境界を保ったprepared生成]]
+
+全固定音色を11.8〜39.7%短縮し、オートメーションで有意な悪化を検出しなかった。この構成を採用候補とする。最終コミットは`28c681c`。107テストとClippyに成功し、系列と1サンプル経路を同じ乱数初期状態で比較する回帰テストを1つにまとめた。全Phase・Mono/Noise/Mod・両AHDSR・同時刻Note On/Off両順序・停止/再発音・Clipper切替・0/1/2/7/31/32/33/127分割を含む。
+
+[20ブロック全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier.json) / [実測ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier.patch) / [回帰テストを含む最終差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier-final.patch) / [9境界条件の音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier-stress/audio.json)

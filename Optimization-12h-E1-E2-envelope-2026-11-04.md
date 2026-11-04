@@ -415,3 +415,35 @@ E8最終候補762a59fの標準57条件ではfloat64最大5.55×10⁻¹⁷、floa
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-coherent-attack/absolute-error-f32.png|alt=E8 long attack float32 error]]
 
 さらに、完全な元式を使う対照版と、5レート×4シナリオ×50万サンプル＝1000万サンプルを比較した。同時刻の複数ノートイベント・不正入力からの復帰・パラメーター変更・0ms段階・極小Decayを含み、値の全ビットとactive状態が完全一致した。[envelope-segment-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-precision.json) に全条件を記録する。速度は境界修正を両側へ適用した368a2a4→762a59fで測定する。
+
+### E8の条件付き変換とインライン指定
+
+E8で再び毎サンプル必要になる経過数のu64→f64変換を確認した。単純な `if count <= i64::MAX { signed cast } else { unsigned cast }` はLLVMによって元のunsigned変換へまとめられ、SSE2の6命令となった。稀な経路をcold関数へ分けると通常の変換は1命令になるが、update_sample全体に2回のpushと88バイトのスタック確保が追加された。
+
+そこで、上位ビットが立つ場合だけ `(((count >> 1) | (count & 1)) as i64 as f64) × 2` とする純Rustの候補cddf16bを作成した。1bit縮小して符号付き範囲に入れ、捨てた下位ビットをsticky bitとして保持する。Rustの整数→浮動小数点変換は最近接・偶数丸めを規定する。高位側では、このsticky bitが中間点のどちら側かを保ち、最後の2倍は指数だけの変更となる。[Rust Reference](https://doc.rust-lang.org/reference/expressions/operator-expr.html#numeric-cast)
+
+通常経路はtest/js/cvtsi2sdの3命令、追加の関数呼出し・スタック確保は0。全64個の2の冪の周辺と乱数、計10,524,288点で標準castと全ビット一致した。Envelopeの1000万サンプル比較も全ビット・active一致、108単体テスト・clippy成功。追加状態はなく、本体は11行増、回帰テストは19行増である。比較元はE8最終版762a59fに固定する。
+
+別候補29143e8ではupdate_sampleにinline(always)だけを追加した。Voiceごとの2回のEnvelope呼出しが0になり、Voiceの静的命令数は2254→2388となった。107単体テストと1000万サンプルの比較に成功し、音声値は全ビット一致した。キャストの変更とは独立に測定する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/prepared-code-size.png|alt=Generated instructions for prepared candidates]]
+
+アセンブリ図はrustc 1.99.1・opt-level=3・codegen-units=1での静的命令数であり、retは変換部分の集計から除いた。性能計測は共通条件のcodegen-units=16を使用する。生データは [envelope-cast-sticky-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-cast-sticky-precision.json)、`envelope-cast-update-assembly.txt`、[envelope-inline-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-inline-assembly-counts.json)。
+
+## F11：履歴の反復消去を変更点だけへ移す
+
+Filter=Noneでは毎サンプル8個の積分器へ0を書き込んでいた。追加Stateを持たない524dd85では、先頭Svfの係数キャッシュが存在する場合だけ履歴を消去し、同時にキャッシュをNoneへ戻す。履歴を生成する前には必ずこのキャッシュを用意するため、キャッシュなしなら履歴も0と判断できる。次に有効化した際に係数を再計算する。バイパス中は入力の値や設定を検証しない。
+
+変更はfilter.rsの+6/−1行、State増加0。標準57条件・ストレス12条件は21db175とfloat64/float32とも完全一致し、106単体テスト・fmt・clippyに成功した。19ケース・10ブロックで追加効果を測定する。
+
+比較用296cbb4では、FilterStateに有効段数0/1/2を保持し、Noneへの遷移だけでなく2段→1段の切替でも、その変更点だけで未使用履歴を消去する。+13/−5行、整列込み8バイト/Voice増。これも標準57条件・ストレス12条件で完全一致、106単体テスト成功だった。性能測定はまず追加Stateを持たない案へ限定する。
+
+生データは `filter-bypass-{audio,stress}/audio.json` と `filter-stage-count-{audio,stress}/audio.json`。
+
+## 呼出し境界によるコード量の確認
+
+E5のHermite表を小さな独立関数へ分け、インデックスをu32にした13e94e0は、Voiceの静的命令数が2287（exp2）→2285となった。表を直接展開した版は2321だった。LUT修正版とのストレス12条件は完全一致、107単体テスト・clippyに成功した。
+
+F8で有効なFilter処理だけを独立関数へ分けたd3a5031は、Noneの入口をVoice側に残したまま、Voiceの静的命令数2363→1928となった。追加は11行、F8元版44abdc7とのストレス12条件は完全一致、107単体テスト成功。図の命令数は前節と同じアセンブリ条件で確認した。呼出し費用とコード量の両方が変わるため、実行時間は別の比較で判断する。
+
+生データは [cutoff-outlined-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-outlined-assembly-counts.json)、[filter-outlined-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-outlined-assembly-counts.json) と各候補の `*-stress/audio.json`。
