@@ -543,7 +543,11 @@ Linux/Windows x86_64、rustc 1.99.1・opt-level=3・codegen-units=1の静的確�
 
 0699d82を基点とするa670811はproduction正味110行増（Filter84、Voice26）、State・unsafe・依存の追加0。110単体テスト・clippyに成功した。Filter単体では4レート×20000区間、計23750932サンプルを比較した。7タイプ、範囲外/NaN/Infの設定、片側だけの非有限入力、有限値の演算overflow、正負0、非正規化数を含み、出力の全ビットと係数cacheを含む36wordの全状態が一致した。
 
-音源へ接続した系列control69条件、Amount=0/4800を切り替える系列境界9条件、32同位相Voice・3OscとMaster各+12 dB・LP2 Q10・10秒Attackの15条件もfloat64/float32とも完全一致した。性能は系列harnessの23ケース・10ブロックを比較元0699d82へ対する追加効果として評価する。
+音源へ接続した系列control69条件、Amount=0/4800を切り替える系列境界9条件、32同位相Voice・3OscとMaster各+12 dB・LP2 Q10・10秒Attackの15条件もfloat64/float32とも完全一致した。系列harnessの23ケース・10ブロック（seed=61072）では8条件が有意短縮し、sine-mono −19.03%、square-lead −11.34%、phase-mod-bell −7.68%、hard-lead −10.29%だった。一方、triangle-pluck +15.65%、saw-chords +2.05%、three-osc-keys +6.50%が有意悪化した。12条件は差未検出。この形のままでは採用しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-series-performance.png|alt=F12 series-path performance]]
+
+TriangleとKeysは1段LP、Chordsは2段LPであり、段数だけでは悪化の有無を分離できない。1段の係数stack参照、Filterを独立した系列へ分離することによる命令並列性の変化、呼出し費用などを分けて確認する。Stateメモリ参照を除いたことだけを速度改善の根拠にしない。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-series-coherent/absolute-error-f32.png|alt=Filter series coherent output]]
 

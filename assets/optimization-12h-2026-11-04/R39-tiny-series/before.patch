@@ -779,6 +779,116 @@ index bf411ea..c33a064 100644
          }
          output
      }
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..7da3ec1 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -21,9 +21,9 @@ static SECOND: &[u8] = include_bytes!("f2.bin");
+ #[derive(Clone, Copy)]
+ pub(super) struct Bank {
+     /// Richer band selected from the unmodulated frequency.
+-    hi: Table,
++    hi: &'static Table,
+     /// Adjacent band used while removing the highest harmonics.
+-    lo: Table,
++    lo: &'static Table,
+     /// Crossfade toward the adjacent band.
+     mix: f64,
+     /// Fundamental fade immediately below Nyquist.
+@@ -31,7 +31,7 @@ pub(super) struct Bank {
+ }
+ impl Bank {
+     pub fn new(w: super::Waveform, inc: f64) -> Self {
+-        let ts: &[Table] = match w {
++        let ts: &'static [Table] = match w {
+             super::Waveform::Sine => &tables::SINE,
+             super::Waveform::Triangle => &tables::TRIANGLE,
+             super::Waveform::Square => &tables::SQUARE,
+@@ -48,8 +48,8 @@ impl Bank {
+             ((inc * ts[idx].h * 2. - 0.9) * 10.).clamp(0., 1.)
+         };
+         Self {
+-            hi: ts[idx],
+-            lo: ts[idx.saturating_sub(1)],
++            hi: &ts[idx],
++            lo: &ts[idx.saturating_sub(1)],
+             mix: if idx == 0 { 0. } else { mix },
+             gain: if idx == 0 && w != super::Waveform::Sine {
+                 1. - mix
+@@ -68,7 +68,7 @@ impl Bank {
+             }
+         })
+     }
+-    fn blend(self, f: impl Fn(Table) -> f64) -> f64 {
++    fn blend(self, f: impl Fn(&Table) -> f64) -> f64 {
+         let v = f(self.hi);
+         self.gain
+             * if self.mix == 0. {
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 5c3590d..4afa136 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -46,8 +46,9 @@ fn tables(wave: Waveform) -> &'static [Table] {
+ /// 周波数・波形変更時に選ぶ読出し設定。OscillatorStateがユニゾンごとに保持する。
+ #[derive(Clone, Copy)]
+ pub(super) struct Selection {
+-    /// 高域側の倍音を多く含むテーブルの番号。
+-    index: usize,
++    /// 周波数変更時に選ぶ倍音の多い帯域と、その隣の帯域。
++    hi: &'static Table,
++    lo: &'static Table,
+     /// 直前の帯域（倍音の少ないテーブル）への混合率。
+     mix: f64,
+     /// Nyquist直前で基音を0へ下げる倍率。他の帯域は1。
+@@ -56,7 +57,8 @@ pub(super) struct Selection {
+ 
+ impl Selection {
+     pub const EMPTY: Self = Self {
+-        index: 0,
++        hi: &data::SAW[0],
++        lo: &data::SAW[0],
+         mix: 0.0,
+         gain: 0.0,
+     };
+@@ -78,7 +80,12 @@ impl Selection {
+         let mix = ((increment * rich.harmonic * 2.0 - 0.9) * 10.0).clamp(0.0, 1.0);
+         let gain = if index == 0 { 1.0 - mix } else { 1.0 };
+         let mix = if index == 0 { 0.0 } else { mix };
+-        Self { index, mix, gain }
++        Self {
++            hi: rich,
++            lo: &tables[index.saturating_sub(1)],
++            mix,
++            gain,
++        }
+     }
+ 
+     /// phaseは発振器の保持位相または変調後の、有限の[0,1]。
+@@ -90,10 +97,9 @@ impl Selection {
+         } else {
+             0.25 - (half - 0.25).abs()
+         };
+-        let tables = tables(wave);
+-        let mut value = tables[self.index].read_sample(folded);
++        let mut value = self.hi.read_sample(folded);
+         if self.mix != 0.0 {
+-            value += (tables[self.index - 1].read_sample(folded) - value) * self.mix;
++            value += (self.lo.read_sample(folded) - value) * self.mix;
+         }
+         value * (self.gain.copysign(0.5 - phase))
+     }
+@@ -111,9 +117,8 @@ mod tests {
+                 let reference = tables(wave)
+                     .partition_point(|t| t.harmonic * increment < 0.5)
+                     .saturating_sub(1);
+-                assert_eq!(
+-                    Selection::new(wave, increment).index,
+-                    reference,
++                assert!(
++                    std::ptr::eq(Selection::new(wave, increment).hi, &tables(wave)[reference]),
+                     "increment={increment:?}"
+                 );
+             };
 diff --git a/src/oscillator.rs b/src/oscillator.rs
 index 17ae160..fe0e098 100644
 --- a/src/oscillator.rs
@@ -1109,116 +1219,6 @@ index 17ae160..fe0e098 100644
      #[test]
      fn inactive_samples_preserve_phase_and_silent_active_samples_advance() {
          let mut oscillator = Oscillator::new();
-diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
-index aa85a91..7da3ec1 100644
---- a/src/oscillator/adaa.rs
-+++ b/src/oscillator/adaa.rs
-@@ -21,9 +21,9 @@ static SECOND: &[u8] = include_bytes!("f2.bin");
- #[derive(Clone, Copy)]
- pub(super) struct Bank {
-     /// Richer band selected from the unmodulated frequency.
--    hi: Table,
-+    hi: &'static Table,
-     /// Adjacent band used while removing the highest harmonics.
--    lo: Table,
-+    lo: &'static Table,
-     /// Crossfade toward the adjacent band.
-     mix: f64,
-     /// Fundamental fade immediately below Nyquist.
-@@ -31,7 +31,7 @@ pub(super) struct Bank {
- }
- impl Bank {
-     pub fn new(w: super::Waveform, inc: f64) -> Self {
--        let ts: &[Table] = match w {
-+        let ts: &'static [Table] = match w {
-             super::Waveform::Sine => &tables::SINE,
-             super::Waveform::Triangle => &tables::TRIANGLE,
-             super::Waveform::Square => &tables::SQUARE,
-@@ -48,8 +48,8 @@ impl Bank {
-             ((inc * ts[idx].h * 2. - 0.9) * 10.).clamp(0., 1.)
-         };
-         Self {
--            hi: ts[idx],
--            lo: ts[idx.saturating_sub(1)],
-+            hi: &ts[idx],
-+            lo: &ts[idx.saturating_sub(1)],
-             mix: if idx == 0 { 0. } else { mix },
-             gain: if idx == 0 && w != super::Waveform::Sine {
-                 1. - mix
-@@ -68,7 +68,7 @@ impl Bank {
-             }
-         })
-     }
--    fn blend(self, f: impl Fn(Table) -> f64) -> f64 {
-+    fn blend(self, f: impl Fn(&Table) -> f64) -> f64 {
-         let v = f(self.hi);
-         self.gain
-             * if self.mix == 0. {
-diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
-index 5c3590d..4afa136 100644
---- a/src/oscillator/wavetable.rs
-+++ b/src/oscillator/wavetable.rs
-@@ -46,8 +46,9 @@ fn tables(wave: Waveform) -> &'static [Table] {
- /// 周波数・波形変更時に選ぶ読出し設定。OscillatorStateがユニゾンごとに保持する。
- #[derive(Clone, Copy)]
- pub(super) struct Selection {
--    /// 高域側の倍音を多く含むテーブルの番号。
--    index: usize,
-+    /// 周波数変更時に選ぶ倍音の多い帯域と、その隣の帯域。
-+    hi: &'static Table,
-+    lo: &'static Table,
-     /// 直前の帯域（倍音の少ないテーブル）への混合率。
-     mix: f64,
-     /// Nyquist直前で基音を0へ下げる倍率。他の帯域は1。
-@@ -56,7 +57,8 @@ pub(super) struct Selection {
- 
- impl Selection {
-     pub const EMPTY: Self = Self {
--        index: 0,
-+        hi: &data::SAW[0],
-+        lo: &data::SAW[0],
-         mix: 0.0,
-         gain: 0.0,
-     };
-@@ -78,7 +80,12 @@ impl Selection {
-         let mix = ((increment * rich.harmonic * 2.0 - 0.9) * 10.0).clamp(0.0, 1.0);
-         let gain = if index == 0 { 1.0 - mix } else { 1.0 };
-         let mix = if index == 0 { 0.0 } else { mix };
--        Self { index, mix, gain }
-+        Self {
-+            hi: rich,
-+            lo: &tables[index.saturating_sub(1)],
-+            mix,
-+            gain,
-+        }
-     }
- 
-     /// phaseは発振器の保持位相または変調後の、有限の[0,1]。
-@@ -90,10 +97,9 @@ impl Selection {
-         } else {
-             0.25 - (half - 0.25).abs()
-         };
--        let tables = tables(wave);
--        let mut value = tables[self.index].read_sample(folded);
-+        let mut value = self.hi.read_sample(folded);
-         if self.mix != 0.0 {
--            value += (tables[self.index - 1].read_sample(folded) - value) * self.mix;
-+            value += (self.lo.read_sample(folded) - value) * self.mix;
-         }
-         value * (self.gain.copysign(0.5 - phase))
-     }
-@@ -111,9 +117,8 @@ mod tests {
-                 let reference = tables(wave)
-                     .partition_point(|t| t.harmonic * increment < 0.5)
-                     .saturating_sub(1);
--                assert_eq!(
--                    Selection::new(wave, increment).index,
--                    reference,
-+                assert!(
-+                    std::ptr::eq(Selection::new(wave, increment).hi, &tables(wave)[reference]),
-                     "increment={increment:?}"
-                 );
-             };
 diff --git a/src/parameters.rs b/src/parameters.rs
 index f5ee72d..73fe02b 100644
 --- a/src/parameters.rs

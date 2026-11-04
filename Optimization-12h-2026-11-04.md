@@ -155,3 +155,11 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [O29: Voice内部のステレオ戻り値をレジスターで渡す](Optimization-12h-O29-voice-register-pair-2026-11-04)
 
 - [同一ソースのビルド対照試験](Optimization-12h-Build-null-control-2026-11-04)
+
+- [R45-phase-pipeline: 位相変調の系列生成を20ブロックで再確認する](Optimization-12h-R45-phase-pipeline-2026-11-04)
+
+- [R46-constant-series-boundary: 一定区間生成のコードを独立させる](Optimization-12h-R46-constant-series-boundary-2026-11-04)
+
+- [R47-parameter-borrow: 設定更新の変更前配列を借用する](Optimization-12h-R47-parameter-borrow-2026-11-04)
+
+- [Distortionの系列処理で呼出しと履歴読出しを減らす](Optimization-12h-D13-distortion-series-2026-11-04)
