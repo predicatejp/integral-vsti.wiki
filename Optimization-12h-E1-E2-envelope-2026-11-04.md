@@ -343,3 +343,19 @@ Envelopeは144→128バイト。Voiceからも停止世代8バイトを除き、
 `21db175` との標準57条件・ストレス12条件はfloat64/float32ともサンプルが完全一致した。同サンプルに1〜5件の無作為なNote On/Off/stopを配送する800万サンプルの比較でも、値の全ビットとactive状態が一致した。4レート×4シナリオで、パラメーター更新、0ms段階、極小Decay、不正パラメーター・不正レートの復帰を含む。107テスト・fmt・clippyに成功した。独立コミットは `bf990cc`。性能は追加効果を別測定する。
 
 生データは [envelope-events-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-precision.json)、再現コードは `envelope_events_precision.py`。全音源比較は [envelope-events-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-audio/audio.json)、[envelope-events-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-stress/audio.json) に保存した。
+
+### E3を統合候補へ加えた性能結果
+
+`21db175` とE3の10ブロック比較（seed=61058）ではsaw-bass −1.26%、soft-bass −2.25%が有意短縮した一方、11ケースで有意悪化した。sine-mono +3.47%、triangle-pluck +3.49%、saw-chords +2.70%、slow-pad +1.47%、auto-volume +2.54%。区間予測に必要な状態・分岐・更新コストが、exp2を省く効果を上回る条件が多いため、この構成への追加は採用しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-root-performance.png|alt=E3 added to combined candidate]]
+
+## E7：Filter設定を変更時に配送する
+
+E4と同じ考え方で、Filterの設定更新をサンプル処理から分離した。`set_parameters`が具体的なHz・Q・レートを検証してSvfで係数を生成し、`process_sample`は音声だけを受け取る。VoiceではNote On、Filter/Cutoff/Resonance、レートの変更をdirtyフラグでまとめ、カットオフAHDSRの値が変わった場合と合わせて、次サンプルの最終設定だけを配送する。
+
+設定だけでは積分器を変更しない。None→有効、2段→1段→2段といった同サンプル内の変更は、実際に処理されたタイプだけで履歴を更新する。不正な設定は無音を返して履歴を保ち、Noneでは入力・設定を検証せずバイパスする。
+
+`21db175` との標準57条件・ストレス12条件、およびFilter単体384条件はすべてfloat64の出力が完全一致した。全音源のfloat32も一致した。107テスト・fmt・clippy、DSP単体ベンチのコンパイルに成功した。productionの増分はfilter.rsが21行、voice.rsが10行。Filterが生成用係数のコピーを保持するため、40バイト/Voice増える。独立コミットは `c150094`。
+
+生データは [filter-config-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-error.csv)、[filter-config-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-audio/audio.json)、[filter-config-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-stress/audio.json)、[filter-config-sizes.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-sizes.json)。サンプル処理から設定の再比較を取り除く効果を、追加性能測定の対象とする。

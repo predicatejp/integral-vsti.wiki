@@ -1,0 +1,20 @@
+diff --git a/benchmarks/standard.rs b/benchmarks/standard.rs
+index 3e090c3..2b7e721 100644
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -243,6 +243,15 @@ fn cases() -> Vec<Case> {
+             automation: None,
+         },
+     ];
++    for (name, wave) in [("phase-mod-triangle",1.),("phase-mod-square",2.),("phase-mod-saw",3.)] {
++        let extra=Box::leak(vec![(0,wave),(23,wave)].into_boxed_slice());
++        cases.push(Case { name, phrase:Phrase::Arpeggio, settings:BELL, extra, automation:None });
++    }
++    for (name, wave) in [("phase-mod-strong-sine",0.),("phase-mod-strong-triangle",1.),("phase-mod-strong-square",2.),("phase-mod-strong-saw",3.)] {
++        let extra=Box::leak(Box::new([(0,wave),(23,wave),(26,wave),(29,200.),(30,200.)]));
++        cases.push(Case { name, phrase:Phrase::Arpeggio, settings:BELL, extra, automation:None });
++    }
++
+     for (name, index, low, high, seconds) in [
+         ("auto-cutoff", 10, 1200., 4800., 4.),
+         ("auto-resonance", 11, 0.7, 2.5, 4.),

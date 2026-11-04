@@ -130,3 +130,15 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [Distortion: Softテーブルの次数・間隔・飽和範囲](Optimization-12h-D7-soft-tables-2026-11-04)
 
 - [P1: 実行命令数から残った処理を調べる](Optimization-12h-P1-instructions-2026-11-04)
+
+- [R21-gain-conversions: Gain・Mix換算の差分更新](Optimization-12h-R21-gain-conversions-2026-11-04)
+
+- [R22-primitive-chunk: 原始関数テーブルの4点取得を一度の範囲確認にまとめる](Optimization-12h-R22-primitive-chunk-2026-11-04)
+
+- [R23-primitive-pointers: ADAAのバンド情報を静的テーブル参照にする](Optimization-12h-R23-primitive-pointers-2026-11-04)
+
+- [R24-lazy-bands: 使用する波形テーブルだけを設定する](Optimization-12h-R24-lazy-bands-2026-11-04)
+
+- [O23: 位相3点のソートをSSE2 min/maxへ置き換える](Optimization-12h-O23-simd-phase-sort-2026-11-04)
+
+- [R25-envelope-conversions: AHDSR換算を変更項目に限定する](Optimization-12h-R25-envelope-conversions-2026-11-04)

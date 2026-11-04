@@ -1,0 +1,18 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..78061c8 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -185,9 +185,11 @@ impl Table {
+ 
+ #[inline]
+ fn read_coefficients<const N: usize>(data: &[u8], offset: usize) -> [f64; N] {
++    let at = offset * 8;
++    let coefficients = &data[at..at + N * 8];
+     std::array::from_fn(|i| {
+-        let at = (offset + i) * 8;
+-        f64::from_le_bytes(data[at..at + 8].try_into().unwrap())
++        let at = i * 8;
++        f64::from_le_bytes(coefficients[at..at + 8].try_into().unwrap())
+     })
+ }
+ 

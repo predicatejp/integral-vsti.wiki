@@ -1,0 +1,45 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 17ae160..94467aa 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -178,8 +178,8 @@ pub struct OscillatorState {
+     note_generation: u64,
+     /// 周波数倍率の計算に使った（ユニゾン数, Detune）。Noneは未計算。
+     unison_input: Option<(u32, f64)>,
+-    /// 位相増分・帯域選択の計算に使った（基音Hz, サンプルレート, 波形）。
+-    frequency_input: Option<(f64, f64, Waveform)>,
++    /// 位相増分・帯域選択の計算に使った（基音Hz, サンプルレート, 波形, 位相変調の有効状態）。
++    frequency_input: Option<(f64, f64, Waveform, bool)>,
+     /// 各ユニゾンの帯域とクロスフェード係数。
+     bands: [wavetable::Selection; 7],
+     /// 各ユニゾンの基音に対する周波数倍率。入力の音程幅が変わったときだけ更新する。
+@@ -385,7 +385,8 @@ impl Oscillator {
+             }
+             self.state.unison_input = Some(unison);
+         }
+-        let frequency = (input.frequency_hz, sample_rate, input.waveform);
++        let modulated = input.phase_modulated && input.waveform != Waveform::Noise;
++        let frequency = (input.frequency_hz, sample_rate, input.waveform, modulated);
+         if changed || self.state.frequency_input != Some(frequency) {
+             if self
+                 .state
+@@ -400,7 +401,10 @@ impl Oscillator {
+                 .enumerate()
+             {
+                 let hz = (input.frequency_hz * ratio).min(f64::MAX);
+-                if !matches!(input.waveform, Waveform::Sine | Waveform::Noise) {
++                if modulated {
++                    self.state.bank[k] =
++                        adaa::Bank::new(input.waveform, (hz / sample_rate).min(1.0));
++                } else if !matches!(input.waveform, Waveform::Sine | Waveform::Noise) {
+                     self.state.bands[k] = wavetable::Selection::new(
+                         input.waveform,
+                         if hz < sample_rate {
+@@ -410,7 +414,6 @@ impl Oscillator {
+                         },
+                     );
+                 }
+-                self.state.bank[k] = adaa::Bank::new(input.waveform, (hz / sample_rate).min(1.0));
+                 // 通常音程では剰余を省く。高周波では除算のオーバーフローを防ぐ。
+                 *increment = if hz < sample_rate {
+                     hz

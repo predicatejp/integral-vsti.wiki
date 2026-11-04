@@ -32,10 +32,56 @@ Intel Core i9-14900K CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=16�
 
 [[assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-full.png|alt=標準19ケース]]
 
-14ケースで1.31〜4.46%有意に短縮した。一方、通常波形補間を使用しないPMベルが0.335%有意に遅くなった。コード配置やインライン展開の変化も影響し得るため、この結果だけで採用を決めず、統合候補に同じ差分を適用して再比較する。
+14ケースで1.31〜4.46%有意に短縮した。一方、通常波形補間を使用しないPMベルが0.335%有意に遅くなった。コード配置やインライン展開の変化も影響し得るため、統合候補へ適用した20ブロック比較も行うが、後述の追加精度試験で目標を超えたため、この再結合方式は採用しない。
 
 ## 精度と命令
 
 100個のテストが成功。標準57条件の最終音声差は最大1.049×10⁻¹⁰、stress 12条件では最大3.352×10⁻⁵だった。テーブル端点を含むMiri試験が成功した。Windows x86_64のコード生成でも`cvtps2pd`・`mulpd`などSSE2だけで対象計算を行うことを確認した。
 
 [20ブロック全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-full.json)・[予備10ブロック](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic.json)・[実測ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic.patch)・[標準音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-standard/audio.json)・[stress音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-stress/audio.json)・[Windows命令一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-windows-instructions.json)
+
+## 低音の3段変調で目標を超過
+
+MIDI0/12/24、3発振器を同じTriangle/Square/Saw、Osc1のMod=200%、Osc2 Tune−500/0cent、Osc3 Tune+2400cent・Mod10/200%、32同位相・各Osc/Master+12dB・44.1/96kHz・3秒の72条件を追加した。最大差はf64で0.0192065、float32で0.0191956となり、絶対0.001を超えた。最悪はMIDI0のSaw、Osc2 Tune−500cent、Osc3 Mod10%だった。
+
+補間式を再結合した微小な差が、後続のADAA位相変調で増幅するため、この版は採用しない。f32からf64への2要素並列変換だけを残し、Horner式の元の演算順を保つ別案を用意する。
+
+[[assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-steep/absolute-error.png|alt=低音3段変調の誤差]]
+
+[追加72条件の全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-steep/audio.json)
+
+## 統合候補21db175での20ブロック比較
+
+| ケース | 変更前 ns/frame | 変更後 ns/frame | 差 ns/frame | 変化率 | t (df) | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| sine-mono | 22.994 ± 0.113 | 22.961 ± 0.127 | -0.034 ± 0.130 | -0.15% | -1.166 (19) | 0.4858 |
+| saw-bass | 45.124 ± 0.147 | 44.875 ± 0.209 | -0.249 ± 0.292 | -0.55% | -3.819 (19) | 0.005789 |
+| triangle-pluck | 78.196 ± 0.284 | 77.655 ± 0.180 | -0.541 ± 0.315 | -0.69% | -7.690 (19) | 2.099e-06 |
+| square-lead | 46.209 ± 0.285 | 45.448 ± 0.197 | -0.761 ± 0.165 | -1.65% | -20.645 (19) | 2.681e-13 |
+| saw-chords | 264.879 ± 1.279 | 254.249 ± 0.575 | -10.630 ± 1.583 | -4.01% | -30.038 (19) | 3.181e-16 |
+| slow-pad | 360.403 ± 0.756 | 345.563 ± 2.753 | -14.840 ± 2.836 | -4.12% | -23.402 (19) | 3.06e-14 |
+| three-osc-keys | 245.900 ± 2.384 | 240.294 ± 1.106 | -5.606 ± 2.448 | -2.28% | -10.240 (19) | 3.585e-08 |
+| phase-mod-bell | 150.273 ± 0.311 | 150.612 ± 0.773 | 0.339 ± 0.668 | +0.23% | 2.274 (19) | 0.139 |
+| soft-bass | 71.244 ± 0.297 | 70.936 ± 0.137 | -0.307 ± 0.349 | -0.43% | -3.932 (19) | 0.005366 |
+| hard-lead | 58.334 ± 0.141 | 57.763 ± 0.297 | -0.571 ± 0.280 | -0.98% | -9.115 (19) | 1.833e-07 |
+| idle-pad | 2.597 ± 0.134 | 2.539 ± 0.142 | -0.058 ± 0.178 | -2.23% | -1.455 (19) | 0.4858 |
+| auto-cutoff | 278.336 ± 1.386 | 267.848 ± 1.864 | -10.488 ± 2.457 | -3.77% | -19.090 (19) | 1.038e-12 |
+| auto-resonance | 302.187 ± 1.239 | 291.243 ± 2.576 | -10.943 ± 3.001 | -3.62% | -16.309 (19) | 1.503e-11 |
+| auto-drive | 519.034 ± 2.230 | 509.268 ± 0.982 | -9.766 ± 2.403 | -1.88% | -18.172 (19) | 2.346e-12 |
+| auto-mix | 519.360 ± 2.269 | 510.482 ± 3.075 | -8.878 ± 3.078 | -1.71% | -12.900 (19) | 8.324e-10 |
+| auto-pan | 305.760 ± 1.559 | 296.377 ± 4.042 | -9.383 ± 4.276 | -3.07% | -9.813 (19) | 6.418e-08 |
+| auto-volume | 293.271 ± 1.201 | 282.626 ± 0.772 | -10.645 ± 1.469 | -3.63% | -32.400 (19) | 8.185e-17 |
+| auto-width | 298.970 ± 1.509 | 289.357 ± 1.649 | -9.613 ± 2.062 | -3.22% | -20.848 (19) | 2.393e-13 |
+| auto-phase-mod | 173.968 ± 1.261 | 174.339 ± 0.913 | 0.372 ± 1.195 | +0.21% | 1.392 (19) | 0.4858 |
+
+[[assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-combined.png|alt=統合候補からの差]]
+
+15ケースで0.43〜4.12%有意に短縮し、PMの悪化は検出しなかった。ただし、低音3段変調の絶対誤差超過があるため、この再結合版は採用しない。
+
+[統合版比較の全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-combined.json)
+
+## 元のHorner演算順を維持する変換版
+
+係数のf32→f64変換だけをSSE2で2個ずつ行い、補間式は元の`c0 + t*(c1 + t*(c2 + t*c3))`へ戻した。31個のOscillatorテストが成功し、再結合版で差が増幅した72条件はf64/float32とも全サンプル完全一致した。
+
+[演算順を保つ差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact.patch)・[72条件の音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-steep/audio.json)

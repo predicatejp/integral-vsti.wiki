@@ -80,3 +80,17 @@ Sine専用入口へ分離した同じ演算式について、MIDI0/12/24・補�
 低いSquare/Saw/Triangleの急峻な変化へ変調源の微小差が伝わる条件も調べた。MIDI0/12/24、Osc1のMod=200%、SineのOsc2 Tune−500/0cent、Osc3 Tune+2400cent・Mod10/200%、32同位相・各Osc/Master+12dB・44.1/96kHz・3秒の72条件では、f64最大差0.00039345、float32最大差0.00036621で、全条件が0.001未満だった。
 
 [急峻な低音キャリア72条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-steep-carrier/audio.json)
+
+上記の最悪Square設定へLP2/HP2/BP2・Q10とCutoff0/1200/3600/7200centを加えた24条件では、f64最大差0.000394836、float32最大差0.0009765625で全条件が0.001未満だった。
+
+[フィルタ追加24条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-filtered-steep/audio.json)
+
+## Unisonを含む追加条件での目標超過
+
+同じSquare設定にUnison=7、Detune=10⁻⁸/1centを加えた48条件では、f64最大差0.000440466、float32最大差0.001953125となった。さらに正のDetune=10⁻²⁰centでは、7ボイスの周波数倍率がf64上で全て1となる。これをNone/HP2、Cutoff0/3600centで調べた8条件では、f64最大差0.001044637、float32最大差0.001037598となった。後者は両精度で絶対0.001を超える。
+
+全段のSineへ近似を適用する版は、この条件で目標を満たさない。変調源へは従来式を使い、最終キャリアOsc1へ限定する案を検討する。
+
+[[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coincident-unison/absolute-error.png|alt=同一周波数へ丸まる正Detuneの比較]]
+
+[Unison48条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-unison-steep/audio.json)・[同一周波数になる8条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coincident-unison/audio.json)
