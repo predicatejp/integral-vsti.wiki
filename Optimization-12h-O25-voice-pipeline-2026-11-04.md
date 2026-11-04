@@ -38,7 +38,7 @@ Intel Core i9-14900K、CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=1
 
 PMは24.25%、Squareは8.83%、Hardは7.49%短縮した。一方、Triangleは14.56%遅くなるなど全音色への一律適用は適さなかった。位相変調が有効な区間だけへ限定する構成を次の候補とする。
 
-標準57条件、可変長・Random・Noise・再発音・Clipper切替を含む9条件の出力はf64/f32とも完全一致した。107テストとClippyも成功した。さらに系列入口の無効レートでは無音・状態保持とする境界検証を加えた。
+標準57条件、可変長・Random・Noise・再発音・Clipper切替を含む9条件の出力はf64/f32とも数値として全サンプル一致した。107テストとClippyも成功した。さらに系列入口の無効レートでは無音・状態保持とする境界検証を加えた。
 
 [全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline.patch) / [入口検証を含む差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-safe.patch) / [標準音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-standard/audio.json) / [9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-stress/audio.json)
 
@@ -74,7 +74,7 @@ PMは24.25%、Squareは8.83%、Hardは7.49%短縮した。一方、Triangleは14
 
 PMは30.34%短縮し、Sineは3.70%、3発振器keysは1.10%短縮した。コードとpadはそれぞれ0.41%有意に悪化した。本表の8種類の自動化では有意差が検出されなかった。非変調時に追加された入口の判定とコード配置の影響を分け、統合版で判断する。
 
-57標準条件と9可変長条件はf64/f32とも完全一致した。統合途中のcbdd7d2へ移植しても、同じ66条件で完全一致した。移植版は110テストとClippyが成功し、Windows MSVC向けDSPオブジェクトも生成できた。追加の固定長配列を持つ関数のstack領域は1,432 bytesである。
+57標準条件と9可変長条件はf64/f32とも数値として全サンプル一致した。統合途中のcbdd7d2へ移植しても、同じ66条件で全サンプルの数値が一致した。移植版は110テストとClippyが成功し、Windows MSVC向けDSPオブジェクトも生成できた。追加の固定長配列を持つ関数のstack領域は1,432 bytesである。
 
 [20ブロック全結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline.json) / [測定差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline.patch) / [cbdd7d2への移植差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd.patch) / [移植後57標準条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd-standard/audio.json) / [移植後9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd-stress/audio.json) / [Windows命令列](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-windows.asm)
 
@@ -124,7 +124,7 @@ chordsの命令数は0.0446%、条件分岐数は0.1403%増え、模擬L1D読出
 
 PMは19.51%、Drive自動化は1.28%、Mix自動化は0.90%、Mod自動化は1.15%短縮した。Sineは1.52%、Cutoff自動化は0.74%、Volume自動化は0.51%悪化した。旧比較のchords/padの悪化は差未検出となったが、他の3ケースで悪化が残るため、この形を無条件には採用しない。
 
-標準/controlの69条件と可変長9条件は、f64/f32とも最終波形が完全一致した。110テストとClippyも成功した。
+標準/controlの69条件と可変長9条件は、f64/f32とも最終波形の全サンプルの数値が一致した。110テストとClippyも成功した。
 
 [全測定・統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8.json) / [測定ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8.patch) / [69条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8-standard/audio.json) / [9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8-stress/audio.json)
 
@@ -166,6 +166,6 @@ PMは19.14%、Sineは9.27%、Drive自動化は1.36%短縮し、他20ケースで
 
 [全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first.json) / [測定差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first.patch) / [9可変長条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-current-stress/audio.json)
 
-最終候補はコミット`9f620a49fdee4704faa4bca97bc9a2c81360084c`（基点8123d26）へ固定した。Voiceの本体100行・境界テスト29行を追加する。110テスト・Clippyが成功し、69標準/control条件と9可変長条件の最終波形はf64/f32とも完全一致した。固定seedで3 Phase×40区間の全DSP Stateフィールドを比較した場合も一致した。
+最終候補はコミット`9f620a49fdee4704faa4bca97bc9a2c81360084c`（基点8123d26）へ固定した。Voiceの本体100行・境界テスト29行を追加する。110テスト・Clippyが成功し、69標準/control条件と9可変長条件の最終波形はf64/f32とも数値として全サンプル一致した。固定seedで3 Phase×40区間の全DSP Stateフィールドを比較した場合も一致した。
 
 [69条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-current-standard/audio.json) / [全State比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-state.json)

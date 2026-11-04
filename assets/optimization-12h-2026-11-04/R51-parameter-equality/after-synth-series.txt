@@ -1,0 +1,687 @@
+0000000002f69070 <<standard::synth::Synthesizer>::generate_samples>:
+ 2f69070:	55                   	push   %rbp
+ 2f69071:	41 57                	push   %r15
+ 2f69073:	41 56                	push   %r14
+ 2f69075:	41 55                	push   %r13
+ 2f69077:	41 54                	push   %r12
+ 2f69079:	53                   	push   %rbx
+ 2f6907a:	48 81 ec 68 06 00 00 	sub    $0x668,%rsp
+ 2f69081:	48 89 d5             	mov    %rdx,%rbp
+ 2f69084:	49 89 f5             	mov    %rsi,%r13
+ 2f69087:	49 89 ff             	mov    %rdi,%r15
+ 2f6908a:	48 83 fa 02          	cmp    $0x2,%rdx
+ 2f6908e:	73 0e                	jae    2f6909e <<standard::synth::Synthesizer>::generate_samples+0x2e>
+ 2f69090:	48 85 ed             	test   %rbp,%rbp
+ 2f69093:	0f 85 27 08 00 00    	jne    2f698c0 <<standard::synth::Synthesizer>::generate_samples+0x850>
+ 2f69099:	e9 53 08 00 00       	jmp    2f698f1 <<standard::synth::Synthesizer>::generate_samples+0x881>
+ 2f6909e:	49 8b 3f             	mov    (%r15),%rdi
+ 2f690a1:	80 bf e3 be 01 00 00 	cmpb   $0x0,0x1bee3(%rdi)
+ 2f690a8:	0f 85 12 08 00 00    	jne    2f698c0 <<standard::synth::Synthesizer>::generate_samples+0x850>
+ 2f690ae:	0f b6 87 e1 be 01 00 	movzbl 0x1bee1(%rdi),%eax
+ 2f690b5:	88 44 24 28          	mov    %al,0x28(%rsp)
+ 2f690b9:	3a 87 e2 be 01 00    	cmp    0x1bee2(%rdi),%al
+ 2f690bf:	0f 85 fb 07 00 00    	jne    2f698c0 <<standard::synth::Synthesizer>::generate_samples+0x850>
+ 2f690c5:	c6 87 e0 be 01 00 01 	movb   $0x1,0x1bee0(%rdi)
+ 2f690cc:	f2 44 0f 10 97 48 be 	movsd  0x1be48(%rdi),%xmm10
+ 2f690d3:	01 00 
+ 2f690d5:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f690d9:	66 0f 29 04 24       	movapd %xmm0,(%rsp)
+ 2f690de:	48 89 ea             	mov    %rbp,%rdx
+ 2f690e1:	48 c1 e2 04          	shl    $0x4,%rdx
+ 2f690e5:	48 8d 72 f0          	lea    -0x10(%rdx),%rsi
+ 2f690e9:	89 f1                	mov    %esi,%ecx
+ 2f690eb:	c1 e9 04             	shr    $0x4,%ecx
+ 2f690ee:	ff c1                	inc    %ecx
+ 2f690f0:	4c 89 e8             	mov    %r13,%rax
+ 2f690f3:	83 e1 07             	and    $0x7,%ecx
+ 2f690f6:	74 16                	je     2f6910e <<standard::synth::Synthesizer>::generate_samples+0x9e>
+ 2f690f8:	c1 e1 04             	shl    $0x4,%ecx
+ 2f690fb:	4c 89 e8             	mov    %r13,%rax
+ 2f690fe:	66 90                	xchg   %ax,%ax
+ 2f69100:	66 0f 11 00          	movupd %xmm0,(%rax)
+ 2f69104:	48 83 c0 10          	add    $0x10,%rax
+ 2f69108:	48 83 c1 f0          	add    $0xfffffffffffffff0,%rcx
+ 2f6910c:	75 f2                	jne    2f69100 <<standard::synth::Synthesizer>::generate_samples+0x90>
+ 2f6910e:	4c 01 ea             	add    %r13,%rdx
+ 2f69111:	48 83 fe 70          	cmp    $0x70,%rsi
+ 2f69115:	72 39                	jb     2f69150 <<standard::synth::Synthesizer>::generate_samples+0xe0>
+ 2f69117:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f6911b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ 2f69120:	66 0f 11 00          	movupd %xmm0,(%rax)
+ 2f69124:	66 0f 11 40 10       	movupd %xmm0,0x10(%rax)
+ 2f69129:	66 0f 11 40 20       	movupd %xmm0,0x20(%rax)
+ 2f6912e:	66 0f 11 40 30       	movupd %xmm0,0x30(%rax)
+ 2f69133:	66 0f 11 40 40       	movupd %xmm0,0x40(%rax)
+ 2f69138:	66 0f 11 40 50       	movupd %xmm0,0x50(%rax)
+ 2f6913d:	66 0f 11 40 60       	movupd %xmm0,0x60(%rax)
+ 2f69142:	66 0f 11 40 70       	movupd %xmm0,0x70(%rax)
+ 2f69147:	48 83 e8 80          	sub    $0xffffffffffffff80,%rax
+ 2f6914b:	48 39 d0             	cmp    %rdx,%rax
+ 2f6914e:	75 d0                	jne    2f69120 <<standard::synth::Synthesizer>::generate_samples+0xb0>
+ 2f69150:	80 7c 24 28 00       	cmpb   $0x0,0x28(%rsp)
+ 2f69155:	0f 84 a8 07 00 00    	je     2f69903 <<standard::synth::Synthesizer>::generate_samples+0x893>
+ 2f6915b:	48 8d 87 c0 be 01 00 	lea    0x1bec0(%rdi),%rax
+ 2f69162:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+ 2f69167:	48 8d 87 50 be 01 00 	lea    0x1be50(%rdi),%rax
+ 2f6916e:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+ 2f69173:	66 45 0f 14 d2       	unpcklpd %xmm10,%xmm10
+ 2f69178:	48 8d 8c 24 60 04 00 	lea    0x460(%rsp),%rcx
+ 2f6917f:	00 
+ 2f69180:	66 44 0f 29 54 24 40 	movapd %xmm10,0x40(%rsp)
+ 2f69187:	eb 27                	jmp    2f691b0 <<standard::synth::Synthesizer>::generate_samples+0x140>
+ 2f69189:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+ 2f69190:	89 e8                	mov    %ebp,%eax
+ 2f69192:	c1 e0 04             	shl    $0x4,%eax
+ 2f69195:	49 01 c5             	add    %rax,%r13
+ 2f69198:	0f 11 8f d0 be 01 00 	movups %xmm1,0x1bed0(%rdi)
+ 2f6919f:	4c 8b 74 24 18       	mov    0x18(%rsp),%r14
+ 2f691a4:	49 29 ee             	sub    %rbp,%r14
+ 2f691a7:	4c 89 f5             	mov    %r14,%rbp
+ 2f691aa:	0f 84 41 07 00 00    	je     2f698f1 <<standard::synth::Synthesizer>::generate_samples+0x881>
+ 2f691b0:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f691b4:	0f 29 84 24 60 02 00 	movaps %xmm0,0x260(%rsp)
+ 2f691bb:	00 
+ 2f691bc:	48 8d 84 24 70 02 00 	lea    0x270(%rsp),%rax
+ 2f691c3:	00 
+ 2f691c4:	0f 11 00             	movups %xmm0,(%rax)
+ 2f691c7:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f691cb:	0f 11 40 10          	movups %xmm0,0x10(%rax)
+ 2f691cf:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f691d3:	0f 11 40 20          	movups %xmm0,0x20(%rax)
+ 2f691d7:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f691db:	0f 11 40 30          	movups %xmm0,0x30(%rax)
+ 2f691df:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f691e3:	0f 11 40 40          	movups %xmm0,0x40(%rax)
+ 2f691e7:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f691eb:	0f 11 40 50          	movups %xmm0,0x50(%rax)
+ 2f691ef:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f691f3:	0f 11 40 60          	movups %xmm0,0x60(%rax)
+ 2f691f7:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f691fb:	0f 11 40 70          	movups %xmm0,0x70(%rax)
+ 2f691ff:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69203:	0f 11 80 80 00 00 00 	movups %xmm0,0x80(%rax)
+ 2f6920a:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6920e:	0f 11 80 90 00 00 00 	movups %xmm0,0x90(%rax)
+ 2f69215:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69219:	0f 11 80 a0 00 00 00 	movups %xmm0,0xa0(%rax)
+ 2f69220:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69224:	0f 11 80 b0 00 00 00 	movups %xmm0,0xb0(%rax)
+ 2f6922b:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6922f:	0f 11 80 c0 00 00 00 	movups %xmm0,0xc0(%rax)
+ 2f69236:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6923a:	0f 11 80 d0 00 00 00 	movups %xmm0,0xd0(%rax)
+ 2f69241:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69245:	0f 11 80 e0 00 00 00 	movups %xmm0,0xe0(%rax)
+ 2f6924c:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69250:	0f 11 80 f0 00 00 00 	movups %xmm0,0xf0(%rax)
+ 2f69257:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6925b:	0f 11 80 00 01 00 00 	movups %xmm0,0x100(%rax)
+ 2f69262:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69266:	0f 11 80 10 01 00 00 	movups %xmm0,0x110(%rax)
+ 2f6926d:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69271:	0f 11 80 20 01 00 00 	movups %xmm0,0x120(%rax)
+ 2f69278:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6927c:	0f 11 80 30 01 00 00 	movups %xmm0,0x130(%rax)
+ 2f69283:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69287:	0f 11 80 40 01 00 00 	movups %xmm0,0x140(%rax)
+ 2f6928e:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69292:	0f 11 80 50 01 00 00 	movups %xmm0,0x150(%rax)
+ 2f69299:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6929d:	0f 11 80 60 01 00 00 	movups %xmm0,0x160(%rax)
+ 2f692a4:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f692a8:	0f 11 80 70 01 00 00 	movups %xmm0,0x170(%rax)
+ 2f692af:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f692b3:	0f 11 80 80 01 00 00 	movups %xmm0,0x180(%rax)
+ 2f692ba:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f692be:	0f 11 80 90 01 00 00 	movups %xmm0,0x190(%rax)
+ 2f692c5:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f692c9:	0f 11 80 a0 01 00 00 	movups %xmm0,0x1a0(%rax)
+ 2f692d0:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f692d4:	0f 11 80 b0 01 00 00 	movups %xmm0,0x1b0(%rax)
+ 2f692db:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f692df:	0f 11 80 c0 01 00 00 	movups %xmm0,0x1c0(%rax)
+ 2f692e6:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f692ea:	0f 11 80 d0 01 00 00 	movups %xmm0,0x1d0(%rax)
+ 2f692f1:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f692f5:	0f 11 80 e0 01 00 00 	movups %xmm0,0x1e0(%rax)
+ 2f692fc:	f2 0f 10 87 00 bd 01 	movsd  0x1bd00(%rdi),%xmm0
+ 2f69303:	00 
+ 2f69304:	f2 0f 11 44 24 10    	movsd  %xmm0,0x10(%rsp)
+ 2f6930a:	f2 44 0f 10 9f 08 bd 	movsd  0x1bd08(%rdi),%xmm11
+ 2f69311:	01 00 
+ 2f69313:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69317:	0f 29 84 24 60 04 00 	movaps %xmm0,0x460(%rsp)
+ 2f6931e:	00 
+ 2f6931f:	48 8d 84 24 70 04 00 	lea    0x470(%rsp),%rax
+ 2f69326:	00 
+ 2f69327:	0f 11 00             	movups %xmm0,(%rax)
+ 2f6932a:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6932e:	0f 11 40 10          	movups %xmm0,0x10(%rax)
+ 2f69332:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69336:	0f 11 40 20          	movups %xmm0,0x20(%rax)
+ 2f6933a:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6933e:	0f 11 40 30          	movups %xmm0,0x30(%rax)
+ 2f69342:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69346:	0f 11 40 40          	movups %xmm0,0x40(%rax)
+ 2f6934a:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6934e:	0f 11 40 50          	movups %xmm0,0x50(%rax)
+ 2f69352:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69356:	0f 11 40 60          	movups %xmm0,0x60(%rax)
+ 2f6935a:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6935e:	0f 11 40 70          	movups %xmm0,0x70(%rax)
+ 2f69362:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69366:	0f 11 80 80 00 00 00 	movups %xmm0,0x80(%rax)
+ 2f6936d:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69371:	0f 11 80 90 00 00 00 	movups %xmm0,0x90(%rax)
+ 2f69378:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6937c:	0f 11 80 a0 00 00 00 	movups %xmm0,0xa0(%rax)
+ 2f69383:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69387:	0f 11 80 b0 00 00 00 	movups %xmm0,0xb0(%rax)
+ 2f6938e:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69392:	0f 11 80 c0 00 00 00 	movups %xmm0,0xc0(%rax)
+ 2f69399:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6939d:	0f 11 80 d0 00 00 00 	movups %xmm0,0xd0(%rax)
+ 2f693a4:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f693a8:	0f 11 80 e0 00 00 00 	movups %xmm0,0xe0(%rax)
+ 2f693af:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f693b3:	0f 11 80 f0 00 00 00 	movups %xmm0,0xf0(%rax)
+ 2f693ba:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f693be:	0f 11 80 00 01 00 00 	movups %xmm0,0x100(%rax)
+ 2f693c5:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f693c9:	0f 11 80 10 01 00 00 	movups %xmm0,0x110(%rax)
+ 2f693d0:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f693d4:	0f 11 80 20 01 00 00 	movups %xmm0,0x120(%rax)
+ 2f693db:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f693df:	0f 11 80 30 01 00 00 	movups %xmm0,0x130(%rax)
+ 2f693e6:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f693ea:	0f 11 80 40 01 00 00 	movups %xmm0,0x140(%rax)
+ 2f693f1:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f693f5:	0f 11 80 50 01 00 00 	movups %xmm0,0x150(%rax)
+ 2f693fc:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69400:	0f 11 80 60 01 00 00 	movups %xmm0,0x160(%rax)
+ 2f69407:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6940b:	0f 11 80 70 01 00 00 	movups %xmm0,0x170(%rax)
+ 2f69412:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69416:	0f 11 80 80 01 00 00 	movups %xmm0,0x180(%rax)
+ 2f6941d:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69421:	0f 11 80 90 01 00 00 	movups %xmm0,0x190(%rax)
+ 2f69428:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6942c:	0f 11 80 a0 01 00 00 	movups %xmm0,0x1a0(%rax)
+ 2f69433:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69437:	0f 11 80 b0 01 00 00 	movups %xmm0,0x1b0(%rax)
+ 2f6943e:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69442:	0f 11 80 c0 01 00 00 	movups %xmm0,0x1c0(%rax)
+ 2f69449:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6944d:	0f 11 80 d0 01 00 00 	movups %xmm0,0x1d0(%rax)
+ 2f69454:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69458:	0f 11 80 e0 01 00 00 	movups %xmm0,0x1e0(%rax)
+ 2f6945f:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69463:	0f 29 44 24 60       	movaps %xmm0,0x60(%rsp)
+ 2f69468:	48 8d 44 24 70       	lea    0x70(%rsp),%rax
+ 2f6946d:	0f 11 00             	movups %xmm0,(%rax)
+ 2f69470:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69474:	0f 11 40 10          	movups %xmm0,0x10(%rax)
+ 2f69478:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6947c:	0f 11 40 20          	movups %xmm0,0x20(%rax)
+ 2f69480:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69484:	0f 11 40 30          	movups %xmm0,0x30(%rax)
+ 2f69488:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6948c:	0f 11 40 40          	movups %xmm0,0x40(%rax)
+ 2f69490:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69494:	0f 11 40 50          	movups %xmm0,0x50(%rax)
+ 2f69498:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6949c:	0f 11 40 60          	movups %xmm0,0x60(%rax)
+ 2f694a0:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694a4:	0f 11 40 70          	movups %xmm0,0x70(%rax)
+ 2f694a8:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694ac:	0f 11 80 80 00 00 00 	movups %xmm0,0x80(%rax)
+ 2f694b3:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694b7:	0f 11 80 90 00 00 00 	movups %xmm0,0x90(%rax)
+ 2f694be:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694c2:	0f 11 80 a0 00 00 00 	movups %xmm0,0xa0(%rax)
+ 2f694c9:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694cd:	0f 11 80 b0 00 00 00 	movups %xmm0,0xb0(%rax)
+ 2f694d4:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694d8:	0f 11 80 c0 00 00 00 	movups %xmm0,0xc0(%rax)
+ 2f694df:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694e3:	0f 11 80 d0 00 00 00 	movups %xmm0,0xd0(%rax)
+ 2f694ea:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694ee:	0f 11 80 e0 00 00 00 	movups %xmm0,0xe0(%rax)
+ 2f694f5:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f694f9:	0f 11 80 f0 00 00 00 	movups %xmm0,0xf0(%rax)
+ 2f69500:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69504:	0f 11 80 00 01 00 00 	movups %xmm0,0x100(%rax)
+ 2f6950b:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6950f:	0f 11 80 10 01 00 00 	movups %xmm0,0x110(%rax)
+ 2f69516:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6951a:	0f 11 80 20 01 00 00 	movups %xmm0,0x120(%rax)
+ 2f69521:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69525:	0f 11 80 30 01 00 00 	movups %xmm0,0x130(%rax)
+ 2f6952c:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69530:	0f 11 80 40 01 00 00 	movups %xmm0,0x140(%rax)
+ 2f69537:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6953b:	0f 11 80 50 01 00 00 	movups %xmm0,0x150(%rax)
+ 2f69542:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69546:	0f 11 80 60 01 00 00 	movups %xmm0,0x160(%rax)
+ 2f6954d:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69551:	0f 11 80 70 01 00 00 	movups %xmm0,0x170(%rax)
+ 2f69558:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6955c:	0f 11 80 80 01 00 00 	movups %xmm0,0x180(%rax)
+ 2f69563:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69567:	0f 11 80 90 01 00 00 	movups %xmm0,0x190(%rax)
+ 2f6956e:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69572:	0f 11 80 a0 01 00 00 	movups %xmm0,0x1a0(%rax)
+ 2f69579:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6957d:	0f 11 80 b0 01 00 00 	movups %xmm0,0x1b0(%rax)
+ 2f69584:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69588:	0f 11 80 c0 01 00 00 	movups %xmm0,0x1c0(%rax)
+ 2f6958f:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69593:	0f 11 80 d0 01 00 00 	movups %xmm0,0x1d0(%rax)
+ 2f6959a:	66 0f 28 04 24       	movapd (%rsp),%xmm0
+ 2f6959f:	66 0f 11 80 e0 01 00 	movupd %xmm0,0x1e0(%rax)
+ 2f695a6:	00 
+ 2f695a7:	48 83 fd 20          	cmp    $0x20,%rbp
+ 2f695ab:	48 89 e8             	mov    %rbp,%rax
+ 2f695ae:	bd 20 00 00 00       	mov    $0x20,%ebp
+ 2f695b3:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+ 2f695b8:	48 0f 42 e8          	cmovb  %rax,%rbp
+ 2f695bc:	48 8b b7 28 bd 01 00 	mov    0x1bd28(%rdi),%rsi
+ 2f695c3:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f695c7:	0f 83 b5 06 00 00    	jae    2f69c82 <<standard::synth::Synthesizer>::generate_samples+0xc12>
+ 2f695cd:	48 85 f6             	test   %rsi,%rsi
+ 2f695d0:	0f 84 7a 01 00 00    	je     2f69750 <<standard::synth::Synthesizer>::generate_samples+0x6e0>
+ 2f695d6:	48 69 c6 e8 0d 00 00 	imul   $0xde8,%rsi,%rax
+ 2f695dd:	48 01 f8             	add    %rdi,%rax
+ 2f695e0:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+ 2f695e5:	49 89 ef             	mov    %rbp,%r15
+ 2f695e8:	49 c1 e7 04          	shl    $0x4,%r15
+ 2f695ec:	49 89 fc             	mov    %rdi,%r12
+ 2f695ef:	66 44 0f 29 5c 24 50 	movapd %xmm11,0x50(%rsp)
+ 2f695f6:	eb 1a                	jmp    2f69612 <<standard::synth::Synthesizer>::generate_samples+0x5a2>
+ 2f695f8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+ 2f695ff:	00 
+ 2f69600:	49 81 c4 e8 0d 00 00 	add    $0xde8,%r12
+ 2f69607:	4c 3b 64 24 38       	cmp    0x38(%rsp),%r12
+ 2f6960c:	0f 84 3e 01 00 00    	je     2f69750 <<standard::synth::Synthesizer>::generate_samples+0x6e0>
+ 2f69612:	49 89 fe             	mov    %rdi,%r14
+ 2f69615:	f2 0f 10 87 30 bd 01 	movsd  0x1bd30(%rdi),%xmm0
+ 2f6961c:	00 
+ 2f6961d:	4c 89 e7             	mov    %r12,%rdi
+ 2f69620:	48 8b 74 24 30       	mov    0x30(%rsp),%rsi
+ 2f69625:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+ 2f6962a:	48 89 cb             	mov    %rcx,%rbx
+ 2f6962d:	49 89 e8             	mov    %rbp,%r8
+ 2f69630:	e8 6b 32 ff ff       	call   2f5c8a0 <<standard::voice::Voice>::generate_samples>
+ 2f69635:	49 8d bc 24 48 0d 00 	lea    0xd48(%r12),%rdi
+ 2f6963c:	00 
+ 2f6963d:	80 7c 24 28 02       	cmpb   $0x2,0x28(%rsp)
+ 2f69642:	75 1c                	jne    2f69660 <<standard::synth::Synthesizer>::generate_samples+0x5f0>
+ 2f69644:	48 89 de             	mov    %rbx,%rsi
+ 2f69647:	48 89 ea             	mov    %rbp,%rdx
+ 2f6964a:	48 8d 4c 24 60       	lea    0x60(%rsp),%rcx
+ 2f6964f:	49 89 e8             	mov    %rbp,%r8
+ 2f69652:	f2 0f 10 44 24 10    	movsd  0x10(%rsp),%xmm0
+ 2f69658:	e8 53 53 00 00       	call   2f6e9b0 <<standard::distortion::Distortion>::process_adaa_samples::<false>>
+ 2f6965d:	eb 1a                	jmp    2f69679 <<standard::synth::Synthesizer>::generate_samples+0x609>
+ 2f6965f:	90                   	nop
+ 2f69660:	48 89 de             	mov    %rbx,%rsi
+ 2f69663:	48 89 ea             	mov    %rbp,%rdx
+ 2f69666:	48 8d 4c 24 60       	lea    0x60(%rsp),%rcx
+ 2f6966b:	49 89 e8             	mov    %rbp,%r8
+ 2f6966e:	f2 0f 10 44 24 10    	movsd  0x10(%rsp),%xmm0
+ 2f69674:	e8 d7 57 00 00       	call   2f6ee50 <<standard::distortion::Distortion>::process_adaa_samples::<true>>
+ 2f69679:	48 83 7c 24 18 02    	cmpq   $0x2,0x18(%rsp)
+ 2f6967f:	66 44 0f 28 54 24 40 	movapd 0x40(%rsp),%xmm10
+ 2f69686:	4c 89 f7             	mov    %r14,%rdi
+ 2f69689:	66 44 0f 28 5c 24 50 	movapd 0x50(%rsp),%xmm11
+ 2f69690:	73 5e                	jae    2f696f0 <<standard::synth::Synthesizer>::generate_samples+0x680>
+ 2f69692:	31 c0                	xor    %eax,%eax
+ 2f69694:	48 89 ea             	mov    %rbp,%rdx
+ 2f69697:	48 8d 8c 24 60 04 00 	lea    0x460(%rsp),%rcx
+ 2f6969e:	00 
+ 2f6969f:	90                   	nop
+ 2f696a0:	66 0f 10 84 04 60 04 	movupd 0x460(%rsp,%rax,1),%xmm0
+ 2f696a7:	00 00 
+ 2f696a9:	66 0f 10 8c 04 60 02 	movupd 0x260(%rsp,%rax,1),%xmm1
+ 2f696b0:	00 00 
+ 2f696b2:	66 0f 58 c8          	addpd  %xmm0,%xmm1
+ 2f696b6:	66 0f 11 8c 04 60 02 	movupd %xmm1,0x260(%rsp,%rax,1)
+ 2f696bd:	00 00 
+ 2f696bf:	66 0f 10 44 04 60    	movupd 0x60(%rsp,%rax,1),%xmm0
+ 2f696c5:	66 41 0f 10 4c 05 00 	movupd 0x0(%r13,%rax,1),%xmm1
+ 2f696cc:	66 0f 58 c8          	addpd  %xmm0,%xmm1
+ 2f696d0:	66 41 0f 11 4c 05 00 	movupd %xmm1,0x0(%r13,%rax,1)
+ 2f696d7:	48 83 c0 10          	add    $0x10,%rax
+ 2f696db:	48 ff ca             	dec    %rdx
+ 2f696de:	75 c0                	jne    2f696a0 <<standard::synth::Synthesizer>::generate_samples+0x630>
+ 2f696e0:	e9 1b ff ff ff       	jmp    2f69600 <<standard::synth::Synthesizer>::generate_samples+0x590>
+ 2f696e5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+ 2f696ec:	00 00 00 00 
+ 2f696f0:	31 c0                	xor    %eax,%eax
+ 2f696f2:	48 8d 8c 24 60 04 00 	lea    0x460(%rsp),%rcx
+ 2f696f9:	00 
+ 2f696fa:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+ 2f69700:	66 0f 10 84 04 60 04 	movupd 0x460(%rsp,%rax,1),%xmm0
+ 2f69707:	00 00 
+ 2f69709:	66 0f 10 8c 04 60 02 	movupd 0x260(%rsp,%rax,1),%xmm1
+ 2f69710:	00 00 
+ 2f69712:	66 0f 58 c8          	addpd  %xmm0,%xmm1
+ 2f69716:	66 0f 10 44 04 60    	movupd 0x60(%rsp,%rax,1),%xmm0
+ 2f6971c:	66 41 0f 10 54 05 00 	movupd 0x0(%r13,%rax,1),%xmm2
+ 2f69723:	66 0f 58 d0          	addpd  %xmm0,%xmm2
+ 2f69727:	66 0f 11 8c 04 60 02 	movupd %xmm1,0x260(%rsp,%rax,1)
+ 2f6972e:	00 00 
+ 2f69730:	66 41 0f 11 54 05 00 	movupd %xmm2,0x0(%r13,%rax,1)
+ 2f69737:	48 83 c0 10          	add    $0x10,%rax
+ 2f6973b:	49 39 c7             	cmp    %rax,%r15
+ 2f6973e:	75 c0                	jne    2f69700 <<standard::synth::Synthesizer>::generate_samples+0x690>
+ 2f69740:	e9 bb fe ff ff       	jmp    2f69600 <<standard::synth::Synthesizer>::generate_samples+0x590>
+ 2f69745:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+ 2f6974c:	00 00 00 00 
+ 2f69750:	f2 0f 10 05 b0 cd 09 	movsd  -0x2f63250(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f69757:	fd 
+ 2f69758:	f2 41 0f 5c c3       	subsd  %xmm11,%xmm0
+ 2f6975d:	66 0f 10 8f d0 be 01 	movupd 0x1bed0(%rdi),%xmm1
+ 2f69764:	00 
+ 2f69765:	48 83 7c 24 18 02    	cmpq   $0x2,0x18(%rsp)
+ 2f6976b:	73 13                	jae    2f69780 <<standard::synth::Synthesizer>::generate_samples+0x710>
+ 2f6976d:	31 c0                	xor    %eax,%eax
+ 2f6976f:	e9 ec 00 00 00       	jmp    2f69860 <<standard::synth::Synthesizer>::generate_samples+0x7f0>
+ 2f69774:	66 66 66 2e 0f 1f 84 	data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 2f6977b:	00 00 00 00 00 
+ 2f69780:	89 e8                	mov    %ebp,%eax
+ 2f69782:	83 e0 3e             	and    $0x3e,%eax
+ 2f69785:	66 0f 28 d0          	movapd %xmm0,%xmm2
+ 2f69789:	66 0f 14 d0          	unpcklpd %xmm0,%xmm2
+ 2f6978d:	66 41 0f 28 db       	movapd %xmm11,%xmm3
+ 2f69792:	66 41 0f 14 db       	unpcklpd %xmm11,%xmm3
+ 2f69797:	66 0f 14 e1          	unpcklpd %xmm1,%xmm4
+ 2f6979b:	48 89 ee             	mov    %rbp,%rsi
+ 2f6979e:	48 c1 e6 04          	shl    $0x4,%rsi
+ 2f697a2:	48 83 e6 e0          	and    $0xffffffffffffffe0,%rsi
+ 2f697a6:	31 d2                	xor    %edx,%edx
+ 2f697a8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+ 2f697af:	00 
+ 2f697b0:	66 0f 28 f4          	movapd %xmm4,%xmm6
+ 2f697b4:	66 0f 28 e9          	movapd %xmm1,%xmm5
+ 2f697b8:	66 0f 10 8c 14 60 02 	movupd 0x260(%rsp,%rdx,1),%xmm1
+ 2f697bf:	00 00 
+ 2f697c1:	66 0f 10 bc 14 70 02 	movupd 0x270(%rsp,%rdx,1),%xmm7
+ 2f697c8:	00 00 
+ 2f697ca:	66 0f 28 e1          	movapd %xmm1,%xmm4
+ 2f697ce:	66 0f 14 e7          	unpcklpd %xmm7,%xmm4
+ 2f697d2:	66 0f 15 cf          	unpckhpd %xmm7,%xmm1
+ 2f697d6:	66 41 0f 59 e2       	mulpd  %xmm10,%xmm4
+ 2f697db:	66 0f c6 f4 01       	shufpd $0x1,%xmm4,%xmm6
+ 2f697e0:	66 41 0f 59 ca       	mulpd  %xmm10,%xmm1
+ 2f697e5:	66 0f c6 e9 01       	shufpd $0x1,%xmm1,%xmm5
+ 2f697ea:	66 0f 59 f2          	mulpd  %xmm2,%xmm6
+ 2f697ee:	66 41 0f 10 7c 15 00 	movupd 0x0(%r13,%rdx,1),%xmm7
+ 2f697f5:	66 45 0f 10 44 15 10 	movupd 0x10(%r13,%rdx,1),%xmm8
+ 2f697fc:	66 44 0f 28 cf       	movapd %xmm7,%xmm9
+ 2f69801:	66 45 0f 14 c8       	unpcklpd %xmm8,%xmm9
+ 2f69806:	66 41 0f 15 f8       	unpckhpd %xmm8,%xmm7
+ 2f6980b:	66 45 0f 59 ca       	mulpd  %xmm10,%xmm9
+ 2f69810:	66 44 0f 59 cb       	mulpd  %xmm3,%xmm9
+ 2f69815:	66 44 0f 58 ce       	addpd  %xmm6,%xmm9
+ 2f6981a:	66 0f 59 ea          	mulpd  %xmm2,%xmm5
+ 2f6981e:	66 41 0f 59 fa       	mulpd  %xmm10,%xmm7
+ 2f69823:	66 0f 59 fb          	mulpd  %xmm3,%xmm7
+ 2f69827:	66 0f 58 fd          	addpd  %xmm5,%xmm7
+ 2f6982b:	66 41 0f 28 e9       	movapd %xmm9,%xmm5
+ 2f69830:	66 0f 15 ef          	unpckhpd %xmm7,%xmm5
+ 2f69834:	66 44 0f 14 cf       	unpcklpd %xmm7,%xmm9
+ 2f69839:	66 45 0f 11 4c 15 00 	movupd %xmm9,0x0(%r13,%rdx,1)
+ 2f69840:	66 41 0f 11 6c 15 10 	movupd %xmm5,0x10(%r13,%rdx,1)
+ 2f69847:	48 83 c2 20          	add    $0x20,%rdx
+ 2f6984b:	48 39 d6             	cmp    %rdx,%rsi
+ 2f6984e:	0f 85 5c ff ff ff    	jne    2f697b0 <<standard::synth::Synthesizer>::generate_samples+0x740>
+ 2f69854:	0f 12 cc             	movhlps %xmm4,%xmm1
+ 2f69857:	48 39 c5             	cmp    %rax,%rbp
+ 2f6985a:	0f 84 30 f9 ff ff    	je     2f69190 <<standard::synth::Synthesizer>::generate_samples+0x120>
+ 2f69860:	66 0f 14 c0          	unpcklpd %xmm0,%xmm0
+ 2f69864:	66 45 0f 14 db       	unpcklpd %xmm11,%xmm11
+ 2f69869:	48 89 ea             	mov    %rbp,%rdx
+ 2f6986c:	48 29 c2             	sub    %rax,%rdx
+ 2f6986f:	c1 e0 04             	shl    $0x4,%eax
+ 2f69872:	0f 28 d1             	movaps %xmm1,%xmm2
+ 2f69875:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+ 2f6987c:	00 00 00 00 
+ 2f69880:	66 0f 59 d0          	mulpd  %xmm0,%xmm2
+ 2f69884:	66 0f 10 8c 04 60 02 	movupd 0x260(%rsp,%rax,1),%xmm1
+ 2f6988b:	00 00 
+ 2f6988d:	66 41 0f 59 ca       	mulpd  %xmm10,%xmm1
+ 2f69892:	66 41 0f 10 5c 05 00 	movupd 0x0(%r13,%rax,1),%xmm3
+ 2f69899:	66 41 0f 59 da       	mulpd  %xmm10,%xmm3
+ 2f6989e:	66 41 0f 59 db       	mulpd  %xmm11,%xmm3
+ 2f698a3:	66 0f 58 da          	addpd  %xmm2,%xmm3
+ 2f698a7:	66 41 0f 11 5c 05 00 	movupd %xmm3,0x0(%r13,%rax,1)
+ 2f698ae:	48 83 c0 10          	add    $0x10,%rax
+ 2f698b2:	66 0f 28 d1          	movapd %xmm1,%xmm2
+ 2f698b6:	48 ff ca             	dec    %rdx
+ 2f698b9:	75 c5                	jne    2f69880 <<standard::synth::Synthesizer>::generate_samples+0x810>
+ 2f698bb:	e9 d0 f8 ff ff       	jmp    2f69190 <<standard::synth::Synthesizer>::generate_samples+0x120>
+ 2f698c0:	48 c1 e5 04          	shl    $0x4,%rbp
+ 2f698c4:	31 db                	xor    %ebx,%ebx
+ 2f698c6:	4c 8d 64 24 60       	lea    0x60(%rsp),%r12
+ 2f698cb:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ 2f698d0:	4c 89 e7             	mov    %r12,%rdi
+ 2f698d3:	4c 89 fe             	mov    %r15,%rsi
+ 2f698d6:	e8 b5 f0 ff ff       	call   2f68990 <<standard::synth::Synthesizer>::generate_sample>
+ 2f698db:	66 0f 10 44 24 60    	movupd 0x60(%rsp),%xmm0
+ 2f698e1:	66 41 0f 11 44 1d 00 	movupd %xmm0,0x0(%r13,%rbx,1)
+ 2f698e8:	48 83 c3 10          	add    $0x10,%rbx
+ 2f698ec:	48 39 dd             	cmp    %rbx,%rbp
+ 2f698ef:	75 df                	jne    2f698d0 <<standard::synth::Synthesizer>::generate_samples+0x860>
+ 2f698f1:	48 81 c4 68 06 00 00 	add    $0x668,%rsp
+ 2f698f8:	5b                   	pop    %rbx
+ 2f698f9:	41 5c                	pop    %r12
+ 2f698fb:	41 5d                	pop    %r13
+ 2f698fd:	41 5e                	pop    %r14
+ 2f698ff:	41 5f                	pop    %r15
+ 2f69901:	5d                   	pop    %rbp
+ 2f69902:	c3                   	ret
+ 2f69903:	48 89 74 24 30       	mov    %rsi,0x30(%rsp)
+ 2f69908:	48 89 54 24 20       	mov    %rdx,0x20(%rsp)
+ 2f6990d:	48 8d 87 c0 be 01 00 	lea    0x1bec0(%rdi),%rax
+ 2f69914:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+ 2f69919:	48 89 7c 24 10       	mov    %rdi,0x10(%rsp)
+ 2f6991e:	48 8d 87 50 be 01 00 	lea    0x1be50(%rdi),%rax
+ 2f69925:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+ 2f6992a:	4c 89 eb             	mov    %r13,%rbx
+ 2f6992d:	66 44 0f 29 54 24 40 	movapd %xmm10,0x40(%rsp)
+ 2f69934:	eb 21                	jmp    2f69957 <<standard::synth::Synthesizer>::generate_samples+0x8e7>
+ 2f69936:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+ 2f6993d:	00 00 00 
+ 2f69940:	44 89 f0             	mov    %r14d,%eax
+ 2f69943:	c1 e0 04             	shl    $0x4,%eax
+ 2f69946:	48 01 c3             	add    %rax,%rbx
+ 2f69949:	48 8b 6c 24 18       	mov    0x18(%rsp),%rbp
+ 2f6994e:	4c 29 f5             	sub    %r14,%rbp
+ 2f69951:	0f 84 7b 02 00 00    	je     2f69bd2 <<standard::synth::Synthesizer>::generate_samples+0xb62>
+ 2f69957:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6995b:	0f 29 44 24 60       	movaps %xmm0,0x60(%rsp)
+ 2f69960:	48 8d 44 24 70       	lea    0x70(%rsp),%rax
+ 2f69965:	0f 11 00             	movups %xmm0,(%rax)
+ 2f69968:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6996c:	0f 11 40 10          	movups %xmm0,0x10(%rax)
+ 2f69970:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69974:	0f 11 40 20          	movups %xmm0,0x20(%rax)
+ 2f69978:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6997c:	0f 11 40 30          	movups %xmm0,0x30(%rax)
+ 2f69980:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69984:	0f 11 40 40          	movups %xmm0,0x40(%rax)
+ 2f69988:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6998c:	0f 11 40 50          	movups %xmm0,0x50(%rax)
+ 2f69990:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69994:	0f 11 40 60          	movups %xmm0,0x60(%rax)
+ 2f69998:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f6999c:	0f 11 40 70          	movups %xmm0,0x70(%rax)
+ 2f699a0:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699a4:	0f 11 80 80 00 00 00 	movups %xmm0,0x80(%rax)
+ 2f699ab:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699af:	0f 11 80 90 00 00 00 	movups %xmm0,0x90(%rax)
+ 2f699b6:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699ba:	0f 11 80 a0 00 00 00 	movups %xmm0,0xa0(%rax)
+ 2f699c1:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699c5:	0f 11 80 b0 00 00 00 	movups %xmm0,0xb0(%rax)
+ 2f699cc:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699d0:	0f 11 80 c0 00 00 00 	movups %xmm0,0xc0(%rax)
+ 2f699d7:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699db:	0f 11 80 d0 00 00 00 	movups %xmm0,0xd0(%rax)
+ 2f699e2:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699e6:	0f 11 80 e0 00 00 00 	movups %xmm0,0xe0(%rax)
+ 2f699ed:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699f1:	0f 11 80 f0 00 00 00 	movups %xmm0,0xf0(%rax)
+ 2f699f8:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f699fc:	0f 11 80 00 01 00 00 	movups %xmm0,0x100(%rax)
+ 2f69a03:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a07:	0f 11 80 10 01 00 00 	movups %xmm0,0x110(%rax)
+ 2f69a0e:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a12:	0f 11 80 20 01 00 00 	movups %xmm0,0x120(%rax)
+ 2f69a19:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a1d:	0f 11 80 30 01 00 00 	movups %xmm0,0x130(%rax)
+ 2f69a24:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a28:	0f 11 80 40 01 00 00 	movups %xmm0,0x140(%rax)
+ 2f69a2f:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a33:	0f 11 80 50 01 00 00 	movups %xmm0,0x150(%rax)
+ 2f69a3a:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a3e:	0f 11 80 60 01 00 00 	movups %xmm0,0x160(%rax)
+ 2f69a45:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a49:	0f 11 80 70 01 00 00 	movups %xmm0,0x170(%rax)
+ 2f69a50:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a54:	0f 11 80 80 01 00 00 	movups %xmm0,0x180(%rax)
+ 2f69a5b:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a5f:	0f 11 80 90 01 00 00 	movups %xmm0,0x190(%rax)
+ 2f69a66:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a6a:	0f 11 80 a0 01 00 00 	movups %xmm0,0x1a0(%rax)
+ 2f69a71:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a75:	0f 11 80 b0 01 00 00 	movups %xmm0,0x1b0(%rax)
+ 2f69a7c:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a80:	0f 11 80 c0 01 00 00 	movups %xmm0,0x1c0(%rax)
+ 2f69a87:	0f 28 04 24          	movaps (%rsp),%xmm0
+ 2f69a8b:	0f 11 80 d0 01 00 00 	movups %xmm0,0x1d0(%rax)
+ 2f69a92:	66 0f 28 04 24       	movapd (%rsp),%xmm0
+ 2f69a97:	66 0f 11 80 e0 01 00 	movupd %xmm0,0x1e0(%rax)
+ 2f69a9e:	00 
+ 2f69a9f:	48 83 fd 20          	cmp    $0x20,%rbp
+ 2f69aa3:	41 be 20 00 00 00    	mov    $0x20,%r14d
+ 2f69aa9:	4c 0f 42 f5          	cmovb  %rbp,%r14
+ 2f69aad:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+ 2f69ab2:	48 8b b0 28 bd 01 00 	mov    0x1bd28(%rax),%rsi
+ 2f69ab9:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f69abd:	0f 83 d3 01 00 00    	jae    2f69c96 <<standard::synth::Synthesizer>::generate_samples+0xc26>
+ 2f69ac3:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+ 2f69ac8:	48 85 f6             	test   %rsi,%rsi
+ 2f69acb:	0f 84 6f fe ff ff    	je     2f69940 <<standard::synth::Synthesizer>::generate_samples+0x8d0>
+ 2f69ad1:	48 69 c6 e8 0d 00 00 	imul   $0xde8,%rsi,%rax
+ 2f69ad8:	4c 8b 7c 24 10       	mov    0x10(%rsp),%r15
+ 2f69add:	4c 01 f8             	add    %r15,%rax
+ 2f69ae0:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+ 2f69ae5:	45 89 f4             	mov    %r14d,%r12d
+ 2f69ae8:	41 83 e4 3e          	and    $0x3e,%r12d
+ 2f69aec:	4c 89 f5             	mov    %r14,%rbp
+ 2f69aef:	48 c1 e5 04          	shl    $0x4,%rbp
+ 2f69af3:	48 83 e5 e0          	and    $0xffffffffffffffe0,%rbp
+ 2f69af7:	eb 19                	jmp    2f69b12 <<standard::synth::Synthesizer>::generate_samples+0xaa2>
+ 2f69af9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+ 2f69b00:	49 81 c7 e8 0d 00 00 	add    $0xde8,%r15
+ 2f69b07:	4c 3b 7c 24 50       	cmp    0x50(%rsp),%r15
+ 2f69b0c:	0f 84 2e fe ff ff    	je     2f69940 <<standard::synth::Synthesizer>::generate_samples+0x8d0>
+ 2f69b12:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+ 2f69b17:	f2 0f 10 80 30 bd 01 	movsd  0x1bd30(%rax),%xmm0
+ 2f69b1e:	00 
+ 2f69b1f:	4c 89 ff             	mov    %r15,%rdi
+ 2f69b22:	48 8b 74 24 28       	mov    0x28(%rsp),%rsi
+ 2f69b27:	48 8b 54 24 38       	mov    0x38(%rsp),%rdx
+ 2f69b2c:	48 8d 4c 24 60       	lea    0x60(%rsp),%rcx
+ 2f69b31:	4d 89 f0             	mov    %r14,%r8
+ 2f69b34:	e8 67 2d ff ff       	call   2f5c8a0 <<standard::voice::Voice>::generate_samples>
+ 2f69b39:	48 83 7c 24 18 04    	cmpq   $0x4,0x18(%rsp)
+ 2f69b3f:	73 0f                	jae    2f69b50 <<standard::synth::Synthesizer>::generate_samples+0xae0>
+ 2f69b41:	31 c0                	xor    %eax,%eax
+ 2f69b43:	66 44 0f 28 54 24 40 	movapd 0x40(%rsp),%xmm10
+ 2f69b4a:	eb 5a                	jmp    2f69ba6 <<standard::synth::Synthesizer>::generate_samples+0xb36>
+ 2f69b4c:	0f 1f 40 00          	nopl   0x0(%rax)
+ 2f69b50:	31 c0                	xor    %eax,%eax
+ 2f69b52:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 2f69b59:	1f 84 00 00 00 00 00 
+ 2f69b60:	66 0f 10 44 04 60    	movupd 0x60(%rsp,%rax,1),%xmm0
+ 2f69b66:	66 0f 10 4c 04 70    	movupd 0x70(%rsp,%rax,1),%xmm1
+ 2f69b6c:	66 0f 10 14 03       	movupd (%rbx,%rax,1),%xmm2
+ 2f69b71:	66 0f 58 d0          	addpd  %xmm0,%xmm2
+ 2f69b75:	66 0f 10 44 03 10    	movupd 0x10(%rbx,%rax,1),%xmm0
+ 2f69b7b:	66 0f 58 c1          	addpd  %xmm1,%xmm0
+ 2f69b7f:	66 0f 11 14 03       	movupd %xmm2,(%rbx,%rax,1)
+ 2f69b84:	66 0f 11 44 03 10    	movupd %xmm0,0x10(%rbx,%rax,1)
+ 2f69b8a:	48 83 c0 20          	add    $0x20,%rax
+ 2f69b8e:	48 39 c5             	cmp    %rax,%rbp
+ 2f69b91:	75 cd                	jne    2f69b60 <<standard::synth::Synthesizer>::generate_samples+0xaf0>
+ 2f69b93:	4c 89 e0             	mov    %r12,%rax
+ 2f69b96:	4d 39 e6             	cmp    %r12,%r14
+ 2f69b99:	66 44 0f 28 54 24 40 	movapd 0x40(%rsp),%xmm10
+ 2f69ba0:	0f 84 5a ff ff ff    	je     2f69b00 <<standard::synth::Synthesizer>::generate_samples+0xa90>
+ 2f69ba6:	4c 89 f1             	mov    %r14,%rcx
+ 2f69ba9:	48 29 c1             	sub    %rax,%rcx
+ 2f69bac:	c1 e0 04             	shl    $0x4,%eax
+ 2f69baf:	90                   	nop
+ 2f69bb0:	66 0f 10 44 04 60    	movupd 0x60(%rsp,%rax,1),%xmm0
+ 2f69bb6:	66 0f 10 0c 03       	movupd (%rbx,%rax,1),%xmm1
+ 2f69bbb:	66 0f 58 c8          	addpd  %xmm0,%xmm1
+ 2f69bbf:	66 0f 11 0c 03       	movupd %xmm1,(%rbx,%rax,1)
+ 2f69bc4:	48 83 c0 10          	add    $0x10,%rax
+ 2f69bc8:	48 ff c9             	dec    %rcx
+ 2f69bcb:	75 e3                	jne    2f69bb0 <<standard::synth::Synthesizer>::generate_samples+0xb40>
+ 2f69bcd:	e9 2e ff ff ff       	jmp    2f69b00 <<standard::synth::Synthesizer>::generate_samples+0xa90>
+ 2f69bd2:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+ 2f69bd7:	48 05 d0 be 01 00    	add    $0x1bed0,%rax
+ 2f69bdd:	66 45 0f 14 d2       	unpcklpd %xmm10,%xmm10
+ 2f69be2:	48 8b 54 24 30       	mov    0x30(%rsp),%rdx
+ 2f69be7:	f6 c2 10             	test   $0x10,%dl
+ 2f69bea:	75 27                	jne    2f69c13 <<standard::synth::Synthesizer>::generate_samples+0xba3>
+ 2f69bec:	0f 10 00             	movups (%rax),%xmm0
+ 2f69bef:	0f 29 44 24 60       	movaps %xmm0,0x60(%rsp)
+ 2f69bf4:	66 41 0f 10 45 00    	movupd 0x0(%r13),%xmm0
+ 2f69bfa:	66 41 0f 59 c2       	mulpd  %xmm10,%xmm0
+ 2f69bff:	66 0f 11 00          	movupd %xmm0,(%rax)
+ 2f69c03:	66 0f 28 44 24 60    	movapd 0x60(%rsp),%xmm0
+ 2f69c09:	66 41 0f 11 45 00    	movupd %xmm0,0x0(%r13)
+ 2f69c0f:	49 83 c5 10          	add    $0x10,%r13
+ 2f69c13:	48 8b 4c 24 20       	mov    0x20(%rsp),%rcx
+ 2f69c18:	48 85 d2             	test   %rdx,%rdx
+ 2f69c1b:	0f 84 d0 fc ff ff    	je     2f698f1 <<standard::synth::Synthesizer>::generate_samples+0x881>
+ 2f69c21:	66 66 66 66 66 66 2e 	data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 2f69c28:	0f 1f 84 00 00 00 00 
+ 2f69c2f:	00 
+ 2f69c30:	0f 10 00             	movups (%rax),%xmm0
+ 2f69c33:	0f 29 44 24 60       	movaps %xmm0,0x60(%rsp)
+ 2f69c38:	66 41 0f 10 45 00    	movupd 0x0(%r13),%xmm0
+ 2f69c3e:	66 41 0f 59 c2       	mulpd  %xmm10,%xmm0
+ 2f69c43:	66 0f 11 00          	movupd %xmm0,(%rax)
+ 2f69c47:	0f 28 44 24 60       	movaps 0x60(%rsp),%xmm0
+ 2f69c4c:	41 0f 11 45 00       	movups %xmm0,0x0(%r13)
+ 2f69c51:	0f 10 00             	movups (%rax),%xmm0
+ 2f69c54:	0f 29 44 24 60       	movaps %xmm0,0x60(%rsp)
+ 2f69c59:	66 41 0f 10 45 10    	movupd 0x10(%r13),%xmm0
+ 2f69c5f:	66 41 0f 59 c2       	mulpd  %xmm10,%xmm0
+ 2f69c64:	66 0f 11 00          	movupd %xmm0,(%rax)
+ 2f69c68:	66 0f 28 44 24 60    	movapd 0x60(%rsp),%xmm0
+ 2f69c6e:	66 41 0f 11 45 10    	movupd %xmm0,0x10(%r13)
+ 2f69c74:	49 83 c5 20          	add    $0x20,%r13
+ 2f69c78:	49 39 cd             	cmp    %rcx,%r13
+ 2f69c7b:	75 b3                	jne    2f69c30 <<standard::synth::Synthesizer>::generate_samples+0xbc0>
+ 2f69c7d:	e9 6f fc ff ff       	jmp    2f698f1 <<standard::synth::Synthesizer>::generate_samples+0x881>
+ 2f69c82:	48 8d 0d 9f bd 04 00 	lea    0x4bd9f(%rip),%rcx        # 2fb5a28 <__frame_dummy_init_array_entry+0x468>
+ 2f69c89:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f69c8e:	31 ff                	xor    %edi,%edi
+ 2f69c90:	ff 15 3a e5 04 00    	call   *0x4e53a(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f69c96:	48 8d 0d a3 bd 04 00 	lea    0x4bda3(%rip),%rcx        # 2fb5a40 <__frame_dummy_init_array_entry+0x480>
+ 2f69c9d:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f69ca2:	31 ff                	xor    %edi,%edi
+ 2f69ca4:	ff 15 26 e5 04 00    	call   *0x4e526(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f69caa:	cc                   	int3
+ 2f69cab:	cc                   	int3
+ 2f69cac:	cc                   	int3
+ 2f69cad:	cc                   	int3
+ 2f69cae:	cc                   	int3
+ 2f69caf:	cc                   	int3

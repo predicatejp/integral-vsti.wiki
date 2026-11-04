@@ -1,6 +1,6 @@
 # Distortionの内部呼出しで配列のスタック往復を省く
 
-Distortion内部の左右入力を2個の`f64`引数にし、出力を`(f64, f64)`で返すと、標準スイートでHard leadは7.76%、Soft bassは3.19%、Gain/Mixオートメーションは1.68〜2.11%短縮した。一方、Clipper=NoneのSineは7.24%、Pan/Volumeオートメーションは0.47〜0.77%悪化した。音声69条件はf64/f32とも完全一致した。悪化する条件があるため、全体への採用は保留する。
+Distortion内部の左右入力を2個の`f64`引数にし、出力を`(f64, f64)`で返すと、標準スイートでHard leadは7.76%、Soft bassは3.19%、Gain/Mixオートメーションは1.68〜2.11%短縮した。一方、Clipper=NoneのSineは7.24%、Pan/Volumeオートメーションは0.47〜0.77%悪化した。音声69条件はf64/f32とも数値として全サンプル一致した。悪化する条件があるため、全体への採用は保留する。
 
 [[assets/optimization-12h-2026-11-04/D12-scalar-pair/assets/distortion-scalar-pair/performance.png|alt=性能]]
 

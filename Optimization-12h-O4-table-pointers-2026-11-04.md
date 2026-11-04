@@ -36,7 +36,7 @@
 
 ## 精度と結論
 
-標準19ケース×3レート×6秒でも全サンプルが完全一致した。測定音声の指紋・ピーク・RMSも全ケース一致。32 Voice・7 Unison・高いMaster/Gain・毎サンプルのパラメータ変更などを含む4 stressケース×3レート×6秒でも、最終出力が完全一致した。発振器の31テストは成功した。
+標準19ケース×3レート×6秒でも全サンプルの数値が一致した。測定音声の指紋・ピーク・RMSも全ケース一致。32 Voice・7 Unison・高いMaster/Gain・毎サンプルのパラメータ変更などを含む4 stressケース×3レート×6秒でも、最終出力の全サンプルの数値が一致した。発振器の31テストは成功した。
 
 [[assets/optimization-12h-2026-11-04/O4-table-pointers/table-pointers-stress/absolute-error.png|alt=stressの最大絶対サンプル誤差]]
 

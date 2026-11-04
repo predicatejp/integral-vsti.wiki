@@ -36,7 +36,7 @@ Voiceの系列関数の静的命令数は1,868から1,622へ減り、cvttsd2si�
 
 固定音色10ケースは4.46〜9.32%遅くなり、Drive自動化も0.82%悪化したため採用しない。局所コピーを消し、offsetだけを引数で渡す小さい構成を別候補とする。
 
-109テスト・Clippyが成功し、57標準条件と9可変長条件の最終波形はf64/f32とも完全一致した。
+109テスト・Clippyが成功し、57標準条件と9可変長条件の最終波形はf64/f32とも数値として全サンプル一致した。
 
 [全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-zero-offset.json) / [測定差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-zero-offset.patch) / [命令集計](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-zero-offset-asm.json) / [変更後の系列命令](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-zero-offset-after-series.asm) / [57条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-zero-offset-standard/audio.json) / [9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-zero-offset-stress/audio.json)
 
@@ -70,6 +70,6 @@ Voiceの系列関数の静的命令数は1,868から1,622へ減り、cvttsd2si�
 
 [[assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-offset-argument.png|alt=offset引数方式]]
 
-有意な改善はなく、8ケースで0.55〜3.22%悪化したため採用しない。109テストとClippyが成功し、9可変長音声条件はf64/f32とも完全一致した。
+有意な改善はなく、8ケースで0.55〜3.22%悪化したため採用しない。109テストとClippyが成功し、9可変長音声条件はf64/f32とも数値として全サンプル一致した。
 
 [全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-offset-argument.json) / [測定ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-offset-argument.patch) / [系列命令列](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-offset-argument-after-series.asm) / [音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O28-prepared-zero-offset/prepared-offset-argument-stress/audio.json)

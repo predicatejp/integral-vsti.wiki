@@ -1,0 +1,2224 @@
+0000000002f663b0 <<standard::synth::Synthesizer>::set_parameters>:
+ 2f663b0:	55                   	push   %rbp
+ 2f663b1:	41 57                	push   %r15
+ 2f663b3:	41 56                	push   %r14
+ 2f663b5:	41 55                	push   %r13
+ 2f663b7:	41 54                	push   %r12
+ 2f663b9:	53                   	push   %rbx
+ 2f663ba:	48 81 ec 28 02 00 00 	sub    $0x228,%rsp
+ 2f663c1:	49 89 f7             	mov    %rsi,%r15
+ 2f663c4:	48 8b 2f             	mov    (%rdi),%rbp
+ 2f663c7:	66 0f 10 0e          	movupd (%rsi),%xmm1
+ 2f663cb:	66 0f 10 56 10       	movupd 0x10(%rsi),%xmm2
+ 2f663d0:	66 0f 10 5e 20       	movupd 0x20(%rsi),%xmm3
+ 2f663d5:	66 0f 10 66 30       	movupd 0x30(%rsi),%xmm4
+ 2f663da:	66 0f 10 6e 40       	movupd 0x40(%rsi),%xmm5
+ 2f663df:	66 0f 10 76 50       	movupd 0x50(%rsi),%xmm6
+ 2f663e4:	66 0f 10 7e 60       	movupd 0x60(%rsi),%xmm7
+ 2f663e9:	66 44 0f 10 46 70    	movupd 0x70(%rsi),%xmm8
+ 2f663ef:	66 0f 10 85 38 bd 01 	movupd 0x1bd38(%rbp),%xmm0
+ 2f663f6:	00 
+ 2f663f7:	66 0f c2 c1 00       	cmpeqpd %xmm1,%xmm0
+ 2f663fc:	66 0f 10 8d 48 bd 01 	movupd 0x1bd48(%rbp),%xmm1
+ 2f66403:	00 
+ 2f66404:	66 0f c2 ca 00       	cmpeqpd %xmm2,%xmm1
+ 2f66409:	66 0f 6b c1          	packssdw %xmm1,%xmm0
+ 2f6640d:	66 0f 10 8d 58 bd 01 	movupd 0x1bd58(%rbp),%xmm1
+ 2f66414:	00 
+ 2f66415:	66 0f c2 cb 00       	cmpeqpd %xmm3,%xmm1
+ 2f6641a:	66 0f 10 95 68 bd 01 	movupd 0x1bd68(%rbp),%xmm2
+ 2f66421:	00 
+ 2f66422:	66 0f c2 d4 00       	cmpeqpd %xmm4,%xmm2
+ 2f66427:	66 0f 6b ca          	packssdw %xmm2,%xmm1
+ 2f6642b:	66 0f 6b c1          	packssdw %xmm1,%xmm0
+ 2f6642f:	66 0f 10 8d 78 bd 01 	movupd 0x1bd78(%rbp),%xmm1
+ 2f66436:	00 
+ 2f66437:	66 0f c2 cd 00       	cmpeqpd %xmm5,%xmm1
+ 2f6643c:	66 0f 10 95 88 bd 01 	movupd 0x1bd88(%rbp),%xmm2
+ 2f66443:	00 
+ 2f66444:	66 0f c2 d6 00       	cmpeqpd %xmm6,%xmm2
+ 2f66449:	66 0f 6b ca          	packssdw %xmm2,%xmm1
+ 2f6644d:	66 0f 10 95 98 bd 01 	movupd 0x1bd98(%rbp),%xmm2
+ 2f66454:	00 
+ 2f66455:	66 0f c2 d7 00       	cmpeqpd %xmm7,%xmm2
+ 2f6645a:	66 0f 10 9d a8 bd 01 	movupd 0x1bda8(%rbp),%xmm3
+ 2f66461:	00 
+ 2f66462:	66 41 0f c2 d8 00    	cmpeqpd %xmm8,%xmm3
+ 2f66468:	66 0f 6b d3          	packssdw %xmm3,%xmm2
+ 2f6646c:	66 0f 6b ca          	packssdw %xmm2,%xmm1
+ 2f66470:	f2 0f 10 96 80 00 00 	movsd  0x80(%rsi),%xmm2
+ 2f66477:	00 
+ 2f66478:	66 0f 2e 95 b8 bd 01 	ucomisd 0x1bdb8(%rbp),%xmm2
+ 2f6647f:	00 
+ 2f66480:	66 0f 63 c1          	packsswb %xmm1,%xmm0
+ 2f66484:	0f 9b c1             	setnp  %cl
+ 2f66487:	0f 94 c0             	sete   %al
+ 2f6648a:	20 c8                	and    %cl,%al
+ 2f6648c:	f2 0f 10 8d c0 bd 01 	movsd  0x1bdc0(%rbp),%xmm1
+ 2f66493:	00 
+ 2f66494:	66 0f 10 ae a0 00 00 	movupd 0xa0(%rsi),%xmm5
+ 2f6649b:	00 
+ 2f6649c:	66 44 0f 10 86 c0 00 	movupd 0xc0(%rsi),%xmm8
+ 2f664a3:	00 00 
+ 2f664a5:	66 0f 10 96 90 00 00 	movupd 0x90(%rsi),%xmm2
+ 2f664ac:	00 
+ 2f664ad:	66 0f 10 b6 b0 00 00 	movupd 0xb0(%rsi),%xmm6
+ 2f664b4:	00 
+ 2f664b5:	66 0f 29 94 24 90 01 	movapd %xmm2,0x190(%rsp)
+ 2f664bc:	00 00 
+ 2f664be:	66 0f c6 d2 01       	shufpd $0x1,%xmm2,%xmm2
+ 2f664c3:	66 0f 10 9d e8 bd 01 	movupd 0x1bde8(%rbp),%xmm3
+ 2f664ca:	00 
+ 2f664cb:	66 0f 10 a5 d8 bd 01 	movupd 0x1bdd8(%rbp),%xmm4
+ 2f664d2:	00 
+ 2f664d3:	66 44 0f 10 95 c8 bd 	movupd 0x1bdc8(%rbp),%xmm10
+ 2f664da:	01 00 
+ 2f664dc:	66 45 0f c6 d2 01    	shufpd $0x1,%xmm10,%xmm10
+ 2f664e2:	66 44 0f c2 d2 00    	cmpeqpd %xmm2,%xmm10
+ 2f664e8:	66 0f 10 95 f8 bd 01 	movupd 0x1bdf8(%rbp),%xmm2
+ 2f664ef:	00 
+ 2f664f0:	66 41 0f c2 d0 00    	cmpeqpd %xmm8,%xmm2
+ 2f664f6:	66 0f 29 ac 24 f0 00 	movapd %xmm5,0xf0(%rsp)
+ 2f664fd:	00 00 
+ 2f664ff:	66 0f c2 e5 00       	cmpeqpd %xmm5,%xmm4
+ 2f66504:	66 0f 6b e2          	packssdw %xmm2,%xmm4
+ 2f66508:	66 0f 29 b4 24 80 01 	movapd %xmm6,0x180(%rsp)
+ 2f6650f:	00 00 
+ 2f66511:	66 0f c2 de 00       	cmpeqpd %xmm6,%xmm3
+ 2f66516:	66 44 0f 6b d3       	packssdw %xmm3,%xmm10
+ 2f6651b:	66 44 0f 6b d4       	packssdw %xmm4,%xmm10
+ 2f66520:	f2 0f 10 be d0 00 00 	movsd  0xd0(%rsi),%xmm7
+ 2f66527:	00 
+ 2f66528:	f2 44 0f 10 8d 08 be 	movsd  0x1be08(%rbp),%xmm9
+ 2f6652f:	01 00 
+ 2f66531:	66 0f 10 b6 d8 00 00 	movupd 0xd8(%rsi),%xmm6
+ 2f66538:	00 
+ 2f66539:	66 0f 10 ae e8 00 00 	movupd 0xe8(%rsi),%xmm5
+ 2f66540:	00 
+ 2f66541:	66 44 0f 10 a5 10 be 	movupd 0x1be10(%rbp),%xmm12
+ 2f66548:	01 00 
+ 2f6654a:	66 0f 10 95 20 be 01 	movupd 0x1be20(%rbp),%xmm2
+ 2f66551:	00 
+ 2f66552:	66 0f c2 d5 00       	cmpeqpd %xmm5,%xmm2
+ 2f66557:	66 44 0f c2 e6 00    	cmpeqpd %xmm6,%xmm12
+ 2f6655d:	66 44 0f 6b e2       	packssdw %xmm2,%xmm12
+ 2f66562:	f2 0f 10 a6 f8 00 00 	movsd  0xf8(%rsi),%xmm4
+ 2f66569:	00 
+ 2f6656a:	f2 44 0f 10 9d 30 be 	movsd  0x1be30(%rbp),%xmm11
+ 2f66571:	01 00 
+ 2f66573:	66 41 0f 6f d2       	movdqa %xmm10,%xmm2
+ 2f66578:	66 0f 63 d2          	packsswb %xmm2,%xmm2
+ 2f6657c:	66 0f db d0          	pand   %xmm0,%xmm2
+ 2f66580:	f2 0f 10 c2          	movsd  %xmm2,%xmm0
+ 2f66584:	66 41 0f 6f dc       	movdqa %xmm12,%xmm3
+ 2f66589:	66 0f 6b db          	packssdw %xmm3,%xmm3
+ 2f6658d:	66 0f 63 db          	packsswb %xmm3,%xmm3
+ 2f66591:	66 0f db da          	pand   %xmm2,%xmm3
+ 2f66595:	f2 0f 10 96 00 01 00 	movsd  0x100(%rsi),%xmm2
+ 2f6659c:	00 
+ 2f6659d:	f3 0f 10 c3          	movss  %xmm3,%xmm0
+ 2f665a1:	f2 0f 10 9d 38 be 01 	movsd  0x1be38(%rbp),%xmm3
+ 2f665a8:	00 
+ 2f665a9:	66 0f 71 f0 07       	psllw  $0x7,%xmm0
+ 2f665ae:	66 0f d7 c8          	pmovmskb %xmm0,%ecx
+ 2f665b2:	66 0f 29 bc 24 b0 00 	movapd %xmm7,0xb0(%rsp)
+ 2f665b9:	00 00 
+ 2f665bb:	66 0f 28 c7          	movapd %xmm7,%xmm0
+ 2f665bf:	f2 41 0f c2 c1 00    	cmpeqsd %xmm9,%xmm0
+ 2f665c5:	f2 0f c2 8e 88 00 00 	cmpeqsd 0x88(%rsi),%xmm1
+ 2f665cc:	00 00 
+ 2f665ce:	66 0f 54 c8          	andpd  %xmm0,%xmm1
+ 2f665d2:	66 0f 7e ca          	movd   %xmm1,%edx
+ 2f665d6:	f2 0f 11 54 24 78    	movsd  %xmm2,0x78(%rsp)
+ 2f665dc:	66 0f 28 c2          	movapd %xmm2,%xmm0
+ 2f665e0:	f2 0f c2 c3 00       	cmpeqsd %xmm3,%xmm0
+ 2f665e5:	f2 0f 11 64 24 50    	movsd  %xmm4,0x50(%rsp)
+ 2f665eb:	66 0f 28 cc          	movapd %xmm4,%xmm1
+ 2f665ef:	f2 41 0f c2 cb 00    	cmpeqsd %xmm11,%xmm1
+ 2f665f5:	66 0f 54 c8          	andpd  %xmm0,%xmm1
+ 2f665f9:	f2 0f 10 86 08 01 00 	movsd  0x108(%rsi),%xmm0
+ 2f66600:	00 
+ 2f66601:	66 41 0f 7e ce       	movd   %xmm1,%r14d
+ 2f66606:	f2 0f 10 95 40 be 01 	movsd  0x1be40(%rbp),%xmm2
+ 2f6660d:	00 
+ 2f6660e:	66 0f 2e c2          	ucomisd %xmm2,%xmm0
+ 2f66612:	40 0f 9b c6          	setnp  %sil
+ 2f66616:	40 0f 94 c7          	sete   %dil
+ 2f6661a:	40 20 f7             	and    %sil,%dil
+ 2f6661d:	81 f9 ff ff 00 00    	cmp    $0xffff,%ecx
+ 2f66623:	0f 94 c1             	sete   %cl
+ 2f66626:	20 c2                	and    %al,%dl
+ 2f66628:	41 20 fe             	and    %dil,%r14b
+ 2f6662b:	41 20 d6             	and    %dl,%r14b
+ 2f6662e:	41 20 ce             	and    %cl,%r14b
+ 2f66631:	0f 85 3f 22 00 00    	jne    2f68876 <<standard::synth::Synthesizer>::set_parameters+0x24c6>
+ 2f66637:	f2 0f 11 44 24 70    	movsd  %xmm0,0x70(%rsp)
+ 2f6663d:	48 8d 9d 38 bd 01 00 	lea    0x1bd38(%rbp),%rbx
+ 2f66644:	f2 41 0f 10 87 98 00 	movsd  0x98(%r15),%xmm0
+ 2f6664b:	00 00 
+ 2f6664d:	f2 0f 11 44 24 10    	movsd  %xmm0,0x10(%rsp)
+ 2f66653:	f2 41 0f 10 87 b8 00 	movsd  0xb8(%r15),%xmm0
+ 2f6665a:	00 00 
+ 2f6665c:	66 0f 29 84 24 e0 00 	movapd %xmm0,0xe0(%rsp)
+ 2f66663:	00 00 
+ 2f66665:	f2 41 0f 10 4f 68    	movsd  0x68(%r15),%xmm1
+ 2f6666b:	66 0f 2e 8d a0 bd 01 	ucomisd 0x1bda0(%rbp),%xmm1
+ 2f66672:	00 
+ 2f66673:	66 0f 29 ac 24 90 00 	movapd %xmm5,0x90(%rsp)
+ 2f6667a:	00 00 
+ 2f6667c:	66 44 0f 29 84 24 d0 	movapd %xmm8,0xd0(%rsp)
+ 2f66683:	00 00 00 
+ 2f66686:	66 0f 29 b4 24 a0 00 	movapd %xmm6,0xa0(%rsp)
+ 2f6668d:	00 00 
+ 2f6668f:	75 06                	jne    2f66697 <<standard::synth::Synthesizer>::set_parameters+0x2e7>
+ 2f66691:	0f 8b af 02 00 00    	jnp    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66697:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f6669b:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f6669f:	75 02                	jne    2f666a3 <<standard::synth::Synthesizer>::set_parameters+0x2f3>
+ 2f666a1:	7b 74                	jnp    2f66717 <<standard::synth::Synthesizer>::set_parameters+0x367>
+ 2f666a3:	f2 0f 59 0d 05 00 0a 	mulsd  -0x2f5fffb(%rip),%xmm1        # 66b0 <__abi_tag+0x63b4>
+ 2f666aa:	fd 
+ 2f666ab:	f2 0f 58 0d a5 ff 09 	addsd  -0x2f6005b(%rip),%xmm1        # 6658 <__abi_tag+0x635c>
+ 2f666b2:	fd 
+ 2f666b3:	f2 0f 5e 0d ed ff 09 	divsd  -0x2f60013(%rip),%xmm1        # 66a8 <__abi_tag+0x63ac>
+ 2f666ba:	fd 
+ 2f666bb:	f2 0f 10 05 75 fe 09 	movsd  -0x2f6018b(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f666c2:	fd 
+ 2f666c3:	f2 44 0f 11 0c 24    	movsd  %xmm9,(%rsp)
+ 2f666c9:	66 44 0f 7f 54 24 20 	movdqa %xmm10,0x20(%rsp)
+ 2f666d0:	f2 44 0f 11 5c 24 30 	movsd  %xmm11,0x30(%rsp)
+ 2f666d7:	66 44 0f 7f 64 24 60 	movdqa %xmm12,0x60(%rsp)
+ 2f666de:	f2 0f 11 5c 24 48    	movsd  %xmm3,0x48(%rsp)
+ 2f666e4:	f2 0f 11 54 24 58    	movsd  %xmm2,0x58(%rsp)
+ 2f666ea:	ff 15 d8 1b 05 00    	call   *0x51bd8(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f666f0:	f2 0f 10 54 24 58    	movsd  0x58(%rsp),%xmm2
+ 2f666f6:	f2 0f 10 5c 24 48    	movsd  0x48(%rsp),%xmm3
+ 2f666fc:	66 44 0f 6f 64 24 60 	movdqa 0x60(%rsp),%xmm12
+ 2f66703:	f2 44 0f 10 5c 24 30 	movsd  0x30(%rsp),%xmm11
+ 2f6670a:	66 44 0f 6f 54 24 20 	movdqa 0x20(%rsp),%xmm10
+ 2f66711:	f2 44 0f 10 0c 24    	movsd  (%rsp),%xmm9
+ 2f66717:	f2 0f 11 85 48 be 01 	movsd  %xmm0,0x1be48(%rbp)
+ 2f6671e:	00 
+ 2f6671f:	f2 41 0f 10 07       	movsd  (%r15),%xmm0
+ 2f66724:	66 0f 2e 85 38 bd 01 	ucomisd 0x1bd38(%rbp),%xmm0
+ 2f6672b:	00 
+ 2f6672c:	0f 85 14 02 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66732:	0f 8a 0e 02 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66738:	f2 41 0f 10 47 08    	movsd  0x8(%r15),%xmm0
+ 2f6673e:	66 0f 2e 85 40 bd 01 	ucomisd 0x1bd40(%rbp),%xmm0
+ 2f66745:	00 
+ 2f66746:	0f 85 fa 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6674c:	0f 8a f4 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66752:	f2 41 0f 10 47 10    	movsd  0x10(%r15),%xmm0
+ 2f66758:	66 0f 2e 85 48 bd 01 	ucomisd 0x1bd48(%rbp),%xmm0
+ 2f6675f:	00 
+ 2f66760:	0f 85 e0 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66766:	0f 8a da 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6676c:	f2 41 0f 10 47 18    	movsd  0x18(%r15),%xmm0
+ 2f66772:	66 0f 2e 85 50 bd 01 	ucomisd 0x1bd50(%rbp),%xmm0
+ 2f66779:	00 
+ 2f6677a:	0f 85 c6 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66780:	0f 8a c0 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66786:	f2 41 0f 10 47 20    	movsd  0x20(%r15),%xmm0
+ 2f6678c:	66 0f 2e 85 58 bd 01 	ucomisd 0x1bd58(%rbp),%xmm0
+ 2f66793:	00 
+ 2f66794:	0f 85 ac 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6679a:	0f 8a a6 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f667a0:	f2 41 0f 10 47 28    	movsd  0x28(%r15),%xmm0
+ 2f667a6:	66 0f 2e 85 60 bd 01 	ucomisd 0x1bd60(%rbp),%xmm0
+ 2f667ad:	00 
+ 2f667ae:	0f 85 92 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f667b4:	0f 8a 8c 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f667ba:	f2 41 0f 10 47 30    	movsd  0x30(%r15),%xmm0
+ 2f667c0:	66 0f 2e 85 68 bd 01 	ucomisd 0x1bd68(%rbp),%xmm0
+ 2f667c7:	00 
+ 2f667c8:	0f 85 78 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f667ce:	0f 8a 72 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f667d4:	f2 41 0f 10 47 38    	movsd  0x38(%r15),%xmm0
+ 2f667da:	66 0f 2e 85 70 bd 01 	ucomisd 0x1bd70(%rbp),%xmm0
+ 2f667e1:	00 
+ 2f667e2:	0f 85 5e 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f667e8:	0f 8a 58 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f667ee:	f2 41 0f 10 47 40    	movsd  0x40(%r15),%xmm0
+ 2f667f4:	66 0f 2e 85 78 bd 01 	ucomisd 0x1bd78(%rbp),%xmm0
+ 2f667fb:	00 
+ 2f667fc:	0f 85 44 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66802:	0f 8a 3e 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66808:	f2 41 0f 10 47 48    	movsd  0x48(%r15),%xmm0
+ 2f6680e:	66 0f 2e 85 80 bd 01 	ucomisd 0x1bd80(%rbp),%xmm0
+ 2f66815:	00 
+ 2f66816:	0f 85 2a 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6681c:	0f 8a 24 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66822:	f2 41 0f 10 47 50    	movsd  0x50(%r15),%xmm0
+ 2f66828:	66 0f 2e 85 88 bd 01 	ucomisd 0x1bd88(%rbp),%xmm0
+ 2f6682f:	00 
+ 2f66830:	0f 85 10 01 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66836:	0f 8a 0a 01 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6683c:	f2 41 0f 10 47 58    	movsd  0x58(%r15),%xmm0
+ 2f66842:	66 0f 2e 85 90 bd 01 	ucomisd 0x1bd90(%rbp),%xmm0
+ 2f66849:	00 
+ 2f6684a:	0f 85 f6 00 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66850:	0f 8a f0 00 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66856:	f2 41 0f 10 47 60    	movsd  0x60(%r15),%xmm0
+ 2f6685c:	66 0f 2e 85 98 bd 01 	ucomisd 0x1bd98(%rbp),%xmm0
+ 2f66863:	00 
+ 2f66864:	0f 85 dc 00 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6686a:	0f 8a d6 00 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66870:	f2 41 0f 10 47 70    	movsd  0x70(%r15),%xmm0
+ 2f66876:	66 0f 2e 85 a8 bd 01 	ucomisd 0x1bda8(%rbp),%xmm0
+ 2f6687d:	00 
+ 2f6687e:	0f 85 c2 00 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66884:	0f 8a bc 00 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6688a:	f2 41 0f 10 47 78    	movsd  0x78(%r15),%xmm0
+ 2f66890:	66 0f 2e 85 b0 bd 01 	ucomisd 0x1bdb0(%rbp),%xmm0
+ 2f66897:	00 
+ 2f66898:	0f 85 a8 00 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6689e:	0f 8a a2 00 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f668a4:	f2 41 0f 10 87 80 00 	movsd  0x80(%r15),%xmm0
+ 2f668ab:	00 00 
+ 2f668ad:	66 0f 2e 85 b8 bd 01 	ucomisd 0x1bdb8(%rbp),%xmm0
+ 2f668b4:	00 
+ 2f668b5:	0f 85 8b 00 00 00    	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f668bb:	0f 8a 85 00 00 00    	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f668c1:	f2 41 0f 10 87 88 00 	movsd  0x88(%r15),%xmm0
+ 2f668c8:	00 00 
+ 2f668ca:	66 0f 2e 85 c0 bd 01 	ucomisd 0x1bdc0(%rbp),%xmm0
+ 2f668d1:	00 
+ 2f668d2:	75 72                	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f668d4:	7a 70                	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f668d6:	66 45 0f 6b e4       	packssdw %xmm12,%xmm12
+ 2f668db:	66 45 0f db e2       	pand   %xmm10,%xmm12
+ 2f668e0:	45 0f c6 e2 e4       	shufps $0xe4,%xmm10,%xmm12
+ 2f668e5:	66 45 0f 63 e4       	packsswb %xmm12,%xmm12
+ 2f668ea:	66 41 0f d7 c4       	pmovmskb %xmm12,%eax
+ 2f668ef:	3c ff                	cmp    $0xff,%al
+ 2f668f1:	75 53                	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f668f3:	f2 0f 10 44 24 70    	movsd  0x70(%rsp),%xmm0
+ 2f668f9:	66 0f 2e c2          	ucomisd %xmm2,%xmm0
+ 2f668fd:	75 47                	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f668ff:	7a 45                	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66901:	f2 0f 10 44 24 78    	movsd  0x78(%rsp),%xmm0
+ 2f66907:	66 0f 2e c3          	ucomisd %xmm3,%xmm0
+ 2f6690b:	75 39                	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6690d:	7a 37                	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6690f:	f2 0f 10 44 24 50    	movsd  0x50(%rsp),%xmm0
+ 2f66915:	66 41 0f 2e c3       	ucomisd %xmm11,%xmm0
+ 2f6691a:	75 2a                	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6691c:	7a 28                	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6691e:	66 0f 28 84 24 b0 00 	movapd 0xb0(%rsp),%xmm0
+ 2f66925:	00 00 
+ 2f66927:	66 41 0f 2e c1       	ucomisd %xmm9,%xmm0
+ 2f6692c:	75 18                	jne    2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f6692e:	7a 16                	jp     2f66946 <<standard::synth::Synthesizer>::set_parameters+0x596>
+ 2f66930:	ba 10 01 00 00       	mov    $0x110,%edx
+ 2f66935:	48 89 df             	mov    %rbx,%rdi
+ 2f66938:	4c 89 fe             	mov    %r15,%rsi
+ 2f6693b:	ff 15 97 18 05 00    	call   *0x51897(%rip)        # 2fb81d8 <memcpy@GLIBC_2.14>
+ 2f66941:	e9 30 1f 00 00       	jmp    2f68876 <<standard::synth::Synthesizer>::set_parameters+0x24c6>
+ 2f66946:	f2 41 0f 10 4f 40    	movsd  0x40(%r15),%xmm1
+ 2f6694c:	f2 0f 10 85 78 bd 01 	movsd  0x1bd78(%rbp),%xmm0
+ 2f66953:	00 
+ 2f66954:	41 b5 01             	mov    $0x1,%r13b
+ 2f66957:	f2 0f 11 44 24 40    	movsd  %xmm0,0x40(%rsp)
+ 2f6695d:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f66961:	41 b4 01             	mov    $0x1,%r12b
+ 2f66964:	f2 0f 11 4c 24 38    	movsd  %xmm1,0x38(%rsp)
+ 2f6696a:	44 89 b4 24 8c 00 00 	mov    %r14d,0x8c(%rsp)
+ 2f66971:	00 
+ 2f66972:	4c 89 bc 24 c8 00 00 	mov    %r15,0xc8(%rsp)
+ 2f66979:	00 
+ 2f6697a:	0f 87 6e 01 00 00    	ja     2f66aee <<standard::synth::Synthesizer>::set_parameters+0x73e>
+ 2f66980:	f2 41 0f 10 07       	movsd  (%r15),%xmm0
+ 2f66985:	41 b5 01             	mov    $0x1,%r13b
+ 2f66988:	66 0f 2e 03          	ucomisd (%rbx),%xmm0
+ 2f6698c:	41 b4 01             	mov    $0x1,%r12b
+ 2f6698f:	0f 85 c1 00 00 00    	jne    2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f66995:	0f 8a bb 00 00 00    	jp     2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f6699b:	f2 41 0f 10 4f 08    	movsd  0x8(%r15),%xmm1
+ 2f669a1:	66 0f 2e 8d 40 bd 01 	ucomisd 0x1bd40(%rbp),%xmm1
+ 2f669a8:	00 
+ 2f669a9:	41 b4 01             	mov    $0x1,%r12b
+ 2f669ac:	0f 85 a4 00 00 00    	jne    2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f669b2:	0f 8a 9e 00 00 00    	jp     2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f669b8:	f2 41 0f 10 4f 10    	movsd  0x10(%r15),%xmm1
+ 2f669be:	66 0f 2e 8d 48 bd 01 	ucomisd 0x1bd48(%rbp),%xmm1
+ 2f669c5:	00 
+ 2f669c6:	41 b4 01             	mov    $0x1,%r12b
+ 2f669c9:	0f 85 87 00 00 00    	jne    2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f669cf:	0f 8a 81 00 00 00    	jp     2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f669d5:	f2 41 0f 10 4f 18    	movsd  0x18(%r15),%xmm1
+ 2f669db:	66 0f 2e 8d 50 bd 01 	ucomisd 0x1bd50(%rbp),%xmm1
+ 2f669e2:	00 
+ 2f669e3:	41 b4 01             	mov    $0x1,%r12b
+ 2f669e6:	75 6e                	jne    2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f669e8:	7a 6c                	jp     2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f669ea:	f2 41 0f 10 4f 20    	movsd  0x20(%r15),%xmm1
+ 2f669f0:	66 0f 2e 8d 58 bd 01 	ucomisd 0x1bd58(%rbp),%xmm1
+ 2f669f7:	00 
+ 2f669f8:	41 b4 01             	mov    $0x1,%r12b
+ 2f669fb:	75 59                	jne    2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f669fd:	7a 57                	jp     2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f669ff:	f2 41 0f 10 4f 28    	movsd  0x28(%r15),%xmm1
+ 2f66a05:	66 0f 2e 8d 60 bd 01 	ucomisd 0x1bd60(%rbp),%xmm1
+ 2f66a0c:	00 
+ 2f66a0d:	41 b4 01             	mov    $0x1,%r12b
+ 2f66a10:	75 44                	jne    2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f66a12:	7a 42                	jp     2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f66a14:	f2 41 0f 10 4f 30    	movsd  0x30(%r15),%xmm1
+ 2f66a1a:	66 0f 2e 8d 68 bd 01 	ucomisd 0x1bd68(%rbp),%xmm1
+ 2f66a21:	00 
+ 2f66a22:	41 b4 01             	mov    $0x1,%r12b
+ 2f66a25:	75 2f                	jne    2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f66a27:	7a 2d                	jp     2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f66a29:	f2 41 0f 10 4f 38    	movsd  0x38(%r15),%xmm1
+ 2f66a2f:	66 0f 2e 8d 70 bd 01 	ucomisd 0x1bd70(%rbp),%xmm1
+ 2f66a36:	00 
+ 2f66a37:	41 b4 01             	mov    $0x1,%r12b
+ 2f66a3a:	75 1a                	jne    2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f66a3c:	7a 18                	jp     2f66a56 <<standard::synth::Synthesizer>::set_parameters+0x6a6>
+ 2f66a3e:	f2 0f 10 8d 98 bd 01 	movsd  0x1bd98(%rbp),%xmm1
+ 2f66a45:	00 
+ 2f66a46:	f2 41 0f c2 4f 60 04 	cmpneqsd 0x60(%r15),%xmm1
+ 2f66a4d:	66 49 0f 7e cc       	movq   %xmm1,%r12
+ 2f66a52:	41 83 e4 01          	and    $0x1,%r12d
+ 2f66a56:	f2 41 0f 10 4f 70    	movsd  0x70(%r15),%xmm1
+ 2f66a5c:	66 0f 2e 8d a8 bd 01 	ucomisd 0x1bda8(%rbp),%xmm1
+ 2f66a63:	00 
+ 2f66a64:	75 6e                	jne    2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66a66:	7a 6c                	jp     2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66a68:	f2 41 0f 10 4f 78    	movsd  0x78(%r15),%xmm1
+ 2f66a6e:	66 0f 2e 8d b0 bd 01 	ucomisd 0x1bdb0(%rbp),%xmm1
+ 2f66a75:	00 
+ 2f66a76:	75 5c                	jne    2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66a78:	7a 5a                	jp     2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66a7a:	f2 41 0f 10 8f 80 00 	movsd  0x80(%r15),%xmm1
+ 2f66a81:	00 00 
+ 2f66a83:	66 0f 2e 8d b8 bd 01 	ucomisd 0x1bdb8(%rbp),%xmm1
+ 2f66a8a:	00 
+ 2f66a8b:	75 47                	jne    2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66a8d:	7a 45                	jp     2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66a8f:	f2 41 0f 10 8f 88 00 	movsd  0x88(%r15),%xmm1
+ 2f66a96:	00 00 
+ 2f66a98:	66 0f 2e 8d c0 bd 01 	ucomisd 0x1bdc0(%rbp),%xmm1
+ 2f66a9f:	00 
+ 2f66aa0:	75 32                	jne    2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66aa2:	7a 30                	jp     2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66aa4:	f2 41 0f 10 8f 90 00 	movsd  0x90(%r15),%xmm1
+ 2f66aab:	00 00 
+ 2f66aad:	66 0f 2e 8d c8 bd 01 	ucomisd 0x1bdc8(%rbp),%xmm1
+ 2f66ab4:	00 
+ 2f66ab5:	75 1d                	jne    2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66ab7:	7a 1b                	jp     2f66ad4 <<standard::synth::Synthesizer>::set_parameters+0x724>
+ 2f66ab9:	f2 0f 10 8d d0 bd 01 	movsd  0x1bdd0(%rbp),%xmm1
+ 2f66ac0:	00 
+ 2f66ac1:	f2 41 0f c2 8f 98 00 	cmpneqsd 0x98(%r15),%xmm1
+ 2f66ac8:	00 00 04 
+ 2f66acb:	66 49 0f 7e cd       	movq   %xmm1,%r13
+ 2f66ad0:	41 83 e5 01          	and    $0x1,%r13d
+ 2f66ad4:	f2 0f 10 4c 24 38    	movsd  0x38(%rsp),%xmm1
+ 2f66ada:	66 0f 2e 4c 24 40    	ucomisd 0x40(%rsp),%xmm1
+ 2f66ae0:	75 06                	jne    2f66ae8 <<standard::synth::Synthesizer>::set_parameters+0x738>
+ 2f66ae2:	0f 8b fb 02 00 00    	jnp    2f66de3 <<standard::synth::Synthesizer>::set_parameters+0xa33>
+ 2f66ae8:	f2 0f 10 4c 24 38    	movsd  0x38(%rsp),%xmm1
+ 2f66aee:	f2 0f 10 05 4a fa 09 	movsd  -0x2f605b6(%rip),%xmm0        # 6540 <__abi_tag+0x6244>
+ 2f66af5:	fd 
+ 2f66af6:	f2 0f 59 c1          	mulsd  %xmm1,%xmm0
+ 2f66afa:	ff 15 d0 17 05 00    	call   *0x517d0(%rip)        # 2fb82d0 <_DYNAMIC+0x350>
+ 2f66b00:	f2 0f 5d 05 68 fa 09 	minsd  -0x2f60598(%rip),%xmm0        # 6570 <__abi_tag+0x6274>
+ 2f66b07:	fd 
+ 2f66b08:	f2 0f 58 05 f8 f9 09 	addsd  -0x2f60608(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f66b0f:	fd 
+ 2f66b10:	f2 48 0f 2c c0       	cvttsd2si %xmm0,%rax
+ 2f66b15:	48 89 c1             	mov    %rax,%rcx
+ 2f66b18:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f66b1c:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f66b20:	f2 0f 5c 0d 00 fa 09 	subsd  -0x2f60600(%rip),%xmm1        # 6528 <__abi_tag+0x622c>
+ 2f66b27:	fd 
+ 2f66b28:	f2 48 0f 2c d1       	cvttsd2si %xmm1,%rdx
+ 2f66b2d:	48 21 ca             	and    %rcx,%rdx
+ 2f66b30:	48 09 c2             	or     %rax,%rdx
+ 2f66b33:	31 c0                	xor    %eax,%eax
+ 2f66b35:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f66b39:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f66b3d:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f66b41:	66 0f 2e 05 c7 f8 09 	ucomisd -0x2f60739(%rip),%xmm0        # 6410 <__abi_tag+0x6114>
+ 2f66b48:	fd 
+ 2f66b49:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+ 2f66b50:	48 0f 46 f8          	cmovbe %rax,%rdi
+ 2f66b54:	48 8b 85 20 bd 01 00 	mov    0x1bd20(%rbp),%rax
+ 2f66b5b:	48 39 c7             	cmp    %rax,%rdi
+ 2f66b5e:	48 89 c6             	mov    %rax,%rsi
+ 2f66b61:	48 0f 47 f7          	cmova  %rdi,%rsi
+ 2f66b65:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f66b69:	0f 83 34 1d 00 00    	jae    2f688a3 <<standard::synth::Synthesizer>::set_parameters+0x24f3>
+ 2f66b6f:	48 39 c7             	cmp    %rax,%rdi
+ 2f66b72:	f2 0f 10 54 24 10    	movsd  0x10(%rsp),%xmm2
+ 2f66b78:	0f 83 eb 00 00 00    	jae    2f66c69 <<standard::synth::Synthesizer>::set_parameters+0x8b9>
+ 2f66b7e:	48 69 c6 e8 0d 00 00 	imul   $0xde8,%rsi,%rax
+ 2f66b85:	48 01 e8             	add    %rbp,%rax
+ 2f66b88:	48 69 cf e8 0d 00 00 	imul   $0xde8,%rdi,%rcx
+ 2f66b8f:	48 01 e9             	add    %rbp,%rcx
+ 2f66b92:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f66b96:	eb 4d                	jmp    2f66be5 <<standard::synth::Synthesizer>::set_parameters+0x835>
+ 2f66b98:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+ 2f66b9f:	00 
+ 2f66ba0:	66 0f 11 81 78 0d 00 	movupd %xmm0,0xd78(%rcx)
+ 2f66ba7:	00 
+ 2f66ba8:	66 0f 11 81 68 0d 00 	movupd %xmm0,0xd68(%rcx)
+ 2f66baf:	00 
+ 2f66bb0:	66 0f 11 81 58 0d 00 	movupd %xmm0,0xd58(%rcx)
+ 2f66bb7:	00 
+ 2f66bb8:	66 0f 11 81 48 0d 00 	movupd %xmm0,0xd48(%rcx)
+ 2f66bbf:	00 
+ 2f66bc0:	c6 81 57 02 00 00 00 	movb   $0x0,0x257(%rcx)
+ 2f66bc7:	c6 81 7f 02 00 00 00 	movb   $0x0,0x27f(%rcx)
+ 2f66bce:	c6 81 a7 02 00 00 00 	movb   $0x0,0x2a7(%rcx)
+ 2f66bd5:	48 81 c1 e8 0d 00 00 	add    $0xde8,%rcx
+ 2f66bdc:	48 39 c1             	cmp    %rax,%rcx
+ 2f66bdf:	0f 84 84 00 00 00    	je     2f66c69 <<standard::synth::Synthesizer>::set_parameters+0x8b9>
+ 2f66be5:	c6 81 e4 0d 00 00 00 	movb   $0x0,0xde4(%rcx)
+ 2f66bec:	0f b6 91 82 00 00 00 	movzbl 0x82(%rcx),%edx
+ 2f66bf3:	0f b6 b1 2a 02 00 00 	movzbl 0x22a(%rcx),%esi
+ 2f66bfa:	80 e2 f6             	and    $0xf6,%dl
+ 2f66bfd:	fe c2                	inc    %dl
+ 2f66bff:	88 91 82 00 00 00    	mov    %dl,0x82(%rcx)
+ 2f66c05:	40 80 e6 f6          	and    $0xf6,%sil
+ 2f66c09:	40 fe c6             	inc    %sil
+ 2f66c0c:	40 88 b1 2a 02 00 00 	mov    %sil,0x22a(%rcx)
+ 2f66c13:	c7 81 d8 0d 00 00 00 	movl   $0x0,0xdd8(%rcx)
+ 2f66c1a:	00 00 00 
+ 2f66c1d:	48 8d 91 88 00 00 00 	lea    0x88(%rcx),%rdx
+ 2f66c24:	45 31 c9             	xor    %r9d,%r9d
+ 2f66c27:	31 f6                	xor    %esi,%esi
+ 2f66c29:	eb 0f                	jmp    2f66c3a <<standard::synth::Synthesizer>::set_parameters+0x88a>
+ 2f66c2b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ 2f66c30:	66 41 0f 11 41 38    	movupd %xmm0,0x38(%r9)
+ 2f66c36:	49 83 c1 48          	add    $0x48,%r9
+ 2f66c3a:	4d 85 c9             	test   %r9,%r9
+ 2f66c3d:	74 05                	je     2f66c44 <<standard::synth::Synthesizer>::set_parameters+0x894>
+ 2f66c3f:	4d 39 c1             	cmp    %r8,%r9
+ 2f66c42:	75 ec                	jne    2f66c30 <<standard::synth::Synthesizer>::set_parameters+0x880>
+ 2f66c44:	48 81 fe 20 01 00 00 	cmp    $0x120,%rsi
+ 2f66c4b:	0f 84 4f ff ff ff    	je     2f66ba0 <<standard::synth::Synthesizer>::set_parameters+0x7f0>
+ 2f66c51:	4c 8d 0c 32          	lea    (%rdx,%rsi,1),%r9
+ 2f66c55:	4c 8d 04 32          	lea    (%rdx,%rsi,1),%r8
+ 2f66c59:	49 81 c0 90 00 00 00 	add    $0x90,%r8
+ 2f66c60:	48 81 c6 90 00 00 00 	add    $0x90,%rsi
+ 2f66c67:	eb c7                	jmp    2f66c30 <<standard::synth::Synthesizer>::set_parameters+0x880>
+ 2f66c69:	48 89 bd 20 bd 01 00 	mov    %rdi,0x1bd20(%rbp)
+ 2f66c70:	48 8b 85 28 bd 01 00 	mov    0x1bd28(%rbp),%rax
+ 2f66c77:	48 39 c7             	cmp    %rax,%rdi
+ 2f66c7a:	48 0f 42 c7          	cmovb  %rdi,%rax
+ 2f66c7e:	48 89 85 28 bd 01 00 	mov    %rax,0x1bd28(%rbp)
+ 2f66c85:	48 85 ff             	test   %rdi,%rdi
+ 2f66c88:	0f 84 a4 1c 00 00    	je     2f68932 <<standard::synth::Synthesizer>::set_parameters+0x2582>
+ 2f66c8e:	48 8b 85 18 bd 01 00 	mov    0x1bd18(%rbp),%rax
+ 2f66c95:	48 89 c1             	mov    %rax,%rcx
+ 2f66c98:	48 09 f9             	or     %rdi,%rcx
+ 2f66c9b:	48 c1 e9 20          	shr    $0x20,%rcx
+ 2f66c9f:	74 16                	je     2f66cb7 <<standard::synth::Synthesizer>::set_parameters+0x907>
+ 2f66ca1:	31 d2                	xor    %edx,%edx
+ 2f66ca3:	48 f7 f7             	div    %rdi
+ 2f66ca6:	48 89 95 18 bd 01 00 	mov    %rdx,0x1bd18(%rbp)
+ 2f66cad:	45 84 e4             	test   %r12b,%r12b
+ 2f66cb0:	75 19                	jne    2f66ccb <<standard::synth::Synthesizer>::set_parameters+0x91b>
+ 2f66cb2:	e9 3b 01 00 00       	jmp    2f66df2 <<standard::synth::Synthesizer>::set_parameters+0xa42>
+ 2f66cb7:	31 d2                	xor    %edx,%edx
+ 2f66cb9:	f7 f7                	div    %edi
+ 2f66cbb:	48 89 95 18 bd 01 00 	mov    %rdx,0x1bd18(%rbp)
+ 2f66cc2:	45 84 e4             	test   %r12b,%r12b
+ 2f66cc5:	0f 84 27 01 00 00    	je     2f66df2 <<standard::synth::Synthesizer>::set_parameters+0xa42>
+ 2f66ccb:	f2 41 0f 10 07       	movsd  (%r15),%xmm0
+ 2f66cd0:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f66cd4:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f66cd8:	0f 82 85 1c 00 00    	jb     2f68963 <<standard::synth::Synthesizer>::set_parameters+0x25b3>
+ 2f66cde:	f2 0f 10 1d 22 f8 09 	movsd  -0x2f607de(%rip),%xmm3        # 6508 <__abi_tag+0x620c>
+ 2f66ce5:	fd 
+ 2f66ce6:	66 0f 2e d8          	ucomisd %xmm0,%xmm3
+ 2f66cea:	0f 82 73 1c 00 00    	jb     2f68963 <<standard::synth::Synthesizer>::set_parameters+0x25b3>
+ 2f66cf0:	f2 0f 59 05 50 f8 09 	mulsd  -0x2f607b0(%rip),%xmm0        # 6548 <__abi_tag+0x624c>
+ 2f66cf7:	fd 
+ 2f66cf8:	f2 48 0f 2c c0       	cvttsd2si %xmm0,%rax
+ 2f66cfd:	48 89 c1             	mov    %rax,%rcx
+ 2f66d00:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f66d04:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f66d08:	f2 0f 5c 0d 18 f8 09 	subsd  -0x2f607e8(%rip),%xmm1        # 6528 <__abi_tag+0x622c>
+ 2f66d0f:	fd 
+ 2f66d10:	f2 48 0f 2c d1       	cvttsd2si %xmm1,%rdx
+ 2f66d15:	48 21 ca             	and    %rcx,%rdx
+ 2f66d18:	48 09 c2             	or     %rax,%rdx
+ 2f66d1b:	31 c0                	xor    %eax,%eax
+ 2f66d1d:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f66d21:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f66d25:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f66d29:	66 0f 2e 05 df f6 09 	ucomisd -0x2f60921(%rip),%xmm0        # 6410 <__abi_tag+0x6114>
+ 2f66d30:	fd 
+ 2f66d31:	48 c7 c1 ff ff ff ff 	mov    $0xffffffffffffffff,%rcx
+ 2f66d38:	48 0f 46 c8          	cmovbe %rax,%rcx
+ 2f66d3c:	48 83 f9 04          	cmp    $0x4,%rcx
+ 2f66d40:	b8 04 00 00 00       	mov    $0x4,%eax
+ 2f66d45:	48 0f 42 c1          	cmovb  %rcx,%rax
+ 2f66d49:	48 8d 0d 53 7a 82 ff 	lea    -0x7d85ad(%rip),%rcx        # 278e7a3 <anon.cdfb1ba2161b20585d6beea56850806d.5.llvm.5656612646171821561>
+ 2f66d50:	44 0f b6 24 08       	movzbl (%rax,%rcx,1),%r12d
+ 2f66d55:	f2 41 0f 10 67 08    	movsd  0x8(%r15),%xmm4
+ 2f66d5b:	f2 41 0f 10 6f 10    	movsd  0x10(%r15),%xmm5
+ 2f66d61:	f2 41 0f 10 4f 18    	movsd  0x18(%r15),%xmm1
+ 2f66d67:	f2 0f 10 05 a9 f7 09 	movsd  -0x2f60857(%rip),%xmm0        # 6518 <__abi_tag+0x621c>
+ 2f66d6e:	fd 
+ 2f66d6f:	66 0f 2e 0d 91 f7 09 	ucomisd -0x2f6086f(%rip),%xmm1        # 6508 <__abi_tag+0x620c>
+ 2f66d76:	fd 
+ 2f66d77:	66 0f 28 d0          	movapd %xmm0,%xmm2
+ 2f66d7b:	75 06                	jne    2f66d83 <<standard::synth::Synthesizer>::set_parameters+0x9d3>
+ 2f66d7d:	0f 8b 81 00 00 00    	jnp    2f66e04 <<standard::synth::Synthesizer>::set_parameters+0xa54>
+ 2f66d83:	f2 0f 59 0d e5 f8 09 	mulsd  -0x2f6071b(%rip),%xmm1        # 6670 <__abi_tag+0x6374>
+ 2f66d8a:	fd 
+ 2f66d8b:	66 0f 2e d9          	ucomisd %xmm1,%xmm3
+ 2f66d8f:	73 6f                	jae    2f66e00 <<standard::synth::Synthesizer>::set_parameters+0xa50>
+ 2f66d91:	f2 0f 58 0d 9f f6 09 	addsd  -0x2f60961(%rip),%xmm1        # 6438 <__abi_tag+0x613c>
+ 2f66d98:	fd 
+ 2f66d99:	f2 0f 5e 0d c7 f7 09 	divsd  -0x2f60839(%rip),%xmm1        # 6568 <__abi_tag+0x626c>
+ 2f66da0:	fd 
+ 2f66da1:	f2 0f 10 05 8f f7 09 	movsd  -0x2f60871(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f66da8:	fd 
+ 2f66da9:	f2 0f 11 24 24       	movsd  %xmm4,(%rsp)
+ 2f66dae:	f2 0f 11 6c 24 20    	movsd  %xmm5,0x20(%rsp)
+ 2f66db4:	ff 15 0e 15 05 00    	call   *0x5150e(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f66dba:	f2 0f 10 6c 24 20    	movsd  0x20(%rsp),%xmm5
+ 2f66dc0:	f2 0f 10 24 24       	movsd  (%rsp),%xmm4
+ 2f66dc5:	f2 0f 10 1d 3b f7 09 	movsd  -0x2f608c5(%rip),%xmm3        # 6508 <__abi_tag+0x620c>
+ 2f66dcc:	fd 
+ 2f66dcd:	66 0f 28 d0          	movapd %xmm0,%xmm2
+ 2f66dd1:	f2 0f 10 05 3f f7 09 	movsd  -0x2f608c1(%rip),%xmm0        # 6518 <__abi_tag+0x621c>
+ 2f66dd8:	fd 
+ 2f66dd9:	f2 0f 5d 15 37 f7 09 	minsd  -0x2f608c9(%rip),%xmm2        # 6518 <__abi_tag+0x621c>
+ 2f66de0:	fd 
+ 2f66de1:	eb 21                	jmp    2f66e04 <<standard::synth::Synthesizer>::set_parameters+0xa54>
+ 2f66de3:	45 84 e4             	test   %r12b,%r12b
+ 2f66de6:	f2 0f 10 54 24 10    	movsd  0x10(%rsp),%xmm2
+ 2f66dec:	0f 85 de fe ff ff    	jne    2f66cd0 <<standard::synth::Synthesizer>::set_parameters+0x920>
+ 2f66df2:	45 84 ed             	test   %r13b,%r13b
+ 2f66df5:	0f 85 f6 03 00 00    	jne    2f671f1 <<standard::synth::Synthesizer>::set_parameters+0xe41>
+ 2f66dfb:	e9 17 07 00 00       	jmp    2f67517 <<standard::synth::Synthesizer>::set_parameters+0x1167>
+ 2f66e00:	66 0f 28 d1          	movapd %xmm1,%xmm2
+ 2f66e04:	f2 0f 11 54 24 30    	movsd  %xmm2,0x30(%rsp)
+ 2f66e0a:	66 0f 2e 2d f6 f6 09 	ucomisd -0x2f6090a(%rip),%xmm5        # 6508 <__abi_tag+0x620c>
+ 2f66e11:	fd 
+ 2f66e12:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f66e16:	75 02                	jne    2f66e1a <<standard::synth::Synthesizer>::set_parameters+0xa6a>
+ 2f66e18:	7b 5c                	jnp    2f66e76 <<standard::synth::Synthesizer>::set_parameters+0xac6>
+ 2f66e1a:	f2 0f 59 2d 4e f8 09 	mulsd  -0x2f607b2(%rip),%xmm5        # 6670 <__abi_tag+0x6374>
+ 2f66e21:	fd 
+ 2f66e22:	66 0f 2e dd          	ucomisd %xmm5,%xmm3
+ 2f66e26:	73 4a                	jae    2f66e72 <<standard::synth::Synthesizer>::set_parameters+0xac2>
+ 2f66e28:	f2 0f 58 2d 08 f6 09 	addsd  -0x2f609f8(%rip),%xmm5        # 6438 <__abi_tag+0x613c>
+ 2f66e2f:	fd 
+ 2f66e30:	f2 0f 5e 2d 30 f7 09 	divsd  -0x2f608d0(%rip),%xmm5        # 6568 <__abi_tag+0x626c>
+ 2f66e37:	fd 
+ 2f66e38:	f2 0f 10 05 f8 f6 09 	movsd  -0x2f60908(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f66e3f:	fd 
+ 2f66e40:	66 0f 28 cd          	movapd %xmm5,%xmm1
+ 2f66e44:	f2 0f 11 24 24       	movsd  %xmm4,(%rsp)
+ 2f66e49:	ff 15 79 14 05 00    	call   *0x51479(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f66e4f:	f2 0f 10 24 24       	movsd  (%rsp),%xmm4
+ 2f66e54:	f2 0f 10 1d ac f6 09 	movsd  -0x2f60954(%rip),%xmm3        # 6508 <__abi_tag+0x620c>
+ 2f66e5b:	fd 
+ 2f66e5c:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f66e60:	f2 0f 10 05 b0 f6 09 	movsd  -0x2f60950(%rip),%xmm0        # 6518 <__abi_tag+0x621c>
+ 2f66e67:	fd 
+ 2f66e68:	f2 0f 5d 0d a8 f6 09 	minsd  -0x2f60958(%rip),%xmm1        # 6518 <__abi_tag+0x621c>
+ 2f66e6f:	fd 
+ 2f66e70:	eb 04                	jmp    2f66e76 <<standard::synth::Synthesizer>::set_parameters+0xac6>
+ 2f66e72:	66 0f 28 cd          	movapd %xmm5,%xmm1
+ 2f66e76:	f2 0f 11 4c 24 60    	movsd  %xmm1,0x60(%rsp)
+ 2f66e7c:	66 0f 2e 25 84 f6 09 	ucomisd -0x2f6097c(%rip),%xmm4        # 6508 <__abi_tag+0x620c>
+ 2f66e83:	fd 
+ 2f66e84:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f66e88:	75 02                	jne    2f66e8c <<standard::synth::Synthesizer>::set_parameters+0xadc>
+ 2f66e8a:	7b 52                	jnp    2f66ede <<standard::synth::Synthesizer>::set_parameters+0xb2e>
+ 2f66e8c:	f2 0f 59 25 dc f7 09 	mulsd  -0x2f60824(%rip),%xmm4        # 6670 <__abi_tag+0x6374>
+ 2f66e93:	fd 
+ 2f66e94:	66 0f 2e dc          	ucomisd %xmm4,%xmm3
+ 2f66e98:	73 40                	jae    2f66eda <<standard::synth::Synthesizer>::set_parameters+0xb2a>
+ 2f66e9a:	f2 0f 58 25 96 f5 09 	addsd  -0x2f60a6a(%rip),%xmm4        # 6438 <__abi_tag+0x613c>
+ 2f66ea1:	fd 
+ 2f66ea2:	f2 0f 5e 25 be f6 09 	divsd  -0x2f60942(%rip),%xmm4        # 6568 <__abi_tag+0x626c>
+ 2f66ea9:	fd 
+ 2f66eaa:	f2 0f 10 05 86 f6 09 	movsd  -0x2f6097a(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f66eb1:	fd 
+ 2f66eb2:	66 0f 28 cc          	movapd %xmm4,%xmm1
+ 2f66eb6:	ff 15 0c 14 05 00    	call   *0x5140c(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f66ebc:	f2 0f 10 1d 44 f6 09 	movsd  -0x2f609bc(%rip),%xmm3        # 6508 <__abi_tag+0x620c>
+ 2f66ec3:	fd 
+ 2f66ec4:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f66ec8:	f2 0f 10 05 48 f6 09 	movsd  -0x2f609b8(%rip),%xmm0        # 6518 <__abi_tag+0x621c>
+ 2f66ecf:	fd 
+ 2f66ed0:	f2 0f 5d 0d 40 f6 09 	minsd  -0x2f609c0(%rip),%xmm1        # 6518 <__abi_tag+0x621c>
+ 2f66ed7:	fd 
+ 2f66ed8:	eb 04                	jmp    2f66ede <<standard::synth::Synthesizer>::set_parameters+0xb2e>
+ 2f66eda:	66 0f 28 cc          	movapd %xmm4,%xmm1
+ 2f66ede:	f2 0f 11 4c 24 48    	movsd  %xmm1,0x48(%rsp)
+ 2f66ee4:	f2 41 0f 10 4f 20    	movsd  0x20(%r15),%xmm1
+ 2f66eea:	f2 0f 11 4c 24 58    	movsd  %xmm1,0x58(%rsp)
+ 2f66ef0:	f2 41 0f 10 4f 28    	movsd  0x28(%r15),%xmm1
+ 2f66ef6:	66 0f 2e 0d 0a f6 09 	ucomisd -0x2f609f6(%rip),%xmm1        # 6508 <__abi_tag+0x620c>
+ 2f66efd:	fd 
+ 2f66efe:	75 02                	jne    2f66f02 <<standard::synth::Synthesizer>::set_parameters+0xb52>
+ 2f66f00:	7b 3a                	jnp    2f66f3c <<standard::synth::Synthesizer>::set_parameters+0xb8c>
+ 2f66f02:	f2 0f 59 0d 66 f7 09 	mulsd  -0x2f6089a(%rip),%xmm1        # 6670 <__abi_tag+0x6374>
+ 2f66f09:	fd 
+ 2f66f0a:	66 0f 2e d9          	ucomisd %xmm1,%xmm3
+ 2f66f0e:	73 28                	jae    2f66f38 <<standard::synth::Synthesizer>::set_parameters+0xb88>
+ 2f66f10:	f2 0f 58 0d 20 f5 09 	addsd  -0x2f60ae0(%rip),%xmm1        # 6438 <__abi_tag+0x613c>
+ 2f66f17:	fd 
+ 2f66f18:	f2 0f 5e 0d 48 f6 09 	divsd  -0x2f609b8(%rip),%xmm1        # 6568 <__abi_tag+0x626c>
+ 2f66f1f:	fd 
+ 2f66f20:	f2 0f 10 05 10 f6 09 	movsd  -0x2f609f0(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f66f27:	fd 
+ 2f66f28:	ff 15 9a 13 05 00    	call   *0x5139a(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f66f2e:	f2 0f 5d 05 e2 f5 09 	minsd  -0x2f60a1e(%rip),%xmm0        # 6518 <__abi_tag+0x621c>
+ 2f66f35:	fd 
+ 2f66f36:	eb 04                	jmp    2f66f3c <<standard::synth::Synthesizer>::set_parameters+0xb8c>
+ 2f66f38:	66 0f 28 c1          	movapd %xmm1,%xmm0
+ 2f66f3c:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+ 2f66f42:	4c 89 ac 24 08 01 00 	mov    %r13,0x108(%rsp)
+ 2f66f49:	00 
+ 2f66f4a:	f2 41 0f 10 47 30    	movsd  0x30(%r15),%xmm0
+ 2f66f50:	f2 41 0f 10 4f 38    	movsd  0x38(%r15),%xmm1
+ 2f66f56:	f2 0f 11 0c 24       	movsd  %xmm1,(%rsp)
+ 2f66f5b:	f2 0f 59 05 4d f6 09 	mulsd  -0x2f609b3(%rip),%xmm0        # 65b0 <__abi_tag+0x62b4>
+ 2f66f62:	fd 
+ 2f66f63:	48 8b 1d 66 13 05 00 	mov    0x51366(%rip),%rbx        # 2fb82d0 <_DYNAMIC+0x350>
+ 2f66f6a:	ff d3                	call   *%rbx
+ 2f66f6c:	f2 0f 11 84 24 80 00 	movsd  %xmm0,0x80(%rsp)
+ 2f66f73:	00 00 
+ 2f66f75:	f2 41 0f 10 47 60    	movsd  0x60(%r15),%xmm0
+ 2f66f7b:	f2 0f 59 05 45 f6 09 	mulsd  -0x2f609bb(%rip),%xmm0        # 65c8 <__abi_tag+0x62cc>
+ 2f66f82:	fd 
+ 2f66f83:	ff d3                	call   *%rbx
+ 2f66f85:	f2 0f 5d 05 e3 f4 09 	minsd  -0x2f60b1d(%rip),%xmm0        # 6470 <__abi_tag+0x6174>
+ 2f66f8c:	fd 
+ 2f66f8d:	f2 48 0f 2c c0       	cvttsd2si %xmm0,%rax
+ 2f66f92:	48 89 c1             	mov    %rax,%rcx
+ 2f66f95:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f66f99:	f2 0f 5c 0d 87 f5 09 	subsd  -0x2f60a79(%rip),%xmm1        # 6528 <__abi_tag+0x622c>
+ 2f66fa0:	fd 
+ 2f66fa1:	f2 48 0f 2c d1       	cvttsd2si %xmm1,%rdx
+ 2f66fa6:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f66faa:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f66fae:	48 21 ca             	and    %rcx,%rdx
+ 2f66fb1:	48 09 c2             	or     %rax,%rdx
+ 2f66fb4:	31 c0                	xor    %eax,%eax
+ 2f66fb6:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f66fba:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f66fbe:	66 0f 2e 05 4a f4 09 	ucomisd -0x2f60bb6(%rip),%xmm0        # 6410 <__abi_tag+0x6114>
+ 2f66fc5:	fd 
+ 2f66fc6:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+ 2f66fcd:	48 0f 46 f8          	cmovbe %rax,%rdi
+ 2f66fd1:	48 83 ff 03          	cmp    $0x3,%rdi
+ 2f66fd5:	0f 83 a1 19 00 00    	jae    2f6897c <<standard::synth::Synthesizer>::set_parameters+0x25cc>
+ 2f66fdb:	48 8b b5 20 bd 01 00 	mov    0x1bd20(%rbp),%rsi
+ 2f66fe2:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f66fe6:	0f 83 f1 18 00 00    	jae    2f688dd <<standard::synth::Synthesizer>::set_parameters+0x252d>
+ 2f66fec:	48 85 f6             	test   %rsi,%rsi
+ 2f66fef:	f2 0f 10 64 24 20    	movsd  0x20(%rsp),%xmm4
+ 2f66ff5:	f2 0f 10 6c 24 30    	movsd  0x30(%rsp),%xmm5
+ 2f66ffb:	f2 0f 10 74 24 60    	movsd  0x60(%rsp),%xmm6
+ 2f67001:	f2 0f 10 7c 24 48    	movsd  0x48(%rsp),%xmm7
+ 2f67007:	f2 44 0f 10 44 24 58 	movsd  0x58(%rsp),%xmm8
+ 2f6700e:	f2 0f 10 1c 24       	movsd  (%rsp),%xmm3
+ 2f67013:	0f 84 c4 01 00 00    	je     2f671dd <<standard::synth::Synthesizer>::set_parameters+0xe2d>
+ 2f67019:	44 89 e3             	mov    %r12d,%ebx
+ 2f6701c:	f2 0f 10 84 24 80 00 	movsd  0x80(%rsp),%xmm0
+ 2f67023:	00 00 
+ 2f67025:	f2 0f 5d 05 13 f4 09 	minsd  -0x2f60bed(%rip),%xmm0        # 6440 <__abi_tag+0x6144>
+ 2f6702c:	fd 
+ 2f6702d:	f2 0f 58 05 d3 f4 09 	addsd  -0x2f60b2d(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f67034:	fd 
+ 2f67035:	f2 0f 5f c8          	maxsd  %xmm0,%xmm1
+ 2f67039:	f2 0f 10 05 27 f4 09 	movsd  -0x2f60bd9(%rip),%xmm0        # 6468 <__abi_tag+0x616c>
+ 2f67040:	fd 
+ 2f67041:	f2 0f 5d c1          	minsd  %xmm1,%xmm0
+ 2f67045:	f2 48 0f 2c d0       	cvttsd2si %xmm0,%rdx
+ 2f6704a:	f2 0f 59 1d 16 f5 09 	mulsd  -0x2f60aea(%rip),%xmm3        # 6568 <__abi_tag+0x626c>
+ 2f67051:	fd 
+ 2f67052:	48 8d 05 d5 21 0a fd 	lea    -0x2f5de2b(%rip),%rax        # 922e <anon.cdfb1ba2161b20585d6beea56850806d.0.llvm.5656612646171821561+0x9d8>
+ 2f67059:	44 0f b6 34 07       	movzbl (%rdi,%rax,1),%r14d
+ 2f6705e:	48 89 94 24 80 00 00 	mov    %rdx,0x80(%rsp)
+ 2f67065:	00 
+ 2f67066:	89 d0                	mov    %edx,%eax
+ 2f67068:	0f 57 c0             	xorps  %xmm0,%xmm0
+ 2f6706b:	f2 48 0f 2a c0       	cvtsi2sd %rax,%xmm0
+ 2f67070:	4c 69 fe e8 0d 00 00 	imul   $0xde8,%rsi,%r15
+ 2f67077:	f2 0f 51 c0          	sqrtsd %xmm0,%xmm0
+ 2f6707b:	66 45 0f 57 c9       	xorpd  %xmm9,%xmm9
+ 2f67080:	f2 44 0f c2 cb 04    	cmpneqsd %xmm3,%xmm9
+ 2f67086:	f2 0f 10 0d 7a f4 09 	movsd  -0x2f60b86(%rip),%xmm1        # 6508 <__abi_tag+0x620c>
+ 2f6708d:	fd 
+ 2f6708e:	66 41 0f 28 d1       	movapd %xmm9,%xmm2
+ 2f67093:	66 0f 55 d1          	andnpd %xmm1,%xmm2
+ 2f67097:	66 44 0f 54 c8       	andpd  %xmm0,%xmm9
+ 2f6709c:	66 44 0f 56 ca       	orpd   %xmm2,%xmm9
+ 2f670a1:	66 44 0f 29 8c 24 a0 	movapd %xmm9,0x1a0(%rsp)
+ 2f670a8:	01 00 00 
+ 2f670ab:	49 89 ed             	mov    %rbp,%r13
+ 2f670ae:	f2 0f 11 1c 24       	movsd  %xmm3,(%rsp)
+ 2f670b3:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 2f670ba:	84 00 00 00 00 00 
+ 2f670c0:	4d 8d a5 e8 0d 00 00 	lea    0xde8(%r13),%r12
+ 2f670c7:	f2 0f 11 bc 24 10 01 	movsd  %xmm7,0x110(%rsp)
+ 2f670ce:	00 00 
+ 2f670d0:	f2 0f 11 b4 24 18 01 	movsd  %xmm6,0x118(%rsp)
+ 2f670d7:	00 00 
+ 2f670d9:	f2 0f 11 ac 24 20 01 	movsd  %xmm5,0x120(%rsp)
+ 2f670e0:	00 00 
+ 2f670e2:	f2 44 0f 11 84 24 28 	movsd  %xmm8,0x128(%rsp)
+ 2f670e9:	01 00 00 
+ 2f670ec:	f2 0f 11 a4 24 30 01 	movsd  %xmm4,0x130(%rsp)
+ 2f670f3:	00 00 
+ 2f670f5:	41 88 9d 54 02 00 00 	mov    %bl,0x254(%r13)
+ 2f670fc:	0f 10 84 24 10 01 00 	movups 0x110(%rsp),%xmm0
+ 2f67103:	00 
+ 2f67104:	0f 10 8c 24 20 01 00 	movups 0x120(%rsp),%xmm1
+ 2f6710b:	00 
+ 2f6710c:	41 0f 11 85 20 0d 00 	movups %xmm0,0xd20(%r13)
+ 2f67113:	00 
+ 2f67114:	41 0f 11 8d 30 0d 00 	movups %xmm1,0xd30(%r13)
+ 2f6711b:	00 
+ 2f6711c:	48 8b 84 24 30 01 00 	mov    0x130(%rsp),%rax
+ 2f67123:	00 
+ 2f67124:	49 89 85 40 0d 00 00 	mov    %rax,0xd40(%r13)
+ 2f6712b:	f2 41 0f 10 85 10 0d 	movsd  0xd10(%r13),%xmm0
+ 2f67132:	00 00 
+ 2f67134:	f2 41 0f 10 8d 18 0d 	movsd  0xd18(%r13),%xmm1
+ 2f6713b:	00 00 
+ 2f6713d:	4c 89 ef             	mov    %r13,%rdi
+ 2f67140:	48 8d b4 24 10 01 00 	lea    0x110(%rsp),%rsi
+ 2f67147:	00 
+ 2f67148:	e8 b3 a3 00 00       	call   2f71500 <<standard::envelope::Envelope>::set_input>
+ 2f6714d:	f2 44 0f 10 44 24 58 	movsd  0x58(%rsp),%xmm8
+ 2f67154:	f2 0f 10 7c 24 48    	movsd  0x48(%rsp),%xmm7
+ 2f6715a:	f2 0f 10 74 24 60    	movsd  0x60(%rsp),%xmm6
+ 2f67160:	f2 0f 10 6c 24 30    	movsd  0x30(%rsp),%xmm5
+ 2f67166:	f2 0f 10 64 24 20    	movsd  0x20(%rsp),%xmm4
+ 2f6716c:	f2 0f 10 1c 24       	movsd  (%rsp),%xmm3
+ 2f67171:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+ 2f67178:	00 
+ 2f67179:	41 89 85 50 02 00 00 	mov    %eax,0x250(%r13)
+ 2f67180:	f2 41 0f 11 9d 30 02 	movsd  %xmm3,0x230(%r13)
+ 2f67187:	00 00 
+ 2f67189:	41 0f b6 85 54 02 00 	movzbl 0x254(%r13),%eax
+ 2f67190:	00 
+ 2f67191:	f2 41 0f 10 85 b0 0c 	movsd  0xcb0(%r13),%xmm0
+ 2f67198:	00 00 
+ 2f6719a:	48 8d 15 af 20 0a fd 	lea    -0x2f5df51(%rip),%rdx        # 9250 <anon.cdfb1ba2161b20585d6beea56850806d.0.llvm.5656612646171821561+0x9fa>
+ 2f671a1:	f2 0f 59 04 c2       	mulsd  (%rdx,%rax,8),%xmm0
+ 2f671a6:	f2 0f 5e 84 24 a0 01 	divsd  0x1a0(%rsp),%xmm0
+ 2f671ad:	00 00 
+ 2f671af:	f2 41 0f 11 85 c8 0c 	movsd  %xmm0,0xcc8(%r13)
+ 2f671b6:	00 00 
+ 2f671b8:	45 88 b5 55 02 00 00 	mov    %r14b,0x255(%r13)
+ 2f671bf:	45 88 b5 7d 02 00 00 	mov    %r14b,0x27d(%r13)
+ 2f671c6:	45 88 b5 a5 02 00 00 	mov    %r14b,0x2a5(%r13)
+ 2f671cd:	4d 89 e5             	mov    %r12,%r13
+ 2f671d0:	49 81 c7 18 f2 ff ff 	add    $0xfffffffffffff218,%r15
+ 2f671d7:	0f 85 e3 fe ff ff    	jne    2f670c0 <<standard::synth::Synthesizer>::set_parameters+0xd10>
+ 2f671dd:	80 bc 24 08 01 00 00 	cmpb   $0x0,0x108(%rsp)
+ 2f671e4:	00 
+ 2f671e5:	f2 0f 10 54 24 10    	movsd  0x10(%rsp),%xmm2
+ 2f671eb:	0f 84 26 03 00 00    	je     2f67517 <<standard::synth::Synthesizer>::set_parameters+0x1167>
+ 2f671f1:	48 8b 9c 24 c8 00 00 	mov    0xc8(%rsp),%rbx
+ 2f671f8:	00 
+ 2f671f9:	f2 0f 10 6b 70       	movsd  0x70(%rbx),%xmm5
+ 2f671fe:	f2 0f 10 63 78       	movsd  0x78(%rbx),%xmm4
+ 2f67203:	f2 0f 10 8b 80 00 00 	movsd  0x80(%rbx),%xmm1
+ 2f6720a:	00 
+ 2f6720b:	f2 0f 10 1d 05 f3 09 	movsd  -0x2f60cfb(%rip),%xmm3        # 6518 <__abi_tag+0x621c>
+ 2f67212:	fd 
+ 2f67213:	66 0f 2e 0d ed f2 09 	ucomisd -0x2f60d13(%rip),%xmm1        # 6508 <__abi_tag+0x620c>
+ 2f6721a:	fd 
+ 2f6721b:	66 0f 28 c3          	movapd %xmm3,%xmm0
+ 2f6721f:	75 02                	jne    2f67223 <<standard::synth::Synthesizer>::set_parameters+0xe73>
+ 2f67221:	7b 66                	jnp    2f67289 <<standard::synth::Synthesizer>::set_parameters+0xed9>
+ 2f67223:	f2 0f 59 0d 45 f4 09 	mulsd  -0x2f60bbb(%rip),%xmm1        # 6670 <__abi_tag+0x6374>
+ 2f6722a:	fd 
+ 2f6722b:	f2 0f 10 05 d5 f2 09 	movsd  -0x2f60d2b(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f67232:	fd 
+ 2f67233:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f67237:	73 4c                	jae    2f67285 <<standard::synth::Synthesizer>::set_parameters+0xed5>
+ 2f67239:	f2 0f 58 0d f7 f1 09 	addsd  -0x2f60e09(%rip),%xmm1        # 6438 <__abi_tag+0x613c>
+ 2f67240:	fd 
+ 2f67241:	f2 0f 5e 0d 1f f3 09 	divsd  -0x2f60ce1(%rip),%xmm1        # 6568 <__abi_tag+0x626c>
+ 2f67248:	fd 
+ 2f67249:	f2 0f 10 05 e7 f2 09 	movsd  -0x2f60d19(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f67250:	fd 
+ 2f67251:	f2 0f 11 6c 24 20    	movsd  %xmm5,0x20(%rsp)
+ 2f67257:	f2 0f 11 24 24       	movsd  %xmm4,(%rsp)
+ 2f6725c:	ff 15 66 10 05 00    	call   *0x51066(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f67262:	f2 0f 10 24 24       	movsd  (%rsp),%xmm4
+ 2f67267:	f2 0f 10 6c 24 20    	movsd  0x20(%rsp),%xmm5
+ 2f6726d:	f2 0f 10 1d a3 f2 09 	movsd  -0x2f60d5d(%rip),%xmm3        # 6518 <__abi_tag+0x621c>
+ 2f67274:	fd 
+ 2f67275:	f2 0f 10 54 24 10    	movsd  0x10(%rsp),%xmm2
+ 2f6727b:	f2 0f 5d 05 95 f2 09 	minsd  -0x2f60d6b(%rip),%xmm0        # 6518 <__abi_tag+0x621c>
+ 2f67282:	fd 
+ 2f67283:	eb 04                	jmp    2f67289 <<standard::synth::Synthesizer>::set_parameters+0xed9>
+ 2f67285:	66 0f 28 c1          	movapd %xmm1,%xmm0
+ 2f67289:	f2 0f 11 04 24       	movsd  %xmm0,(%rsp)
+ 2f6728e:	66 0f 2e 25 72 f2 09 	ucomisd -0x2f60d8e(%rip),%xmm4        # 6508 <__abi_tag+0x620c>
+ 2f67295:	fd 
+ 2f67296:	66 0f 28 cb          	movapd %xmm3,%xmm1
+ 2f6729a:	75 02                	jne    2f6729e <<standard::synth::Synthesizer>::set_parameters+0xeee>
+ 2f6729c:	7b 64                	jnp    2f67302 <<standard::synth::Synthesizer>::set_parameters+0xf52>
+ 2f6729e:	f2 0f 59 25 ca f3 09 	mulsd  -0x2f60c36(%rip),%xmm4        # 6670 <__abi_tag+0x6374>
+ 2f672a5:	fd 
+ 2f672a6:	f2 0f 10 05 5a f2 09 	movsd  -0x2f60da6(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f672ad:	fd 
+ 2f672ae:	66 0f 2e c4          	ucomisd %xmm4,%xmm0
+ 2f672b2:	73 4a                	jae    2f672fe <<standard::synth::Synthesizer>::set_parameters+0xf4e>
+ 2f672b4:	f2 0f 58 25 7c f1 09 	addsd  -0x2f60e84(%rip),%xmm4        # 6438 <__abi_tag+0x613c>
+ 2f672bb:	fd 
+ 2f672bc:	f2 0f 5e 25 a4 f2 09 	divsd  -0x2f60d5c(%rip),%xmm4        # 6568 <__abi_tag+0x626c>
+ 2f672c3:	fd 
+ 2f672c4:	f2 0f 10 05 6c f2 09 	movsd  -0x2f60d94(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f672cb:	fd 
+ 2f672cc:	66 0f 28 cc          	movapd %xmm4,%xmm1
+ 2f672d0:	f2 0f 11 6c 24 20    	movsd  %xmm5,0x20(%rsp)
+ 2f672d6:	ff 15 ec 0f 05 00    	call   *0x50fec(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f672dc:	f2 0f 10 6c 24 20    	movsd  0x20(%rsp),%xmm5
+ 2f672e2:	f2 0f 10 1d 2e f2 09 	movsd  -0x2f60dd2(%rip),%xmm3        # 6518 <__abi_tag+0x621c>
+ 2f672e9:	fd 
+ 2f672ea:	f2 0f 10 54 24 10    	movsd  0x10(%rsp),%xmm2
+ 2f672f0:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f672f4:	f2 0f 5d 0d 1c f2 09 	minsd  -0x2f60de4(%rip),%xmm1        # 6518 <__abi_tag+0x621c>
+ 2f672fb:	fd 
+ 2f672fc:	eb 04                	jmp    2f67302 <<standard::synth::Synthesizer>::set_parameters+0xf52>
+ 2f672fe:	66 0f 28 cc          	movapd %xmm4,%xmm1
+ 2f67302:	66 0f 2e 2d fe f1 09 	ucomisd -0x2f60e02(%rip),%xmm5        # 6508 <__abi_tag+0x620c>
+ 2f67309:	fd 
+ 2f6730a:	66 0f 28 e3          	movapd %xmm3,%xmm4
+ 2f6730e:	f2 0f 11 4c 24 20    	movsd  %xmm1,0x20(%rsp)
+ 2f67314:	75 02                	jne    2f67318 <<standard::synth::Synthesizer>::set_parameters+0xf68>
+ 2f67316:	7b 5e                	jnp    2f67376 <<standard::synth::Synthesizer>::set_parameters+0xfc6>
+ 2f67318:	f2 0f 59 2d 50 f3 09 	mulsd  -0x2f60cb0(%rip),%xmm5        # 6670 <__abi_tag+0x6374>
+ 2f6731f:	fd 
+ 2f67320:	f2 0f 10 05 e0 f1 09 	movsd  -0x2f60e20(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f67327:	fd 
+ 2f67328:	66 0f 2e c5          	ucomisd %xmm5,%xmm0
+ 2f6732c:	73 44                	jae    2f67372 <<standard::synth::Synthesizer>::set_parameters+0xfc2>
+ 2f6732e:	f2 0f 58 2d 02 f1 09 	addsd  -0x2f60efe(%rip),%xmm5        # 6438 <__abi_tag+0x613c>
+ 2f67335:	fd 
+ 2f67336:	f2 0f 5e 2d 2a f2 09 	divsd  -0x2f60dd6(%rip),%xmm5        # 6568 <__abi_tag+0x626c>
+ 2f6733d:	fd 
+ 2f6733e:	f2 0f 10 05 f2 f1 09 	movsd  -0x2f60e0e(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f67345:	fd 
+ 2f67346:	66 0f 28 cd          	movapd %xmm5,%xmm1
+ 2f6734a:	ff 15 78 0f 05 00    	call   *0x50f78(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f67350:	f2 0f 10 4c 24 20    	movsd  0x20(%rsp),%xmm1
+ 2f67356:	f2 0f 10 1d ba f1 09 	movsd  -0x2f60e46(%rip),%xmm3        # 6518 <__abi_tag+0x621c>
+ 2f6735d:	fd 
+ 2f6735e:	f2 0f 10 54 24 10    	movsd  0x10(%rsp),%xmm2
+ 2f67364:	66 0f 28 e0          	movapd %xmm0,%xmm4
+ 2f67368:	f2 0f 5d 25 a8 f1 09 	minsd  -0x2f60e58(%rip),%xmm4        # 6518 <__abi_tag+0x621c>
+ 2f6736f:	fd 
+ 2f67370:	eb 04                	jmp    2f67376 <<standard::synth::Synthesizer>::set_parameters+0xfc6>
+ 2f67372:	66 0f 28 e5          	movapd %xmm5,%xmm4
+ 2f67376:	f2 0f 10 ab 88 00 00 	movsd  0x88(%rbx),%xmm5
+ 2f6737d:	00 
+ 2f6737e:	66 0f 28 84 24 90 01 	movapd 0x190(%rsp),%xmm0
+ 2f67385:	00 00 
+ 2f67387:	66 0f 2e 05 79 f1 09 	ucomisd -0x2f60e87(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6738e:	fd 
+ 2f6738f:	75 02                	jne    2f67393 <<standard::synth::Synthesizer>::set_parameters+0xfe3>
+ 2f67391:	7b 6c                	jnp    2f673ff <<standard::synth::Synthesizer>::set_parameters+0x104f>
+ 2f67393:	66 0f 28 d8          	movapd %xmm0,%xmm3
+ 2f67397:	f2 0f 59 1d d1 f2 09 	mulsd  -0x2f60d2f(%rip),%xmm3        # 6670 <__abi_tag+0x6374>
+ 2f6739e:	fd 
+ 2f6739f:	f2 0f 10 05 61 f1 09 	movsd  -0x2f60e9f(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f673a6:	fd 
+ 2f673a7:	66 0f 2e c3          	ucomisd %xmm3,%xmm0
+ 2f673ab:	73 52                	jae    2f673ff <<standard::synth::Synthesizer>::set_parameters+0x104f>
+ 2f673ad:	f2 0f 58 1d 83 f0 09 	addsd  -0x2f60f7d(%rip),%xmm3        # 6438 <__abi_tag+0x613c>
+ 2f673b4:	fd 
+ 2f673b5:	f2 0f 5e 1d ab f1 09 	divsd  -0x2f60e55(%rip),%xmm3        # 6568 <__abi_tag+0x626c>
+ 2f673bc:	fd 
+ 2f673bd:	f2 0f 10 05 73 f1 09 	movsd  -0x2f60e8d(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f673c4:	fd 
+ 2f673c5:	66 0f 28 cb          	movapd %xmm3,%xmm1
+ 2f673c9:	f2 0f 11 64 24 30    	movsd  %xmm4,0x30(%rsp)
+ 2f673cf:	f2 0f 11 6c 24 60    	movsd  %xmm5,0x60(%rsp)
+ 2f673d5:	ff 15 ed 0e 05 00    	call   *0x50eed(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f673db:	f2 0f 10 6c 24 60    	movsd  0x60(%rsp),%xmm5
+ 2f673e1:	f2 0f 10 64 24 30    	movsd  0x30(%rsp),%xmm4
+ 2f673e7:	f2 0f 10 4c 24 20    	movsd  0x20(%rsp),%xmm1
+ 2f673ed:	f2 0f 10 54 24 10    	movsd  0x10(%rsp),%xmm2
+ 2f673f3:	66 0f 28 d8          	movapd %xmm0,%xmm3
+ 2f673f7:	f2 0f 5d 1d 19 f1 09 	minsd  -0x2f60ee7(%rip),%xmm3        # 6518 <__abi_tag+0x621c>
+ 2f673fe:	fd 
+ 2f673ff:	48 8b b5 20 bd 01 00 	mov    0x1bd20(%rbp),%rsi
+ 2f67406:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f6740a:	0f 83 e1 14 00 00    	jae    2f688f1 <<standard::synth::Synthesizer>::set_parameters+0x2541>
+ 2f67410:	48 85 f6             	test   %rsi,%rsi
+ 2f67413:	f2 0f 10 04 24       	movsd  (%rsp),%xmm0
+ 2f67418:	0f 84 f9 00 00 00    	je     2f67517 <<standard::synth::Synthesizer>::set_parameters+0x1167>
+ 2f6741e:	f2 0f 59 15 52 f2 09 	mulsd  -0x2f60dae(%rip),%xmm2        # 6678 <__abi_tag+0x637c>
+ 2f67425:	fd 
+ 2f67426:	f2 0f 58 15 2a f0 09 	addsd  -0x2f60fd6(%rip),%xmm2        # 6458 <__abi_tag+0x615c>
+ 2f6742d:	fd 
+ 2f6742e:	48 69 de e8 0d 00 00 	imul   $0xde8,%rsi,%rbx
+ 2f67435:	4c 8d b5 c0 0d 00 00 	lea    0xdc0(%rbp),%r14
+ 2f6743c:	4c 8d bd a8 01 00 00 	lea    0x1a8(%rbp),%r15
+ 2f67443:	45 31 ed             	xor    %r13d,%r13d
+ 2f67446:	4c 8d a4 24 10 01 00 	lea    0x110(%rsp),%r12
+ 2f6744d:	00 
+ 2f6744e:	f2 0f 11 54 24 10    	movsd  %xmm2,0x10(%rsp)
+ 2f67454:	f2 0f 11 5c 24 48    	movsd  %xmm3,0x48(%rsp)
+ 2f6745a:	f2 0f 11 64 24 30    	movsd  %xmm4,0x30(%rsp)
+ 2f67460:	f2 0f 11 6c 24 60    	movsd  %xmm5,0x60(%rsp)
+ 2f67466:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+ 2f6746d:	00 00 00 
+ 2f67470:	f2 0f 11 a4 24 10 01 	movsd  %xmm4,0x110(%rsp)
+ 2f67477:	00 00 
+ 2f67479:	f2 0f 11 8c 24 18 01 	movsd  %xmm1,0x118(%rsp)
+ 2f67480:	00 00 
+ 2f67482:	f2 0f 11 84 24 20 01 	movsd  %xmm0,0x120(%rsp)
+ 2f67489:	00 00 
+ 2f6748b:	f2 0f 11 ac 24 28 01 	movsd  %xmm5,0x128(%rsp)
+ 2f67492:	00 00 
+ 2f67494:	f2 0f 11 9c 24 30 01 	movsd  %xmm3,0x130(%rsp)
+ 2f6749b:	00 00 
+ 2f6749d:	f2 43 0f 11 5c 2e f8 	movsd  %xmm3,-0x8(%r14,%r13,1)
+ 2f674a4:	0f 10 84 24 20 01 00 	movups 0x120(%rsp),%xmm0
+ 2f674ab:	00 
+ 2f674ac:	43 0f 11 44 2e e8    	movups %xmm0,-0x18(%r14,%r13,1)
+ 2f674b2:	0f 10 84 24 10 01 00 	movups 0x110(%rsp),%xmm0
+ 2f674b9:	00 
+ 2f674ba:	43 0f 11 44 2e d8    	movups %xmm0,-0x28(%r14,%r13,1)
+ 2f674c0:	4b 8d 3c 2f          	lea    (%r15,%r13,1),%rdi
+ 2f674c4:	f2 43 0f 10 84 2e 50 	movsd  -0xb0(%r14,%r13,1),%xmm0
+ 2f674cb:	ff ff ff 
+ 2f674ce:	4c 89 e6             	mov    %r12,%rsi
+ 2f674d1:	f2 0f 10 0d 2f f0 09 	movsd  -0x2f60fd1(%rip),%xmm1        # 6508 <__abi_tag+0x620c>
+ 2f674d8:	fd 
+ 2f674d9:	e8 22 a0 00 00       	call   2f71500 <<standard::envelope::Envelope>::set_input>
+ 2f674de:	f2 0f 10 04 24       	movsd  (%rsp),%xmm0
+ 2f674e3:	f2 0f 10 6c 24 60    	movsd  0x60(%rsp),%xmm5
+ 2f674e9:	f2 0f 10 64 24 30    	movsd  0x30(%rsp),%xmm4
+ 2f674ef:	f2 0f 10 4c 24 20    	movsd  0x20(%rsp),%xmm1
+ 2f674f5:	f2 0f 10 5c 24 48    	movsd  0x48(%rsp),%xmm3
+ 2f674fb:	f2 0f 10 54 24 10    	movsd  0x10(%rsp),%xmm2
+ 2f67501:	f2 43 0f 11 14 2e    	movsd  %xmm2,(%r14,%r13,1)
+ 2f67507:	49 81 c5 e8 0d 00 00 	add    $0xde8,%r13
+ 2f6750e:	4c 39 eb             	cmp    %r13,%rbx
+ 2f67511:	0f 85 59 ff ff ff    	jne    2f67470 <<standard::synth::Synthesizer>::set_parameters+0x10c0>
+ 2f67517:	66 0f 28 84 24 f0 00 	movapd 0xf0(%rsp),%xmm0
+ 2f6751e:	00 00 
+ 2f67520:	66 0f 15 c0          	unpckhpd %xmm0,%xmm0
+ 2f67524:	66 0f 2e 85 e0 bd 01 	ucomisd 0x1bde0(%rbp),%xmm0
+ 2f6752b:	00 
+ 2f6752c:	66 0f 29 44 24 10    	movapd %xmm0,0x10(%rsp)
+ 2f67532:	75 02                	jne    2f67536 <<standard::synth::Synthesizer>::set_parameters+0x1186>
+ 2f67534:	7b 43                	jnp    2f67579 <<standard::synth::Synthesizer>::set_parameters+0x11c9>
+ 2f67536:	f2 0f 10 0d 92 f0 09 	movsd  -0x2f60f6e(%rip),%xmm1        # 65d0 <__abi_tag+0x62d4>
+ 2f6753d:	fd 
+ 2f6753e:	f2 0f 59 c8          	mulsd  %xmm0,%xmm1
+ 2f67542:	f2 0f 58 0d 2e ef 09 	addsd  -0x2f610d2(%rip),%xmm1        # 6478 <__abi_tag+0x617c>
+ 2f67549:	fd 
+ 2f6754a:	f2 0f 5e 0d 16 f0 09 	divsd  -0x2f60fea(%rip),%xmm1        # 6568 <__abi_tag+0x626c>
+ 2f67551:	fd 
+ 2f67552:	48 8d bc 24 b8 01 00 	lea    0x1b8(%rsp),%rdi
+ 2f67559:	00 
+ 2f6755a:	be 01 00 00 00       	mov    $0x1,%esi
+ 2f6755f:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f67563:	e8 d8 62 00 00       	call   2f6d840 <standard::oscillator::panning_gains>
+ 2f67568:	66 0f 10 84 24 b8 01 	movupd 0x1b8(%rsp),%xmm0
+ 2f6756f:	00 00 
+ 2f67571:	66 0f 11 85 c0 be 01 	movupd %xmm0,0x1bec0(%rbp)
+ 2f67578:	00 
+ 2f67579:	f2 0f 10 44 24 38    	movsd  0x38(%rsp),%xmm0
+ 2f6757f:	66 0f 2e 44 24 40    	ucomisd 0x40(%rsp),%xmm0
+ 2f67585:	0f 28 84 24 a0 00 00 	movaps 0xa0(%rsp),%xmm0
+ 2f6758c:	00 
+ 2f6758d:	0f 12 c0             	movhlps %xmm0,%xmm0
+ 2f67590:	0f 29 44 24 20       	movaps %xmm0,0x20(%rsp)
+ 2f67595:	66 44 0f 28 8c 24 d0 	movapd 0xd0(%rsp),%xmm9
+ 2f6759c:	00 00 00 
+ 2f6759f:	66 41 0f 28 c1       	movapd %xmm9,%xmm0
+ 2f675a4:	66 41 0f 15 c1       	unpckhpd %xmm9,%xmm0
+ 2f675a9:	66 0f 29 04 24       	movapd %xmm0,(%rsp)
+ 2f675ae:	4c 8b b4 24 c8 00 00 	mov    0xc8(%rsp),%r14
+ 2f675b5:	00 
+ 2f675b6:	4c 8d ad 38 bd 01 00 	lea    0x1bd38(%rbp),%r13
+ 2f675bd:	76 1a                	jbe    2f675d9 <<standard::synth::Synthesizer>::set_parameters+0x1229>
+ 2f675bf:	f2 41 0f 10 0e       	movsd  (%r14),%xmm1
+ 2f675c4:	66 44 0f 28 84 24 90 	movapd 0x90(%rsp),%xmm8
+ 2f675cb:	00 00 00 
+ 2f675ce:	66 0f 28 94 24 80 01 	movapd 0x180(%rsp),%xmm2
+ 2f675d5:	00 00 
+ 2f675d7:	eb 32                	jmp    2f6760b <<standard::synth::Synthesizer>::set_parameters+0x125b>
+ 2f675d9:	66 0f 28 94 24 80 01 	movapd 0x180(%rsp),%xmm2
+ 2f675e0:	00 00 
+ 2f675e2:	66 0f 2e 95 e8 bd 01 	ucomisd 0x1bde8(%rbp),%xmm2
+ 2f675e9:	00 
+ 2f675ea:	f2 41 0f 10 0e       	movsd  (%r14),%xmm1
+ 2f675ef:	66 44 0f 28 84 24 90 	movapd 0x90(%rsp),%xmm8
+ 2f675f6:	00 00 00 
+ 2f675f9:	75 10                	jne    2f6760b <<standard::synth::Synthesizer>::set_parameters+0x125b>
+ 2f675fb:	7a 0e                	jp     2f6760b <<standard::synth::Synthesizer>::set_parameters+0x125b>
+ 2f675fd:	66 41 0f 2e 4d 00    	ucomisd 0x0(%r13),%xmm1
+ 2f67603:	75 06                	jne    2f6760b <<standard::synth::Synthesizer>::set_parameters+0x125b>
+ 2f67605:	0f 8b b0 01 00 00    	jnp    2f677bb <<standard::synth::Synthesizer>::set_parameters+0x140b>
+ 2f6760b:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f6760f:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f67613:	0f 82 00 13 00 00    	jb     2f68919 <<standard::synth::Synthesizer>::set_parameters+0x2569>
+ 2f67619:	f2 0f 10 05 e7 ee 09 	movsd  -0x2f61119(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f67620:	fd 
+ 2f67621:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f67625:	0f 82 ee 12 00 00    	jb     2f68919 <<standard::synth::Synthesizer>::set_parameters+0x2569>
+ 2f6762b:	f2 0f 59 0d 15 ef 09 	mulsd  -0x2f610eb(%rip),%xmm1        # 6548 <__abi_tag+0x624c>
+ 2f67632:	fd 
+ 2f67633:	f2 48 0f 2c c1       	cvttsd2si %xmm1,%rax
+ 2f67638:	48 89 c1             	mov    %rax,%rcx
+ 2f6763b:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f6763f:	66 0f 28 c1          	movapd %xmm1,%xmm0
+ 2f67643:	f2 0f 5c 05 dd ee 09 	subsd  -0x2f61123(%rip),%xmm0        # 6528 <__abi_tag+0x622c>
+ 2f6764a:	fd 
+ 2f6764b:	f2 48 0f 2c d0       	cvttsd2si %xmm0,%rdx
+ 2f67650:	48 21 ca             	and    %rcx,%rdx
+ 2f67653:	48 09 c2             	or     %rax,%rdx
+ 2f67656:	31 c0                	xor    %eax,%eax
+ 2f67658:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f6765c:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f67660:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f67664:	66 0f 2e 0d a4 ed 09 	ucomisd -0x2f6125c(%rip),%xmm1        # 6410 <__abi_tag+0x6114>
+ 2f6766b:	fd 
+ 2f6766c:	48 c7 c1 ff ff ff ff 	mov    $0xffffffffffffffff,%rcx
+ 2f67673:	48 0f 46 c8          	cmovbe %rax,%rcx
+ 2f67677:	48 83 f9 04          	cmp    $0x4,%rcx
+ 2f6767b:	b8 04 00 00 00       	mov    $0x4,%eax
+ 2f67680:	48 0f 42 c1          	cmovb  %rcx,%rax
+ 2f67684:	48 8d 0d 18 71 82 ff 	lea    -0x7d8ee8(%rip),%rcx        # 278e7a3 <anon.cdfb1ba2161b20585d6beea56850806d.5.llvm.5656612646171821561>
+ 2f6768b:	44 0f b6 3c 08       	movzbl (%rax,%rcx,1),%r15d
+ 2f67690:	66 0f 2e d0          	ucomisd %xmm0,%xmm2
+ 2f67694:	75 02                	jne    2f67698 <<standard::synth::Synthesizer>::set_parameters+0x12e8>
+ 2f67696:	7b 3e                	jnp    2f676d6 <<standard::synth::Synthesizer>::set_parameters+0x1326>
+ 2f67698:	f2 0f 10 0d 10 f0 09 	movsd  -0x2f60ff0(%rip),%xmm1        # 66b0 <__abi_tag+0x63b4>
+ 2f6769f:	fd 
+ 2f676a0:	f2 0f 59 ca          	mulsd  %xmm2,%xmm1
+ 2f676a4:	f2 0f 58 0d ac ef 09 	addsd  -0x2f61054(%rip),%xmm1        # 6658 <__abi_tag+0x635c>
+ 2f676ab:	fd 
+ 2f676ac:	f2 0f 5e 0d f4 ef 09 	divsd  -0x2f6100c(%rip),%xmm1        # 66a8 <__abi_tag+0x63ac>
+ 2f676b3:	fd 
+ 2f676b4:	f2 0f 10 05 7c ee 09 	movsd  -0x2f61184(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f676bb:	fd 
+ 2f676bc:	ff 15 06 0c 05 00    	call   *0x50c06(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f676c2:	66 44 0f 28 8c 24 d0 	movapd 0xd0(%rsp),%xmm9
+ 2f676c9:	00 00 00 
+ 2f676cc:	66 44 0f 28 84 24 90 	movapd 0x90(%rsp),%xmm8
+ 2f676d3:	00 00 00 
+ 2f676d6:	48 8b b5 20 bd 01 00 	mov    0x1bd20(%rbp),%rsi
+ 2f676dd:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f676e1:	0f 83 a8 11 00 00    	jae    2f6888f <<standard::synth::Synthesizer>::set_parameters+0x24df>
+ 2f676e7:	48 85 f6             	test   %rsi,%rsi
+ 2f676ea:	0f 84 bd 00 00 00    	je     2f677ad <<standard::synth::Synthesizer>::set_parameters+0x13fd>
+ 2f676f0:	41 0f b6 cf          	movzbl %r15b,%ecx
+ 2f676f4:	48 69 c6 e8 0d 00 00 	imul   $0xde8,%rsi,%rax
+ 2f676fb:	48 8d 15 4e 1b 0a fd 	lea    -0x2f5e4b2(%rip),%rdx        # 9250 <anon.cdfb1ba2161b20585d6beea56850806d.0.llvm.5656612646171821561+0x9fa>
+ 2f67702:	f2 0f 10 0c ca       	movsd  (%rdx,%rcx,8),%xmm1
+ 2f67707:	f2 0f 59 c8          	mulsd  %xmm0,%xmm1
+ 2f6770b:	31 c9                	xor    %ecx,%ecx
+ 2f6770d:	48 ba 00 00 00 00 00 	movabs $0x3ff0000000000000,%rdx
+ 2f67714:	00 f0 3f 
+ 2f67717:	f2 0f 10 15 69 ed 09 	movsd  -0x2f61297(%rip),%xmm2        # 6488 <__abi_tag+0x618c>
+ 2f6771e:	fd 
+ 2f6771f:	66 0f 57 db          	xorpd  %xmm3,%xmm3
+ 2f67723:	f2 0f 10 25 dd ed 09 	movsd  -0x2f61223(%rip),%xmm4        # 6508 <__abi_tag+0x620c>
+ 2f6772a:	fd 
+ 2f6772b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ 2f67730:	f2 0f 11 84 0d b0 0c 	movsd  %xmm0,0xcb0(%rbp,%rcx,1)
+ 2f67737:	00 00 
+ 2f67739:	48 89 94 0d f0 0c 00 	mov    %rdx,0xcf0(%rbp,%rcx,1)
+ 2f67740:	00 
+ 2f67741:	f2 0f 10 ac 0d 38 02 	movsd  0x238(%rbp,%rcx,1),%xmm5
+ 2f67748:	00 00 
+ 2f6774a:	44 88 bc 0d 54 02 00 	mov    %r15b,0x254(%rbp,%rcx,1)
+ 2f67751:	00 
+ 2f67752:	f2 0f 5d ea          	minsd  %xmm2,%xmm5
+ 2f67756:	f2 0f 11 ac 0d 38 02 	movsd  %xmm5,0x238(%rbp,%rcx,1)
+ 2f6775d:	00 00 
+ 2f6775f:	8b b4 0d 50 02 00 00 	mov    0x250(%rbp,%rcx,1),%esi
+ 2f67766:	0f 57 ed             	xorps  %xmm5,%xmm5
+ 2f67769:	f2 48 0f 2a ee       	cvtsi2sd %rsi,%xmm5
+ 2f6776e:	f2 0f 51 ed          	sqrtsd %xmm5,%xmm5
+ 2f67772:	f2 0f 10 b4 0d 30 02 	movsd  0x230(%rbp,%rcx,1),%xmm6
+ 2f67779:	00 00 
+ 2f6777b:	f2 0f c2 f3 04       	cmpneqsd %xmm3,%xmm6
+ 2f67780:	66 0f 28 fe          	movapd %xmm6,%xmm7
+ 2f67784:	66 0f 55 fc          	andnpd %xmm4,%xmm7
+ 2f67788:	66 0f 54 f5          	andpd  %xmm5,%xmm6
+ 2f6778c:	66 0f 56 f7          	orpd   %xmm7,%xmm6
+ 2f67790:	66 0f 28 e9          	movapd %xmm1,%xmm5
+ 2f67794:	f2 0f 5e ee          	divsd  %xmm6,%xmm5
+ 2f67798:	f2 0f 11 ac 0d c8 0c 	movsd  %xmm5,0xcc8(%rbp,%rcx,1)
+ 2f6779f:	00 00 
+ 2f677a1:	48 81 c1 e8 0d 00 00 	add    $0xde8,%rcx
+ 2f677a8:	48 39 c8             	cmp    %rcx,%rax
+ 2f677ab:	75 83                	jne    2f67730 <<standard::synth::Synthesizer>::set_parameters+0x1380>
+ 2f677ad:	f2 0f 10 44 24 38    	movsd  0x38(%rsp),%xmm0
+ 2f677b3:	66 0f 2e 44 24 40    	ucomisd 0x40(%rsp),%xmm0
+ 2f677b9:	77 37                	ja     2f677f2 <<standard::synth::Synthesizer>::set_parameters+0x1442>
+ 2f677bb:	66 0f 28 04 24       	movapd (%rsp),%xmm0
+ 2f677c0:	66 0f 2e 85 00 be 01 	ucomisd 0x1be00(%rbp),%xmm0
+ 2f677c7:	00 
+ 2f677c8:	75 28                	jne    2f677f2 <<standard::synth::Synthesizer>::set_parameters+0x1442>
+ 2f677ca:	7a 26                	jp     2f677f2 <<standard::synth::Synthesizer>::set_parameters+0x1442>
+ 2f677cc:	66 0f 28 84 24 e0 00 	movapd 0xe0(%rsp),%xmm0
+ 2f677d3:	00 00 
+ 2f677d5:	66 0f 2e 85 f0 bd 01 	ucomisd 0x1bdf0(%rbp),%xmm0
+ 2f677dc:	00 
+ 2f677dd:	75 13                	jne    2f677f2 <<standard::synth::Synthesizer>::set_parameters+0x1442>
+ 2f677df:	7a 11                	jp     2f677f2 <<standard::synth::Synthesizer>::set_parameters+0x1442>
+ 2f677e1:	66 44 0f 2e 8d f8 bd 	ucomisd 0x1bdf8(%rbp),%xmm9
+ 2f677e8:	01 00 
+ 2f677ea:	75 06                	jne    2f677f2 <<standard::synth::Synthesizer>::set_parameters+0x1442>
+ 2f677ec:	0f 8b fe 01 00 00    	jnp    2f679f0 <<standard::synth::Synthesizer>::set_parameters+0x1640>
+ 2f677f2:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f677f6:	66 0f 28 8c 24 e0 00 	movapd 0xe0(%rsp),%xmm1
+ 2f677fd:	00 00 
+ 2f677ff:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f67803:	0f 82 10 11 00 00    	jb     2f68919 <<standard::synth::Synthesizer>::set_parameters+0x2569>
+ 2f67809:	f2 0f 10 05 f7 ec 09 	movsd  -0x2f61309(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f67810:	fd 
+ 2f67811:	66 0f 2e 84 24 e0 00 	ucomisd 0xe0(%rsp),%xmm0
+ 2f67818:	00 00 
+ 2f6781a:	0f 82 f9 10 00 00    	jb     2f68919 <<standard::synth::Synthesizer>::set_parameters+0x2569>
+ 2f67820:	66 0f 28 8c 24 e0 00 	movapd 0xe0(%rsp),%xmm1
+ 2f67827:	00 00 
+ 2f67829:	f2 0f 59 0d 17 ed 09 	mulsd  -0x2f612e9(%rip),%xmm1        # 6548 <__abi_tag+0x624c>
+ 2f67830:	fd 
+ 2f67831:	f2 48 0f 2c c1       	cvttsd2si %xmm1,%rax
+ 2f67836:	48 89 c1             	mov    %rax,%rcx
+ 2f67839:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f6783d:	66 0f 28 c1          	movapd %xmm1,%xmm0
+ 2f67841:	f2 0f 5c 05 df ec 09 	subsd  -0x2f61321(%rip),%xmm0        # 6528 <__abi_tag+0x622c>
+ 2f67848:	fd 
+ 2f67849:	f2 48 0f 2c d0       	cvttsd2si %xmm0,%rdx
+ 2f6784e:	48 21 ca             	and    %rcx,%rdx
+ 2f67851:	48 09 c2             	or     %rax,%rdx
+ 2f67854:	31 c0                	xor    %eax,%eax
+ 2f67856:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f6785a:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f6785e:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f67862:	66 0f 2e 0d a6 eb 09 	ucomisd -0x2f6145a(%rip),%xmm1        # 6410 <__abi_tag+0x6114>
+ 2f67869:	fd 
+ 2f6786a:	48 c7 c1 ff ff ff ff 	mov    $0xffffffffffffffff,%rcx
+ 2f67871:	48 0f 46 c8          	cmovbe %rax,%rcx
+ 2f67875:	48 83 f9 04          	cmp    $0x4,%rcx
+ 2f67879:	b8 04 00 00 00       	mov    $0x4,%eax
+ 2f6787e:	48 0f 42 c1          	cmovb  %rcx,%rax
+ 2f67882:	48 8d 0d 1a 6f 82 ff 	lea    -0x7d90e6(%rip),%rcx        # 278e7a3 <anon.cdfb1ba2161b20585d6beea56850806d.5.llvm.5656612646171821561>
+ 2f67889:	44 0f b6 3c 08       	movzbl (%rax,%rcx,1),%r15d
+ 2f6788e:	66 44 0f 59 0d d9 ef 	mulpd  -0x2f61027(%rip),%xmm9        # 6870 <__abi_tag+0x6574>
+ 2f67895:	09 fd 
+ 2f67897:	66 44 0f 58 0d 10 f0 	addpd  -0x2f60ff0(%rip),%xmm9        # 68b0 <__abi_tag+0x65b4>
+ 2f6789e:	09 fd 
+ 2f678a0:	66 44 0f 5e 0d a7 ee 	divpd  -0x2f61159(%rip),%xmm9        # 6750 <__abi_tag+0x6454>
+ 2f678a7:	09 fd 
+ 2f678a9:	66 44 0f 29 8c 24 d0 	movapd %xmm9,0xd0(%rsp)
+ 2f678b0:	00 00 00 
+ 2f678b3:	66 41 0f 28 c1       	movapd %xmm9,%xmm0
+ 2f678b8:	ff 15 02 09 05 00    	call   *0x50902(%rip)        # 2fb81c0 <exp2@GLIBC_2.29>
+ 2f678be:	66 0f 57 ff          	xorpd  %xmm7,%xmm7
+ 2f678c2:	66 44 0f 28 c0       	movapd %xmm0,%xmm8
+ 2f678c7:	66 0f 28 04 24       	movapd (%rsp),%xmm0
+ 2f678cc:	66 0f 2e c7          	ucomisd %xmm7,%xmm0
+ 2f678d0:	75 02                	jne    2f678d4 <<standard::synth::Synthesizer>::set_parameters+0x1524>
+ 2f678d2:	7b 2b                	jnp    2f678ff <<standard::synth::Synthesizer>::set_parameters+0x154f>
+ 2f678d4:	66 0f 28 8c 24 d0 00 	movapd 0xd0(%rsp),%xmm1
+ 2f678db:	00 00 
+ 2f678dd:	66 0f 15 c9          	unpckhpd %xmm1,%xmm1
+ 2f678e1:	f2 0f 10 05 4f ec 09 	movsd  -0x2f613b1(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f678e8:	fd 
+ 2f678e9:	f2 44 0f 11 04 24    	movsd  %xmm8,(%rsp)
+ 2f678ef:	ff 15 d3 09 05 00    	call   *0x509d3(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f678f5:	f2 44 0f 10 04 24    	movsd  (%rsp),%xmm8
+ 2f678fb:	66 0f 28 f8          	movapd %xmm0,%xmm7
+ 2f678ff:	48 8b b5 20 bd 01 00 	mov    0x1bd20(%rbp),%rsi
+ 2f67906:	48 83 fe 20          	cmp    $0x20,%rsi
+ 2f6790a:	0f 87 7f 0f 00 00    	ja     2f6888f <<standard::synth::Synthesizer>::set_parameters+0x24df>
+ 2f67910:	48 85 f6             	test   %rsi,%rsi
+ 2f67913:	0f 84 bf 00 00 00    	je     2f679d8 <<standard::synth::Synthesizer>::set_parameters+0x1628>
+ 2f67919:	41 0f b6 cf          	movzbl %r15b,%ecx
+ 2f6791d:	48 69 c6 e8 0d 00 00 	imul   $0xde8,%rsi,%rax
+ 2f67924:	48 8d 15 25 19 0a fd 	lea    -0x2f5e6db(%rip),%rdx        # 9250 <anon.cdfb1ba2161b20585d6beea56850806d.0.llvm.5656612646171821561+0x9fa>
+ 2f6792b:	f2 0f 10 04 ca       	movsd  (%rdx,%rcx,8),%xmm0
+ 2f67930:	f2 0f 59 c7          	mulsd  %xmm7,%xmm0
+ 2f67934:	31 c9                	xor    %ecx,%ecx
+ 2f67936:	f2 0f 10 0d 4a eb 09 	movsd  -0x2f614b6(%rip),%xmm1        # 6488 <__abi_tag+0x618c>
+ 2f6793d:	fd 
+ 2f6793e:	66 0f 57 d2          	xorpd  %xmm2,%xmm2
+ 2f67942:	f2 0f 10 1d be eb 09 	movsd  -0x2f61442(%rip),%xmm3        # 6508 <__abi_tag+0x620c>
+ 2f67949:	fd 
+ 2f6794a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+ 2f67950:	f2 0f 11 bc 0d b8 0c 	movsd  %xmm7,0xcb8(%rbp,%rcx,1)
+ 2f67957:	00 00 
+ 2f67959:	f2 44 0f 11 84 0d f8 	movsd  %xmm8,0xcf8(%rbp,%rcx,1)
+ 2f67960:	0c 00 00 
+ 2f67963:	44 88 bc 0d 7c 02 00 	mov    %r15b,0x27c(%rbp,%rcx,1)
+ 2f6796a:	00 
+ 2f6796b:	f2 0f 10 a4 0d 38 02 	movsd  0x238(%rbp,%rcx,1),%xmm4
+ 2f67972:	00 00 
+ 2f67974:	f2 41 0f 59 e0       	mulsd  %xmm8,%xmm4
+ 2f67979:	f2 0f 5d e1          	minsd  %xmm1,%xmm4
+ 2f6797d:	f2 0f 11 a4 0d 60 02 	movsd  %xmm4,0x260(%rbp,%rcx,1)
+ 2f67984:	00 00 
+ 2f67986:	8b 94 0d 78 02 00 00 	mov    0x278(%rbp,%rcx,1),%edx
+ 2f6798d:	0f 57 e4             	xorps  %xmm4,%xmm4
+ 2f67990:	f2 48 0f 2a e2       	cvtsi2sd %rdx,%xmm4
+ 2f67995:	f2 0f 51 e4          	sqrtsd %xmm4,%xmm4
+ 2f67999:	f2 0f 10 ac 0d 58 02 	movsd  0x258(%rbp,%rcx,1),%xmm5
+ 2f679a0:	00 00 
+ 2f679a2:	f2 0f c2 ea 04       	cmpneqsd %xmm2,%xmm5
+ 2f679a7:	66 0f 28 f5          	movapd %xmm5,%xmm6
+ 2f679ab:	66 0f 55 f3          	andnpd %xmm3,%xmm6
+ 2f679af:	66 0f 54 ec          	andpd  %xmm4,%xmm5
+ 2f679b3:	66 0f 56 ee          	orpd   %xmm6,%xmm5
+ 2f679b7:	66 0f 28 e0          	movapd %xmm0,%xmm4
+ 2f679bb:	f2 0f 5e e5          	divsd  %xmm5,%xmm4
+ 2f679bf:	f2 0f 11 a4 0d d0 0c 	movsd  %xmm4,0xcd0(%rbp,%rcx,1)
+ 2f679c6:	00 00 
+ 2f679c8:	48 81 c1 e8 0d 00 00 	add    $0xde8,%rcx
+ 2f679cf:	48 39 c8             	cmp    %rcx,%rax
+ 2f679d2:	0f 85 78 ff ff ff    	jne    2f67950 <<standard::synth::Synthesizer>::set_parameters+0x15a0>
+ 2f679d8:	f2 0f 10 44 24 38    	movsd  0x38(%rsp),%xmm0
+ 2f679de:	66 0f 2e 44 24 40    	ucomisd 0x40(%rsp),%xmm0
+ 2f679e4:	66 44 0f 28 84 24 90 	movapd 0x90(%rsp),%xmm8
+ 2f679eb:	00 00 00 
+ 2f679ee:	77 40                	ja     2f67a30 <<standard::synth::Synthesizer>::set_parameters+0x1680>
+ 2f679f0:	66 0f 28 44 24 20    	movapd 0x20(%rsp),%xmm0
+ 2f679f6:	66 0f 2e 85 18 be 01 	ucomisd 0x1be18(%rbp),%xmm0
+ 2f679fd:	00 
+ 2f679fe:	75 30                	jne    2f67a30 <<standard::synth::Synthesizer>::set_parameters+0x1680>
+ 2f67a00:	7a 2e                	jp     2f67a30 <<standard::synth::Synthesizer>::set_parameters+0x1680>
+ 2f67a02:	66 0f 28 84 24 b0 00 	movapd 0xb0(%rsp),%xmm0
+ 2f67a09:	00 00 
+ 2f67a0b:	66 0f 2e 85 08 be 01 	ucomisd 0x1be08(%rbp),%xmm0
+ 2f67a12:	00 
+ 2f67a13:	75 1b                	jne    2f67a30 <<standard::synth::Synthesizer>::set_parameters+0x1680>
+ 2f67a15:	7a 19                	jp     2f67a30 <<standard::synth::Synthesizer>::set_parameters+0x1680>
+ 2f67a17:	66 0f 28 84 24 a0 00 	movapd 0xa0(%rsp),%xmm0
+ 2f67a1e:	00 00 
+ 2f67a20:	66 0f 2e 85 10 be 01 	ucomisd 0x1be10(%rbp),%xmm0
+ 2f67a27:	00 
+ 2f67a28:	75 06                	jne    2f67a30 <<standard::synth::Synthesizer>::set_parameters+0x1680>
+ 2f67a2a:	0f 8b 00 02 00 00    	jnp    2f67c30 <<standard::synth::Synthesizer>::set_parameters+0x1880>
+ 2f67a30:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f67a34:	66 0f 28 8c 24 b0 00 	movapd 0xb0(%rsp),%xmm1
+ 2f67a3b:	00 00 
+ 2f67a3d:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f67a41:	0f 82 d2 0e 00 00    	jb     2f68919 <<standard::synth::Synthesizer>::set_parameters+0x2569>
+ 2f67a47:	f2 0f 10 05 b9 ea 09 	movsd  -0x2f61547(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f67a4e:	fd 
+ 2f67a4f:	66 0f 2e 84 24 b0 00 	ucomisd 0xb0(%rsp),%xmm0
+ 2f67a56:	00 00 
+ 2f67a58:	0f 82 bb 0e 00 00    	jb     2f68919 <<standard::synth::Synthesizer>::set_parameters+0x2569>
+ 2f67a5e:	66 0f 28 8c 24 b0 00 	movapd 0xb0(%rsp),%xmm1
+ 2f67a65:	00 00 
+ 2f67a67:	f2 0f 59 0d d9 ea 09 	mulsd  -0x2f61527(%rip),%xmm1        # 6548 <__abi_tag+0x624c>
+ 2f67a6e:	fd 
+ 2f67a6f:	f2 48 0f 2c c1       	cvttsd2si %xmm1,%rax
+ 2f67a74:	48 89 c1             	mov    %rax,%rcx
+ 2f67a77:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f67a7b:	66 0f 28 c1          	movapd %xmm1,%xmm0
+ 2f67a7f:	f2 0f 5c 05 a1 ea 09 	subsd  -0x2f6155f(%rip),%xmm0        # 6528 <__abi_tag+0x622c>
+ 2f67a86:	fd 
+ 2f67a87:	f2 48 0f 2c d0       	cvttsd2si %xmm0,%rdx
+ 2f67a8c:	48 21 ca             	and    %rcx,%rdx
+ 2f67a8f:	48 09 c2             	or     %rax,%rdx
+ 2f67a92:	31 c0                	xor    %eax,%eax
+ 2f67a94:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f67a98:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f67a9c:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f67aa0:	66 0f 2e 0d 68 e9 09 	ucomisd -0x2f61698(%rip),%xmm1        # 6410 <__abi_tag+0x6114>
+ 2f67aa7:	fd 
+ 2f67aa8:	48 c7 c1 ff ff ff ff 	mov    $0xffffffffffffffff,%rcx
+ 2f67aaf:	48 0f 46 c8          	cmovbe %rax,%rcx
+ 2f67ab3:	48 83 f9 04          	cmp    $0x4,%rcx
+ 2f67ab7:	b8 04 00 00 00       	mov    $0x4,%eax
+ 2f67abc:	48 0f 42 c1          	cmovb  %rcx,%rax
+ 2f67ac0:	48 8d 0d dc 6c 82 ff 	lea    -0x7d9324(%rip),%rcx        # 278e7a3 <anon.cdfb1ba2161b20585d6beea56850806d.5.llvm.5656612646171821561>
+ 2f67ac7:	44 0f b6 3c 08       	movzbl (%rax,%rcx,1),%r15d
+ 2f67acc:	66 0f 28 84 24 a0 00 	movapd 0xa0(%rsp),%xmm0
+ 2f67ad3:	00 00 
+ 2f67ad5:	66 0f 59 05 93 ed 09 	mulpd  -0x2f6126d(%rip),%xmm0        # 6870 <__abi_tag+0x6574>
+ 2f67adc:	fd 
+ 2f67add:	66 0f 58 05 cb ed 09 	addpd  -0x2f61235(%rip),%xmm0        # 68b0 <__abi_tag+0x65b4>
+ 2f67ae4:	fd 
+ 2f67ae5:	66 0f 5e 05 63 ec 09 	divpd  -0x2f6139d(%rip),%xmm0        # 6750 <__abi_tag+0x6454>
+ 2f67aec:	fd 
+ 2f67aed:	66 0f 29 84 24 a0 00 	movapd %xmm0,0xa0(%rsp)
+ 2f67af4:	00 00 
+ 2f67af6:	ff 15 c4 06 05 00    	call   *0x506c4(%rip)        # 2fb81c0 <exp2@GLIBC_2.29>
+ 2f67afc:	66 0f 57 ff          	xorpd  %xmm7,%xmm7
+ 2f67b00:	66 44 0f 28 c0       	movapd %xmm0,%xmm8
+ 2f67b05:	66 0f 28 44 24 20    	movapd 0x20(%rsp),%xmm0
+ 2f67b0b:	66 0f 2e c7          	ucomisd %xmm7,%xmm0
+ 2f67b0f:	75 02                	jne    2f67b13 <<standard::synth::Synthesizer>::set_parameters+0x1763>
+ 2f67b11:	7b 2b                	jnp    2f67b3e <<standard::synth::Synthesizer>::set_parameters+0x178e>
+ 2f67b13:	66 0f 28 8c 24 a0 00 	movapd 0xa0(%rsp),%xmm1
+ 2f67b1a:	00 00 
+ 2f67b1c:	66 0f 15 c9          	unpckhpd %xmm1,%xmm1
+ 2f67b20:	f2 0f 10 05 10 ea 09 	movsd  -0x2f615f0(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f67b27:	fd 
+ 2f67b28:	f2 44 0f 11 04 24    	movsd  %xmm8,(%rsp)
+ 2f67b2e:	ff 15 94 07 05 00    	call   *0x50794(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f67b34:	f2 44 0f 10 04 24    	movsd  (%rsp),%xmm8
+ 2f67b3a:	66 0f 28 f8          	movapd %xmm0,%xmm7
+ 2f67b3e:	48 8b b5 20 bd 01 00 	mov    0x1bd20(%rbp),%rsi
+ 2f67b45:	48 83 fe 20          	cmp    $0x20,%rsi
+ 2f67b49:	0f 87 40 0d 00 00    	ja     2f6888f <<standard::synth::Synthesizer>::set_parameters+0x24df>
+ 2f67b4f:	48 85 f6             	test   %rsi,%rsi
+ 2f67b52:	0f 84 c0 00 00 00    	je     2f67c18 <<standard::synth::Synthesizer>::set_parameters+0x1868>
+ 2f67b58:	41 0f b6 cf          	movzbl %r15b,%ecx
+ 2f67b5c:	48 69 c6 e8 0d 00 00 	imul   $0xde8,%rsi,%rax
+ 2f67b63:	48 8d 15 e6 16 0a fd 	lea    -0x2f5e91a(%rip),%rdx        # 9250 <anon.cdfb1ba2161b20585d6beea56850806d.0.llvm.5656612646171821561+0x9fa>
+ 2f67b6a:	f2 0f 10 04 ca       	movsd  (%rdx,%rcx,8),%xmm0
+ 2f67b6f:	f2 0f 59 c7          	mulsd  %xmm7,%xmm0
+ 2f67b73:	31 c9                	xor    %ecx,%ecx
+ 2f67b75:	f2 0f 10 0d 0b e9 09 	movsd  -0x2f616f5(%rip),%xmm1        # 6488 <__abi_tag+0x618c>
+ 2f67b7c:	fd 
+ 2f67b7d:	66 0f 57 d2          	xorpd  %xmm2,%xmm2
+ 2f67b81:	f2 0f 10 1d 7f e9 09 	movsd  -0x2f61681(%rip),%xmm3        # 6508 <__abi_tag+0x620c>
+ 2f67b88:	fd 
+ 2f67b89:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+ 2f67b90:	f2 0f 11 bc 0d c0 0c 	movsd  %xmm7,0xcc0(%rbp,%rcx,1)
+ 2f67b97:	00 00 
+ 2f67b99:	f2 44 0f 11 84 0d 00 	movsd  %xmm8,0xd00(%rbp,%rcx,1)
+ 2f67ba0:	0d 00 00 
+ 2f67ba3:	44 88 bc 0d a4 02 00 	mov    %r15b,0x2a4(%rbp,%rcx,1)
+ 2f67baa:	00 
+ 2f67bab:	f2 0f 10 a4 0d 38 02 	movsd  0x238(%rbp,%rcx,1),%xmm4
+ 2f67bb2:	00 00 
+ 2f67bb4:	f2 41 0f 59 e0       	mulsd  %xmm8,%xmm4
+ 2f67bb9:	f2 0f 5d e1          	minsd  %xmm1,%xmm4
+ 2f67bbd:	f2 0f 11 a4 0d 88 02 	movsd  %xmm4,0x288(%rbp,%rcx,1)
+ 2f67bc4:	00 00 
+ 2f67bc6:	8b 94 0d a0 02 00 00 	mov    0x2a0(%rbp,%rcx,1),%edx
+ 2f67bcd:	0f 57 e4             	xorps  %xmm4,%xmm4
+ 2f67bd0:	f2 48 0f 2a e2       	cvtsi2sd %rdx,%xmm4
+ 2f67bd5:	f2 0f 51 e4          	sqrtsd %xmm4,%xmm4
+ 2f67bd9:	f2 0f 10 ac 0d 80 02 	movsd  0x280(%rbp,%rcx,1),%xmm5
+ 2f67be0:	00 00 
+ 2f67be2:	f2 0f c2 ea 04       	cmpneqsd %xmm2,%xmm5
+ 2f67be7:	66 0f 28 f5          	movapd %xmm5,%xmm6
+ 2f67beb:	66 0f 55 f3          	andnpd %xmm3,%xmm6
+ 2f67bef:	66 0f 54 ec          	andpd  %xmm4,%xmm5
+ 2f67bf3:	66 0f 56 ee          	orpd   %xmm6,%xmm5
+ 2f67bf7:	66 0f 28 e0          	movapd %xmm0,%xmm4
+ 2f67bfb:	f2 0f 5e e5          	divsd  %xmm5,%xmm4
+ 2f67bff:	f2 0f 11 a4 0d d8 0c 	movsd  %xmm4,0xcd8(%rbp,%rcx,1)
+ 2f67c06:	00 00 
+ 2f67c08:	48 81 c1 e8 0d 00 00 	add    $0xde8,%rcx
+ 2f67c0f:	48 39 c8             	cmp    %rcx,%rax
+ 2f67c12:	0f 85 78 ff ff ff    	jne    2f67b90 <<standard::synth::Synthesizer>::set_parameters+0x17e0>
+ 2f67c18:	f2 0f 10 44 24 38    	movsd  0x38(%rsp),%xmm0
+ 2f67c1e:	66 0f 2e 44 24 40    	ucomisd 0x40(%rsp),%xmm0
+ 2f67c24:	66 44 0f 28 84 24 90 	movapd 0x90(%rsp),%xmm8
+ 2f67c2b:	00 00 00 
+ 2f67c2e:	77 27                	ja     2f67c57 <<standard::synth::Synthesizer>::set_parameters+0x18a7>
+ 2f67c30:	66 44 0f 2e 85 20 be 	ucomisd 0x1be20(%rbp),%xmm8
+ 2f67c37:	01 00 
+ 2f67c39:	75 1c                	jne    2f67c57 <<standard::synth::Synthesizer>::set_parameters+0x18a7>
+ 2f67c3b:	7a 1a                	jp     2f67c57 <<standard::synth::Synthesizer>::set_parameters+0x18a7>
+ 2f67c3d:	66 41 0f 28 c0       	movapd %xmm8,%xmm0
+ 2f67c42:	66 41 0f 15 c0       	unpckhpd %xmm8,%xmm0
+ 2f67c47:	66 0f 2e 85 28 be 01 	ucomisd 0x1be28(%rbp),%xmm0
+ 2f67c4e:	00 
+ 2f67c4f:	75 06                	jne    2f67c57 <<standard::synth::Synthesizer>::set_parameters+0x18a7>
+ 2f67c51:	0f 8b dc 00 00 00    	jnp    2f67d33 <<standard::synth::Synthesizer>::set_parameters+0x1983>
+ 2f67c57:	48 8b b5 20 bd 01 00 	mov    0x1bd20(%rbp),%rsi
+ 2f67c5e:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f67c62:	0f 83 61 0c 00 00    	jae    2f688c9 <<standard::synth::Synthesizer>::set_parameters+0x2519>
+ 2f67c68:	48 85 f6             	test   %rsi,%rsi
+ 2f67c6b:	0f 84 c2 00 00 00    	je     2f67d33 <<standard::synth::Synthesizer>::set_parameters+0x1983>
+ 2f67c71:	48 69 f6 e8 0d 00 00 	imul   $0xde8,%rsi,%rsi
+ 2f67c78:	66 45 0f 58 c0       	addpd  %xmm8,%xmm8
+ 2f67c7d:	48 8d 8e 18 f2 ff ff 	lea    -0xde8(%rsi),%rcx
+ 2f67c84:	48 ba 2d 9a 04 58 f3 	movabs $0x49a2cdf358049a2d,%rdx
+ 2f67c8b:	cd a2 49 
+ 2f67c8e:	48 89 c8             	mov    %rcx,%rax
+ 2f67c91:	48 f7 e2             	mul    %rdx
+ 2f67c94:	c1 ea 0a             	shr    $0xa,%edx
+ 2f67c97:	ff c2                	inc    %edx
+ 2f67c99:	48 89 e8             	mov    %rbp,%rax
+ 2f67c9c:	83 e2 07             	and    $0x7,%edx
+ 2f67c9f:	74 27                	je     2f67cc8 <<standard::synth::Synthesizer>::set_parameters+0x1918>
+ 2f67ca1:	48 69 d2 e8 0d 00 00 	imul   $0xde8,%rdx,%rdx
+ 2f67ca8:	48 89 e8             	mov    %rbp,%rax
+ 2f67cab:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ 2f67cb0:	66 44 0f 11 80 e0 0c 	movupd %xmm8,0xce0(%rax)
+ 2f67cb7:	00 00 
+ 2f67cb9:	48 05 e8 0d 00 00    	add    $0xde8,%rax
+ 2f67cbf:	48 81 c2 18 f2 ff ff 	add    $0xfffffffffffff218,%rdx
+ 2f67cc6:	75 e8                	jne    2f67cb0 <<standard::synth::Synthesizer>::set_parameters+0x1900>
+ 2f67cc8:	48 81 f9 58 61 00 00 	cmp    $0x6158,%rcx
+ 2f67ccf:	72 62                	jb     2f67d33 <<standard::synth::Synthesizer>::set_parameters+0x1983>
+ 2f67cd1:	48 01 ee             	add    %rbp,%rsi
+ 2f67cd4:	66 66 66 2e 0f 1f 84 	data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 2f67cdb:	00 00 00 00 00 
+ 2f67ce0:	66 44 0f 11 80 e0 0c 	movupd %xmm8,0xce0(%rax)
+ 2f67ce7:	00 00 
+ 2f67ce9:	66 44 0f 11 80 c8 1a 	movupd %xmm8,0x1ac8(%rax)
+ 2f67cf0:	00 00 
+ 2f67cf2:	66 44 0f 11 80 b0 28 	movupd %xmm8,0x28b0(%rax)
+ 2f67cf9:	00 00 
+ 2f67cfb:	66 44 0f 11 80 98 36 	movupd %xmm8,0x3698(%rax)
+ 2f67d02:	00 00 
+ 2f67d04:	66 44 0f 11 80 80 44 	movupd %xmm8,0x4480(%rax)
+ 2f67d0b:	00 00 
+ 2f67d0d:	66 44 0f 11 80 68 52 	movupd %xmm8,0x5268(%rax)
+ 2f67d14:	00 00 
+ 2f67d16:	66 44 0f 11 80 50 60 	movupd %xmm8,0x6050(%rax)
+ 2f67d1d:	00 00 
+ 2f67d1f:	66 44 0f 11 80 38 6e 	movupd %xmm8,0x6e38(%rax)
+ 2f67d26:	00 00 
+ 2f67d28:	48 05 40 6f 00 00    	add    $0x6f40,%rax
+ 2f67d2e:	48 39 f0             	cmp    %rsi,%rax
+ 2f67d31:	75 ad                	jne    2f67ce0 <<standard::synth::Synthesizer>::set_parameters+0x1930>
+ 2f67d33:	f2 0f 10 8d d8 bd 01 	movsd  0x1bdd8(%rbp),%xmm1
+ 2f67d3a:	00 
+ 2f67d3b:	66 0f 28 84 24 f0 00 	movapd 0xf0(%rsp),%xmm0
+ 2f67d42:	00 00 
+ 2f67d44:	f2 0f 11 0c 24       	movsd  %xmm1,(%rsp)
+ 2f67d49:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f67d4d:	75 53                	jne    2f67da2 <<standard::synth::Synthesizer>::set_parameters+0x19f2>
+ 2f67d4f:	7a 51                	jp     2f67da2 <<standard::synth::Synthesizer>::set_parameters+0x19f2>
+ 2f67d51:	66 0f 28 5c 24 10    	movapd 0x10(%rsp),%xmm3
+ 2f67d57:	66 0f 2e 9d e0 bd 01 	ucomisd 0x1bde0(%rbp),%xmm3
+ 2f67d5e:	00 
+ 2f67d5f:	f2 41 0f 10 46 38    	movsd  0x38(%r14),%xmm0
+ 2f67d65:	75 47                	jne    2f67dae <<standard::synth::Synthesizer>::set_parameters+0x19fe>
+ 2f67d67:	7a 45                	jp     2f67dae <<standard::synth::Synthesizer>::set_parameters+0x19fe>
+ 2f67d69:	f2 41 0f 10 4e 30    	movsd  0x30(%r14),%xmm1
+ 2f67d6f:	66 0f 2e 8d 68 bd 01 	ucomisd 0x1bd68(%rbp),%xmm1
+ 2f67d76:	00 
+ 2f67d77:	75 35                	jne    2f67dae <<standard::synth::Synthesizer>::set_parameters+0x19fe>
+ 2f67d79:	7a 33                	jp     2f67dae <<standard::synth::Synthesizer>::set_parameters+0x19fe>
+ 2f67d7b:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f67d7f:	66 0f 28 d0          	movapd %xmm0,%xmm2
+ 2f67d83:	f2 0f c2 d1 00       	cmpeqsd %xmm1,%xmm2
+ 2f67d88:	f2 0f c2 8d 70 bd 01 	cmpeqsd 0x1bd70(%rbp),%xmm1
+ 2f67d8f:	00 00 
+ 2f67d91:	66 0f 57 ca          	xorpd  %xmm2,%xmm1
+ 2f67d95:	66 0f 7e c8          	movd   %xmm1,%eax
+ 2f67d99:	a8 01                	test   $0x1,%al
+ 2f67d9b:	75 11                	jne    2f67dae <<standard::synth::Synthesizer>::set_parameters+0x19fe>
+ 2f67d9d:	e9 16 02 00 00       	jmp    2f67fb8 <<standard::synth::Synthesizer>::set_parameters+0x1c08>
+ 2f67da2:	f2 41 0f 10 46 38    	movsd  0x38(%r14),%xmm0
+ 2f67da8:	66 0f 28 5c 24 10    	movapd 0x10(%rsp),%xmm3
+ 2f67dae:	bb 01 00 00 00       	mov    $0x1,%ebx
+ 2f67db3:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f67db7:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f67dbb:	41 bc 01 00 00 00    	mov    $0x1,%r12d
+ 2f67dc1:	75 28                	jne    2f67deb <<standard::synth::Synthesizer>::set_parameters+0x1a3b>
+ 2f67dc3:	7a 26                	jp     2f67deb <<standard::synth::Synthesizer>::set_parameters+0x1a3b>
+ 2f67dc5:	f2 0f 10 85 70 bd 01 	movsd  0x1bd70(%rbp),%xmm0
+ 2f67dcc:	00 
+ 2f67dcd:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f67dd1:	0f 85 96 00 00 00    	jne    2f67e6d <<standard::synth::Synthesizer>::set_parameters+0x1abd>
+ 2f67dd7:	0f 8a 90 00 00 00    	jp     2f67e6d <<standard::synth::Synthesizer>::set_parameters+0x1abd>
+ 2f67ddd:	49 39 dc             	cmp    %rbx,%r12
+ 2f67de0:	0f 84 fc 00 00 00    	je     2f67ee2 <<standard::synth::Synthesizer>::set_parameters+0x1b32>
+ 2f67de6:	e9 23 01 00 00       	jmp    2f67f0e <<standard::synth::Synthesizer>::set_parameters+0x1b5e>
+ 2f67deb:	f2 41 0f 10 46 30    	movsd  0x30(%r14),%xmm0
+ 2f67df1:	f2 0f 59 05 b7 e7 09 	mulsd  -0x2f61849(%rip),%xmm0        # 65b0 <__abi_tag+0x62b4>
+ 2f67df8:	fd 
+ 2f67df9:	ff 15 d1 04 05 00    	call   *0x504d1(%rip)        # 2fb82d0 <_DYNAMIC+0x350>
+ 2f67dff:	66 0f 28 5c 24 10    	movapd 0x10(%rsp),%xmm3
+ 2f67e05:	f2 0f 5d 05 33 e6 09 	minsd  -0x2f619cd(%rip),%xmm0        # 6440 <__abi_tag+0x6144>
+ 2f67e0c:	fd 
+ 2f67e0d:	f2 0f 58 05 f3 e6 09 	addsd  -0x2f6190d(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f67e14:	fd 
+ 2f67e15:	f2 48 0f 2c c0       	cvttsd2si %xmm0,%rax
+ 2f67e1a:	48 89 c1             	mov    %rax,%rcx
+ 2f67e1d:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f67e21:	f2 0f 5c 0d ff e6 09 	subsd  -0x2f61901(%rip),%xmm1        # 6528 <__abi_tag+0x622c>
+ 2f67e28:	fd 
+ 2f67e29:	f2 48 0f 2c d1       	cvttsd2si %xmm1,%rdx
+ 2f67e2e:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f67e32:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f67e36:	48 21 ca             	and    %rcx,%rdx
+ 2f67e39:	48 09 c2             	or     %rax,%rdx
+ 2f67e3c:	31 c0                	xor    %eax,%eax
+ 2f67e3e:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f67e42:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f67e46:	66 0f 2e 05 c2 e5 09 	ucomisd -0x2f61a3e(%rip),%xmm0        # 6410 <__abi_tag+0x6114>
+ 2f67e4d:	fd 
+ 2f67e4e:	49 c7 c4 ff ff ff ff 	mov    $0xffffffffffffffff,%r12
+ 2f67e55:	4c 0f 46 e0          	cmovbe %rax,%r12
+ 2f67e59:	f2 0f 10 85 70 bd 01 	movsd  0x1bd70(%rbp),%xmm0
+ 2f67e60:	00 
+ 2f67e61:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f67e65:	75 06                	jne    2f67e6d <<standard::synth::Synthesizer>::set_parameters+0x1abd>
+ 2f67e67:	0f 8b 70 ff ff ff    	jnp    2f67ddd <<standard::synth::Synthesizer>::set_parameters+0x1a2d>
+ 2f67e6d:	f2 0f 10 85 68 bd 01 	movsd  0x1bd68(%rbp),%xmm0
+ 2f67e74:	00 
+ 2f67e75:	f2 0f 59 05 33 e7 09 	mulsd  -0x2f618cd(%rip),%xmm0        # 65b0 <__abi_tag+0x62b4>
+ 2f67e7c:	fd 
+ 2f67e7d:	ff 15 4d 04 05 00    	call   *0x5044d(%rip)        # 2fb82d0 <_DYNAMIC+0x350>
+ 2f67e83:	66 0f 28 5c 24 10    	movapd 0x10(%rsp),%xmm3
+ 2f67e89:	f2 0f 5d 05 af e5 09 	minsd  -0x2f61a51(%rip),%xmm0        # 6440 <__abi_tag+0x6144>
+ 2f67e90:	fd 
+ 2f67e91:	f2 0f 58 05 6f e6 09 	addsd  -0x2f61991(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f67e98:	fd 
+ 2f67e99:	f2 48 0f 2c c0       	cvttsd2si %xmm0,%rax
+ 2f67e9e:	48 89 c1             	mov    %rax,%rcx
+ 2f67ea1:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f67ea5:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f67ea9:	f2 0f 5c 0d 77 e6 09 	subsd  -0x2f61989(%rip),%xmm1        # 6528 <__abi_tag+0x622c>
+ 2f67eb0:	fd 
+ 2f67eb1:	f2 48 0f 2c d1       	cvttsd2si %xmm1,%rdx
+ 2f67eb6:	48 21 ca             	and    %rcx,%rdx
+ 2f67eb9:	48 09 c2             	or     %rax,%rdx
+ 2f67ebc:	31 c0                	xor    %eax,%eax
+ 2f67ebe:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f67ec2:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f67ec6:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f67eca:	66 0f 2e 05 3e e5 09 	ucomisd -0x2f61ac2(%rip),%xmm0        # 6410 <__abi_tag+0x6114>
+ 2f67ed1:	fd 
+ 2f67ed2:	48 c7 c3 ff ff ff ff 	mov    $0xffffffffffffffff,%rbx
+ 2f67ed9:	48 0f 46 d8          	cmovbe %rax,%rbx
+ 2f67edd:	49 39 dc             	cmp    %rbx,%r12
+ 2f67ee0:	75 2c                	jne    2f67f0e <<standard::synth::Synthesizer>::set_parameters+0x1b5e>
+ 2f67ee2:	66 0f 2e 9d e0 bd 01 	ucomisd 0x1bde0(%rbp),%xmm3
+ 2f67ee9:	00 
+ 2f67eea:	75 22                	jne    2f67f0e <<standard::synth::Synthesizer>::set_parameters+0x1b5e>
+ 2f67eec:	7a 20                	jp     2f67f0e <<standard::synth::Synthesizer>::set_parameters+0x1b5e>
+ 2f67eee:	49 83 fc 02          	cmp    $0x2,%r12
+ 2f67ef2:	0f 82 c0 00 00 00    	jb     2f67fb8 <<standard::synth::Synthesizer>::set_parameters+0x1c08>
+ 2f67ef8:	66 0f 28 84 24 f0 00 	movapd 0xf0(%rsp),%xmm0
+ 2f67eff:	00 00 
+ 2f67f01:	66 0f 2e 04 24       	ucomisd (%rsp),%xmm0
+ 2f67f06:	75 06                	jne    2f67f0e <<standard::synth::Synthesizer>::set_parameters+0x1b5e>
+ 2f67f08:	0f 8b aa 00 00 00    	jnp    2f67fb8 <<standard::synth::Synthesizer>::set_parameters+0x1c08>
+ 2f67f0e:	66 0f 28 84 24 f0 00 	movapd 0xf0(%rsp),%xmm0
+ 2f67f15:	00 00 
+ 2f67f17:	66 0f 59 05 a1 e9 09 	mulpd  -0x2f6165f(%rip),%xmm0        # 68c0 <__abi_tag+0x65c4>
+ 2f67f1e:	fd 
+ 2f67f1f:	66 0f 58 05 a9 e9 09 	addpd  -0x2f61657(%rip),%xmm0        # 68d0 <__abi_tag+0x65d4>
+ 2f67f26:	fd 
+ 2f67f27:	66 0f 5e 05 f1 e7 09 	divpd  -0x2f6180f(%rip),%xmm0        # 6720 <__abi_tag+0x6424>
+ 2f67f2e:	fd 
+ 2f67f2f:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f67f33:	66 0f 15 c8          	unpckhpd %xmm0,%xmm1
+ 2f67f37:	48 8d bc 24 10 01 00 	lea    0x110(%rsp),%rdi
+ 2f67f3e:	00 
+ 2f67f3f:	4c 89 e6             	mov    %r12,%rsi
+ 2f67f42:	e8 f9 58 00 00       	call   2f6d840 <standard::oscillator::panning_gains>
+ 2f67f47:	0f 10 84 24 70 01 00 	movups 0x170(%rsp),%xmm0
+ 2f67f4e:	00 
+ 2f67f4f:	0f 11 85 b0 be 01 00 	movups %xmm0,0x1beb0(%rbp)
+ 2f67f56:	0f 10 84 24 60 01 00 	movups 0x160(%rsp),%xmm0
+ 2f67f5d:	00 
+ 2f67f5e:	0f 11 85 a0 be 01 00 	movups %xmm0,0x1bea0(%rbp)
+ 2f67f65:	0f 10 84 24 50 01 00 	movups 0x150(%rsp),%xmm0
+ 2f67f6c:	00 
+ 2f67f6d:	0f 11 85 90 be 01 00 	movups %xmm0,0x1be90(%rbp)
+ 2f67f74:	66 0f 10 84 24 10 01 	movupd 0x110(%rsp),%xmm0
+ 2f67f7b:	00 00 
+ 2f67f7d:	66 0f 10 8c 24 20 01 	movupd 0x120(%rsp),%xmm1
+ 2f67f84:	00 00 
+ 2f67f86:	66 0f 10 94 24 30 01 	movupd 0x130(%rsp),%xmm2
+ 2f67f8d:	00 00 
+ 2f67f8f:	66 0f 10 9c 24 40 01 	movupd 0x140(%rsp),%xmm3
+ 2f67f96:	00 00 
+ 2f67f98:	66 0f 11 9d 80 be 01 	movupd %xmm3,0x1be80(%rbp)
+ 2f67f9f:	00 
+ 2f67fa0:	66 0f 11 95 70 be 01 	movupd %xmm2,0x1be70(%rbp)
+ 2f67fa7:	00 
+ 2f67fa8:	66 0f 11 8d 60 be 01 	movupd %xmm1,0x1be60(%rbp)
+ 2f67faf:	00 
+ 2f67fb0:	66 0f 11 85 50 be 01 	movupd %xmm0,0x1be50(%rbp)
+ 2f67fb7:	00 
+ 2f67fb8:	f2 0f 10 44 24 50    	movsd  0x50(%rsp),%xmm0
+ 2f67fbe:	66 0f 2e 85 30 be 01 	ucomisd 0x1be30(%rbp),%xmm0
+ 2f67fc5:	00 
+ 2f67fc6:	75 43                	jne    2f6800b <<standard::synth::Synthesizer>::set_parameters+0x1c5b>
+ 2f67fc8:	7a 41                	jp     2f6800b <<standard::synth::Synthesizer>::set_parameters+0x1c5b>
+ 2f67fca:	f2 0f 10 44 24 78    	movsd  0x78(%rsp),%xmm0
+ 2f67fd0:	66 0f 2e 85 38 be 01 	ucomisd 0x1be38(%rbp),%xmm0
+ 2f67fd7:	00 
+ 2f67fd8:	75 31                	jne    2f6800b <<standard::synth::Synthesizer>::set_parameters+0x1c5b>
+ 2f67fda:	7a 2f                	jp     2f6800b <<standard::synth::Synthesizer>::set_parameters+0x1c5b>
+ 2f67fdc:	f2 0f 10 44 24 70    	movsd  0x70(%rsp),%xmm0
+ 2f67fe2:	66 0f 2e 85 40 be 01 	ucomisd 0x1be40(%rbp),%xmm0
+ 2f67fe9:	00 
+ 2f67fea:	75 1f                	jne    2f6800b <<standard::synth::Synthesizer>::set_parameters+0x1c5b>
+ 2f67fec:	7a 1d                	jp     2f6800b <<standard::synth::Synthesizer>::set_parameters+0x1c5b>
+ 2f67fee:	f2 0f 10 44 24 38    	movsd  0x38(%rsp),%xmm0
+ 2f67ff4:	66 0f 2e 44 24 40    	ucomisd 0x40(%rsp),%xmm0
+ 2f67ffa:	f2 41 0f 10 46 48    	movsd  0x48(%r14),%xmm0
+ 2f68000:	0f 86 d2 00 00 00    	jbe    2f680d8 <<standard::synth::Synthesizer>::set_parameters+0x1d28>
+ 2f68006:	e9 f5 01 00 00       	jmp    2f68200 <<standard::synth::Synthesizer>::set_parameters+0x1e50>
+ 2f6800b:	f2 0f 10 05 b5 e5 09 	movsd  -0x2f61a4b(%rip),%xmm0        # 65c8 <__abi_tag+0x62cc>
+ 2f68012:	fd 
+ 2f68013:	f2 0f 59 44 24 50    	mulsd  0x50(%rsp),%xmm0
+ 2f68019:	ff 15 b1 02 05 00    	call   *0x502b1(%rip)        # 2fb82d0 <_DYNAMIC+0x350>
+ 2f6801f:	f2 0f 5d 05 49 e4 09 	minsd  -0x2f61bb7(%rip),%xmm0        # 6470 <__abi_tag+0x6174>
+ 2f68026:	fd 
+ 2f68027:	f2 48 0f 2c c0       	cvttsd2si %xmm0,%rax
+ 2f6802c:	48 89 c1             	mov    %rax,%rcx
+ 2f6802f:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f68033:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f68037:	f2 0f 5c 0d e9 e4 09 	subsd  -0x2f61b17(%rip),%xmm1        # 6528 <__abi_tag+0x622c>
+ 2f6803e:	fd 
+ 2f6803f:	f2 48 0f 2c d1       	cvttsd2si %xmm1,%rdx
+ 2f68044:	48 21 ca             	and    %rcx,%rdx
+ 2f68047:	48 09 c2             	or     %rax,%rdx
+ 2f6804a:	31 c0                	xor    %eax,%eax
+ 2f6804c:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f68050:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f68054:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f68058:	66 0f 2e 05 b0 e3 09 	ucomisd -0x2f61c50(%rip),%xmm0        # 6410 <__abi_tag+0x6114>
+ 2f6805f:	fd 
+ 2f68060:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+ 2f68067:	48 0f 46 f8          	cmovbe %rax,%rdi
+ 2f6806b:	48 83 ff 03          	cmp    $0x3,%rdi
+ 2f6806f:	0f 83 dc 08 00 00    	jae    2f68951 <<standard::synth::Synthesizer>::set_parameters+0x25a1>
+ 2f68075:	48 8d 05 24 67 82 ff 	lea    -0x7d98dc(%rip),%rax        # 278e7a0 <anon.cdfb1ba2161b20585d6beea56850806d.3.llvm.5656612646171821561>
+ 2f6807c:	0f b6 1c 07          	movzbl (%rdi,%rax,1),%ebx
+ 2f68080:	f2 0f 10 4c 24 78    	movsd  0x78(%rsp),%xmm1
+ 2f68086:	f2 0f 59 0d 5a e5 09 	mulsd  -0x2f61aa6(%rip),%xmm1        # 65e8 <__abi_tag+0x62ec>
+ 2f6808d:	fd 
+ 2f6808e:	f2 0f 5e 0d 12 e6 09 	divsd  -0x2f619ee(%rip),%xmm1        # 66a8 <__abi_tag+0x63ac>
+ 2f68095:	fd 
+ 2f68096:	f2 0f 10 05 9a e4 09 	movsd  -0x2f61b66(%rip),%xmm0        # 6538 <__abi_tag+0x623c>
+ 2f6809d:	fd 
+ 2f6809e:	ff 15 24 02 05 00    	call   *0x50224(%rip)        # 2fb82c8 <pow@GLIBC_2.29>
+ 2f680a4:	f2 0f 11 85 00 bd 01 	movsd  %xmm0,0x1bd00(%rbp)
+ 2f680ab:	00 
+ 2f680ac:	f2 0f 10 44 24 70    	movsd  0x70(%rsp),%xmm0
+ 2f680b2:	f2 0f 11 85 08 bd 01 	movsd  %xmm0,0x1bd08(%rbp)
+ 2f680b9:	00 
+ 2f680ba:	88 9d 10 bd 01 00    	mov    %bl,0x1bd10(%rbp)
+ 2f680c0:	f2 0f 10 44 24 38    	movsd  0x38(%rsp),%xmm0
+ 2f680c6:	66 0f 2e 44 24 40    	ucomisd 0x40(%rsp),%xmm0
+ 2f680cc:	f2 41 0f 10 46 48    	movsd  0x48(%r14),%xmm0
+ 2f680d2:	0f 87 28 01 00 00    	ja     2f68200 <<standard::synth::Synthesizer>::set_parameters+0x1e50>
+ 2f680d8:	66 0f 2e 85 80 bd 01 	ucomisd 0x1bd80(%rbp),%xmm0
+ 2f680df:	00 
+ 2f680e0:	0f 85 1a 01 00 00    	jne    2f68200 <<standard::synth::Synthesizer>::set_parameters+0x1e50>
+ 2f680e6:	0f 8a 14 01 00 00    	jp     2f68200 <<standard::synth::Synthesizer>::set_parameters+0x1e50>
+ 2f680ec:	f2 41 0f 10 4e 50    	movsd  0x50(%r14),%xmm1
+ 2f680f2:	66 0f 2e 8d 88 bd 01 	ucomisd 0x1bd88(%rbp),%xmm1
+ 2f680f9:	00 
+ 2f680fa:	0f 85 00 01 00 00    	jne    2f68200 <<standard::synth::Synthesizer>::set_parameters+0x1e50>
+ 2f68100:	0f 8a fa 00 00 00    	jp     2f68200 <<standard::synth::Synthesizer>::set_parameters+0x1e50>
+ 2f68106:	f2 41 0f 10 46 58    	movsd  0x58(%r14),%xmm0
+ 2f6810c:	66 0f 2e 85 90 bd 01 	ucomisd 0x1bd90(%rbp),%xmm0
+ 2f68113:	00 
+ 2f68114:	75 06                	jne    2f6811c <<standard::synth::Synthesizer>::set_parameters+0x1d6c>
+ 2f68116:	0f 8b fb 02 00 00    	jnp    2f68417 <<standard::synth::Synthesizer>::set_parameters+0x2067>
+ 2f6811c:	48 8b b5 20 bd 01 00 	mov    0x1bd20(%rbp),%rsi
+ 2f68123:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f68127:	0f 83 d8 07 00 00    	jae    2f68905 <<standard::synth::Synthesizer>::set_parameters+0x2555>
+ 2f6812d:	48 85 f6             	test   %rsi,%rsi
+ 2f68130:	0f 84 e1 02 00 00    	je     2f68417 <<standard::synth::Synthesizer>::set_parameters+0x2067>
+ 2f68136:	f2 0f 59 05 3a e4 09 	mulsd  -0x2f61bc6(%rip),%xmm0        # 6578 <__abi_tag+0x627c>
+ 2f6813d:	fd 
+ 2f6813e:	f2 0f 58 05 1a e4 09 	addsd  -0x2f61be6(%rip),%xmm0        # 6560 <__abi_tag+0x6264>
+ 2f68145:	fd 
+ 2f68146:	48 69 f6 e8 0d 00 00 	imul   $0xde8,%rsi,%rsi
+ 2f6814d:	48 8d 8e 18 f2 ff ff 	lea    -0xde8(%rsi),%rcx
+ 2f68154:	48 ba 2d 9a 04 58 f3 	movabs $0x49a2cdf358049a2d,%rdx
+ 2f6815b:	cd a2 49 
+ 2f6815e:	48 89 c8             	mov    %rcx,%rax
+ 2f68161:	48 f7 e2             	mul    %rdx
+ 2f68164:	c1 ea 0a             	shr    $0xa,%edx
+ 2f68167:	ff c2                	inc    %edx
+ 2f68169:	48 89 e8             	mov    %rbp,%rax
+ 2f6816c:	83 e2 07             	and    $0x7,%edx
+ 2f6816f:	74 26                	je     2f68197 <<standard::synth::Synthesizer>::set_parameters+0x1de7>
+ 2f68171:	48 69 d2 e8 0d 00 00 	imul   $0xde8,%rdx,%rdx
+ 2f68178:	48 89 e8             	mov    %rbp,%rax
+ 2f6817b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ 2f68180:	f2 0f 11 80 90 0d 00 	movsd  %xmm0,0xd90(%rax)
+ 2f68187:	00 
+ 2f68188:	48 05 e8 0d 00 00    	add    $0xde8,%rax
+ 2f6818e:	48 81 c2 18 f2 ff ff 	add    $0xfffffffffffff218,%rdx
+ 2f68195:	75 e9                	jne    2f68180 <<standard::synth::Synthesizer>::set_parameters+0x1dd0>
+ 2f68197:	48 81 f9 58 61 00 00 	cmp    $0x6158,%rcx
+ 2f6819e:	0f 82 73 02 00 00    	jb     2f68417 <<standard::synth::Synthesizer>::set_parameters+0x2067>
+ 2f681a4:	48 01 ee             	add    %rbp,%rsi
+ 2f681a7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+ 2f681ae:	00 00 
+ 2f681b0:	f2 0f 11 80 90 0d 00 	movsd  %xmm0,0xd90(%rax)
+ 2f681b7:	00 
+ 2f681b8:	f2 0f 11 80 78 1b 00 	movsd  %xmm0,0x1b78(%rax)
+ 2f681bf:	00 
+ 2f681c0:	f2 0f 11 80 60 29 00 	movsd  %xmm0,0x2960(%rax)
+ 2f681c7:	00 
+ 2f681c8:	f2 0f 11 80 48 37 00 	movsd  %xmm0,0x3748(%rax)
+ 2f681cf:	00 
+ 2f681d0:	f2 0f 11 80 30 45 00 	movsd  %xmm0,0x4530(%rax)
+ 2f681d7:	00 
+ 2f681d8:	f2 0f 11 80 18 53 00 	movsd  %xmm0,0x5318(%rax)
+ 2f681df:	00 
+ 2f681e0:	f2 0f 11 80 00 61 00 	movsd  %xmm0,0x6100(%rax)
+ 2f681e7:	00 
+ 2f681e8:	f2 0f 11 80 e8 6e 00 	movsd  %xmm0,0x6ee8(%rax)
+ 2f681ef:	00 
+ 2f681f0:	48 05 40 6f 00 00    	add    $0x6f40,%rax
+ 2f681f6:	48 39 f0             	cmp    %rsi,%rax
+ 2f681f9:	75 b5                	jne    2f681b0 <<standard::synth::Synthesizer>::set_parameters+0x1e00>
+ 2f681fb:	e9 17 02 00 00       	jmp    2f68417 <<standard::synth::Synthesizer>::set_parameters+0x2067>
+ 2f68200:	f2 0f 59 05 a8 e3 09 	mulsd  -0x2f61c58(%rip),%xmm0        # 65b0 <__abi_tag+0x62b4>
+ 2f68207:	fd 
+ 2f68208:	ff 15 c2 00 05 00    	call   *0x500c2(%rip)        # 2fb82d0 <_DYNAMIC+0x350>
+ 2f6820e:	f2 0f 5d 05 2a e2 09 	minsd  -0x2f61dd6(%rip),%xmm0        # 6440 <__abi_tag+0x6144>
+ 2f68215:	fd 
+ 2f68216:	f2 48 0f 2c c0       	cvttsd2si %xmm0,%rax
+ 2f6821b:	48 89 c1             	mov    %rax,%rcx
+ 2f6821e:	48 c1 f9 3f          	sar    $0x3f,%rcx
+ 2f68222:	66 0f 28 c8          	movapd %xmm0,%xmm1
+ 2f68226:	f2 0f 5c 0d fa e2 09 	subsd  -0x2f61d06(%rip),%xmm1        # 6528 <__abi_tag+0x622c>
+ 2f6822d:	fd 
+ 2f6822e:	f2 48 0f 2c d1       	cvttsd2si %xmm1,%rdx
+ 2f68233:	48 21 ca             	and    %rcx,%rdx
+ 2f68236:	48 09 c2             	or     %rax,%rdx
+ 2f68239:	31 c0                	xor    %eax,%eax
+ 2f6823b:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f6823f:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f68243:	48 0f 43 c2          	cmovae %rdx,%rax
+ 2f68247:	66 0f 2e 05 c1 e1 09 	ucomisd -0x2f61e3f(%rip),%xmm0        # 6410 <__abi_tag+0x6114>
+ 2f6824e:	fd 
+ 2f6824f:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+ 2f68256:	48 0f 46 f8          	cmovbe %rax,%rdi
+ 2f6825a:	48 83 ff 07          	cmp    $0x7,%rdi
+ 2f6825e:	0f 83 db 06 00 00    	jae    2f6893f <<standard::synth::Synthesizer>::set_parameters+0x258f>
+ 2f68264:	48 8b b5 20 bd 01 00 	mov    0x1bd20(%rbp),%rsi
+ 2f6826b:	48 83 fe 21          	cmp    $0x21,%rsi
+ 2f6826f:	0f 83 40 06 00 00    	jae    2f688b5 <<standard::synth::Synthesizer>::set_parameters+0x2505>
+ 2f68275:	48 85 f6             	test   %rsi,%rsi
+ 2f68278:	0f 84 99 01 00 00    	je     2f68417 <<standard::synth::Synthesizer>::set_parameters+0x2067>
+ 2f6827e:	48 8d 05 ac 0f 0a fd 	lea    -0x2f5f054(%rip),%rax        # 9231 <anon.cdfb1ba2161b20585d6beea56850806d.0.llvm.5656612646171821561+0x9db>
+ 2f68285:	f2 41 0f 10 46 50    	movsd  0x50(%r14),%xmm0
+ 2f6828b:	f2 41 0f 10 4e 58    	movsd  0x58(%r14),%xmm1
+ 2f68291:	f2 0f 59 05 7f e3 09 	mulsd  -0x2f61c81(%rip),%xmm0        # 6618 <__abi_tag+0x631c>
+ 2f68298:	fd 
+ 2f68299:	f2 0f 58 05 1f e3 09 	addsd  -0x2f61ce1(%rip),%xmm0        # 65c0 <__abi_tag+0x62c4>
+ 2f682a0:	fd 
+ 2f682a1:	f2 0f 59 0d cf e2 09 	mulsd  -0x2f61d31(%rip),%xmm1        # 6578 <__abi_tag+0x627c>
+ 2f682a8:	fd 
+ 2f682a9:	f2 0f 58 0d af e2 09 	addsd  -0x2f61d51(%rip),%xmm1        # 6560 <__abi_tag+0x6264>
+ 2f682b0:	fd 
+ 2f682b1:	f2 0f 11 4c 24 10    	movsd  %xmm1,0x10(%rsp)
+ 2f682b7:	44 0f b6 3c 07       	movzbl (%rdi,%rax,1),%r15d
+ 2f682bc:	4c 69 e6 e8 0d 00 00 	imul   $0xde8,%rsi,%r12
+ 2f682c3:	f2 0f 5e 05 ed e2 09 	divsd  -0x2f61d13(%rip),%xmm0        # 65b8 <__abi_tag+0x62bc>
+ 2f682ca:	fd 
+ 2f682cb:	ff 15 ef fe 04 00    	call   *0x4feef(%rip)        # 2fb81c0 <exp2@GLIBC_2.29>
+ 2f682d1:	f2 0f 10 4c 24 10    	movsd  0x10(%rsp),%xmm1
+ 2f682d7:	49 8d 8c 24 18 f2 ff 	lea    -0xde8(%r12),%rcx
+ 2f682de:	ff 
+ 2f682df:	48 ba 2d 9a 04 58 f3 	movabs $0x49a2cdf358049a2d,%rdx
+ 2f682e6:	cd a2 49 
+ 2f682e9:	48 89 c8             	mov    %rcx,%rax
+ 2f682ec:	48 f7 e2             	mul    %rdx
+ 2f682ef:	c1 ea 0a             	shr    $0xa,%edx
+ 2f682f2:	ff c2                	inc    %edx
+ 2f682f4:	48 89 e8             	mov    %rbp,%rax
+ 2f682f7:	83 e2 07             	and    $0x7,%edx
+ 2f682fa:	74 3a                	je     2f68336 <<standard::synth::Synthesizer>::set_parameters+0x1f86>
+ 2f682fc:	48 69 d2 e8 0d 00 00 	imul   $0xde8,%rdx,%rdx
+ 2f68303:	48 89 e8             	mov    %rbp,%rax
+ 2f68306:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+ 2f6830d:	00 00 00 
+ 2f68310:	44 88 b8 e5 0d 00 00 	mov    %r15b,0xde5(%rax)
+ 2f68317:	f2 0f 11 80 88 0d 00 	movsd  %xmm0,0xd88(%rax)
+ 2f6831e:	00 
+ 2f6831f:	f2 0f 11 88 90 0d 00 	movsd  %xmm1,0xd90(%rax)
+ 2f68326:	00 
+ 2f68327:	48 05 e8 0d 00 00    	add    $0xde8,%rax
+ 2f6832d:	48 81 c2 18 f2 ff ff 	add    $0xfffffffffffff218,%rdx
+ 2f68334:	75 da                	jne    2f68310 <<standard::synth::Synthesizer>::set_parameters+0x1f60>
+ 2f68336:	48 81 f9 58 61 00 00 	cmp    $0x6158,%rcx
+ 2f6833d:	0f 82 d4 00 00 00    	jb     2f68417 <<standard::synth::Synthesizer>::set_parameters+0x2067>
+ 2f68343:	49 01 ec             	add    %rbp,%r12
+ 2f68346:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+ 2f6834d:	00 00 00 
+ 2f68350:	44 88 b8 e5 0d 00 00 	mov    %r15b,0xde5(%rax)
+ 2f68357:	f2 0f 11 80 88 0d 00 	movsd  %xmm0,0xd88(%rax)
+ 2f6835e:	00 
+ 2f6835f:	f2 0f 11 88 90 0d 00 	movsd  %xmm1,0xd90(%rax)
+ 2f68366:	00 
+ 2f68367:	44 88 b8 cd 1b 00 00 	mov    %r15b,0x1bcd(%rax)
+ 2f6836e:	f2 0f 11 80 70 1b 00 	movsd  %xmm0,0x1b70(%rax)
+ 2f68375:	00 
+ 2f68376:	f2 0f 11 88 78 1b 00 	movsd  %xmm1,0x1b78(%rax)
+ 2f6837d:	00 
+ 2f6837e:	44 88 b8 b5 29 00 00 	mov    %r15b,0x29b5(%rax)
+ 2f68385:	f2 0f 11 80 58 29 00 	movsd  %xmm0,0x2958(%rax)
+ 2f6838c:	00 
+ 2f6838d:	f2 0f 11 88 60 29 00 	movsd  %xmm1,0x2960(%rax)
+ 2f68394:	00 
+ 2f68395:	44 88 b8 9d 37 00 00 	mov    %r15b,0x379d(%rax)
+ 2f6839c:	f2 0f 11 80 40 37 00 	movsd  %xmm0,0x3740(%rax)
+ 2f683a3:	00 
+ 2f683a4:	f2 0f 11 88 48 37 00 	movsd  %xmm1,0x3748(%rax)
+ 2f683ab:	00 
+ 2f683ac:	44 88 b8 85 45 00 00 	mov    %r15b,0x4585(%rax)
+ 2f683b3:	f2 0f 11 80 28 45 00 	movsd  %xmm0,0x4528(%rax)
+ 2f683ba:	00 
+ 2f683bb:	f2 0f 11 88 30 45 00 	movsd  %xmm1,0x4530(%rax)
+ 2f683c2:	00 
+ 2f683c3:	44 88 b8 6d 53 00 00 	mov    %r15b,0x536d(%rax)
+ 2f683ca:	f2 0f 11 80 10 53 00 	movsd  %xmm0,0x5310(%rax)
+ 2f683d1:	00 
+ 2f683d2:	f2 0f 11 88 18 53 00 	movsd  %xmm1,0x5318(%rax)
+ 2f683d9:	00 
+ 2f683da:	44 88 b8 55 61 00 00 	mov    %r15b,0x6155(%rax)
+ 2f683e1:	f2 0f 11 80 f8 60 00 	movsd  %xmm0,0x60f8(%rax)
+ 2f683e8:	00 
+ 2f683e9:	f2 0f 11 88 00 61 00 	movsd  %xmm1,0x6100(%rax)
+ 2f683f0:	00 
+ 2f683f1:	44 88 b8 3d 6f 00 00 	mov    %r15b,0x6f3d(%rax)
+ 2f683f8:	f2 0f 11 80 e0 6e 00 	movsd  %xmm0,0x6ee0(%rax)
+ 2f683ff:	00 
+ 2f68400:	f2 0f 11 88 e8 6e 00 	movsd  %xmm1,0x6ee8(%rax)
+ 2f68407:	00 
+ 2f68408:	48 05 40 6f 00 00    	add    $0x6f40,%rax
+ 2f6840e:	4c 39 e0             	cmp    %r12,%rax
+ 2f68411:	0f 85 39 ff ff ff    	jne    2f68350 <<standard::synth::Synthesizer>::set_parameters+0x1fa0>
+ 2f68417:	f2 0f 10 85 30 be 01 	movsd  0x1be30(%rbp),%xmm0
+ 2f6841e:	00 
+ 2f6841f:	f2 0f 11 44 24 10    	movsd  %xmm0,0x10(%rsp)
+ 2f68425:	ba 10 01 00 00       	mov    $0x110,%edx
+ 2f6842a:	4c 89 ef             	mov    %r13,%rdi
+ 2f6842d:	4c 89 f6             	mov    %r14,%rsi
+ 2f68430:	ff 15 a2 fd 04 00    	call   *0x4fda2(%rip)        # 2fb81d8 <memcpy@GLIBC_2.14>
+ 2f68436:	f2 0f 10 44 24 50    	movsd  0x50(%rsp),%xmm0
+ 2f6843c:	66 0f 2e 44 24 10    	ucomisd 0x10(%rsp),%xmm0
+ 2f68442:	44 8b b4 24 8c 00 00 	mov    0x8c(%rsp),%r14d
+ 2f68449:	00 
+ 2f6844a:	75 06                	jne    2f68452 <<standard::synth::Synthesizer>::set_parameters+0x20a2>
+ 2f6844c:	0f 8b 24 04 00 00    	jnp    2f68876 <<standard::synth::Synthesizer>::set_parameters+0x24c6>
+ 2f68452:	0f b6 85 10 bd 01 00 	movzbl 0x1bd10(%rbp),%eax
+ 2f68459:	88 85 e2 be 01 00    	mov    %al,0x1bee2(%rbp)
+ 2f6845f:	80 bd e0 be 01 00 00 	cmpb   $0x0,0x1bee0(%rbp)
+ 2f68466:	0f 85 0a 04 00 00    	jne    2f68876 <<standard::synth::Synthesizer>::set_parameters+0x24c6>
+ 2f6846c:	88 85 e1 be 01 00    	mov    %al,0x1bee1(%rbp)
+ 2f68472:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f68476:	66 0f 11 85 48 0d 00 	movupd %xmm0,0xd48(%rbp)
+ 2f6847d:	00 
+ 2f6847e:	66 0f 11 85 58 0d 00 	movupd %xmm0,0xd58(%rbp)
+ 2f68485:	00 
+ 2f68486:	66 0f 11 85 68 0d 00 	movupd %xmm0,0xd68(%rbp)
+ 2f6848d:	00 
+ 2f6848e:	66 0f 11 85 78 0d 00 	movupd %xmm0,0xd78(%rbp)
+ 2f68495:	00 
+ 2f68496:	66 0f 11 85 30 1b 00 	movupd %xmm0,0x1b30(%rbp)
+ 2f6849d:	00 
+ 2f6849e:	66 0f 11 85 40 1b 00 	movupd %xmm0,0x1b40(%rbp)
+ 2f684a5:	00 
+ 2f684a6:	66 0f 11 85 50 1b 00 	movupd %xmm0,0x1b50(%rbp)
+ 2f684ad:	00 
+ 2f684ae:	66 0f 11 85 60 1b 00 	movupd %xmm0,0x1b60(%rbp)
+ 2f684b5:	00 
+ 2f684b6:	66 0f 11 85 18 29 00 	movupd %xmm0,0x2918(%rbp)
+ 2f684bd:	00 
+ 2f684be:	66 0f 11 85 28 29 00 	movupd %xmm0,0x2928(%rbp)
+ 2f684c5:	00 
+ 2f684c6:	66 0f 11 85 38 29 00 	movupd %xmm0,0x2938(%rbp)
+ 2f684cd:	00 
+ 2f684ce:	66 0f 11 85 48 29 00 	movupd %xmm0,0x2948(%rbp)
+ 2f684d5:	00 
+ 2f684d6:	66 0f 11 85 00 37 00 	movupd %xmm0,0x3700(%rbp)
+ 2f684dd:	00 
+ 2f684de:	66 0f 11 85 10 37 00 	movupd %xmm0,0x3710(%rbp)
+ 2f684e5:	00 
+ 2f684e6:	66 0f 11 85 20 37 00 	movupd %xmm0,0x3720(%rbp)
+ 2f684ed:	00 
+ 2f684ee:	66 0f 11 85 30 37 00 	movupd %xmm0,0x3730(%rbp)
+ 2f684f5:	00 
+ 2f684f6:	66 0f 11 85 18 45 00 	movupd %xmm0,0x4518(%rbp)
+ 2f684fd:	00 
+ 2f684fe:	66 0f 11 85 08 45 00 	movupd %xmm0,0x4508(%rbp)
+ 2f68505:	00 
+ 2f68506:	66 0f 11 85 f8 44 00 	movupd %xmm0,0x44f8(%rbp)
+ 2f6850d:	00 
+ 2f6850e:	66 0f 11 85 e8 44 00 	movupd %xmm0,0x44e8(%rbp)
+ 2f68515:	00 
+ 2f68516:	66 0f 11 85 00 53 00 	movupd %xmm0,0x5300(%rbp)
+ 2f6851d:	00 
+ 2f6851e:	66 0f 11 85 f0 52 00 	movupd %xmm0,0x52f0(%rbp)
+ 2f68525:	00 
+ 2f68526:	66 0f 11 85 e0 52 00 	movupd %xmm0,0x52e0(%rbp)
+ 2f6852d:	00 
+ 2f6852e:	66 0f 11 85 d0 52 00 	movupd %xmm0,0x52d0(%rbp)
+ 2f68535:	00 
+ 2f68536:	66 0f 11 85 e8 60 00 	movupd %xmm0,0x60e8(%rbp)
+ 2f6853d:	00 
+ 2f6853e:	66 0f 11 85 d8 60 00 	movupd %xmm0,0x60d8(%rbp)
+ 2f68545:	00 
+ 2f68546:	66 0f 11 85 c8 60 00 	movupd %xmm0,0x60c8(%rbp)
+ 2f6854d:	00 
+ 2f6854e:	66 0f 11 85 b8 60 00 	movupd %xmm0,0x60b8(%rbp)
+ 2f68555:	00 
+ 2f68556:	66 0f 11 85 d0 6e 00 	movupd %xmm0,0x6ed0(%rbp)
+ 2f6855d:	00 
+ 2f6855e:	66 0f 11 85 c0 6e 00 	movupd %xmm0,0x6ec0(%rbp)
+ 2f68565:	00 
+ 2f68566:	66 0f 11 85 b0 6e 00 	movupd %xmm0,0x6eb0(%rbp)
+ 2f6856d:	00 
+ 2f6856e:	66 0f 11 85 a0 6e 00 	movupd %xmm0,0x6ea0(%rbp)
+ 2f68575:	00 
+ 2f68576:	66 0f 11 85 b8 7c 00 	movupd %xmm0,0x7cb8(%rbp)
+ 2f6857d:	00 
+ 2f6857e:	66 0f 11 85 a8 7c 00 	movupd %xmm0,0x7ca8(%rbp)
+ 2f68585:	00 
+ 2f68586:	66 0f 11 85 98 7c 00 	movupd %xmm0,0x7c98(%rbp)
+ 2f6858d:	00 
+ 2f6858e:	66 0f 11 85 88 7c 00 	movupd %xmm0,0x7c88(%rbp)
+ 2f68595:	00 
+ 2f68596:	66 0f 11 85 a0 8a 00 	movupd %xmm0,0x8aa0(%rbp)
+ 2f6859d:	00 
+ 2f6859e:	66 0f 11 85 90 8a 00 	movupd %xmm0,0x8a90(%rbp)
+ 2f685a5:	00 
+ 2f685a6:	66 0f 11 85 80 8a 00 	movupd %xmm0,0x8a80(%rbp)
+ 2f685ad:	00 
+ 2f685ae:	66 0f 11 85 70 8a 00 	movupd %xmm0,0x8a70(%rbp)
+ 2f685b5:	00 
+ 2f685b6:	66 0f 11 85 88 98 00 	movupd %xmm0,0x9888(%rbp)
+ 2f685bd:	00 
+ 2f685be:	66 0f 11 85 78 98 00 	movupd %xmm0,0x9878(%rbp)
+ 2f685c5:	00 
+ 2f685c6:	66 0f 11 85 68 98 00 	movupd %xmm0,0x9868(%rbp)
+ 2f685cd:	00 
+ 2f685ce:	66 0f 11 85 58 98 00 	movupd %xmm0,0x9858(%rbp)
+ 2f685d5:	00 
+ 2f685d6:	66 0f 11 85 70 a6 00 	movupd %xmm0,0xa670(%rbp)
+ 2f685dd:	00 
+ 2f685de:	66 0f 11 85 60 a6 00 	movupd %xmm0,0xa660(%rbp)
+ 2f685e5:	00 
+ 2f685e6:	66 0f 11 85 50 a6 00 	movupd %xmm0,0xa650(%rbp)
+ 2f685ed:	00 
+ 2f685ee:	66 0f 11 85 40 a6 00 	movupd %xmm0,0xa640(%rbp)
+ 2f685f5:	00 
+ 2f685f6:	66 0f 11 85 58 b4 00 	movupd %xmm0,0xb458(%rbp)
+ 2f685fd:	00 
+ 2f685fe:	66 0f 11 85 48 b4 00 	movupd %xmm0,0xb448(%rbp)
+ 2f68605:	00 
+ 2f68606:	66 0f 11 85 38 b4 00 	movupd %xmm0,0xb438(%rbp)
+ 2f6860d:	00 
+ 2f6860e:	66 0f 11 85 28 b4 00 	movupd %xmm0,0xb428(%rbp)
+ 2f68615:	00 
+ 2f68616:	66 0f 11 85 40 c2 00 	movupd %xmm0,0xc240(%rbp)
+ 2f6861d:	00 
+ 2f6861e:	66 0f 11 85 30 c2 00 	movupd %xmm0,0xc230(%rbp)
+ 2f68625:	00 
+ 2f68626:	66 0f 11 85 20 c2 00 	movupd %xmm0,0xc220(%rbp)
+ 2f6862d:	00 
+ 2f6862e:	66 0f 11 85 10 c2 00 	movupd %xmm0,0xc210(%rbp)
+ 2f68635:	00 
+ 2f68636:	66 0f 11 85 28 d0 00 	movupd %xmm0,0xd028(%rbp)
+ 2f6863d:	00 
+ 2f6863e:	66 0f 11 85 18 d0 00 	movupd %xmm0,0xd018(%rbp)
+ 2f68645:	00 
+ 2f68646:	66 0f 11 85 08 d0 00 	movupd %xmm0,0xd008(%rbp)
+ 2f6864d:	00 
+ 2f6864e:	66 0f 11 85 f8 cf 00 	movupd %xmm0,0xcff8(%rbp)
+ 2f68655:	00 
+ 2f68656:	66 0f 11 85 10 de 00 	movupd %xmm0,0xde10(%rbp)
+ 2f6865d:	00 
+ 2f6865e:	66 0f 11 85 00 de 00 	movupd %xmm0,0xde00(%rbp)
+ 2f68665:	00 
+ 2f68666:	66 0f 11 85 f0 dd 00 	movupd %xmm0,0xddf0(%rbp)
+ 2f6866d:	00 
+ 2f6866e:	66 0f 11 85 e0 dd 00 	movupd %xmm0,0xdde0(%rbp)
+ 2f68675:	00 
+ 2f68676:	66 0f 11 85 f8 eb 00 	movupd %xmm0,0xebf8(%rbp)
+ 2f6867d:	00 
+ 2f6867e:	66 0f 11 85 e8 eb 00 	movupd %xmm0,0xebe8(%rbp)
+ 2f68685:	00 
+ 2f68686:	66 0f 11 85 d8 eb 00 	movupd %xmm0,0xebd8(%rbp)
+ 2f6868d:	00 
+ 2f6868e:	66 0f 11 85 c8 eb 00 	movupd %xmm0,0xebc8(%rbp)
+ 2f68695:	00 
+ 2f68696:	66 0f 11 85 e0 f9 00 	movupd %xmm0,0xf9e0(%rbp)
+ 2f6869d:	00 
+ 2f6869e:	66 0f 11 85 d0 f9 00 	movupd %xmm0,0xf9d0(%rbp)
+ 2f686a5:	00 
+ 2f686a6:	66 0f 11 85 c0 f9 00 	movupd %xmm0,0xf9c0(%rbp)
+ 2f686ad:	00 
+ 2f686ae:	66 0f 11 85 b0 f9 00 	movupd %xmm0,0xf9b0(%rbp)
+ 2f686b5:	00 
+ 2f686b6:	66 0f 11 85 c8 07 01 	movupd %xmm0,0x107c8(%rbp)
+ 2f686bd:	00 
+ 2f686be:	66 0f 11 85 b8 07 01 	movupd %xmm0,0x107b8(%rbp)
+ 2f686c5:	00 
+ 2f686c6:	66 0f 11 85 a8 07 01 	movupd %xmm0,0x107a8(%rbp)
+ 2f686cd:	00 
+ 2f686ce:	66 0f 11 85 98 07 01 	movupd %xmm0,0x10798(%rbp)
+ 2f686d5:	00 
+ 2f686d6:	66 0f 11 85 b0 15 01 	movupd %xmm0,0x115b0(%rbp)
+ 2f686dd:	00 
+ 2f686de:	66 0f 11 85 a0 15 01 	movupd %xmm0,0x115a0(%rbp)
+ 2f686e5:	00 
+ 2f686e6:	66 0f 11 85 90 15 01 	movupd %xmm0,0x11590(%rbp)
+ 2f686ed:	00 
+ 2f686ee:	66 0f 11 85 80 15 01 	movupd %xmm0,0x11580(%rbp)
+ 2f686f5:	00 
+ 2f686f6:	66 0f 11 85 98 23 01 	movupd %xmm0,0x12398(%rbp)
+ 2f686fd:	00 
+ 2f686fe:	66 0f 11 85 88 23 01 	movupd %xmm0,0x12388(%rbp)
+ 2f68705:	00 
+ 2f68706:	66 0f 11 85 78 23 01 	movupd %xmm0,0x12378(%rbp)
+ 2f6870d:	00 
+ 2f6870e:	66 0f 11 85 68 23 01 	movupd %xmm0,0x12368(%rbp)
+ 2f68715:	00 
+ 2f68716:	66 0f 11 85 80 31 01 	movupd %xmm0,0x13180(%rbp)
+ 2f6871d:	00 
+ 2f6871e:	66 0f 11 85 70 31 01 	movupd %xmm0,0x13170(%rbp)
+ 2f68725:	00 
+ 2f68726:	66 0f 11 85 60 31 01 	movupd %xmm0,0x13160(%rbp)
+ 2f6872d:	00 
+ 2f6872e:	66 0f 11 85 50 31 01 	movupd %xmm0,0x13150(%rbp)
+ 2f68735:	00 
+ 2f68736:	66 0f 11 85 68 3f 01 	movupd %xmm0,0x13f68(%rbp)
+ 2f6873d:	00 
+ 2f6873e:	66 0f 11 85 58 3f 01 	movupd %xmm0,0x13f58(%rbp)
+ 2f68745:	00 
+ 2f68746:	66 0f 11 85 48 3f 01 	movupd %xmm0,0x13f48(%rbp)
+ 2f6874d:	00 
+ 2f6874e:	66 0f 11 85 38 3f 01 	movupd %xmm0,0x13f38(%rbp)
+ 2f68755:	00 
+ 2f68756:	66 0f 11 85 50 4d 01 	movupd %xmm0,0x14d50(%rbp)
+ 2f6875d:	00 
+ 2f6875e:	66 0f 11 85 40 4d 01 	movupd %xmm0,0x14d40(%rbp)
+ 2f68765:	00 
+ 2f68766:	66 0f 11 85 30 4d 01 	movupd %xmm0,0x14d30(%rbp)
+ 2f6876d:	00 
+ 2f6876e:	66 0f 11 85 20 4d 01 	movupd %xmm0,0x14d20(%rbp)
+ 2f68775:	00 
+ 2f68776:	66 0f 11 85 38 5b 01 	movupd %xmm0,0x15b38(%rbp)
+ 2f6877d:	00 
+ 2f6877e:	66 0f 11 85 28 5b 01 	movupd %xmm0,0x15b28(%rbp)
+ 2f68785:	00 
+ 2f68786:	66 0f 11 85 18 5b 01 	movupd %xmm0,0x15b18(%rbp)
+ 2f6878d:	00 
+ 2f6878e:	66 0f 11 85 08 5b 01 	movupd %xmm0,0x15b08(%rbp)
+ 2f68795:	00 
+ 2f68796:	66 0f 11 85 20 69 01 	movupd %xmm0,0x16920(%rbp)
+ 2f6879d:	00 
+ 2f6879e:	66 0f 11 85 10 69 01 	movupd %xmm0,0x16910(%rbp)
+ 2f687a5:	00 
+ 2f687a6:	66 0f 11 85 00 69 01 	movupd %xmm0,0x16900(%rbp)
+ 2f687ad:	00 
+ 2f687ae:	66 0f 11 85 f0 68 01 	movupd %xmm0,0x168f0(%rbp)
+ 2f687b5:	00 
+ 2f687b6:	66 0f 11 85 08 77 01 	movupd %xmm0,0x17708(%rbp)
+ 2f687bd:	00 
+ 2f687be:	66 0f 11 85 f8 76 01 	movupd %xmm0,0x176f8(%rbp)
+ 2f687c5:	00 
+ 2f687c6:	66 0f 11 85 e8 76 01 	movupd %xmm0,0x176e8(%rbp)
+ 2f687cd:	00 
+ 2f687ce:	66 0f 11 85 d8 76 01 	movupd %xmm0,0x176d8(%rbp)
+ 2f687d5:	00 
+ 2f687d6:	66 0f 11 85 f0 84 01 	movupd %xmm0,0x184f0(%rbp)
+ 2f687dd:	00 
+ 2f687de:	66 0f 11 85 e0 84 01 	movupd %xmm0,0x184e0(%rbp)
+ 2f687e5:	00 
+ 2f687e6:	66 0f 11 85 d0 84 01 	movupd %xmm0,0x184d0(%rbp)
+ 2f687ed:	00 
+ 2f687ee:	66 0f 11 85 c0 84 01 	movupd %xmm0,0x184c0(%rbp)
+ 2f687f5:	00 
+ 2f687f6:	66 0f 11 85 d8 92 01 	movupd %xmm0,0x192d8(%rbp)
+ 2f687fd:	00 
+ 2f687fe:	66 0f 11 85 c8 92 01 	movupd %xmm0,0x192c8(%rbp)
+ 2f68805:	00 
+ 2f68806:	66 0f 11 85 b8 92 01 	movupd %xmm0,0x192b8(%rbp)
+ 2f6880d:	00 
+ 2f6880e:	66 0f 11 85 a8 92 01 	movupd %xmm0,0x192a8(%rbp)
+ 2f68815:	00 
+ 2f68816:	66 0f 11 85 c0 a0 01 	movupd %xmm0,0x1a0c0(%rbp)
+ 2f6881d:	00 
+ 2f6881e:	66 0f 11 85 b0 a0 01 	movupd %xmm0,0x1a0b0(%rbp)
+ 2f68825:	00 
+ 2f68826:	66 0f 11 85 a0 a0 01 	movupd %xmm0,0x1a0a0(%rbp)
+ 2f6882d:	00 
+ 2f6882e:	66 0f 11 85 90 a0 01 	movupd %xmm0,0x1a090(%rbp)
+ 2f68835:	00 
+ 2f68836:	66 0f 11 85 a8 ae 01 	movupd %xmm0,0x1aea8(%rbp)
+ 2f6883d:	00 
+ 2f6883e:	66 0f 11 85 98 ae 01 	movupd %xmm0,0x1ae98(%rbp)
+ 2f68845:	00 
+ 2f68846:	66 0f 11 85 88 ae 01 	movupd %xmm0,0x1ae88(%rbp)
+ 2f6884d:	00 
+ 2f6884e:	66 0f 11 85 78 ae 01 	movupd %xmm0,0x1ae78(%rbp)
+ 2f68855:	00 
+ 2f68856:	66 0f 11 85 90 bc 01 	movupd %xmm0,0x1bc90(%rbp)
+ 2f6885d:	00 
+ 2f6885e:	66 0f 11 85 80 bc 01 	movupd %xmm0,0x1bc80(%rbp)
+ 2f68865:	00 
+ 2f68866:	66 0f 11 85 70 bc 01 	movupd %xmm0,0x1bc70(%rbp)
+ 2f6886d:	00 
+ 2f6886e:	66 0f 11 85 60 bc 01 	movupd %xmm0,0x1bc60(%rbp)
+ 2f68875:	00 
+ 2f68876:	41 80 f6 01          	xor    $0x1,%r14b
+ 2f6887a:	44 89 f0             	mov    %r14d,%eax
+ 2f6887d:	48 81 c4 28 02 00 00 	add    $0x228,%rsp
+ 2f68884:	5b                   	pop    %rbx
+ 2f68885:	41 5c                	pop    %r12
+ 2f68887:	41 5d                	pop    %r13
+ 2f68889:	41 5e                	pop    %r14
+ 2f6888b:	41 5f                	pop    %r15
+ 2f6888d:	5d                   	pop    %rbp
+ 2f6888e:	c3                   	ret
+ 2f6888f:	48 8d 0d 1a d1 04 00 	lea    0x4d11a(%rip),%rcx        # 2fb59b0 <__frame_dummy_init_array_entry+0x3f0>
+ 2f68896:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f6889b:	31 ff                	xor    %edi,%edi
+ 2f6889d:	ff 15 2d f9 04 00    	call   *0x4f92d(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f688a3:	48 8d 0d 4e d1 04 00 	lea    0x4d14e(%rip),%rcx        # 2fb59f8 <__frame_dummy_init_array_entry+0x438>
+ 2f688aa:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f688af:	ff 15 1b f9 04 00    	call   *0x4f91b(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f688b5:	48 8d 0d ac d0 04 00 	lea    0x4d0ac(%rip),%rcx        # 2fb5968 <__frame_dummy_init_array_entry+0x3a8>
+ 2f688bc:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f688c1:	31 ff                	xor    %edi,%edi
+ 2f688c3:	ff 15 07 f9 04 00    	call   *0x4f907(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f688c9:	48 8d 0d b0 d0 04 00 	lea    0x4d0b0(%rip),%rcx        # 2fb5980 <__frame_dummy_init_array_entry+0x3c0>
+ 2f688d0:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f688d5:	31 ff                	xor    %edi,%edi
+ 2f688d7:	ff 15 f3 f8 04 00    	call   *0x4f8f3(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f688dd:	48 8d 0d fc d0 04 00 	lea    0x4d0fc(%rip),%rcx        # 2fb59e0 <__frame_dummy_init_array_entry+0x420>
+ 2f688e4:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f688e9:	31 ff                	xor    %edi,%edi
+ 2f688eb:	ff 15 df f8 04 00    	call   *0x4f8df(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f688f1:	48 8d 0d d0 d0 04 00 	lea    0x4d0d0(%rip),%rcx        # 2fb59c8 <__frame_dummy_init_array_entry+0x408>
+ 2f688f8:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f688fd:	31 ff                	xor    %edi,%edi
+ 2f688ff:	ff 15 cb f8 04 00    	call   *0x4f8cb(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f68905:	48 8d 0d 2c d0 04 00 	lea    0x4d02c(%rip),%rcx        # 2fb5938 <__frame_dummy_init_array_entry+0x378>
+ 2f6890c:	ba 20 00 00 00       	mov    $0x20,%edx
+ 2f68911:	31 ff                	xor    %edi,%edi
+ 2f68913:	ff 15 b7 f8 04 00    	call   *0x4f8b7(%rip)        # 2fb81d0 <_DYNAMIC+0x250>
+ 2f68919:	48 8d 3d 18 09 0a fd 	lea    -0x2f5f6e8(%rip),%rdi        # 9238 <anon.cdfb1ba2161b20585d6beea56850806d.0.llvm.5656612646171821561+0x9e2>
+ 2f68920:	48 8d 15 71 d0 04 00 	lea    0x4d071(%rip),%rdx        # 2fb5998 <__frame_dummy_init_array_entry+0x3d8>
+ 2f68927:	be 12 00 00 00       	mov    $0x12,%esi
+ 2f6892c:	ff 15 6e f9 04 00    	call   *0x4f96e(%rip)        # 2fb82a0 <_DYNAMIC+0x320>
+ 2f68932:	48 8d 3d b7 cf 04 00 	lea    0x4cfb7(%rip),%rdi        # 2fb58f0 <__frame_dummy_init_array_entry+0x330>
+ 2f68939:	ff 15 71 f9 04 00    	call   *0x4f971(%rip)        # 2fb82b0 <_DYNAMIC+0x330>
+ 2f6893f:	48 8d 15 0a d0 04 00 	lea    0x4d00a(%rip),%rdx        # 2fb5950 <__frame_dummy_init_array_entry+0x390>
+ 2f68946:	be 07 00 00 00       	mov    $0x7,%esi
+ 2f6894b:	ff 15 67 f8 04 00    	call   *0x4f867(%rip)        # 2fb81b8 <_DYNAMIC+0x238>
+ 2f68951:	48 8d 15 28 d2 04 00 	lea    0x4d228(%rip),%rdx        # 2fb5b80 <anon.cdfb1ba2161b20585d6beea56850806d.4.llvm.5656612646171821561>
+ 2f68958:	be 03 00 00 00       	mov    $0x3,%esi
+ 2f6895d:	ff 15 55 f8 04 00    	call   *0x4f855(%rip)        # 2fb81b8 <_DYNAMIC+0x238>
+ 2f68963:	48 8d 3d 36 df 09 fd 	lea    -0x2f620ca(%rip),%rdi        # 68a0 <__abi_tag+0x65a4>
+ 2f6896a:	48 8d 15 97 cf 04 00 	lea    0x4cf97(%rip),%rdx        # 2fb5908 <__frame_dummy_init_array_entry+0x348>
+ 2f68971:	be 10 00 00 00       	mov    $0x10,%esi
+ 2f68976:	ff 15 24 f9 04 00    	call   *0x4f924(%rip)        # 2fb82a0 <_DYNAMIC+0x320>
+ 2f6897c:	48 8d 15 9d cf 04 00 	lea    0x4cf9d(%rip),%rdx        # 2fb5920 <__frame_dummy_init_array_entry+0x360>
+ 2f68983:	be 03 00 00 00       	mov    $0x3,%esi
+ 2f68988:	ff 15 2a f8 04 00    	call   *0x4f82a(%rip)        # 2fb81b8 <_DYNAMIC+0x238>
+ 2f6898e:	cc                   	int3
+ 2f6898f:	cc                   	int3

@@ -34,6 +34,6 @@ Intel Core i9-14900K、CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=1
 
 PMは3.14%、Mod自動化は0.90%短縮した。一方、Triangleは1.18%、コード音色は1.37%、Cutoff自動化は1.55%、Pan自動化は1.59%遅くなるなど、10ケースで有意な悪化が生じた。特殊化によるPMの改善だけでは全体の悪化を補えないため、この構成は採用しない。
 
-31個の発振器テストが成功し、12種類の急変・多声音・高Gain条件で最終出力はf64/f32とも完全一致した。性能測定の全19ケースでも波形fingerprintは一致した。
+31個の発振器テストが成功し、12種類の急変・多声音・高Gain条件で最終出力はf64/f32とも数値として全サンプル一致した。性能測定の全19ケースでも波形fingerprintは一致した。
 
 [全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O26-sine-fixed-table/sine-exact.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O26-sine-fixed-table/sine-exact.patch) / [音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O26-sine-fixed-table/sine-exact-stress/audio.json)

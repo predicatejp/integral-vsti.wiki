@@ -38,6 +38,6 @@ Intel Core i9-14900K CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=16�
 
 100テストとClippyが成功した。
 
-標準19ケースの音声指紋は全て一致した。急変・Noise・最大発音数・高ゲイン等のstress 12条件はf64/float32とも全サンプル完全一致。
+標準19ケースの音声指紋は全て一致した。急変・Noise・最大発音数・高ゲイン等のstress 12条件はf64/float32とも全サンプルの数値が一致。
 
 [20ブロック全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O20-cached-unison-count/cached-count-full.json)・[初期10ブロック](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O20-cached-unison-count/cached-count.json)・[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O20-cached-unison-count/cached-count.patch)・[stress全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O20-cached-unison-count/cached-count-final-stress/audio.json)

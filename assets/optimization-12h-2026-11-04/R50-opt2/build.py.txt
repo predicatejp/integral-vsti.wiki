@@ -1,0 +1,9 @@
+from pathlib import Path
+import os,shutil,subprocess,hashlib,json,time
+os.sched_setaffinity(0,{10})
+r=Path('<campaign>');root=Path('<repository>');d=r/'compiler-options';d.mkdir(exist_ok=True);shutil.copytree(root/'src',d/'src');(d/'benchmarks').mkdir();shutil.copy2(r/'block-control-standard.rs',d/'benchmarks/standard.rs')
+common=['--edition=2024','-D','warnings','-C','panic=abort'];configs={'default':['-C','opt-level=3','-C','codegen-units=16'],'cgu1':['-C','opt-level=3','-C','codegen-units=1'],'opt2':['-C','opt-level=2','-C','codegen-units=16']};meta={'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'rustc':subprocess.check_output(['rustc','--version','--verbose'],text=True),'harness_sha256':hashlib.sha256((d/'benchmarks/standard.rs').read_bytes()).hexdigest(),'configs':{}}
+(d/'source.patch').write_bytes(subprocess.check_output(['git','diff','27ecc45','HEAD','--','src'],cwd=root))
+for name,flags in configs.items():
+ start=time.monotonic();subprocess.run(['rustc',*common,*flags,'benchmarks/standard.rs','-o',name],cwd=d,check=True);meta['configs'][name]={'flags':common+flags,'build_seconds':time.monotonic()-start,'binary_sha256':hashlib.sha256((d/name).read_bytes()).hexdigest(),'binary_bytes':(d/name).stat().st_size};print(name,meta['configs'][name],flush=True)
+(d/'metadata.json').write_text(json.dumps(meta,indent=2));print('done',flush=True)

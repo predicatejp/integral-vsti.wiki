@@ -45,7 +45,7 @@ Voiceは親が範囲検証した定常設定を受け取り、ノート周波数
 
 ## 精度と結論
 
-全100テストが成功した。標準測定の全ケースで音声指紋・ピーク・RMSが一致し、4 stressケース×3レート×6秒でも全サンプルが完全一致した。
+全100テストが成功した。標準測定の全ケースで音声指紋・ピーク・RMSが一致し、4 stressケース×3レート×6秒でも全サンプルの数値が一致した。
 
 [[assets/optimization-12h-2026-11-04/O7-validated-input/validated-stress/absolute-error.png|alt=stressの最大絶対サンプル誤差]]
 

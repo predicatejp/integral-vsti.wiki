@@ -1,0 +1,22 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index 2312394..1de3793 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -88,9 +88,16 @@ impl Distortion {
+         output: &mut [[f64; 2]],
+         gain: f64,
+     ) {
++        let mut local = Self {
++            state: DistortionState {
++                input: self.state.input,
++                integral: self.state.integral,
++            },
++        };
+         for (input, output) in input.iter().zip(output) {
+-            *output = self.process_adaa_inner_sample::<SOFT>(*input, gain);
++            *output = local.process_adaa_inner_sample::<SOFT>(*input, gain);
+         }
++        self.state = local.state;
+     }
+ 
+     // ADAAの大きな計算経路を分離し、Noneの経路にレジスター退避を持ち込まない。

@@ -21,6 +21,6 @@ Intel Core i9-14900K CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=16�
 
 ## 精度
 
-31テストが成功し、stress 4ケース×3レート×6秒は全サンプル完全一致した。
+31テストが成功し、stress 4ケース×3レート×6秒は全サンプルの数値が一致した。
 
 [全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O14-pm-phase-update/pm-phase-once.json)・[実装差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O14-pm-phase-update/pm-phase-once.patch)・[stress精度](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O14-pm-phase-update/pm-phase-once-stress/audio.json)

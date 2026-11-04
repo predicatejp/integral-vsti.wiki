@@ -1,0 +1,38 @@
+{
+  "commit": "0faf609",
+  "seed_hex": "413fa679b6b852d1",
+  "intervals": 100000,
+  "reference": "scalar generation with all oscillator preparation bits cleared before every sample",
+  "candidate": "normal mask plus phase modulation series",
+  "samples_per_interval": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    31,
+    32,
+    33,
+    64,
+    127
+  ],
+  "sample_rates": [
+    44100,
+    44100.1,
+    48000,
+    96000,
+    192000
+  ],
+  "comparisons": {
+    "samples": 3019881,
+    "max_error": 0.0,
+    "max_error_f32": 0.0,
+    "differing_bits": 0,
+    "state_diffs": 0,
+    "inactive_input_diffs": 22274,
+    "active_to_inactive": 6693,
+    "inactive_to_active": 6694
+  },
+  "state_comparison": "initialized fields via Debug; excludes the new preparation mask and inactive OscillatorInput.phase_modulated; all remaining fields equal",
+  "inactive_input_difference": "pipeline synchronizes phase_modulated while scalar leaves it until active generation; next Note On invalidates all preparation bits"
+}

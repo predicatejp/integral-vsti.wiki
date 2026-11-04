@@ -1,6 +1,6 @@
 # Distortionの系列処理で呼出しと履歴読出しを減らす
 
-固定設定の系列をまとめてDistortionへ渡し、型の分岐と関数呼出しをサンプルごとに繰り返す負荷を減らした。更新した統合点`8123d26`に対する標準19条件ではHard leadが9.78%、Soft bassが4.42%短縮し、有意な悪化はなかった。標準・負荷音声69条件と約960万サンプルの単体比較はbit単位で一致した。
+固定設定の系列をまとめてDistortionへ渡し、型の分岐と関数呼出しをサンプルごとに繰り返す負荷を減らした。更新した統合点`8123d26`に対する標準19条件ではHard leadが9.78%、Soft bassが4.42%短縮し、有意な悪化はなかった。標準・負荷音声69条件は数値として全サンプル一致し、約960万サンプルの単体比較はbit単位で一致した。
 
 [[assets/optimization-12h-2026-11-04/D13-distortion-series/assets/distortion-series/standard-performance.png|alt=標準性能]]
 
@@ -78,7 +78,7 @@ NoiseのGain 0/9dB、Widthを持つステレオ、Gain 36dBで4/8/32Voice、Widt
 
 ## 統合点を更新した候補
 
-Hardの不要F2書込みを除いた`8123d26`へ同じ系列変更を適用し、候補を`459fa1c`として保存した。この基点でも標準57条件・stress12条件のf64/f32出力は完全一致し、DSP95テストが成功した。変更は2ファイル45行追加・7行削除。
+Hardの不要F2書込みを除いた`8123d26`へ同じ系列変更を適用し、候補を`459fa1c`として保存した。この基点でも標準57条件・stress12条件のf64/f32出力は数値として全サンプル一致し、DSP95テストが成功した。変更は2ファイル45行追加・7行削除。
 
 [最新基点の候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D13-distortion-series/assets/distortion-series/current-candidate.patch)、[標準音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D13-distortion-series/assets/distortion-series/current-standard-audio.json)、[負荷音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D13-distortion-series/assets/distortion-series/current-stress-audio.json)、[DSPテスト](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D13-distortion-series/assets/distortion-series/current-dsp-tests.log)。
 

@@ -7,7 +7,7 @@
 3. `python tools/bench_prebuilt.py --before baseline --after candidate --harness tools/block-standard.rs --output result.json --blocks 20 --seed 12345 --cpu 0 --build-cpu 2`。標準の単発ハーネスはbaseline/benchmarks/standard.rs。系列処理の比較ではblock-standard.rsを使う。参照側に系列入口がなければ同じ順序の単発呼出しへ戻る。
 4. NoiseやRandom位相の再現では `--deterministic` を付ける。コピーした測定ソースの乱数初期化だけを固定し、出力ごと同じ初期seedへ戻す。実際に測定したパッチ・ハーネスはbench-cacheへ保存される。
 5. `python tools/plot_paired.py result.json figures` で処理時間比・対応差の区間・全統計表を生成する。
-6. `python tools/audio_compare.py --before baseline --after candidate --harness tools/block-standard.rs --output audio` で44.1/48/96 kHzの全サンプルを比較する。`--stress --main-source tools/polyphony-stress-main.rs` は固定seedによる急変試験。音声比較に時間・ゲイン合わせは使わない。f32欄はf64 DSP出力をf32へ丸めた差であり、実VST3のSAMPLE32検証とは区別する。
+6. `python tools/audio_compare.py --before baseline --after candidate --harness tools/block-standard.rs --output audio` で44.1/48/96 kHzの全サンプルを比較する。`--stress --main-source tools/polyphony-stress-main.rs` は固定seedによる急変試験。音声比較に時間・ゲイン合わせは使わない。完全一致は特記がなければ数値の一致であり、±0の符号を区別しない。新しい比較JSONにはbit_identicalとsigned_zero_differencesも保存する。f32欄はf64 DSP出力をf32へ丸めた差であり、実VST3のSAMPLE32検証とは区別する。
 
 測定CPUとそのSMT siblingで他の作業を走らせず、コンパイル・図の生成は別CPUで行う。計測は同じロックで直列化する。環境やCPUが変われば数値そのものは変わる。判定は変更前後の対応比較で行う。
 

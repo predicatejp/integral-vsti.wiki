@@ -1,0 +1,13 @@
+diff --git a/src/distortion/soft.rs b/src/distortion/soft.rs
+index 7ae868d..e923606 100644
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -86,7 +86,7 @@ fn secant(a: f64, b: f64, ga: f64, gb: f64) -> f64 {
+     }
+     (gb - ga) / d
+ }
+-#[inline]
++#[inline(always)]
+ pub(super) fn second(
+     mut a: f64,
+     mut b: f64,

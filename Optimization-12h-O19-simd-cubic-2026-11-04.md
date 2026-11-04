@@ -82,7 +82,7 @@ MIDI0/12/24、3発振器を同じTriangle/Square/Saw、Osc1のMod=200%、Osc2 Tu
 
 ## 元のHorner演算順を維持する変換版
 
-係数のf32→f64変換だけをSSE2で2個ずつ行い、補間式は元の`c0 + t*(c1 + t*(c2 + t*c3))`へ戻した。31個のOscillatorテストが成功し、再結合版で差が増幅した72条件はf64/float32とも全サンプル完全一致した。
+係数のf32→f64変換だけをSSE2で2個ずつ行い、補間式は元の`c0 + t*(c1 + t*(c2 + t*c3))`へ戻した。31個のOscillatorテストが成功し、再結合版で差が増幅した72条件はf64/float32とも全サンプルの数値が一致した。
 
 [演算順を保つ差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact.patch)・[72条件の音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-steep/audio.json)
 

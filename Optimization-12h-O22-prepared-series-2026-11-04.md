@@ -102,9 +102,9 @@ Soft bassは17.96%、Hard leadは18.41%有意に短縮した。Drive連続変更
 
 ## 波形と検証
 
-V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・補助発振器再有効化・Clipper切替・1/2/7/31/32/33/127サンプル長を組み合わせた9条件は、全サンプルが完全一致した。
+V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・補助発振器再有効化・Clipper切替・1/2/7/31/32/33/127サンプル長を組み合わせた9条件は、全サンプルの数値が一致した。
 
-最新統合候補へ移した版でも、標準57条件と追加9条件がf64/float32とも完全一致した。106テストとClippyが成功し、系列と単発生成をノートオフ・停止・Clipper遷移・可変長の境界で比較する回帰テストも成功した。
+最新統合候補へ移した版でも、標準57条件と追加9条件がf64/float32とも数値として全サンプル一致した。106テストとClippyが成功し、系列と単発生成をノートオフ・停止・Clipper遷移・可変長の境界で比較する回帰テストも成功した。
 
 [系列測定harness差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/block-standard.patch)・[比較元R14差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-before.patch)・[V1差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-v1.patch)・[V2差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline.patch)・[V3差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion.patch)
 
@@ -119,7 +119,7 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 | Synthesizer::generate_samples内のmemcpy呼出し箇所 | 2 | 0 |
 | 同関数のstack確保量 | 2248バイト | 1720バイト |
 
-境界を含む9条件の音声はf64/float32とも完全一致し、系列と単発生成の回帰テストも成功した。
+境界を含む9条件の音声はf64/float32とも数値として全サンプル一致し、系列と単発生成の回帰テストも成功した。
 
 [参照zipの2行差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow-only.patch)・[参照zip版の全差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow.patch)・[音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow-stress/audio.json)
 
@@ -184,7 +184,7 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 
 [[assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.png|alt=参照走査とinline指定の結果]]
 
-固定音色は12.48〜40.36%短縮したが、Modオートメーションは3.89%、Cutoff/Pan/Volume/Widthは1.67〜2.12%、Drive/Mixは0.40〜0.69%遅くなった。107テストとClippyは成功し、可変長・Random・Noise・再発音・Clipper切替を含む9条件の出力は両精度とも完全一致した。
+固定音色は12.48〜40.36%短縮したが、Modオートメーションは3.89%、Cutoff/Pan/Volume/Widthは1.67〜2.12%、Drive/Mixは0.40〜0.69%遅くなった。107テストとClippyは成功し、可変長・Random・Noise・再発音・Clipper切替を含む9条件の出力は両精度とも全サンプルの数値が一致した。
 
 追加の命令解析では、C5のSynthesizer 1サンプル本体は435行でVoiceを呼び出すのに対し、この版はVoice本体が展開され3183行になっていた。大きいVoice本体の展開範囲を固定する必要がある。
 

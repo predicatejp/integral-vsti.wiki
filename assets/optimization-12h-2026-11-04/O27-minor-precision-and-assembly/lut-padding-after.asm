@@ -1,5 +1,5 @@
 
-/tmp/sample-vsti-12h/tmp7mnb294s/after.o:     file format elf64-x86-64
+<experiment>/after.o:     file format elf64-x86-64
 
 
 Disassembly of section .text.probe:
