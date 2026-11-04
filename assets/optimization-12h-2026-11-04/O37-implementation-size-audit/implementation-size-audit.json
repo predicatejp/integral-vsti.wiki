@@ -1,0 +1,542 @@
+{
+  "refs": {
+    "before": "27ecc45e105abaab7497e26146ca5a6d0c68dce4",
+    "after": "ff680ff2c120ed3665bed0f3234bae483ba9885d"
+  },
+  "owned_state": {
+    "before": {
+      "voice_oscillators": 3432,
+      "voice_envelopes": 256,
+      "voice_filter": 288,
+      "voice_distortion": 64,
+      "voice_local": 368,
+      "synth_local": 480
+    },
+    "after": {
+      "voice_oscillators": 2568,
+      "voice_envelopes": 272,
+      "voice_filter": 288,
+      "voice_distortion": 64,
+      "voice_local": 368,
+      "synth_local": 488
+    }
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "line_rule": "Git added/deleted physical lines including comments and blanks; cfg(test) item spans and cfg_attr(test) attributes plus src/tests.rs are regression tests; README basename wins over benchmark path",
+  "categories": {
+    "README": {
+      "added": 5,
+      "deleted": 2
+    },
+    "standard_benchmark": {
+      "added": 53,
+      "deleted": 15
+    },
+    "product_code": {
+      "added": 1064,
+      "deleted": 316
+    },
+    "regression_test": {
+      "added": 643,
+      "deleted": 32
+    }
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "added": 3,
+      "deleted": 2,
+      "categories": {
+        "README": {
+          "added": 3,
+          "deleted": 2
+        }
+      }
+    },
+    {
+      "path": "benchmarks/README.md",
+      "added": 2,
+      "deleted": 0,
+      "categories": {
+        "README": {
+          "added": 2,
+          "deleted": 0
+        }
+      }
+    },
+    {
+      "path": "benchmarks/standard.rs",
+      "added": 53,
+      "deleted": 15,
+      "categories": {
+        "standard_benchmark": {
+          "added": 53,
+          "deleted": 15
+        }
+      }
+    },
+    {
+      "path": "src/distortion.rs",
+      "added": 145,
+      "deleted": 33,
+      "categories": {
+        "product_code": {
+          "added": 89,
+          "deleted": 33
+        },
+        "regression_test": {
+          "added": 56,
+          "deleted": 0
+        }
+      }
+    },
+    {
+      "path": "src/envelope.rs",
+      "added": 314,
+      "deleted": 62,
+      "categories": {
+        "product_code": {
+          "added": 172,
+          "deleted": 38
+        },
+        "regression_test": {
+          "added": 142,
+          "deleted": 24
+        }
+      }
+    },
+    {
+      "path": "src/filter.rs",
+      "added": 97,
+      "deleted": 7,
+      "categories": {
+        "product_code": {
+          "added": 93,
+          "deleted": 7
+        },
+        "regression_test": {
+          "added": 4,
+          "deleted": 0
+        }
+      }
+    },
+    {
+      "path": "src/oscillator.rs",
+      "added": 144,
+      "deleted": 47,
+      "categories": {
+        "product_code": {
+          "added": 100,
+          "deleted": 47
+        },
+        "regression_test": {
+          "added": 44,
+          "deleted": 0
+        }
+      }
+    },
+    {
+      "path": "src/oscillator/adaa.rs",
+      "added": 6,
+      "deleted": 6,
+      "categories": {
+        "product_code": {
+          "added": 6,
+          "deleted": 6
+        }
+      }
+    },
+    {
+      "path": "src/oscillator/wavetable.rs",
+      "added": 15,
+      "deleted": 10,
+      "categories": {
+        "product_code": {
+          "added": 13,
+          "deleted": 7
+        },
+        "regression_test": {
+          "added": 2,
+          "deleted": 3
+        }
+      }
+    },
+    {
+      "path": "src/parameters.rs",
+      "added": 44,
+      "deleted": 37,
+      "categories": {
+        "product_code": {
+          "added": 43,
+          "deleted": 32
+        },
+        "regression_test": {
+          "added": 1,
+          "deleted": 5
+        }
+      }
+    },
+    {
+      "path": "src/plugin.rs",
+      "added": 76,
+      "deleted": 46,
+      "categories": {
+        "product_code": {
+          "added": 76,
+          "deleted": 46
+        }
+      }
+    },
+    {
+      "path": "src/synth.rs",
+      "added": 465,
+      "deleted": 44,
+      "categories": {
+        "product_code": {
+          "added": 197,
+          "deleted": 44
+        },
+        "regression_test": {
+          "added": 268,
+          "deleted": 0
+        }
+      }
+    },
+    {
+      "path": "src/tests.rs",
+      "added": 96,
+      "deleted": 0,
+      "categories": {
+        "regression_test": {
+          "added": 96,
+          "deleted": 0
+        }
+      }
+    },
+    {
+      "path": "src/voice.rs",
+      "added": 305,
+      "deleted": 56,
+      "categories": {
+        "product_code": {
+          "added": 275,
+          "deleted": 56
+        },
+        "regression_test": {
+          "added": 30,
+          "deleted": 0
+        }
+      }
+    }
+  ],
+  "layouts": {
+    "before": {
+      "OscillatorState": {
+        "bytes": 1144,
+        "alignment": 8
+      },
+      "EnvelopeState": {
+        "bytes": 128,
+        "alignment": 8
+      },
+      "SvfState": {
+        "bytes": 72,
+        "alignment": 8
+      },
+      "FilterState": {
+        "bytes": 288,
+        "alignment": 8
+      },
+      "DistortionState": {
+        "bytes": 64,
+        "alignment": 8
+      },
+      "VoiceState": {
+        "bytes": 4408,
+        "alignment": 8
+      },
+      "SynthesizerState": {
+        "bytes": 141536,
+        "alignment": 8
+      },
+      "Bank": {
+        "bytes": 80,
+        "alignment": 8
+      },
+      "Selection": {
+        "bytes": 24,
+        "alignment": 8
+      }
+    },
+    "after": {
+      "OscillatorState": {
+        "bytes": 856,
+        "alignment": 8
+      },
+      "EnvelopeState": {
+        "bytes": 136,
+        "alignment": 8
+      },
+      "SvfState": {
+        "bytes": 72,
+        "alignment": 8
+      },
+      "FilterState": {
+        "bytes": 288,
+        "alignment": 8
+      },
+      "DistortionState": {
+        "bytes": 64,
+        "alignment": 8
+      },
+      "VoiceState": {
+        "bytes": 3560,
+        "alignment": 8
+      },
+      "SynthesizerState": {
+        "bytes": 114408,
+        "alignment": 8
+      },
+      "Bank": {
+        "bytes": 32,
+        "alignment": 8
+      },
+      "Selection": {
+        "bytes": 32,
+        "alignment": 8
+      }
+    }
+  },
+  "state_fields": {
+    "before": {
+      "OscillatorState": {
+        "phases": "[f64; 7],",
+        "history": "[[f64; 2]; 7],",
+        "bank": "[adaa::Bank; 7],",
+        "valid": "bool,",
+        "history_count": "usize,",
+        "random": "Random,",
+        "noise": "Random,",
+        "note_generation": "u64,",
+        "unison_input": "Option<(u32, f64)>,",
+        "frequency_input": "Option<(f64, f64, Waveform)>,",
+        "bands": "[wavetable::Selection; 7],",
+        "frequency_ratios": "[f64; 7],",
+        "phase_increments": "[f64; 7],"
+      },
+      "EnvelopeState": {
+        "current_value": "f64,",
+        "input": "Option<(EnvelopeParameters, f64, f64)>,",
+        "start_value": "f64,",
+        "elapsed_samples": "u64,",
+        "note_off_sample": "Option<u64>,",
+        "active": "bool,",
+        "note_generation": "u64,",
+        "reset_generation": "u64,"
+      },
+      "SvfState": {
+        "integrators": "[f64; 2],",
+        "coefficients": "Option<(FilterParameters, f64, SvfCoefficients)>,"
+      },
+      "FilterState": {
+        "stages": "[[Svf; 2]; 2],"
+      },
+      "DistortionState": {
+        "input": "[[f64; 2]; 2],",
+        "integral": "[[f64; 2]; 2],"
+      },
+      "VoiceState": {
+        "oscillator_inputs": "[OscillatorInput; 3],",
+        "oscillators": "[Oscillator; 3],",
+        "oscillator_volumes": "[f64; 3],",
+        "oscillator_gains": "[f64; 3],",
+        "phase_depths": "[f64; 2],",
+        "tune_ratios": "[f64; 3],",
+        "gate": "bool,",
+        "note_generation": "u64,",
+        "reset_generation": "u64,",
+        "amplitude": "f64,",
+        "envelope_parameters": "EnvelopeParameters,",
+        "envelope": "Envelope,",
+        "note": "Option<Note>,",
+        "filter": "Filter,",
+        "distortion": "Distortion,",
+        "filter_type": "FilterType,",
+        "cutoff_ratio": "f64,",
+        "resonance_q": "f64,",
+        "cutoff_envelope_parameters": "EnvelopeParameters,",
+        "cutoff_envelope": "Envelope,",
+        "cutoff_amount_cents": "f64,",
+        "cutoff_modulation": "(f64, f64),"
+      },
+      "SynthesizerState": {
+        "voices": "[Voice; 32],",
+        "next_oscillator_id": "usize,",
+        "polyphony": "usize,",
+        "sample_rate": "f64,",
+        "parameters": "[f64; parameters::COUNT],",
+        "master_gain": "f64,",
+        "panning_gains": "PanningGains,",
+        "mono_gains": "[f64; 2],",
+        "processing": "ClipperType,",
+        "requested_processing": "ClipperType,",
+        "transition": "u8,",
+        "started": "bool,",
+        "previous_dry": "[f64; 2],",
+        "distortion": "DistortionParameters,"
+      }
+    },
+    "after": {
+      "OscillatorState": {
+        "phases": "[f64; 7],",
+        "history": "[[f64; 2]; 7],",
+        "bank": "[adaa::Bank; 7],",
+        "valid": "bool,",
+        "rendered_count": "usize,",
+        "random": "Random,",
+        "noise": "Random,",
+        "note_generation": "u64,",
+        "unison_input": "(u32, f64),",
+        "frequency_input": "(f64, f64, Waveform),",
+        "bands": "[wavetable::Selection; 7],",
+        "frequency_ratios": "[f64; 7],",
+        "phase_increments": "[f64; 7],"
+      },
+      "EnvelopeState": {
+        "current_value": "f64,",
+        "segment": "Segment,",
+        "segment_value": "f64,",
+        "release_start_ms": "f64,",
+        "remaining": "u64,",
+        "input": "Option<(EnvelopeParameters, f64, f64)>,",
+        "start_value": "f64,",
+        "elapsed_samples": "u64,",
+        "note_off_sample": "Option<u64>,",
+        "active": "bool,",
+        "pending": "u8,"
+      },
+      "SvfState": {
+        "integrators": "[f64; 2],",
+        "coefficients": "Option<(FilterParameters, f64, SvfCoefficients)>,"
+      },
+      "FilterState": {
+        "stages": "[[Svf; 2]; 2],"
+      },
+      "DistortionState": {
+        "input": "[[f64; 2]; 2],",
+        "integral": "[[f64; 2]; 2],"
+      },
+      "VoiceState": {
+        "oscillator_inputs": "[OscillatorInput; 3],",
+        "oscillators": "[Oscillator; 3],",
+        "oscillators_prepared": "u8,",
+        "oscillator_volumes": "[f64; 3],",
+        "oscillator_gains": "[f64; 3],",
+        "phase_depths": "[f64; 2],",
+        "tune_ratios": "[f64; 3],",
+        "gate": "bool,",
+        "note_generation": "u64,",
+        "sample_rate": "f64,",
+        "amplitude": "f64,",
+        "envelope_parameters": "EnvelopeParameters,",
+        "envelope": "Envelope,",
+        "note": "Option<Note>,",
+        "filter": "Filter,",
+        "distortion": "Distortion,",
+        "filter_type": "FilterType,",
+        "cutoff_ratio": "f64,",
+        "resonance_q": "f64,",
+        "cutoff_envelope_parameters": "EnvelopeParameters,",
+        "cutoff_envelope": "Envelope,",
+        "cutoff_amount_cents": "f64,",
+        "cutoff_modulation": "(f64, f64),"
+      },
+      "SynthesizerState": {
+        "voices": "[Voice; 32],",
+        "next_oscillator_id": "usize,",
+        "polyphony": "usize,",
+        "used_voices": "usize,",
+        "sample_rate": "f64,",
+        "parameters": "[f64; parameters::COUNT],",
+        "master_gain": "f64,",
+        "panning_gains": "PanningGains,",
+        "mono_gains": "[f64; 2],",
+        "processing": "ClipperType,",
+        "transition": "u8,",
+        "started": "bool,",
+        "unused_pending": "bool,",
+        "previous_dry": "[f64; 2],",
+        "distortion": "DistortionParameters,"
+      }
+    }
+  },
+  "state_field_changes": {
+    "OscillatorState": {
+      "added": {
+        "rendered_count": "usize,"
+      },
+      "removed": {
+        "history_count": "usize,"
+      },
+      "type_changes": {
+        "unison_input": {
+          "before": "Option<(u32, f64)>,",
+          "after": "(u32, f64),"
+        },
+        "frequency_input": {
+          "before": "Option<(f64, f64, Waveform)>,",
+          "after": "(f64, f64, Waveform),"
+        }
+      }
+    },
+    "EnvelopeState": {
+      "added": {
+        "segment": "Segment,",
+        "segment_value": "f64,",
+        "release_start_ms": "f64,",
+        "remaining": "u64,",
+        "pending": "u8,"
+      },
+      "removed": {
+        "note_generation": "u64,",
+        "reset_generation": "u64,"
+      },
+      "type_changes": {}
+    },
+    "SvfState": {
+      "added": {},
+      "removed": {},
+      "type_changes": {}
+    },
+    "FilterState": {
+      "added": {},
+      "removed": {},
+      "type_changes": {}
+    },
+    "DistortionState": {
+      "added": {},
+      "removed": {},
+      "type_changes": {}
+    },
+    "VoiceState": {
+      "added": {
+        "oscillators_prepared": "u8,",
+        "sample_rate": "f64,"
+      },
+      "removed": {
+        "reset_generation": "u64,"
+      },
+      "type_changes": {}
+    },
+    "SynthesizerState": {
+      "added": {
+        "used_voices": "usize,",
+        "unused_pending": "bool,"
+      },
+      "removed": {
+        "requested_processing": "ClipperType,"
+      },
+      "type_changes": {}
+    }
+  }
+}

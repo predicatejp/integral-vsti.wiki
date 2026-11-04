@@ -226,3 +226,9 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [O36: 未使用Voiceに残る停止通知の時刻を回復する](Optimization-12h-O36-unused-voice-reset-2026-11-04)
 
 - [初期Distortion候補の補足測定6件](Optimization-12h-D18-early-measurements-2026-11-04)
+
+- [R58-parameter-bits: 正規化値の配列比較を整数bit比較へ置き換える](Optimization-12h-R58-parameter-bits-2026-11-04)
+
+- [R59-state-alignment: 音源Stateの先頭をキャッシュライン境界へ揃える](Optimization-12h-R59-state-alignment-2026-11-04)
+
+- [O37: 実装規模と責務の監査](Optimization-12h-O37-implementation-size-audit-2026-11-04)

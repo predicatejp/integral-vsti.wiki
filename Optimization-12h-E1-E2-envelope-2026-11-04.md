@@ -779,3 +779,102 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 |extra-auto-osc-tune|+0.048%|差未検出|
 
 生データは[pipeline-all-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-paired.json)、全統計量は統計ページ。精度は[pipeline-all-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-precision.json)、[pipeline-all-live-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-live-precision.json)、`pipeline-all-{audio,stress}/audio.json`。src差分、固定fixtureと追加State比較コードを再現archiveへ保存した。
+
+## PMまたは実Unison数を条件とする系列選択
+
+比較元`693ab23`、候補`218f3ef`。全系列統一では軽い単音に準備費用が増えたため、既存PM条件へ「Osc1の実Unison数が2以上」を1行だけ加える対照を検証した。Detune=0で実Unison数が1になる場合は従来経路を保つ。State・演算式は同じ。
+
+標準23条件と、Sine/Triangle/Square/Saw × Unison2/3/7 × Poly1/4 × FilterNone/LP2の48条件を、測定前に別familyとして固定した。追加条件はDetune9cent、Width60%、Mod0、Cutoff4800cent、Q1、Amount0。Poly1は既存Mono演奏、Poly4はChord演奏で、AHDSR10/0/120/0.7/100、Master−6dB、PhaseZero、Osc2/3消音。Polyphonyと演奏内容を組にした通常利用条件であり、Polyphony単体の効果を分離する設計ではない。
+
+両familyとも10block、48kHz/256frame、burn-in10ms以上、4秒分生成、cooldown5秒、CPU0排他。順序seedは標準61082、追加61083。Holm補正は23条件と48条件へ独立して適用した。
+
+標準は3条件が有意短縮、2条件が有意悪化、18条件は差未検出。SquareとHardは約9.7%短縮したが、Saw chordsは1.41%、Mod automationは0.37%悪化した。追加48条件は12短縮・28悪化・8差未検出。Sineは全12条件で1.57〜12.62%悪化し、帯域波のUnison2/3+LP2は2.09〜12.38%短縮した一方、Unison7やFilterNoneで悪化が多かった。仕事量だけの選択でも一貫した改善にならず、この候補を見送る。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-performance.png|alt=標準23条件の系列選択]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-matrix-performance.png|alt=事前固定した全48条件]]
+
+標準69音声条件（23×3rate）、stress12条件（block127）、追加48条件（48kHz/4秒）でf64/f32出力bit一致。143万frame/49,152区間のscalar/series比較でも出力とliveStateがbit一致した。gain0/復帰、Noise、各位相モード、Filter切替、PM切替、停止/再開、無効rate、44100.5Hz、0/1/2/7/31/32/33/127frameを含み、全VoiceのFilter、3Oscの位相/ADAA/両RNG、両Envelope、cutoff cache、input flagsを照合した。112テストとClippyに成功した。
+
+### 標準23条件
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|sine-mono|-2.617%|有意短縮|
+|saw-bass|+0.240%|差未検出|
+|triangle-pluck|+0.154%|差未検出|
+|square-lead|-9.668%|有意短縮|
+|saw-chords|+1.413%|有意悪化|
+|slow-pad|+0.087%|差未検出|
+|three-osc-keys|+0.007%|差未検出|
+|phase-mod-bell|+0.036%|差未検出|
+|soft-bass|-0.203%|差未検出|
+|hard-lead|-9.657%|有意短縮|
+|idle-pad|+0.134%|差未検出|
+|auto-cutoff|+0.254%|差未検出|
+|auto-resonance|-0.113%|差未検出|
+|auto-drive|-0.373%|差未検出|
+|auto-mix|+0.447%|差未検出|
+|auto-pan|-0.463%|差未検出|
+|auto-volume|-0.181%|差未検出|
+|auto-width|-0.238%|差未検出|
+|auto-phase-mod|+0.370%|有意悪化|
+|extra-auto-detune|+0.125%|差未検出|
+|extra-auto-amp-sustain|+0.392%|差未検出|
+|extra-auto-osc-volume|+0.257%|差未検出|
+|extra-auto-osc-tune|-0.136%|差未検出|
+
+### 追加48条件
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|unison-sine-u2-p1-none|+11.039%|有意悪化|
+|unison-sine-u2-p1-lp2|+1.567%|有意悪化|
+|unison-sine-u2-p4-none|+10.974%|有意悪化|
+|unison-sine-u2-p4-lp2|+2.595%|有意悪化|
+|unison-sine-u3-p1-none|+12.015%|有意悪化|
+|unison-sine-u3-p1-lp2|+4.416%|有意悪化|
+|unison-sine-u3-p4-none|+12.622%|有意悪化|
+|unison-sine-u3-p4-lp2|+4.659%|有意悪化|
+|unison-sine-u7-p1-none|+4.736%|有意悪化|
+|unison-sine-u7-p1-lp2|+5.543%|有意悪化|
+|unison-sine-u7-p4-none|+4.263%|有意悪化|
+|unison-sine-u7-p4-lp2|+6.761%|有意悪化|
+|unison-triangle-u2-p1-none|+5.316%|有意悪化|
+|unison-triangle-u2-p1-lp2|-9.496%|有意短縮|
+|unison-triangle-u2-p4-none|+3.596%|差未検出|
+|unison-triangle-u2-p4-lp2|-7.766%|有意短縮|
+|unison-triangle-u3-p1-none|+3.411%|有意悪化|
+|unison-triangle-u3-p1-lp2|-5.809%|有意短縮|
+|unison-triangle-u3-p4-none|+1.634%|有意悪化|
+|unison-triangle-u3-p4-lp2|-2.092%|有意短縮|
+|unison-triangle-u7-p1-none|+3.731%|有意悪化|
+|unison-triangle-u7-p1-lp2|-0.065%|差未検出|
+|unison-triangle-u7-p4-none|+2.590%|有意悪化|
+|unison-triangle-u7-p4-lp2|+1.888%|有意悪化|
+|unison-square-u2-p1-none|+5.396%|有意悪化|
+|unison-square-u2-p1-lp2|-12.375%|有意短縮|
+|unison-square-u2-p4-none|+5.044%|有意悪化|
+|unison-square-u2-p4-lp2|-7.181%|有意短縮|
+|unison-square-u3-p1-none|+2.333%|有意悪化|
+|unison-square-u3-p1-lp2|-5.368%|有意短縮|
+|unison-square-u3-p4-none|+0.558%|差未検出|
+|unison-square-u3-p4-lp2|-2.200%|有意短縮|
+|unison-square-u7-p1-none|+3.586%|有意悪化|
+|unison-square-u7-p1-lp2|-0.299%|差未検出|
+|unison-square-u7-p4-none|+2.661%|有意悪化|
+|unison-square-u7-p4-lp2|+1.790%|有意悪化|
+|unison-saw-u2-p1-none|+4.806%|有意悪化|
+|unison-saw-u2-p1-lp2|-9.868%|有意短縮|
+|unison-saw-u2-p4-none|-1.838%|差未検出|
+|unison-saw-u2-p4-lp2|-8.577%|有意短縮|
+|unison-saw-u3-p1-none|+0.336%|差未検出|
+|unison-saw-u3-p1-lp2|-7.061%|有意短縮|
+|unison-saw-u3-p4-none|-0.561%|差未検出|
+|unison-saw-u3-p4-lp2|-3.433%|有意短縮|
+|unison-saw-u7-p1-none|+2.079%|有意悪化|
+|unison-saw-u7-p1-lp2|-0.442%|差未検出|
+|unison-saw-u7-p4-none|+2.084%|有意悪化|
+|unison-saw-u7-p4-lp2|+1.153%|有意悪化|
+
+生データは[pipeline-unison-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-paired.json)と[pipeline-unison-matrix-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-matrix-paired.json)、全統計量は統計ページ。事前条件は[unison-workload-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/unison-workload-plan.json)、固定fixtureは`unison-workload-standard.rs`。精度は[pipeline-unison-live-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-live-precision.json)と3種類の音声比較JSON。最小差分・完全src差分・fixture・図生成コードを再現archiveへ保存した。
