@@ -96,3 +96,5 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [HardクリップのADAA2積分式の整理](Optimization-12h-D5-hard-integral-2026-11-04)
 
 - [R15: x86-64-v3向けのコンパイラー最適化](Optimization-12h-R15-target-v3-2026-11-04)
+
+- [C3: 第3統合候補](Optimization-12h-C3-combined-2026-11-04)
