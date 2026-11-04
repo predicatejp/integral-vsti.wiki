@@ -1,0 +1,46 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index 2312394..2f2ded3 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -133,15 +133,10 @@ impl Distortion {
+                     (previous, self.state.integral[0][ch]),
+                     (self.state.input[1][ch], self.state.integral[1][ch]),
+                 ];
+-                if v[0].0 > v[1].0 {
+-                    v.swap(0, 1);
+-                }
+-                if v[1].0 > v[2].0 {
+-                    v.swap(1, 2);
+-                }
+-                if v[0].0 > v[1].0 {
+-                    v.swap(0, 1);
+-                }
++                let [a, b, c] = &mut v;
++                sort_pair::<SOFT>(a, b);
++                sort_pair::<SOFT>(b, c);
++                sort_pair::<SOFT>(a, b);
+                 let [(a, ga), (b, gb), (c, gc)] = v;
+                 if !SOFT {
+                     hard_second(a, b, c)
+@@ -162,6 +157,21 @@ impl Distortion {
+     }
+ }
+ 
++/// 入力の比較結果を、入力と原始関数の両方の交換へ適用する。
++#[inline(always)]
++fn sort_pair<const SOFT: bool>(a: &mut (f64, f64), b: &mut (f64, f64)) {
++    if SOFT {
++        let mask = 0_u64.wrapping_sub(u64::from(a.0 > b.0));
++        for (left, right) in [(&mut a.0, &mut b.0), (&mut a.1, &mut b.1)] {
++            let bits = (left.to_bits() ^ right.to_bits()) & mask;
++            *left = f64::from_bits(left.to_bits() ^ bits);
++            *right = f64::from_bits(right.to_bits() ^ bits);
++        }
++    } else if a.0 > b.0 {
++        std::mem::swap(a, b);
++    }
++}
++
+ // 三角形分布の生存関数を[-1,1]で積分する。
+ // 区間内の位置を正規化し、大きい入力同士の差引きと二乗のオーバーフローを避ける。
+ fn hard_second(a: f64, b: f64, c: f64) -> f64 {

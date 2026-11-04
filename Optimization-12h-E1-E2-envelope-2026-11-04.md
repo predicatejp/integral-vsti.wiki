@@ -621,3 +621,79 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 23ケース・10ブロック（seed=61077）の追加効果は、auto-phase-mod −1.01%、extra-auto-detune −2.91%、extra-auto-amp-sustain −3.46%が有意短縮し、有意悪化0、20条件は差未検出だった。saw-bassの平均+3.19%はばらつきが大きく差未検出であり、値を削除せず全統計表へ保存した。この候補を次の統合比較へ渡す。以前の異なる基点のR29結果とは独立に記録する。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reuse-latest-performance.png|alt=R29 reuse of converted envelope parameters]]
+
+## R24再評価：使用するテーブルだけの準備
+
+未変調のDetune変更でADAA Bank準備が全命令の12.64%を占めたため、旧R24を発振器ごとの準備mask導入後の`8c9754d`で再評価した。候補`6e28b23`は通常波のSelectionまたはPM波のADAA Bankだけを更新し、Noiseは両方省略する。周波数キャッシュへPM有効状態を加え、切替時に必要な側を準備する。変更は1ファイル+9/−6行、OscillatorStateは856byteのまま。旧版のOptionキャッシュと異なり、最新の未準備レート0を表すtuple構成へ適用した。
+
+未使用Bank/Selectionは古い値を保持するが、使用する直前に現在の設定へ更新される。位相・履歴・乱数・active等の生きた状態は維持する。5波形、Mod切替、Noise、Unison1〜7、Detune0〜100、Note/active切替、極端Hz/rate/NaNを含む30万sampleで、210万の出力値とliveStateを含む1530万wordがbit一致した。標準69条件・stress12条件（奇数block127）もf64/f32出力bit一致。111単体テストとClippyに成功した。
+
+48kHz/256frame、23ケース×10block、burn-in10ms以上、cooldown5秒、seed61078、CPU0排他。結果はDetune15.90%短縮に対し、Sineが5.31%有意悪化したため見送る。残り21条件の差未検出を同等性とは扱わない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/lazy-bands-latest-performance.png|alt=R24最新比較]]
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|sine-mono|+5.306%|有意悪化|
+|saw-bass|-0.455%|差未検出|
+|triangle-pluck|+0.691%|差未検出|
+|square-lead|-0.334%|差未検出|
+|saw-chords|-0.216%|差未検出|
+|slow-pad|+0.106%|差未検出|
+|three-osc-keys|+0.289%|差未検出|
+|phase-mod-bell|-0.249%|差未検出|
+|soft-bass|+0.170%|差未検出|
+|hard-lead|+0.200%|差未検出|
+|idle-pad|+0.310%|差未検出|
+|auto-cutoff|+0.899%|差未検出|
+|auto-resonance|+0.251%|差未検出|
+|auto-drive|+0.033%|差未検出|
+|auto-mix|+0.103%|差未検出|
+|auto-pan|-0.110%|差未検出|
+|auto-volume|+0.231%|差未検出|
+|auto-width|-0.156%|差未検出|
+|auto-phase-mod|+0.266%|差未検出|
+|extra-auto-detune|-15.897%|有意短縮|
+|extra-auto-amp-sustain|+0.051%|差未検出|
+|extra-auto-osc-volume|+0.221%|差未検出|
+|extra-auto-osc-tune|-1.679%|差未検出|
+
+生データは[lazy-bands-latest-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/lazy-bands-latest-paired.json)、精度は[lazy-bands-latest-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/lazy-bands-latest-precision.json)と`lazy-bands-latest-{audio,stress}/audio.json`。全統計量は統計ページR24節。完全src差分・単独差分・精度コードは再現archiveへ保存した。
+
+## 通常音程での投機的な剰余呼出しの省略
+
+`8c9754d`の帯域波では、ソースの`hz < rate`条件がLLVMによって剰余を先に求めた後の選択演算へ変換されていた。Detune連続変更のCallgrindでfmodが7,257,632回呼ばれたため、高周波だけの`hz % rate`を`#[cold] #[inline(never)]`の小さい純関数へ分離した。候補`b96a951`は1ファイル+8/−1行、実処理6行。追加State・依存・unsafeはない。
+
+候補の命令列は高周波側だけhelperへ分岐する。Detuneプロファイルではfmod呼出しが0となり、プロセス全体の命令4.81%、読出し3.94%、書込み10.61%、条件分岐3.79%が減少した。これらは実時間と別のカウンターである。通常69条件とstress12条件でf64/f32出力bit一致。Nyquist以上・f64::MAX・巨大/非整数サンプルレートを含む30万sampleでは210万出力値とliveState計1530万wordがbit一致し、剰余が必要な経路も保持した。111テストとClippyに成功した。
+
+23ケース×10block、seed61079、その他条件はR24再評価と同じ。Detuneは1.92%有意短縮したが、Sineが3.47%有意悪化したため見送る。追加再測定による結果の選別は行わない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-performance.png|alt=剰余helper比較]]
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|sine-mono|+3.468%|有意悪化|
+|saw-bass|-0.170%|差未検出|
+|triangle-pluck|-0.042%|差未検出|
+|square-lead|-0.296%|差未検出|
+|saw-chords|-0.011%|差未検出|
+|slow-pad|+0.139%|差未検出|
+|three-osc-keys|-0.257%|差未検出|
+|phase-mod-bell|+0.161%|差未検出|
+|soft-bass|+0.354%|差未検出|
+|hard-lead|-0.194%|差未検出|
+|idle-pad|-0.798%|差未検出|
+|auto-cutoff|-0.358%|差未検出|
+|auto-resonance|+0.188%|差未検出|
+|auto-drive|+0.212%|差未検出|
+|auto-mix|-0.136%|差未検出|
+|auto-pan|+0.218%|差未検出|
+|auto-volume|+0.028%|差未検出|
+|auto-width|+0.424%|差未検出|
+|auto-phase-mod|-0.145%|差未検出|
+|extra-auto-detune|-1.917%|有意短縮|
+|extra-auto-amp-sustain|+0.362%|差未検出|
+|extra-auto-osc-volume|-0.232%|差未検出|
+|extra-auto-osc-tune|-0.120%|差未検出|
+
+生データは[frequency-remainder-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-paired.json)、命令カウンターは[frequency-remainder-counters.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-counters.json)と圧縮Callgrind、機械語は`frequency-remainder-prepare-assembly.txt`。精度結果は[frequency-remainder-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-precision.json)と`frequency-remainder-{audio,stress}/audio.json`。完全src差分と再現コードをarchiveへ保存した。

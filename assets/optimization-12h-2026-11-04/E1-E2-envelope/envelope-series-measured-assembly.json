@@ -1,0 +1,205 @@
+{
+  "before": [
+    {
+      "name": "0000000002f5a100 <<standard::voice::Voice>::generate_sample>:",
+      "instructions": 2052,
+      "branches": 148,
+      "calls": [
+        "call    2f71e70 <<standard::envelope::Envelope>::set_input>",
+        "call    2f71e70 <<standard::envelope::Envelope>::set_input>",
+        "call    2f71700 <<standard::envelope::Envelope>::refresh_value>",
+        "call    2f71700 <<standard::envelope::Envelope>::refresh_value>",
+        "call    *0x5e89d(%rip)        # 2fb8b30 <exp2@GLIBC_2.29>",
+        "call    2f61e20 <<standard::oscillator::Oscillator>::refresh_frequency>",
+        "call    2f6cc50 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true>>",
+        "call    2f6d8f0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true>>",
+        "call    2f61e20 <<standard::oscillator::Oscillator>::refresh_frequency>",
+        "call    2f6c940 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false>>",
+        "call    2f6d8b0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false>>",
+        "call    *0x5c8cb(%rip)        # 2fb8b38 <tan@GLIBC_2.2.5>",
+        "call    2f71c50 <<standard::envelope::Envelope>::update_sample>",
+        "call    2f71c50 <<standard::envelope::Envelope>::update_sample>",
+        "call    *0x5c3d8(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x5c3c4(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x5c3b0(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x5c39c(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x5c388(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    2f71da0 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    2f71da0 <<standard::envelope::Envelope>::apply_note_change>"
+      ]
+    },
+    {
+      "name": "0000000002f5c7d0 <<standard::voice::Voice>::generate_samples>:",
+      "instructions": 1769,
+      "branches": 147,
+      "calls": [
+        "call    2f5a100 <<standard::voice::Voice>::generate_sample>",
+        "call    2f71c50 <<standard::envelope::Envelope>::update_sample>",
+        "call    2f71c50 <<standard::envelope::Envelope>::update_sample>",
+        "call    2f71e70 <<standard::envelope::Envelope>::set_input>",
+        "call    2f71700 <<standard::envelope::Envelope>::refresh_value>",
+        "call    2f71700 <<standard::envelope::Envelope>::refresh_value>",
+        "call    *0x5c060(%rip)        # 2fb8b30 <exp2@GLIBC_2.29>",
+        "call    2f6cc50 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true>>",
+        "call    2f6d8f0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true>>",
+        "call    2f6c940 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false>>",
+        "call    2f6d8b0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false>>",
+        "call    2f71da0 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    2f71da0 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    *0x5a175(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x5a161(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x5a14d(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x5a139(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x5a125(%rip)        # 2fb8b40 <_DYNAMIC+0x250>"
+      ]
+    },
+    {
+      "name": "0000000002f5ea20 <<standard::voice::Voice>::generate_distorted_sample>:",
+      "instructions": 50,
+      "branches": 4,
+      "calls": [
+        "call    2f5a100 <<standard::voice::Voice>::generate_sample>",
+        "call    2f6eb60 <<standard::distortion::Distortion>::process_adaa_sample::<true>>",
+        "call    2f6e740 <<standard::distortion::Distortion>::process_adaa_sample::<false>>"
+      ]
+    },
+    {
+      "name": "0000000002f5eac0 <<standard::voice::Voice>::generate_pipeline_samples>:",
+      "instructions": 1932,
+      "branches": 178,
+      "calls": [
+        "call    2f71da0 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    2f71c50 <<standard::envelope::Envelope>::update_sample>",
+        "call    2f71c50 <<standard::envelope::Envelope>::update_sample>",
+        "call    2f71700 <<standard::envelope::Envelope>::refresh_value>",
+        "call    2f71700 <<standard::envelope::Envelope>::refresh_value>",
+        "call    2f71da0 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    2f6c940 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false>>",
+        "call    2f6d8b0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false>>",
+        "call    2f6cc50 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true>>",
+        "call    2f6d8f0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true>>",
+        "call    *0x57aed(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x57ad9(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x57ac5(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x57ab1(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x57a9d(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x57a89(%rip)        # 2fb8b40 <_DYNAMIC+0x250>",
+        "call    *0x57a5a(%rip)        # 2fb8b28 <_DYNAMIC+0x238>",
+        "call    *0x57a45(%rip)        # 2fb8b28 <_DYNAMIC+0x238>",
+        "call    *0x57a2e(%rip)        # 2fb8b28 <_DYNAMIC+0x238>"
+      ]
+    },
+    {
+      "name": "0000000002f71c50 <<standard::envelope::Envelope>::update_sample>:",
+      "instructions": 80,
+      "branches": 6,
+      "calls": []
+    }
+  ],
+  "after": [
+    {
+      "name": "0000000002f5a150 <<standard::voice::Voice>::generate_sample>:",
+      "instructions": 2052,
+      "branches": 148,
+      "calls": [
+        "call    2f71c00 <<standard::envelope::Envelope>::set_input>",
+        "call    2f71c00 <<standard::envelope::Envelope>::set_input>",
+        "call    2f71220 <<standard::envelope::Envelope>::refresh_value>",
+        "call    2f71220 <<standard::envelope::Envelope>::refresh_value>",
+        "call    *0x5eb1d(%rip)        # 2fb8e00 <exp2@GLIBC_2.29>",
+        "call    2f61e80 <<standard::oscillator::Oscillator>::refresh_frequency>",
+        "call    2f6ccb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true>>",
+        "call    2f6d950 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true>>",
+        "call    2f61e80 <<standard::oscillator::Oscillator>::refresh_frequency>",
+        "call    2f6c9a0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false>>",
+        "call    2f6d910 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false>>",
+        "call    *0x5cb4b(%rip)        # 2fb8e08 <tan@GLIBC_2.2.5>",
+        "call    2f71770 <<standard::envelope::Envelope>::update_sample>",
+        "call    2f71770 <<standard::envelope::Envelope>::update_sample>",
+        "call    *0x5c658(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x5c644(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x5c630(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x5c61c(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x5c608(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    2f71b30 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    2f71b30 <<standard::envelope::Envelope>::apply_note_change>"
+      ]
+    },
+    {
+      "name": "0000000002f5c820 <<standard::voice::Voice>::generate_samples>:",
+      "instructions": 1769,
+      "branches": 147,
+      "calls": [
+        "call    2f5a150 <<standard::voice::Voice>::generate_sample>",
+        "call    2f71770 <<standard::envelope::Envelope>::update_sample>",
+        "call    2f71770 <<standard::envelope::Envelope>::update_sample>",
+        "call    2f71c00 <<standard::envelope::Envelope>::set_input>",
+        "call    2f71220 <<standard::envelope::Envelope>::refresh_value>",
+        "call    2f71220 <<standard::envelope::Envelope>::refresh_value>",
+        "call    *0x5c2e0(%rip)        # 2fb8e00 <exp2@GLIBC_2.29>",
+        "call    2f6ccb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true>>",
+        "call    2f6d950 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true>>",
+        "call    2f6c9a0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false>>",
+        "call    2f6d910 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false>>",
+        "call    2f71b30 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    2f71b30 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    *0x5a3f5(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x5a3e1(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x5a3cd(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x5a3b9(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x5a3a5(%rip)        # 2fb8e10 <_DYNAMIC+0x250>"
+      ]
+    },
+    {
+      "name": "0000000002f5ea70 <<standard::voice::Voice>::generate_distorted_sample>:",
+      "instructions": 50,
+      "branches": 4,
+      "calls": [
+        "call    2f5a150 <<standard::voice::Voice>::generate_sample>",
+        "call    2f6ebc0 <<standard::distortion::Distortion>::process_adaa_sample::<true>>",
+        "call    2f6e7a0 <<standard::distortion::Distortion>::process_adaa_sample::<false>>"
+      ]
+    },
+    {
+      "name": "0000000002f5eb10 <<standard::voice::Voice>::generate_pipeline_samples>:",
+      "instructions": 1935,
+      "branches": 174,
+      "calls": [
+        "call    2f718c0 <<standard::envelope::Envelope>::generate_samples>",
+        "call    2f718c0 <<standard::envelope::Envelope>::generate_samples>",
+        "call    2f6c9a0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false>>",
+        "call    2f6d910 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false>>",
+        "call    2f6ccb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true>>",
+        "call    2f6d950 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true>>",
+        "call    *0x581b2(%rip)        # 2fb8e08 <tan@GLIBC_2.2.5>",
+        "call    *0x57d5d(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x57d49(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x57d35(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x57d21(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x57d0a(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x57cf6(%rip)        # 2fb8e10 <_DYNAMIC+0x250>",
+        "call    *0x57cc7(%rip)        # 2fb8df8 <_DYNAMIC+0x238>",
+        "call    *0x57cb2(%rip)        # 2fb8df8 <_DYNAMIC+0x238>",
+        "call    *0x57c9b(%rip)        # 2fb8df8 <_DYNAMIC+0x238>"
+      ]
+    },
+    {
+      "name": "0000000002f71770 <<standard::envelope::Envelope>::update_sample>:",
+      "instructions": 83,
+      "branches": 8,
+      "calls": []
+    },
+    {
+      "name": "0000000002f718c0 <<standard::envelope::Envelope>::generate_samples>:",
+      "instructions": 141,
+      "branches": 15,
+      "calls": [
+        "call    *0x47529(%rip)        # 2fb8e18 <memcpy@GLIBC_2.14>",
+        "call    2f71220 <<standard::envelope::Envelope>::refresh_value>",
+        "call    2f71220 <<standard::envelope::Envelope>::refresh_value>",
+        "call    2f71b30 <<standard::envelope::Envelope>::apply_note_change>",
+        "call    *0x47302(%rip)        # 2fb8e18 <memcpy@GLIBC_2.14>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index c286225..77e1fd1 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -331,17 +331,15 @@ impl Oscillator {
+                 OscillatorSample { values, count }
+             }
+             Waveform::Sine => self.generate_periodic_sample::<false, OUTPUT>(input),
+-            _ => self.generate_bandlimited_sample::<OUTPUT>(input),
++            _ if OUTPUT => self.generate_bandlimited_sample(input),
++            _ => self.generate_periodic_sample::<true, false>(input),
+         }
+     }
+ 
+     // 帯域別のループを分離してSine/Noiseを小さく保ち、ユニゾンごとの関数呼出しを省く。
+     #[inline(never)]
+-    fn generate_bandlimited_sample<const OUTPUT: bool>(
+-        &mut self,
+-        input: &OscillatorInput,
+-    ) -> OscillatorSample {
+-        self.generate_periodic_sample::<true, OUTPUT>(input)
++    fn generate_bandlimited_sample(&mut self, input: &OscillatorInput) -> OscillatorSample {
++        self.generate_periodic_sample::<true, true>(input)
+     }
+ 
+     /// 波形別に展開する周期波の読出し。位相変調の処理は両経路で共通にする。
+@@ -353,7 +351,12 @@ impl Oscillator {
+         let count = self.state.rendered_count;
+         let mut values = [0.0; 7];
+         if input.phase_modulated {
+-            return self.generate_antialiased_sample::<OUTPUT>(input);
++            if OUTPUT {
++                values = self.generate_antialiased_sample::<7>(input);
++            } else {
++                self.generate_antialiased_sample::<0>(input);
++            }
++            return OscillatorSample { values, count };
+         }
+         self.state.valid = false;
+         if !OUTPUT {
+@@ -394,15 +397,12 @@ impl Oscillator {
+         OscillatorSample { values, count }
+     }
+ 
++    /// N=0は履歴更新だけ、N=7は生波形の生成も行う。
+     #[inline(never)]
+-    fn generate_antialiased_sample<const OUTPUT: bool>(
+-        &mut self,
+-        input: &OscillatorInput,
+-    ) -> OscillatorSample {
++    fn generate_antialiased_sample<const N: usize>(&mut self, input: &OscillatorInput) -> [f64; N] {
+         let count = self.state.rendered_count;
+-        let mut values = [0.; 7];
+-        for (k, value) in values[..count].iter_mut().enumerate() {
+-            let phase = self.state.phases[k];
++        let mut values = [0.; N];
++        for (k, &phase) in self.state.phases[..count].iter().enumerate() {
+             let q = phase + input.phase_modulation;
+             let inc = self.state.phase_increments[k];
+             let [b, c] = if self.state.valid {
+@@ -410,8 +410,8 @@ impl Oscillator {
+             } else {
+                 [q - inc, q - 2. * inc]
+             };
+-            if OUTPUT {
+-                *value = self.state.bank[k].generate_sample(q, b, c);
++            if N != 0 {
++                values[k] = self.state.bank[k].generate_sample(q, b, c);
+             }
+             // 次サンプルで保持位相が巻き戻る量を履歴にも適用する。
+             // 変調量は折り返さず、周期を跨ぐ差商の距離を保持する。
+@@ -419,7 +419,7 @@ impl Oscillator {
+             self.state.history[k] = [q - wrap, b - wrap];
+         }
+         self.state.valid = true;
+-        OscillatorSample { values, count }
++        values
+     }
+ 
+     #[cfg(test)]

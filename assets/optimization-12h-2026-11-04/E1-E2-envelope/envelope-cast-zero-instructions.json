@@ -1,0 +1,15 @@
+{
+  "conditions": "Linux x86_64 rustc1.99.1 -O; static instructions for normal i64-range path, excluding return; no timing",
+  "instructions": {
+    "Standard u64 cast": 6,
+    "Conditional Rust / SSE2 intrinsic": 3,
+    "Conditional explicit zero + cast": 4
+  },
+  "zero_preserved": {
+    "intrinsic": false,
+    "inline_assembly_linux": true,
+    "inline_assembly_windows": true
+  },
+  "checks": 10524288,
+  "different_bits": 0
+}

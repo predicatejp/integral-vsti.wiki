@@ -1,0 +1,263 @@
+{
+  "conditions": "rustc 1.99.1, opt-level3, panic abort, codegen-units1; static prepared loops only, no timing",
+  "results": {
+    "linux-series-local": {
+      "assembly": "filter-series-linux.s",
+      "state_pointer_register": "rdi",
+      "prepared_loops": [
+        {
+          "label": ".LBB6_61",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 2,
+          "source_line_start": 1250
+        },
+        {
+          "label": ".LBB6_117",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 2,
+          "source_line_start": 1350
+        },
+        {
+          "label": ".LBB6_89",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 2,
+          "source_line_start": 1450
+        },
+        {
+          "label": ".LBB6_101",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1554
+        },
+        {
+          "label": ".LBB6_73",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1707
+        },
+        {
+          "label": ".LBB6_129",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1860
+        }
+      ]
+    },
+    "windows-series-local": {
+      "assembly": "filter-series-windows.s",
+      "state_pointer_register": "rsi",
+      "prepared_loops": [
+        {
+          "label": ".LBB6_62",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1291
+        },
+        {
+          "label": ".LBB6_118",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1387
+        },
+        {
+          "label": ".LBB6_90",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1483
+        },
+        {
+          "label": ".LBB6_102",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1581
+        },
+        {
+          "label": ".LBB6_74",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1728
+        },
+        {
+          "label": ".LBB6_130",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 0,
+          "state_memory_instructions": [],
+          "stack_memory_references": 0,
+          "source_line_start": 1875
+        }
+      ]
+    },
+    "linux-series-direct": {
+      "assembly": "filter-series-direct.s",
+      "state_pointer_register": "rdi",
+      "prepared_loops": [
+        {
+          "label": ".LBB6_61",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 10,
+          "state_memory_instructions": [
+            "movsd\t56(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm7",
+            "movsd\t208(%rdi), %xmm6",
+            "movsd\t64(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm7",
+            "movsd\t208(%rdi), %xmm6",
+            "movupd\t56(%rdi), %xmm8",
+            "movupd\t64(%rdi), %xmm7",
+            "movupd\t%xmm7, 56(%rdi)",
+            "movupd\t%xmm5, 200(%rdi)"
+          ],
+          "stack_memory_references": 1,
+          "source_line_start": 1232
+        },
+        {
+          "label": ".LBB6_115",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 10,
+          "state_memory_instructions": [
+            "movsd\t56(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm7",
+            "movsd\t208(%rdi), %xmm6",
+            "movsd\t64(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm7",
+            "movsd\t208(%rdi), %xmm6",
+            "movupd\t56(%rdi), %xmm8",
+            "movupd\t64(%rdi), %xmm7",
+            "movupd\t%xmm7, 56(%rdi)",
+            "movupd\t%xmm9, 200(%rdi)"
+          ],
+          "stack_memory_references": 1,
+          "source_line_start": 1332
+        },
+        {
+          "label": ".LBB6_88",
+          "packed_multiply_instructions": 4,
+          "state_memory_references": 10,
+          "state_memory_instructions": [
+            "movsd\t56(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm7",
+            "movsd\t208(%rdi), %xmm6",
+            "movsd\t64(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm7",
+            "movsd\t208(%rdi), %xmm6",
+            "movupd\t56(%rdi), %xmm8",
+            "movupd\t64(%rdi), %xmm7",
+            "movupd\t%xmm7, 56(%rdi)",
+            "movupd\t%xmm6, 200(%rdi)"
+          ],
+          "stack_memory_references": 1,
+          "source_line_start": 1432
+        },
+        {
+          "label": ".LBB6_100",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 20,
+          "state_memory_instructions": [
+            "movsd\t56(%rdi), %xmm5",
+            "movsd\t64(%rdi), %xmm5",
+            "movsd\t128(%rdi), %xmm5",
+            "movsd\t136(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm5",
+            "movsd\t208(%rdi), %xmm5",
+            "movsd\t272(%rdi), %xmm5",
+            "movsd\t280(%rdi), %xmm5",
+            "movupd\t56(%rdi), %xmm7",
+            "movupd\t64(%rdi), %xmm10",
+            "movupd\t128(%rdi), %xmm5",
+            "movhpd\t200(%rdi), %xmm7",
+            "movupd\t136(%rdi), %xmm6",
+            "movhpd\t208(%rdi), %xmm10",
+            "movupd\t%xmm10, 56(%rdi)",
+            "movupd\t%xmm9, 200(%rdi)",
+            "movhpd\t272(%rdi), %xmm5",
+            "movhpd\t280(%rdi), %xmm6",
+            "movupd\t%xmm5, 128(%rdi)",
+            "movupd\t%xmm8, 272(%rdi)"
+          ],
+          "stack_memory_references": 0,
+          "source_line_start": 1533
+        },
+        {
+          "label": ".LBB6_73",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 20,
+          "state_memory_instructions": [
+            "movsd\t56(%rdi), %xmm5",
+            "movsd\t64(%rdi), %xmm5",
+            "movsd\t128(%rdi), %xmm5",
+            "movsd\t136(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm5",
+            "movsd\t208(%rdi), %xmm5",
+            "movsd\t272(%rdi), %xmm5",
+            "movsd\t280(%rdi), %xmm5",
+            "movupd\t56(%rdi), %xmm7",
+            "movupd\t64(%rdi), %xmm10",
+            "movupd\t128(%rdi), %xmm5",
+            "movhpd\t200(%rdi), %xmm7",
+            "movupd\t136(%rdi), %xmm6",
+            "movhpd\t208(%rdi), %xmm10",
+            "movupd\t%xmm10, 56(%rdi)",
+            "movupd\t%xmm8, 200(%rdi)",
+            "movhpd\t272(%rdi), %xmm5",
+            "movhpd\t280(%rdi), %xmm6",
+            "movupd\t%xmm6, 128(%rdi)",
+            "movupd\t%xmm7, 272(%rdi)"
+          ],
+          "stack_memory_references": 0,
+          "source_line_start": 1680
+        },
+        {
+          "label": ".LBB6_127",
+          "packed_multiply_instructions": 8,
+          "state_memory_references": 20,
+          "state_memory_instructions": [
+            "movsd\t56(%rdi), %xmm5",
+            "movsd\t64(%rdi), %xmm5",
+            "movsd\t128(%rdi), %xmm5",
+            "movsd\t136(%rdi), %xmm5",
+            "movsd\t200(%rdi), %xmm5",
+            "movsd\t208(%rdi), %xmm5",
+            "movsd\t272(%rdi), %xmm5",
+            "movsd\t280(%rdi), %xmm5",
+            "movupd\t56(%rdi), %xmm7",
+            "movupd\t64(%rdi), %xmm9",
+            "movupd\t128(%rdi), %xmm5",
+            "movhpd\t200(%rdi), %xmm7",
+            "movupd\t136(%rdi), %xmm6",
+            "movhpd\t208(%rdi), %xmm9",
+            "movupd\t%xmm9, 56(%rdi)",
+            "movupd\t%xmm11, 200(%rdi)",
+            "movhpd\t272(%rdi), %xmm5",
+            "movhpd\t280(%rdi), %xmm6",
+            "movupd\t%xmm5, 128(%rdi)",
+            "movupd\t%xmm9, 272(%rdi)"
+          ],
+          "stack_memory_references": 0,
+          "source_line_start": 1827
+        }
+      ]
+    }
+  }
+}

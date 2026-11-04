@@ -1,0 +1,695 @@
+0000000002f6b6e0 <<standard::oscillator::Oscillator>::prepare_sample>:
+ 2f6b6e0:	55                   	push   %rbp
+ 2f6b6e1:	41 57                	push   %r15
+ 2f6b6e3:	41 56                	push   %r14
+ 2f6b6e5:	41 55                	push   %r13
+ 2f6b6e7:	41 54                	push   %r12
+ 2f6b6e9:	53                   	push   %rbx
+ 2f6b6ea:	48 83 ec 78          	sub    $0x78,%rsp
+ 2f6b6ee:	48 8b 46 18          	mov    0x18(%rsi),%rax
+ 2f6b6f2:	48 3b 87 c8 02 00 00 	cmp    0x2c8(%rdi),%rax
+ 2f6b6f9:	66 0f 28 f8          	movapd %xmm0,%xmm7
+ 2f6b6fd:	0f 95 c2             	setne  %dl
+ 2f6b700:	0f b6 4e 27          	movzbl 0x27(%rsi),%ecx
+ 2f6b704:	84 ca                	test   %cl,%dl
+ 2f6b706:	0f 84 29 02 00 00    	je     2f6b935 <<standard::oscillator::Oscillator>::prepare_sample+0x255>
+ 2f6b70c:	c6 87 50 03 00 00 00 	movb   $0x0,0x350(%rdi)
+ 2f6b713:	0f b6 4e 25          	movzbl 0x25(%rsi),%ecx
+ 2f6b717:	85 c9                	test   %ecx,%ecx
+ 2f6b719:	0f 84 61 02 00 00    	je     2f6b980 <<standard::oscillator::Oscillator>::prepare_sample+0x2a0>
+ 2f6b71f:	83 f9 02             	cmp    $0x2,%ecx
+ 2f6b722:	0f 85 31 02 00 00    	jne    2f6b959 <<standard::oscillator::Oscillator>::prepare_sample+0x279>
+ 2f6b728:	48 8b 97 a0 02 00 00 	mov    0x2a0(%rdi),%rdx
+ 2f6b72f:	4c 8b 87 88 02 00 00 	mov    0x288(%rdi),%r8
+ 2f6b736:	4c 8b 97 90 02 00 00 	mov    0x290(%rdi),%r10
+ 2f6b73d:	4d 89 d3             	mov    %r10,%r11
+ 2f6b740:	49 c1 e3 11          	shl    $0x11,%r11
+ 2f6b744:	48 8b 8f 98 02 00 00 	mov    0x298(%rdi),%rcx
+ 2f6b74b:	4c 31 c1             	xor    %r8,%rcx
+ 2f6b74e:	49 89 ce             	mov    %rcx,%r14
+ 2f6b751:	4d 31 d6             	xor    %r10,%r14
+ 2f6b754:	49 31 d2             	xor    %rdx,%r10
+ 2f6b757:	4d 89 d1             	mov    %r10,%r9
+ 2f6b75a:	4d 31 c1             	xor    %r8,%r9
+ 2f6b75d:	4c 31 d9             	xor    %r11,%rcx
+ 2f6b760:	49 c1 c2 2d          	rol    $0x2d,%r10
+ 2f6b764:	4c 89 f3             	mov    %r14,%rbx
+ 2f6b767:	48 c1 e3 11          	shl    $0x11,%rbx
+ 2f6b76b:	4c 31 c9             	xor    %r9,%rcx
+ 2f6b76e:	49 89 cb             	mov    %rcx,%r11
+ 2f6b771:	4d 31 f3             	xor    %r14,%r11
+ 2f6b774:	4d 31 d6             	xor    %r10,%r14
+ 2f6b777:	48 31 d9             	xor    %rbx,%rcx
+ 2f6b77a:	4d 01 ca             	add    %r9,%r10
+ 2f6b77d:	4c 01 c2             	add    %r8,%rdx
+ 2f6b780:	66 49 0f 6e c2       	movq   %r10,%xmm0
+ 2f6b785:	66 48 0f 6e ca       	movq   %rdx,%xmm1
+ 2f6b78a:	66 0f 6c c8          	punpcklqdq %xmm0,%xmm1
+ 2f6b78e:	66 0f 73 d1 0b       	psrlq  $0xb,%xmm1
+ 2f6b793:	66 48 0f 7e ca       	movq   %xmm1,%rdx
+ 2f6b798:	f2 48 0f 2a d2       	cvtsi2sd %rdx,%xmm2
+ 2f6b79d:	66 0f 70 c1 ee       	pshufd $0xee,%xmm1,%xmm0
+ 2f6b7a2:	66 48 0f 7e c2       	movq   %xmm0,%rdx
+ 2f6b7a7:	0f 57 c0             	xorps  %xmm0,%xmm0
+ 2f6b7aa:	f2 48 0f 2a c2       	cvtsi2sd %rdx,%xmm0
+ 2f6b7af:	66 0f 14 d0          	unpcklpd %xmm0,%xmm2
+ 2f6b7b3:	66 0f 28 05 85 b2 09 	movapd -0x2f64d7b(%rip),%xmm0        # 6a40 <__abi_tag+0x6744>
+ 2f6b7ba:	fd 
+ 2f6b7bb:	66 0f 59 d0          	mulpd  %xmm0,%xmm2
+ 2f6b7bf:	66 0f 11 97 d8 01 00 	movupd %xmm2,0x1d8(%rdi)
+ 2f6b7c6:	00 
+ 2f6b7c7:	4d 89 da             	mov    %r11,%r10
+ 2f6b7ca:	4d 31 f1             	xor    %r14,%r9
+ 2f6b7cd:	49 c1 c6 2d          	rol    $0x2d,%r14
+ 2f6b7d1:	49 c1 e2 11          	shl    $0x11,%r10
+ 2f6b7d5:	4c 31 c9             	xor    %r9,%rcx
+ 2f6b7d8:	48 89 ca             	mov    %rcx,%rdx
+ 2f6b7db:	4c 31 da             	xor    %r11,%rdx
+ 2f6b7de:	4d 31 f3             	xor    %r14,%r11
+ 2f6b7e1:	4d 89 d8             	mov    %r11,%r8
+ 2f6b7e4:	4d 31 c8             	xor    %r9,%r8
+ 2f6b7e7:	4c 31 d1             	xor    %r10,%rcx
+ 2f6b7ea:	49 c1 c3 2d          	rol    $0x2d,%r11
+ 2f6b7ee:	48 89 d3             	mov    %rdx,%rbx
+ 2f6b7f1:	48 c1 e3 11          	shl    $0x11,%rbx
+ 2f6b7f5:	4c 31 c1             	xor    %r8,%rcx
+ 2f6b7f8:	49 89 ca             	mov    %rcx,%r10
+ 2f6b7fb:	49 31 d2             	xor    %rdx,%r10
+ 2f6b7fe:	4c 31 da             	xor    %r11,%rdx
+ 2f6b801:	48 31 d9             	xor    %rbx,%rcx
+ 2f6b804:	4d 01 c3             	add    %r8,%r11
+ 2f6b807:	4d 01 ce             	add    %r9,%r14
+ 2f6b80a:	66 49 0f 6e cb       	movq   %r11,%xmm1
+ 2f6b80f:	66 49 0f 6e d6       	movq   %r14,%xmm2
+ 2f6b814:	66 0f 6c d1          	punpcklqdq %xmm1,%xmm2
+ 2f6b818:	66 0f 73 d2 0b       	psrlq  $0xb,%xmm2
+ 2f6b81d:	66 49 0f 7e d1       	movq   %xmm2,%r9
+ 2f6b822:	0f 57 c9             	xorps  %xmm1,%xmm1
+ 2f6b825:	f2 49 0f 2a c9       	cvtsi2sd %r9,%xmm1
+ 2f6b82a:	66 0f 70 d2 ee       	pshufd $0xee,%xmm2,%xmm2
+ 2f6b82f:	66 49 0f 7e d1       	movq   %xmm2,%r9
+ 2f6b834:	0f 57 d2             	xorps  %xmm2,%xmm2
+ 2f6b837:	f2 49 0f 2a d1       	cvtsi2sd %r9,%xmm2
+ 2f6b83c:	66 0f 14 ca          	unpcklpd %xmm2,%xmm1
+ 2f6b840:	66 0f 59 c8          	mulpd  %xmm0,%xmm1
+ 2f6b844:	66 0f 11 8f e8 01 00 	movupd %xmm1,0x1e8(%rdi)
+ 2f6b84b:	00 
+ 2f6b84c:	4d 89 d1             	mov    %r10,%r9
+ 2f6b84f:	49 c1 e1 11          	shl    $0x11,%r9
+ 2f6b853:	49 31 d0             	xor    %rdx,%r8
+ 2f6b856:	48 c1 c2 2d          	rol    $0x2d,%rdx
+ 2f6b85a:	4c 31 c1             	xor    %r8,%rcx
+ 2f6b85d:	49 89 cf             	mov    %rcx,%r15
+ 2f6b860:	4d 31 d7             	xor    %r10,%r15
+ 2f6b863:	49 31 d2             	xor    %rdx,%r10
+ 2f6b866:	4c 89 d3             	mov    %r10,%rbx
+ 2f6b869:	4c 31 c3             	xor    %r8,%rbx
+ 2f6b86c:	4c 31 c9             	xor    %r9,%rcx
+ 2f6b86f:	49 c1 c2 2d          	rol    $0x2d,%r10
+ 2f6b873:	4d 89 fe             	mov    %r15,%r14
+ 2f6b876:	49 c1 e6 11          	shl    $0x11,%r14
+ 2f6b87a:	48 31 d9             	xor    %rbx,%rcx
+ 2f6b87d:	49 89 c9             	mov    %rcx,%r9
+ 2f6b880:	4d 31 f9             	xor    %r15,%r9
+ 2f6b883:	4d 31 d7             	xor    %r10,%r15
+ 2f6b886:	4d 89 fb             	mov    %r15,%r11
+ 2f6b889:	49 31 db             	xor    %rbx,%r11
+ 2f6b88c:	4c 31 f1             	xor    %r14,%rcx
+ 2f6b88f:	49 c1 c7 2d          	rol    $0x2d,%r15
+ 2f6b893:	49 01 da             	add    %rbx,%r10
+ 2f6b896:	4c 01 c2             	add    %r8,%rdx
+ 2f6b899:	66 49 0f 6e ca       	movq   %r10,%xmm1
+ 2f6b89e:	66 48 0f 6e d2       	movq   %rdx,%xmm2
+ 2f6b8a3:	66 0f 6c d1          	punpcklqdq %xmm1,%xmm2
+ 2f6b8a7:	66 0f 73 d2 0b       	psrlq  $0xb,%xmm2
+ 2f6b8ac:	66 48 0f 7e d2       	movq   %xmm2,%rdx
+ 2f6b8b1:	0f 57 c9             	xorps  %xmm1,%xmm1
+ 2f6b8b4:	f2 48 0f 2a ca       	cvtsi2sd %rdx,%xmm1
+ 2f6b8b9:	66 0f 70 d2 ee       	pshufd $0xee,%xmm2,%xmm2
+ 2f6b8be:	66 48 0f 7e d2       	movq   %xmm2,%rdx
+ 2f6b8c3:	0f 57 d2             	xorps  %xmm2,%xmm2
+ 2f6b8c6:	f2 48 0f 2a d2       	cvtsi2sd %rdx,%xmm2
+ 2f6b8cb:	66 0f 14 ca          	unpcklpd %xmm2,%xmm1
+ 2f6b8cf:	66 0f 59 c8          	mulpd  %xmm0,%xmm1
+ 2f6b8d3:	66 0f 11 8f f8 01 00 	movupd %xmm1,0x1f8(%rdi)
+ 2f6b8da:	00 
+ 2f6b8db:	4c 89 ca             	mov    %r9,%rdx
+ 2f6b8de:	48 c1 e2 11          	shl    $0x11,%rdx
+ 2f6b8e2:	4c 31 d9             	xor    %r11,%rcx
+ 2f6b8e5:	49 89 c8             	mov    %rcx,%r8
+ 2f6b8e8:	4d 31 c8             	xor    %r9,%r8
+ 2f6b8eb:	4d 31 f9             	xor    %r15,%r9
+ 2f6b8ee:	4c 89 87 90 02 00 00 	mov    %r8,0x290(%rdi)
+ 2f6b8f5:	4d 89 c8             	mov    %r9,%r8
+ 2f6b8f8:	4d 31 d8             	xor    %r11,%r8
+ 2f6b8fb:	4c 89 87 88 02 00 00 	mov    %r8,0x288(%rdi)
+ 2f6b902:	48 31 d1             	xor    %rdx,%rcx
+ 2f6b905:	48 89 8f 98 02 00 00 	mov    %rcx,0x298(%rdi)
+ 2f6b90c:	49 c1 c1 2d          	rol    $0x2d,%r9
+ 2f6b910:	4d 01 df             	add    %r11,%r15
+ 2f6b913:	49 c1 ef 0b          	shr    $0xb,%r15
+ 2f6b917:	f2 49 0f 2a c7       	cvtsi2sd %r15,%xmm0
+ 2f6b91c:	4c 89 8f a0 02 00 00 	mov    %r9,0x2a0(%rdi)
+ 2f6b923:	f2 0f 59 05 e5 ab 09 	mulsd  -0x2f6541b(%rip),%xmm0        # 6510 <__abi_tag+0x6214>
+ 2f6b92a:	fd 
+ 2f6b92b:	f2 0f 11 87 08 02 00 	movsd  %xmm0,0x208(%rdi)
+ 2f6b932:	00 
+ 2f6b933:	eb 4b                	jmp    2f6b980 <<standard::oscillator::Oscillator>::prepare_sample+0x2a0>
+ 2f6b935:	48 89 87 c8 02 00 00 	mov    %rax,0x2c8(%rdi)
+ 2f6b93c:	f6 c1 01             	test   $0x1,%cl
+ 2f6b93f:	0f 84 06 09 00 00    	je     2f6c24b <<standard::oscillator::Oscillator>::prepare_sample+0xb6b>
+ 2f6b945:	8b 4e 20             	mov    0x20(%rsi),%ecx
+ 2f6b948:	f2 0f 10 06          	movsd  (%rsi),%xmm0
+ 2f6b94c:	39 8f d0 02 00 00    	cmp    %ecx,0x2d0(%rdi)
+ 2f6b952:	74 46                	je     2f6b99a <<standard::oscillator::Oscillator>::prepare_sample+0x2ba>
+ 2f6b954:	e9 e4 01 00 00       	jmp    2f6bb3d <<standard::oscillator::Oscillator>::prepare_sample+0x45d>
+ 2f6b959:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+ 2f6b95d:	66 0f 11 87 f8 01 00 	movupd %xmm0,0x1f8(%rdi)
+ 2f6b964:	00 
+ 2f6b965:	66 0f 11 87 e8 01 00 	movupd %xmm0,0x1e8(%rdi)
+ 2f6b96c:	00 
+ 2f6b96d:	66 0f 11 87 d8 01 00 	movupd %xmm0,0x1d8(%rdi)
+ 2f6b974:	00 
+ 2f6b975:	48 c7 87 08 02 00 00 	movq   $0x0,0x208(%rdi)
+ 2f6b97c:	00 00 00 00 
+ 2f6b980:	48 89 87 c8 02 00 00 	mov    %rax,0x2c8(%rdi)
+ 2f6b987:	8b 4e 20             	mov    0x20(%rsi),%ecx
+ 2f6b98a:	f2 0f 10 06          	movsd  (%rsi),%xmm0
+ 2f6b98e:	39 8f d0 02 00 00    	cmp    %ecx,0x2d0(%rdi)
+ 2f6b994:	0f 85 a3 01 00 00    	jne    2f6bb3d <<standard::oscillator::Oscillator>::prepare_sample+0x45d>
+ 2f6b99a:	f2 0f 10 8f d8 02 00 	movsd  0x2d8(%rdi),%xmm1
+ 2f6b9a1:	00 
+ 2f6b9a2:	66 0f 2e c8          	ucomisd %xmm0,%xmm1
+ 2f6b9a6:	0f 85 91 01 00 00    	jne    2f6bb3d <<standard::oscillator::Oscillator>::prepare_sample+0x45d>
+ 2f6b9ac:	0f 8a 8b 01 00 00    	jp     2f6bb3d <<standard::oscillator::Oscillator>::prepare_sample+0x45d>
+ 2f6b9b2:	f2 0f 10 4e 08       	movsd  0x8(%rsi),%xmm1
+ 2f6b9b7:	0f b6 76 24          	movzbl 0x24(%rsi),%esi
+ 2f6b9bb:	f2 0f 10 07          	movsd  (%rdi),%xmm0
+ 2f6b9bf:	f2 0f 11 4c 24 10    	movsd  %xmm1,0x10(%rsp)
+ 2f6b9c5:	f2 0f c2 c1 04       	cmpneqsd %xmm1,%xmm0
+ 2f6b9ca:	f2 0f 10 4f 08       	movsd  0x8(%rdi),%xmm1
+ 2f6b9cf:	f2 0f c2 cf 04       	cmpneqsd %xmm7,%xmm1
+ 2f6b9d4:	66 0f 56 c8          	orpd   %xmm0,%xmm1
+ 2f6b9d8:	66 0f 7e c9          	movd   %xmm1,%ecx
+ 2f6b9dc:	0f b6 47 10          	movzbl 0x10(%rdi),%eax
+ 2f6b9e0:	40 38 f0             	cmp    %sil,%al
+ 2f6b9e3:	0f 95 c2             	setne  %dl
+ 2f6b9e6:	08 ca                	or     %cl,%dl
+ 2f6b9e8:	f6 c2 01             	test   $0x1,%dl
+ 2f6b9eb:	0f 84 5a 08 00 00    	je     2f6c24b <<standard::oscillator::Oscillator>::prepare_sample+0xb6b>
+ 2f6b9f1:	4c 8b b7 80 02 00 00 	mov    0x280(%rdi),%r14
+ 2f6b9f8:	40 38 f0             	cmp    %sil,%al
+ 2f6b9fb:	74 07                	je     2f6ba04 <<standard::oscillator::Oscillator>::prepare_sample+0x324>
+ 2f6b9fd:	c6 87 50 03 00 00 00 	movb   $0x0,0x350(%rdi)
+ 2f6ba04:	49 83 fe 08          	cmp    $0x8,%r14
+ 2f6ba08:	0f 83 4c 08 00 00    	jae    2f6c25a <<standard::oscillator::Oscillator>::prepare_sample+0xb7a>
+ 2f6ba0e:	48 89 74 24 58       	mov    %rsi,0x58(%rsp)
+ 2f6ba13:	48 89 7c 24 18       	mov    %rdi,0x18(%rsp)
+ 2f6ba18:	4d 85 f6             	test   %r14,%r14
+ 2f6ba1b:	0f 84 0e 08 00 00    	je     2f6c22f <<standard::oscillator::Oscillator>::prepare_sample+0xb4f>
+ 2f6ba21:	4c 8b 7c 24 18       	mov    0x18(%rsp),%r15
+ 2f6ba26:	4d 8d af e0 02 00 00 	lea    0x2e0(%r15),%r13
+ 2f6ba2d:	48 8b 4c 24 58       	mov    0x58(%rsp),%rcx
+ 2f6ba32:	8d 41 ff             	lea    -0x1(%rcx),%eax
+ 2f6ba35:	3c 02                	cmp    $0x2,%al
+ 2f6ba37:	f2 0f 11 7c 24 08    	movsd  %xmm7,0x8(%rsp)
+ 2f6ba3d:	0f 87 3e 04 00 00    	ja     2f6be81 <<standard::oscillator::Oscillator>::prepare_sample+0x7a1>
+ 2f6ba43:	45 31 e4             	xor    %r12d,%r12d
+ 2f6ba46:	0f b6 e9             	movzbl %cl,%ebp
+ 2f6ba49:	4c 8d 7c 24 38       	lea    0x38(%rsp),%r15
+ 2f6ba4e:	48 8b 1d fb d3 04 00 	mov    0x4d3fb(%rip),%rbx        # 2fb8e50 <_DYNAMIC+0x350>
+ 2f6ba55:	e9 a7 00 00 00       	jmp    2f6bb01 <<standard::oscillator::Oscillator>::prepare_sample+0x421>
+ 2f6ba5a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+ 2f6ba60:	4c 89 ff             	mov    %r15,%rdi
+ 2f6ba63:	89 ee                	mov    %ebp,%esi
+ 2f6ba65:	e8 a6 6f 00 00       	call   2f72a10 <<standard::oscillator::wavetable::Selection>::new>
+ 2f6ba6a:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6ba6f:	0f 10 4c 24 48       	movups 0x48(%rsp),%xmm1
+ 2f6ba74:	43 0f 11 8c a5 28 fe 	movups %xmm1,-0x1d8(%r13,%r12,4)
+ 2f6ba7b:	ff ff 
+ 2f6ba7d:	43 0f 11 84 a5 18 fe 	movups %xmm0,-0x1e8(%r13,%r12,4)
+ 2f6ba84:	ff ff 
+ 2f6ba86:	66 0f 28 44 24 60    	movapd 0x60(%rsp),%xmm0
+ 2f6ba8c:	f2 0f 5d 05 74 aa 09 	minsd  -0x2f6558c(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6ba93:	fd 
+ 2f6ba94:	4c 89 ff             	mov    %r15,%rdi
+ 2f6ba97:	89 ee                	mov    %ebp,%esi
+ 2f6ba99:	e8 62 30 00 00       	call   2f6eb00 <<standard::oscillator::adaa::Bank>::new>
+ 2f6ba9e:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6baa3:	0f 10 4c 24 48       	movups 0x48(%rsp),%xmm1
+ 2f6baa8:	43 0f 11 8c a5 48 fd 	movups %xmm1,-0x2b8(%r13,%r12,4)
+ 2f6baaf:	ff ff 
+ 2f6bab1:	43 0f 11 84 a5 38 fd 	movups %xmm0,-0x2c8(%r13,%r12,4)
+ 2f6bab8:	ff ff 
+ 2f6baba:	66 0f 28 44 24 20    	movapd 0x20(%rsp),%xmm0
+ 2f6bac0:	f2 0f 10 4c 24 08    	movsd  0x8(%rsp),%xmm1
+ 2f6bac6:	ff d3                	call   *%rbx
+ 2f6bac8:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6bace:	66 0f 28 54 24 20    	movapd 0x20(%rsp),%xmm2
+ 2f6bad4:	66 0f 28 ca          	movapd %xmm2,%xmm1
+ 2f6bad8:	f2 0f c2 cf 01       	cmpltsd %xmm7,%xmm1
+ 2f6badd:	66 0f 54 d1          	andpd  %xmm1,%xmm2
+ 2f6bae1:	66 0f 55 c8          	andnpd %xmm0,%xmm1
+ 2f6bae5:	66 0f 56 ca          	orpd   %xmm2,%xmm1
+ 2f6bae9:	f2 0f 5e cf          	divsd  %xmm7,%xmm1
+ 2f6baed:	f2 43 0f 11 4c 25 38 	movsd  %xmm1,0x38(%r13,%r12,1)
+ 2f6baf4:	49 83 c4 08          	add    $0x8,%r12
+ 2f6baf8:	49 ff ce             	dec    %r14
+ 2f6bafb:	0f 84 2e 07 00 00    	je     2f6c22f <<standard::oscillator::Oscillator>::prepare_sample+0xb4f>
+ 2f6bb01:	f2 43 0f 10 44 25 00 	movsd  0x0(%r13,%r12,1),%xmm0
+ 2f6bb08:	f2 0f 59 44 24 10    	mulsd  0x10(%rsp),%xmm0
+ 2f6bb0e:	f2 0f 5d 05 72 a9 09 	minsd  -0x2f6568e(%rip),%xmm0        # 6488 <__abi_tag+0x618c>
+ 2f6bb15:	fd 
+ 2f6bb16:	66 0f 2e f8          	ucomisd %xmm0,%xmm7
+ 2f6bb1a:	66 0f 29 44 24 20    	movapd %xmm0,0x20(%rsp)
+ 2f6bb20:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6bb24:	66 0f 29 44 24 60    	movapd %xmm0,0x60(%rsp)
+ 2f6bb2a:	0f 87 30 ff ff ff    	ja     2f6ba60 <<standard::oscillator::Oscillator>::prepare_sample+0x380>
+ 2f6bb30:	f2 0f 10 05 d0 a9 09 	movsd  -0x2f65630(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6bb37:	fd 
+ 2f6bb38:	e9 23 ff ff ff       	jmp    2f6ba60 <<standard::oscillator::Oscillator>::prepare_sample+0x380>
+ 2f6bb3d:	66 0f 57 c9          	xorpd  %xmm1,%xmm1
+ 2f6bb41:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+ 2f6bb45:	b8 01 00 00 00       	mov    $0x1,%eax
+ 2f6bb4a:	48 0f 45 c1          	cmovne %rcx,%rax
+ 2f6bb4e:	48 0f 4a c1          	cmovp  %rcx,%rax
+ 2f6bb52:	48 39 87 80 02 00 00 	cmp    %rax,0x280(%rdi)
+ 2f6bb59:	74 0e                	je     2f6bb69 <<standard::oscillator::Oscillator>::prepare_sample+0x489>
+ 2f6bb5b:	c6 87 50 03 00 00 00 	movb   $0x0,0x350(%rdi)
+ 2f6bb62:	48 89 87 80 02 00 00 	mov    %rax,0x280(%rdi)
+ 2f6bb69:	83 f8 08             	cmp    $0x8,%eax
+ 2f6bb6c:	0f 83 ff 06 00 00    	jae    2f6c271 <<standard::oscillator::Oscillator>::prepare_sample+0xb91>
+ 2f6bb72:	48 85 c0             	test   %rax,%rax
+ 2f6bb75:	0f 84 d0 02 00 00    	je     2f6be4b <<standard::oscillator::Oscillator>::prepare_sample+0x76b>
+ 2f6bb7b:	8d 51 ff             	lea    -0x1(%rcx),%edx
+ 2f6bb7e:	83 fa 01             	cmp    $0x1,%edx
+ 2f6bb81:	41 89 ca             	mov    %ecx,%r10d
+ 2f6bb84:	41 83 d2 ff          	adc    $0xffffffff,%r10d
+ 2f6bb88:	66 0f 57 d2          	xorpd  %xmm2,%xmm2
+ 2f6bb8c:	85 d2                	test   %edx,%edx
+ 2f6bb8e:	74 08                	je     2f6bb98 <<standard::oscillator::Oscillator>::prepare_sample+0x4b8>
+ 2f6bb90:	f2 0f 10 0d 70 a9 09 	movsd  -0x2f65690(%rip),%xmm1        # 6508 <__abi_tag+0x620c>
+ 2f6bb97:	fd 
+ 2f6bb98:	f2 0f 5c d1          	subsd  %xmm1,%xmm2
+ 2f6bb9c:	f2 0f 59 d0          	mulsd  %xmm0,%xmm2
+ 2f6bba0:	f2 0f 58 15 c0 a9 09 	addsd  -0x2f65640(%rip),%xmm2        # 6568 <__abi_tag+0x626c>
+ 2f6bba7:	fd 
+ 2f6bba8:	f2 44 0f 2c ca       	cvttsd2si %xmm2,%r9d
+ 2f6bbad:	41 81 f9 c7 00 00 00 	cmp    $0xc7,%r9d
+ 2f6bbb4:	41 b8 c7 00 00 00    	mov    $0xc7,%r8d
+ 2f6bbba:	45 0f 43 c8          	cmovae %r8d,%r9d
+ 2f6bbbe:	48 8d 15 6b 4b 82 ff 	lea    -0x7db495(%rip),%rdx        # 2790730 <standard::oscillator::tables::DETUNE>
+ 2f6bbc5:	f2 42 0f 10 1c ca    	movsd  (%rdx,%r9,8),%xmm3
+ 2f6bbcb:	f2 42 0f 10 64 ca 08 	movsd  0x8(%rdx,%r9,8),%xmm4
+ 2f6bbd2:	f2 0f 5c e3          	subsd  %xmm3,%xmm4
+ 2f6bbd6:	f2 41 0f 2a e9       	cvtsi2sd %r9d,%xmm5
+ 2f6bbdb:	f2 0f 5c d5          	subsd  %xmm5,%xmm2
+ 2f6bbdf:	f2 0f 59 d4          	mulsd  %xmm4,%xmm2
+ 2f6bbe3:	f2 0f 58 d3          	addsd  %xmm3,%xmm2
+ 2f6bbe7:	f2 0f 11 97 e0 02 00 	movsd  %xmm2,0x2e0(%rdi)
+ 2f6bbee:	00 
+ 2f6bbef:	83 f8 01             	cmp    $0x1,%eax
+ 2f6bbf2:	0f 84 53 02 00 00    	je     2f6be4b <<standard::oscillator::Oscillator>::prepare_sample+0x76b>
+ 2f6bbf8:	0f 57 d2             	xorps  %xmm2,%xmm2
+ 2f6bbfb:	f2 49 0f 2a d2       	cvtsi2sd %r10,%xmm2
+ 2f6bc00:	f2 0f 10 1d 68 a8 09 	movsd  -0x2f65798(%rip),%xmm3        # 6470 <__abi_tag+0x6174>
+ 2f6bc07:	fd 
+ 2f6bc08:	f2 0f 5e da          	divsd  %xmm2,%xmm3
+ 2f6bc0c:	f2 0f 5c d9          	subsd  %xmm1,%xmm3
+ 2f6bc10:	f2 0f 59 d8          	mulsd  %xmm0,%xmm3
+ 2f6bc14:	f2 0f 58 1d 4c a9 09 	addsd  -0x2f656b4(%rip),%xmm3        # 6568 <__abi_tag+0x626c>
+ 2f6bc1b:	fd 
+ 2f6bc1c:	f2 44 0f 2c cb       	cvttsd2si %xmm3,%r9d
+ 2f6bc21:	41 81 f9 c7 00 00 00 	cmp    $0xc7,%r9d
+ 2f6bc28:	45 0f 42 c1          	cmovb  %r9d,%r8d
+ 2f6bc2c:	f2 42 0f 10 24 c2    	movsd  (%rdx,%r8,8),%xmm4
+ 2f6bc32:	f2 42 0f 10 6c c2 08 	movsd  0x8(%rdx,%r8,8),%xmm5
+ 2f6bc39:	f2 0f 5c ec          	subsd  %xmm4,%xmm5
+ 2f6bc3d:	f2 41 0f 2a f0       	cvtsi2sd %r8d,%xmm6
+ 2f6bc42:	f2 0f 5c de          	subsd  %xmm6,%xmm3
+ 2f6bc46:	f2 0f 59 dd          	mulsd  %xmm5,%xmm3
+ 2f6bc4a:	f2 0f 58 dc          	addsd  %xmm4,%xmm3
+ 2f6bc4e:	f2 0f 11 9f e8 02 00 	movsd  %xmm3,0x2e8(%rdi)
+ 2f6bc55:	00 
+ 2f6bc56:	83 f8 02             	cmp    $0x2,%eax
+ 2f6bc59:	0f 84 ec 01 00 00    	je     2f6be4b <<standard::oscillator::Oscillator>::prepare_sample+0x76b>
+ 2f6bc5f:	f2 0f 10 1d e9 a7 09 	movsd  -0x2f65817(%rip),%xmm3        # 6450 <__abi_tag+0x6154>
+ 2f6bc66:	fd 
+ 2f6bc67:	f2 0f 5e da          	divsd  %xmm2,%xmm3
+ 2f6bc6b:	f2 0f 5c d9          	subsd  %xmm1,%xmm3
+ 2f6bc6f:	f2 0f 59 d8          	mulsd  %xmm0,%xmm3
+ 2f6bc73:	f2 0f 58 1d ed a8 09 	addsd  -0x2f65713(%rip),%xmm3        # 6568 <__abi_tag+0x626c>
+ 2f6bc7a:	fd 
+ 2f6bc7b:	f2 44 0f 2c c3       	cvttsd2si %xmm3,%r8d
+ 2f6bc80:	41 81 f8 c7 00 00 00 	cmp    $0xc7,%r8d
+ 2f6bc87:	41 b9 c7 00 00 00    	mov    $0xc7,%r9d
+ 2f6bc8d:	45 0f 43 c1          	cmovae %r9d,%r8d
+ 2f6bc91:	f2 42 0f 10 24 c2    	movsd  (%rdx,%r8,8),%xmm4
+ 2f6bc97:	f2 42 0f 10 6c c2 08 	movsd  0x8(%rdx,%r8,8),%xmm5
+ 2f6bc9e:	f2 0f 5c ec          	subsd  %xmm4,%xmm5
+ 2f6bca2:	0f 57 f6             	xorps  %xmm6,%xmm6
+ 2f6bca5:	f2 41 0f 2a f0       	cvtsi2sd %r8d,%xmm6
+ 2f6bcaa:	f2 0f 5c de          	subsd  %xmm6,%xmm3
+ 2f6bcae:	f2 0f 59 dd          	mulsd  %xmm5,%xmm3
+ 2f6bcb2:	f2 0f 58 dc          	addsd  %xmm4,%xmm3
+ 2f6bcb6:	f2 0f 11 9f f0 02 00 	movsd  %xmm3,0x2f0(%rdi)
+ 2f6bcbd:	00 
+ 2f6bcbe:	83 f8 03             	cmp    $0x3,%eax
+ 2f6bcc1:	0f 84 84 01 00 00    	je     2f6be4b <<standard::oscillator::Oscillator>::prepare_sample+0x76b>
+ 2f6bcc7:	f2 0f 10 1d 71 a7 09 	movsd  -0x2f6588f(%rip),%xmm3        # 6440 <__abi_tag+0x6144>
+ 2f6bcce:	fd 
+ 2f6bccf:	f2 0f 5e da          	divsd  %xmm2,%xmm3
+ 2f6bcd3:	f2 0f 5c d9          	subsd  %xmm1,%xmm3
+ 2f6bcd7:	f2 0f 59 d8          	mulsd  %xmm0,%xmm3
+ 2f6bcdb:	f2 0f 58 1d 85 a8 09 	addsd  -0x2f6577b(%rip),%xmm3        # 6568 <__abi_tag+0x626c>
+ 2f6bce2:	fd 
+ 2f6bce3:	f2 44 0f 2c c3       	cvttsd2si %xmm3,%r8d
+ 2f6bce8:	41 81 f8 c7 00 00 00 	cmp    $0xc7,%r8d
+ 2f6bcef:	45 0f 42 c8          	cmovb  %r8d,%r9d
+ 2f6bcf3:	f2 42 0f 10 24 ca    	movsd  (%rdx,%r9,8),%xmm4
+ 2f6bcf9:	f2 42 0f 10 6c ca 08 	movsd  0x8(%rdx,%r9,8),%xmm5
+ 2f6bd00:	f2 0f 5c ec          	subsd  %xmm4,%xmm5
+ 2f6bd04:	0f 57 f6             	xorps  %xmm6,%xmm6
+ 2f6bd07:	f2 41 0f 2a f1       	cvtsi2sd %r9d,%xmm6
+ 2f6bd0c:	f2 0f 5c de          	subsd  %xmm6,%xmm3
+ 2f6bd10:	f2 0f 59 dd          	mulsd  %xmm5,%xmm3
+ 2f6bd14:	f2 0f 58 dc          	addsd  %xmm4,%xmm3
+ 2f6bd18:	f2 0f 11 9f f8 02 00 	movsd  %xmm3,0x2f8(%rdi)
+ 2f6bd1f:	00 
+ 2f6bd20:	83 f8 04             	cmp    $0x4,%eax
+ 2f6bd23:	0f 84 22 01 00 00    	je     2f6be4b <<standard::oscillator::Oscillator>::prepare_sample+0x76b>
+ 2f6bd29:	f2 0f 10 1d c7 a7 09 	movsd  -0x2f65839(%rip),%xmm3        # 64f8 <__abi_tag+0x61fc>
+ 2f6bd30:	fd 
+ 2f6bd31:	f2 0f 5e da          	divsd  %xmm2,%xmm3
+ 2f6bd35:	f2 0f 5c d9          	subsd  %xmm1,%xmm3
+ 2f6bd39:	f2 0f 59 d8          	mulsd  %xmm0,%xmm3
+ 2f6bd3d:	f2 0f 58 1d 23 a8 09 	addsd  -0x2f657dd(%rip),%xmm3        # 6568 <__abi_tag+0x626c>
+ 2f6bd44:	fd 
+ 2f6bd45:	f2 44 0f 2c c3       	cvttsd2si %xmm3,%r8d
+ 2f6bd4a:	41 81 f8 c7 00 00 00 	cmp    $0xc7,%r8d
+ 2f6bd51:	41 b9 c7 00 00 00    	mov    $0xc7,%r9d
+ 2f6bd57:	45 0f 43 c1          	cmovae %r9d,%r8d
+ 2f6bd5b:	f2 42 0f 10 24 c2    	movsd  (%rdx,%r8,8),%xmm4
+ 2f6bd61:	f2 42 0f 10 6c c2 08 	movsd  0x8(%rdx,%r8,8),%xmm5
+ 2f6bd68:	f2 0f 5c ec          	subsd  %xmm4,%xmm5
+ 2f6bd6c:	0f 57 f6             	xorps  %xmm6,%xmm6
+ 2f6bd6f:	f2 41 0f 2a f0       	cvtsi2sd %r8d,%xmm6
+ 2f6bd74:	f2 0f 5c de          	subsd  %xmm6,%xmm3
+ 2f6bd78:	f2 0f 59 dd          	mulsd  %xmm5,%xmm3
+ 2f6bd7c:	f2 0f 58 dc          	addsd  %xmm4,%xmm3
+ 2f6bd80:	f2 0f 11 9f 00 03 00 	movsd  %xmm3,0x300(%rdi)
+ 2f6bd87:	00 
+ 2f6bd88:	83 f8 05             	cmp    $0x5,%eax
+ 2f6bd8b:	0f 84 ba 00 00 00    	je     2f6be4b <<standard::oscillator::Oscillator>::prepare_sample+0x76b>
+ 2f6bd91:	f2 0f 10 1d 9f a7 09 	movsd  -0x2f65861(%rip),%xmm3        # 6538 <__abi_tag+0x623c>
+ 2f6bd98:	fd 
+ 2f6bd99:	f2 0f 5e da          	divsd  %xmm2,%xmm3
+ 2f6bd9d:	f2 0f 5c d9          	subsd  %xmm1,%xmm3
+ 2f6bda1:	f2 0f 59 d8          	mulsd  %xmm0,%xmm3
+ 2f6bda5:	f2 0f 58 1d bb a7 09 	addsd  -0x2f65845(%rip),%xmm3        # 6568 <__abi_tag+0x626c>
+ 2f6bdac:	fd 
+ 2f6bdad:	f2 44 0f 2c c3       	cvttsd2si %xmm3,%r8d
+ 2f6bdb2:	41 81 f8 c7 00 00 00 	cmp    $0xc7,%r8d
+ 2f6bdb9:	45 0f 42 c8          	cmovb  %r8d,%r9d
+ 2f6bdbd:	f2 42 0f 10 24 ca    	movsd  (%rdx,%r9,8),%xmm4
+ 2f6bdc3:	f2 42 0f 10 6c ca 08 	movsd  0x8(%rdx,%r9,8),%xmm5
+ 2f6bdca:	f2 0f 5c ec          	subsd  %xmm4,%xmm5
+ 2f6bdce:	0f 57 f6             	xorps  %xmm6,%xmm6
+ 2f6bdd1:	f2 41 0f 2a f1       	cvtsi2sd %r9d,%xmm6
+ 2f6bdd6:	f2 0f 5c de          	subsd  %xmm6,%xmm3
+ 2f6bdda:	f2 0f 59 dd          	mulsd  %xmm5,%xmm3
+ 2f6bdde:	f2 0f 58 dc          	addsd  %xmm4,%xmm3
+ 2f6bde2:	f2 0f 11 9f 08 03 00 	movsd  %xmm3,0x308(%rdi)
+ 2f6bde9:	00 
+ 2f6bdea:	83 f8 06             	cmp    $0x6,%eax
+ 2f6bded:	74 5c                	je     2f6be4b <<standard::oscillator::Oscillator>::prepare_sample+0x76b>
+ 2f6bdef:	f2 0f 10 1d d9 a8 09 	movsd  -0x2f65727(%rip),%xmm3        # 66d0 <__abi_tag+0x63d4>
+ 2f6bdf6:	fd 
+ 2f6bdf7:	f2 0f 5e da          	divsd  %xmm2,%xmm3
+ 2f6bdfb:	f2 0f 5c d9          	subsd  %xmm1,%xmm3
+ 2f6bdff:	f2 0f 59 d8          	mulsd  %xmm0,%xmm3
+ 2f6be03:	f2 0f 58 1d 5d a7 09 	addsd  -0x2f658a3(%rip),%xmm3        # 6568 <__abi_tag+0x626c>
+ 2f6be0a:	fd 
+ 2f6be0b:	f2 0f 2c c3          	cvttsd2si %xmm3,%eax
+ 2f6be0f:	3d c7 00 00 00       	cmp    $0xc7,%eax
+ 2f6be14:	41 b8 c7 00 00 00    	mov    $0xc7,%r8d
+ 2f6be1a:	44 0f 42 c0          	cmovb  %eax,%r8d
+ 2f6be1e:	f2 42 0f 10 0c c2    	movsd  (%rdx,%r8,8),%xmm1
+ 2f6be24:	f2 42 0f 10 54 c2 08 	movsd  0x8(%rdx,%r8,8),%xmm2
+ 2f6be2b:	f2 0f 5c d1          	subsd  %xmm1,%xmm2
+ 2f6be2f:	0f 57 e4             	xorps  %xmm4,%xmm4
+ 2f6be32:	f2 41 0f 2a e0       	cvtsi2sd %r8d,%xmm4
+ 2f6be37:	f2 0f 5c dc          	subsd  %xmm4,%xmm3
+ 2f6be3b:	f2 0f 59 da          	mulsd  %xmm2,%xmm3
+ 2f6be3f:	f2 0f 58 d9          	addsd  %xmm1,%xmm3
+ 2f6be43:	f2 0f 11 9f 10 03 00 	movsd  %xmm3,0x310(%rdi)
+ 2f6be4a:	00 
+ 2f6be4b:	89 8f d0 02 00 00    	mov    %ecx,0x2d0(%rdi)
+ 2f6be51:	f2 0f 11 87 d8 02 00 	movsd  %xmm0,0x2d8(%rdi)
+ 2f6be58:	00 
+ 2f6be59:	f2 0f 10 46 08       	movsd  0x8(%rsi),%xmm0
+ 2f6be5e:	f2 0f 11 44 24 10    	movsd  %xmm0,0x10(%rsp)
+ 2f6be64:	0f b6 76 24          	movzbl 0x24(%rsi),%esi
+ 2f6be68:	0f b6 47 10          	movzbl 0x10(%rdi),%eax
+ 2f6be6c:	4c 8b b7 80 02 00 00 	mov    0x280(%rdi),%r14
+ 2f6be73:	40 38 f0             	cmp    %sil,%al
+ 2f6be76:	0f 85 81 fb ff ff    	jne    2f6b9fd <<standard::oscillator::Oscillator>::prepare_sample+0x31d>
+ 2f6be7c:	e9 83 fb ff ff       	jmp    2f6ba04 <<standard::oscillator::Oscillator>::prepare_sample+0x324>
+ 2f6be81:	49 8d 5f 18          	lea    0x18(%r15),%rbx
+ 2f6be85:	f2 41 0f 10 45 00    	movsd  0x0(%r13),%xmm0
+ 2f6be8b:	f2 0f 59 44 24 10    	mulsd  0x10(%rsp),%xmm0
+ 2f6be91:	f2 0f 5d 05 ef a5 09 	minsd  -0x2f65a11(%rip),%xmm0        # 6488 <__abi_tag+0x618c>
+ 2f6be98:	fd 
+ 2f6be99:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+ 2f6be9f:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6bea3:	f2 0f 5d 05 5d a6 09 	minsd  -0x2f659a3(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6beaa:	fd 
+ 2f6beab:	0f b6 e9             	movzbl %cl,%ebp
+ 2f6beae:	48 8d 7c 24 38       	lea    0x38(%rsp),%rdi
+ 2f6beb3:	89 ee                	mov    %ebp,%esi
+ 2f6beb5:	e8 46 2c 00 00       	call   2f6eb00 <<standard::oscillator::adaa::Bank>::new>
+ 2f6beba:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6bec0:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6bec5:	66 0f 10 4c 24 48    	movupd 0x48(%rsp),%xmm1
+ 2f6becb:	66 0f 11 4b 10       	movupd %xmm1,0x10(%rbx)
+ 2f6bed0:	0f 11 03             	movups %xmm0,(%rbx)
+ 2f6bed3:	f2 0f 10 44 24 20    	movsd  0x20(%rsp),%xmm0
+ 2f6bed9:	66 0f 2e f8          	ucomisd %xmm0,%xmm7
+ 2f6bedd:	77 10                	ja     2f6beef <<standard::oscillator::Oscillator>::prepare_sample+0x80f>
+ 2f6bedf:	66 0f 28 cf          	movapd %xmm7,%xmm1
+ 2f6bee3:	ff 15 67 cf 04 00    	call   *0x4cf67(%rip)        # 2fb8e50 <_DYNAMIC+0x350>
+ 2f6bee9:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6beef:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6bef3:	f2 41 0f 11 87 18 03 	movsd  %xmm0,0x318(%r15)
+ 2f6befa:	00 00 
+ 2f6befc:	49 83 fe 01          	cmp    $0x1,%r14
+ 2f6bf00:	0f 84 29 03 00 00    	je     2f6c22f <<standard::oscillator::Oscillator>::prepare_sample+0xb4f>
+ 2f6bf06:	48 8b 5c 24 18       	mov    0x18(%rsp),%rbx
+ 2f6bf0b:	f2 0f 10 83 e8 02 00 	movsd  0x2e8(%rbx),%xmm0
+ 2f6bf12:	00 
+ 2f6bf13:	f2 0f 59 44 24 10    	mulsd  0x10(%rsp),%xmm0
+ 2f6bf19:	f2 0f 5d 05 67 a5 09 	minsd  -0x2f65a99(%rip),%xmm0        # 6488 <__abi_tag+0x618c>
+ 2f6bf20:	fd 
+ 2f6bf21:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+ 2f6bf27:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6bf2b:	f2 0f 5d 05 d5 a5 09 	minsd  -0x2f65a2b(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6bf32:	fd 
+ 2f6bf33:	48 8d 7c 24 38       	lea    0x38(%rsp),%rdi
+ 2f6bf38:	89 ee                	mov    %ebp,%esi
+ 2f6bf3a:	e8 c1 2b 00 00       	call   2f6eb00 <<standard::oscillator::adaa::Bank>::new>
+ 2f6bf3f:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6bf45:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6bf4a:	66 0f 10 4c 24 48    	movupd 0x48(%rsp),%xmm1
+ 2f6bf50:	66 0f 11 4b 48       	movupd %xmm1,0x48(%rbx)
+ 2f6bf55:	0f 11 43 38          	movups %xmm0,0x38(%rbx)
+ 2f6bf59:	f2 0f 10 44 24 20    	movsd  0x20(%rsp),%xmm0
+ 2f6bf5f:	66 0f 2e f8          	ucomisd %xmm0,%xmm7
+ 2f6bf63:	77 10                	ja     2f6bf75 <<standard::oscillator::Oscillator>::prepare_sample+0x895>
+ 2f6bf65:	66 0f 28 cf          	movapd %xmm7,%xmm1
+ 2f6bf69:	ff 15 e1 ce 04 00    	call   *0x4cee1(%rip)        # 2fb8e50 <_DYNAMIC+0x350>
+ 2f6bf6f:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6bf75:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6bf79:	f2 0f 11 83 20 03 00 	movsd  %xmm0,0x320(%rbx)
+ 2f6bf80:	00 
+ 2f6bf81:	49 83 fe 02          	cmp    $0x2,%r14
+ 2f6bf85:	0f 84 a4 02 00 00    	je     2f6c22f <<standard::oscillator::Oscillator>::prepare_sample+0xb4f>
+ 2f6bf8b:	48 8b 5c 24 18       	mov    0x18(%rsp),%rbx
+ 2f6bf90:	f2 0f 10 83 f0 02 00 	movsd  0x2f0(%rbx),%xmm0
+ 2f6bf97:	00 
+ 2f6bf98:	f2 0f 59 44 24 10    	mulsd  0x10(%rsp),%xmm0
+ 2f6bf9e:	f2 0f 5d 05 e2 a4 09 	minsd  -0x2f65b1e(%rip),%xmm0        # 6488 <__abi_tag+0x618c>
+ 2f6bfa5:	fd 
+ 2f6bfa6:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+ 2f6bfac:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6bfb0:	f2 0f 5d 05 50 a5 09 	minsd  -0x2f65ab0(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6bfb7:	fd 
+ 2f6bfb8:	48 8d 7c 24 38       	lea    0x38(%rsp),%rdi
+ 2f6bfbd:	89 ee                	mov    %ebp,%esi
+ 2f6bfbf:	e8 3c 2b 00 00       	call   2f6eb00 <<standard::oscillator::adaa::Bank>::new>
+ 2f6bfc4:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6bfca:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6bfcf:	66 0f 10 4c 24 48    	movupd 0x48(%rsp),%xmm1
+ 2f6bfd5:	66 0f 11 4b 68       	movupd %xmm1,0x68(%rbx)
+ 2f6bfda:	0f 11 43 58          	movups %xmm0,0x58(%rbx)
+ 2f6bfde:	f2 0f 10 44 24 20    	movsd  0x20(%rsp),%xmm0
+ 2f6bfe4:	66 0f 2e f8          	ucomisd %xmm0,%xmm7
+ 2f6bfe8:	77 10                	ja     2f6bffa <<standard::oscillator::Oscillator>::prepare_sample+0x91a>
+ 2f6bfea:	66 0f 28 cf          	movapd %xmm7,%xmm1
+ 2f6bfee:	ff 15 5c ce 04 00    	call   *0x4ce5c(%rip)        # 2fb8e50 <_DYNAMIC+0x350>
+ 2f6bff4:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6bffa:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6bffe:	f2 0f 11 83 28 03 00 	movsd  %xmm0,0x328(%rbx)
+ 2f6c005:	00 
+ 2f6c006:	49 83 fe 03          	cmp    $0x3,%r14
+ 2f6c00a:	0f 84 1f 02 00 00    	je     2f6c22f <<standard::oscillator::Oscillator>::prepare_sample+0xb4f>
+ 2f6c010:	48 8b 5c 24 18       	mov    0x18(%rsp),%rbx
+ 2f6c015:	f2 0f 10 83 f8 02 00 	movsd  0x2f8(%rbx),%xmm0
+ 2f6c01c:	00 
+ 2f6c01d:	f2 0f 59 44 24 10    	mulsd  0x10(%rsp),%xmm0
+ 2f6c023:	f2 0f 5d 05 5d a4 09 	minsd  -0x2f65ba3(%rip),%xmm0        # 6488 <__abi_tag+0x618c>
+ 2f6c02a:	fd 
+ 2f6c02b:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+ 2f6c031:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6c035:	f2 0f 5d 05 cb a4 09 	minsd  -0x2f65b35(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6c03c:	fd 
+ 2f6c03d:	48 8d 7c 24 38       	lea    0x38(%rsp),%rdi
+ 2f6c042:	89 ee                	mov    %ebp,%esi
+ 2f6c044:	e8 b7 2a 00 00       	call   2f6eb00 <<standard::oscillator::adaa::Bank>::new>
+ 2f6c049:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6c04f:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6c054:	66 0f 10 4c 24 48    	movupd 0x48(%rsp),%xmm1
+ 2f6c05a:	66 0f 11 8b 88 00 00 	movupd %xmm1,0x88(%rbx)
+ 2f6c061:	00 
+ 2f6c062:	0f 11 43 78          	movups %xmm0,0x78(%rbx)
+ 2f6c066:	f2 0f 10 44 24 20    	movsd  0x20(%rsp),%xmm0
+ 2f6c06c:	66 0f 2e f8          	ucomisd %xmm0,%xmm7
+ 2f6c070:	77 10                	ja     2f6c082 <<standard::oscillator::Oscillator>::prepare_sample+0x9a2>
+ 2f6c072:	66 0f 28 cf          	movapd %xmm7,%xmm1
+ 2f6c076:	ff 15 d4 cd 04 00    	call   *0x4cdd4(%rip)        # 2fb8e50 <_DYNAMIC+0x350>
+ 2f6c07c:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6c082:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6c086:	f2 0f 11 83 30 03 00 	movsd  %xmm0,0x330(%rbx)
+ 2f6c08d:	00 
+ 2f6c08e:	49 83 fe 04          	cmp    $0x4,%r14
+ 2f6c092:	0f 84 97 01 00 00    	je     2f6c22f <<standard::oscillator::Oscillator>::prepare_sample+0xb4f>
+ 2f6c098:	48 8b 5c 24 18       	mov    0x18(%rsp),%rbx
+ 2f6c09d:	f2 0f 10 83 00 03 00 	movsd  0x300(%rbx),%xmm0
+ 2f6c0a4:	00 
+ 2f6c0a5:	f2 0f 59 44 24 10    	mulsd  0x10(%rsp),%xmm0
+ 2f6c0ab:	f2 0f 5d 05 d5 a3 09 	minsd  -0x2f65c2b(%rip),%xmm0        # 6488 <__abi_tag+0x618c>
+ 2f6c0b2:	fd 
+ 2f6c0b3:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+ 2f6c0b9:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6c0bd:	f2 0f 5d 05 43 a4 09 	minsd  -0x2f65bbd(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6c0c4:	fd 
+ 2f6c0c5:	48 8d 7c 24 38       	lea    0x38(%rsp),%rdi
+ 2f6c0ca:	89 ee                	mov    %ebp,%esi
+ 2f6c0cc:	e8 2f 2a 00 00       	call   2f6eb00 <<standard::oscillator::adaa::Bank>::new>
+ 2f6c0d1:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6c0d7:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6c0dc:	66 0f 10 4c 24 48    	movupd 0x48(%rsp),%xmm1
+ 2f6c0e2:	66 0f 11 8b a8 00 00 	movupd %xmm1,0xa8(%rbx)
+ 2f6c0e9:	00 
+ 2f6c0ea:	0f 11 83 98 00 00 00 	movups %xmm0,0x98(%rbx)
+ 2f6c0f1:	f2 0f 10 44 24 20    	movsd  0x20(%rsp),%xmm0
+ 2f6c0f7:	66 0f 2e f8          	ucomisd %xmm0,%xmm7
+ 2f6c0fb:	77 10                	ja     2f6c10d <<standard::oscillator::Oscillator>::prepare_sample+0xa2d>
+ 2f6c0fd:	66 0f 28 cf          	movapd %xmm7,%xmm1
+ 2f6c101:	ff 15 49 cd 04 00    	call   *0x4cd49(%rip)        # 2fb8e50 <_DYNAMIC+0x350>
+ 2f6c107:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6c10d:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6c111:	f2 0f 11 83 38 03 00 	movsd  %xmm0,0x338(%rbx)
+ 2f6c118:	00 
+ 2f6c119:	49 83 fe 05          	cmp    $0x5,%r14
+ 2f6c11d:	0f 84 0c 01 00 00    	je     2f6c22f <<standard::oscillator::Oscillator>::prepare_sample+0xb4f>
+ 2f6c123:	48 8b 5c 24 18       	mov    0x18(%rsp),%rbx
+ 2f6c128:	f2 0f 10 83 08 03 00 	movsd  0x308(%rbx),%xmm0
+ 2f6c12f:	00 
+ 2f6c130:	f2 0f 59 44 24 10    	mulsd  0x10(%rsp),%xmm0
+ 2f6c136:	f2 0f 5d 05 4a a3 09 	minsd  -0x2f65cb6(%rip),%xmm0        # 6488 <__abi_tag+0x618c>
+ 2f6c13d:	fd 
+ 2f6c13e:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+ 2f6c144:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6c148:	f2 0f 5d 05 b8 a3 09 	minsd  -0x2f65c48(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6c14f:	fd 
+ 2f6c150:	48 8d 7c 24 38       	lea    0x38(%rsp),%rdi
+ 2f6c155:	89 ee                	mov    %ebp,%esi
+ 2f6c157:	e8 a4 29 00 00       	call   2f6eb00 <<standard::oscillator::adaa::Bank>::new>
+ 2f6c15c:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6c162:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6c167:	66 0f 10 4c 24 48    	movupd 0x48(%rsp),%xmm1
+ 2f6c16d:	66 0f 11 8b c8 00 00 	movupd %xmm1,0xc8(%rbx)
+ 2f6c174:	00 
+ 2f6c175:	0f 11 83 b8 00 00 00 	movups %xmm0,0xb8(%rbx)
+ 2f6c17c:	f2 0f 10 44 24 20    	movsd  0x20(%rsp),%xmm0
+ 2f6c182:	66 0f 2e f8          	ucomisd %xmm0,%xmm7
+ 2f6c186:	77 10                	ja     2f6c198 <<standard::oscillator::Oscillator>::prepare_sample+0xab8>
+ 2f6c188:	66 0f 28 cf          	movapd %xmm7,%xmm1
+ 2f6c18c:	ff 15 be cc 04 00    	call   *0x4ccbe(%rip)        # 2fb8e50 <_DYNAMIC+0x350>
+ 2f6c192:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6c198:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6c19c:	f2 0f 11 83 40 03 00 	movsd  %xmm0,0x340(%rbx)
+ 2f6c1a3:	00 
+ 2f6c1a4:	49 83 fe 06          	cmp    $0x6,%r14
+ 2f6c1a8:	0f 84 81 00 00 00    	je     2f6c22f <<standard::oscillator::Oscillator>::prepare_sample+0xb4f>
+ 2f6c1ae:	48 8b 5c 24 18       	mov    0x18(%rsp),%rbx
+ 2f6c1b3:	f2 0f 10 83 10 03 00 	movsd  0x310(%rbx),%xmm0
+ 2f6c1ba:	00 
+ 2f6c1bb:	f2 0f 59 44 24 10    	mulsd  0x10(%rsp),%xmm0
+ 2f6c1c1:	f2 0f 5d 05 bf a2 09 	minsd  -0x2f65d41(%rip),%xmm0        # 6488 <__abi_tag+0x618c>
+ 2f6c1c8:	fd 
+ 2f6c1c9:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+ 2f6c1cf:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6c1d3:	f2 0f 5d 05 2d a3 09 	minsd  -0x2f65cd3(%rip),%xmm0        # 6508 <__abi_tag+0x620c>
+ 2f6c1da:	fd 
+ 2f6c1db:	48 8d 7c 24 38       	lea    0x38(%rsp),%rdi
+ 2f6c1e0:	89 ee                	mov    %ebp,%esi
+ 2f6c1e2:	e8 19 29 00 00       	call   2f6eb00 <<standard::oscillator::adaa::Bank>::new>
+ 2f6c1e7:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6c1ed:	0f 10 44 24 38       	movups 0x38(%rsp),%xmm0
+ 2f6c1f2:	66 0f 10 4c 24 48    	movupd 0x48(%rsp),%xmm1
+ 2f6c1f8:	66 0f 11 8b e8 00 00 	movupd %xmm1,0xe8(%rbx)
+ 2f6c1ff:	00 
+ 2f6c200:	0f 11 83 d8 00 00 00 	movups %xmm0,0xd8(%rbx)
+ 2f6c207:	f2 0f 10 44 24 20    	movsd  0x20(%rsp),%xmm0
+ 2f6c20d:	66 0f 2e f8          	ucomisd %xmm0,%xmm7
+ 2f6c211:	77 10                	ja     2f6c223 <<standard::oscillator::Oscillator>::prepare_sample+0xb43>
+ 2f6c213:	66 0f 28 cf          	movapd %xmm7,%xmm1
+ 2f6c217:	ff 15 33 cc 04 00    	call   *0x4cc33(%rip)        # 2fb8e50 <_DYNAMIC+0x350>
+ 2f6c21d:	f2 0f 10 7c 24 08    	movsd  0x8(%rsp),%xmm7
+ 2f6c223:	f2 0f 5e c7          	divsd  %xmm7,%xmm0
+ 2f6c227:	f2 0f 11 83 48 03 00 	movsd  %xmm0,0x348(%rbx)
+ 2f6c22e:	00 
+ 2f6c22f:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+ 2f6c234:	f2 0f 10 44 24 10    	movsd  0x10(%rsp),%xmm0
+ 2f6c23a:	f2 0f 11 00          	movsd  %xmm0,(%rax)
+ 2f6c23e:	f2 0f 11 78 08       	movsd  %xmm7,0x8(%rax)
+ 2f6c243:	48 8b 4c 24 58       	mov    0x58(%rsp),%rcx
+ 2f6c248:	88 48 10             	mov    %cl,0x10(%rax)
+ 2f6c24b:	48 83 c4 78          	add    $0x78,%rsp
+ 2f6c24f:	5b                   	pop    %rbx
+ 2f6c250:	41 5c                	pop    %r12
+ 2f6c252:	41 5d                	pop    %r13
+ 2f6c254:	41 5e                	pop    %r14
+ 2f6c256:	41 5f                	pop    %r15
+ 2f6c258:	5d                   	pop    %rbp
+ 2f6c259:	c3                   	ret
+ 2f6c25a:	48 8d 0d 07 a4 04 00 	lea    0x4a407(%rip),%rcx        # 2fb6668 <anon.3e7f41cc5fe64266a8da90a1248c1dc0.8.llvm.13038905082313233980+0x18>
+ 2f6c261:	ba 07 00 00 00       	mov    $0x7,%edx
+ 2f6c266:	31 ff                	xor    %edi,%edi
+ 2f6c268:	4c 89 f6             	mov    %r14,%rsi
+ 2f6c26b:	ff 15 df ca 04 00    	call   *0x4cadf(%rip)        # 2fb8d50 <_DYNAMIC+0x250>
+ 2f6c271:	48 8d 0d 08 a4 04 00 	lea    0x4a408(%rip),%rcx        # 2fb6680 <anon.3e7f41cc5fe64266a8da90a1248c1dc0.8.llvm.13038905082313233980+0x30>
+ 2f6c278:	ba 07 00 00 00       	mov    $0x7,%edx
+ 2f6c27d:	31 ff                	xor    %edi,%edi
+ 2f6c27f:	48 89 c6             	mov    %rax,%rsi
+ 2f6c282:	ff 15 c8 ca 04 00    	call   *0x4cac8(%rip)        # 2fb8d50 <_DYNAMIC+0x250>
+ 2f6c288:	cc                   	int3
+ 2f6c289:	cc                   	int3
+ 2f6c28a:	cc                   	int3
+ 2f6c28b:	cc                   	int3
+ 2f6c28c:	cc                   	int3
+ 2f6c28d:	cc                   	int3
+ 2f6c28e:	cc                   	int3
+ 2f6c28f:	cc                   	int3
+

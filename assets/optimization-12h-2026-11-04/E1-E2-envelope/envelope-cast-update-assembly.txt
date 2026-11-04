@@ -1,0 +1,82 @@
+_RNvMs_NtCs4phFPHENl5i_8standard8envelopeNtB4_8Envelope13update_sample:
+	.cfi_startproc
+	cmpb	$1, 144(%rdi)
+	jne	.LBB31_11
+	cmpq	$0, (%rdi)
+	je	.LBB31_11
+	movq	104(%rdi), %rax
+	movq	120(%rdi), %rdx
+	incq	%rdx
+	movq	$-1, %rcx
+	cmovneq	%rdx, %rcx
+	movq	%rcx, 120(%rdi)
+	cmpq	$1, %rax
+	jbe	_RNvMs_NtCs4phFPHENl5i_8standard8envelopeNtB4_8Envelope13refresh_value
+	decq	%rax
+	movq	%rax, 104(%rdi)
+	movzbl	145(%rdi), %eax
+	testl	%eax, %eax
+	je	.LBB31_11
+	movsd	48(%rdi), %xmm1
+	testq	%rcx, %rcx
+	js	.LBB31_5
+	cvtsi2sd	%rcx, %xmm0
+	jmp	.LBB31_7
+.LBB31_5:
+	movq	%rcx, %rdx
+	shrq	%rdx
+	andl	$1, %ecx
+	orq	%rdx, %rcx
+	cvtsi2sd	%rcx, %xmm0
+	addsd	%xmm0, %xmm0
+.LBB31_7:
+	divsd	%xmm1, %xmm0
+	movsd	8(%rdi), %xmm1
+	mulsd	.LCPI31_0(%rip), %xmm0
+	cmpl	$1, %eax
+	je	.LBB31_12
+	cmpl	$2, %eax
+	jne	.LBB31_10
+	movsd	24(%rdi), %xmm2
+	subsd	%xmm1, %xmm0
+	subsd	16(%rdi), %xmm0
+	andpd	.LCPI31_1(%rip), %xmm2
+	divsd	%xmm2, %xmm0
+	movsd	.LCPI31_2(%rip), %xmm1
+	minsd	%xmm1, %xmm0
+	xorpd	%xmm2, %xmm2
+	maxsd	%xmm2, %xmm0
+	subsd	%xmm0, %xmm1
+	mulsd	32(%rdi), %xmm0
+	addsd	%xmm1, %xmm0
+	mulsd	88(%rdi), %xmm0
+	movsd	%xmm0, 80(%rdi)
+	retq
+.LBB31_12:
+	andpd	.LCPI31_1(%rip), %xmm1
+	divsd	%xmm1, %xmm0
+	movsd	.LCPI31_2(%rip), %xmm1
+	minsd	%xmm1, %xmm0
+	xorpd	%xmm2, %xmm2
+	maxsd	%xmm2, %xmm0
+	subsd	%xmm0, %xmm1
+	mulsd	112(%rdi), %xmm1
+	mulsd	56(%rdi), %xmm0
+	addsd	%xmm1, %xmm0
+	movsd	%xmm0, 80(%rdi)
+	retq
+.LBB31_10:
+	subsd	96(%rdi), %xmm0
+	movsd	40(%rdi), %xmm1
+	andpd	.LCPI31_1(%rip), %xmm1
+	divsd	%xmm1, %xmm0
+	movsd	.LCPI31_2(%rip), %xmm1
+	minsd	%xmm1, %xmm0
+	xorpd	%xmm2, %xmm2
+	maxsd	%xmm0, %xmm2
+	subsd	%xmm2, %xmm1
+	mulsd	88(%rdi), %xmm1
+	movsd	%xmm1, 80(%rdi)
+.LBB31_11:
+	retq
+.Lfunc_end31:
