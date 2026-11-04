@@ -1,0 +1,30 @@
+diff --git a/src/distortion/soft.rs b/src/distortion/soft.rs
+index 7ae868d..3c53663 100644
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -6,6 +6,7 @@
+ mod table;
+ use table::TABLE;
+ const H: f64 = 1.0 / 64.0;
++const TAIL_MOMENT: f64 = 4.0 * (TABLE[1024][0] - 16.0 * TABLE[1024][1] + 128.0);
+ // Hermite補間の積分多項式は入力値によらないため、コンパイル時に生成する。
+ static COEFFICIENTS: [[f64; 5]; 1024] = {
+     let mut out = [[0.0; 5]; 1024];
+@@ -101,8 +102,15 @@ pub(super) fn second(
+         (ga, gb, gc) = (-gc, -gb, -ga);
+         sign = -1.;
+     }
+-    if a >= 16. {
+-        return sign;
++    if b.abs() >= 6.5 {
++        if a >= 16. {
++            return sign;
++        }
++        let span = c - a;
++        if a <= -6.5 && c >= 6.5 && span < 1e150 {
++            let (edge, width) = if b > 0.0 { (a, b - a) } else { (c, c - b) };
++            return b.signum() * (1.0 - (2.0 * edge * edge + TAIL_MOMENT) / (width * span));
++        }
+     }
+     if let Some(y) = local_second(a, b, c) {
+         return sign * y;

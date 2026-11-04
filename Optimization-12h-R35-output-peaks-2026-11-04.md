@@ -8,11 +8,11 @@
 
 採用しない。Sineはfloat64で9.41%、float32で7.88%短縮したが、float64ではPad・Resonance・Pan・Volume・Width、float32ではSaw chords・Pad・Resonanceが有意に悪化した。2つのピーク変数を保持する変更を避け、変換だけを末尾へ移すR40を比較する。
 
-全実装・ケースをブロック内で無作為に実行し、各実行は最低10 msかつシナリオ1周のburn-in、ブロック間は5秒。48 kHz・256サンプル・4秒分生成、準備2秒分。Intel Core i9-14900K CPU 0、Rust 1.99.1、opt-level=3・codegen-units=16。対応差の両側t検定、比較ごとの全ケースへHolm補正α=0.05。差未検出は同等性の証明ではない。
+全実装・ケースをブロック内で無作為に実行し、各実行は最低10 msかつシナリオ1周のburn-in、ブロック間は5秒。48 kHz・4秒分生成、準備2秒分。Intel Core i9-14900K CPU 0、Rust 1.99.1、opt-level=3・codegen-units=16。対応差の両側t検定、比較ごとの全ケースへHolm補正α=0.05。差未検出は同等性の証明ではない。
 
 ## 実際のVST3 SAMPLE64
 
-19ケース、10ブロック、seed=120446。単位ns/frame、±は標準偏差、CIはケース単位95%。
+19ケース、10ブロック、音声バッファ256サンプル、seed=120446。単位ns/frame、±は標準偏差、CIはケース単位95%。
 
 [[assets/optimization-12h-2026-11-04/R35-output-peaks/paired/performance.png|alt=処理時間比と対応差の信頼区間]]
 
@@ -40,7 +40,7 @@
 
 ## 実際のVST3 SAMPLE32
 
-19ケース、10ブロック、seed=120447。単位ns/frame、±は標準偏差、CIはケース単位95%。
+19ケース、10ブロック、音声バッファ256サンプル、seed=120447。単位ns/frame、±は標準偏差、CIはケース単位95%。
 
 [[assets/optimization-12h-2026-11-04/R35-output-peaks/sample32-paired/performance.png|alt=処理時間比と対応差の信頼区間]]
 
@@ -80,7 +80,7 @@
 
 ## 生データ・再現資料
 
-ソースパッチは固定基準27ecc45との差分。PGOのソースはR28と共通、追加のビルド条件はmetadataに記録する。
+ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
 - [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R35-output-peaks/after.patch)
 - [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R35-output-peaks/audio/audio.json)

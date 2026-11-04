@@ -1,0 +1,46 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index fe0e098..d5bac2d 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -290,8 +290,7 @@ impl Oscillator {
+         if input.active {
+             self.refresh_frequency(input, sample_rate);
+         }
+-        // SAFETY: 上で同じ定常入力のノート境界と周波数を反映した。
+-        unsafe { self.generate_prepared_sample::<OUTPUT>(input) }
++        self.generate_ready_sample::<OUTPUT>(input)
+     }
+ 
+     /// 区間の先頭で反映した定常入力から1サンプルを生成する。
+@@ -301,12 +300,31 @@ impl Oscillator {
+     /// detune_cents・note_generation・phase_mode・phase_modulatedが同じこと。
+     /// activeがfalseからtrueへ変わる場合は、改めてvalidated入口で準備すること。
+     /// phase_modulationは変化してよいが、有限のi32範囲内であること。
++    /// phase_modulatedがfalseならphase_modulationは0であること。
+     #[inline]
+     pub(super) unsafe fn generate_prepared_sample<const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
+     ) -> OscillatorSample {
+         debug_assert!(input.is_valid());
++        debug_assert!(input.phase_modulated || input.phase_modulation == 0.0);
++        // Voiceの準備済み区間ではMod無効時の読出しオフセットは常に0。
++        let input = OscillatorInput {
++            phase_modulation: if input.phase_modulated {
++                input.phase_modulation
++            } else {
++                0.0
++            },
++            ..*input
++        };
++        self.generate_ready_sample::<OUTPUT>(&input)
++    }
++
++    #[inline(always)]
++    fn generate_ready_sample<const OUTPUT: bool>(
++        &mut self,
++        input: &OscillatorInput,
++    ) -> OscillatorSample {
+         if !input.active {
+             self.state.valid = false;
+             return OscillatorSample {

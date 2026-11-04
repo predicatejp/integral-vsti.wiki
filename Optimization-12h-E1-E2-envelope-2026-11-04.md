@@ -362,7 +362,11 @@ E4と同じ考え方で、Filterの設定更新をサンプル処理から分離
 
 `21db175` との標準57条件・ストレス12条件、およびFilter単体384条件はすべてfloat64の出力が完全一致した。全音源のfloat32も一致した。107テスト・fmt・clippy、DSP単体ベンチのコンパイルに成功した。productionの増分はfilter.rsが21行、voice.rsが10行。Filterが生成用係数のコピーを保持するため、40バイト/Voice増える。独立コミットは `c150094`。
 
-生データは [filter-config-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-error.csv)、[filter-config-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-audio/audio.json)、[filter-config-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-stress/audio.json)、[filter-config-sizes.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-sizes.json)。サンプル処理から設定の再比較を取り除く効果を、追加性能測定の対象とする。
+生データは [filter-config-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-error.csv)、[filter-config-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-audio/audio.json)、[filter-config-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-stress/audio.json)、[filter-config-sizes.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-sizes.json)。23ケース・10ブロック（seed=61065）では14条件が有意短縮した一方、saw-bass +32.29%、soft-bass +21.27%、slow-pad +7.02%、auto-resonance +31.53%が有意悪化した。triangle-pluck −6.02%、saw-chords −4.11%、three-osc-keys −3.94%などの短縮もあるが、広い条件で大きな悪化が残るため採用しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-performance.png|alt=E7 setting delivery]]
+
+追加の計数用ビルドで、2秒の準備＋4秒生成の係数更新回数を確認した。saw-bassとsoft-bassでは変更前後ともprepare/tan/係数更新が各192000回で、増えていない。slow-padはtanが460800→460804回、auto-resonanceは両側4回だった。したがって「無音時にもtanを再計算するため」という説明だけでは、上記の大きな悪化を説明できない。setterは既にインライン展開され、Voiceの静的命令は2287→2316、moveは710→727、分岐は220→227、状態は40バイト増えていた。これらの配置・読み書き費用は候補要因であり、原因を単独に特定した結果ではない。計数用ビルドの時間は性能値へ混ぜない。[filter-config-prepare-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-prepare-counts.json) と [filter-config-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-assembly-counts.json) に保存した。
 
 ## E5：指数倍率の代替計算の性能結果
 
@@ -414,7 +418,11 @@ E8最終候補762a59fの標準57条件ではfloat64最大5.55×10⁻¹⁷、floa
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-coherent-attack/absolute-error-f32.png|alt=E8 long attack float32 error]]
 
-さらに、完全な元式を使う対照版と、5レート×4シナリオ×50万サンプル＝1000万サンプルを比較した。同時刻の複数ノートイベント・不正入力からの復帰・パラメーター変更・0ms段階・極小Decayを含み、値の全ビットとactive状態が完全一致した。[envelope-segment-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-precision.json) に全条件を記録する。速度は境界修正を両側へ適用した368a2a4→762a59fで測定する。
+さらに、完全な元式を使う対照版と、5レート×4シナリオ×50万サンプル＝1000万サンプルを比較した。同時刻の複数ノートイベント・不正入力からの復帰・パラメーター変更・0ms段階・極小Decayを含み、値の全ビットとactive状態が完全一致した。[envelope-segment-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-precision.json) に全条件を記録する。速度は境界修正を両側へ適用した368a2a4→762a59fの23ケース・10ブロック（seed=61064）で測定した。有意短縮0、有意悪化14、差未検出9だった。sine-mono +4.83%、saw-bass +3.56%、triangle-pluck +3.86%、phase-mod-bell +3.28%。これは精度回復の費用として明示し、速度改善として扱わない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-performance.png|alt=E8 absolute stage performance]]
+
+E6のイベントAPIと系列処理を含むcbdd7d2へ移植したc11dcc2は、productionが60行追加・14行削除（正味46行増）、依存・追加割当は0。109単体テスト・fmt・clippyに成功した。元実装27ecc45との標準57条件の最大差はfloat64 5.55×10⁻¹⁷・float32 0、ストレス12条件は2.13×10⁻¹⁴・1.42×10⁻¹⁴。10秒Attackの巨大共振15条件は両精度で完全一致した。絶対誤差条件を回復するため、この基本版を統合候補へ採用する。`envelope-root-{audio,stress,coherent-attack}/audio.json` を保存した。
 
 ### E8の条件付き変換とインライン指定
 
@@ -424,7 +432,15 @@ E8で再び毎サンプル必要になる経過数のu64→f64変換を確認し
 
 通常経路はtest/js/cvtsi2sdの3命令、追加の関数呼出し・スタック確保は0。全64個の2の冪の周辺と乱数、計10,524,288点で標準castと全ビット一致した。Envelopeの1000万サンプル比較も全ビット・active一致、108単体テスト・clippy成功。追加状態はなく、本体は11行増、回帰テストは19行増である。比較元はE8最終版762a59fに固定する。
 
-別候補29143e8ではupdate_sampleにinline(always)だけを追加した。Voiceごとの2回のEnvelope呼出しが0になり、Voiceの静的命令数は2254→2388となった。107単体テストと1000万サンプルの比較に成功し、音声値は全ビット一致した。キャストの変更とは独立に測定する。
+別候補29143e8ではupdate_sampleにinline(always)だけを追加した。Voiceごとの2回のEnvelope呼出しが0になり、Voiceの静的命令数は2254→2388となった。107単体テストと1000万サンプルの比較に成功し、音声値は全ビット一致した。キャストの変更とは独立に測定した。
+
+23ケース・10ブロックの結果、cast版（seed=61066）は有意短縮0・有意悪化16で、saw-bass +34.10%、square-lead +12.60%、slow-pad +9.58%、sine-mono +6.43%となった。inline版（seed=61067）はsine-mono −1.83%、three-osc-keys −2.65%、phase-mod-bell −1.99%、auto-phase-mod −1.66%が有意短縮したが、hard-leadは+0.387%有意悪化した。いずれも採用せず、上記の基本E8を使う。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-cast-performance.png|alt=E8 cast performance]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-inline-performance.png|alt=E8 inline performance]]
+
+cast版の測定バイナリを改めて逆アセンブルすると、想定した符号付きcvtsi2sdは生成されていたが、その直前に出力XMMレジスターを0へする命令はなかった。レジスター依存やコード配置の影響は候補であり、命令数の削減を速度向上と同一視しない。測定に使用した命令列は `envelope-cast-measured-before.s` / `envelope-cast-measured-after.s` に保存した。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/prepared-code-size.png|alt=Generated instructions for prepared candidates]]
 
@@ -434,7 +450,15 @@ E8で再び毎サンプル必要になる経過数のu64→f64変換を確認し
 
 Filter=Noneでは毎サンプル8個の積分器へ0を書き込んでいた。追加Stateを持たない524dd85では、先頭Svfの係数キャッシュが存在する場合だけ履歴を消去し、同時にキャッシュをNoneへ戻す。履歴を生成する前には必ずこのキャッシュを用意するため、キャッシュなしなら履歴も0と判断できる。次に有効化した際に係数を再計算する。バイパス中は入力の値や設定を検証しない。
 
-変更はfilter.rsの+6/−1行、State増加0。標準57条件・ストレス12条件は21db175とfloat64/float32とも完全一致し、106単体テスト・fmt・clippyに成功した。19ケース・10ブロックで追加効果を測定する。
+変更はfilter.rsの+6/−1行、State増加0。標準57条件・ストレス12条件は21db175とfloat64/float32とも完全一致し、106単体テスト・fmt・clippyに成功した。21db175比の19ケース・10ブロック（seed=61068）ではphase-mod-bellが1.27%有意短縮し、他18ケースは差未検出、有意悪化0だった。sine-monoは+0.30%、saw-bassは−0.91%だが、いずれも差を検出していない。小さい追加候補として保持する。
+
+系列処理とE8を含む0f73c89へ移植した5e9e975を、実際に系列生成を呼ぶ最新版harnessで19ケース・10ブロック（seed=61070）比較した。sine-mono −12.63%、phase-mod-bell −6.05%、auto-phase-mod −3.72%が有意短縮し、16条件は差未検出、有意悪化0だった。109テスト・clippy、ストレス12条件のfloat64/float32完全一致を確認し、統合候補へ採用する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bypass-root-performance.png|alt=F11 series-path performance]]
+
+この比較は元のC5比較と異なるharnessを使うため、改善率を直接つなぎ合わせない。生データはfilter-bypass-root-paired.json。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bypass-performance.png|alt=F11 bypass reset performance]]
 
 比較用296cbb4では、FilterStateに有効段数0/1/2を保持し、Noneへの遷移だけでなく2段→1段の切替でも、その変更点だけで未使用履歴を消去する。+13/−5行、整列込み8バイト/Voice増。これも標準57条件・ストレス12条件で完全一致、106単体テスト成功だった。性能測定はまず追加Stateを持たない案へ限定する。
 
@@ -447,3 +471,80 @@ E5のHermite表を小さな独立関数へ分け、インデックスをu32に�
 F8で有効なFilter処理だけを独立関数へ分けたd3a5031は、Noneの入口をVoice側に残したまま、Voiceの静的命令数2363→1928となった。追加は11行、F8元版44abdc7とのストレス12条件は完全一致、107単体テスト成功。図の命令数は前節と同じアセンブリ条件で確認した。呼出し費用とコード量の両方が変わるため、実行時間は別の比較で判断する。
 
 生データは [cutoff-outlined-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-outlined-assembly-counts.json)、[filter-outlined-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-outlined-assembly-counts.json) と各候補の `*-stress/audio.json`。
+
+
+## IIR残響の小振幅上界（数学・数値調査）
+
+課題は、音量Envelope停止後のごく小さいフィルタ残響が、急速なCutoff/Q変更で再び大きくなるかどうかである。フィルタ残響を打ち切らないという現在の方針を維持し、この節は上界の調査結果として記録する。
+
+1段の積分器状態をs₁,s₂、band出力をB、low出力をL、high出力をHとする。g=tan(πf/fs)>0、k=1/Q∈[a,b]=[0.1,2]。TPTの更新はs₁′=s₁+2gH、s₂′=s₂+2gBで、BとLはそれぞれ新旧状態の中点である。外部入力0の第1段ではH=−kB−Lなので、実数演算で
+
+`E′−E = −4gkB² ≤ 0,  E=s₁²+s₂²`
+
+が成り立つ。これはgとkをサンプルごとに変えても成立する。さらに交差積の差は `Δ(s₁s₂)=2g(B²−kBL−L²)`。これを時間方向に加算し、Youngの不等式と `|s₁s₂|≤E/2` を使うと、第1段の初期エネルギーE₁₀に対し
+
+- `ΣgB² ≤ E₁₀/(4a) = 2.5 E₁₀`
+- `ΣgL² ≤ [1+(2+b²)/(4a)] E₁₀ = 16 E₁₀`
+- `ΣgH² ≤ 2b²ΣgB² + 2ΣgL² ≤ 52 E₁₀`
+
+となる。LP/HP/BPを任意に切り替えて第2段へ渡しても、入力uの重み付きエネルギーは `Σgu²≤70.5 E₁₀`。第2段では `ΔE₂=4gB₂u−4gkB₂²≤gu²/a` なので、`E₂≤E₂₀+705E₁₀`。各出力の入力に対する直接倍率は1以下、状態ベクトルに対する係数のノルムは√5以下である。highではそのノルムが `√(1+(k+g)²)/(1+g(k+g))` で、gに関して単調減少し、g=0で√(1+k²)≤√5となる。片側の4積分器が最初にそれぞれ絶対値ε以下なら、第2段のhighに含まれる直接入力項も加え、出力差の保守的な実数上界は
+
+`|出力差| ≤ (√7060 + √10) ε = 87.1861 ε`
+
+となる。状態のクリアはこの上界を増やさない。同じ後続入力を両実装に入れた場合も、線形フィルタの状態差は同次方程式に従う。
+
+32 Voiceの加算、最大Gain +48 dB、Master +12 dBを合わせ、Softの傾き上界1.000041を使うと、ε=10⁻¹⁴のとき実数上の出力差は2.791×10⁻⁸以下となる。2階ADAAは直前3入力の凸結合を非負の重みで平均するため、ClipperのLipschitz上界を利用できる。Gainは現在値だけでなく直前3点の最大値を使う。Hardの傾き上界は1、現行Softの区間多項式は最大1.00004068215832986である。Mixやフェードが同じ係数なら凸混合は差の最大を増やさないが、切替・履歴充填・フェードの進行は別に保つ必要がある。
+
+これは実数演算の上界であり、float64の演算丸めや巨大振幅出力のfloat32丸めを含む保証ではない。閾値による停止実装は追加していない。
+
+数値確認では、44.1/48/96 kHz×7設定系列×4状態の符号16通り＝336条件で、各4096サンプル、計1,376,256サンプルを生成した。Cutoff 20/20000 Hz、Q 0.5/10、フィルタタイプを毎サンプル切り替える系列、無作為系列、第2段の次エネルギーを18設定から最大化する貪欲系列を含む。実装のFTZ/DAZを有効化した。ε=10⁻¹⁴に対して最大出力は6.8621ε、第1段エネルギー増加は0、上のエネルギー恒等式の丸め残差は初期エネルギー比2.77×10⁻¹⁵以下だった。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-tail-bound.png|alt=Filter tail energy and output bound]]
+
+全条件は `filter-tail-bound.json/csv`、時系列は [filter-tail-bound-trace.csv.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-tail-bound-trace.csv.gz)、再現は `filter_tail_bound.py` に保存する。
+
+
+## E9：出力へ影響しないCutoff Envelopeの系列更新
+
+Cutoff Amount=0またはFilter=Noneの一定区間では、Cutoff Envelopeの値を毎サンプル求めても音声へ反映されない。Envelopeには現在段の絶対時刻評価E8を用い、次の段境界より手前まで経過数をまとめて加算し、区間末尾の値を同じ式で評価するadvance_samplesを加えた。境界では既存の1サンプル更新を使う。新しい遅延フラグやStateは追加しない。
+
+Voice系列の先頭は通常処理としてNote On/Off/stop・設定変更を反映し、残りだけまとめて進める。Filterの履歴と音声生成は全サンプル実行する。レートが不正な区間ではEnvelopeを進めない。将来Amountを増やしたりFilterを有効化したりしたときの開始状態を維持する。
+
+c11dcc2を基点とした独立候補dc4d29dは、production正味32行増、State増加0。111単体テスト・fmt・clippyに成功した。0/1/2/31/32/33/127/255サンプルの区間、Note On/Off/stop、設定切替、無効レート、非整数レートの回帰テストでは音声と両Envelopeの全状態が一致した。密な試験は通常CPUテストで実行する。
+
+一時的な精度プローブでは4レート×4シナリオ、320000区間、計116095120サンプルを処理し、Envelopeの全19word（浮動小数点の全ビット、経過数、段、残り数、イベント保留を含む）が一致した。10秒の全時間パラメーター、0ms・極小Decay、設定変更・不正入力からの復帰を含む。単発経路の標準＋control69条件、block127のstress12条件、系列境界9条件もfloat64/float32とも完全一致した。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-envelope-bulk-audio/absolute-error-f32.png|alt=Cutoff envelope bulk error]]
+
+生データはenvelope-bulk-events-precision.json、cutoff-envelope-bulk-{audio,stress,batch}/audio.json。初回23ケース・10ブロック（seed=61069）は全23条件で差未検出だった。ただし、このharnessはSynthesizerの単発生成だけを呼び、追加した系列更新を実行していなかった。計数用ビルドでadvance_samplesの呼出しが全条件0であることを確認したため、単発経路への影響の比較として保存する。系列版harnessへ変更し、同じ比較元c11dcc2・候補dc4d29dのままseed=61071で追加評価する。初回結果を除外したり成功結果へ置き換えたりせず、両方を保存する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-envelope-bulk-performance.png|alt=E9 scalar path control]]
+
+系列版harnessでは4秒のsine-monoで6000回・186000サンプル分、saw-chordsで48000回・1488000サンプル分のまとめ更新を確認した。Cutoff Envelopeが音声へ影響するsaw-bassや、毎サンプル変更されるオートメーション条件では呼出し0を維持した。計数結果はenvelope-bulk-route-counts.json。計数ビルドを時間の比較には使わない。
+
+系列harnessの23ケース・10ブロック（seed=61071）では10条件が有意短縮した。sine-mono −11.56%、triangle-pluck −2.38%、square-lead −2.72%、saw-chords −2.30%、three-osc-keys −2.74%、phase-mod-bell −3.88%、hard-lead −1.87%、auto-drive −1.24%、auto-mix −0.86%、auto-phase-mod −1.57%。一方soft-bassは+0.464%有意悪化（Holm p=0.00947）、12条件は差未検出だった。soft-bassはまとめ更新を実行しないため、分岐やコード配置の変化による間接差が候補だが、原因を特定したとは扱わない。この単独案は採用しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-envelope-bulk-series-performance.png|alt=E9 series-path performance]]
+
+系列harnessで改めて生成した69音声条件もfloat64/float32完全一致した。結果はcutoff-envelope-bulk-series-audio/audio.json、性能はcutoff-envelope-bulk-series-paired.jsonに保存した。
+
+
+## F12：一定CutoffのFilter系列処理
+
+課題は、Cutoff Amount=0の一定区間でも、Filterの設定検証・係数cache比較・タイプ選択と、積分器の読み書きを毎サンプル繰り返していることである。Voiceが同じノート・設定の区間について発振器とAmpを先に生成し、Filter.process_samplesへ渡す案を作成した。先頭は既存の通常処理、残りの区間は同じ設定でまとめる。Filter=Noneも同じ入口でバイパスする。
+
+Filterは空区間、None、不正設定を先に扱う。最初のサンプルは既存process_sampleを使い、有限入力を処理して要求設定と一致する係数が用意された位置からprepared区間へ入る。無入力・無履歴だけの系列では、新しい係数cacheを用意しない。選択する出力と段数は区間の外で決める。各サンプルでは音声の有限性と厳密な0だけを判定し、既存のSvfサンプル式を呼ぶ。微小な残響も全サンプル処理する。
+
+最初の系列試作では、処理をループへ集めるだけでは積分器のload/storeが残った。そこでSvf配列の所有権を区間内のローカルFilterへ移し、処理後に戻した。新しい永続Stateはなく、Svfの式も複製しない。この小さい変更でLLVMが状態をレジスターへ保持し、実際のアセンブリでは大きな係数cacheのコピーや一時初期化も除去された。
+
+Linux/Windows x86_64、rustc 1.99.1・opt-level=3・codegen-units=1の静的確認では、6種類のprepared loopすべてでStateのメモリ参照は0になった。Linuxの最初の系列試作では1段あたり10命令、2段あたり20命令がStateを参照していた。状態のロードと書戻しは区間の前後だけになった。Linuxの1段では係数用のスタック参照が2命令残り、Windowsでは0だった。これは命令列の観察であり、実行時間の改善値ではない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-series-state-memory.png|alt=Filter series state references]]
+
+0699d82を基点とするa670811はproduction正味110行増（Filter84、Voice26）、State・unsafe・依存の追加0。110単体テスト・clippyに成功した。Filter単体では4レート×20000区間、計23750932サンプルを比較した。7タイプ、範囲外/NaN/Infの設定、片側だけの非有限入力、有限値の演算overflow、正負0、非正規化数を含み、出力の全ビットと係数cacheを含む36wordの全状態が一致した。
+
+音源へ接続した系列control69条件、Amount=0/4800を切り替える系列境界9条件、32同位相Voice・3OscとMaster各+12 dB・LP2 Q10・10秒Attackの15条件もfloat64/float32とも完全一致した。性能は系列harnessの23ケース・10ブロックを比較元0699d82へ対する追加効果として評価する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-series-coherent/absolute-error-f32.png|alt=Filter series coherent output]]
+
+生データはfilter-series-precision.json、filter-series-{audio,batch,coherent}/audio.json、filter-series-assembly-counts.json。再現コードはfilter_series_precision.py、filter-series-batch-main.rs、coherent-attack-series-main.rsに保存する。

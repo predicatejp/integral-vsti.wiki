@@ -8,11 +8,11 @@
 
 そのままでは採用しない。Cutoff連続変更は5.04%短縮したが、Sine +2.69%、Soft +0.77%、Mod連続変更 +0.99%の有意悪化が出た。各サンプルで終了時刻を再計算する費用を、変更点の更新時へ移す方法を次に検討する。
 
-全実装・ケースをブロック内で無作為に実行し、各実行は最低10 msかつシナリオ1周のburn-in、ブロック間は5秒。48 kHz・256サンプル・4秒分生成、準備2秒分。Intel Core i9-14900K CPU 0、Rust 1.99.1、opt-level=3・codegen-units=16。対応差の両側t検定、比較ごとの全ケースへHolm補正α=0.05。差未検出は同等性の証明ではない。
+全実装・ケースをブロック内で無作為に実行し、各実行は最低10 msかつシナリオ1周のburn-in、ブロック間は5秒。48 kHz・4秒分生成、準備2秒分。Intel Core i9-14900K CPU 0、Rust 1.99.1、opt-level=3・codegen-units=16。対応差の両側t検定、比較ごとの全ケースへHolm補正α=0.05。差未検出は同等性の証明ではない。
 
 ## 実際のVST3 SAMPLE64
 
-19ケース、10ブロック、seed=120448。単位ns/frame、±は標準偏差、CIはケース単位95%。
+19ケース、10ブロック、音声バッファ256サンプル、seed=120448。単位ns/frame、±は標準偏差、CIはケース単位95%。
 
 [[assets/optimization-12h-2026-11-04/R37-constant-automation/paired/performance.png|alt=処理時間比と対応差の信頼区間]]
 
@@ -40,7 +40,7 @@
 
 ## 生データ・再現資料
 
-ソースパッチは固定基準27ecc45との差分。PGOのソースはR28と共通、追加のビルド条件はmetadataに記録する。
+ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
 - [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/after.patch)
 - [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/before.patch)

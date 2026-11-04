@@ -8,11 +8,11 @@ VST3変更キューの全点を消費した後も、各サンプルで変更適�
 
 末尾1点を渡す標準19ケースでは有意差を検出しなかった。先頭1点を渡す8オートメーションでは3.91〜9.30%有意に短縮した。最終点以降だけでなく、同じ値が続く区間もまとめるR37へ進める。
 
-全実装・ケースをブロック内で無作為に実行し、各実行は最低10 msかつシナリオ1周のburn-in、ブロック間は5秒。48 kHz・256サンプル・4秒分生成、準備2秒分。Intel Core i9-14900K CPU 0、Rust 1.99.1、opt-level=3・codegen-units=16。対応差の両側t検定、比較ごとの全ケースへHolm補正α=0.05。差未検出は同等性の証明ではない。
+全実装・ケースをブロック内で無作為に実行し、各実行は最低10 msかつシナリオ1周のburn-in、ブロック間は5秒。48 kHz・4秒分生成、準備2秒分。Intel Core i9-14900K CPU 0、Rust 1.99.1、opt-level=3・codegen-units=16。対応差の両側t検定、比較ごとの全ケースへHolm補正α=0.05。差未検出は同等性の証明ではない。
 
 ## ブロック末尾の変更点
 
-19ケース、10ブロック、seed=120443。単位ns/frame、±は標準偏差、CIはケース単位95%。
+19ケース、10ブロック、音声バッファ256サンプル、seed=120443。単位ns/frame、±は標準偏差、CIはケース単位95%。
 
 [[assets/optimization-12h-2026-11-04/R34-exhausted-automation/paired/performance.png|alt=処理時間比と対応差の信頼区間]]
 
@@ -40,7 +40,7 @@ VST3変更キューの全点を消費した後も、各サンプルで変更適�
 
 ## ブロック先頭の変更点
 
-8ケース、10ブロック、seed=120444。単位ns/frame、±は標準偏差、CIはケース単位95%。
+8ケース、10ブロック、音声バッファ256サンプル、seed=120444。単位ns/frame、±は標準偏差、CIはケース単位95%。
 
 [[assets/optimization-12h-2026-11-04/R34-exhausted-automation/startpoint-paired/performance.png|alt=処理時間比と対応差の信頼区間]]
 
@@ -69,7 +69,7 @@ VST3変更キューの全点を消費した後も、各サンプルで変更適�
 
 ## 生データ・再現資料
 
-ソースパッチは固定基準27ecc45との差分。PGOのソースはR28と共通、追加のビルド条件はmetadataに記録する。
+ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
 - [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R34-exhausted-automation/after.patch)
 - [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R34-exhausted-automation/before.patch)

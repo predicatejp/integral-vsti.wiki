@@ -1,0 +1,104 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index fe0e098..4f4e543 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -290,8 +290,7 @@ impl Oscillator {
+         if input.active {
+             self.refresh_frequency(input, sample_rate);
+         }
+-        // SAFETY: 上で同じ定常入力のノート境界と周波数を反映した。
+-        unsafe { self.generate_prepared_sample::<OUTPUT>(input) }
++        self.generate_ready_sample::<OUTPUT>(input, input.phase_modulation)
+     }
+ 
+     /// 区間の先頭で反映した定常入力から1サンプルを生成する。
+@@ -301,12 +300,29 @@ impl Oscillator {
+     /// detune_cents・note_generation・phase_mode・phase_modulatedが同じこと。
+     /// activeがfalseからtrueへ変わる場合は、改めてvalidated入口で準備すること。
+     /// phase_modulationは変化してよいが、有限のi32範囲内であること。
++    /// phase_modulatedがfalseならphase_modulationは0であること。
+     #[inline]
+     pub(super) unsafe fn generate_prepared_sample<const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
+     ) -> OscillatorSample {
+         debug_assert!(input.is_valid());
++        debug_assert!(input.phase_modulated || input.phase_modulation == 0.0);
++        // Voiceの準備済み区間ではMod無効時の読出しオフセットは常に0。
++        let offset = if input.phase_modulated {
++            input.phase_modulation
++        } else {
++            0.0
++        };
++        self.generate_ready_sample::<OUTPUT>(input, offset)
++    }
++
++    #[inline(always)]
++    fn generate_ready_sample<const OUTPUT: bool>(
++        &mut self,
++        input: &OscillatorInput,
++        phase_modulation: f64,
++    ) -> OscillatorSample {
+         if !input.active {
+             self.state.valid = false;
+             return OscillatorSample {
+@@ -314,7 +330,7 @@ impl Oscillator {
+                 count: 0,
+             };
+         }
+-        let sample = self.generate_waveform_sample::<OUTPUT>(input);
++        let sample = self.generate_waveform_sample::<OUTPUT>(input, phase_modulation);
+         self.update_sample();
+         sample
+     }
+@@ -324,6 +340,7 @@ impl Oscillator {
+     fn generate_waveform_sample<const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
++        phase_modulation: f64,
+     ) -> OscillatorSample {
+         match input.waveform {
+             Waveform::Noise => {
+@@ -335,8 +352,10 @@ impl Oscillator {
+                 }
+                 OscillatorSample { values, count }
+             }
+-            Waveform::Sine => self.generate_periodic_sample::<false, OUTPUT>(input),
+-            _ => self.generate_bandlimited_sample::<OUTPUT>(input),
++            Waveform::Sine => {
++                self.generate_periodic_sample::<false, OUTPUT>(input, phase_modulation)
++            }
++            _ => self.generate_bandlimited_sample::<OUTPUT>(input, phase_modulation),
+         }
+     }
+ 
+@@ -345,8 +364,9 @@ impl Oscillator {
+     fn generate_bandlimited_sample<const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
++        phase_modulation: f64,
+     ) -> OscillatorSample {
+-        self.generate_periodic_sample::<true, OUTPUT>(input)
++        self.generate_periodic_sample::<true, OUTPUT>(input, phase_modulation)
+     }
+ 
+     /// 波形別に展開する周期波の読出し。位相変調の処理は両経路で共通にする。
+@@ -354,6 +374,7 @@ impl Oscillator {
+     fn generate_periodic_sample<const BANDED: bool, const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
++        phase_modulation: f64,
+     ) -> OscillatorSample {
+         let count = self.state.rendered_count;
+         let mut values = [0.0; 7];
+@@ -366,8 +387,8 @@ impl Oscillator {
+         }
+         // 整数周期を先に除き、±1/±2回転では元の位相を厳密に保持する。
+         // SAFETY: generate_sampleで位相変調が有限のi32範囲であることを検証済み。
+-        let cycles = unsafe { input.phase_modulation.to_int_unchecked::<i32>() };
+-        let offset = input.phase_modulation - f64::from(cycles);
++        let cycles = unsafe { phase_modulation.to_int_unchecked::<i32>() };
++        let offset = phase_modulation - f64::from(cycles);
+         if offset == 0.0 {
+             for (k, (value, &phase)) in values[..count]
+                 .iter_mut()

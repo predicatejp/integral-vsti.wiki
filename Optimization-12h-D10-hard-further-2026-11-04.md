@@ -1,6 +1,6 @@
 # Hardクリッパーの状態書込みと処理分岐
 
-Hardでは使用しないF2履歴の読書きを省くと、単体4条件で5.92〜9.16%短縮した。Clipper切替を含む12条件の音声はf64/f32とも完全一致した。追加の飽和域公式は速度差を検出せず、線形区間を先に処理する案はステレオ・高Gainで遅くなった。
+Hardでは使用しないF2履歴の読書きを省くと、単体4条件で5.92〜9.16%短縮した。Clipper切替を含む12条件の音声はf64/f32とも完全一致した。実シンセ7条件では0.17〜1.77%の有意な短縮を確認し、有意な悪化はなかった。追加の飽和域公式は速度差を検出せず、線形区間を先に処理する案はステレオ・高Gainで遅くなった。
 
 [[assets/optimization-12h-2026-11-04/D10-hard-further/assets/distortion-hard-further/performance.png|alt=単体性能]]
 
@@ -62,6 +62,26 @@ CPU0、48kHz、4秒分のステレオ音声を生成。10ブロック、各実�
 | direct | hard-mono | 6.5678 | 6.5854 | +0.268% | 0.7133 |
 | direct | hard-stereo | 6.5572 | 6.7978 | +3.669% | 0.0001541 |
 | direct | hard-fast-drive | 6.8070 | 7.0464 | +3.518% | 0.001008 |
+
+## F2書込み削除の実シンセ比較
+
+Hard lead、Noise Gain 0/9dB、通常・高Gainのステレオ、8/32Voice高Gainの7条件を追加した。乱数は各Playbackの作成時に固定し、10ブロック・10ms以上burn-in・5秒cooldownで比較した。Holm補正は7条件に適用した。
+
+[[assets/optimization-12h-2026-11-04/D10-hard-further/assets/distortion-hard-further/synth-performance.png|alt=実シンセ性能]]
+
+| ケース | 前 ns/sample | 後 ns/sample | 時間差 | Holm p |
+|---|---:|---:|---:|---:|
+| hard-lead | 57.9403 | 57.5170 | -0.731% | 2.22e-05 |
+| hard-noise0 | 128.4060 | 126.1364 | -1.768% | 1.415e-05 |
+| hard-noise9 | 137.7822 | 135.4232 | -1.712% | 7.328e-07 |
+| hard-stereo-normal | 245.2011 | 244.7202 | -0.196% | 0.08239 |
+| hard-stereo-drive | 269.0772 | 268.6740 | -0.150% | 0.2285 |
+| hard-drive-8voices | 559.5697 | 558.6274 | -0.168% | 0.015 |
+| hard-drive-32voices | 2046.2827 | 2041.2888 | -0.244% | 0.01534 |
+
+Hard lead、Noise 2条件、8/32Voiceの高Gainに有意な短縮が出た。通常・高Gainの4Voiceステレオでは差を検出せず、有意な悪化はなかった。演算式を維持し、使わない書込みだけを除く変更を採用候補とする。候補コミットは`62f4cd2`。
+
+[全測定・統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D10-hard-further/assets/distortion-hard-further/state-synth-performance.json)、[測定ハーネス](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D10-hard-further/assets/distortion-hard-further/synth-harness.rs)、[比較前ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D10-hard-further/assets/distortion-hard-further/state-synth-before.patch)、[比較後ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D10-hard-further/assets/distortion-hard-further/state-synth-after.patch)。パッチは`27ecc45`へ適用する。
 
 ## 再現資料
 

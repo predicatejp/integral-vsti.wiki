@@ -17,13 +17,14 @@
 
 CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/8/10等へ分離する。CPU governorはpowersaveのまま測定する。統合候補の正式な再測定では他の重い処理を止め、事前に固定したブロック数を完走する。
 
-## 現在の検証状況（11月4日11:45 JST）
+## 現在の検証状況（11月4日12:25 JST）
 
 - 定常入力を32サンプル単位で処理し、発振器の設定確認を先頭へ集約した。可変長ブロックと実VST3の複数変更キューを含む比較で、系列化そのものの出力差は0だった。
 - 統合候補の実行命令数は主要4ケースで44.55〜57.42%減った。これは実時間の改善率とは区別する。
 - 高い共振と最大音量を重ねた条件では、AHDSRの加算更新による微差がfloat32出力で0.001を超えた。現在段を絶対時刻から求めるE8へ置き換え、この15条件は比較元と完全一致した。
 - PGOは多数のケースを短縮した一方、位相変調を悪化させたため採用しない。採用候補は全体の実時間・波形比較を継続する。
 - 最終確認用の新規18音色と40ブロックの判定計画を、結果を見る前に固定した。
+- 系列化を含む中間候補C9は固定音色で40.60〜60.96%、連続操作で20.40〜37.83%短縮した。E8への置換後、位相変調の系列処理とフィルタの反復リセット削減を統合し、確認を続けている。
 
 ## 実験一覧
 
@@ -129,3 +130,28 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 
 - [共通の再現ツール・比較基点・最終検証計画](Optimization-12h-Reproduction-2026-11-04)
 
+- [R38-prepared-combined: 定常入力の準備を系列の先頭へまとめる](Optimization-12h-R38-prepared-combined-2026-11-04)
+
+- [Softの飽和域における計算省略](Optimization-12h-D11-soft-tail-2026-11-04)
+
+- [R39-tiny-series: 1サンプル区間の系列用作業領域を省く](Optimization-12h-R39-tiny-series-2026-11-04)
+
+- [R40-peak-conversion: 表示用ピークのf32換算を区間末尾へ移す](Optimization-12h-R40-peak-conversion-2026-11-04)
+
+- [C9-combined: 系列生成を含む統合候補と固定基準の比較](Optimization-12h-C9-combined-2026-11-04)
+
+- [R41-cached-automation: パラメーターの一定区間の終端を保持する](Optimization-12h-R41-cached-automation-2026-11-04)
+
+- [R42-automation-segments: 変更点の境界だけで一定区間とランプを分ける](Optimization-12h-R42-automation-segments-2026-11-04)
+
+- [O28: 準備済みの非変調経路で位相オフセット計算を省く](Optimization-12h-O28-prepared-zero-offset-2026-11-04)
+
+- [Distortionの内部呼出しで配列のスタック往復を省く](Optimization-12h-D12-scalar-pair-2026-11-04)
+
+- [R43-automation-outlined: 一定区間とオートメーションの生成入口を分ける](Optimization-12h-R43-automation-outlined-2026-11-04)
+
+- [R44-local-dry: Dryの前回値を系列ループのローカル変数へ保持する](Optimization-12h-R44-local-dry-2026-11-04)
+
+- [O29: Voice内部のステレオ戻り値をレジスターで渡す](Optimization-12h-O29-voice-register-pair-2026-11-04)
+
+- [同一ソースのビルド対照試験](Optimization-12h-Build-null-control-2026-11-04)

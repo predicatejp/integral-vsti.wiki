@@ -1,0 +1,55 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index 661c570..7524a11 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -58,22 +58,33 @@ impl Distortion {
+         input: [f64; 2],
+         parameters: &DistortionParameters,
+     ) -> [f64; 2] {
+-        match parameters.clipper {
+-            ClipperType::Soft => self.process_adaa_sample::<true>(input, parameters.gain),
+-            ClipperType::Hard => self.process_adaa_sample::<false>(input, parameters.gain),
+-            ClipperType::None => input,
+-        }
++        let (left, right) = match parameters.clipper {
++            ClipperType::Soft => {
++                self.process_adaa_sample::<true>(input[0], input[1], parameters.gain)
++            }
++            ClipperType::Hard => {
++                self.process_adaa_sample::<false>(input[0], input[1], parameters.gain)
++            }
++            ClipperType::None => return input,
++        };
++        [left, right]
+     }
+ 
+     // ADAAの大きな計算経路を分離し、Noneの経路にレジスター退避を持ち込まない。
+     #[inline(never)]
+-    fn process_adaa_sample<const SOFT: bool>(&mut self, input: [f64; 2], gain: f64) -> [f64; 2] {
++    fn process_adaa_sample<const SOFT: bool>(
++        &mut self,
++        input_left: f64,
++        input_right: f64,
++        gain: f64,
++    ) -> (f64, f64) {
++        let input = [input_left, input_right];
+         // 入力3点が左右で一致すれば、原始関数とADAA出力も同値になる。
+         let mono = input[0] == input[1]
+             && self.state.input[0][0] == self.state.input[0][1]
+             && self.state.input[1][0] == self.state.input[1][1];
+         let mut left = 0.0;
+-        std::array::from_fn(|ch| {
++        let output: [f64; 2] = std::array::from_fn(|ch| {
+             if ch == 1 && mono {
+                 self.state.input[0][1] = self.state.input[0][0];
+                 self.state.input[1][1] = self.state.input[1][0];
+@@ -114,7 +125,8 @@ impl Distortion {
+             self.state.integral[0][ch] = integral;
+             left = out;
+             out
+-        })
++        });
++        (output[0], output[1])
+     }
+ }
+ 

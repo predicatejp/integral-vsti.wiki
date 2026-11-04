@@ -1,0 +1,64 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index 29a1cc9..282fbb2 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -291,14 +291,27 @@ impl Voice {
+     }
+ 
+     /// Voiceの3発振器・音量AHDSR・SVFまでをホストレートで処理する。
+-    #[inline(never)] // 大きい1サンプル本体をSynthesizerへ重複展開しない。
++    #[inline]
+     pub fn generate_sample(
+         &mut self,
+         sample_rate: f64,
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
+     ) -> [f64; 2] {
+-        self.generate_one_sample::<false>(sample_rate, gains, mono_gains)
++        let (left, right) = self.generate_pair_sample(sample_rate, gains, mono_gains);
++        [left, right]
++    }
++
++    // 大きい本体の展開を防ぎ、内部の左右出力は浮動小数点レジスターで返す。
++    #[inline(never)]
++    fn generate_pair_sample(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++    ) -> (f64, f64) {
++        let [left, right] = self.generate_one_sample::<false>(sample_rate, gains, mono_gains);
++        (left, right)
+     }
+ 
+     /// 定常入力が同じ区間の先頭で発振器を準備し、残りのサンプルを生成する。
+@@ -350,6 +363,8 @@ impl Voice {
+             self.state.cutoff_modulation = (cents, 2.0_f64.powf(cents / 1200.0));
+         }
+         let active = self.state.envelope.is_active();
++        self.state.envelope.update_sample();
++        self.state.cutoff_envelope.update_sample();
+         let mono = [*mono_gains; 7];
+         let mut sample = [0.0; 2];
+         if active {
+@@ -405,7 +420,7 @@ impl Voice {
+             }
+         }
+         let sample = sample.map(|value| value * amplitude);
+-        let output = self.state.filter.process_sample(
++        self.state.filter.process_sample(
+             sample,
+             self.state.filter_type,
+             &FilterParameters {
+@@ -416,10 +431,7 @@ impl Voice {
+                 resonance_q: self.state.resonance_q,
+             },
+             sample_rate,
+-        );
+-        self.state.envelope.update_sample();
+-        self.state.cutoff_envelope.update_sample();
+-        output
++        )
+     }
+ }
+ 

@@ -1,0 +1,34 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index 29a1cc9..7e5e3fa 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -291,14 +291,27 @@ impl Voice {
+     }
+ 
+     /// Voiceの3発振器・音量AHDSR・SVFまでをホストレートで処理する。
+-    #[inline(never)] // 大きい1サンプル本体をSynthesizerへ重複展開しない。
++    #[inline]
+     pub fn generate_sample(
+         &mut self,
+         sample_rate: f64,
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
+     ) -> [f64; 2] {
+-        self.generate_one_sample::<false>(sample_rate, gains, mono_gains)
++        let (left, right) = self.generate_pair_sample(sample_rate, gains, mono_gains);
++        [left, right]
++    }
++
++    // 大きい本体の展開を防ぎ、内部の左右出力は浮動小数点レジスターで返す。
++    #[inline(never)]
++    fn generate_pair_sample(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++    ) -> (f64, f64) {
++        let [left, right] = self.generate_one_sample::<false>(sample_rate, gains, mono_gains);
++        (left, right)
+     }
+ 
+     /// 定常入力が同じ区間の先頭で発振器を準備し、残りのサンプルを生成する。

@@ -11,6 +11,17 @@
 
 測定CPUとそのSMT siblingで他の作業を走らせず、コンパイル・図の生成は別CPUで行う。計測は同じロックで直列化する。環境やCPUが変われば数値そのものは変わる。判定は変更前後の対応比較で行う。
 
+Linuxで実VST3を呼び出す試験は、`harness/src`をbaseline/srcへリンクし、`harness/benchmarks/standard.rs`へplugin-linux64.rsまたはplugin-linux32.rsをコピーして、次のようにビルドする。
+
+```sh
+rustc --edition=2024 -A warnings -C opt-level=3 -C panic=abort -C codegen-units=16 harness/benchmarks/standard.rs -o harness/standard
+python tools/bench_plugin.py --before baseline.so --after candidate.so --binary harness/standard --harness harness/benchmarks/standard.rs --sample-precision 64 --output vst.json --blocks 20 --seed 12345
+```
+
+先頭変更点はplugin-startpoint.rs、複数キュー・同時点・Programの精度試験はplugin-multiqueue.rsを使う。Windows用はplugin-windows64.rs／plugin-windows32.rsをWindows MSVC targetでビルドする。DLL本体はリポジトリのbuild-vst3.pyで生成する。Wineによる比較の環境・呼出し方法はW1のページへ記録した。
+
+`python tools/final_sensitivity.py result.json sensitivity.json` は、対応差の符号入替による補助検定を行う。主判定の対応t検定を置き換えず、差の正規性に対する感度を確認する。
+
 最終検証用の18ケースと計画はfinal-validation-*に固定した。元の14holdoutはPGO実験後には観測済みのケースとして扱う。新しい18ケースは候補の調整に使わず、最終候補の評価に使う。
 
 ## ダウンロード
@@ -24,3 +35,5 @@
 ## 測定と最終検証の区別
 
 候補探索では多くの比較を行っているため、探索中のp値を最終的な性能保証とは扱わない。最終候補は固定基準との新しいブロック測定、および事前に固定した18ケースで確認する。t検定の診断量と全ブロックを保存し、差未検出を同等性とは解釈しない。
+
+対応を保持する置換検定は [SciPy permutation_test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) のsamples方式を使用する。

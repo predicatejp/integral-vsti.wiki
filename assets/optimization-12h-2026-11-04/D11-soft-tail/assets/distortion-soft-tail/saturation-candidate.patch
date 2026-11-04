@@ -1,0 +1,13 @@
+diff --git a/src/distortion/soft.rs b/src/distortion/soft.rs
+index 7ae868d..2d809b2 100644
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -101,7 +101,7 @@ pub(super) fn second(
+         (ga, gb, gc) = (-gc, -gb, -ga);
+         sign = -1.;
+     }
+-    if a >= 16. {
++    if a >= 6.5 {
+         return sign;
+     }
+     if let Some(y) = local_second(a, b, c) {

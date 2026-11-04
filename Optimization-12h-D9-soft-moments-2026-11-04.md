@@ -106,6 +106,16 @@ C1版は不採用とする。必要時F2版のNoise 0dBにおける大幅改善�
 
 超過した21条件はいずれも、31個の大きいVoiceと1個の小さいVoiceを混在させた条件だった。同じベロシティの32Voiceを使う30条件とMix 0%の3対照条件は目標内だった。絶対差の判定を相対差へ置き換えず、この条件群は目標未達として記録する。
 
+## 近似区間を広げた係数の比較
+
+同じ係数生成法で、次数5/7/9/11と区間±0.6/0.75/1/1.25/1.5の20組も評価した。図は多項式と元のHermite補間の差の上界を、32Voice・Master +12dBへ拡大した値で、f32丸め前の量である。
+
+[[assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/polynomial-wide.png|alt=広い区間の数値誤差]]
+
+例えば7次・±0.75はtanhとの差3.78578e−6、9次・±1は2.99637e−6だった。適用区間を広げるには次数の増加が必要になり、小振幅での演算数も増える。今回の比較では、まず5次・±0.4の実装と実シンセ条件の検証を優先し、この20組は係数と誤差を記録した。
+
+[全20組の数値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/polynomial-fit-wide.json)、[生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D9-soft-moments/assets/distortion-soft-moments/fit-soft-polynomial-wide.py)。
+
 ## 原始関数の復元回数
 
 履歴復元に使うフラグをなくす案と、履歴2点を別々のbitで追跡する案も作成した。どちらも必要時F2版との単体比較は一致し、2bit版は100万サンプルのGain・左右・振幅切替でもbit単位で一致した。
