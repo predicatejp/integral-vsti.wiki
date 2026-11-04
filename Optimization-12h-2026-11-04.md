@@ -241,3 +241,11 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [O38: 測定用バイナリの由来と独立ビルドの確認](Optimization-12h-O38-build-artifact-provenance-2026-11-04)
 
 - [最終実装の音声精度検証](Optimization-12h-Final-audio-2026-11-04)
+
+- [O40: MiriのRMS検証失敗の切り分け](Optimization-12h-O40-miri-rms-reference-2026-11-04)
+
+- [最終実装の96 kHz・60分連続差分検証](Optimization-12h-Final-long-audio-2026-11-04)
+
+- [最終DSP差分の独立レビュー](Optimization-12h-Final-review-2026-11-04)
+
+- [Synth / Distortion の Miri 比較](Optimization-12h-Miri-distortion-2026-11-04)

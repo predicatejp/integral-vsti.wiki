@@ -53,26 +53,45 @@ Linuxは旧baseline.soと全bytesが一致した。Windowsは54,150,656 bytes中
 
 初回の対応は[独立ビルド時の対応表](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-build-manifest-independent.json)へ保存した。現在の保存名は上表のとおりであり、最終測定物は次節で区別する。
 
-[候補ビルドmetadata](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/metadata.json) / [候補Windows完全ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/windows.log) / [候補Linux完全ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/linux.log) / [DLLの埋込みversionとsection](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/embedded-version.json)
+[候補初回ビルドmetadata](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/metadata-independent-build.json) / [候補Windows完全ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/windows.log) / [候補Linux完全ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/linux.log) / [DLLの埋込みversionとsection](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/embedded-version.json)
 
-## 配布経路に揃えた最終測定物
+## 4b版で配布経路を揃えた測定物
 
 公式のbuild-vst3.pyはLinuxでも`--target x86_64-unknown-linux-gnu`を明示する。最初の独立ビルドはこの指定を省いていた。候補バンドルの.textは未指定版より64 bytes大きく、hashも異なったため、最終比較を配布と同じtarget指定へ統一した。
 
 baseline27は、既存の専用target内にある未使用のGNU target subdirへ、`release --locked --lib --target x86_64-unknown-linux-gnu -j 1 -vv`で再生成した。CPU4、Compiling記録、全tracked sourceの前後一致、build-infoの27ecc45/dirty=falseを確認し、81.63秒で完了した。候補のLinux SOは、ABI・GUI検証で生成したバンドルと全bytesが等しい保存物を用いる。
 
-Windows候補も、169ファイル・CRC・PE x86_64・versionを検査した配布ZIPのDLLと全bytesが同じ保存物へ揃えた。配布DLLの.textは先の独立ビルドと完全一致する。先行する既定target版・独立DLLの音声比較は過去記録として保持し、最終音声・性能比較では次の4ファイルを使用する。
+Windows候補も、169ファイル・CRC・PE x86_64・versionを検査した配布ZIPのDLLと全bytesが同じ保存物へ揃えた。配布DLLの.textは先の独立ビルドと完全一致する。先行する既定target版・独立DLLの音声比較は過去記録として保持した。4b版の配布経路で比較した保存物は次のとおり。
 
-| 最終測定物 | SHA256 | 由来 |
+| 4b版の比較保存物 | SHA256 | 由来 |
 |---|---|---|
 | baseline.dll | `cfd80276a9f6780b02ced962effb6212df66f733a2d3a52f8ad66fd96a9b5888` | 独立MSVCビルド |
-| candidate.dll | `0918561cfabcd40b40297bebecc5eddf74915b14feaa2c3e9738da8df182913f` | 配布ZIPと同一のDLL |
+| candidate-4b.dll | `0918561cfabcd40b40297bebecc5eddf74915b14feaa2c3e9738da8df182913f` | 配布ZIPと同一のDLL |
 | baseline.so | `9858158252c577e84090224c70f092a8c02f53729075103a32ae26f553600a93` | 独立GNUビルド、target明示 |
-| candidate.so | `75ecef6356042e60516aff858823f1e69f7e52928c5ba7399c26fb8df2f3e66c` | ABI検証済みGNUバンドルと同一 |
+| candidate-4b.so | `75ecef6356042e60516aff858823f1e69f7e52928c5ba7399c26fb8df2f3e66c` | ABI検証済みGNUバンドルと同一 |
 
 [現行manifest](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-build-manifest.json)は最終4ファイルと保存した履歴版を区別し、各実ファイルのhashをソースcommit・source hashへ対応付ける。baseline-default.so、candidate-default.so、candidate-independent.dllは先行比較の再現用として残す。
 
 [明示GNU baselineの証明](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-baseline-explicit/metadata.json) / [完全ビルドログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-baseline-explicit/linux.log) / [Linuxバンドルのsection比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/linux-bundle-sections.json) / [Windowsバンドルのsection比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/windows-bundle-sections.json) / [配布ZIPの検査要約](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/windows-distribution-summary.json) / [LinuxバンドルとABI検証ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/distribution-linux.log) / [Windowsバンドルログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-candidate-build/distribution-windows.log)
+
+## 21744adの最終配布ビルド
+
+検証設定とMiri試験量の調整後、最終commit `21744ad8b855dc9d7da2af88bca24eca8dc361a9`を公式build-vst3.pyで再生成した。変更されたsrc/synth.rsからテスト項目を除いた製品ソースは4b版と同一だった。全tracked sourceのhashは `357ef4c43c8d074fa7be6f91ee28f29d0c538376b6c1f7b4ddf61fbc8c0e94c7`。
+
+CPU4・1 job・Rust 1.99.1でLinux GNUとWindows MSVCを順にビルドし、本体のCompiling、前後のsource一致、build-infoの21744ad・dirty=falseを確認した。バンドル作成・検査を含む所要時間はLinux 11.75秒、Windows 7.34秒だった。ZIPの全CRC、ライブラリと保存物の全bytes一致を検証した。Linuxは183ファイル、Windowsは169ファイルで、WindowsのMachineは0x8664。
+
+| 最終候補 | SHA256 |
+|---|---|
+| candidate.so | `e7fe3533fb3e8130b6011382dc8a48f873fd082245c5135a739a30d37bb0ba2c` |
+| candidate.dll | `06e3a0360a241a2adbd3a2435c975fc2dbf936b5f76e5d064bc65cb2885e2b37` |
+| Linux ZIP | `9cb335c0f866a77ef38b516bbf18b06cb3c511951e2f82392a747caf4a91fa7b` |
+| Windows ZIP | `b458cf23bde41e8e430ac928f88e54811da533d15e14f70ae8489626ff4247cf` |
+
+Windows .textの差は12 bytesで、すべてclass_info2の開発版version末尾12文字の即値だった。Linux .textの命令アドレスと命令数は一致し、差のある1790命令中1786命令は同じ定数データへ向けたRIP相対アドレスの変更だった。残りはclass_info2のversion先頭32文字のロード2個と末尾12文字の即値2個であり、44文字を復元して両commitとの一致を確認した。DSP演算と読出す値は変わっていない。
+
+4b版のDLL/SOとmanifestを履歴として保存し、[現行manifest](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final-build-manifest.json)のcandidateを217版へ更新した。旧4b版と比較した結果はその実測物へ対応付けたまま保持する。
+
+[最終build metadata](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final217-build/metadata.json) / [Linux完全ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final217-build/linux.log) / [Windows完全ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final217-build/windows.log) / [製品ソースの同一性](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final217-build/product-source-equality.json) / [section比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final217-build/section-comparison.json) / [Linuxの全変更命令と読出し値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final217-build/linux-text-instructions.json) / [Linux照合スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O38-build-artifact-provenance/final217-build/compare-linux-instructions.py)
 
 ## 再現資料
 

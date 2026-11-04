@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (<experiment>)
+
+running 1 test
+test synth::tests::every_waveform_has_expected_sustain_rms ... 
+thread 'synth::tests::every_waveform_has_expected_sustain_rms' (1001) panicked at src/synth.rs:1222:21:
+Square, rate=112640, velocity=1, rms=0.3492110879834809
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have an effect
+FAILED
+
+failures:
+
+failures:
+    synth::tests::every_waveform_has_expected_sustain_rms
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 108 filtered out; finished in 157.67s
+
+error: test failed, to rerun pass `--lib`

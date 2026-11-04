@@ -1,0 +1,52 @@
+[
+  {
+    "run": "final-default",
+    "failures": [
+      {
+        "test": "synth::distortion_tests::adaa2_keeps_dry_exact_and_mixes_at_the_output_time",
+        "left": "-4.500923674710231e-5",
+        "right": "-4.5009236747102326e-5"
+      },
+      {
+        "test": "synth::distortion_tests::clipper_switches_do_not_fade_or_reset_dry",
+        "left": "[-3.5835196405232876e-5, -3.5835196405232876e-5]",
+        "right": "[-3.583519640523277e-5, -3.583519640523277e-5]"
+      },
+      {
+        "test": "synth::distortion_tests::distortion_is_applied_per_voice_before_summing",
+        "left": null,
+        "right": null
+      },
+      {
+        "test": "synth::distortion_tests::native_output_has_fixed_latency_and_stop_clears_history",
+        "left": "[-4.537111582510847e-6, -4.537111582510847e-6]",
+        "right": "[-4.537111582510841e-6, -4.537111582510841e-6]"
+      }
+    ]
+  },
+  {
+    "run": "baseline-default",
+    "failures": [
+      {
+        "test": "synth::distortion_tests::adaa2_keeps_dry_exact_and_mixes_at_the_output_time",
+        "left": "-4.5009236747102176e-5",
+        "right": "-4.500923674710232e-5"
+      },
+      {
+        "test": "synth::distortion_tests::clipper_switches_do_not_fade_or_reset_dry",
+        "left": "[-3.583519640523271e-5, -3.583519640523271e-5]",
+        "right": "[-3.583519640523266e-5, -3.583519640523266e-5]"
+      },
+      {
+        "test": "synth::distortion_tests::distortion_is_applied_per_voice_before_summing",
+        "left": null,
+        "right": null
+      },
+      {
+        "test": "synth::distortion_tests::native_output_has_fixed_latency_and_stop_clears_history",
+        "left": "[-4.537111582510817e-6, -4.537111582510817e-6]",
+        "right": "[-4.537111582510852e-6, -4.537111582510852e-6]"
+      }
+    ]
+  }
+]

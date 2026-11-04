@@ -55,24 +55,38 @@
       "route": "independent build; see command in build metadata"
     },
     "candidate.so": {
-      "git_commit": "4b310e3ee7d1452d22c0a61b43b7230290a0f8f2",
-      "source_sha256": "8243aed68f176d54701fa817966a08de558911dccb34394fbf2969e543ce6c86",
-      "binary_sha256": "75ecef6356042e60516aff858823f1e69f7e52928c5ba7399c26fb8df2f3e66c",
-      "bytes": 56465672,
+      "git_commit": "21744ad8b855dc9d7da2af88bca24eca8dc361a9",
+      "source_sha256": "357ef4c43c8d074fa7be6f91ee28f29d0c538376b6c1f7b4ddf61fbc8c0e94c7",
+      "binary_sha256": "e7fe3533fb3e8130b6011382dc8a48f873fd082245c5135a739a30d37bb0ba2c",
+      "bytes": 56465680,
       "target": "x86_64-unknown-linux-gnu",
       "dirty": false,
       "role": "final comparison",
-      "route": "official build-vst3.py bundle; copied bytes equal the ABI-tested/distributed library"
+      "route": "official build-vst3.py 217 distribution; copied bytes equal ZIP binary",
+      "build_info": {
+        "version": "dev-21744ad8b855dc9d7da2af88bca24eca8dc361a9",
+        "commit": "21744ad8b855dc9d7da2af88bca24eca8dc361a9",
+        "dirty": false,
+        "official_release": false,
+        "target": "x86_64-unknown-linux-gnu"
+      }
     },
     "candidate.dll": {
-      "git_commit": "4b310e3ee7d1452d22c0a61b43b7230290a0f8f2",
-      "source_sha256": "8243aed68f176d54701fa817966a08de558911dccb34394fbf2969e543ce6c86",
-      "binary_sha256": "0918561cfabcd40b40297bebecc5eddf74915b14feaa2c3e9738da8df182913f",
+      "git_commit": "21744ad8b855dc9d7da2af88bca24eca8dc361a9",
+      "source_sha256": "357ef4c43c8d074fa7be6f91ee28f29d0c538376b6c1f7b4ddf61fbc8c0e94c7",
+      "binary_sha256": "06e3a0360a241a2adbd3a2435c975fc2dbf936b5f76e5d064bc65cb2885e2b37",
       "bytes": 54166016,
       "target": "x86_64-pc-windows-msvc",
       "dirty": false,
       "role": "final comparison",
-      "route": "official build-vst3.py bundle; copied bytes equal the ABI-tested/distributed library"
+      "route": "official build-vst3.py 217 distribution; copied bytes equal ZIP binary",
+      "build_info": {
+        "version": "dev-21744ad8b855dc9d7da2af88bca24eca8dc361a9",
+        "commit": "21744ad8b855dc9d7da2af88bca24eca8dc361a9",
+        "dirty": false,
+        "official_release": false,
+        "target": "x86_64-pc-windows-msvc"
+      }
     },
     "candidate-explicit.so": {
       "git_commit": "4b310e3ee7d1452d22c0a61b43b7230290a0f8f2",
@@ -81,9 +95,31 @@
       "bytes": 56465672,
       "target": "x86_64-unknown-linux-gnu",
       "dirty": false,
-      "role": "same bytes as final candidate.so",
+      "role": "historical final 4b explicit-target alias",
+      "route": "official build-vst3.py bundle; copied bytes equal the ABI-tested/distributed library"
+    },
+    "candidate-4b.so": {
+      "git_commit": "4b310e3ee7d1452d22c0a61b43b7230290a0f8f2",
+      "source_sha256": "8243aed68f176d54701fa817966a08de558911dccb34394fbf2969e543ce6c86",
+      "binary_sha256": "75ecef6356042e60516aff858823f1e69f7e52928c5ba7399c26fb8df2f3e66c",
+      "bytes": 56465672,
+      "target": "x86_64-unknown-linux-gnu",
+      "dirty": false,
+      "role": "historical final 4b distribution",
+      "route": "official build-vst3.py bundle; copied bytes equal the ABI-tested/distributed library"
+    },
+    "candidate-4b.dll": {
+      "git_commit": "4b310e3ee7d1452d22c0a61b43b7230290a0f8f2",
+      "source_sha256": "8243aed68f176d54701fa817966a08de558911dccb34394fbf2969e543ce6c86",
+      "binary_sha256": "0918561cfabcd40b40297bebecc5eddf74915b14feaa2c3e9738da8df182913f",
+      "bytes": 54166016,
+      "target": "x86_64-pc-windows-msvc",
+      "dirty": false,
+      "role": "historical final 4b distribution",
       "route": "official build-vst3.py bundle; copied bytes equal the ABI-tested/distributed library"
     }
   },
-  "affinity_scope": "CPU4 for independent builds; candidate distribution-bundle origin is recorded per library"
+  "affinity_scope": "CPU4 for independent builds; candidate distribution-bundle origin is recorded per library",
+  "final_candidate": "21744ad8b855dc9d7da2af88bca24eca8dc361a9",
+  "provenance": "final217-build/metadata.json"
 }
