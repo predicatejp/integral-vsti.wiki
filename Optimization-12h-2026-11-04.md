@@ -100,3 +100,21 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [C3: 第3統合候補](Optimization-12h-C3-combined-2026-11-04)
 
 - [L1: 30分の連続演奏での差分検証](Optimization-12h-L1-long-run-2026-11-04)
+
+- [O21: Sineの2階原始関数を半周期へ折り畳む](Optimization-12h-O21-sine-fold-2026-11-04)
+
+- [Distortion: 除算回数とSIMDの比較](Optimization-12h-D6-division-simd-2026-11-04)
+
+- [O12: 位相ADAAのテーブル記述を共有参照にする](Optimization-12h-O12-bank-layout-2026-11-04)
+
+- [O15: SineのADAA2を局所モーメントで求める](Optimization-12h-O15-sine-moments-2026-11-04)
+
+- [O19: 通常波形の3次補間をSSE2で評価する](Optimization-12h-O19-simd-cubic-2026-11-04)
+
+- [R16-floor-sse41: 位相折返しのfloorをSSE4.1で局所置換する](Optimization-12h-R16-floor-sse41-2026-11-04)
+
+- [R17-cursor-slope: オートメーション区間の傾きをキャッシュする](Optimization-12h-R17-cursor-slope-2026-11-04)
+
+- [R18-sparse-cursors: 変更キューのあるパラメーターをビット集合で走査する](Optimization-12h-R18-sparse-cursors-2026-11-04)
+
+- [C4-combined: 第4統合候補](Optimization-12h-C4-combined-2026-11-04)

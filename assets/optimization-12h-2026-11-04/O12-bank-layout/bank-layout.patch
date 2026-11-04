@@ -1,0 +1,36 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..ba1dd30 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -21,9 +21,9 @@ static SECOND: &[u8] = include_bytes!("f2.bin");
+ #[derive(Clone, Copy)]
+ pub(super) struct Bank {
+     /// Richer band selected from the unmodulated frequency.
+-    hi: Table,
++    hi: &'static Table,
+     /// Adjacent band used while removing the highest harmonics.
+-    lo: Table,
++    lo: &'static Table,
+     /// Crossfade toward the adjacent band.
+     mix: f64,
+     /// Fundamental fade immediately below Nyquist.
+@@ -48,8 +48,8 @@ impl Bank {
+             ((inc * ts[idx].h * 2. - 0.9) * 10.).clamp(0., 1.)
+         };
+         Self {
+-            hi: ts[idx],
+-            lo: ts[idx.saturating_sub(1)],
++            hi: &ts[idx],
++            lo: &ts[idx.saturating_sub(1)],
+             mix: if idx == 0 { 0. } else { mix },
+             gain: if idx == 0 && w != super::Waveform::Sine {
+                 1. - mix
+@@ -68,7 +68,7 @@ impl Bank {
+             }
+         })
+     }
+-    fn blend(self, f: impl Fn(Table) -> f64) -> f64 {
++    fn blend(self, f: impl Fn(&Table) -> f64) -> f64 {
+         let v = f(self.hi);
+         self.gain
+             * if self.mix == 0. {

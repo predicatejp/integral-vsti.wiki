@@ -1,0 +1,51 @@
+diff --git a/src/distortion.rs b/src/distortion.rs
+index d292678..87a15d5 100644
+--- a/src/distortion.rs
++++ b/src/distortion.rs
+@@ -58,7 +58,14 @@ impl Distortion {
+     ) -> [f64; 2] {
+         match parameters.clipper {
+             ClipperType::Soft => self.process_adaa_sample::<true>(input, parameters.gain),
+-            ClipperType::Hard => self.process_adaa_sample::<false>(input, parameters.gain),
++            ClipperType::Hard => {
++                let current = input.map(|x| x * parameters.gain);
++                let output = hard_pair(current, self.state.input[0], self.state.input[1]);
++                self.state.input[1] = self.state.input[0];
++                self.state.input[0] = current;
++                self.state.integral = [[0.0; 2]; 2];
++                output
++            }
+             ClipperType::None => input,
+         }
+     }
+@@ -103,6 +110,30 @@ impl Distortion {
+     }
+ }
+ 
++fn hard_pair(x: [f64; 2], p: [f64; 2], o: [f64; 2]) -> [f64; 2] {
++    let mut out = [0.; 2];
++    for ch in 0..2 {
++        let a = x[ch].min(p[ch]).min(o[ch]);
++        let c = x[ch].max(p[ch]).max(o[ch]);
++        let b = x[ch].max(p[ch]).min(x[ch].min(p[ch]).max(o[ch]));
++        let lo = a.max(-1.).min(1.);
++        let hi = c.max(-1.).min(1.);
++        let mid = b.max(lo).min(hi);
++        let inverse = 1. / (c - a).max(f64::MIN_POSITIVE);
++        let left_inverse = 1. / (b - a).max(f64::MIN_POSITIVE);
++        let lx = ((lo - a) * left_inverse).max(0.).min(1.);
++        let ly = ((mid - a) * left_inverse).max(0.).min(1.);
++        let left =
++            (mid - lo) * (1. - (lx * lx + lx * ly + ly * ly) * (b - a) * inverse * (1. / 3.));
++        let right_inverse = 1. / (c - b).max(f64::MIN_POSITIVE);
++        let rx = ((c - mid) * right_inverse).max(0.).min(1.);
++        let ry = ((c - hi) * right_inverse).max(0.).min(1.);
++        let right = (hi - mid) * (rx * rx + rx * ry + ry * ry) * (c - b) * inverse * (1. / 3.);
++        out[ch] = lo + left + right;
++    }
++    out
++}
++
+ // 区分的な一次クリップ関数を三角形重みで厳密積分する。
+ fn hard_second(a: f64, b: f64, c: f64) -> f64 {
+     if a >= 1. {

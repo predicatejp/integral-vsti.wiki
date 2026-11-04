@@ -15,6 +15,7 @@ fn main() {
     let mut plain=BASE;
     let mut values=[0.;34];
     let mut global_peak=0.0_f64; let mut window_peak=0.0_f64; let mut error_square=0.; let mut reference_square=0.;
+    let mut max_f32_error=0.0_f64;
     let mut global_at=0; let mut global_ch=0; let mut note_id=0_i32;
     let mut worst_settings=plain; let mut worst_pair=[[0.;2];2];
     let mut records=Vec::new();
@@ -65,6 +66,7 @@ fn main() {
         let a=before.generate_sample();let b=after.generate_sample();
         for ch in 0..2 {
             assert!(a[ch].is_finite()&&b[ch].is_finite(),"nonfinite at {n}, {ch}, {a:?}, {b:?}");
+            max_f32_error=max_f32_error.max(((b[ch] as f32) as f64-(a[ch] as f32) as f64).abs());
             let error=(b[ch]-a[ch]).abs(); window_peak=window_peak.max(error);
             error_square+=error*error;reference_square+=a[ch]*a[ch];
             if error>global_peak {global_peak=error;global_at=n;global_ch=ch;worst_settings=plain;worst_pair=[a,b];}
@@ -77,6 +79,6 @@ fn main() {
     std::fs::create_dir_all(output).unwrap();
     let mut file=BufWriter::new(File::create(output.join("error.csv")).unwrap());
     writeln!(file,"audio_seconds,max_absolute_error").unwrap();for (time,error) in records {writeln!(file,"{time},{error:.17e}").unwrap();}
-    let report=format!("{{\"rate\":{rate},\"seconds\":{seconds},\"max_absolute_error\":{global_peak:.17e},\"worst_sample\":{global_at},\"worst_channel\":{global_ch},\"rms_error\":{:.17e},\"reference_rms\":{:.17e},\"pass\":{}}}\n",(error_square/(rate*seconds*2) as f64).sqrt(),(reference_square/(rate*seconds*2) as f64).sqrt(),global_peak<0.001);
+    let report=format!("{{\"rate\":{rate},\"seconds\":{seconds},\"max_absolute_error\":{global_peak:.17e},\"max_absolute_error_f32\":{max_f32_error:.17e},\"worst_sample\":{global_at},\"worst_channel\":{global_ch},\"rms_error\":{:.17e},\"reference_rms\":{:.17e},\"pass\":{}}}\n",(error_square/(rate*seconds*2) as f64).sqrt(),(reference_square/(rate*seconds*2) as f64).sqrt(),global_peak<0.001);
     std::fs::write(output.join("result.json"),&report).unwrap();std::fs::write(output.join("worst.txt"),format!("settings={worst_settings:?}\nsamples={worst_pair:?}\n")).unwrap();println!("{report}");
 }

@@ -1,0 +1,1055 @@
+{
+  "conditions": {
+    "schema": 4,
+    "suite_sha256": "db507d316d3281b8fb25ff4693328d6a3b695d2cb530d674c077c317b509f6d9",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+    "flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ],
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "cpu": "Intel(R) Core(TM) i9-14900K",
+    "affinity": [
+      0
+    ],
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "blocks": 10,
+    "burn_in_ms": 10,
+    "minimum_burn_in_cycles": 1,
+    "cooldown_seconds": 5,
+    "seed": 110411,
+    "cases": [
+      "saw-chords",
+      "phase-mod-bell",
+      "auto-phase-mod"
+    ],
+    "alternative": "two-sided",
+    "alpha": 0.05,
+    "correction": "holm"
+  },
+  "implementations": {
+    "before": {
+      "commit": "696e505051dd7bf2027debbb4768745f8cf86a69",
+      "dirty": false,
+      "source_sha256": "35161ca0ca6ef041859db481c0a0d073677942e5972a8df00977e8ff8d959149",
+      "binary_sha256": "487850e8220b5449d2ce2dd5c6fab547f5026a4cfb5af01654c4a10a469864da"
+    },
+    "after": {
+      "commit": "696e505051dd7bf2027debbb4768745f8cf86a69",
+      "dirty": true,
+      "source_sha256": "60abe3124c0754f3293693650207a61de26a8fac5b09296542f3315ef47f40af",
+      "binary_sha256": "edcd8de7ba0504964b3f867c6de10649f5ad548d2a8ebffba2edae72595132b9"
+    }
+  },
+  "blocks": [
+    {
+      "number": 1,
+      "started_ns": 2075,
+      "finished_ns": 848321635,
+      "runs": [
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 26956,
+          "finished_ns": 199509935,
+          "ns": 356.60537,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129904062,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68468231,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 199514299,
+          "finished_ns": 301826465,
+          "ns": 174.462063,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67653629,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33496716,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 301830664,
+          "finished_ns": 403461407,
+          "ns": 174.813339,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 66962488,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33564161,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 403464942,
+          "finished_ns": 523474175,
+          "ns": 204.965917,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 78948066,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39353456,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 523502447,
+          "finished_ns": 727227277,
+          "ns": 368.250286,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 131800015,
+          "burn_in_cycles": 1,
+          "measurement_ns": 70704055,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 727232847,
+          "finished_ns": 848316686,
+          "ns": 205.393167,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79719794,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39435488,
+          "fingerprint": "84f3940b95e418df"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "started_ns": 5848468613,
+      "finished_ns": 6701318738,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 5848512847,
+          "finished_ns": 5971622103,
+          "ns": 209.416271,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 80840033,
+          "burn_in_cycles": 1,
+          "measurement_ns": 40207924,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 5971628097,
+          "finished_ns": 6072919353,
+          "ns": 174.160109,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 66708011,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33438741,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 6072923833,
+          "finished_ns": 6193974580,
+          "ns": 205.929411,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79741156,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39538447,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 6193978759,
+          "finished_ns": 6296075053,
+          "ns": 174.384609,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67468841,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33481845,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 6296079292,
+          "finished_ns": 6495184181,
+          "ns": 356.463245,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129561795,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68440943,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 6495188450,
+          "finished_ns": 6701313961,
+          "ns": 373.96187,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 133149537,
+          "burn_in_cycles": 1,
+          "measurement_ns": 71800679,
+          "fingerprint": "a84fe9a802464640"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "started_ns": 11701382080,
+      "finished_ns": 12553431955,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 11701420934,
+          "finished_ns": 11823999216,
+          "ns": 209.672177,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 80261491,
+          "burn_in_cycles": 1,
+          "measurement_ns": 40257058,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 11824005020,
+          "finished_ns": 11925928531,
+          "ns": 175.261,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 66939621,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33650112,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 11925935085,
+          "finished_ns": 12125270720,
+          "ns": 355.592594,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129800994,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68273778,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 12125277090,
+          "finished_ns": 12246821522,
+          "ns": 206.370859,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79938436,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39623205,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 12246827331,
+          "finished_ns": 12349783647,
+          "ns": 176.458859,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67783776,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33880101,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 12349790302,
+          "finished_ns": 12553425491,
+          "ns": 363.598286,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 132634373,
+          "burn_in_cycles": 1,
+          "measurement_ns": 69810871,
+          "fingerprint": "a84fe9a802464640"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "started_ns": 17553492328,
+      "finished_ns": 18404522265,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 17553526392,
+          "finished_ns": 17674495703,
+          "ns": 205.427641,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79281619,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39442107,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 17674501790,
+          "finished_ns": 17776711816,
+          "ns": 174.626359,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67494026,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33528261,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 17776715985,
+          "finished_ns": 17976364570,
+          "ns": 357.605734,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129787532,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68660301,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 17976370048,
+          "finished_ns": 18098704176,
+          "ns": 207.059594,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 80736082,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39755442,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 18098709510,
+          "finished_ns": 18202054147,
+          "ns": 177.291052,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 68078337,
+          "burn_in_cycles": 1,
+          "measurement_ns": 34039882,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 18202059095,
+          "finished_ns": 18404517688,
+          "ns": 362.249448,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 131748556,
+          "burn_in_cycles": 1,
+          "measurement_ns": 69551894,
+          "fingerprint": "a84fe9a802464640"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "started_ns": 23404654617,
+      "finished_ns": 24255666859,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 23404692366,
+          "finished_ns": 23525185385,
+          "ns": 205.616828,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 78957509,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39478431,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 23525190721,
+          "finished_ns": 23647355336,
+          "ns": 206.30888,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 80725976,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39611305,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 23647360370,
+          "finished_ns": 23850853673,
+          "ns": 363.631839,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 132365778,
+          "burn_in_cycles": 1,
+          "measurement_ns": 69817313,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 23850859824,
+          "finished_ns": 23953357406,
+          "ns": 174.819474,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67698589,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33565339,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 23953362144,
+          "finished_ns": 24055915971,
+          "ns": 176.668958,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67414615,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33920440,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 24055922343,
+          "finished_ns": 24255661406,
+          "ns": 358.172984,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129693843,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68769213,
+          "fingerprint": "a84fe9a802464640"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "started_ns": 29255809696,
+      "finished_ns": 30105480802,
+      "runs": [
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 29255860645,
+          "finished_ns": 29359756455,
+          "ns": 174.838271,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 69083004,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33568948,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 29359761954,
+          "finished_ns": 29479733648,
+          "ns": 205.346677,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 78827250,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39426562,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 29479737701,
+          "finished_ns": 29678612957,
+          "ns": 356.215917,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129417899,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68393456,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 29678617057,
+          "finished_ns": 29779887483,
+          "ns": 174.60725,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 66690035,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33524592,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 29779891139,
+          "finished_ns": 29985104767,
+          "ns": 371.781667,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 132776264,
+          "burn_in_cycles": 1,
+          "measurement_ns": 71382080,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 29985110528,
+          "finished_ns": 30105477133,
+          "ns": 205.330255,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79286167,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39423409,
+          "fingerprint": "84f3940b95e418df"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "started_ns": 35105559861,
+      "finished_ns": 35982212412,
+      "runs": [
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 35105661722,
+          "finished_ns": 35334395955,
+          "ns": 403.022672,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 149074608,
+          "burn_in_cycles": 1,
+          "measurement_ns": 77380353,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 35334400679,
+          "finished_ns": 35454928513,
+          "ns": 204.650177,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79562027,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39292834,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 35454932474,
+          "finished_ns": 35657349957,
+          "ns": 361.997422,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 131833008,
+          "burn_in_cycles": 1,
+          "measurement_ns": 69503505,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 35657353665,
+          "finished_ns": 35758442910,
+          "ns": 174.440354,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 66534670,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33492548,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 35758446295,
+          "finished_ns": 35880247257,
+          "ns": 209.649943,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79955056,
+          "burn_in_cycles": 1,
+          "measurement_ns": 40252789,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 35880251073,
+          "finished_ns": 35982208629,
+          "ns": 174.594536,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67386313,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33522151,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "started_ns": 40982415527,
+      "finished_ns": 41838076634,
+      "runs": [
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 40982523982,
+          "finished_ns": 41108159528,
+          "ns": 205.62351,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 81356763,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39479714,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 41108165058,
+          "finished_ns": 41307638409,
+          "ns": 358.354562,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129503582,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68804076,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 41307642704,
+          "finished_ns": 41428158378,
+          "ns": 205.294286,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79407796,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39416503,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 41428162887,
+          "finished_ns": 41531030691,
+          "ns": 177.771984,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67513022,
+          "burn_in_cycles": 1,
+          "measurement_ns": 34132221,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 41531036733,
+          "finished_ns": 41736060720,
+          "ns": 361.943406,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 134292318,
+          "burn_in_cycles": 1,
+          "measurement_ns": 69493134,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 41736065885,
+          "finished_ns": 41838072850,
+          "ns": 174.8565,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 66762682,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33572448,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "started_ns": 46838328250,
+      "finished_ns": 47693579707,
+      "runs": [
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 46838437911,
+          "finished_ns": 46945367646,
+          "ns": 174.495469,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 70911139,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33503130,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 46945372383,
+          "finished_ns": 47143950888,
+          "ns": 355.880807,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129195049,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68329115,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 47143954466,
+          "finished_ns": 47264098795,
+          "ns": 205.872474,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 78974125,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39527515,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 47264102651,
+          "finished_ns": 47470760299,
+          "ns": 372.787312,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 133971171,
+          "burn_in_cycles": 1,
+          "measurement_ns": 71575164,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 47470764719,
+          "finished_ns": 47572870369,
+          "ns": 174.501047,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67523448,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33504201,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 47572876407,
+          "finished_ns": 47693576350,
+          "ns": 205.153156,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79652537,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39389406,
+          "fingerprint": "84f3940b95e418df"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "started_ns": 52693792552,
+      "finished_ns": 53545353775,
+      "runs": [
+        {
+          "case": "saw-chords",
+          "side": "before",
+          "started_ns": 52693909354,
+          "finished_ns": 52902105819,
+          "ns": 362.591937,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 136204168,
+          "burn_in_cycles": 1,
+          "measurement_ns": 69617652,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "before",
+          "started_ns": 52902110587,
+          "finished_ns": 53004397559,
+          "ns": 174.605344,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 67692337,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33524226,
+          "fingerprint": "1f98f37b074b22ed"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "before",
+          "started_ns": 53004402059,
+          "finished_ns": 53125454950,
+          "ns": 206.201625,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 79743291,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39590712,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "auto-phase-mod",
+          "side": "after",
+          "started_ns": 53125458499,
+          "finished_ns": 53245207313,
+          "ns": 205.546844,
+          "peak": 0.423706748091,
+          "rms": 0.180258896278,
+          "burn_in_ns": 78614512,
+          "burn_in_cycles": 1,
+          "measurement_ns": 39464994,
+          "fingerprint": "84f3940b95e418df"
+        },
+        {
+          "case": "saw-chords",
+          "side": "after",
+          "started_ns": 53245211279,
+          "finished_ns": 53444177179,
+          "ns": 356.485589,
+          "peak": 1.800887877225,
+          "rms": 0.233038604001,
+          "burn_in_ns": 129433982,
+          "burn_in_cycles": 1,
+          "measurement_ns": 68445233,
+          "fingerprint": "a84fe9a802464640"
+        },
+        {
+          "case": "phase-mod-bell",
+          "side": "after",
+          "started_ns": 53444181692,
+          "finished_ns": 53545349984,
+          "ns": 174.413573,
+          "peak": 0.422353148813,
+          "rms": 0.166832055968,
+          "burn_in_ns": 66644158,
+          "burn_in_cycles": 1,
+          "measurement_ns": 33487406,
+          "fingerprint": "1f98f37b074b22ed"
+        }
+      ]
+    }
+  ],
+  "cases": {
+    "saw-chords": {
+      "blocks": 10,
+      "before": {
+        "mean": 366.2793473,
+        "sd": 4.906963591854458,
+        "median": 363.6150625,
+        "min": 361.943406,
+        "max": 373.96187
+      },
+      "after": {
+        "mean": 361.4399474,
+        "sd": 14.640466296617713,
+        "median": 356.5454795,
+        "min": 355.592594,
+        "max": 403.022672
+      },
+      "difference": {
+        "mean": -4.839399899999995,
+        "sd": 16.945740935683297,
+        "median": -7.056019999999961,
+        "min": -17.498625000000004,
+        "max": 41.02525000000003
+      },
+      "differences_ns": [
+        -11.644916000000023,
+        -17.498625000000004,
+        -8.005691999999954,
+        -4.643713999999989,
+        -5.458855000000028,
+        -15.565750000000037,
+        41.02525000000003,
+        -3.5888439999999946,
+        -16.90650499999998,
+        -6.106347999999969
+      ],
+      "df": 9,
+      "t": -0.9030898236007993,
+      "p": 0.3900090431528153,
+      "ci95": [
+        -16.961652705130835,
+        7.282852905130845
+      ],
+      "shapiro_p": 0.0002499290886367492,
+      "lag1": -0.11855475696363178,
+      "p_holm": 0.7800180863056306,
+      "audio_same": true,
+      "status": "not_detected"
+    },
+    "phase-mod-bell": {
+      "blocks": 10,
+      "before": {
+        "mean": 175.1062546,
+        "sd": 1.1122953639316389,
+        "median": 174.61585150000002,
+        "min": 174.384609,
+        "max": 177.771984
+      },
+      "after": {
+        "mean": 175.1007604,
+        "sd": 1.0449715745891726,
+        "median": 174.7102945,
+        "min": 174.160109,
+        "max": 177.291052
+      },
+      "difference": {
+        "mean": -0.00549419999999543,
+        "sd": 1.5181690810011725,
+        "median": -0.1729764999999901,
+        "min": -2.915483999999992,
+        "max": 2.6646929999999998
+      },
+      "differences_ns": [
+        0.3512760000000128,
+        -0.22450000000000614,
+        -1.197858999999994,
+        2.6646929999999998,
+        1.8494839999999897,
+        -0.23102099999999837,
+        -0.1541819999999916,
+        -2.915483999999992,
+        -0.00557799999998565,
+        -0.1917709999999886
+      ],
+      "df": 9,
+      "t": -0.011444170572242895,
+      "p": 0.9911187400312269,
+      "ci95": [
+        -1.0915269365253215,
+        1.0805385365253308
+      ],
+      "shapiro_p": 0.31864767040805475,
+      "lag1": 0.09721418564396203,
+      "p_holm": 0.9911187400312269,
+      "audio_same": true,
+      "status": "not_detected"
+    },
+    "auto-phase-mod": {
+      "blocks": 10,
+      "before": {
+        "mean": 205.769141,
+        "sd": 0.724366632324633,
+        "median": 205.661289,
+        "min": 204.650177,
+        "max": 207.059594
+      },
+      "after": {
+        "mean": 206.7138282,
+        "sd": 1.9921038721708173,
+        "median": 205.620169,
+        "min": 204.965917,
+        "max": 209.672177
+      },
+      "difference": {
+        "mean": 0.9446872000000013,
+        "sd": 2.198731401609162,
+        "median": 0.17282300000000816,
+        "min": -1.63195300000001,
+        "max": 4.999765999999994
+      },
+      "differences_ns": [
+        -0.427250000000015,
+        3.486860000000007,
+        3.301318000000009,
+        -1.63195300000001,
+        -0.6920519999999897,
+        0.01642200000000571,
+        4.999765999999994,
+        0.3292240000000106,
+        0.7193180000000154,
+        -0.654781000000014
+      ],
+      "df": 9,
+      "t": 1.3586758374491275,
+      "p": 0.2073228921347102,
+      "ci95": [
+        -0.6281904925156716,
+        2.517564892515674
+      ],
+      "shapiro_p": 0.1237815069626565,
+      "lag1": -0.09348904689576598,
+      "p_holm": 0.6219686764041306,
+      "audio_same": true,
+      "status": "not_detected"
+    }
+  }
+}

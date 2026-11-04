@@ -1,0 +1,83 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..dfefac6 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -18,6 +18,8 @@ struct Table {
+ #[path = "adaa_data.rs"]
+ mod tables;
+ static SECOND: &[u8] = include_bytes!("f2.bin");
++/// Sineの局所モーメントを使用する3位相の最大幅（周期単位）。
++const SINE_MOMENT_SPAN: f64 = 0.15;
+ #[derive(Clone, Copy)]
+ pub(super) struct Bank {
+     /// Richer band selected from the unmodulated frequency.
+@@ -136,6 +138,30 @@ impl Table {
+         let c = self.coefficients(i);
+         sign * self.scale * (c[2] + t * (3. * c[3] + t * (6. * c[4] + t * 10. * c[5])))
+     }
++    // 2階差商は、3位相を頂点とする三角形上の波形の平均に等しい。
++    // 重心まわりの7次モーメントをSineの現在値・微分へまとめる。
++    fn sine_average_sample<const FOLDED: bool>(self, a: f64, b: f64, c: f64) -> f64 {
++        const T2: f64 = std::f64::consts::TAU * std::f64::consts::TAU;
++        const T4: f64 = T2 * T2;
++        const T6: f64 = T4 * T2;
++        let d = b - a;
++        let e = c - a;
++        let center = (d + e) / 3.;
++        let (x, y, z) = (-center, d - center, e - center);
++        // x+y+z=0。完全対称式h_nはh2*h_(n-2)+h3*h_(n-3)で求まる。
++        let h2 = -(x * y + x * z + y * z);
++        let h3 = x * y * z;
++        let even =
++            1. + h2 * (-T2 / 12. + h2 * (T4 / 360. - h2 * T6 / 20160.)) - h3 * h3 * T6 / 20160.;
++        let odd = h3 * (-T2 / 60. + h2 * (T4 / 1260. - h2 * T6 / 60480.));
++        let (i, t, sign) = self.loc::<FOLDED>(a + center);
++        let p = self.coefficients(i);
++        let (p3, p4, p5) = (3. * p[3], 6. * p[4], 10. * p[5]);
++        let value = sign * self.scale * (p[2] + t * (p3 + t * (p4 + t * p5)));
++        let slope = self.scale * self.n * (p3 + t * (2. * p4 + t * 3. * p5));
++        value * even + slope * odd
++    }
++
+     // Keep the ordinary subtraction/division in the per-sample path inline.
+     #[inline(always)]
+     fn sec<const FOLDED: bool>(self, a: f64, b: f64, ga: f64, gb: f64) -> f64 {
+@@ -148,6 +174,11 @@ impl Table {
+     }
+     fn second<const FOLDED: bool>(self, a: f64, b: f64, c: f64) -> f64 {
+         let span = c - a;
++        // Sineは近接した原始関数の減算を避け、1区間の係数だけで平均する。
++        // 座標の上限は重心計算の精度を保つために設ける。
++        if self.offset == tables::SINE[0].offset && span <= SINE_MOMENT_SPAN && a.abs() <= 16. {
++            return self.sine_average_sample::<FOLDED>(a, b, c);
++        }
+         if span * self.n < 1. {
+             let (i, x, sign) = self.loc::<FOLDED>(a);
+             let direction = sign;
+@@ -197,6 +228,26 @@ mod tests {
+     use crate::oscillator::Waveform;
+     use std::f64::consts::TAU;
+ 
++    #[test]
++    fn sine_moment_boundary_is_continuous() {
++        let bank = Bank::new(Waveform::Sine, 0.3);
++        for i in 0..257 {
++            let a = f64::from(i) / 257. - 0.5;
++            for fraction in [0., 0.1, 0.5, 0.9, 1.] {
++                let b = a + SINE_MOMENT_SPAN * fraction;
++                let below = a + SINE_MOMENT_SPAN.next_down();
++                let above = a + SINE_MOMENT_SPAN.next_up();
++                let low = bank.generate_sample(a, b, below);
++                let high = bank.generate_sample(a, b, above);
++                assert!(
++                    (low - high).abs() < 1e-8,
++                    "{i} {a} {fraction}: {low} != {high}; delta={}",
++                    (low - high).abs()
++                );
++            }
++        }
++    }
++
+     #[test]
+     fn sine_divided_differences_match_analytic_primitives() {
+         let bank = Bank::new(Waveform::Sine, 0.02);

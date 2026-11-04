@@ -78,6 +78,27 @@
 
 [[assets/optimization-12h-2026-11-04/R10-dormant/final-audio/absolute-error.png|alt=75条件の絶対波形誤差]]
 
+## Release後の無音区間に限定した比較
+
+別途、200 msでNote Offし、次のNote Onまで10秒空ける6ケース（None/LP/HP/BP/Soft/Hard）を測定した。2秒の準備演奏後、残響が消えた区間を含む4秒分を生成する。10ブロック、seed=120423、その他の無作為化・burn-in・cooldown・検定条件は上記と同じ。
+
+Noneは90.67%、LP/HP/BPは39.41〜40.77%、Softは39.84%、Hardは37.88%有意に短縮した。休止が主目的の条件では大きな効果があるが、発音中の既報の悪化を相殺して採用とはしない。
+
+初回は既存ハーネスの「発音ケースは非無音」のassertが、準備後に完全消音する今回のケースへ適用されて中断した。ShortChordのみ無音を許容する修正後に、事前に定めた10ブロックを開始した。
+
+[[assets/optimization-12h-2026-11-04/R10-dormant/tail/performance.png|alt=休止中の処理時間比と対応差]]
+
+| Case | Blocks | Before mean ± SD | After mean ± SD | Difference mean ± SD | Difference 95% CI | t (df) | p | Holm p | Audio identical |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| tail-none | 10 | 129.279 ± 1.821 | 12.066 ± 0.509 | -117.213 ± 1.821 | -118.516 … -115.910 | -203.5 (9) | 8.499e-18 | 5.099e-17 | True |
+| tail-lowpass | 10 | 156.384 ± 2.189 | 94.754 ± 0.925 | -61.630 ± 2.198 | -63.202 … -60.058 | -88.67 (9) | 1.496e-14 | 2.993e-14 | True |
+| tail-highpass | 10 | 150.418 ± 2.071 | 90.327 ± 0.572 | -60.091 ± 1.656 | -61.276 … -58.906 | -114.7 (9) | 1.476e-15 | 5.904e-15 | True |
+| tail-bandpass | 10 | 153.582 ± 1.793 | 90.960 ± 0.740 | -62.622 ± 1.917 | -63.993 … -61.250 | -103.3 (9) | 3.79e-15 | 1.137e-14 | True |
+| tail-soft | 10 | 302.228 ± 2.597 | 181.824 ± 1.096 | -120.404 ± 2.330 | -122.071 … -118.737 | -163.4 (9) | 6.127e-17 | 3.064e-16 | True |
+| tail-hard | 10 | 220.616 ± 3.283 | 137.037 ± 0.997 | -83.579 ± 2.982 | -85.713 … -81.446 | -88.63 (9) | 1.502e-14 | 2.993e-14 | True |
+
+[全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/tail-paired.json)
+
 ## 再現資料
 
 - [initial.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/initial.patch)

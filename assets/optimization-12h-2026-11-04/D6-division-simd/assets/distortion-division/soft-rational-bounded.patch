@@ -1,0 +1,15 @@
+diff --git a/src/distortion/soft.rs b/src/distortion/soft.rs
+index 7ae868d..9841f63 100644
+--- a/src/distortion/soft.rs
++++ b/src/distortion/soft.rs
+@@ -123,5 +123,10 @@ pub(super) fn second(
+         }
+         return sign * y;
+     }
++    let left = b - a;
++    let right = c - b;
++    if left >= 0.001 && right >= 0.001 && b.abs() < 16. && span < 1e90 {
++        return sign * 2. * ((gc - gb) * left - (gb - ga) * right) / (left * right * span);
++    }
+     sign * 2. * (secant(b, c, gb, gc) - secant(a, b, ga, gb)) / span
+ }

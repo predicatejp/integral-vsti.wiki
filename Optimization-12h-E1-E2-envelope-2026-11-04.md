@@ -205,3 +205,109 @@ Cutoffだけが変わる際の1/Qの除算を省くため、計算済み係数�
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-performance.png|alt=Cached reciprocal Q performance]]
 
 生データは [filter-q-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-paired.json)、[filter-q-cache-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-error.csv)、[filter-q-cache-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-stress/audio.json)。
+
+
+## F8：有理式からSVF係数へ直接換算
+
+[CytomicのSVF導出](https://www.cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf)で使われるa1/a2/a3表現を用い、bandとlowを並行して計算する。F1の有理式をg=N/D、k=1/Qとし、Z=D²+N²+kNDから `a1=D²/Z, a2=ND/Z, a3=N²/Z` を求めることで、g=N/Dの除算を省く。状態s1/s2に対し `v=input−s2, band=a1×s1+a2×v, low=s2+a2×s1+a3×v, high=input−k×band−low` とする。
+
+Qだけを変更した場合の再計算を抑えるためN/Dの2値を保持し、1段の状態は72→96バイトとなる。Filter単体384条件の最大差8.57×10⁻⁹、標準57条件1.40×10⁻¹⁰、ストレス12条件2.78×10⁻⁶だった。
+
+初版の直接10ブロックでは、F3 const版に対し15ケースで3.26〜9.60%有意短縮し、有意悪化はなかった。saw-bass 6.90%、square-lead 7.21%、saw-chords 6.73%、slow-pad 9.60%、auto-cutoff 6.08%、auto-resonance 6.79%、auto-drive 4.99%短縮した。
+
+ただし初版ではhighを最後に再構成するため、highが非有限値でも積分器が有限値のままになる場合があった。HP1・20Hz・Q=0.5、band履歴−8e307・入力float64最大値の例で、比較元は0へリセットするのに対し初版はinfを返した。このままの採用は棄却し、highも有限値マスクへ加えた安全版を別途測定する。標準ケースで得た上の速度値は、追加ガードのない初版の参考値である。
+
+| 条件 | 比較元の出力 | F8初版の出力 |
+|---|---:|---:|
+| 左：band履歴−8e307、入力MAX | 0 | inf |
+| 右：履歴0、入力1 | 0.9973871361 | 0.9973871361 |
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-performance.png|alt=Initial rational coefficient performance]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-stress/absolute-error.png|alt=Rational coefficient stress precision]]
+
+生データは [filter-rational-direct-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-paired.json)、[filter-rational-direct-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-error.csv)、`filter-rational-direct-{audio,stress}/audio.json`、`filter-rational-direct-extreme.txt`。
+
+
+## F9：Svfをステレオ状態へ統合
+
+Svf自身が左右の積分器を持ち、low/band/highを各2チャンネルで返す構成とした。積分器を `[帯域/低域][左/右]` に並べ、SIMDへの詰め直しを省く。FilterはSvfを2段だけ所有する。3出力を返す責務と、外側での出力選択・段数の責務を維持し、mono/ステレオの二重実装を除く。
+
+Filterの状態量は288→176バイト（38.9%減）、処理本体は327→283行（44行減）。同一Filterプローブの全命令は476→442、movhpdは12→0となり、算術命令数は変わらない。384条件のFilter単体で比較元とビット一致し、102単体テスト・clippy・fmt・コンポーネントbenchmarkの型検証に成功した。左右片側だけのNaN/Inf、片側だけの演算overflow、段数切替を検証した。
+
+E2＋F3 const版からの直接10ブロックでは有意短縮はなく、triangle-pluckが0.84%、idle-padが18.06%有意悪化した。他17ケースは差未検出だった。未使用Voiceを処理から外す別候補を統合した状態では無音処理の比率が変わるため、その状態での追加効果も測る。候補コミットはa2ee2d1であり、状態量と実装の簡略化に対する実行時間の評価を継続する。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-component-memory.png|alt=Stereo component memory]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-performance.png|alt=Stereo component performance]]
+
+生データは [filter-stereo-component-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-paired.json)、[filter-component-sizes.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-component-sizes.csv)、[filter-stereo-instruction-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-instruction-counts.json)、[filter-stereo-component-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-error.csv)、[filter-stereo-component-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-stress/audio.json)。
+
+## F10：レートから角周波数への倍率キャッシュ（棄却候補）
+
+レートが同じ間のπ/fsを保持し、Cutoff変更時の除算を乗算へ置き換えた。追加状態はSvfあたり8バイト。Filter単体384条件で最大差3.38×10⁻¹³、ストレス12条件で1.10×10⁻⁷だった。
+
+F3 const版からの直接10ブロックではsaw-bassのみ1.56%有意短縮し、auto-driveは0.68%、auto-widthは0.34%有意悪化した。狙いとした連続Cutoff変更では有意短縮がなく、単独候補としての採用を優先しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-performance.png|alt=Rate factor performance]]
+
+生データは [filter-rate-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-paired.json)、[filter-rate-cache-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-error.csv)、[filter-rate-cache-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-stress/audio.json)。
+
+## 巨大な同位相共振出力とfloat32丸め
+
+32 Voiceを同じ位相・同じノートで鳴らし、3発振器ともSine・Vol +12 dB、Master +12 dB、Q=10、2段LP/HP/BPを使った。note127に800centを加え、約19.9 kHzで共振させる。Cutoff=0cent固定と29サンプルごとの−600/0/+600cent切替を、44.1/96 kHzで3秒生成した。比較元の最大振幅は約107586（100.64 dBFS）に達する。音声を正規化せず、float64出力とfloat32へ丸めた出力を別に比較する。
+
+| 候補 | LP2固定・44.1kHzのf64最大差 | f32最大差 | f32最大差/基準ピーク | f32閾値超過数 / 264600 channel-samples |
+|---|---:|---:|---:|---:|
+| F8 有理式・安全版 | 0.0001389994 | 0.0078125 | 7.26×10⁻⁸ | 4788 |
+| a1/a2/a3のみ変更（tan維持） | 5.56×10⁻⁹ | 0.0078125 | 7.26×10⁻⁸ | 2 |
+| F9 ステレオ状態 | 0 | 0 | 0 | 0 |
+| F10 レート倍率 | 0 | 0 | 0 | 0 |
+
+F8のf64は全12条件で0.001未満だが、f32では丸め境界で1 ULP＝0.0078125の差が生じ、絶対誤差の目標を満たさない。tanを維持して演算順だけ変えた版でも、同じ最大差が1フレーム（左右2サンプル）に現れた。F9は全12条件でf64/f32ともビット一致した。F10は全12条件のf64最大差9.02×10⁻¹⁰、f32差0だった。相対差と絶対差は別の指標として扱い、この巨大振幅条件の超過を通常設定の評価へ混同しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-coherent-formats/absolute-error.png|alt=Coherent resonance float64 error]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-coherent-formats/absolute-error-f32.png|alt=Coherent resonance float32 error]]
+
+生データは [filter-rational-coherent-formats/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-coherent-formats/audio.json)、[filter-bounded-coherent/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-coherent/audio.json)、[filter-stereo-coherent/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-coherent/audio.json)、[filter-rate-coherent/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-coherent/audio.json)。再現入力はarchiveの `coherent-main.rs`。
+
+## F8：有限性検証を追加した係数式の再測定
+
+highを再構成する式では、積分器が有限でもhighだけがオーバーフローする入力がある。highも検証し、そのチャンネルの積分器と3出力を0へ戻す修正後の版を、定数出力選択版F3と改めて比較した。
+
+10ブロック（seed=61056）では14/19ケースが有意短縮、5ケースは差未検出、有意悪化は0だった。代表値はsaw-bass −4.59%、square-lead −4.33%、saw-chords −3.53%、slow-pad −6.75%、soft-bass −4.33%、auto-cutoff −3.12%。初期F8の値ではなく、この安全版の値を採否に使う。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-performance.png|alt=F8 safe performance]]
+
+標準57条件では最大絶対差がfloat64で1.40×10⁻¹⁰、float32で5.96×10⁻⁸。ストレス12条件ではfloat64最大2.78×10⁻⁶だった。巨大振幅の共振試験ではfloat64最大0.000139、float32最大0.0078125であり、float32の絶対差目標を超える条件は前節の通り残る。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-audio/absolute-error-f32.png|alt=F8 safe float32 error]]
+
+測定の全統計量は [filter-rational-safe-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-paired.json)、標準音声の全値は [filter-rational-safe-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-audio/audio.json)。原始係数式だけを変えた案についても、数式変形の効果とtan近似の効果を分けて測定する。
+
+## E3：構成変更後のカットオフ倍率漸化式
+
+Envelope設定の毎サンプル比較を除いた統合候補 `21db175` を基点に、E3を移植した。線形AHDSRの区間内ではカットオフのcent値が等差数列になるため、周波数倍率は等比数列となる。区間内は前回倍率に一定倍率を掛け、段境界・パラメーター変更・Note Onでは直接exp2計算へ戻す。追加状態は1 Voiceあたり16バイト。
+
+標準57条件の最大差はfloat64 3.25×10⁻¹⁰、float32 5.96×10⁻⁸。32 Voice・急速変更を含む12条件ではfloat64 1.07×10⁻⁷、float32 0.000122。A/H/D/Rをそれぞれ10秒にした44秒の長期試験（Soft/Hard、Gain +48 dB、Q=10、クランプ境界横断を含む）でも、float64 2.89×10⁻⁵、float32 2.86×10⁻⁵で目標内だった。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-root-long/absolute-error.png|alt=E3 long envelope error]]
+
+巨大共振条件ではAmount=720 cent、Cutoff=−720 centとして相殺し、基準の0 centと同じ共振周波数を作った。固定状態の再計算は元のexp2と同じなので、12条件でfloat64/float32ともサンプルは完全一致した。性能比較は統合候補への追加効果として別測定する。
+
+## E5：カットオフの指数倍率を直接近似する候補
+
+毎サンプル変化するカットオフAHDSRでは `2^(cent/1200)` のexp2呼び出しと、1200による除算が残る。単に逆数乗算にする案、10次多項式へ置き換える案、共有テーブルへ置き換える案を分けて比較する。各比較の基点は `21db175`。
+
+- 逆数乗算：`cent × (1/1200)`へ変え、標準exp2を維持する。追加データはない。
+- 10次多項式：整数octaveを分離し、端数区間−1〜1で `(2^x−1)/x` をChebyshev補間した9次多項式から `1+xP(x)` を求める。整数octaveは指数部ビットから厳密な2の冪を作る。10係数80バイト、追加状態なし。
+- Hermite表：−4〜+4 octaveを1/128 octave刻みで保持する1025要素、8200バイトの共有表をコンパイル時に生成する。区間内は共通の3次Hermite係数を使い、整数octave位置は厳密値へ戻す。追加状態なし。
+
+Rustで1,000,001点を走査した相対誤差の最大値は、逆数乗算4.44×10⁻¹⁶、10次多項式1.65×10⁻¹²、Hermite表2.25×10⁻¹²。全整数octave位置で近似値は厳密な2の冪になる。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-ratio-error.png|alt=E5 ratio precision]]
+
+急速パラメーター変化を含む12条件では、10次多項式がfloat64最大1.08×10⁻⁷・float32 0.000122、Hermite表が4.15×10⁻⁷・0.000244で目標内だった。一方、前節と同じ32 Voiceの巨大共振条件では、多項式のfloat64最大1.45×10⁻⁵、表は3.76×10⁻⁵だが、float32はいずれも最大0.0078125となった。float32出力の0.001以上の差は12条件合計で多項式2326サンプル、表6158サンプルだった。出力振幅によってはごく小さい近似誤差でもfloat32丸めの1 ULPが絶対差目標を超えるため、通常設定の精度と分けて扱う。
+
+係数生成・Rust走査・描画を再現する `exp2_precision.py`、全域の誤差集約 [exp2-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-precision.json)、描画用の10,001点 [exp2-precision.csv.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-precision.csv.gz)、多項式次数7〜10の比較 [exp2-polynomial-fit.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-polynomial-fit.json) を保存した。性能測定により、exp2呼び出しを除く効果と近似の算術・テーブル参照の費用を比較する。

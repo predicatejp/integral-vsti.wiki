@@ -1,0 +1,75 @@
+diff --git a/src/parameters.rs b/src/parameters.rs
+index f5ee72d..5b72e11 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -480,6 +480,8 @@ pub struct ParameterPoints<'a> {
+     next: Option<(i32, f64)>,
+     /// 補間の始点。前ブロックの最終値をoffset=-1として扱う。
+     previous: (i32, f64),
++    /// 次の変更点までの1サンプル当たりの傾き。変更点の読込み時だけ計算する。
++    slope: f64,
+     /// holds_between_pointsの指定値は変更点まで保持し、それ以外は正規化空間で線形補間する。
+     parameter: usize,
+     /// キュー作成時に確定する補間モード。サンプルごとのParamID分類を省く。
+@@ -507,6 +509,7 @@ impl<'a> ParameterPoints<'a> {
+             samples: data.num_samples,
+             next: None,
+             previous: (-1, previous_value),
++            slope: 0.0,
+             parameter,
+             interpolates: !holds_between_points(parameter),
+             automated: false,
+@@ -546,6 +549,7 @@ impl<'a> ParameterPoints<'a> {
+     /// プログラム切替点を次の補間の始点とする。同位置の明示的な変更点を優先する。
+     pub fn reset_value(&mut self, offset: i32, value: f64) {
+         self.previous = (offset, value);
++        self.update_slope();
+     }
+ 
+     pub fn value_at(&mut self, offset: i32) -> f64 {
+@@ -556,15 +560,22 @@ impl<'a> ParameterPoints<'a> {
+             self.previous = (at, value);
+             self.advance();
+         }
+-        if self.interpolates
+-            && let Some((at, value)) = self.next
+-        {
+-            let fraction = f64::from(offset - self.previous.0) / f64::from(at - self.previous.0);
+-            return self.previous.1 + (value - self.previous.1) * fraction;
++        if self.interpolates && self.next.is_some() {
++            return self.previous.1 + self.slope * f64::from(offset - self.previous.0);
+         }
+         self.previous.1
+     }
+ 
++    fn update_slope(&mut self) {
++        self.slope = self.next.map_or(0.0, |(at, value)| {
++            if at > self.previous.0 {
++                (value - self.previous.1) / f64::from(at - self.previous.0)
++            } else {
++                0.0
++            }
++        });
++    }
++
+     pub fn advance(&mut self) {
+         self.next = None;
+         let Some(table) = self.table else {
+@@ -587,6 +598,7 @@ impl<'a> ParameterPoints<'a> {
+             if (0.0..=1.0).contains(&value) {
+                 self.previous_offset = offset;
+                 self.next = Some((offset, canonical(self.parameter, value)));
++                self.update_slope();
+                 break;
+             }
+         }
+@@ -687,8 +699,8 @@ mod tests {
+         data.num_samples = 8;
+         // SAFETY: dataにはホストポインターがなく、このスコープ中有効。
+         let mut points = unsafe { ParameterPoints::new(&data, 32, 0.2) };
+-        points.previous = (0, 0.2);
+         points.next = Some((4, 1.0));
++        points.reset_value(0, 0.2);
+         for (at, expected) in [(0, 0.2), (1, 0.4), (2, 0.6), (3, 0.8)] {
+             assert!((points.value_at(at) - expected).abs() < 1e-15);
+         }
