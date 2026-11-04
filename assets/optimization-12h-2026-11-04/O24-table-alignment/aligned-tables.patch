@@ -1,0 +1,41 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index e7d46d3..f1d01a9 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -15,6 +15,10 @@ mod tables;
+ #[path = "oscillator/wavetable.rs"]
+ mod wavetable;
+ 
++/// 共有波形データをキャッシュライン境界へ揃える。
++#[repr(align(64))]
++struct AlignedTable<const N: usize>([u8; N]);
++
+ /// 等間隔テーブルの隣接点を線形補間する。
+ /// SAFETY: positionは有限の0〜1024。tableは2〜1025要素で、positionは最終位置以下。
+ unsafe fn interpolate(position: f64, table: &[f64]) -> f64 {
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index aa85a91..5b0b814 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -17,7 +17,7 @@ struct Table {
+ }
+ #[path = "adaa_data.rs"]
+ mod tables;
+-static SECOND: &[u8] = include_bytes!("f2.bin");
++static SECOND: &[u8] = &super::AlignedTable(*include_bytes!("f2.bin")).0;
+ #[derive(Clone, Copy)]
+ pub(super) struct Bank {
+     /// Richer band selected from the unmodulated frequency.
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 5c3590d..2f212c8 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -8,7 +8,7 @@ use super::Waveform;
+ #[path = "wavetable_data.rs"]
+ mod data;
+ 
+-static COEFFICIENTS: &[u8] = include_bytes!("wavetable.bin");
++static COEFFICIENTS: &[u8] = &super::AlignedTable(*include_bytes!("wavetable.bin")).0;
+ 
+ struct Table {
+     /// 各区間4個のlittle-endian f32係数を格納した位置（バイト）。

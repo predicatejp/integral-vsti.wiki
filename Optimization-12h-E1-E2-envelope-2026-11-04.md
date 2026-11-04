@@ -235,7 +235,7 @@ Svf自身が左右の積分器を持ち、low/band/highを各2チャンネルで
 
 Filterの状態量は288→176バイト（38.9%減）、処理本体は327→283行（44行減）。同一Filterプローブの全命令は476→442、movhpdは12→0となり、算術命令数は変わらない。384条件のFilter単体で比較元とビット一致し、102単体テスト・clippy・fmt・コンポーネントbenchmarkの型検証に成功した。左右片側だけのNaN/Inf、片側だけの演算overflow、段数切替を検証した。
 
-E2＋F3 const版からの直接10ブロックでは有意短縮はなく、triangle-pluckが0.84%、idle-padが18.06%有意悪化した。他17ケースは差未検出だった。未使用Voiceを処理から外す別候補を統合した状態では無音処理の比率が変わるため、その状態での追加効果も測る。候補コミットはa2ee2d1であり、状態量と実装の簡略化に対する実行時間の評価を継続する。
+E2＋F3 const版からの直接10ブロックでは有意短縮はなく、triangle-pluckが0.84%、idle-padが18.06%有意悪化した。他17ケースは差未検出だった。統合候補21db175へ加えた23ケース・20ブロックでも、triangle-pluck +2.98%、three-osc-keys +1.82%、extra-auto-detune +0.76%が有意悪化した。sine-mono −1.55%、saw-chords −1.52%などの改善もあるが、状態量の削減だけでは採用せず、この候補a2ee2d1は見送る。統合比較の詳細は全体報告のR19に記録する。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-component-memory.png|alt=Stereo component memory]]
 
@@ -322,7 +322,11 @@ tanの近似を加えず、同じ `g=tan(πf/fs)` から `a1=1/(1+g(g+k))`、`a2
 
 標準57条件ではfloat64最大2.35×10⁻¹⁰、float32 5.96×10⁻⁸。ストレス12条件ではfloat64最大1.38×10⁻⁷。巨大共振でfloat64の差は5.56×10⁻⁹に収まったが、float32では1ステレオフレームの0.0078125差が残った。102テスト・fmt・clippyに成功した。係数式だけの独立コミットは `d7539da`。
 
-統合候補 `21db175` へ適用した `44abdc7` も用意した。統合候補との差は標準57条件でfloat64 8.98×10⁻¹¹、float32 5.96×10⁻⁸、ストレス12条件でfloat64 1.02×10⁻⁷、float32 1.91×10⁻⁶。追加効果を23ケース・20ブロックで評価する。
+統合候補 `21db175` へ適用した `44abdc7` も用意した。統合候補との差は標準57条件でfloat64 8.98×10⁻¹¹、float32 5.96×10⁻⁸、ストレス12条件でfloat64 1.02×10⁻⁷、float32 1.91×10⁻⁶。23ケース・20ブロック（seed=61063）では18ケースが有意短縮、4ケースは差未検出、phase-mod-bellは0.553%有意悪化した（Holm p=0.00274）。saw-bass −5.03%、square-lead −5.29%、saw-chords −3.96%、slow-pad −4.07%、auto-cutoff −4.11%、auto-resonance −4.55%。有意な悪化を残すため、この時点では統合しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-root-performance.png|alt=F8 added to combined candidate]]
+
+生データは [filter-bounded-root-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-root-paired.json)。
 
 ## F6：設定検証を係数準備へ統合した案（棄却）
 
@@ -359,3 +363,55 @@ E4と同じ考え方で、Filterの設定更新をサンプル処理から分離
 `21db175` との標準57条件・ストレス12条件、およびFilter単体384条件はすべてfloat64の出力が完全一致した。全音源のfloat32も一致した。107テスト・fmt・clippy、DSP単体ベンチのコンパイルに成功した。productionの増分はfilter.rsが21行、voice.rsが10行。Filterが生成用係数のコピーを保持するため、40バイト/Voice増える。独立コミットは `c150094`。
 
 生データは [filter-config-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-error.csv)、[filter-config-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-audio/audio.json)、[filter-config-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-stress/audio.json)、[filter-config-sizes.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-sizes.json)。サンプル処理から設定の再比較を取り除く効果を、追加性能測定の対象とする。
+
+## E5：指数倍率の代替計算の性能結果
+
+各候補を21db175に単独で加え、19ケース・10ブロックで比較した。逆数乗算（seed=61059）はphase-mod-bell −0.67%が有意短縮した一方、saw-bass +0.43%、auto-drive +0.45%が有意悪化した。多項式（seed=61060）は有意短縮0、sine-mono +3.02%、triangle-pluck +0.97%、square-lead +0.39%、auto-phase-mod +1.64%が有意悪化した。Hermite表の初版（seed=61061）はsoft-bass −0.66%が有意短縮した一方、sine-mono +3.23%、hard-lead +0.64%、auto-pan +0.40%、auto-phase-mod +2.04%が有意悪化した。いずれも採用しない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-scale-performance.png|alt=E5 reciprocal scale]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-poly-performance.png|alt=E5 polynomial]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-table-performance.png|alt=E5 initial table]]
+
+Hermite表の性能測定は、インデックス位置を `(cent+4800)×(128/1200)` とした初版である。整数octaveの厳密値を保つため、その後 `cent×(128/1200)+512` に修正した。精度図は修正後、速度図は修正前であり、同じソースの結果として扱わない。表の修正版の追加測定は行わず、初版の不利を記録した。再現archiveには両方のソース差分を保存する。
+
+生データは `cutoff-{scale,poly,table}-paired.json`。精度が十分でも算術や参照を置き換えれば必ず高速になるとは限らず、コード配置を含む全体の実行時間で判定する。
+
+## E6：初版の性能と最終版の差分
+
+21db175に加えた初版の19ケース・10ブロック（seed=61062）では17ケースが有意短縮、2ケースは差未検出、有意悪化0だった。triangle-pluck −3.98%、three-osc-keys −3.10%、saw-chords −2.49%、auto-cutoff −3.10%、auto-phase-mod −3.78%。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-performance.png|alt=E6 initial performance]]
+
+この測定後、重複Note Offを受け取った場合も元式へ戻していた処理を修正し、実際にreleaseが開始する場合だけ再評価するようにした。これがbf990ccの最終差分で、800万サンプルのビット一致試験と標準・ストレスの音声比較は最終版を対象としている。上の速度値は初版の値であり、最終版の統合比較は別結果として扱う。測定初版のソースSHAは `da26419cfc09111eeb698fd397c62272d86d706d20b29b8d6fa64e79dc09ab33`。archiveには初版の27ecc45からの全差分と、最終版の21db175からの独立差分を保存する。
+
+## E8：長いAttackの累積誤差と絶対時刻による評価
+
+漸化式E2を含む統合候補21db175を、元実装27ecc45と比較した。32 Voiceを同位相にし、3つのSineを各+12 dB、Master +12 dB、LP2・Q=10・Cutoff=0 cent、Amp Attack=10000 ms、H/D/R=0・S=1で12秒生成した。音高16/36/69/96/127（127のみ+800 cent）、44.1/48/96 kHzの15条件を使う。最大振幅は約107586で、音声の正規化やクリッピングを追加しない。
+
+float64最大差は1.37635×10⁻⁶、ピークに対する相対差は1.28×10⁻¹¹だった。一方float32では13/15条件で0.001以上の差があり、最大0.0078125。全22,572,000 channel-samples中532サンプル（0.00236%）が閾値を超えた。通常音量では小さい差でも、巨大振幅の丸め1 ULPが絶対差目標を超えるため、この条件で目標達成とは扱わない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/combined5-coherent-attack/absolute-error.png|alt=Combined envelope float64 error]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/combined5-coherent-attack/absolute-error-f32.png|alt=Combined envelope float32 error]]
+
+E4の設定時準備を維持してE2の加算漸化式だけを元の絶対時刻評価へ戻すと、15条件すべてでfloat64/float32が完全一致した。累積加算の誤差が共振によって増幅されることを、この対照試験で切り分けた。
+
+速度低下を抑えるE8では、現在がAttack/Decay/Releaseのどの段かを保持し、元式と同じ演算順でその段だけを絶対時刻から求める。Hold/Sustainは値を保持する。DecayのピークとRelease開始値は段変更時に用意し、サンプルごとの積み上げは行わない。値の丸めを周期的に補正する処理は使わない。
+
+### 非整数レートの段境界修正
+
+境界検証は6レート（1000、44100、44100.5、48000、48000.1、96000 Hz）、8個のサンプル境界、境界の直前/一致/直後の時間値、0ms段階など4形状の576条件とした。ms→sampleのceilとsample→msの浮動小数点変換が境界の反対側へ丸められると、Decay=0の切替が1サンプル遅れた。21db175では最大差0.483を検出した。
+
+段境界の直前1サンプルから元式で再評価する最小修正ce2e20fをE2から独立させた。修正後E2の最大差は1.95×10⁻¹⁴、E8の段別絶対時刻版は576条件すべてビット一致となった。代表する非整数レート・0ms Decayの回帰テストを追加した。E8旧版の性能測定はロック待機中に中止し、境界修正後の762a59fだけを正式測定する。
+
+生データは [combined5-coherent-attack/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/combined5-coherent-attack/audio.json)、[envelope-absolute-coherent-attack/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-absolute-coherent-attack/audio.json)、`envelope-boundary-{original,fixed,segment}.csv`。再現入力は `coherent-attack-main.rs` と `envelope-absolute-compare.rs.in`。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-boundary.png|alt=Fractional-rate stage boundary]]
+
+E8最終候補762a59fの標準57条件ではfloat64最大5.55×10⁻¹⁷、float32差0、ストレス12条件ではfloat64最大2.13×10⁻¹⁴、float32最大1.42×10⁻¹⁴。10秒Attackの巨大共振15条件は両精度で完全一致した。107単体テスト・fmt・clippyに成功した。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-coherent-attack/absolute-error-f32.png|alt=E8 long attack float32 error]]
+
+さらに、完全な元式を使う対照版と、5レート×4シナリオ×50万サンプル＝1000万サンプルを比較した。同時刻の複数ノートイベント・不正入力からの復帰・パラメーター変更・0ms段階・極小Decayを含み、値の全ビットとactive状態が完全一致した。[envelope-segment-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-precision.json) に全条件を記録する。速度は境界修正を両側へ適用した368a2a4→762a59fで測定する。

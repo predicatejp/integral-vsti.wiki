@@ -154,3 +154,38 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 逆アセンブルでは、元のVoice生成関数へ展開されていた波形生成とFilterが、共通化後には別関数呼出しになっていた。元の単発生成関数は11,200バイト、共通化後の単発経路は5,760バイトであり、コード生成の差がある。2関数のinline属性を明示し、参照zipと合わせて再比較する。
 
 [20ブロック全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined.json)・[測定版の差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined.patch)
+
+
+## 波形生成とフィルタのinline指定、stack配列の参照走査
+
+定常区間の512バイト配列を`zip`へ値渡ししていた2箇所を参照渡しへ変え、実バイナリの`memcpy`を2個から0個へ減らした。さらに`Oscillator::generate_waveform_sample`と外側の`Filter::process_sample`を`inline(always)`とし、既存1サンプル経路に新たに現れた呼出しを除いた。C5 (`21db175`) と20ブロックで比較した。
+
+| ケース | 変更前 ns/frame | 変更後 ns/frame | 差 ns/frame | 変化率 | t (df) | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| sine-mono | 23.197 ± 0.317 | 15.007 ± 0.771 | -8.190 ± 0.869 | -35.31% | -42.139 (19) | 3.433e-19 |
+| saw-bass | 45.175 ± 0.500 | 32.915 ± 0.471 | -12.260 ± 0.459 | -27.14% | -119.490 (19) | 1.278e-27 |
+| triangle-pluck | 78.507 ± 0.766 | 60.562 ± 0.563 | -17.946 ± 0.626 | -22.86% | -128.204 (19) | 3.585e-28 |
+| square-lead | 46.580 ± 2.396 | 34.013 ± 0.504 | -12.567 ± 2.524 | -26.98% | -22.271 (19) | 4.47e-14 |
+| saw-chords | 266.028 ± 2.521 | 202.825 ± 1.856 | -63.203 ± 1.260 | -23.76% | -224.267 (19) | 9.869e-33 |
+| slow-pad | 362.831 ± 3.460 | 291.079 ± 4.655 | -71.753 ± 5.214 | -19.78% | -61.540 (19) | 2.955e-22 |
+| three-osc-keys | 246.005 ± 2.614 | 199.157 ± 2.302 | -46.848 ± 2.637 | -19.04% | -79.439 (19) | 2.55e-24 |
+| phase-mod-bell | 150.297 ± 1.339 | 131.545 ± 1.258 | -18.752 ± 0.942 | -12.48% | -89.011 (19) | 3.179e-25 |
+| soft-bass | 71.330 ± 0.746 | 42.543 ± 0.455 | -28.788 ± 0.399 | -40.36% | -322.652 (19) | 1.04e-35 |
+| hard-lead | 58.456 ± 0.532 | 39.808 ± 0.330 | -18.648 ± 0.391 | -31.90% | -213.259 (19) | 2.424e-32 |
+| idle-pad | 2.649 ± 1.817 | 0.974 ± 0.011 | -1.675 ± 1.816 | -63.24% | -4.127 (19) | 0.001721 |
+| auto-cutoff | 280.930 ± 3.266 | 286.273 ± 3.422 | 5.343 ± 3.545 | +1.90% | 6.739 (19) | 7.747e-06 |
+| auto-resonance | 303.908 ± 2.849 | 300.755 ± 2.905 | -3.152 ± 1.901 | -1.04% | -7.417 (19) | 3.037e-06 |
+| auto-drive | 522.278 ± 4.314 | 525.881 ± 6.287 | 3.603 ± 4.239 | +0.69% | 3.801 (19) | 0.002416 |
+| auto-mix | 522.424 ± 4.161 | 524.520 ± 4.344 | 2.096 ± 2.785 | +0.40% | 3.365 (19) | 0.003251 |
+| auto-pan | 308.016 ± 4.035 | 313.159 ± 2.870 | 5.143 ± 3.287 | +1.67% | 6.998 (19) | 5.761e-06 |
+| auto-volume | 294.908 ± 2.714 | 301.162 ± 2.693 | 6.254 ± 2.018 | +2.12% | 13.857 (19) | 1.76e-10 |
+| auto-width | 301.991 ± 2.967 | 308.201 ± 4.205 | 6.210 ± 1.927 | +2.06% | 14.408 (19) | 1.004e-10 |
+| auto-phase-mod | 176.493 ± 1.594 | 183.358 ± 4.033 | 6.866 ± 3.789 | +3.89% | 8.103 (19) | 9.704e-07 |
+
+[[assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.png|alt=参照走査とinline指定の結果]]
+
+固定音色は12.48〜40.36%短縮したが、Modオートメーションは3.89%、Cutoff/Pan/Volume/Widthは1.67〜2.12%、Drive/Mixは0.40〜0.69%遅くなった。107テストとClippyは成功し、可変長・Random・Noise・再発音・Clipper切替を含む9条件の出力は両精度とも完全一致した。
+
+追加の命令解析では、C5のSynthesizer 1サンプル本体は435行でVoiceを呼び出すのに対し、この版はVoice本体が展開され3183行になっていた。大きいVoice本体の展開範囲を固定する必要がある。
+
+[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.patch) / [音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all-stress/audio.json)

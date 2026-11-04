@@ -142,3 +142,23 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [O23: 位相3点のソートをSSE2 min/maxへ置き換える](Optimization-12h-O23-simd-phase-sort-2026-11-04)
 
 - [R25-envelope-conversions: AHDSR換算を変更項目に限定する](Optimization-12h-R25-envelope-conversions-2026-11-04)
+
+- [R27-primitive-pointers-root: ADAA静的参照を統合候補へ適用した比較](Optimization-12h-R27-primitive-pointers-root-2026-11-04)
+
+- [W1: Windows MSVC版の実VST3呼び出し](Optimization-12h-W1-windows-vst-2026-11-04)
+
+- [O24: 波形・原始関数テーブルの64バイト整列](Optimization-12h-O24-table-alignment-2026-11-04)
+
+- [Distortion: 線形表と通分の組合せ](Optimization-12h-D8-soft-combined-2026-11-04)
+
+- [Distortion: 小振幅ADAA2を直接多項式で計算する](Optimization-12h-D9-soft-moments-2026-11-04)
+
+- [R29-envelope-reuse: 既存Envelope設定を再利用して指数換算を限定する](Optimization-12h-R29-envelope-reuse-2026-11-04)
+
+- [R30-envelope-events: ノート境界をEnvelopeへ通知する](Optimization-12h-R30-envelope-events-2026-11-04)
+
+- [R31-mono-volume: 単一発振器の音量処理を明示する](Optimization-12h-R31-mono-volume-2026-11-04)
+
+- [R32-active-oscillators: 音量Envelope停止後の発振器呼出しを省く](Optimization-12h-R32-active-oscillators-2026-11-04)
+
+- [R28: 実測プロファイルによる最適化](Optimization-12h-R28-pgo-2026-11-04)

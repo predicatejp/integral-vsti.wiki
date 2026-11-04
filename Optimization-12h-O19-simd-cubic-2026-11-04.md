@@ -85,3 +85,41 @@ MIDI0/12/24、3発振器を同じTriangle/Square/Saw、Osc1のMod=200%、Osc2 Tu
 係数のf32→f64変換だけをSSE2で2個ずつ行い、補間式は元の`c0 + t*(c1 + t*(c2 + t*c3))`へ戻した。31個のOscillatorテストが成功し、再結合版で差が増幅した72条件はf64/float32とも全サンプル完全一致した。
 
 [演算順を保つ差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact.patch)・[72条件の音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-steep/audio.json)
+
+
+Horner順を保持した版は、全帯域の始端・中間・終端を読むMiriテストにも成功した。x86_64-pc-windows-msvc向けのベンチマークobjectをコンパイルし、SSE2の`cvtps2pd`を確認した。実Linuxベンチの帯域波形生成では`cvtss2sd` 16個が`cvtps2pd` 8個へ減り、`mulsd`と`addsd`は各20個のままである。乗算・加算の順序を保ち、型変換だけを2要素ずつ処理している。
+
+[Linux命令情報](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-instructions.json) / [Windows objectの命令情報](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-windows-instructions.json)
+
+
+## Horner順保持版の統合候補上での性能
+
+`b82bbb1`から型変換だけを変更し、20ブロック・19ケースで比較した。全ケースの音声fingerprintは一致した。測定条件・検定方法は前節と同じ。
+
+| ケース | 変更前 ns/frame | 変更後 ns/frame | 差 ns/frame | 変化率 | t (df) | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| sine-mono | 22.168 ± 0.105 | 22.215 ± 0.222 | 0.046 ± 0.228 | +0.21% | 0.906 (19) | 1 |
+| saw-bass | 44.053 ± 0.193 | 44.709 ± 0.255 | 0.657 ± 0.236 | +1.49% | 12.454 (19) | 2.484e-09 |
+| triangle-pluck | 76.961 ± 0.360 | 77.625 ± 0.425 | 0.664 ± 0.496 | +0.86% | 5.986 (19) | 0.0001388 |
+| square-lead | 45.140 ± 0.262 | 45.614 ± 0.108 | 0.474 ± 0.262 | +1.05% | 8.085 (19) | 2.292e-06 |
+| saw-chords | 254.761 ± 0.851 | 254.310 ± 1.550 | -0.450 ± 1.714 | -0.18% | -1.175 (19) | 1 |
+| slow-pad | 352.840 ± 0.611 | 347.651 ± 0.582 | -5.189 ± 0.743 | -1.47% | -31.242 (19) | 1.615e-16 |
+| three-osc-keys | 240.293 ± 1.568 | 239.959 ± 1.331 | -0.335 ± 2.275 | -0.14% | -0.658 (19) | 1 |
+| phase-mod-bell | 149.788 ± 0.406 | 149.958 ± 0.468 | 0.170 ± 0.457 | +0.11% | 1.669 (19) | 0.7809 |
+| soft-bass | 69.994 ± 0.226 | 70.646 ± 0.243 | 0.652 ± 0.271 | +0.93% | 10.769 (19) | 2.677e-08 |
+| hard-lead | 57.496 ± 0.182 | 57.740 ± 0.575 | 0.245 ± 0.595 | +0.43% | 1.837 (19) | 0.7145 |
+| idle-pad | 2.480 ± 0.112 | 2.566 ± 0.166 | 0.085 ± 0.206 | +3.44% | 1.854 (19) | 0.7145 |
+| auto-cutoff | 269.472 ± 1.785 | 268.008 ± 1.060 | -1.464 ± 1.755 | -0.54% | -3.731 (19) | 0.01557 |
+| auto-resonance | 292.623 ± 1.172 | 291.378 ± 0.499 | -1.245 ± 1.258 | -0.43% | -4.425 (19) | 0.003489 |
+| auto-drive | 512.654 ± 2.327 | 509.520 ± 1.466 | -3.134 ± 2.912 | -0.61% | -4.813 (19) | 0.001691 |
+| auto-mix | 511.665 ± 0.742 | 509.961 ± 3.455 | -1.704 ± 3.465 | -0.33% | -2.200 (19) | 0.4041 |
+| auto-pan | 296.514 ± 1.056 | 295.102 ± 1.084 | -1.412 ± 1.414 | -0.48% | -4.465 (19) | 0.003448 |
+| auto-volume | 288.042 ± 18.062 | 282.490 ± 0.622 | -5.551 ± 18.160 | -1.93% | -1.367 (19) | 1 |
+| auto-width | 289.626 ± 0.618 | 289.312 ± 2.015 | -0.314 ± 2.122 | -0.11% | -0.662 (19) | 1 |
+| auto-phase-mod | 173.872 ± 0.586 | 173.895 ± 0.843 | 0.024 ± 0.879 | +0.01% | 0.120 (19) | 1 |
+
+[[assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-combined.png|alt=Horner順を保持したSSE2変換]]
+
+Padは1.47%、Cutoff/Resonance/Drive/Panの連続変更は0.43〜0.61%短縮した。一方、Saw/Triangle/Square/Softは0.86〜1.49%遅くなったため、この版も採用しない。命令数だけではなく、c3を取り出すshuffleがHorner評価の依存列へ加わる点が速度へ影響する可能性がある。
+
+[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-combined.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact.patch)

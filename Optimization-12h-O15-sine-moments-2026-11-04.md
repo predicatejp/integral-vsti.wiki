@@ -94,3 +94,54 @@ Sine専用入口へ分離した同じ演算式について、MIDI0/12/24・補�
 [[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coincident-unison/absolute-error.png|alt=同一周波数へ丸まる正Detuneの比較]]
 
 [Unison48条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-unison-steep/audio.json)・[同一周波数になる8条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coincident-unison/audio.json)
+
+
+## Sineのconst分離による非Sine経路への影響削減
+
+Sine用の生成入口で固定テーブルを選び、局所近似の条件を非Sineのループから除いた。近似式と数値結果は前節と同じで、両版の12ストレス条件はf64/f32とも完全一致した。
+
+Intel Core i9-14900K、CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=16、48 kHz、256 samples、4秒分生成。10ブロック内で変更前後を無作為順に実行し、各実行10 ms以上burn-in、ブロック間5秒。対応のある両側t検定、全ケースのHolm補正、有意水準0.05。±は標準偏差。外れ値を除去しない。比較元は`696e505`。
+
+| ケース | 変更前 ns/frame | 変更後 ns/frame | 差 ns/frame | 変化率 | t (df) | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| sine-mono | 36.909 ± 0.065 | 37.035 ± 0.268 | 0.126 ± 0.268 | +0.34% | 1.481 (9) | 1 |
+| saw-bass | 61.671 ± 0.252 | 61.756 ± 0.393 | 0.085 ± 0.288 | +0.14% | 0.937 (9) | 1 |
+| triangle-pluck | 113.519 ± 0.648 | 113.250 ± 0.374 | -0.269 ± 0.704 | -0.24% | -1.206 (9) | 1 |
+| square-lead | 61.086 ± 0.325 | 61.098 ± 0.465 | 0.012 ± 0.170 | +0.02% | 0.222 (9) | 1 |
+| saw-chords | 363.722 ± 4.525 | 363.991 ± 1.157 | 0.269 ± 4.134 | +0.07% | 0.206 (9) | 1 |
+| slow-pad | 464.976 ± 1.910 | 464.360 ± 0.681 | -0.616 ± 1.501 | -0.13% | -1.299 (9) | 1 |
+| three-osc-keys | 304.720 ± 2.211 | 304.794 ± 2.101 | 0.074 ± 3.335 | +0.02% | 0.070 (9) | 1 |
+| phase-mod-bell | 175.163 ± 1.580 | 154.897 ± 0.421 | -20.266 ± 1.668 | -11.57% | -38.417 (9) | 5.995e-10 |
+| soft-bass | 86.407 ± 0.091 | 86.637 ± 0.496 | 0.230 ± 0.468 | +0.27% | 1.551 (9) | 1 |
+| hard-lead | 71.981 ± 0.074 | 71.956 ± 0.121 | -0.026 ± 0.160 | -0.04% | -0.503 (9) | 1 |
+| idle-pad | 138.499 ± 1.380 | 138.905 ± 1.303 | 0.406 ± 1.832 | +0.29% | 0.700 (9) | 1 |
+| phase-mod-triangle | 189.984 ± 1.830 | 189.191 ± 0.558 | -0.793 ± 2.034 | -0.42% | -1.232 (9) | 1 |
+| phase-mod-square | 189.660 ± 1.091 | 189.350 ± 1.138 | -0.311 ± 1.542 | -0.16% | -0.637 (9) | 1 |
+| phase-mod-saw | 188.621 ± 1.024 | 188.162 ± 1.355 | -0.458 ± 1.591 | -0.24% | -0.911 (9) | 1 |
+| auto-cutoff | 376.850 ± 0.845 | 379.070 ± 2.537 | 2.220 ± 3.094 | +0.59% | 2.269 (9) | 0.9896 |
+| auto-resonance | 418.147 ± 2.364 | 420.824 ± 5.278 | 2.677 ± 5.463 | +0.64% | 1.550 (9) | 1 |
+| auto-drive | 605.694 ± 1.574 | 604.441 ± 0.900 | -1.253 ± 2.123 | -0.21% | -1.866 (9) | 1 |
+| auto-mix | 606.418 ± 1.090 | 605.682 ± 2.423 | -0.736 ± 2.630 | -0.12% | -0.885 (9) | 1 |
+| auto-pan | 408.023 ± 1.080 | 410.415 ± 5.010 | 2.393 ± 4.732 | +0.59% | 1.599 (9) | 1 |
+| auto-volume | 389.553 ± 1.483 | 390.717 ± 1.740 | 1.164 ± 2.493 | +0.30% | 1.476 (9) | 1 |
+| auto-width | 402.492 ± 1.725 | 403.102 ± 1.720 | 0.610 ± 1.006 | +0.15% | 1.917 (9) | 1 |
+| auto-phase-mod | 206.560 ± 1.375 | 187.820 ± 1.940 | -18.740 ± 1.662 | -9.07% | -35.646 (9) | 1.118e-09 |
+
+[[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected.png|alt=Sine経路の分離]]
+
+PMベルは11.57%、Modオートメーションは9.07%短縮し、他20ケースは有意差を検出しなかった。全段への近似は前述の最大絶対誤差超過があるため、この速度結果だけで採用しない。
+
+[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected.patch) / [分離前後の音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected-stress/audio.json)
+
+
+## 最終キャリアOsc1だけを近似する案の精度
+
+変調源のOsc2/3を従来の原始関数差商へ戻し、Osc1のSineだけへ局所モーメント式を適用した。既存const経路へMOMENTSの選択を伝播し、定常入力やStateのメンバーは増やさない。単体Oscillatorの公開入口は近似ありとし、Voiceの内部で変調源用の入口を選ぶ。
+
+標準57条件の最大誤差はf64 6.66×10⁻⁸、f32 7.45×10⁻⁸。12ストレス条件はf64 6.89×10⁻⁶、f32 3.05×10⁻⁵。全段近似で0.001を超過した非Sineキャリア・極小Detune・7ユニゾンの8条件は、両形式とも完全一致になった。
+
+高共振Sine96条件ではf64最大3.98×10⁻⁶に収まるが、f32は26条件・2604サンプルで0.001を超える。出力ピーク約105462の条件で1 ULPが0.0078125になり、f64の微小差が隣のfloat32値へ丸められる。従って、キャリア限定でも全ての許容設定・両形式に対する目標達成とは扱わない。
+
+[[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coherent/absolute-error-f32.png|alt=キャリア限定の高共振f32誤差]]
+
+[標準57条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-standard/audio.json) / [12ストレス条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-stress/audio.json) / [非Sine反例8条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coincident/audio.json) / [高共振96条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coherent/audio.json) / [候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.patch)
