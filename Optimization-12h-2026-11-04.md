@@ -17,15 +17,16 @@
 
 CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/8/10等へ分離する。CPU governorはpowersaveのまま測定する。統合候補の正式な再測定では他の重い処理を止め、事前に固定したブロック数を完走する。
 
-## 現在の検証状況（11月4日13:29 JST）
+## 最終版の確認状況（11月4日14:50 JST）
 
-- 統合候補C12は固定基準との23ケース・20ブロック比較で、固定音色を39.17〜61.82%、連続操作を20.58〜37.69%短縮した。実VST3のLinux SAMPLE64経路でも、固定音色39.41〜62.07%、連続操作23.25〜39.51%短縮した。
-- 発振器ごとの準備済みビットを追加した0faf609は、C12以降の候補に対して連続操作を2.29〜9.23%さらに短縮した（20ブロック）。独立した約302万sampleの強制再計算との比較でも出力のbit差は0だった。
-- 高共振・最大音量で加算更新AHDSRの誤差を検出したため、現在段を絶対時刻から求めるE8へ置換した。最新候補の15高音量条件も元の実装と完全一致した。
-- 系列生成、設定更新、VST3変更キュー、左右SVF、Hard積分式、左右同値のADAA共有を中心に採用した。PGOやコード生成単位の変更は特定条件を悪化させたため採用していない。
-- 30分相当の連続演奏では、系列生成と元の単発生成の最大絶対差はf64で7.11e−15、f32換算で1.42e−14だった。DSP保持状態は19.17%縮小した。
-- 変わらないEnvelope実単位の再利用は、20ブロックでDetuneを2.95%、Sustainを3.34%短縮した。
-- 最終確認用の新規18音色と40ブロックの判定計画を、結果を見る前に固定した。次は最終ソースでLinux/Windows・SAMPLE32/64を含む再測定を行う。
+採用実装を`4b310e3ee7d1452d22c0a61b43b7230290a0f8f2`へ固定した。未使用Voice・消音発振器の不要計算、設定更新とVST3キューの重複を省き、32サンプルの系列生成、左右SVFのSSE2、左右同値ADAAの共有、Hard積分式の整理を適用した。製品コードは差引748行増、SynthesizerStateは19.17%減となる。
+
+- 最終DSPの105条件・90,288,000チャンネルサンプルは、最大絶対差f64=2.13e−14、f32換算=1.42e−14。高ゲイン15条件はbit一致した。[最終波形比較](Optimization-12h-Final-audio-2026-11-04)
+- 非整数レートを含むEnvelope576境界と900万sampleのイベント走査は、出力bitと発音状態が一致した。
+- stable/MSRVのdebug/releaseは各112テスト成功。Format・Clippy・docs・依存監査、VST3 ABI/GUI、公式Validator47テストが成功した。
+- Windows ZIPは169ファイル、PE x86_64、ライセンス通知、CRC、完全commitを埋め込んだversionの一致を検査した。最終実VST3比較には配布物と同じバイナリを使う。[ビルド証明](Optimization-12h-O38-build-artifact-provenance-2026-11-04)
+- 64サンプル区間はLinuxで小幅改善したが、Windows確認でSine/Mixの悪化が再現したため採用しない。[W4](Optimization-12h-W4-chunk64-2026-11-04)
+- 事前に固定した23条件・新規18条件の各40ブロック、Linux/Windows実VST3のSAMPLE32/64、レート・ブロック長・容量・E-coreの比較で最終性能を評価する。
 
 ## 実験一覧
 
@@ -232,3 +233,11 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [R59-state-alignment: 音源Stateの先頭をキャッシュライン境界へ揃える](Optimization-12h-R59-state-alignment-2026-11-04)
 
 - [O37: 実装規模と責務の監査](Optimization-12h-O37-implementation-size-audit-2026-11-04)
+
+- [C14: 同位相32音・最大音量での長いAttack比較](Optimization-12h-C14-coherent-attack-2026-11-04)
+
+- [W4-chunk64: 64サンプル区間をWindows実DLLで確認する](Optimization-12h-W4-chunk64-2026-11-04)
+
+- [O38: 測定用バイナリの由来と独立ビルドの確認](Optimization-12h-O38-build-artifact-provenance-2026-11-04)
+
+- [最終実装の音声精度検証](Optimization-12h-Final-audio-2026-11-04)

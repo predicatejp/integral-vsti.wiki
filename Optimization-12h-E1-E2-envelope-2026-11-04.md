@@ -878,3 +878,132 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 |unison-saw-u7-p4-lp2|+1.153%|有意悪化|
 
 生データは[pipeline-unison-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-paired.json)と[pipeline-unison-matrix-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-matrix-paired.json)、全統計量は統計ページ。事前条件は[unison-workload-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/unison-workload-plan.json)、固定fixtureは`unison-workload-standard.rs`。精度は[pipeline-unison-live-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-live-precision.json)と3種類の音声比較JSON。最小差分・完全src差分・fixture・図生成コードを再現archiveへ保存した。
+
+## 外側の処理区間を16・64sampleに変更する対照
+
+比較元`ff680ff`（32sample）、16版`8d20afd`、64版`0365d80`。Synthの系列chunk/一時配列と、VST出力側作業配列を同じ長さへ変更した。各候補は2ファイルの定数7箇所の置換だけ。Voice内部のPM用32sample配列、Polyphony上限32、Clipper切替fade32sampleは同じ。
+
+区間先頭の通常生成では入力を照合・準備するため、外側区間が長いほどその回数を減らせる一方、一時領域が増える。計数専用の一時コピーで、音源準備2秒後の測定相当4秒区間を確認した。数えたプログラムは実時間測定に使用していない。
+
+| ケース | 16sampleの通常入口回数 | 32sample | 64sample |
+|---|---:|---:|---:|
+|sine-mono|12,000|6,000|3,000|
+|phase-mod-bell|48,000|24,000|12,064|
+|saw-chords|96,000|48,000|24,016|
+|soft-bass|12,000|6,000|3,016|
+|auto-cutoff|1,536,000|1,536,000|1,536,000|
+|idle-pad|0|0|0|
+
+23条件×10block、seed61084/61085、48kHz/256frame、4秒分生成、burn-in10ms以上、cooldown5秒、CPU0排他で、16/64をそれぞれ32と比較した。16版はSaw chords0.79%、PM7.76%が有意悪化し、有意改善0のため見送る。64版はSaw chords0.53%、Pad0.98%、idle3.48%が有意短縮し、有意悪化0だった。
+
+ソースを変えず64版を独立20block（seed61086）で確認した結果、同じ3条件とHardが有意短縮した。Saw chords0.77%、Pad0.81%、Hard0.66%、idle3.53%、残り19条件は差未検出で、有意悪化0。全観測を残し、10blockと20blockを別々に報告する。Windowsで追加確認する候補とした。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-size-performance.png|alt=16/64sampleの初回比較]]
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk64-confirmation-performance.png|alt=64sampleの独立20block確認]]
+
+両候補とも標準69条件と元の系列境界9条件でf64/f32出力bit一致。さらに0/1/2/7/15/16/17/31/32/33/63/64/65/127sample区間を含む9条件でもbit一致した。112テストとClippyに成功した。
+
+Windows MSVCの最適化DLLから5関数の完全な命令列とunwind情報を抽出し、stack予約量を確認した。各関数は表の予約量に加えて8レジスター64byteをpushする。これら5関数に`__chkstk`はない。これは関数ごとの量であり、呼出し全体の最大stack使用量を表す値ではない。
+
+[[assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-size-windows-stack.png|alt=Windows関数別stack]]
+
+| 関数 | 16sample | 32sample | 64sample |
+|---|---:|---:|---:|
+|synth::generate_samples|968|1768|3304|
+|voice::generate_samples|552|552|552|
+|voice::generate_pipeline_samples|1656|1656|1656|
+|plugin::generate_samples|536|808|1320|
+|plugin::process|3928|3928|3928|
+
+共有cargo targetを異なるcheckoutから使った際に、候補ソースのmtimeが比較元ビルドより古いと既存成果物を再利用する例を検出した。Windows各版はsrc/lib.rsのmtimeを更新して実際のCompilingを確認し、DLL SHAと命令列のchunk定数を照合した。独自性能runnerと音声比較は固定ソースを一時コピーしてrustcでビルドする。
+
+Windowsの実VST3 DLLでは19条件×10blockでPad0.49%が有意短縮したが、Drive1.24%、Mix0.95%が有意悪化した。続いて他の重い処理を停止した20block確認でも改善0、Sine3.38%（Holm p=0.00423）、Mix1.05%（p=0.00001296）が有意悪化したため64版も見送り、最終実装は32sampleを維持する。全観測を保持し、悪化条件や外れ値を削除していない。
+
+WindowsではVST側の作業配列が`plugin::generate_samples`へインライン展開され、automationの1sample経路を使う場合にも関数入口のstack予約量が808→1320byteになる。stack/spill配置や命令配置の変化が悪化へ寄与する可能性はあるが、原因を分離した実測ではなく静的な所見に基づく推測である。
+
+生データは[chunk16-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk16-paired.json)、[chunk64-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk64-paired.json)、[chunk64-confirmation-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk64-confirmation-paired.json)。全統計量は統計ページ、事前条件は[chunk-size-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-size-plan.json)。[chunk-prepare-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-prepare-counts.json)に全23条件の呼出し数、[chunk-size-validation.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-size-validation.json)と各音声JSONに精度、`chunk{16,32,64}-windows-assembly.{json,txt}`にDLLハッシュ/stack/命令列を保存した。最小差分、完全src差分、追加境界fixture、抽出・計数・図生成コードは再現archiveに含める。
+
+### 16sample・10block
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|sine-mono|-6.236%|差未検出|
+|saw-bass|-0.876%|差未検出|
+|triangle-pluck|-0.225%|差未検出|
+|square-lead|+0.149%|差未検出|
+|saw-chords|+0.787%|有意悪化|
+|slow-pad|+0.158%|差未検出|
+|three-osc-keys|-0.146%|差未検出|
+|phase-mod-bell|+7.758%|有意悪化|
+|soft-bass|+0.764%|差未検出|
+|hard-lead|+0.911%|差未検出|
+|idle-pad|+0.270%|差未検出|
+|auto-cutoff|-0.436%|差未検出|
+|auto-resonance|-0.203%|差未検出|
+|auto-drive|-0.244%|差未検出|
+|auto-mix|-0.014%|差未検出|
+|auto-pan|-0.478%|差未検出|
+|auto-volume|-0.080%|差未検出|
+|auto-width|+0.090%|差未検出|
+|auto-phase-mod|+0.113%|差未検出|
+|extra-auto-detune|+0.233%|差未検出|
+|extra-auto-amp-sustain|+0.087%|差未検出|
+|extra-auto-osc-volume|+0.513%|差未検出|
+|extra-auto-osc-tune|-0.694%|差未検出|
+
+### 64sample・10block
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|sine-mono|+0.831%|差未検出|
+|saw-bass|-0.302%|差未検出|
+|triangle-pluck|-0.112%|差未検出|
+|square-lead|-0.735%|差未検出|
+|saw-chords|-0.527%|有意短縮|
+|slow-pad|-0.981%|有意短縮|
+|three-osc-keys|+0.047%|差未検出|
+|phase-mod-bell|-0.636%|差未検出|
+|soft-bass|-0.550%|差未検出|
+|hard-lead|-0.673%|差未検出|
+|idle-pad|-3.484%|有意短縮|
+|auto-cutoff|-0.291%|差未検出|
+|auto-resonance|+0.562%|差未検出|
+|auto-drive|+0.157%|差未検出|
+|auto-mix|-0.077%|差未検出|
+|auto-pan|+0.305%|差未検出|
+|auto-volume|+0.402%|差未検出|
+|auto-width|-0.263%|差未検出|
+|auto-phase-mod|+0.059%|差未検出|
+|extra-auto-detune|+0.699%|差未検出|
+|extra-auto-amp-sustain|+0.118%|差未検出|
+|extra-auto-osc-volume|+0.071%|差未検出|
+|extra-auto-osc-tune|-0.694%|差未検出|
+
+### 64sample・20block確認
+
+| ケース | 平均時間差 | Holm判定 |
+|---|---:|---|
+|sine-mono|+0.107%|差未検出|
+|saw-bass|+0.945%|差未検出|
+|triangle-pluck|-0.193%|差未検出|
+|square-lead|-0.696%|差未検出|
+|saw-chords|-0.774%|有意短縮|
+|slow-pad|-0.808%|有意短縮|
+|three-osc-keys|-1.659%|差未検出|
+|phase-mod-bell|-0.286%|差未検出|
+|soft-bass|-0.614%|差未検出|
+|hard-lead|-0.658%|有意短縮|
+|idle-pad|-3.530%|有意短縮|
+|auto-cutoff|+0.118%|差未検出|
+|auto-resonance|-0.265%|差未検出|
+|auto-drive|+0.051%|差未検出|
+|auto-mix|+0.027%|差未検出|
+|auto-pan|-0.279%|差未検出|
+|auto-volume|-0.425%|差未検出|
+|auto-width|-0.028%|差未検出|
+|auto-phase-mod|-0.085%|差未検出|
+|extra-auto-detune|-0.142%|差未検出|
+|extra-auto-amp-sustain|-0.593%|差未検出|
+|extra-auto-osc-volume|+0.082%|差未検出|
+|extra-auto-osc-tune|-0.079%|差未検出|
