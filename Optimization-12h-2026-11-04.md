@@ -98,3 +98,5 @@ CPU 0のSMT siblingはCPU 1。ビルド・数値検証・図の作成はCPU 4/6/
 - [R15: x86-64-v3向けのコンパイラー最適化](Optimization-12h-R15-target-v3-2026-11-04)
 
 - [C3: 第3統合候補](Optimization-12h-C3-combined-2026-11-04)
+
+- [L1: 30分の連続演奏での差分検証](Optimization-12h-L1-long-run-2026-11-04)
