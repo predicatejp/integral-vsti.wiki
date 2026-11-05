@@ -1,0 +1,24 @@
+{
+  "description": "RV17: identical separate-FFT stereo convolution; per-sample stream schedule versus aligned current-block output; B=256 and P divides B",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 2026110517,
+  "jobs": [
+    {"id":"stream_64_1024","case_id":"stream_64_1024","argv":["reverb/block_schedule/effects","bench","stream_64_1024","48000","256","4","3000"]},
+    {"id":"current_64_1024","case_id":"current_64_1024","argv":["reverb/block_schedule/effects","bench","current_64_1024","48000","256","4","3000"]},
+    {"id":"stream_64_96000","case_id":"stream_64_96000","argv":["reverb/block_schedule/effects","bench","stream_64_96000","48000","256","4","3000"]},
+    {"id":"current_64_96000","case_id":"current_64_96000","argv":["reverb/block_schedule/effects","bench","current_64_96000","48000","256","4","3000"]},
+    {"id":"stream_256_1024","case_id":"stream_256_1024","argv":["reverb/block_schedule/effects","bench","stream_256_1024","48000","256","4","3000"]},
+    {"id":"current_256_1024","case_id":"current_256_1024","argv":["reverb/block_schedule/effects","bench","current_256_1024","48000","256","4","3000"]},
+    {"id":"stream_256_96000","case_id":"stream_256_96000","argv":["reverb/block_schedule/effects","bench","stream_256_96000","48000","256","4","3000"]},
+    {"id":"current_256_96000","case_id":"current_256_96000","argv":["reverb/block_schedule/effects","bench","current_256_96000","48000","256","4","3000"]}
+  ],
+  "comparisons": [
+    {"reference":"stream_64_1024","candidate":"current_64_1024","question":"Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=64/IR=1024"},
+    {"reference":"stream_64_96000","candidate":"current_64_96000","question":"Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=64/IR=96000"},
+    {"reference":"stream_256_1024","candidate":"current_256_1024","question":"Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=256/IR=1024"},
+    {"reference":"stream_256_96000","candidate":"current_256_96000","question":"Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=256/IR=96000"}
+  ]
+}

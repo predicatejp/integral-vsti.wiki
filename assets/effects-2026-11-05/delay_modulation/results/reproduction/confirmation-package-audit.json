@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "archive_sha256": "e4f623bb52fa4cffee0d8f448d721ef96498858a30bfbd1862883362008cfe8f",
+  "verified_members": 204,
+  "all_member_bytes_match_current_sources": true,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "analysis/update_dm11_dm12_confirmation.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"same_binary\": true, \"same_cases_and_controls_except_burn_in\": true, \"all_audio_checksums_peak_rms_equal\": true, \"verified_runs\": 300, \"blocks\": 10, \"jobs\": 30, \"comparisons\": 35, \"seed\": 202611056116, \"burn_in_ms\": 3000, \"changed_classifications\": [{\"reference\": \"delay-fixed-lagrange3-mixed32-reuse256\", \"candidate\": \"delay-fixed-lagrange3-mixed32-reuse32\", \"initial\": \"\u5897\u52a0\", \"confirmation\": \"\u5dee\u672a\u691c\u51fa\", \"initial_holm_p\": 0.02016291221435204, \"confirmation_holm_p\": 0.9617595918408081}, {\"reference\": \"chorus2-lagrange3-f64-reuse256\", \"candidate\": \"chorus2-lagrange3-f64-reuse32\", \"initial\": \"\u5897\u52a0\", \"confirmation\": \"\u5dee\u672a\u691c\u51fa\", \"initial_holm_p\": 0.022677548845905622, \"confirmation_holm_p\": 0.09738434596520615}, {\"reference\": \"chorus2-lagrange3-mixed32-reuse256\", \"candidate\": \"chorus2-lagrange3-mixed32-reuse32\", \"initial\": \"\u5897\u52a0\", \"confirmation\": \"\u5dee\u672a\u691c\u51fa\", \"initial_holm_p\": 1.2159715501226115e-05, \"confirmation_holm_p\": 1.0}, {\"reference\": \"bypass-f64-reuse256\", \"candidate\": \"bypass-f64-reuse32\", \"initial\": \"\u77ed\u7e2e\", \"confirmation\": \"\u5dee\u672a\u691c\u51fa\", \"initial_holm_p\": 1.1504064672700367e-06, \"confirmation_holm_p\": 0.13368136312220016}], \"result_sha256\": \"2aadc8cfe032e628235fb5b5f736690cbf4ae8c9bc79ac07ad0cf1aa4349acd4\"}\n{\"same_binary\": true, \"same_cases_and_controls_except_burn_in\": true, \"all_audio_checksums_peak_rms_equal\": true, \"verified_runs\": 120, \"blocks\": 10, \"jobs\": 12, \"comparisons\": 10, \"seed\": 202611056117, \"burn_in_ms\": 3000, \"changed_classifications\": [], \"result_sha256\": \"e9f27994ac64ded62dd81a398c866e51f3da41aff9e06e249780152d04875d73\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "analysis/plot_precision.py",
+        "--input",
+        "results/confirmation/DM11-performance.json",
+        "--output",
+        "results/confirmation/DM11",
+        "--label",
+        "DM11 confirmation 3 s burn-in"
+      ],
+      "exit_code": 0,
+      "stdout": "delay-fixed-linear [[1.2253, 1.0272, 1.1672], [1.5489, 1.5422, 1.8056]]\ndelay-fixed-lagrange3 [[2.3125, 2.2966, 2.4756], [5.0713, 5.1071, 5.2248]]\nchorus2-linear [[13.2175, 13.2041, 13.3114], [14.1596, 14.1788, 14.2404]]\nchorus2-lagrange3 [[18.572, 18.4951, 18.6306], [19.1622, 19.1942, 19.2182]]\nbypass [[0.4674, 0.2558, 0.2172], [0.2281, 0.1022, 0.1234]]\ndelay-fixed-linear-f64-full256 -> delay-fixed-linear-f64-reuse256 -16.172 % 3.188965939181181e-07\ndelay-fixed-linear-f64-reuse256 -> delay-fixed-linear-f64-reuse32 13.633 % 0.00015281863147552154\ndelay-fixed-linear-mixed32-full256 -> delay-fixed-linear-mixed32-reuse256 -0.433 % 1.0\ndelay-fixed-linear-mixed32-reuse256 -> delay-fixed-linear-mixed32-reuse32 17.078 % 8.755289650958556e-10\ndelay-fixed-linear-f64-full256 -> delay-fixed-linear-mixed32-full256 26.411 % 2.7982772550136113e-11\ndelay-fixed-linear-f64-reuse256 -> delay-fixed-linear-mixed32-reuse256 50.144 % 4.206432573264215e-13\ndelay-fixed-linear-f64-reuse32 -> delay-fixed-linear-mixed32-reuse32 54.697 % 2.850089458483295e-11\ndelay-fixed-lagrange3-f64-full256 -> delay-fixed-lagrange3-f64-reuse256 -0.685 % 1.0\ndelay-fixed-lagrange3-f64-reuse256 -> delay-fixed-lagrange3-f64-reuse32 7.791 % 3.2923891877857813e-06\ndelay-fixed-lagrange3-mixed32-full256 -> delay-fixed-lagrange3-mixed32-reuse256 0.705 % 1.0\ndelay-fixed-lagrange3-mixed32-reuse256 -> delay-fixed-lagrange3-mixed32-reuse32 2.306 % 0.9617595918408081\ndelay-fixed-lagrange3-f64-full256 -> delay-fixed-lagrange3-mixed32-full256 119.303 % 1.638034076354937e-13\ndelay-fixed-lagrange3-f64-reuse256 -> delay-fixed-lagrange3-mixed32-reuse256 122.371 % 2.591681365896978e-11\ndelay-fixed-lagrange3-f64-reuse32 -> delay-fixed-lagrange3-mixed32-reuse32 111.056 % 5.600917975111748e-14\nchorus2-linear-f64-full256 -> chorus2-linear-f64-reuse256 -0.101 % 1.0\nchorus2-linear-f64-reuse256 -> chorus2-linear-f64-reuse32 0.812 % 0.38081253375776475\nchorus2-linear-mixed32-full256 -> chorus2-linear-mixed32-reuse256 0.136 % 1.0\nchorus2-linear-mixed32-reuse256 -> chorus2-linear-mixed32-reuse32 0.434 % 0.0020407138130406483\nchorus2-linear-f64-full256 -> chorus2-linear-mixed32-full256 7.128 % 1.0857051849186062e-09\nchorus2-linear-f64-reuse256 -> chorus2-linear-mixed32-reuse256 7.382 % 1.3648450583019887e-08\nchorus2-linear-f64-reuse32 -> chorus2-linear-mixed32-reuse32 6.979 % 1.4314491950589367e-08\nchorus2-lagrange3-f64-full256 -> chorus2-lagrange3-f64-reuse256 -0.414 % 0.8296556646690684\nchorus2-lagrange3-f64-reuse256 -> chorus2-lagrange3-f64-reuse32 0.733 % 0.09738434596520615\nchorus2-lagrange3-mixed32-full256 -> chorus2-lagrange3-mixed32-reuse256 0.167 % 1.0\nchorus2-lagrange3-mixed32-reuse256 -> chorus2-lagrange3-mixed32-reuse32 0.125 % 1.0\nchorus2-lagrange3-f64-full256 -> chorus2-lagrange3-mixed32-full256 3.177 % 5.198790906393082e-07\nchorus2-lagrange3-f64-reuse256 -> chorus2-lagrange3-mixed32-reuse256 3.78 % 1.9993750666539e-06\nchorus2-lagrange3-f64-reuse32 -> chorus2-lagrange3-mixed32-reuse32 3.154 % 9.437645269171855e-07\nbypass-f64-full256 -> bypass-f64-reuse256 -45.268 % 8.018384184276703e-05\nbypass-f64-reuse256 -> bypass-f64-reuse32 -15.075 % 0.13368136312220016\nbypass-mixed32-full256 -> bypass-mixed32-reuse256 -55.197 % 7.707036018429108e-11\nbypass-mixed32-reuse256 -> bypass-mixed32-reuse32 20.739 % 3.2923891877857813e-06\nbypass-f64-full256 -> bypass-mixed32-full256 -51.197 % 6.551164062463673e-07\nbypass-f64-reuse256 -> bypass-mixed32-reuse256 -60.05 % 3.189060495901206e-05\nbypass-f64-reuse32 -> bypass-mixed32-reuse32 -43.203 % 2.1921516260989665e-06\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "analysis/plot_tail_performance.py",
+        "--input",
+        "results/confirmation/DM12-performance.json",
+        "--output",
+        "results/confirmation/DM12",
+        "--label",
+        "DM12 confirmation 3 s burn-in"
+      ],
+      "exit_code": 0,
+      "stdout": "tail-normal-f64-off 1.026503125\ntail-normal-f64-on 1.0471604166666666\ntail-subnormal-f64-off 46.42173802083333\ntail-subnormal-f64-on 1.0327166666666667\ntail-zero-f64-off 1.0254364583333333\ntail-zero-f64-on 1.028834375\ntail-normal-mixed32-off 1.543465625\ntail-normal-mixed32-on 1.5430239583333334\ntail-subnormal-mixed32-off 91.43692760416667\ntail-subnormal-mixed32-on 1.5567151041666667\ntail-zero-mixed32-off 1.5459052083333333\ntail-zero-mixed32-on 1.5436786458333334\ntail-normal-f64-off tail-normal-f64-on 2.0123944256542403 1.0\ntail-subnormal-f64-off tail-subnormal-f64-on -97.77535975451156 4.018143400868705e-23\ntail-zero-f64-off tail-zero-f64-on 0.3313629663791451 1.0\ntail-normal-f64-off tail-subnormal-f64-off 4422.318236569746 2.5535406534018953e-23\ntail-zero-f64-on tail-normal-f64-on 1.7812431341698298 1.0\ntail-normal-mixed32-off tail-normal-mixed32-on -0.028615257736408495 1.0\ntail-subnormal-mixed32-off tail-subnormal-mixed32-on -98.29749845608796 2.6954013736549805e-26\ntail-zero-mixed32-off tail-zero-mixed32-on -0.1440296913418404 1.0\ntail-normal-mixed32-off tail-subnormal-mixed32-off 5824.13113211813 1.4291021076560472e-26\ntail-zero-mixed32-on tail-normal-mixed32-on -0.042410867168962696 1.0\n",
+      "stderr": ""
+    }
+  ],
+  "exact_regenerated_files": [
+    "manuscripts/Delay-Precision.md",
+    "manuscripts/Delay-Denormal.md",
+    "results/confirmation/DM11-integrity.json",
+    "results/confirmation/DM11/statistics.md",
+    "results/confirmation/DM11/precision-buffer-cost.png",
+    "results/confirmation/DM12-integrity.json",
+    "results/confirmation/DM12/statistics.md",
+    "results/confirmation/DM12/tail-arithmetic-cost.png"
+  ],
+  "scope": "Independent safe extraction, all member hashes, same frozen DSP sources, confirmation table/figure/manuscript regeneration from archived results. Earlier fixed-kernel/audio checks remain recorded separately.",
+  "plots_visually_checked": [
+    "DM11 precision/buffer mean and individual CI",
+    "DM12 tail cost with logarithmic axis and FTZ/DAZ legend"
+  ]
+}

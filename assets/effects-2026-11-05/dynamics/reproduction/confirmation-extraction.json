@@ -1,4 +1,7 @@
 {
+  "all_passed": true,
+  "archive_sha256": "dc0548fb40294ba0bba7d11c662c1ec9217d20ecacaaadddd80c397e1b0a6796",
+  "source_files": 258,
   "checks": [
     {
       "entry": [
@@ -12,32 +15,220 @@
         "DX04",
         "--family",
         "DX05",
+        "--family",
+        "DX06",
+        "--family",
+        "DX07",
         "--output",
         "dynamics/results/reproduced-confirmation-audit.json"
       ],
+      "exit_code": 0,
       "result": {
-        "families": 4,
+        "families": 6,
         "all_selected_passed": true,
         "failed": []
-      }
+      },
+      "stderr": ""
     },
     {
       "entry": [
         "dynamics/confirmation_summary.py"
       ],
+      "exit_code": 0,
       "result": {
         "completed": [
           "DX01",
           "DX03",
           "DX04",
-          "DX05"
+          "DX05",
+          "DX06",
+          "DX07"
         ],
-        "comparisons": 102
-      }
+        "comparisons": 148
+      },
+      "stderr": ""
     }
   ],
-  "source_files": 253,
-  "scope": "fresh extraction; recorded-hash audit and figure/statistical-summary regeneration",
-  "manuscripts": 20,
-  "missing_local_links": []
+  "scope": "fresh extraction; six-family recorded-hash audit and exact report regeneration",
+  "identical_regenerated_files": {
+    "dynamics/results/confirmation/comparison-summary.json": "eebb96dd7d40d879485793f7929d4f03a1a21e23b99bc23a2e387d76722b55c2",
+    "dynamics/results/confirmation/effect-replication.png": "d36c43b66750d9f7923ab69aa7a0f7b6a03e8d3ca9e2525b4cde6ab55e0f4334",
+    "dynamics/manuscripts/compressor/Confirmation.md": "fae6b1c0cff26a57489fe44e1172b70cc88f085e7a582576378c3a12a8a4a1c9"
+  },
+  "metadata_audit": {
+    "checked_utc": "2026-11-05T14:19:59.719082+00:00",
+    "registration_sha256": "8258390e453aa71fb8643833d18dc8320114cd8e7ba71b72c9bb65b52dff7862",
+    "scope": "explicit completed-family subset",
+    "registered_families": 24,
+    "selected_families": [
+      "DX01",
+      "DX03",
+      "DX04",
+      "DX05",
+      "DX06",
+      "DX07"
+    ],
+    "current_executable_verification_enabled": false,
+    "distinct_current_executables_hashed": 0,
+    "statistical_tests_recomputed": false,
+    "all_selected_passed": true,
+    "families": [
+      {
+        "family": "DX01",
+        "errors": [],
+        "exploration": {
+          "jobs": 39,
+          "blocks": 10,
+          "trials": 390,
+          "seed": 2026110501,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 10001987,
+          "minimum_recorded_block_gap_ns": 5001348135
+        },
+        "confirmation": {
+          "jobs": 39,
+          "blocks": 10,
+          "trials": 390,
+          "seed": 202611056118,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 3000000774,
+          "minimum_recorded_block_gap_ns": 5001561471
+        },
+        "original_result_sha256": "9a91fb3a3cd8a4077709b57da1635409b6cf2715fda5894358a2a70b8af856ae",
+        "confirmation_result_sha256": "ae0a39c0b25cdb89fdd241f9facbe183dc60e1752fa3ba6b64c83f62e73594a0",
+        "fingerprints_equal": true,
+        "passed": true
+      },
+      {
+        "family": "DX03",
+        "errors": [],
+        "exploration": {
+          "jobs": 27,
+          "blocks": 10,
+          "trials": 270,
+          "seed": 2026110503,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 10001202,
+          "minimum_recorded_block_gap_ns": 5000716343
+        },
+        "confirmation": {
+          "jobs": 27,
+          "blocks": 10,
+          "trials": 270,
+          "seed": 202611056119,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 3000001001,
+          "minimum_recorded_block_gap_ns": 5001157097
+        },
+        "original_result_sha256": "b7825e7f18ea6514dfe1a2289f1b235e0cea053ed939a75124861fcd956752c1",
+        "confirmation_result_sha256": "a1ae91141964b2689064f4e7f6dd3e3bc3fa1bcee194115c3647521c7826e0c1",
+        "fingerprints_equal": true,
+        "passed": true
+      },
+      {
+        "family": "DX04",
+        "errors": [],
+        "exploration": {
+          "jobs": 27,
+          "blocks": 10,
+          "trials": 270,
+          "seed": 2026110504,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 10004304,
+          "minimum_recorded_block_gap_ns": 5000739275
+        },
+        "confirmation": {
+          "jobs": 27,
+          "blocks": 10,
+          "trials": 270,
+          "seed": 202611056120,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 3000005671,
+          "minimum_recorded_block_gap_ns": 5000992008
+        },
+        "original_result_sha256": "a62bbb9ddb1a0039adf402a0e8accd51ab89b1fcbbbb683400c9b393fab2c9ef",
+        "confirmation_result_sha256": "a57836484519c833efd3660572e3619c7676094e38078c2acd8106082979b444",
+        "fingerprints_equal": true,
+        "passed": true
+      },
+      {
+        "family": "DX05",
+        "errors": [],
+        "exploration": {
+          "jobs": 27,
+          "blocks": 10,
+          "trials": 270,
+          "seed": 2026110505,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 10002114,
+          "minimum_recorded_block_gap_ns": 5000804968
+        },
+        "confirmation": {
+          "jobs": 27,
+          "blocks": 10,
+          "trials": 270,
+          "seed": 202611056121,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 3000000898,
+          "minimum_recorded_block_gap_ns": 5000937522
+        },
+        "original_result_sha256": "0111b5b574147a1525c5338876a1d2af8499805fee73d87ee7d8d18dcdfd6f9a",
+        "confirmation_result_sha256": "f03adb17d062e29ed96ebf7ae4ae4cca6551b3b42ea3f4558ba4872928353f8f",
+        "fingerprints_equal": true,
+        "passed": true
+      },
+      {
+        "family": "DX06",
+        "errors": [],
+        "exploration": {
+          "jobs": 36,
+          "blocks": 10,
+          "trials": 360,
+          "seed": 2026110506,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 10001035,
+          "minimum_recorded_block_gap_ns": 5001791120
+        },
+        "confirmation": {
+          "jobs": 36,
+          "blocks": 10,
+          "trials": 360,
+          "seed": 202611056122,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 3000002646,
+          "minimum_recorded_block_gap_ns": 5001256465
+        },
+        "original_result_sha256": "f222b40d49c80c1ea7eacff5925a57e75445149beed93f39d46a2f210ced9645",
+        "confirmation_result_sha256": "9b7865e9686b7172c33579157efdcb87edfc988e3236d8288e7b9d2e0da24501",
+        "fingerprints_equal": true,
+        "passed": true
+      },
+      {
+        "family": "DX07",
+        "errors": [],
+        "exploration": {
+          "jobs": 15,
+          "blocks": 10,
+          "trials": 150,
+          "seed": 2026110507,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 10000285,
+          "minimum_recorded_block_gap_ns": 5000727497
+        },
+        "confirmation": {
+          "jobs": 15,
+          "blocks": 10,
+          "trials": 150,
+          "seed": 202611056123,
+          "cpu": 0,
+          "minimum_reported_burn_in_ns": 3000004689,
+          "minimum_recorded_block_gap_ns": 5000589993
+        },
+        "original_result_sha256": "5dbe83397ea3f54a634b8e259d6dba4206d3530e42535946f6b43f2083122962",
+        "confirmation_result_sha256": "6f45b80ae851d93a3b8721c8f4019cb20a9cfb894370abb4a26eec05899bf32a",
+        "fingerprints_equal": true,
+        "passed": true
+      }
+    ]
+  }
 }

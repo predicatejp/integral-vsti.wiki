@@ -104,3 +104,13 @@ python analysis/plot_performance.py --input results/confirmation/DM01-performanc
 ```sh
 python analysis/plot_realizations.py --input results/confirmation/DM06-performance.json --output results/confirmation/DM06 --label "DM06 confirmation"
 ```
+
+## DM11／DM12 3秒burn-in確認
+
+確認用の全runとplanは`results/confirmation/`、初回は`results/DM11-performance.json`と`results/DM12-performance.json`へ分けて保存する。次のコマンドは確認記録から図・統計表・本文を生成し、CPUを再測定しない。
+
+```sh
+python analysis/update_dm11_dm12_confirmation.py
+python analysis/plot_precision.py --input results/confirmation/DM11-performance.json --output results/confirmation/DM11 --label "DM11 confirmation 3 s burn-in"
+python analysis/plot_tail_performance.py --input results/confirmation/DM12-performance.json --output results/confirmation/DM12 --label "DM12 confirmation 3 s burn-in"
+```

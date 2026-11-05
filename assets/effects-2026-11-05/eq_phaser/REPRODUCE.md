@@ -76,4 +76,4 @@ EQPH06の図・統計は`python code/summarize_benchmark_slp.py`、命令列の�
 
 WAVのヘッダー、全hash、24-bit復号後のpeak/RMSは`python code/audit_listening_examples.py`で照合する。高域Bellの数値範囲EQ14は`python code/audit_nyquist_domain.py`で再生成する。係数評価器のassert拒否も結果として保存し、core dumpは作成しない。
 
-実時間burn-inを3000ms以上にした独立確認のEQPH01/02/04/05/06-C3Sは、初回と同じbinary・条件・比較族を使い、各planの別seedで10ブロック実施した。`python code/summarize_confirmation.py EQPH01`（族IDを02/04/05/06にも変更）で全統計と初回/確認の比較図を再生成する。スクリプトはbinary hash、burn-in以外の引数、比較組とplanのSHA256を照合する。再測定する場合は共通runnerへ`eq_phaser/data/EQPH01-C3S-plan.json`と新しい出力ファイルを渡す。初回・確認の既存生値は上書きしない。
+実時間burn-inを3000ms以上にした独立確認のEQPH01〜06-C3Sは、初回と同じbinary・条件・比較族を使い、各planの別seedで10ブロック実施した。`python code/summarize_confirmation.py EQPH01`（族IDを02〜06にも変更）で全統計と初回/確認の比較図を再生成する。スクリプトはbinary hash、burn-in以外の引数、比較組とplanのSHA256を照合する。再測定する場合は共通runnerへ`eq_phaser/data/EQPH01-C3S-plan.json`と新しい出力ファイルを渡す。初回・確認の既存生値は上書きしない。

@@ -10,7 +10,9 @@ j=json.load(open(ROOT/'results/DX07-performance.json'));stats=j['analysis']['sum
 for i,key,label in [(0,'reference','Sample detector'),(1,'candidate','ITU 4x sidechain')]:
  ids=[r[key]for r in rows];ax.bar(x+(i-.5)*width,[stats[k]['mean']for k in ids],width,yerr=[2.262157*stats[k]['sd']/np.sqrt(10)for k in ids],capsize=3,label=label)
 ax.set_xticks(x,[r['reference'].split('.')[-1]+' / '+r['reference'].split('.')[-2]+' ms'for r in rows]);ax.set(ylabel='ns / stereo frame',title='DX07: matched +6 dB input gain, 10 blocks, mean and 95% CI');ax.legend();ax.grid(axis='y',alpha=.2);fig.tight_layout();fig.savefig(OUT/'cpu.png',dpi=160);plt.close(fig)
-text='''## CPU結果
+text='''## CPU結果（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 15条件を各ブロック内で無作為化した10ブロック、5秒cooldown、seed2026110507。準備2秒、測定4秒分、burn-inは実時間10ms以上かつ全区間1周以上。全6ペアをHolm補正した。
 

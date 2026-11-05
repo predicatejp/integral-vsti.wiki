@@ -24,7 +24,9 @@ CPU出力JSONには、実効ceilingの線形振幅、入力Gain倍率、release�
 
 [CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak-matched/main.rs)、[共通Limiter](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak-matched/dynamics.rs)、[4倍検出器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak-matched/true_peak.rs)、[結線と既定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak-matched/processor.rs)。旧測定の[DX02生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX02-performance.json)と[旧結線](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak/processor.rs)も保持する。
 
-## CPU結果
+## CPU結果（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 15条件を各ブロック内で無作為化した10ブロック、5秒cooldown、seed2026110507。準備2秒、測定4秒分、burn-inは実時間10ms以上かつ全区間1周以上。全6ペアをHolm補正した。
 

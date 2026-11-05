@@ -4,6 +4,7 @@
 
 - [調査索引](Effects-2026-11-05)
 - [方式横断の比較](Effects-Decision-Matrix-2026-11-05)
+- [全比較族の確認結果](Effects-Confirmation-2026-11-05)
 - [共通測定規約](Effects-Protocol-2026-11-05)
 - [リバーブ](Effects-Reverb-2026-11-05)
 - [ディレイ](Effects-Delay-2026-11-05)

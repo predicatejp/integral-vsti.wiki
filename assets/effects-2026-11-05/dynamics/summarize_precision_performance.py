@@ -21,7 +21,9 @@ for ax,policy in zip(axs,['f64','f32']):
   ids=[f'{policy}.{mode}.{m}.b{b}'for m in methods];ax.bar(np.arange(4)+(i-1)*width,[stats[k]['mean']for k in ids],width,yerr=[2.262157*stats[k]['sd']/np.sqrt(10)for k in ids],capsize=2,label=f'{mode}/{b}')
  ax.set_xticks(range(4),methods,rotation=30);ax.set_title(policy);ax.legend();ax.grid(axis='y',alpha=.2)
 axs[0].set_ylabel('ns / stereo frame');fig.suptitle('Output workspace and call size: identical waveforms and final state within each type');fig.tight_layout();fig.savefig(OUT/'cpu-workspace.png',dpi=160);plt.close(fig)
-text='''## CPU費用
+text='''## CPU費用（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 36条件をブロック内で無作為化した10ブロック、5秒cooldown、seed2026110506、事前登録40比較をHolm補正した。準備2秒、測定4秒分、burn-inは10ms以上かつ準備＋測定1周以上。Input Gainや時定数は上記の同じ基準値で、実効係数も各試行JSONへ保存した。
 

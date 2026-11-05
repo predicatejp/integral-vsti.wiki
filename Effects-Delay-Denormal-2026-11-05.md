@@ -2,6 +2,37 @@
 
 [調査索引](Effects-2026-11-05) / [Delay](Effects-Delay-2026-11-05)
 
+## 3秒burn-inによる独立確認
+
+同じ固定バイナリ・12条件を、wall-clock burn-in 3秒以上、10ブロック、5秒cooldownで事前登録どおり再測定した。準備2秒／測定4秒分・48 kHzと全パラメーターを維持した。全120 runのchecksum・peak・RMS・状態量・遅延が初回と一致した。seedは202611056117。
+
+[[assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12/tail-arithmetic-cost.png|alt=DM12 3秒確認]]
+
+同じ初期履歴bit列のFTZ/DAZ on/off比較。各型のsubnormalは異なる物理振幅を使う診断条件である。
+
+| 音声型 | 履歴 | FTZ/DAZ off | FTZ/DAZ on |
+| --- | --- | ---: | ---: |
+| f64 | normal | 1.026503 | 1.047160 |
+| f64 | subnormal | 46.421738 | 1.032717 |
+| f64 | zero | 1.025436 | 1.028834 |
+| mixed32 | normal | 1.543466 | 1.543024 |
+| mixed32 | subnormal | 91.436928 | 1.556715 |
+| mixed32 | zero | 1.545905 | 1.543679 |
+
+単位はns/stereo frame。図は10試行の平均と個別95%CIを示す。全10比較の対応差・SD・個別95%CI・t値・両側p・Holm補正pは[統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12/statistics.md)へ保存した。初回との分類変更は0/10件。
+
+
+- f64のsubnormal履歴 off→on: 46.421738→1.032717 ns/frame、-97.775%（短縮）。
+- mixed32のsubnormal履歴 off→on: 91.436928→1.556715 ns/frame、-98.297%（短縮）。
+
+この効果は極小残留値による負荷増大の対照である。FTZ/DAZを既に有効にしている音源の通常処理を同じ割合で短縮する、という意味ではない。
+
+初回と確認は別の無作為化ブロックであり、結果の変化をburn-in長だけの因果効果とは解釈しない。全試行を保持し、外れ値を除去していない。有意差なしは同等性を意味しない。
+
+[全run](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-performance.json) · [事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-integrity.json)
+
+## 初回10ms以上の測定と音響条件
+
 通常の音声から十分に減衰したtailは、音声型のsubnormal領域へ入る。今回のCPUでは、その履歴を保持したまま計算すると処理時間が数十倍になった。FTZ/DAZを有効にすると、この退化時のコストは通常値・ゼロ履歴と同程度になった。
 
 [[assets/effects-2026-11-05/delay_modulation/results/tail/long-tail.png|alt=tailの減衰と数値型]]
@@ -21,7 +52,7 @@ FTZ/DAZ on/offを全サンプルでも比較した。最大絶対差はf64が3.4
 
 FTZは演算結果のsubnormalを、DAZは入力operandのsubnormalをゼロとして扱う。この2つを組にして比較した。[IntelのMXCSR説明](https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/set-the-ftz-and-daz-flags.html)。統計計算では一時的に両方をoffへ戻し、実際に格納されたsubnormalと非ゼロ数を数える。RMSも最大値でscaleしてから求め、二乗自体のunderflowで誤ってゼロと表示しないようにした。
 
-## CPU：既に微小な履歴が残った状態を分離
+## CPU：既に微小な履歴が残った状態を分離（初回10ms以上）
 
 実入力の長い減衰過程を計測時間へ混ぜず、Linear Delayの履歴を次の3種類に設定した。準備2秒、測定4秒、feedback 0.999、入力はゼロ、出力は256フレーム領域を再利用した。
 

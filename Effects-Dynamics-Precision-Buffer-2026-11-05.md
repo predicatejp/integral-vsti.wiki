@@ -103,7 +103,9 @@ CPU測定前に保存した[初期30条件案](https://github.com/predicatejp/sa
 
 初期の全f32対照を生成したsourceも保存した: [main](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/main.rs)、[Comp f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/compressor_f64.rs)、[Comp f32](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/compressor_f32.rs)、[Limiter f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/limiter_f64.rs)、[Limiter f32](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/limiter_f32.rs)、[元hash記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/sources.json)。
 
-## CPU費用
+## CPU費用（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 36条件をブロック内で無作為化した10ブロック、5秒cooldown、seed2026110506、事前登録40比較をHolm補正した。準備2秒、測定4秒分、burn-inは10ms以上かつ準備＋測定1周以上。Input Gainや時定数は上記の同じ基準値で、実効係数も各試行JSONへ保存した。
 

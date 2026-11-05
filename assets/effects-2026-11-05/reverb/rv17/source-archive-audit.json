@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "archive_sha256": "dfeedc22708a1bbc383f6cfd04b7fd9ba567b4a1639bf01ba585d0101739446b",
+  "source_members_verified": 28,
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "reverb/block_schedule/build.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "\nrunning 6 tests\ntest tests::aligned_rejects_partial_partition - should panic ... ok\ntest tests::aligned_rejects_pending_stream_input - should panic ... ok\ntest tests::packed_diagonal ... ok\ntest tests::packed_matrix ... ok\ntest tests::separate_diagonal ... ok\ntest tests::separate_matrix ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\n",
+      "stderr": "validated 108 shifted-output and aligned-chunk conditions\n"
+    },
+    {
+      "command": [
+        "python3",
+        "reverb/block_schedule/analyze.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"oracle_cases\": 24, \"all_shifted_outputs_bits_equal\": true, \"all_state_sizes_equal\": true, \"maximum_oracle_error\": 3.3306690738754696e-16}\n",
+      "stderr": ""
+    }
+  ],
+  "validation_json_identical": true,
+  "waveform_arrays_bit_identical": 12,
+  "scope": "Independent safe extraction, all source SHA checks, new build, six unit tests, 108 aligned-chunk tests and 24 full-tail SciPy comparisons."
+}

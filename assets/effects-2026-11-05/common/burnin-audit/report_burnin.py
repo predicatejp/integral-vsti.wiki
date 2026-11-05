@@ -16,6 +16,6 @@ lines=['# CPU測定のburn-in時間に対する感度','','[調査索引](Effect
 for label in labels:
  c=next(c for c in comparisons if c['candidate']==f'{label}_3000ms');values=[s[f'{label}_{ms}ms'] for ms in [10,100,3000]]
  lines.append('| '+label+' | '+' | '.join(f"{x['mean']:.3f} ± {x['sd']:.3f}" for x in values)+f" | {(c['mean_ratio']-1)*100:+.3f}% | {c['p_holm']:.4g} |")
-lines+=['','単位はns/stereo-frame。18比較のHolm補正後に有意差は検出されなかった。ただし差がないことの証明ではない。Plateでは100ms/3秒が約1.4〜1.5%速い点推定となり、ケースごとの95%CIと補正後のp値は別に読む必要がある。ごく小さい改善を10msの測定だけから強く結論しない。','','主要な比較は別登録した3秒burn-inの確認測定でも評価する。探索結果と確認結果は混ぜて平均せず、それぞれの条件・差・信頼区間を保存する。','',f'- [全生値・検定・実行順]({base}/performance.json)、[事前plan]({base}/plan.json)、[固定バイナリ指紋]({base}/binary-sha256.json)',f'- [図生成コード]({base}/report_burnin.py)']
+lines+=['','単位はns/stereo-frame。18比較のHolm補正後に有意差は検出されなかった。ただし差がないことの証明ではない。Plateでは100ms/3秒が約1.4〜1.5%速い点推定となり、ケースごとの95%CIと補正後のp値は別に読む必要がある。ごく小さい改善を10msの測定だけから強く結論しない。','','正常完了した初回24比較族は、別登録した3秒burn-inの確認測定でも評価した。[全比較の確認結果](Effects-Confirmation-2026-11-05)から、生値・差・信頼区間・分類の変化を参照できる。探索と確認の結果は混ぜて平均していない。','',f'- [全生値・検定・実行順]({base}/performance.json)、[事前plan]({base}/plan.json)、[固定バイナリ指紋]({base}/binary-sha256.json)',f'- [図生成コード]({base}/report_burnin.py)']
 (ROOT/'common/Effects-Burnin-2026-11-05.md').write_text('\n'.join(lines)+'\n')
 print('burn-in report ready')

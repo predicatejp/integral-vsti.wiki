@@ -2,7 +2,7 @@
 
 [調査索引](Effects-2026-11-05) / [Delay](Effects-Delay-2026-11-05)
 
-4つの性能族は計104条件を各10ブロック測定した。計測runner・統計コード・plan・実測バイナリのSHA-256を結果と照合し、全て一致した。DM01の全44条件とDM06の全18条件を、それぞれ同じ条件のまま3秒burn-inで独立確認し、初回と別の記録として保持した。音響分析の入力・LFO seed・時間軌跡は固定ソースへ収録する。
+4つの性能族は計104条件を各10ブロック測定した。計測runner・統計コード・plan・実測バイナリのSHA-256を結果と照合し、全て一致した。DM01／DM06／DM11／DM12の全104条件を、それぞれ同じ条件のまま3秒burn-inで独立確認し、初回と別の記録として保持した。音響分析の入力・LFO seed・時間軌跡は固定ソースへ収録する。
 
 ## 資料
 
@@ -14,8 +14,13 @@
 - [リンク・固定source・正式測定の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/audit.json)
 - [参考資料9種類の著者・年・題名の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/references/bibliography-audit.json)
 - [独立展開後のビルド・回帰試験](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/extracted-build.json)
+- [文面修正時の数値コード・測定値の同一性監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/document-update-audit.json)
+- [文面修正監査のコード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_dm_document_update.py)
+- [最終確認資料の独立展開・再生成監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/confirmation-package-audit.json)
 
 archiveから独立したディレクトリへ展開し、固定4ソースの6バイナリ、4つの音響probe、2つのunit-testバイナリをビルドした。unit test計8件と、DM11の全出力・最終状態を比較する分割条件計144件が成功した。大きい音響NPZ/WAVは各実験ページのassetとして保持し、archiveのコードから全入力とともに再生成できる。
+
+文面修正監査は、説明条件と文献URLを整えた2版のarchiveを比較した記録である。全Rustソース・数値記録・図は同一で、文献URLを加えたPythonも冒頭docstringを除く構文木が一致した。監査JSONには同Wikiの履歴コミット、assetパス、比較した両archiveのSHA-256を保存した。
 
 ## 性能族の境界
 

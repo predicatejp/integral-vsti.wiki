@@ -2,7 +2,7 @@
 
 [調査索引](https://github.com/predicatejp/sample-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-2026-11-05)
 
-初回探索の10ms以上のburn-inを、実時間3秒以上へ延ばした別の確認実験で比較した。方式・入力・設定・比較組・実行ファイルを固定し、順序だけ新しいseedで無作為化した。初回と確認を混ぜて平均せず、各実験の対応差と検定を別々に保存する。
+初回探索の10ms以上のburn-inを、実時間3秒以上へ延ばした別の確認実験で比較した。方式・入力・設定・比較組・実行ファイルを固定し、順序だけ新しいseedで無作為化した。初回と確認を混ぜて平均せず、各実験の対応差と検定を別々に保存する。実施時刻も異なるため、両実験の平均値の変化をburn-in時間だけの因果効果とは扱わない。
 
 ## 事前登録
 
@@ -10,7 +10,7 @@ DynamicsではDX01/03/04/05/06/07の6族を、結果を見て追加・除外し�
 
 各族10block、block間5秒、CPU0、準備2秒＋測定4秒分、caseごとのburn-in3秒以上かつ1周以上。全caseをblock内でshuffleし、block対応の両側t検定と、登録比較族内のHolm補正を使う。
 
-現在掲載する完了族: DX01, DX03, DX04, DX05。
+現在掲載する完了族: DX01, DX03, DX04, DX05, DX06, DX07。
 
 ## 初回との対応
 
@@ -24,6 +24,8 @@ DynamicsではDX01/03/04/05/06/07の6族を、結果を見て追加・除外し�
 | DX03 | 27 | 24 | 202611056119 | 24 | 24 | 0 | 0 |
 | DX04 | 27 | 18 | 202611056120 | 16 | 17 | 1 | 1 |
 | DX05 | 27 | 18 | 202611056121 | 12 | 11 | 9 | 0 |
+| DX06 | 36 | 40 | 202611056122 | 29 | 34 | 9 | 1 |
+| DX07 | 15 | 6 | 202611056123 | 6 | 6 | 0 | 0 |
 
 「有意」は短縮・増加の両方を含む。判定の変化がなくても効果量が完全に一致するという意味ではない。差を検出しないことも同等性の証明とはしない。95%CIは個別比較の区間で、Holm補正した同時信頼区間ではない。検定の標本は各族10個のブロック内対応差とする。
 
@@ -42,10 +44,25 @@ DynamicsではDX01/03/04/05/06/07の6族を、結果を見て追加・除外し�
 | DX05 limit.box.max.1.drums → limit.invbox.max.1.drums | +0.183427 | +0.166868 | [-0.136450, +0.470185] | 0.0012854 | 0.24475 |
 | DX05 limit.triangle.max.1.drums → limit.invtriangle.max.1.drums | +0.192167 | +0.159634 | [+0.007394, +0.311874] | 0.018094 | 0.15208 |
 | DX05 limit.box.max.5.drums → limit.invbox.max.5.drums | +0.221126 | +0.151920 | [+0.044913, +0.258926] | 0.0018717 | 0.074416 |
+| DX06 f64.full.decoupled.b256 → f64.reuse.decoupled.b256 | +0.076797 | +0.169361 | [+0.093930, +0.244792] | 0.60026 | 0.007964 |
+| DX06 f32.reuse.decoupled.b256 → f32.reuse.decoupled.b32 | +0.069692 | +0.052171 | [+0.023889, +0.080453] | 0.067465 | 0.024013 |
+| DX06 f64.full.rmsafter.b256 → f64.reuse.rmsafter.b256 | +0.102940 | +0.246975 | [+0.184225, +0.309725] | 0.2561 | 0.00014919 |
+| DX06 f64.reuse.rmsafter.b256 → f64.reuse.rmsafter.b32 | +0.104113 | +0.094958 | [+0.037144, +0.152773] | 0.10395 | 0.035816 |
+| DX06 f32.full.rmsafter.b256 → f32.reuse.rmsafter.b256 | +0.119935 | +0.196545 | [+0.094682, +0.298407] | 0.2561 | 0.019916 |
+| DX06 f32.reuse.rmsafter.b256 → f32.reuse.rmsafter.b32 | +0.113165 | +0.097744 | [+0.023596, +0.171893] | 0.0022092 | 0.082253 |
+| DX06 f64.full.box.b256 → f64.reuse.box.b256 | -0.105519 | -0.249412 | [-0.339635, -0.159189] | 0.37817 | 0.0020862 |
+| DX06 f32.full.box.b256 → f32.reuse.box.b256 | +0.120846 | +0.074735 | [+0.000218, +0.149252] | 0.040186 | 0.14838 |
+| DX06 f64.full.invbox.b256 → f64.reuse.invbox.b256 | +0.027156 | -0.143021 | [-0.226588, -0.059454] | 0.61816 | 0.034018 |
 
 DX04ではIIR RMSのDrumsで、検出後Maxの追加費用が確認実験で有意となった。Padでは平均差の符号が変わったが、初回・確認ともHolm補正後に差を検出しておらず、速度順位の逆転を示す結果とは扱わない。
 
 DX05で判定が変化した9比較は、初回・確認の平均差がいずれも正である。約0.15〜0.22 ns/frameの小さい追加費用では、ばらつきと多重比較補正により検出の有無が変わった。初回のInverse Triangle・1ms・Bassにあった大きい1試行も含め、各実験で固定した全10試行を保持する。平均差が小さくなり有意になった比較もあり、p値の変化を効果量の増大や速度の逆転とは読み替えない。
+
+DX06ではCompressorのf32化が22.76〜25.81%、Limiterの移動和だけf64にするmixedがf64比7.67〜12.08%短縮し、該当する全比較でHolm補正後も差を検出した。全f32 Limiterの速度差と、10分の音声試験で生じた移動和の累積誤差は別の判断材料とし、[精度・出力バッファ比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)へ記録している。
+
+DX06の分類変化9件は出力領域再利用とブロック長の比較に集中した。f64のInverse Boxでfull→reuse256の平均差が初回+0.027 ns/frame（Holm p=0.618）から確認−0.143 ns/frame（p=0.0340）へ変わったが、初回には差を検出していないため、確立した速度順位が逆転したとは扱わない。他の分類変化は平均差の符号を維持した小差であり、出力再利用が全方式で一律に高速になる結果でもない。
+
+DX07は両方式のInput Gainを+6 dBへ揃えた比較で、6比較すべて初回と同方向かつHolm有意だった。ITUの4倍補間検出を使うLimiterはsample peak方式の2.463〜2.637倍のCPU時間となった。これはこの入力群・設定・実装の比較であり、検出精度と追加6サンプル遅延の音響上の違いを[同条件比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)と併せて判断する。
 
 ## 再現資料
 
@@ -55,3 +72,5 @@ DX05で判定が変化した9比較は、初回・確認の平均差がいずれ
 - DX03: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX03-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX03-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX03-performance.json)
 - DX04: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX04-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX04-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX04-performance.json)
 - DX05: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX05-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX05-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX05-performance.json)
+- DX06: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX06-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX06-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX06-performance.json)
+- DX07: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX07-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX07-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX07-performance.json)

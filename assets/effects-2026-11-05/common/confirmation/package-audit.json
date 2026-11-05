@@ -1,0 +1,46 @@
+{
+  "all_passed": true,
+  "archive_sha256": "13a67d731cdc2c9488a1b31317eab29f105db770b61dc95530a988c4b3db6049",
+  "archive_bytes": 3796038,
+  "validated_source_files": 92,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "common/audit_confirmations.py",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"families\": 24, \"all_selected_passed\": true, \"failed\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "common/verify_confirmation_statistics.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"families\": 24, \"all_passed\": true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "common/report_confirmations.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Confirmation summary 24 families 484 comparisons\n",
+      "stderr": ""
+    }
+  ],
+  "identical_regenerated_files": {
+    "replication-summary.json": "8bc0ffee24ede4d5d96f30862420d280f2e9670424a30d95933cbdd9d1b7e45b",
+    "replication-pairs.csv": "44da4dcf5d261aa3848de5c34701fde99a91c6aa5df37b9b84a0db726728415b",
+    "all-case-statistics.csv": "6e5cc51e3c52d9d96dd8ecb14b5067e39c87b64f9a995d5c990f10351230a20a",
+    "all-paired-statistics.csv": "175b53ec7dbb0eb4ec20f02d903f933c47af4b3f775b24b90ade10baa81ade09",
+    "figures/confirmation-overview.png": "31a3bc482c3ca0b543447856cca449c3a3ad1f63a1ebb2d85847aac626f22e37",
+    "common/Effects-Confirmation-2026-11-05.md": "801eef25c33a3468c90dedf40ec86e9a787bf435c188ea35d3639d336664d937"
+  },
+  "metadata_audit_passed": true,
+  "statistics_recalculation_passed": true
+}

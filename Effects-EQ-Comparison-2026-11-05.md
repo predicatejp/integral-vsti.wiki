@@ -4,7 +4,7 @@
 
 [EQ索引](Effects-EQ-2026-11-05) · [方式](Effects-EQ-Methods-2026-11-05) · [音響実験](Effects-EQ-Experiments-2026-11-05)
 
-冒頭表の固定処理時間は、EQPH01-C3S（3秒burn-in）の独立確認値を示す。初回の数値と比較族は後段に保持する。
+冒頭表の固定処理時間は、EQPH01-C3S（3秒burn-in）の独立確認値を示す。初回の数値と比較族は後段に保持する。 各節のEQPH番号だけの表記は初回の実時間burn-in10 ms以上、末尾-C3Sは3秒以上の独立確認を表す。
 
 | 選択肢 | 適する判断軸 | 今回明らかになった交換条件 |
 |---|---|---|
@@ -58,7 +58,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 48 kHz、stereo、256frame、4秒分、準備2秒、10ブロック、5秒cooldown、seed511053。全15条件を無作為化し、14比較にHolm補正を適用した。単位は平均ns/stereo-frame。IRの設計と初回FFTは準備段階、入力FFT・履歴・複素積・逆FFT・出力への加算は計時内である。
 
-| 計算法 | 257 | 1025 | 4097 | 追加遅延 |
+| 計算法 | 257 | 1025 | 4097 | 本試作の追加信号遅延 |
 |---|---:|---:|---:|---:|
 | 対称直接和 | 96.036 | 364.446 | 1456.726 | 0 samples |
 | 均等分割64 | 46.729 | 65.820 | 137.348 | 64 samples |
@@ -70,9 +70,29 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 全FFT条件で対称直接和より処理時間が短く、Holm補正後も有意だった。4097tap・分割256では−1384.972 ns、95%CIと全生値は資料へ保存した。分割256と64の比較では、257tapは256の方が+3.240 ns、4097tapは−65.594 nsとなる。小さいIRと大きいIRで同じ分割を最適と決めつけられない。Two-levelの1025tapは単一Hybridより平均が大きく、階層追加の費用が上回る例になった。この2方式間の直接の検定は事前比較族に登録していないため、平均の観察として扱う。
 
-表の追加遅延はFIR固有の群遅延へ加える。4097tap・分割256の合計は2304サンプル=48 ms、Hybridなら2048サンプル=42.667 msとなる。すべて同じ係数を使うので振幅特性やFIRの近似誤差は変わらない。実装の照合ではblock1/127/256/511で直接和との差が最大9.01e−14未満。分割方式は整数遅延を整合して比較した。
+本試作は前partitionの出力を逐次返すため、4097tap・分割256の群遅延は2048+256=2304サンプル（48 ms）、Hybridでは2048サンプル（42.667 ms）となる。2048はFIRの応答中心で、先頭の非0出力までの待ち時間とは異なる。ホストのB点が揃い、BがPの倍数で境界が整合し、対応出力を同じcallback内で計算・返却する構成では追加Pは必須ではない。[方式説明](Effects-EQ-Methods-2026-11-05)に時間関係を示した。
+
+すべて同じ係数を使うので振幅特性やFIRの近似誤差は変わらない。実装の照合ではblock1/127/256/511で直接和との差が最大9.01e−14未満。分割方式は本試作の整数遅延を整合して比較した。
 
 [全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH03-plan.json) · [直接和との照合ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-fir-convolution-tests.log)
+
+### EQPH03-C3S: 3秒burn-inの独立確認
+
+同じbinary・15条件・14比較を、実時間burn-in3000 ms以上、10ブロック、5秒cooldown、seed202611056110で確認した。初回と確認はそれぞれ独立した測定で、下表は確認実験の平均ns/stereo-frameを示す。
+
+| 計算法 | 257 taps | 1025 taps | 4097 taps |
+| --- | ---: | ---: | ---: |
+| 対称直接和 | 96.188 | 365.513 | 1455.272 |
+| 均等分割64 | 48.485 | 65.949 | 138.179 |
+| 均等分割256 | 50.343 | 54.695 | 72.220 |
+| Hybrid64 | 70.258 | 89.813 | 160.774 |
+| Two-level64 | — | 127.804 | 136.491 |
+
+14比較すべてで初回の有意差分類を維持した。4097tap・分割256の直接和に対する差は−1383.052 ns（個別95%CI [−1383.976,−1382.128]、p Holm=1.22e−27）。分割256−64は257tapで+1.858 ns（[+0.146,+3.571]、p Holm=0.0365）、4097tapで−65.959 ns（[−67.678,−64.240]、p Holm=7.25e−14）だった。257tap・分割64の標本SDは2.332 nsで、全試行を保持している。CIは各対応差の未補正95%区間、Holmは今回の14比較全体に適用する。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/EQPH03-C3S-confirmation.png|alt=FIR計算法の初回と3秒burn-in確認]]
+
+[今回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-comparison.json)
 
 ## EQPH04: 既知LFOの係数補間
 

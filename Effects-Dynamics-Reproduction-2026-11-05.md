@@ -14,6 +14,7 @@
 - [ビルド・テスト・音声照合の結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/extraction-validation.json)
 - [図表スクリプト9本の結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/extraction-plots.json)
 - [3秒確認結果の独立展開・監査・図表再生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/confirmation-extraction.json)
+- [6族の確認結果を独立展開して監査するコード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/audit_confirmation_package.py)
 - [定常波の評価範囲・CPU説明の整理と数値不変の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/documentation-refresh-validation.json)
 - [展開後の検証コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/build_and_verify.py)
 - [梱包コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/package.py)

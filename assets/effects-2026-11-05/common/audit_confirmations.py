@@ -167,6 +167,10 @@ def main():
                         errors.append('current executable hash differs: '+relative)
             if result['runner_sha256'] != original['runner_sha256'] or result['statistics_sha256'] != original['statistics_sha256']:
                 errors.append('runner/statistics source changed between measurements')
+            for key, relative in [('runner_sha256', 'common/run_blocks.py'),
+                                  ('statistics_sha256', 'common/standard_statistics.py')]:
+                if sha(root/relative) != result[key]:
+                    errors.append('archived measurement source differs: '+relative)
             first = audit_structure(original, errors, 'exploration')
             second = audit_structure(result, errors, 'confirmation')
             if first['fingerprints'] != second['fingerprints']:

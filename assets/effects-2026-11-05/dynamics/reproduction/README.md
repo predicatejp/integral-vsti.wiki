@@ -22,11 +22,15 @@ python3 -m venv .venv
 
 測定当時のenvironment.jsonはアーカイブ内の各performance.jsonにも保存されている。音声データの取得先とSHA-256はaudio-data-index.json、アーカイブ内の全ファイルはmanifest.jsonで照合できる。
 
-3秒burn-in確認の記録は`common/confirmation`に初回と分けて保存する。Dynamicsの完了済み確認族を集計し、固定順序・記録済みhash・音声指紋を監査する例は次のとおり。`--family`は同梱した完了族について追加できる。全24族の一括監査では、共通資料にある各族の初回と確認結果も同じ相対位置へ配置する。
+3秒burn-in確認の記録は`common/confirmation`に初回と分けて保存する。Dynamicsの全6確認族を集計し、固定順序・記録済みhash・音声指紋を監査する例は次のとおり。全24族の一括監査では、共通資料にある各族の初回と確認結果も同じ相対位置へ配置する。
 
 ```sh
 .venv/bin/python dynamics/confirmation_summary.py
-.venv/bin/python common/audit_confirmations.py --metadata-only --family DX01 --output dynamics/results/reproduced-DX01-audit.json
+.venv/bin/python common/audit_confirmations.py --metadata-only \
+  --family DX01 --family DX03 --family DX04 --family DX05 --family DX06 --family DX07 \
+  --output dynamics/results/reproduced-confirmation-audit.json
 ```
 
 `--metadata-only`は測定記録内の実行ファイルhashを比較する。省略時は現在配置されている実行ファイルもhash化するため、測定時と同一の実行ファイルが必要となる。
+
+ダウンロードしたarchiveを独立した一時ディレクトリへ展開し、全source hash、6族の実行記録、確認図・集計JSON・本文の再生成一致をまとめて調べる場合は、同梱の`dynamics/reproduction/audit_confirmation_package.py --archive <archiveのパス> --output <証拠JSONのパス>`を使う。この監査は新しい性能測定を行わない。
