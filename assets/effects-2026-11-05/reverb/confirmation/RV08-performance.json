@@ -1,0 +1,3250 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-05T13:05:00.536866+00:00",
+  "plan_sha256": "3508c54722b17d978155deb6369420d3cfe59a35151a59870da6ed8c9f13e642",
+  "plan": {
+    "experiment": "RV08-C3S",
+    "blocks": 10,
+    "cooldown_seconds": 5,
+    "burn_in_ms": 3000,
+    "cpu": 0,
+    "seed": 202611056107,
+    "conditions": {
+      "rate": 48000,
+      "buffer": 256,
+      "audio_seconds": 4,
+      "preparation_audio_seconds": 2,
+      "question": "Coefficient storage and processing cost for common scalar damping versus per-delay coefficient arrays. Acoustic response differs; initialization/parameter design cost excluded.",
+      "confirmation": {
+        "original_family": "RV08",
+        "original_result": "reverb/results/rv08/performance.json",
+        "change": "burn-in argument 10 ms -> 3000 ms; fresh random order, same executable/input/cases/comparisons",
+        "one_shot": true
+      }
+    },
+    "jobs": [
+      {
+        "id": "4_house_scalar",
+        "case_id": "4_house_dct_2",
+        "argv": [
+          "reverb/snapshots/rv05/fdn_diffusion",
+          "bench",
+          "4_house_dct_2",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "4_house_array",
+        "case_id": "4_house_perline_200_50",
+        "argv": [
+          "reverb/snapshots/rv08/fdn_damping",
+          "bench",
+          "4_house_perline_200_50",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "4_hadamard_scalar",
+        "case_id": "4_hadamard_dct_2",
+        "argv": [
+          "reverb/snapshots/rv05/fdn_diffusion",
+          "bench",
+          "4_hadamard_dct_2",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "4_hadamard_array",
+        "case_id": "4_hadamard_perline_200_50",
+        "argv": [
+          "reverb/snapshots/rv08/fdn_damping",
+          "bench",
+          "4_hadamard_perline_200_50",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "8_house_scalar",
+        "case_id": "8_house_dct_2",
+        "argv": [
+          "reverb/snapshots/rv05/fdn_diffusion",
+          "bench",
+          "8_house_dct_2",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "8_house_array",
+        "case_id": "8_house_perline_200_50",
+        "argv": [
+          "reverb/snapshots/rv08/fdn_damping",
+          "bench",
+          "8_house_perline_200_50",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "8_hadamard_scalar",
+        "case_id": "8_hadamard_dct_2",
+        "argv": [
+          "reverb/snapshots/rv05/fdn_diffusion",
+          "bench",
+          "8_hadamard_dct_2",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "8_hadamard_array",
+        "case_id": "8_hadamard_perline_200_50",
+        "argv": [
+          "reverb/snapshots/rv08/fdn_damping",
+          "bench",
+          "8_hadamard_perline_200_50",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "16_house_scalar",
+        "case_id": "16_house_dct_2",
+        "argv": [
+          "reverb/snapshots/rv05/fdn_diffusion",
+          "bench",
+          "16_house_dct_2",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "16_house_array",
+        "case_id": "16_house_perline_200_50",
+        "argv": [
+          "reverb/snapshots/rv08/fdn_damping",
+          "bench",
+          "16_house_perline_200_50",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "16_hadamard_scalar",
+        "case_id": "16_hadamard_dct_2",
+        "argv": [
+          "reverb/snapshots/rv05/fdn_diffusion",
+          "bench",
+          "16_hadamard_dct_2",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "16_hadamard_array",
+        "case_id": "16_hadamard_perline_200_50",
+        "argv": [
+          "reverb/snapshots/rv08/fdn_damping",
+          "bench",
+          "16_hadamard_perline_200_50",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "reference": "4_house_scalar",
+        "candidate": "4_house_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array"
+      },
+      {
+        "reference": "4_hadamard_scalar",
+        "candidate": "4_hadamard_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array"
+      },
+      {
+        "reference": "8_house_scalar",
+        "candidate": "8_house_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array"
+      },
+      {
+        "reference": "8_hadamard_scalar",
+        "candidate": "8_hadamard_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array"
+      },
+      {
+        "reference": "16_house_scalar",
+        "candidate": "16_house_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array"
+      },
+      {
+        "reference": "16_hadamard_scalar",
+        "candidate": "16_hadamard_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array"
+      }
+    ]
+  },
+  "environment": {
+    "captured_utc": "2026-11-05T05:27:26.536199+00:00",
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-14900K\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      41%\nCPU max MHz:                             6000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6374.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               896 KiB (24 instances)\nL1i cache:                               1.3 MiB (24 instances)\nL2 cache:                                32 MiB (12 instances)\nL3 cache:                                36 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "uname": "Linux debian 6.1.0-41-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.158-1 (2025-11-09) x86_64 GNU/Linux\n",
+    "governor": "powersave",
+    "intel_pstate": "active",
+    "turbo_disabled": "0"
+  },
+  "runner_sha256": "c5852632c411e85c3154b05af37a9352fc0942bf68a76ea80a0927a3c020ece1",
+  "statistics_sha256": "3a8e4637106d01cd86046f533560e30e028ddffb93cd9b0f8cdcb4f91a97ce5e",
+  "binary_sha256": {
+    "reverb/snapshots/rv05/fdn_diffusion": "1b4ec602f54ea2fb857097edf419d2a917e1f6d105875a79f849ffcdad9be9f4",
+    "reverb/snapshots/rv08/fdn_damping": "9764eb4ba1524e4130c318e2952987879f3d67b2dc2f24ee9ab4a5cd3d88d2bb"
+  },
+  "orders": [
+    [
+      2,
+      10,
+      1,
+      5,
+      7,
+      8,
+      4,
+      6,
+      9,
+      3,
+      0,
+      11
+    ],
+    [
+      10,
+      9,
+      3,
+      8,
+      6,
+      2,
+      4,
+      11,
+      5,
+      0,
+      7,
+      1
+    ],
+    [
+      4,
+      11,
+      0,
+      8,
+      5,
+      7,
+      9,
+      6,
+      2,
+      3,
+      10,
+      1
+    ],
+    [
+      7,
+      1,
+      0,
+      10,
+      4,
+      2,
+      8,
+      9,
+      11,
+      3,
+      5,
+      6
+    ],
+    [
+      9,
+      7,
+      2,
+      8,
+      4,
+      1,
+      10,
+      6,
+      11,
+      5,
+      3,
+      0
+    ],
+    [
+      11,
+      7,
+      1,
+      0,
+      10,
+      6,
+      5,
+      8,
+      2,
+      3,
+      9,
+      4
+    ],
+    [
+      6,
+      1,
+      7,
+      9,
+      0,
+      10,
+      2,
+      5,
+      8,
+      11,
+      3,
+      4
+    ],
+    [
+      11,
+      10,
+      9,
+      8,
+      7,
+      3,
+      1,
+      0,
+      4,
+      6,
+      2,
+      5
+    ],
+    [
+      10,
+      11,
+      0,
+      3,
+      8,
+      7,
+      4,
+      6,
+      9,
+      1,
+      2,
+      5
+    ],
+    [
+      3,
+      7,
+      6,
+      11,
+      9,
+      0,
+      1,
+      4,
+      2,
+      8,
+      10,
+      5
+    ]
+  ],
+  "status": "complete",
+  "blocks": [
+    {
+      "number": 1,
+      "started_utc": "2026-11-05T13:05:00.537223+00:00",
+      "started_ns": 51033,
+      "runs": [
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:05:00.537238+00:00",
+          "started_ns": 64093,
+          "finished_ns": 3016490694,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1515394,
+            "ns_per_frame": 7.892677083333333,
+            "burn_in_ns": 3001074562,
+            "burn_in_cycles": 1316,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:05:03.553729+00:00",
+          "started_ns": 3016552539,
+          "finished_ns": 6041675783,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6169775,
+            "ns_per_frame": 32.13424479166667,
+            "burn_in_ns": 3005518664,
+            "burn_in_cycles": 324,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:05:06.578913+00:00",
+          "started_ns": 6041736244,
+          "finished_ns": 9057563687,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1450403,
+            "ns_per_frame": 7.554182291666667,
+            "burn_in_ns": 3000850629,
+            "burn_in_cycles": 1380,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:05:09.594787+00:00",
+          "started_ns": 9057610503,
+          "finished_ns": 12075770780,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2588714,
+            "ns_per_frame": 13.482885416666667,
+            "burn_in_ns": 3002128612,
+            "burn_in_cycles": 772,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:05:12.613007+00:00",
+          "started_ns": 12075829575,
+          "finished_ns": 15097106785,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2683705,
+            "ns_per_frame": 13.977630208333334,
+            "burn_in_ns": 3004897040,
+            "burn_in_cycles": 744,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:05:15.634331+00:00",
+          "started_ns": 15097154780,
+          "finished_ns": 18120771372,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5241406,
+            "ns_per_frame": 27.298989583333334,
+            "burn_in_ns": 3005143275,
+            "burn_in_cycles": 381,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:05:18.658021+00:00",
+          "started_ns": 18120844674,
+          "finished_ns": 21141719011,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2482104,
+            "ns_per_frame": 12.927625,
+            "burn_in_ns": 3004824990,
+            "burn_in_cycles": 802,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:05:21.678951+00:00",
+          "started_ns": 21141774877,
+          "finished_ns": 24161976175,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2613201,
+            "ns_per_frame": 13.610421875,
+            "burn_in_ns": 3003984805,
+            "burn_in_cycles": 762,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:05:24.699197+00:00",
+          "started_ns": 24162020901,
+          "finished_ns": 27184206744,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5418996,
+            "ns_per_frame": 28.2239375,
+            "burn_in_ns": 3003290295,
+            "burn_in_cycles": 370,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:05:27.721432+00:00",
+          "started_ns": 27184255947,
+          "finished_ns": 30200925330,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1464096,
+            "ns_per_frame": 7.6255,
+            "burn_in_ns": 3001926122,
+            "burn_in_cycles": 1356,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:05:30.738149+00:00",
+          "started_ns": 30200973714,
+          "finished_ns": 33218017473,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1438993,
+            "ns_per_frame": 7.494755208333333,
+            "burn_in_ns": 3002058087,
+            "burn_in_cycles": 1384,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:05:33.755238+00:00",
+          "started_ns": 33218061550,
+          "finished_ns": 36247080435,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6016327,
+            "ns_per_frame": 31.335036458333335,
+            "burn_in_ns": 3009407047,
+            "burn_in_cycles": 332,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 36247106064
+    },
+    {
+      "number": 2,
+      "started_utc": "2026-11-05T13:05:41.784877+00:00",
+      "started_ns": 41247746236,
+      "runs": [
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:05:41.785051+00:00",
+          "started_ns": 41247875513,
+          "finished_ns": 44281944645,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6179765,
+            "ns_per_frame": 32.186276041666666,
+            "burn_in_ns": 3007054835,
+            "burn_in_cycles": 323,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:05:44.819170+00:00",
+          "started_ns": 44281993910,
+          "finished_ns": 47310903409,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5453100,
+            "ns_per_frame": 28.4015625,
+            "burn_in_ns": 3009849496,
+            "burn_in_cycles": 370,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:05:47.848135+00:00",
+          "started_ns": 47310958633,
+          "finished_ns": 50327676045,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1453320,
+            "ns_per_frame": 7.569375,
+            "burn_in_ns": 3001722850,
+            "burn_in_cycles": 1366,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:05:50.864899+00:00",
+          "started_ns": 50327722945,
+          "finished_ns": 53352607628,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5518309,
+            "ns_per_frame": 28.741192708333333,
+            "burn_in_ns": 3005793753,
+            "burn_in_cycles": 362,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:05:53.889831+00:00",
+          "started_ns": 53352655143,
+          "finished_ns": 56373185614,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2617478,
+            "ns_per_frame": 13.632697916666666,
+            "burn_in_ns": 3004576740,
+            "burn_in_cycles": 760,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:05:56.910442+00:00",
+          "started_ns": 56373265904,
+          "finished_ns": 59389566881,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1451026,
+            "ns_per_frame": 7.557427083333334,
+            "burn_in_ns": 3001457854,
+            "burn_in_cycles": 1381,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:05:59.926797+00:00",
+          "started_ns": 59389620505,
+          "finished_ns": 62409127887,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2490333,
+            "ns_per_frame": 12.970484375,
+            "burn_in_ns": 3003616135,
+            "burn_in_cycles": 799,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:06:02.946354+00:00",
+          "started_ns": 62409173393,
+          "finished_ns": 65431999393,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6012906,
+            "ns_per_frame": 31.31721875,
+            "burn_in_ns": 3003615962,
+            "burn_in_cycles": 332,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:06:05.969246+00:00",
+          "started_ns": 65432069990,
+          "finished_ns": 68452417558,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2592185,
+            "ns_per_frame": 13.500963541666666,
+            "burn_in_ns": 3004347198,
+            "burn_in_cycles": 780,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:06:08.989648+00:00",
+          "started_ns": 68452472017,
+          "finished_ns": 71469763678,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1413906,
+            "ns_per_frame": 7.36409375,
+            "burn_in_ns": 3002628492,
+            "burn_in_cycles": 1411,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:06:12.006985+00:00",
+          "started_ns": 71469809241,
+          "finished_ns": 74489648495,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2676368,
+            "ns_per_frame": 13.939416666666666,
+            "burn_in_ns": 3003492977,
+            "burn_in_cycles": 741,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:06:15.026872+00:00",
+          "started_ns": 74489696603,
+          "finished_ns": 77505917647,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1433262,
+            "ns_per_frame": 7.46490625,
+            "burn_in_ns": 3001252105,
+            "burn_in_cycles": 1389,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 77505948790
+    },
+    {
+      "number": 3,
+      "started_utc": "2026-11-05T13:06:23.043805+00:00",
+      "started_ns": 82506671154,
+      "runs": [
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:06:23.043983+00:00",
+          "started_ns": 82506806256,
+          "finished_ns": 85533975133,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2527715,
+            "ns_per_frame": 13.165182291666667,
+            "burn_in_ns": 3002521202,
+            "burn_in_cycles": 796,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:06:26.071197+00:00",
+          "started_ns": 85534021418,
+          "finished_ns": 88565806919,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6083435,
+            "ns_per_frame": 31.684557291666668,
+            "burn_in_ns": 3012168077,
+            "burn_in_cycles": 329,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:06:29.103031+00:00",
+          "started_ns": 88565854936,
+          "finished_ns": 91582366227,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1438654,
+            "ns_per_frame": 7.492989583333333,
+            "burn_in_ns": 3001803801,
+            "burn_in_cycles": 1391,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:06:32.119587+00:00",
+          "started_ns": 91582411591,
+          "finished_ns": 94608588408,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5198231,
+            "ns_per_frame": 27.074119791666668,
+            "burn_in_ns": 3007378942,
+            "burn_in_cycles": 383,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:06:35.145810+00:00",
+          "started_ns": 94608634017,
+          "finished_ns": 97628665944,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2572286,
+            "ns_per_frame": 13.397322916666667,
+            "burn_in_ns": 3004029991,
+            "burn_in_cycles": 783,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:06:38.165896+00:00",
+          "started_ns": 97628720230,
+          "finished_ns": 100649593869,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2679703,
+            "ns_per_frame": 13.956786458333333,
+            "burn_in_ns": 3004708350,
+            "burn_in_cycles": 742,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:06:41.186815+00:00",
+          "started_ns": 100649639319,
+          "finished_ns": 103674429256,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5432022,
+            "ns_per_frame": 28.29178125,
+            "burn_in_ns": 3005819985,
+            "burn_in_cycles": 371,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:06:44.211663+00:00",
+          "started_ns": 103674486666,
+          "finished_ns": 106692777961,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2639813,
+            "ns_per_frame": 13.749026041666667,
+            "burn_in_ns": 3002108883,
+            "burn_in_cycles": 755,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:06:47.229999+00:00",
+          "started_ns": 106692823373,
+          "finished_ns": 109710598760,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1465362,
+            "ns_per_frame": 7.63209375,
+            "burn_in_ns": 3002717994,
+            "burn_in_cycles": 1365,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:06:50.247821+00:00",
+          "started_ns": 109710644627,
+          "finished_ns": 112727973343,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1466321,
+            "ns_per_frame": 7.6370885416666665,
+            "burn_in_ns": 3002353789,
+            "burn_in_cycles": 1362,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:06:53.265196+00:00",
+          "started_ns": 112728020607,
+          "finished_ns": 115755727754,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6030864,
+            "ns_per_frame": 31.41075,
+            "burn_in_ns": 3008093039,
+            "burn_in_cycles": 331,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:06:56.292955+00:00",
+          "started_ns": 115755779411,
+          "finished_ns": 118772035249,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1435394,
+            "ns_per_frame": 7.476010416666667,
+            "burn_in_ns": 3001383602,
+            "burn_in_cycles": 1388,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 118772062491
+    },
+    {
+      "number": 4,
+      "started_utc": "2026-11-05T13:07:04.310106+00:00",
+      "started_ns": 123772972954,
+      "runs": [
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:07:04.310279+00:00",
+          "started_ns": 123773102455,
+          "finished_ns": 126797630054,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2683751,
+            "ns_per_frame": 13.977869791666667,
+            "burn_in_ns": 3002196948,
+            "burn_in_cycles": 741,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:07:07.334851+00:00",
+          "started_ns": 126797675636,
+          "finished_ns": 129813964823,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1441705,
+            "ns_per_frame": 7.508880208333333,
+            "burn_in_ns": 3001490251,
+            "burn_in_cycles": 1389,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:07:10.351185+00:00",
+          "started_ns": 129814009207,
+          "finished_ns": 132830398823,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1398480,
+            "ns_per_frame": 7.28375,
+            "burn_in_ns": 3001549756,
+            "burn_in_cycles": 1425,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:07:13.367623+00:00",
+          "started_ns": 132830447466,
+          "finished_ns": 135856520653,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6026896,
+            "ns_per_frame": 31.390083333333333,
+            "burn_in_ns": 3006698974,
+            "burn_in_cycles": 331,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:07:16.393742+00:00",
+          "started_ns": 135856566544,
+          "finished_ns": 138876164794,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2549123,
+            "ns_per_frame": 13.276682291666667,
+            "burn_in_ns": 3003459991,
+            "burn_in_cycles": 791,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:07:19.413387+00:00",
+          "started_ns": 138876210939,
+          "finished_ns": 141892526408,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1433052,
+            "ns_per_frame": 7.4638125,
+            "burn_in_ns": 3001369872,
+            "burn_in_cycles": 1388,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:07:22.429749+00:00",
+          "started_ns": 141892573193,
+          "finished_ns": 144917514953,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5159240,
+            "ns_per_frame": 26.871041666666667,
+            "burn_in_ns": 3006127504,
+            "burn_in_cycles": 386,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:07:25.454744+00:00",
+          "started_ns": 144917568231,
+          "finished_ns": 147940347447,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5556084,
+            "ns_per_frame": 28.9379375,
+            "burn_in_ns": 3003714493,
+            "burn_in_cycles": 360,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:07:28.477571+00:00",
+          "started_ns": 147940394800,
+          "finished_ns": 150970304106,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6069003,
+            "ns_per_frame": 31.609390625,
+            "burn_in_ns": 3010387372,
+            "burn_in_cycles": 329,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:07:31.507524+00:00",
+          "started_ns": 150970348374,
+          "finished_ns": 153986298734,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1520165,
+            "ns_per_frame": 7.917526041666667,
+            "burn_in_ns": 3000900667,
+            "burn_in_cycles": 1354,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:07:34.523530+00:00",
+          "started_ns": 153986353422,
+          "finished_ns": 157006954294,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2576628,
+            "ns_per_frame": 13.4199375,
+            "burn_in_ns": 3004593566,
+            "burn_in_cycles": 775,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:07:37.544177+00:00",
+          "started_ns": 157007001293,
+          "finished_ns": 160024810556,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2600673,
+            "ns_per_frame": 13.545171875,
+            "burn_in_ns": 3001701529,
+            "burn_in_cycles": 764,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 160024836699
+    },
+    {
+      "number": 5,
+      "started_utc": "2026-11-05T13:07:45.563012+00:00",
+      "started_ns": 165025879518,
+      "runs": [
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:07:45.563192+00:00",
+          "started_ns": 165026015413,
+          "finished_ns": 168058057765,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5422510,
+            "ns_per_frame": 28.242239583333333,
+            "burn_in_ns": 3005199048,
+            "burn_in_cycles": 368,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:07:48.595315+00:00",
+          "started_ns": 168058113130,
+          "finished_ns": 171076242016,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2679213,
+            "ns_per_frame": 13.954234375,
+            "burn_in_ns": 3002065923,
+            "burn_in_cycles": 744,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:07:51.613465+00:00",
+          "started_ns": 171076288812,
+          "finished_ns": 174092701720,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1442694,
+            "ns_per_frame": 7.51403125,
+            "burn_in_ns": 3001366433,
+            "burn_in_cycles": 1378,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:07:54.629924+00:00",
+          "started_ns": 174092747691,
+          "finished_ns": 177120892520,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5208986,
+            "ns_per_frame": 27.13013541666667,
+            "burn_in_ns": 3009550142,
+            "burn_in_cycles": 383,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:07:57.658123+00:00",
+          "started_ns": 177120946632,
+          "finished_ns": 180139917911,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2495412,
+            "ns_per_frame": 12.9969375,
+            "burn_in_ns": 3002927731,
+            "burn_in_cycles": 798,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:08:00.677138+00:00",
+          "started_ns": 180139962139,
+          "finished_ns": 183157435060,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1430591,
+            "ns_per_frame": 7.450994791666667,
+            "burn_in_ns": 3002520819,
+            "burn_in_cycles": 1393,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:08:03.694666+00:00",
+          "started_ns": 183157490307,
+          "finished_ns": 186186241282,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6319104,
+            "ns_per_frame": 32.912,
+            "burn_in_ns": 3008827201,
+            "burn_in_cycles": 321,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:08:06.723473+00:00",
+          "started_ns": 186186296778,
+          "finished_ns": 189206202842,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2655050,
+            "ns_per_frame": 13.828385416666666,
+            "burn_in_ns": 3003830941,
+            "burn_in_cycles": 760,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:08:09.743432+00:00",
+          "started_ns": 189206255267,
+          "finished_ns": 192229922180,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6067146,
+            "ns_per_frame": 31.59971875,
+            "burn_in_ns": 3004074524,
+            "burn_in_cycles": 330,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:08:12.767153+00:00",
+          "started_ns": 192229976811,
+          "finished_ns": 195247377302,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2589075,
+            "ns_per_frame": 13.484765625,
+            "burn_in_ns": 3001329693,
+            "burn_in_cycles": 780,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:08:15.784599+00:00",
+          "started_ns": 195247423052,
+          "finished_ns": 198263309799,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1466055,
+            "ns_per_frame": 7.635703125,
+            "burn_in_ns": 3000954672,
+            "burn_in_cycles": 1362,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:08:18.800542+00:00",
+          "started_ns": 198263366208,
+          "finished_ns": 201279154878,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1422335,
+            "ns_per_frame": 7.407994791666667,
+            "burn_in_ns": 3000789802,
+            "burn_in_cycles": 1421,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 201279181152
+    },
+    {
+      "number": 6,
+      "started_utc": "2026-11-05T13:08:26.817268+00:00",
+      "started_ns": 206280132871,
+      "runs": [
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:08:26.817437+00:00",
+          "started_ns": 206280261732,
+          "finished_ns": 209314293036,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6047152,
+            "ns_per_frame": 31.495583333333332,
+            "burn_in_ns": 3007016330,
+            "burn_in_cycles": 331,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:08:29.851518+00:00",
+          "started_ns": 209314342210,
+          "finished_ns": 212335613195,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2687482,
+            "ns_per_frame": 13.997302083333333,
+            "burn_in_ns": 3004886092,
+            "burn_in_cycles": 744,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:08:32.872839+00:00",
+          "started_ns": 212335662815,
+          "finished_ns": 215351695865,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1526077,
+            "ns_per_frame": 7.948317708333334,
+            "burn_in_ns": 3000996342,
+            "burn_in_cycles": 1311,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:08:35.888927+00:00",
+          "started_ns": 215351750421,
+          "finished_ns": 218369354072,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1451395,
+            "ns_per_frame": 7.5593489583333335,
+            "burn_in_ns": 3002695646,
+            "burn_in_cycles": 1378,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:08:38.906590+00:00",
+          "started_ns": 218369413800,
+          "finished_ns": 221397005956,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6074743,
+            "ns_per_frame": 31.639286458333334,
+            "burn_in_ns": 3007923640,
+            "burn_in_cycles": 331,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:08:41.934228+00:00",
+          "started_ns": 221397052415,
+          "finished_ns": 224416614912,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2639289,
+            "ns_per_frame": 13.746296875,
+            "burn_in_ns": 3003451984,
+            "burn_in_cycles": 761,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:08:44.953835+00:00",
+          "started_ns": 224416659690,
+          "finished_ns": 227437319876,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2560723,
+            "ns_per_frame": 13.337098958333334,
+            "burn_in_ns": 3004676092,
+            "burn_in_cycles": 777,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:08:47.974545+00:00",
+          "started_ns": 227437369378,
+          "finished_ns": 230465158347,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5539654,
+            "ns_per_frame": 28.852364583333333,
+            "burn_in_ns": 3008836205,
+            "burn_in_cycles": 362,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:08:51.002426+00:00",
+          "started_ns": 230465250130,
+          "finished_ns": 233481709975,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1434751,
+            "ns_per_frame": 7.4726614583333335,
+            "burn_in_ns": 3001761907,
+            "burn_in_cycles": 1386,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:08:54.018933+00:00",
+          "started_ns": 233481756687,
+          "finished_ns": 236499646211,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1564736,
+            "ns_per_frame": 8.149666666666667,
+            "burn_in_ns": 3002727695,
+            "burn_in_cycles": 1279,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:08:57.036872+00:00",
+          "started_ns": 236499695976,
+          "finished_ns": 239528571834,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5358554,
+            "ns_per_frame": 27.90913541666667,
+            "burn_in_ns": 3010172911,
+            "burn_in_cycles": 372,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:09:00.065795+00:00",
+          "started_ns": 239528619232,
+          "finished_ns": 242546918943,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2514126,
+            "ns_per_frame": 13.09440625,
+            "burn_in_ns": 3002394589,
+            "burn_in_cycles": 795,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 242546949363
+    },
+    {
+      "number": 7,
+      "started_utc": "2026-11-05T13:09:08.085348+00:00",
+      "started_ns": 247548221529,
+      "runs": [
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:09:08.085536+00:00",
+          "started_ns": 247548359535,
+          "finished_ns": 250573336646,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2689971,
+            "ns_per_frame": 14.010265625,
+            "burn_in_ns": 3002361393,
+            "burn_in_cycles": 739,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:09:11.110561+00:00",
+          "started_ns": 250573385535,
+          "finished_ns": 253589597537,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1440090,
+            "ns_per_frame": 7.50046875,
+            "burn_in_ns": 3001114031,
+            "burn_in_cycles": 1387,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:09:14.126821+00:00",
+          "started_ns": 253589645232,
+          "finished_ns": 256607858302,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2673311,
+            "ns_per_frame": 13.923494791666666,
+            "burn_in_ns": 3001980377,
+            "burn_in_cycles": 746,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:09:17.145081+00:00",
+          "started_ns": 256607904953,
+          "finished_ns": 259631846865,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5448149,
+            "ns_per_frame": 28.375776041666665,
+            "burn_in_ns": 3005012659,
+            "burn_in_cycles": 368,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:09:20.169070+00:00",
+          "started_ns": 259631893642,
+          "finished_ns": 262649198590,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1406376,
+            "ns_per_frame": 7.324875,
+            "burn_in_ns": 3002393029,
+            "burn_in_cycles": 1412,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:09:23.186458+00:00",
+          "started_ns": 262649282016,
+          "finished_ns": 265672618556,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6017773,
+            "ns_per_frame": 31.342567708333334,
+            "burn_in_ns": 3003802930,
+            "burn_in_cycles": 333,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:09:26.209848+00:00",
+          "started_ns": 265672672233,
+          "finished_ns": 268690190185,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1525197,
+            "ns_per_frame": 7.943734375,
+            "burn_in_ns": 3002568862,
+            "burn_in_cycles": 1314,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:09:29.227412+00:00",
+          "started_ns": 268690236305,
+          "finished_ns": 271711191261,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2580886,
+            "ns_per_frame": 13.442114583333334,
+            "burn_in_ns": 3004835512,
+            "burn_in_cycles": 780,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:09:32.248414+00:00",
+          "started_ns": 271711238319,
+          "finished_ns": 274735461162,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5275664,
+            "ns_per_frame": 27.477416666666667,
+            "burn_in_ns": 3005600262,
+            "burn_in_cycles": 378,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:09:35.272682+00:00",
+          "started_ns": 274735506231,
+          "finished_ns": 277762721345,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6266728,
+            "ns_per_frame": 32.639208333333336,
+            "burn_in_ns": 3007396729,
+            "burn_in_cycles": 319,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:09:38.299952+00:00",
+          "started_ns": 277762775668,
+          "finished_ns": 280779346264,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1489570,
+            "ns_per_frame": 7.758177083333333,
+            "burn_in_ns": 3001504285,
+            "burn_in_cycles": 1361,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:09:41.316571+00:00",
+          "started_ns": 280779394416,
+          "finished_ns": 283799025047,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2602628,
+            "ns_per_frame": 13.555354166666667,
+            "burn_in_ns": 3003530060,
+            "burn_in_cycles": 803,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 283799051876
+    },
+    {
+      "number": 8,
+      "started_utc": "2026-11-05T13:09:49.337561+00:00",
+      "started_ns": 288800426201,
+      "runs": [
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:09:49.337722+00:00",
+          "started_ns": 288800545623,
+          "finished_ns": 291840073447,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6105424,
+            "ns_per_frame": 31.799083333333332,
+            "burn_in_ns": 3004843014,
+            "burn_in_cycles": 325,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:09:52.377296+00:00",
+          "started_ns": 291840120455,
+          "finished_ns": 294864676474,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6011532,
+            "ns_per_frame": 31.3100625,
+            "burn_in_ns": 3004901510,
+            "burn_in_cycles": 331,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:09:55.401898+00:00",
+          "started_ns": 294864722404,
+          "finished_ns": 297893992742,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5514116,
+            "ns_per_frame": 28.719354166666665,
+            "burn_in_ns": 3010344668,
+            "burn_in_cycles": 357,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:09:58.431223+00:00",
+          "started_ns": 297894047446,
+          "finished_ns": 300923166621,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5356797,
+            "ns_per_frame": 27.899984375,
+            "burn_in_ns": 3010238384,
+            "burn_in_cycles": 367,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:10:01.460398+00:00",
+          "started_ns": 300923221277,
+          "finished_ns": 303943602485,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2666887,
+            "ns_per_frame": 13.890036458333332,
+            "burn_in_ns": 3004202411,
+            "burn_in_cycles": 748,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:10:04.480822+00:00",
+          "started_ns": 303943645830,
+          "finished_ns": 306960877105,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1482508,
+            "ns_per_frame": 7.721395833333333,
+            "burn_in_ns": 3002340569,
+            "burn_in_cycles": 1344,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:10:07.498106+00:00",
+          "started_ns": 306960930155,
+          "finished_ns": 309977911181,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1494471,
+            "ns_per_frame": 7.783703125,
+            "burn_in_ns": 3002179867,
+            "burn_in_cycles": 1335,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:10:10.515136+00:00",
+          "started_ns": 309977959797,
+          "finished_ns": 312994625978,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1401852,
+            "ns_per_frame": 7.3013125,
+            "burn_in_ns": 3001846800,
+            "burn_in_cycles": 1424,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:10:13.531858+00:00",
+          "started_ns": 312994681423,
+          "finished_ns": 316015314331,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2503454,
+            "ns_per_frame": 13.038822916666666,
+            "burn_in_ns": 3004564431,
+            "burn_in_cycles": 797,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:10:16.552548+00:00",
+          "started_ns": 316015371782,
+          "finished_ns": 319036390310,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2661517,
+            "ns_per_frame": 13.862067708333333,
+            "burn_in_ns": 3004829537,
+            "burn_in_cycles": 762,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:10:19.573613+00:00",
+          "started_ns": 319036436778,
+          "finished_ns": 322053580946,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1441665,
+            "ns_per_frame": 7.508671875,
+            "burn_in_ns": 3002228537,
+            "burn_in_cycles": 1381,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:10:22.590809+00:00",
+          "started_ns": 322053632703,
+          "finished_ns": 325071332890,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2557022,
+            "ns_per_frame": 13.317822916666668,
+            "burn_in_ns": 3001694632,
+            "burn_in_cycles": 779,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 325071358776
+    },
+    {
+      "number": 9,
+      "started_utc": "2026-11-05T13:10:30.609926+00:00",
+      "started_ns": 330072788564,
+      "runs": [
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:10:30.610083+00:00",
+          "started_ns": 330072907177,
+          "finished_ns": 333110489980,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6148881,
+            "ns_per_frame": 32.025421875,
+            "burn_in_ns": 3010152280,
+            "burn_in_cycles": 326,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:10:33.647712+00:00",
+          "started_ns": 333110536061,
+          "finished_ns": 336133608585,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6062235,
+            "ns_per_frame": 31.574140625,
+            "burn_in_ns": 3003449190,
+            "burn_in_cycles": 328,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:10:36.670831+00:00",
+          "started_ns": 336133655618,
+          "finished_ns": 339149761914,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1410338,
+            "ns_per_frame": 7.3455104166666665,
+            "burn_in_ns": 3001270490,
+            "burn_in_cycles": 1409,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:10:39.686984+00:00",
+          "started_ns": 339149808079,
+          "finished_ns": 342167647868,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1481655,
+            "ns_per_frame": 7.716953125,
+            "burn_in_ns": 3002892462,
+            "burn_in_cycles": 1367,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:10:42.704870+00:00",
+          "started_ns": 342167694354,
+          "finished_ns": 345189745675,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5277666,
+            "ns_per_frame": 27.48784375,
+            "burn_in_ns": 3003469448,
+            "burn_in_cycles": 381,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:10:45.726973+00:00",
+          "started_ns": 345189796708,
+          "finished_ns": 348208188736,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2695950,
+            "ns_per_frame": 14.04140625,
+            "burn_in_ns": 3002352921,
+            "burn_in_cycles": 746,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:10:48.745413+00:00",
+          "started_ns": 348208236695,
+          "finished_ns": 351225999883,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2503598,
+            "ns_per_frame": 13.039572916666666,
+            "burn_in_ns": 3001833890,
+            "burn_in_cycles": 798,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:10:51.763222+00:00",
+          "started_ns": 351226046015,
+          "finished_ns": 354245254043,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2603500,
+            "ns_per_frame": 13.559895833333334,
+            "burn_in_ns": 3003007470,
+            "burn_in_cycles": 763,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:10:54.782477+00:00",
+          "started_ns": 354245301087,
+          "finished_ns": 357273905076,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5486936,
+            "ns_per_frame": 28.577791666666666,
+            "burn_in_ns": 3009883996,
+            "burn_in_cycles": 363,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:10:57.811135+00:00",
+          "started_ns": 357273959208,
+          "finished_ns": 360290980710,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1439152,
+            "ns_per_frame": 7.495583333333333,
+            "burn_in_ns": 3002146660,
+            "burn_in_cycles": 1401,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:11:00.828215+00:00",
+          "started_ns": 360291039030,
+          "finished_ns": 363307014757,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1448675,
+            "ns_per_frame": 7.545182291666666,
+            "burn_in_ns": 3001011255,
+            "burn_in_cycles": 1381,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:11:03.844239+00:00",
+          "started_ns": 363307063073,
+          "finished_ns": 366327130067,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2559097,
+            "ns_per_frame": 13.328630208333333,
+            "burn_in_ns": 3004064553,
+            "burn_in_cycles": 778,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 366327156605
+    },
+    {
+      "number": 10,
+      "started_utc": "2026-11-05T13:11:11.865758+00:00",
+      "started_ns": 371328623547,
+      "runs": [
+        {
+          "job_id": "4_hadamard_array",
+          "started_utc": "2026-11-05T13:11:11.865913+00:00",
+          "started_ns": 371328737358,
+          "finished_ns": 374351306972,
+          "measurement": {
+            "case_id": "4_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1464005,
+            "ns_per_frame": 7.625026041666667,
+            "burn_in_ns": 3002186395,
+            "burn_in_cycles": 1361,
+            "checksum": "7e3b2d47da259424",
+            "peak": 0.20050836429017543,
+            "rms": 0.049234685063881276,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_array",
+          "started_utc": "2026-11-05T13:11:14.888541+00:00",
+          "started_ns": 374351364289,
+          "finished_ns": 377369776895,
+          "measurement": {
+            "case_id": "8_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2669269,
+            "ns_per_frame": 13.902442708333334,
+            "burn_in_ns": 3002301311,
+            "burn_in_cycles": 745,
+            "checksum": "1bee3463a4837acc",
+            "peak": 0.2144179619842569,
+            "rms": 0.06528465570454556,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_hadamard_scalar",
+          "started_utc": "2026-11-05T13:11:17.907000+00:00",
+          "started_ns": 377369824419,
+          "finished_ns": 380388200793,
+          "measurement": {
+            "case_id": "8_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2604492,
+            "ns_per_frame": 13.5650625,
+            "burn_in_ns": 3002249721,
+            "burn_in_cycles": 764,
+            "checksum": "ecd3c7d74bce4008",
+            "peak": 0.21429443592925082,
+            "rms": 0.06517485234052392,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_array",
+          "started_utc": "2026-11-05T13:11:20.925430+00:00",
+          "started_ns": 380388254333,
+          "finished_ns": 383414312307,
+          "measurement": {
+            "case_id": "16_hadamard_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6037574,
+            "ns_per_frame": 31.445697916666667,
+            "burn_in_ns": 3006345627,
+            "burn_in_cycles": 331,
+            "checksum": "0257d0b444eee371",
+            "peak": 0.1111474790983711,
+            "rms": 0.026251552984614374,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_array",
+          "started_utc": "2026-11-05T13:11:23.951543+00:00",
+          "started_ns": 383414366628,
+          "finished_ns": 386437214015,
+          "measurement": {
+            "case_id": "16_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5384278,
+            "ns_per_frame": 28.043114583333335,
+            "burn_in_ns": 3004066359,
+            "burn_in_cycles": 370,
+            "checksum": "b9eff3e7ae5c37f5",
+            "peak": 0.1554234918896426,
+            "rms": 0.040708148316174475,
+            "state_bytes": 342096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_scalar",
+          "started_utc": "2026-11-05T13:11:26.974442+00:00",
+          "started_ns": 386437265948,
+          "finished_ns": 389453345376,
+          "measurement": {
+            "case_id": "4_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1465638,
+            "ns_per_frame": 7.63353125,
+            "burn_in_ns": 3001326945,
+            "burn_in_cycles": 1350,
+            "checksum": "23aea42873420fe6",
+            "peak": 0.22004023209651974,
+            "rms": 0.05746776626731622,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_house_array",
+          "started_utc": "2026-11-05T13:11:29.990567+00:00",
+          "started_ns": 389453391420,
+          "finished_ns": 392470954642,
+          "measurement": {
+            "case_id": "4_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1487350,
+            "ns_per_frame": 7.746614583333334,
+            "burn_in_ns": 3002831358,
+            "burn_in_cycles": 1390,
+            "checksum": "936a3f7b54fae0a9",
+            "peak": 0.22144476973122162,
+            "rms": 0.05761687047309809,
+            "state_bytes": 94096,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_scalar",
+          "started_utc": "2026-11-05T13:11:33.008189+00:00",
+          "started_ns": 392471012581,
+          "finished_ns": 395491659664,
+          "measurement": {
+            "case_id": "8_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2532181,
+            "ns_per_frame": 13.188442708333334,
+            "burn_in_ns": 3004677282,
+            "burn_in_cycles": 795,
+            "checksum": "a98e8e795d954927",
+            "peak": 0.2831456064889025,
+            "rms": 0.06496218562321938,
+            "state_bytes": 172632,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "4_hadamard_scalar",
+          "started_utc": "2026-11-05T13:11:36.028883+00:00",
+          "started_ns": 395491707383,
+          "finished_ns": 398507770395,
+          "measurement": {
+            "case_id": "4_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1431408,
+            "ns_per_frame": 7.45525,
+            "burn_in_ns": 3001233833,
+            "burn_in_cycles": 1387,
+            "checksum": "bd7563eeef899ae6",
+            "peak": 0.1992673604520217,
+            "rms": 0.04925976300161131,
+            "state_bytes": 94072,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_house_scalar",
+          "started_utc": "2026-11-05T13:11:39.045032+00:00",
+          "started_ns": 398507855422,
+          "finished_ns": 401536163554,
+          "measurement": {
+            "case_id": "16_house_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5205142,
+            "ns_per_frame": 27.110114583333335,
+            "burn_in_ns": 3009671627,
+            "burn_in_cycles": 386,
+            "checksum": "6415580ed723886a",
+            "peak": 0.15431337494752911,
+            "rms": 0.040750762831144496,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "16_hadamard_scalar",
+          "started_utc": "2026-11-05T13:11:42.073399+00:00",
+          "started_ns": 401536222970,
+          "finished_ns": 404561849093,
+          "measurement": {
+            "case_id": "16_hadamard_dct_2",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6044908,
+            "ns_per_frame": 31.48389583333333,
+            "burn_in_ns": 3006058778,
+            "burn_in_cycles": 330,
+            "checksum": "18aecbda7911d25a",
+            "peak": 0.11110385544598071,
+            "rms": 0.026272895955626534,
+            "state_bytes": 341976,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "8_house_array",
+          "started_utc": "2026-11-05T13:11:45.099078+00:00",
+          "started_ns": 404561901762,
+          "finished_ns": 407581720152,
+          "measurement": {
+            "case_id": "8_house_perline_200_50",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2560972,
+            "ns_per_frame": 13.338395833333333,
+            "burn_in_ns": 3003721486,
+            "burn_in_cycles": 779,
+            "checksum": "6a409f0f0286c4ba",
+            "peak": 0.2834934307601525,
+            "rms": 0.06508751355578342,
+            "state_bytes": 172688,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 407581752560
+    }
+  ],
+  "finished_utc": "2026-11-05T13:11:48.120423+00:00",
+  "analysis": {
+    "unit": "ns/stereo-frame",
+    "method": "paired two-sided t, Holm across predeclared comparisons",
+    "summaries": {
+      "4_house_scalar": {
+        "mean": 7.420816145833333,
+        "sd": 0.11852836934004048,
+        "median": 7.386044270833334,
+        "min": 7.28375,
+        "max": 7.63353125
+      },
+      "4_house_array": {
+        "mean": 7.5929661458333335,
+        "sd": 0.1709810996976339,
+        "median": 7.504674479166667,
+        "min": 7.450994791666667,
+        "max": 7.948317708333334
+      },
+      "4_hadamard_scalar": {
+        "mean": 7.598554166666667,
+        "sd": 0.17672511257662238,
+        "median": 7.529606770833333,
+        "min": 7.45525,
+        "max": 7.943734375
+      },
+      "4_hadamard_array": {
+        "mean": 7.735641145833333,
+        "sd": 0.17552167168667937,
+        "median": 7.677020833333334,
+        "min": 7.569375,
+        "max": 8.149666666666667
+      },
+      "8_house_scalar": {
+        "mean": 13.125351041666667,
+        "sd": 0.18521543449378186,
+        "median": 13.066989583333333,
+        "min": 12.927625,
+        "max": 13.555354166666667
+      },
+      "8_house_array": {
+        "mean": 13.40499375,
+        "sd": 0.07131783961396261,
+        "median": 13.408630208333333,
+        "min": 13.317822916666668,
+        "max": 13.500963541666666
+      },
+      "8_hadamard_scalar": {
+        "mean": 13.710929166666666,
+        "sd": 0.15518049258985556,
+        "median": 13.689497395833333,
+        "min": 13.545171875,
+        "max": 14.010265625
+      },
+      "8_hadamard_array": {
+        "mean": 13.956061979166666,
+        "sd": 0.04533959355564395,
+        "median": 13.955510416666666,
+        "min": 13.890036458333332,
+        "max": 14.04140625
+      },
+      "16_house_scalar": {
+        "mean": 27.5943203125,
+        "sd": 0.6950067582595083,
+        "median": 27.388203125,
+        "min": 26.871041666666667,
+        "max": 28.852364583333333
+      },
+      "16_house_array": {
+        "mean": 28.372263020833334,
+        "sd": 0.3076402022683466,
+        "median": 28.333778645833334,
+        "min": 27.90913541666667,
+        "max": 28.9379375
+      },
+      "16_hadamard_scalar": {
+        "mean": 31.783458854166668,
+        "sd": 0.520697466644663,
+        "median": 31.561591145833333,
+        "min": 31.3100625,
+        "max": 32.912
+      },
+      "16_hadamard_array": {
+        "mean": 31.649963541666665,
+        "sd": 0.37821427957552933,
+        "median": 31.5869296875,
+        "min": 31.31721875,
+        "max": 32.639208333333336
+      }
+    },
+    "comparisons": [
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 7.420816145833333,
+          "sd": 0.11852836934004048,
+          "median": 7.386044270833334,
+          "min": 7.28375,
+          "max": 7.63353125
+        },
+        "after": {
+          "mean": 7.5929661458333335,
+          "sd": 0.1709810996976339,
+          "median": 7.504674479166667,
+          "min": 7.450994791666667,
+          "max": 7.948317708333334
+        },
+        "difference": {
+          "mean": 0.17215000000000008,
+          "sd": 0.15645365142317344,
+          "median": 0.13157812500000032,
+          "min": -0.016979166666666323,
+          "max": 0.48239062499999985
+        },
+        "differences_ns": [
+          0.059427083333333464,
+          0.10081249999999997,
+          -0.016979166666666323,
+          0.22513020833333286,
+          0.04300000000000015,
+          0.3889687500000001,
+          0.17559375,
+          0.48239062499999985,
+          0.15007291666666678,
+          0.11308333333333387
+        ],
+        "df": 9,
+        "t": 3.479535915243931,
+        "p": 0.006943632366562517,
+        "ci95": [
+          0.060229799990105845,
+          0.2840702000098943
+        ],
+        "shapiro_p": 0.24794690255826118,
+        "lag1": -0.13160934241724442,
+        "reference": "4_house_scalar",
+        "candidate": "4_house_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array",
+        "mean_ratio": 1.0231982569864178,
+        "p_holm": 0.02777452946625007
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 7.598554166666667,
+          "sd": 0.17672511257662238,
+          "median": 7.529606770833333,
+          "min": 7.45525,
+          "max": 7.943734375
+        },
+        "after": {
+          "mean": 7.735641145833333,
+          "sd": 0.17552167168667937,
+          "median": 7.677020833333334,
+          "min": 7.569375,
+          "max": 8.149666666666667
+        },
+        "difference": {
+          "mean": 0.13708697916666646,
+          "sd": 0.27901236244224786,
+          "median": 0.14572395833333296,
+          "min": -0.26717708333333334,
+          "max": 0.6770052083333331
+        },
+        "differences_ns": [
+          -0.26717708333333334,
+          0.01194791666666628,
+          0.004994791666666387,
+          0.45371354166666666,
+          0.12167187499999965,
+          0.6770052083333331,
+          -0.185557291666667,
+          0.21272395833333313,
+          0.17177083333333343,
+          0.16977604166666627
+        ],
+        "df": 9,
+        "t": 1.553720014138972,
+        "p": 0.15467057240277737,
+        "ci95": [
+          -0.06250644115758569,
+          0.3366803994909186
+        ],
+        "shapiro_p": 0.7300452990760016,
+        "lag1": -0.3008790377162609,
+        "reference": "4_hadamard_scalar",
+        "candidate": "4_hadamard_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array",
+        "mean_ratio": 1.0180411925953017,
+        "p_holm": 0.30934114480555475
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 13.125351041666667,
+          "sd": 0.18521543449378186,
+          "median": 13.066989583333333,
+          "min": 12.927625,
+          "max": 13.555354166666667
+        },
+        "after": {
+          "mean": 13.40499375,
+          "sd": 0.07131783961396261,
+          "median": 13.408630208333333,
+          "min": 13.317822916666668,
+          "max": 13.500963541666666
+        },
+        "difference": {
+          "mean": 0.27964270833333327,
+          "sd": 0.20431822914535017,
+          "median": 0.26084635416666746,
+          "min": -0.11323958333333373,
+          "max": 0.5552604166666661
+        },
+        "differences_ns": [
+          0.5552604166666661,
+          0.530479166666666,
+          0.23214062499999955,
+          0.14325520833333272,
+          0.48782812500000006,
+          0.24269270833333323,
+          -0.11323958333333373,
+          0.2790000000000017,
+          0.2890572916666674,
+          0.1499531249999997
+        ],
+        "df": 9,
+        "t": 4.3280910033846896,
+        "p": 0.0019104276913720737,
+        "ci95": [
+          0.13348225209851028,
+          0.42580316456815626
+        ],
+        "shapiro_p": 0.4689200219568711,
+        "lag1": 0.1399275338161771,
+        "reference": "8_house_scalar",
+        "candidate": "8_house_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array",
+        "mean_ratio": 1.021305541272428,
+        "p_holm": 0.011462566148232442
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 13.710929166666666,
+          "sd": 0.15518049258985556,
+          "median": 13.689497395833333,
+          "min": 13.545171875,
+          "max": 14.010265625
+        },
+        "after": {
+          "mean": 13.956061979166666,
+          "sd": 0.04533959355564395,
+          "median": 13.955510416666666,
+          "min": 13.890036458333332,
+          "max": 14.04140625
+        },
+        "difference": {
+          "mean": 0.2451328124999998,
+          "sd": 0.17988884271562625,
+          "median": 0.278861979166666,
+          "min": -0.08677083333333435,
+          "max": 0.4815104166666657
+        },
+        "differences_ns": [
+          0.367208333333334,
+          0.30671874999999993,
+          0.207760416666666,
+          0.4326979166666671,
+          0.12584895833333398,
+          0.25100520833333206,
+          -0.08677083333333435,
+          0.02796874999999943,
+          0.4815104166666657,
+          0.33738020833333415
+        ],
+        "df": 9,
+        "t": 4.309205646335823,
+        "p": 0.0019639731463968945,
+        "ci95": [
+          0.11644808655630587,
+          0.3738175384436937
+        ],
+        "shapiro_p": 0.7980905343202267,
+        "lag1": 0.05205598170925823,
+        "reference": "8_hadamard_scalar",
+        "candidate": "8_hadamard_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array",
+        "mean_ratio": 1.0178786433450444,
+        "p_holm": 0.011462566148232442
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 27.5943203125,
+          "sd": 0.6950067582595083,
+          "median": 27.388203125,
+          "min": 26.871041666666667,
+          "max": 28.852364583333333
+        },
+        "after": {
+          "mean": 28.372263020833334,
+          "sd": 0.3076402022683466,
+          "median": 28.333778645833334,
+          "min": 27.90913541666667,
+          "max": 28.9379375
+        },
+        "difference": {
+          "mean": 0.7779427083333331,
+          "sd": 0.8391156314828665,
+          "median": 0.9289739583333336,
+          "min": -0.943229166666665,
+          "max": 2.0668958333333336
+        },
+        "differences_ns": [
+          0.9249479166666674,
+          -0.33963020833333246,
+          1.2176614583333318,
+          2.0668958333333336,
+          1.112104166666665,
+          -0.943229166666665,
+          0.8983593749999983,
+          0.8193697916666665,
+          1.0899479166666666,
+          0.9329999999999998
+        ],
+        "df": 9,
+        "t": 2.93174236678919,
+        "p": 0.01670959172296855,
+        "ci95": [
+          0.1776755464441293,
+          1.378209870222537
+        ],
+        "shapiro_p": 0.06418112700347745,
+        "lag1": -0.05970820264330256,
+        "reference": "16_house_scalar",
+        "candidate": "16_house_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array",
+        "mean_ratio": 1.02819213155183,
+        "p_holm": 0.05012877516890565
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 31.783458854166668,
+          "sd": 0.520697466644663,
+          "median": 31.561591145833333,
+          "min": 31.3100625,
+          "max": 32.912
+        },
+        "after": {
+          "mean": 31.649963541666665,
+          "sd": 0.37821427957552933,
+          "median": 31.5869296875,
+          "min": 31.31721875,
+          "max": 32.639208333333336
+        },
+        "difference": {
+          "mean": -0.13349531249999985,
+          "sd": 0.7606368291936337,
+          "median": -0.09095052083333321,
+          "min": -1.312281249999998,
+          "max": 1.296640625000002
+        },
+        "differences_ns": [
+          -0.7992083333333326,
+          -0.8690572916666675,
+          0.2738072916666674,
+          0.21930729166666652,
+          -1.312281249999998,
+          -0.14370312500000182,
+          1.296640625000002,
+          0.48902083333333124,
+          -0.45128125000000097,
+          -0.03819791666666461
+        ],
+        "df": 9,
+        "t": -0.5549944839030145,
+        "p": 0.5924221773214523,
+        "ci95": [
+          -0.6776221211992945,
+          0.4106314961992949
+        ],
+        "shapiro_p": 0.9702380831811657,
+        "lag1": 0.11809120770022027,
+        "reference": "16_hadamard_scalar",
+        "candidate": "16_hadamard_array",
+        "question": "same delay lengths, input/output matrices and AP2; fixed scalar damping vs per-line array",
+        "mean_ratio": 0.9957998494401593,
+        "p_holm": 0.5924221773214523
+      }
+    ]
+  }
+}
