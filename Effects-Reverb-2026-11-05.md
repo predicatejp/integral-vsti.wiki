@@ -12,4 +12,7 @@ Schroeder/Moorer、フィードバック遅延網（FDN）、プレート型、�
 
 ## 調査記録
 
-方式・実験・比較・参考資料をこのページの子ページとして追加する。共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。
+- [方式・数式・比較の軸](Effects-Reverb-Methods-2026-11-05)
+- [RV01: comb/allpassとFDNの音響・処理負荷](Effects-Reverb-RV01-2026-11-05)
+
+共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。

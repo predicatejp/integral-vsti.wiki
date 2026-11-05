@@ -1,0 +1,199 @@
+{
+  "experiment": "RV01",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "seed": 2026110541,
+  "jobs": [
+    {
+      "id": "bypass",
+      "case_id": "bypass",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "bypass",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "comb4",
+      "case_id": "comb4",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "comb4",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "comb8",
+      "case_id": "comb8",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "comb8",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fdn4_house",
+      "case_id": "fdn4_house",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "fdn4_house",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fdn4_hadamard",
+      "case_id": "fdn4_hadamard",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "fdn4_hadamard",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fdn8_house",
+      "case_id": "fdn8_house",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "fdn8_house",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fdn8_hadamard",
+      "case_id": "fdn8_hadamard",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "fdn8_hadamard",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fdn16_house",
+      "case_id": "fdn16_house",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "fdn16_house",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fdn16_hadamard",
+      "case_id": "fdn16_hadamard",
+      "argv": [
+        "reverb/prototype/reverb",
+        "bench",
+        "fdn16_hadamard",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "comb4",
+      "candidate": "comb8",
+      "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+    },
+    {
+      "reference": "comb4",
+      "candidate": "fdn4_house",
+      "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+    },
+    {
+      "reference": "comb4",
+      "candidate": "fdn4_hadamard",
+      "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+    },
+    {
+      "reference": "comb4",
+      "candidate": "fdn8_house",
+      "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+    },
+    {
+      "reference": "comb4",
+      "candidate": "fdn8_hadamard",
+      "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+    },
+    {
+      "reference": "comb4",
+      "candidate": "fdn16_house",
+      "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+    },
+    {
+      "reference": "comb4",
+      "candidate": "fdn16_hadamard",
+      "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+    },
+    {
+      "reference": "fdn4_house",
+      "candidate": "fdn4_hadamard",
+      "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593"
+    },
+    {
+      "reference": "fdn8_house",
+      "candidate": "fdn8_hadamard",
+      "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593"
+    },
+    {
+      "reference": "fdn16_house",
+      "candidate": "fdn16_hadamard",
+      "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593"
+    }
+  ],
+  "conditions": {
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "rt60_seconds": 2,
+    "damping_hz": 6000,
+    "input": "deterministic decaying 3-sine chord plus noise, stereo phase offsets",
+    "compiler_flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ]
+  }
+}
