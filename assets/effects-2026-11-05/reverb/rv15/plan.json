@@ -1,0 +1,136 @@
+{
+  "experiment": "RV15",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 2026110515,
+  "jobs": [
+    {
+      "id": "8_dense_fixed",
+      "case_id": "8_dense_fixed",
+      "argv": [
+        "reverb/parametric_matrix/effects",
+        "bench",
+        "8_dense_fixed",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "8_butterfly_fixed",
+      "case_id": "8_butterfly_fixed",
+      "argv": [
+        "reverb/parametric_matrix/effects",
+        "bench",
+        "8_butterfly_fixed",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "8_dense_mod",
+      "case_id": "8_dense_mod",
+      "argv": [
+        "reverb/parametric_matrix/effects",
+        "bench",
+        "8_dense_mod",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "8_butterfly_mod",
+      "case_id": "8_butterfly_mod",
+      "argv": [
+        "reverb/parametric_matrix/effects",
+        "bench",
+        "8_butterfly_mod",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "16_dense_fixed",
+      "case_id": "16_dense_fixed",
+      "argv": [
+        "reverb/parametric_matrix/effects",
+        "bench",
+        "16_dense_fixed",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "16_butterfly_fixed",
+      "case_id": "16_butterfly_fixed",
+      "argv": [
+        "reverb/parametric_matrix/effects",
+        "bench",
+        "16_butterfly_fixed",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "16_dense_mod",
+      "case_id": "16_dense_mod",
+      "argv": [
+        "reverb/parametric_matrix/effects",
+        "bench",
+        "16_dense_mod",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "16_butterfly_mod",
+      "case_id": "16_butterfly_mod",
+      "argv": [
+        "reverb/parametric_matrix/effects",
+        "bench",
+        "16_butterfly_mod",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "8_dense_fixed",
+      "candidate": "8_butterfly_fixed",
+      "question": "同じ反射kernel積をdense/段階butterflyで適用し、係数更新を含む費用を比較する"
+    },
+    {
+      "reference": "8_dense_mod",
+      "candidate": "8_butterfly_mod",
+      "question": "同じ反射kernel積をdense/段階butterflyで適用し、係数更新を含む費用を比較する"
+    },
+    {
+      "reference": "16_dense_fixed",
+      "candidate": "16_butterfly_fixed",
+      "question": "同じ反射kernel積をdense/段階butterflyで適用し、係数更新を含む費用を比較する"
+    },
+    {
+      "reference": "16_dense_mod",
+      "candidate": "16_butterfly_mod",
+      "question": "同じ反射kernel積をdense/段階butterflyで適用し、係数更新を含む費用を比較する"
+    }
+  ]
+}

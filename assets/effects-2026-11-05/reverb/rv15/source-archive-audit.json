@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "archive_sha256": "0f0c4bacd586be248d7bd033bab3957cd9dbe2b408564e9d07ba529e976bd43a",
+  "source_members_verified": 26,
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "reverb/parametric_matrix/build.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "reverb/parametric_matrix/analyze.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"validation_records\": 86, \"audio_conditions\": 8, \"max_dense_fast\": 6.938893903907228e-18}\n",
+      "stderr": ""
+    }
+  ],
+  "conditions_metrics_validation_equal": true,
+  "curve_arrays_bits_equal": true,
+  "scope": "Independent safe extraction; build and acoustic/validation regeneration. Performance awaits registered measurement."
+}

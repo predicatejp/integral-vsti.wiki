@@ -96,3 +96,11 @@ DM17の140条件と独立した全履歴参照は`python3 analysis/time_varying_
 ```sh
 python analysis/plot_performance.py --input results/confirmation/DM01-performance.json --output results/confirmation/DM01 --label "DM01 confirmation"
 ```
+
+## DM06 3秒burn-in確認
+
+初回と同じ固定バイナリ・18条件、確認planと全runは`results/confirmation/`に保存する。
+
+```sh
+python analysis/plot_realizations.py --input results/confirmation/DM06-performance.json --output results/confirmation/DM06 --label "DM06 confirmation"
+```

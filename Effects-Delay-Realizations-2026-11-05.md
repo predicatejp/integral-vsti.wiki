@@ -2,6 +2,37 @@
 
 [調査索引](Effects-2026-11-05) / [Delay](Effects-Delay-2026-11-05)
 
+## 3秒burn-inによる独立確認
+
+同じ固定バイナリの18条件を、wall-clock burn-in3秒、10ブロック、5秒cooldownで事前登録どおり再測定した。準備2秒／測定4秒音声、48kHz・256frames・f64・FTZ/DAZ offを維持し、全180runの音声checksumが初回と一致した。seedは 202611056115。
+
+[[assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06/realization-cost.png|alt=3秒burn-in確認]]
+
+| 実装 | 固定Delay | Chorus2 | Flanger |
+| --- | ---: | ---: | ---: |
+| Cubic Farrow | 2.619820 | 19.749498 | 10.104794 |
+| Cubic直接係数 | 1.536422 | 21.850959 | 11.021434 |
+| AP Direct [0.5,1.5) | 1.778414 | 15.270591 | 7.820646 |
+| AP Normalized [0.5,1.5) | 1.748782 | 18.862938 | 9.865914 |
+| AP Direct [0,1) | 1.787016 | 16.665105 | 7.599032 |
+| AP Normalized [0,1) | 1.797670 | 18.455671 | 9.677665 |
+
+単位はns/stereo frame。対応差・個別95%CI・全15比較のHolm補正は[確認統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06/statistics.md)へ保存した。初回との分類変更は3/15件。
+
+- delay-fixed-allpass1-zero → delay-fixed-allpass1-normalized-zero: slower → not_detected、Holm p 0.0363959 → 1。
+- chorus2-allpass1 → chorus2-allpass1-zero: faster → not_detected、Holm p 0.00173154 → 1。
+- chorus2-allpass1-zero → chorus2-allpass1-normalized-zero: slower → not_detected、Holm p 3.73653e-14 → 1。
+
+ChorusのDirect AP [0,1)は、10回中1回が31.303563 ns/frame、残る9回は14.952896〜15.330932だった。全値を残す平均は16.665105、中央値15.006245、SD 5.144616。この分散を図の区間と対応検定へそのまま反映した。
+
+直接CubicのFarrowに対する差は、固定／Chorus／Flangerの順に -41.35% / +10.64% / +9.07% で、3条件ともHolm補正後p<0.05だった。
+
+初回と確認は別の無作為化ブロックであり、変化をburn-in長だけの因果効果と解釈しない。外れ値を除去せず全値を残した。
+
+[確認の全run](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-plan.json) · [照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-integrity.json)
+
+## 初回10ms以上の測定
+
 同じ3次補間でも、固定Delayでは直接係数形が速く、動くChorus/FlangerではFarrow形が速かった。正規化allpassのenergy保存は、動く条件で約24%の追加処理時間を要した。方式と設定変化の頻度を分けて比較する必要がある。
 
 [[assets/effects-2026-11-05/delay_modulation/results/realizations/realization-cost.png|alt=実装形のCPU比較]]

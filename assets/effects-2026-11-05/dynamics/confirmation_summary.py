@@ -19,7 +19,7 @@ for name in FAMILIES:
   assert(old['reference'],old['candidate'])==(new['reference'],new['candidate'])
   pairs.append({'reference':old['reference'],'candidate':old['candidate'],'exploration':old,'confirmation':new,'direction_changed':bool(np.sign(old['difference']['mean'])!=np.sign(new['difference']['mean'])),'significance_changed':bool((old['p_holm']is not None and old['p_holm']<.05)!=(new['p_holm']is not None and new['p_holm']<.05))})
  records.append({'family':name,'jobs':len(after['plan']['jobs']),'blocks':len(after['blocks']),'seed':after['plan']['seed'],'comparisons':pairs,'exploration_summaries':a['summaries'],'confirmation_summaries':b['summaries'],'confirmation_sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
-columns=min(3,max(1,len(records)));rows=(max(1,len(records))+columns-1)//columns
+columns=1 if len(records)<=1 else 2 if len(records)<=4 else 3;rows=(max(1,len(records))+columns-1)//columns
 fig,axes=plt.subplots(rows,columns,figsize=(6.5*columns,5.5*rows),layout='constrained',squeeze=False)
 for ax,name in zip(axes.flat,[r['family']for r in records]):
  record=next((r for r in records if r['family']==name),None)
@@ -36,13 +36,17 @@ lines=['# Dynamics: 3秒burn-inによる確認測定','','[調査索引](https:/
 for r in records:
  def significant(side):return sum(c[side]['p_holm']is not None and c[side]['p_holm']<.05 for c in r['comparisons'])
  lines.append(f"| {r['family']} | {r['jobs']} | {len(r['comparisons'])} | {r['seed']} | {significant('exploration')} | {significant('confirmation')} | {sum(c['significance_changed']for c in r['comparisons'])} | {sum(c['direction_changed']for c in r['comparisons'])} |")
-lines+=['','「有意」は短縮・増加の両方を含む。判定の変化がなくても効果量が完全に一致するという意味ではない。差を検出しないことも同等性の証明とはしない。','','## 変化した比較','','| 族・比較 | 初回差 ns/frame | 確認差 ns/frame | 確認差95%CI | 初回Holm p | 確認Holm p |','|---|---:|---:|---|---:|---:|']
+lines+=['','「有意」は短縮・増加の両方を含む。判定の変化がなくても効果量が完全に一致するという意味ではない。差を検出しないことも同等性の証明とはしない。95%CIは個別比較の区間で、Holm補正した同時信頼区間ではない。検定の標本は各族10個のブロック内対応差とする。','','## 変化した比較','','| 族・比較 | 初回差 ns/frame | 確認差 ns/frame | 確認差95%CI | 初回Holm p | 確認Holm p |','|---|---:|---:|---|---:|---:|']
 changed=[]
 for r in records:
  for c in r['comparisons']:
   if not(c['significance_changed']or c['direction_changed']):continue
   a,b=c['exploration'],c['confirmation'];ci=b['ci95'];changed.append(c);lines.append(f"| {r['family']} {c['reference']} → {c['candidate']} | {a['difference']['mean']:+.6f} | {b['difference']['mean']:+.6f} | [{ci[0]:+.6f}, {ci[1]:+.6f}] | {a['p_holm']:.5g} | {b['p_holm']:.5g} |")
 if not changed:lines.append('| 掲載した比較では判定・平均差符号の変化なし | — | — | — | — | — |')
+if any(r['family']=='DX04'for r in records):
+ lines+=['','DX04ではIIR RMSのDrumsで、検出後Maxの追加費用が確認実験で有意となった。Padでは平均差の符号が変わったが、初回・確認ともHolm補正後に差を検出しておらず、速度順位の逆転を示す結果とは扱わない。']
+if any(r['family']=='DX05'for r in records):
+ lines+=['','DX05で判定が変化した9比較は、初回・確認の平均差がいずれも正である。約0.15〜0.22 ns/frameの小さい追加費用では、ばらつきと多重比較補正により検出の有無が変わった。初回のInverse Triangle・1ms・Bassにあった大きい1試行も含め、各実験で固定した全10試行を保持する。平均差が小さくなり有意になった比較もあり、p値の変化を効果量の増大や速度の逆転とは読み替えない。']
 lines+=['','## 再現資料','','[初回・確認の全統計を対応付けたJSON](../../results/confirmation/comparison-summary.json)、[図と本文の生成](../../confirmation_summary.py)、[完了後監査コード](../../../common/audit_confirmations.py)。','']
 for r in records:
  label=r['family'];original=registry['families'][label]['original_result'];lines.append(f'- {label}: [3秒確認の全試行](../../../common/confirmation/{label}-performance.json)、[事前plan](../../../common/confirmation/{label}-plan.json)、[初回結果](../../../{original})')
