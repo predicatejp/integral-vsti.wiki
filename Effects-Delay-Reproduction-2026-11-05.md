@@ -2,7 +2,7 @@
 
 [調査索引](Effects-2026-11-05) / [Delay](Effects-Delay-2026-11-05)
 
-4つの性能族は計104条件を各10ブロック測定した。計測runner・統計コード・plan・実測バイナリのSHA-256を結果と照合し、全て一致した。音響分析の入力・LFO seed・時間軌跡は固定ソースへ収録する。
+4つの性能族は計104条件を各10ブロック測定した。計測runner・統計コード・plan・実測バイナリのSHA-256を結果と照合し、全て一致した。DM01は同じ全44条件を3秒burn-inで独立確認し、初回と別の記録として保持した。音響分析の入力・LFO seed・時間軌跡は固定ソースへ収録する。
 
 ## 資料
 
@@ -12,6 +12,7 @@
 - [収録ファイルの指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/archive-members.json)
 - [大きいNPZ/WAV原データの指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/raw-data-manifest.json)
 - [リンク・固定source・正式測定の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/audit.json)
+- [参考資料9種類の著者・年・題名の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/references/bibliography-audit.json)
 - [独立展開後のビルド・回帰試験](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/extracted-build.json)
 
 archiveから独立したディレクトリへ展開し、固定4ソースの6バイナリ、4つの音響probe、2つのunit-testバイナリをビルドした。unit test計8件と、DM11の全出力・最終状態を比較する分割条件計144件が成功した。大きい音響NPZ/WAVは各実験ページのassetとして保持し、archiveのコードから全入力とともに再生成できる。

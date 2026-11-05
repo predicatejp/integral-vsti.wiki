@@ -7,7 +7,7 @@
 | 一次資料 | 本調査で確認する点 |
 |---|---|
 | Robert Bristow-Johnson, [Audio EQ Cookbook](https://www.w3.org/TR/audio-eq-cookbook/), W3C Working Group Note, 2021 | Bell・棚型の係数、Qと帯域幅と棚傾斜の区別。W3CのNoteでありRecommendationとは区別する。 |
-| Andrew Simper, [Linear Trapezoidal Integrated State Variable Filter](https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf), 2013/2016 | 台形積分SVF、出力の混合によるEQ。著者の[技術資料ページ](https://cytomic.com/technical-papers/)から公開。 |
+| Andrew Simper, [State Variable Filter (SvfLinearTrapOptimised2)](https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf), 2013/2016 | 台形積分SVF、出力の混合によるEQ。著者の[技術資料ページ](https://cytomic.com/technical-papers/)の表記を使用。 |
 | Andrew Simper, [Convert between Trapezoidal SVF and DF1 Biquad](https://cytomic.com/files/dsp/Convert-TrapSVF-DF1.pdf) | 固定時の係数変換と等価性。 |
 | Aaron Wishnick, [Time-Varying Filters for Musical Applications](https://www.dafx.de/paper-archive/2014/dafx14_aaron_wishnick_time_varying_filters_for_.pdf), DAFx-14 | SVFの時変安定性、DC入力に対する過渡応答、係数変更と状態の関係。 |
 | SciPy, [firwin2](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.firwin2.html) | 周波数サンプリングと窓による線形位相FIRの設計。再現実験はSciPy 1.17.1を使用。 |

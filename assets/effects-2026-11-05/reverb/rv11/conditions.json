@@ -1,0 +1,22 @@
+{
+  "rate": 48000,
+  "duration_seconds": 6,
+  "fft_length": 576000,
+  "fft_window": "rectangular full 6 s impulse response, zero-padded; no spectral smoothing in saved ratios",
+  "network": "frozen RV05 DCT input, gain0.7 input allpass; orders4/8/16, Householder/Hadamard",
+  "input": [
+    "left-only unit impulse",
+    "coincident stereo unit impulses"
+  ],
+  "comparison": "input allpass stages0 versus4; all other network parameters identical",
+  "allpass_lengths_samples": [
+    241,
+    359,
+    499,
+    719
+  ],
+  "single_path_identity": "H_ap4(z)=H_ap0(z)*AP_left(z), each output separately",
+  "ratio_validity": "20..20000 Hz and reference magnitude above 1e-5 of its fullband maximum",
+  "binary_sha256": "1b4ec602f54ea2fb857097edf419d2a917e1f6d105875a79f849ffcdad9be9f4",
+  "density": "20 ms RMS threshold, 5 ms hop, Gaussian expected exceedance normalization; first crossing is not a sustained-density guarantee"
+}

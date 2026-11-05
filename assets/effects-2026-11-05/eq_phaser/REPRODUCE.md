@@ -75,3 +75,5 @@ EQPH06の図・統計は`python code/summarize_benchmark_slp.py`、命令列の�
 聴取WAVは`python code/create_listening_examples.py`で`audio/`へ生成する。先にEQ01/EQ09で`eq-static.npz`と`eq-minimum-phase.npz`を生成しておく。全25ファイルを共通gainで処理し、各ファイル6秒・48kHz stereo/24-bit PCMとする。再現可能なWAVはソースアーカイブへ重複格納せず、EQ13/PH12から個別取得できる。
 
 WAVのヘッダー、全hash、24-bit復号後のpeak/RMSは`python code/audit_listening_examples.py`で照合する。高域Bellの数値範囲EQ14は`python code/audit_nyquist_domain.py`で再生成する。係数評価器のassert拒否も結果として保存し、core dumpは作成しない。
+
+実時間burn-inを3000ms以上にした独立確認のEQPH01-C3Sは、初回と同じbinary・条件・比較族を使い、別seed202611056108で10ブロック実施した。`python code/summarize_confirmation.py EQPH01`で全統計と初回/確認の比較図を再生成する。スクリプトはbinary hash、burn-in以外の引数、比較組とplanのSHA256を照合する。再測定する場合は共通runnerへ`eq_phaser/data/EQPH01-C3S-plan.json`と新しい出力ファイルを渡す。初回・確認の既存生値は上書きしない。

@@ -4,7 +4,7 @@
 
 | 重視する性質 | 比較対象 | 実験から読める交換条件 |
 |---|---|---|
-| 固定echoの小さいCPU | nearest / linear | 今回は1.28 / 1.26 ns/stereo frame。nearestは時刻量子化、linearは高域減衰を持つ |
+| 固定echoの小さいCPU | nearest / linear | 3秒burn-in確認で1.26 / 1.25 ns/stereo frame。nearestは時刻量子化、linearは高域減衰を持つ |
 | 高域を含む小数時間の忠実度 | Lagrange / sinc | 48 kHz・半sample・18 kHzでLagrange3は−5.26 dB、sinc32は＋0.0028 dB |
 | feedback内の振幅維持 | allpass / sinc | allpassは固定利得が平坦だが位相近似と時変状態が課題。sincも小さいリップルを持つ |
 | Timeを即時反映 | step | 読出し波形が不連続になる |

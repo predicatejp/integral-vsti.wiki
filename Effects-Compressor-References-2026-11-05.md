@@ -8,3 +8,5 @@
 - **AES書誌ページ**: [Journal of the Audio Engineering Society 60(6), 399–408](https://aes.org/publications/elibrary/elibrary-page/?id=16354)。著者・巻号・論文概要を確認できる。
 
 [機械可読の書誌一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/references/references.json)に用途とURLを保存した。
+
+[著者名・年・題名を一次資料と照合した記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/references/bibliography-audit.json)。Lemireの2006年は誌面の刊行年であり、リンク先arXiv最新版の改訂年2007年とは区別する。

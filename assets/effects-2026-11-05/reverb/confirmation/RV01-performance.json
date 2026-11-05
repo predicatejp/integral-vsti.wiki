@@ -1,0 +1,2792 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-05T08:44:12.408140+00:00",
+  "plan_sha256": "f5fbd1d9e92ef86dee6ab0a9f9d6ae0fbeda204f3e6700f49202426bcd3b9b3f",
+  "plan": {
+    "experiment": "RV01-C3S",
+    "blocks": 10,
+    "cooldown_seconds": 5,
+    "burn_in_ms": 3000,
+    "cpu": 0,
+    "seed": 202611056100,
+    "jobs": [
+      {
+        "id": "bypass",
+        "case_id": "bypass",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "bypass",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "comb4",
+        "case_id": "comb4",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "comb4",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "comb8",
+        "case_id": "comb8",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "comb8",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "fdn4_house",
+        "case_id": "fdn4_house",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "fdn4_house",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "fdn4_hadamard",
+        "case_id": "fdn4_hadamard",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "fdn4_hadamard",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "fdn8_house",
+        "case_id": "fdn8_house",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "fdn8_house",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "fdn8_hadamard",
+        "case_id": "fdn8_hadamard",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "fdn8_hadamard",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "fdn16_house",
+        "case_id": "fdn16_house",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "fdn16_house",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "fdn16_hadamard",
+        "case_id": "fdn16_hadamard",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "fdn16_hadamard",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "reference": "comb4",
+        "candidate": "comb8",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+      },
+      {
+        "reference": "comb4",
+        "candidate": "fdn4_house",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+      },
+      {
+        "reference": "comb4",
+        "candidate": "fdn4_hadamard",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+      },
+      {
+        "reference": "comb4",
+        "candidate": "fdn8_house",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+      },
+      {
+        "reference": "comb4",
+        "candidate": "fdn8_hadamard",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+      },
+      {
+        "reference": "comb4",
+        "candidate": "fdn16_house",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+      },
+      {
+        "reference": "comb4",
+        "candidate": "fdn16_hadamard",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1"
+      },
+      {
+        "reference": "fdn4_house",
+        "candidate": "fdn4_hadamard",
+        "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593"
+      },
+      {
+        "reference": "fdn8_house",
+        "candidate": "fdn8_hadamard",
+        "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593"
+      },
+      {
+        "reference": "fdn16_house",
+        "candidate": "fdn16_hadamard",
+        "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593"
+      }
+    ],
+    "conditions": {
+      "rate": 48000,
+      "buffer": 256,
+      "audio_seconds": 4,
+      "preparation_audio_seconds": 2,
+      "rt60_seconds": 2,
+      "damping_hz": 6000,
+      "input": "deterministic decaying 3-sine chord plus noise, stereo phase offsets",
+      "compiler_flags": [
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16"
+      ],
+      "confirmation": {
+        "original_family": "RV01",
+        "original_result": "reverb/results/rv01/performance.json",
+        "change": "burn-in argument 10 ms -> 3000 ms; fresh random order, same executable/input/cases/comparisons",
+        "one_shot": true
+      }
+    }
+  },
+  "environment": {
+    "captured_utc": "2026-11-05T05:27:26.536199+00:00",
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-14900K\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      41%\nCPU max MHz:                             6000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6374.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               896 KiB (24 instances)\nL1i cache:                               1.3 MiB (24 instances)\nL2 cache:                                32 MiB (12 instances)\nL3 cache:                                36 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "uname": "Linux debian 6.1.0-41-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.158-1 (2025-11-09) x86_64 GNU/Linux\n",
+    "governor": "powersave",
+    "intel_pstate": "active",
+    "turbo_disabled": "0"
+  },
+  "runner_sha256": "c5852632c411e85c3154b05af37a9352fc0942bf68a76ea80a0927a3c020ece1",
+  "statistics_sha256": "3a8e4637106d01cd86046f533560e30e028ddffb93cd9b0f8cdcb4f91a97ce5e",
+  "binary_sha256": {
+    "reverb/prototype/reverb": "79f9d70ce432f701ed038e73f14f3b6bb5d3fb15c43099167dc4dcd51445f00c"
+  },
+  "orders": [
+    [
+      8,
+      3,
+      6,
+      1,
+      5,
+      7,
+      4,
+      2,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      5,
+      8,
+      6,
+      7,
+      4
+    ],
+    [
+      2,
+      4,
+      5,
+      6,
+      0,
+      1,
+      7,
+      8,
+      3
+    ],
+    [
+      1,
+      5,
+      7,
+      3,
+      4,
+      6,
+      0,
+      8,
+      2
+    ],
+    [
+      2,
+      0,
+      5,
+      3,
+      8,
+      7,
+      6,
+      4,
+      1
+    ],
+    [
+      3,
+      2,
+      0,
+      6,
+      4,
+      5,
+      7,
+      1,
+      8
+    ],
+    [
+      8,
+      4,
+      5,
+      2,
+      1,
+      6,
+      3,
+      0,
+      7
+    ],
+    [
+      4,
+      1,
+      2,
+      7,
+      8,
+      0,
+      6,
+      5,
+      3
+    ],
+    [
+      1,
+      3,
+      2,
+      0,
+      4,
+      8,
+      7,
+      6,
+      5
+    ],
+    [
+      7,
+      4,
+      3,
+      6,
+      8,
+      2,
+      0,
+      1,
+      5
+    ]
+  ],
+  "status": "complete",
+  "blocks": [
+    {
+      "number": 1,
+      "started_utc": "2026-11-05T08:44:12.408464+00:00",
+      "started_ns": 48384,
+      "runs": [
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:44:12.408477+00:00",
+          "started_ns": 60531,
+          "finished_ns": 3024914759,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5944733,
+            "ns_per_frame": 30.962151041666665,
+            "burn_in_ns": 3005176657,
+            "burn_in_cycles": 338,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:44:15.433394+00:00",
+          "started_ns": 3024975129,
+          "finished_ns": 6039640733,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 594406,
+            "ns_per_frame": 3.0958645833333334,
+            "burn_in_ns": 3000433586,
+            "burn_in_cycles": 3351,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:44:18.448107+00:00",
+          "started_ns": 6039688346,
+          "finished_ns": 9056903395,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1754117,
+            "ns_per_frame": 9.136026041666666,
+            "burn_in_ns": 3001760813,
+            "burn_in_cycles": 1133,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:44:21.465367+00:00",
+          "started_ns": 9056948005,
+          "finished_ns": 12075411123,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2235547,
+            "ns_per_frame": 11.643473958333333,
+            "burn_in_ns": 3002719404,
+            "burn_in_cycles": 893,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:44:24.483879+00:00",
+          "started_ns": 12075460091,
+          "finished_ns": 15092248712,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1648220,
+            "ns_per_frame": 8.584479166666666,
+            "burn_in_ns": 3001706318,
+            "burn_in_cycles": 1216,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:44:27.500715+00:00",
+          "started_ns": 15092296823,
+          "finished_ns": 18118834775,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5520145,
+            "ns_per_frame": 28.750755208333334,
+            "burn_in_ns": 3007356663,
+            "burn_in_cycles": 353,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:44:30.527299+00:00",
+          "started_ns": 18118880158,
+          "finished_ns": 21133610167,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 674638,
+            "ns_per_frame": 3.5137395833333334,
+            "burn_in_ns": 3000657930,
+            "burn_in_cycles": 3033,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:44:33.542073+00:00",
+          "started_ns": 21133654692,
+          "finished_ns": 24156549249,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3554107,
+            "ns_per_frame": 18.510973958333334,
+            "burn_in_ns": 3006018079,
+            "burn_in_cycles": 565,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:44:36.565013+00:00",
+          "started_ns": 24156594474,
+          "finished_ns": 27170276060,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84299,
+            "ns_per_frame": 0.4390572916666667,
+            "burn_in_ns": 3000139169,
+            "burn_in_cycles": 23292,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 27170301178
+    },
+    {
+      "number": 2,
+      "started_utc": "2026-11-05T08:44:44.579251+00:00",
+      "started_ns": 32170873590,
+      "runs": [
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:44:44.579411+00:00",
+          "started_ns": 32170993006,
+          "finished_ns": 35197885921,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3463998,
+            "ns_per_frame": 18.04165625,
+            "burn_in_ns": 3002502913,
+            "burn_in_cycles": 574,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:44:47.606353+00:00",
+          "started_ns": 35197930259,
+          "finished_ns": 38215385252,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2255970,
+            "ns_per_frame": 11.74984375,
+            "burn_in_ns": 3001625335,
+            "burn_in_cycles": 888,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:44:50.623847+00:00",
+          "started_ns": 38215428730,
+          "finished_ns": 41228945696,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84416,
+            "ns_per_frame": 0.43966666666666665,
+            "burn_in_ns": 3000062304,
+            "burn_in_cycles": 23057,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:44:53.637410+00:00",
+          "started_ns": 41228991479,
+          "finished_ns": 44243949241,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 603203,
+            "ns_per_frame": 3.1416822916666667,
+            "burn_in_ns": 3000890623,
+            "burn_in_cycles": 3346,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:44:56.652412+00:00",
+          "started_ns": 44243993215,
+          "finished_ns": 47260280405,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1645323,
+            "ns_per_frame": 8.569390625,
+            "burn_in_ns": 3001338668,
+            "burn_in_cycles": 1218,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:44:59.668774+00:00",
+          "started_ns": 47260355648,
+          "finished_ns": 50287582987,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6109187,
+            "ns_per_frame": 31.818682291666665,
+            "burn_in_ns": 3007645626,
+            "burn_in_cycles": 326,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:45:02.696046+00:00",
+          "started_ns": 50287628189,
+          "finished_ns": 53306414906,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1794899,
+            "ns_per_frame": 9.348432291666667,
+            "burn_in_ns": 3003452461,
+            "burn_in_cycles": 1127,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:45:05.714889+00:00",
+          "started_ns": 53306470037,
+          "finished_ns": 56332019225,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5428861,
+            "ns_per_frame": 28.275317708333333,
+            "burn_in_ns": 3006630434,
+            "burn_in_cycles": 357,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:45:08.740482+00:00",
+          "started_ns": 56332064286,
+          "finished_ns": 59346878948,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 649105,
+            "ns_per_frame": 3.3807552083333334,
+            "burn_in_ns": 3000649731,
+            "burn_in_cycles": 3054,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 59346904110
+    },
+    {
+      "number": 3,
+      "started_utc": "2026-11-05T08:45:16.755976+00:00",
+      "started_ns": 64347597629,
+      "runs": [
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:45:16.756138+00:00",
+          "started_ns": 64347719070,
+          "finished_ns": 67379266714,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3482930,
+            "ns_per_frame": 18.140260416666667,
+            "burn_in_ns": 3006669001,
+            "burn_in_cycles": 570,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:45:19.787729+00:00",
+          "started_ns": 67379311211,
+          "finished_ns": 70394043778,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 652276,
+            "ns_per_frame": 3.3972708333333332,
+            "burn_in_ns": 3000649890,
+            "burn_in_cycles": 3055,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:45:22.802518+00:00",
+          "started_ns": 70394099331,
+          "finished_ns": 73410133094,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1642016,
+            "ns_per_frame": 8.552166666666666,
+            "burn_in_ns": 3000986214,
+            "burn_in_cycles": 1211,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:45:25.818599+00:00",
+          "started_ns": 73410180608,
+          "finished_ns": 76426071797,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1741828,
+            "ns_per_frame": 9.072020833333333,
+            "burn_in_ns": 3000881734,
+            "burn_in_cycles": 1139,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:45:28.834535+00:00",
+          "started_ns": 76426117146,
+          "finished_ns": 79439602321,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84365,
+            "ns_per_frame": 0.43940104166666666,
+            "burn_in_ns": 3000044561,
+            "burn_in_cycles": 23291,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:45:31.848066+00:00",
+          "started_ns": 79439647665,
+          "finished_ns": 82457837297,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2278512,
+            "ns_per_frame": 11.86725,
+            "burn_in_ns": 3002438744,
+            "burn_in_cycles": 871,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:45:34.866314+00:00",
+          "started_ns": 82457895675,
+          "finished_ns": 85484154264,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5772477,
+            "ns_per_frame": 30.064984375,
+            "burn_in_ns": 3007060140,
+            "burn_in_cycles": 351,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:45:37.892628+00:00",
+          "started_ns": 85484209508,
+          "finished_ns": 88509795520,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6102853,
+            "ns_per_frame": 31.785692708333332,
+            "burn_in_ns": 3005963562,
+            "burn_in_cycles": 333,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:45:40.918265+00:00",
+          "started_ns": 88509846863,
+          "finished_ns": 91524760154,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 592384,
+            "ns_per_frame": 3.0853333333333333,
+            "burn_in_ns": 3000755906,
+            "burn_in_cycles": 3349,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 91524789657
+    },
+    {
+      "number": 4,
+      "started_utc": "2026-11-05T08:45:48.933919+00:00",
+      "started_ns": 96525542380,
+      "runs": [
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:45:48.934082+00:00",
+          "started_ns": 96525662083,
+          "finished_ns": 99551079909,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2229886,
+            "ns_per_frame": 11.613989583333334,
+            "burn_in_ns": 3001844449,
+            "burn_in_cycles": 894,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:45:51.959556+00:00",
+          "started_ns": 99551137489,
+          "finished_ns": 102568933569,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1629533,
+            "ns_per_frame": 8.487151041666667,
+            "burn_in_ns": 3002592289,
+            "burn_in_cycles": 1220,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:45:54.977397+00:00",
+          "started_ns": 102568978669,
+          "finished_ns": 105597403338,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5396149,
+            "ns_per_frame": 28.104942708333333,
+            "burn_in_ns": 3009692568,
+            "burn_in_cycles": 365,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:45:58.005875+00:00",
+          "started_ns": 105597456346,
+          "finished_ns": 108612536164,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 592522,
+            "ns_per_frame": 3.086052083333333,
+            "burn_in_ns": 3000997040,
+            "burn_in_cycles": 3348,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:46:01.021001+00:00",
+          "started_ns": 108612582433,
+          "finished_ns": 111627404781,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 668568,
+            "ns_per_frame": 3.482125,
+            "burn_in_ns": 3000566276,
+            "burn_in_cycles": 3054,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:46:04.035884+00:00",
+          "started_ns": 111627465642,
+          "finished_ns": 114644809143,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1771244,
+            "ns_per_frame": 9.225229166666667,
+            "burn_in_ns": 3002063857,
+            "burn_in_cycles": 1131,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:46:07.053273+00:00",
+          "started_ns": 114644854243,
+          "finished_ns": 117658367988,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84373,
+            "ns_per_frame": 0.4394427083333333,
+            "burn_in_ns": 3000167547,
+            "burn_in_cycles": 23282,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:46:10.066835+00:00",
+          "started_ns": 117658416731,
+          "finished_ns": 120681804146,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6103826,
+            "ns_per_frame": 31.790760416666668,
+            "burn_in_ns": 3003821385,
+            "burn_in_cycles": 331,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:46:13.090266+00:00",
+          "started_ns": 120681848264,
+          "finished_ns": 123703849256,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3543265,
+            "ns_per_frame": 18.454505208333334,
+            "burn_in_ns": 3005274280,
+            "burn_in_cycles": 565,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 123703905272
+    },
+    {
+      "number": 5,
+      "started_utc": "2026-11-05T08:46:21.113498+00:00",
+      "started_ns": 128705118393,
+      "runs": [
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:46:21.113649+00:00",
+          "started_ns": 128705231024,
+          "finished_ns": 131732788547,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3407269,
+            "ns_per_frame": 17.746192708333332,
+            "burn_in_ns": 3004232038,
+            "burn_in_cycles": 586,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:46:24.141252+00:00",
+          "started_ns": 131732833927,
+          "finished_ns": 134746375800,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84408,
+            "ns_per_frame": 0.439625,
+            "burn_in_ns": 3000137539,
+            "burn_in_cycles": 23353,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:46:27.154838+00:00",
+          "started_ns": 134746419511,
+          "finished_ns": 137762661178,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1633599,
+            "ns_per_frame": 8.508328125,
+            "burn_in_ns": 3001130256,
+            "burn_in_cycles": 1218,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:46:30.171123+00:00",
+          "started_ns": 137762705005,
+          "finished_ns": 140777178776,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 596902,
+            "ns_per_frame": 3.1088645833333333,
+            "burn_in_ns": 3000440829,
+            "burn_in_cycles": 3353,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:46:33.185642+00:00",
+          "started_ns": 140777223512,
+          "finished_ns": 143808085543,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6105250,
+            "ns_per_frame": 31.798177083333332,
+            "burn_in_ns": 3011424302,
+            "burn_in_cycles": 332,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:46:36.216553+00:00",
+          "started_ns": 143808134645,
+          "finished_ns": 146831099685,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5516619,
+            "ns_per_frame": 28.732390625,
+            "burn_in_ns": 3004079327,
+            "burn_in_cycles": 369,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:46:39.239562+00:00",
+          "started_ns": 146831143597,
+          "finished_ns": 149847597228,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1770796,
+            "ns_per_frame": 9.222895833333334,
+            "burn_in_ns": 3001223684,
+            "burn_in_cycles": 1128,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:46:42.256072+00:00",
+          "started_ns": 149847653165,
+          "finished_ns": 152862959752,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 654409,
+            "ns_per_frame": 3.4083802083333334,
+            "burn_in_ns": 3001030546,
+            "burn_in_cycles": 3056,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:46:45.271424+00:00",
+          "started_ns": 152863005653,
+          "finished_ns": 155881094615,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2229220,
+            "ns_per_frame": 11.610520833333334,
+            "burn_in_ns": 3002334475,
+            "burn_in_cycles": 896,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 155881120350
+    },
+    {
+      "number": 6,
+      "started_utc": "2026-11-05T08:46:53.290522+00:00",
+      "started_ns": 160882144311,
+      "runs": [
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:46:53.290676+00:00",
+          "started_ns": 160882257727,
+          "finished_ns": 163904009150,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 592523,
+            "ns_per_frame": 3.0860572916666666,
+            "burn_in_ns": 3001008143,
+            "burn_in_cycles": 3348,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:46:56.312473+00:00",
+          "started_ns": 163904054773,
+          "finished_ns": 166926596214,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3508929,
+            "ns_per_frame": 18.275671875,
+            "burn_in_ns": 3005565321,
+            "burn_in_cycles": 566,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:46:59.335059+00:00",
+          "started_ns": 166926640935,
+          "finished_ns": 169940323644,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84534,
+            "ns_per_frame": 0.44028125,
+            "burn_in_ns": 3000058487,
+            "burn_in_cycles": 23325,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:47:02.348790+00:00",
+          "started_ns": 169940372166,
+          "finished_ns": 172956525738,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1789556,
+            "ns_per_frame": 9.320604166666667,
+            "burn_in_ns": 3000900905,
+            "burn_in_cycles": 1111,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:47:05.364997+00:00",
+          "started_ns": 172956578311,
+          "finished_ns": 175971149459,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 666676,
+            "ns_per_frame": 3.4722708333333334,
+            "burn_in_ns": 3000578242,
+            "burn_in_cycles": 3036,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:47:08.379620+00:00",
+          "started_ns": 175971202074,
+          "finished_ns": 178987172662,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1635875,
+            "ns_per_frame": 8.520182291666666,
+            "burn_in_ns": 3000870054,
+            "burn_in_cycles": 1215,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:47:11.395637+00:00",
+          "started_ns": 178987218432,
+          "finished_ns": 182011008184,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5449296,
+            "ns_per_frame": 28.38175,
+            "burn_in_ns": 3004680798,
+            "burn_in_cycles": 365,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:47:14.419472+00:00",
+          "started_ns": 182011053333,
+          "finished_ns": 185029531606,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2277535,
+            "ns_per_frame": 11.862161458333333,
+            "burn_in_ns": 3002698872,
+            "burn_in_cycles": 877,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:47:17.437996+00:00",
+          "started_ns": 185029577268,
+          "finished_ns": 188055860414,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6103003,
+            "ns_per_frame": 31.786473958333332,
+            "burn_in_ns": 3006687832,
+            "burn_in_cycles": 326,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 188055893083
+    },
+    {
+      "number": 7,
+      "started_utc": "2026-11-05T08:47:25.465339+00:00",
+      "started_ns": 193056961891,
+      "runs": [
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:47:25.465497+00:00",
+          "started_ns": 193057078696,
+          "finished_ns": 196091187993,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6094723,
+            "ns_per_frame": 31.743348958333332,
+            "burn_in_ns": 3006986145,
+            "burn_in_cycles": 332,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:47:28.499654+00:00",
+          "started_ns": 196091234857,
+          "finished_ns": 199106250387,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 649481,
+            "ns_per_frame": 3.3827135416666665,
+            "burn_in_ns": 3000915301,
+            "burn_in_cycles": 3052,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:47:31.514713+00:00",
+          "started_ns": 199106294914,
+          "finished_ns": 202123482000,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1633367,
+            "ns_per_frame": 8.507119791666666,
+            "burn_in_ns": 3002157285,
+            "burn_in_cycles": 1218,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:47:34.531944+00:00",
+          "started_ns": 202123526210,
+          "finished_ns": 205144620005,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3531001,
+            "ns_per_frame": 18.390630208333334,
+            "burn_in_ns": 3003910994,
+            "burn_in_cycles": 563,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:47:37.553083+00:00",
+          "started_ns": 205144664509,
+          "finished_ns": 208164672018,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2288579,
+            "ns_per_frame": 11.919682291666666,
+            "burn_in_ns": 3004202511,
+            "burn_in_cycles": 884,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:47:40.573135+00:00",
+          "started_ns": 208164716466,
+          "finished_ns": 211182130303,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1784304,
+            "ns_per_frame": 9.29325,
+            "burn_in_ns": 3002337123,
+            "burn_in_cycles": 1124,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:47:43.590596+00:00",
+          "started_ns": 211182178282,
+          "finished_ns": 214196949692,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 594590,
+            "ns_per_frame": 3.0968229166666665,
+            "burn_in_ns": 3001064589,
+            "burn_in_cycles": 3352,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:47:46.605438+00:00",
+          "started_ns": 214197019649,
+          "finished_ns": 217210525739,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84176,
+            "ns_per_frame": 0.4384166666666667,
+            "burn_in_ns": 3000112376,
+            "burn_in_cycles": 23224,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:47:49.618999+00:00",
+          "started_ns": 217210580638,
+          "finished_ns": 220233750367,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5491946,
+            "ns_per_frame": 28.603885416666667,
+            "burn_in_ns": 3004327426,
+            "burn_in_cycles": 361,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 220233783528
+    },
+    {
+      "number": 8,
+      "started_utc": "2026-11-05T08:47:57.643281+00:00",
+      "started_ns": 225234902451,
+      "runs": [
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:47:57.643439+00:00",
+          "started_ns": 225235020126,
+          "finished_ns": 228257236154,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 649684,
+            "ns_per_frame": 3.383770833333333,
+            "burn_in_ns": 3000759246,
+            "burn_in_cycles": 3053,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:48:00.665700+00:00",
+          "started_ns": 228257282029,
+          "finished_ns": 231274170827,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2281514,
+            "ns_per_frame": 11.882885416666667,
+            "burn_in_ns": 3001201714,
+            "burn_in_cycles": 869,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:48:03.682634+00:00",
+          "started_ns": 231274215238,
+          "finished_ns": 234294111326,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3738548,
+            "ns_per_frame": 19.471604166666665,
+            "burn_in_ns": 3002552200,
+            "burn_in_cycles": 539,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:48:06.702580+00:00",
+          "started_ns": 234294161709,
+          "finished_ns": 237323763457,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5754043,
+            "ns_per_frame": 29.968973958333333,
+            "burn_in_ns": 3010380906,
+            "burn_in_cycles": 349,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:48:09.732226+00:00",
+          "started_ns": 237323807443,
+          "finished_ns": 240354311129,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6000956,
+            "ns_per_frame": 31.254979166666665,
+            "burn_in_ns": 3011147224,
+            "burn_in_cycles": 329,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:48:12.762787+00:00",
+          "started_ns": 240354368219,
+          "finished_ns": 243367775765,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 87716,
+            "ns_per_frame": 0.4568541666666667,
+            "burn_in_ns": 3000047892,
+            "burn_in_cycles": 23250,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:48:15.776238+00:00",
+          "started_ns": 243367820103,
+          "finished_ns": 246385165612,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1747137,
+            "ns_per_frame": 9.099671875,
+            "burn_in_ns": 3002103501,
+            "burn_in_cycles": 1137,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:48:18.793628+00:00",
+          "started_ns": 246385209692,
+          "finished_ns": 249401964865,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1654438,
+            "ns_per_frame": 8.616864583333333,
+            "burn_in_ns": 3001893987,
+            "burn_in_cycles": 1207,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:48:21.810429+00:00",
+          "started_ns": 249402011128,
+          "finished_ns": 252416601601,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 592752,
+            "ns_per_frame": 3.08725,
+            "burn_in_ns": 3000577014,
+            "burn_in_cycles": 3347,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 252416627653
+    },
+    {
+      "number": 9,
+      "started_utc": "2026-11-05T08:48:29.826233+00:00",
+      "started_ns": 257417856192,
+      "runs": [
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:48:29.826426+00:00",
+          "started_ns": 257418007507,
+          "finished_ns": 260445646667,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2208016,
+            "ns_per_frame": 11.500083333333333,
+            "burn_in_ns": 3003885363,
+            "burn_in_cycles": 894,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:48:32.854120+00:00",
+          "started_ns": 260445701907,
+          "finished_ns": 263460542256,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 592343,
+            "ns_per_frame": 3.0851197916666666,
+            "burn_in_ns": 3000853783,
+            "burn_in_cycles": 3350,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:48:35.869006+00:00",
+          "started_ns": 263460587787,
+          "finished_ns": 266479773631,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3394994,
+            "ns_per_frame": 17.682260416666665,
+            "burn_in_ns": 3002369556,
+            "burn_in_cycles": 584,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:48:38.888236+00:00",
+          "started_ns": 266479817710,
+          "finished_ns": 269493242900,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84184,
+            "ns_per_frame": 0.43845833333333334,
+            "burn_in_ns": 3000055722,
+            "burn_in_cycles": 23287,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:48:41.901709+00:00",
+          "started_ns": 269493290545,
+          "finished_ns": 272507967645,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 657493,
+            "ns_per_frame": 3.4244427083333333,
+            "burn_in_ns": 3000546614,
+            "burn_in_cycles": 3052,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:48:44.916433+00:00",
+          "started_ns": 272508014329,
+          "finished_ns": 275536699145,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5921038,
+            "ns_per_frame": 30.838739583333332,
+            "burn_in_ns": 3009269722,
+            "burn_in_cycles": 337,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:48:47.945164+00:00",
+          "started_ns": 275536745040,
+          "finished_ns": 278567253145,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5636978,
+            "ns_per_frame": 29.359260416666668,
+            "burn_in_ns": 3011320691,
+            "burn_in_cycles": 356,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:48:50.975732+00:00",
+          "started_ns": 278567313390,
+          "finished_ns": 281584748747,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1749894,
+            "ns_per_frame": 9.11403125,
+            "burn_in_ns": 3002166113,
+            "burn_in_cycles": 1137,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:48:53.993220+00:00",
+          "started_ns": 281584801171,
+          "finished_ns": 284601854856,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1624706,
+            "ns_per_frame": 8.462010416666667,
+            "burn_in_ns": 3002170057,
+            "burn_in_cycles": 1215,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 284601888358
+    },
+    {
+      "number": 10,
+      "started_utc": "2026-11-05T08:49:02.011705+00:00",
+      "started_ns": 289603333460,
+      "runs": [
+        {
+          "job_id": "fdn16_house",
+          "started_utc": "2026-11-05T08:49:02.011880+00:00",
+          "started_ns": 289603461561,
+          "finished_ns": 292631992873,
+          "measurement": {
+            "case_id": "fdn16_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 5740621,
+            "ns_per_frame": 29.899067708333334,
+            "burn_in_ns": 3004366870,
+            "burn_in_cycles": 349,
+            "checksum": "a8f796cd9e45c5e5",
+            "peak": 0.1316208035434802,
+            "rms": 0.03156799994533774,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_hadamard",
+          "started_utc": "2026-11-05T08:49:05.040457+00:00",
+          "started_ns": 292632038955,
+          "finished_ns": 295646655498,
+          "measurement": {
+            "case_id": "fdn4_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 649154,
+            "ns_per_frame": 3.381010416666667,
+            "burn_in_ns": 3000428949,
+            "burn_in_cycles": 3060,
+            "checksum": "9a281bd63fda782f",
+            "peak": 0.1796819935025818,
+            "rms": 0.04187406305952438,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn4_house",
+          "started_utc": "2026-11-05T08:49:08.055118+00:00",
+          "started_ns": 295646700001,
+          "finished_ns": 298661645783,
+          "measurement": {
+            "case_id": "fdn4_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 592165,
+            "ns_per_frame": 3.084192708333333,
+            "burn_in_ns": 3000981638,
+            "burn_in_cycles": 3351,
+            "checksum": "8092b418a609fa8e",
+            "peak": 0.1928665672043276,
+            "rms": 0.036441382720898904,
+            "state_bytes": 84008,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_hadamard",
+          "started_utc": "2026-11-05T08:49:11.070118+00:00",
+          "started_ns": 298661699480,
+          "finished_ns": 301678937267,
+          "measurement": {
+            "case_id": "fdn8_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1775876,
+            "ns_per_frame": 9.249354166666667,
+            "burn_in_ns": 3002063779,
+            "burn_in_cycles": 1122,
+            "checksum": "040f71a7f0cc7cdf",
+            "peak": 0.19989843275439853,
+            "rms": 0.05428437212136884,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn16_hadamard",
+          "started_utc": "2026-11-05T08:49:14.087401+00:00",
+          "started_ns": 301678982638,
+          "finished_ns": 304703668981,
+          "measurement": {
+            "case_id": "fdn16_hadamard",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 6147604,
+            "ns_per_frame": 32.018770833333335,
+            "burn_in_ns": 3005018388,
+            "burn_in_cycles": 327,
+            "checksum": "84bb4a69d0f7286e",
+            "peak": 0.11636633674106993,
+            "rms": 0.02485060396102396,
+            "state_bytes": 331720,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb8",
+          "started_utc": "2026-11-05T08:49:17.112131+00:00",
+          "started_ns": 304703712600,
+          "finished_ns": 307725286770,
+          "measurement": {
+            "case_id": "comb8",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3390801,
+            "ns_per_frame": 17.660421875,
+            "burn_in_ns": 3004594606,
+            "burn_in_cycles": 590,
+            "checksum": "889b6989591303bd",
+            "peak": 0.12008631211916962,
+            "rms": 0.03802635225361416,
+            "state_bytes": 356824,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T08:49:20.133751+00:00",
+          "started_ns": 307725332467,
+          "finished_ns": 310739029764,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 103440,
+            "ns_per_frame": 0.53875,
+            "burn_in_ns": 3000199832,
+            "burn_in_cycles": 22936,
+            "checksum": "876fbe1ad9d84e84",
+            "peak": 0.2620041595049292,
+            "rms": 0.04558041845867724,
+            "state_bytes": 792,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "comb4",
+          "started_utc": "2026-11-05T08:49:23.147495+00:00",
+          "started_ns": 310739076365,
+          "finished_ns": 313758457408,
+          "measurement": {
+            "case_id": "comb4",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2265351,
+            "ns_per_frame": 11.798703125,
+            "burn_in_ns": 3003612319,
+            "burn_in_cycles": 881,
+            "checksum": "8fcee665c587a4c0",
+            "peak": 0.20729194300382464,
+            "rms": 0.043235517228575215,
+            "state_bytes": 198872,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "fdn8_house",
+          "started_utc": "2026-11-05T08:49:26.166928+00:00",
+          "started_ns": 313758509175,
+          "finished_ns": 316774728494,
+          "measurement": {
+            "case_id": "fdn8_house",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1648445,
+            "ns_per_frame": 8.585651041666667,
+            "burn_in_ns": 3001138334,
+            "burn_in_cycles": 1204,
+            "checksum": "377734062a562926",
+            "peak": 0.1462504563494831,
+            "rms": 0.03758317132200185,
+            "state_bytes": 162504,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 316774754621
+    }
+  ],
+  "finished_utc": "2026-11-05T08:49:29.184419+00:00",
+  "analysis": {
+    "unit": "ns/stereo-frame",
+    "method": "paired two-sided t, Holm across predeclared comparisons",
+    "summaries": {
+      "bypass": {
+        "mean": 0.4509953125,
+        "sd": 0.031328774502788106,
+        "median": 0.4395338541666667,
+        "min": 0.4384166666666667,
+        "max": 0.53875
+      },
+      "comb4": {
+        "mean": 11.744859375,
+        "sd": 0.14400830880933432,
+        "median": 11.7742734375,
+        "min": 11.500083333333333,
+        "max": 11.919682291666666
+      },
+      "comb8": {
+        "mean": 18.237417708333332,
+        "sd": 0.5375150198025263,
+        "median": 18.207966145833332,
+        "min": 17.660421875,
+        "max": 19.471604166666665
+      },
+      "fdn4_house": {
+        "mean": 3.095723958333333,
+        "sd": 0.017945140655837567,
+        "median": 3.0866536458333336,
+        "min": 3.084192708333333,
+        "max": 3.1416822916666667
+      },
+      "fdn4_hadamard": {
+        "mean": 3.4226479166666666,
+        "sd": 0.0491520277710746,
+        "median": 3.4028255208333333,
+        "min": 3.3807552083333334,
+        "max": 3.5137395833333334
+      },
+      "fdn8_house": {
+        "mean": 8.539334375,
+        "sd": 0.04981111982942426,
+        "median": 8.536174479166666,
+        "min": 8.462010416666667,
+        "max": 8.616864583333333
+      },
+      "fdn8_hadamard": {
+        "mean": 9.2081515625,
+        "sd": 0.09782799525758167,
+        "median": 9.2240625,
+        "min": 9.072020833333333,
+        "max": 9.348432291666667
+      },
+      "fdn16_house": {
+        "mean": 29.0141328125,
+        "sd": 0.7459271059704518,
+        "median": 28.74157291666667,
+        "min": 28.104942708333333,
+        "max": 30.064984375
+      },
+      "fdn16_hadamard": {
+        "mean": 31.579777604166665,
+        "sd": 0.40688198255030567,
+        "median": 31.78608333333333,
+        "min": 30.838739583333332,
+        "max": 32.018770833333335
+      }
+    },
+    "comparisons": [
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 11.744859375,
+          "sd": 0.14400830880933432,
+          "median": 11.7742734375,
+          "min": 11.500083333333333,
+          "max": 11.919682291666666
+        },
+        "after": {
+          "mean": 18.237417708333332,
+          "sd": 0.5375150198025263,
+          "median": 18.207966145833332,
+          "min": 17.660421875,
+          "max": 19.471604166666665
+        },
+        "difference": {
+          "mean": 6.492558333333333,
+          "sd": 0.4921722817422414,
+          "median": 6.352661458333333,
+          "min": 5.861718750000001,
+          "max": 7.588718749999998
+        },
+        "differences_ns": [
+          6.8675000000000015,
+          6.291812499999999,
+          6.273010416666667,
+          6.840515625,
+          6.135671874999998,
+          6.413510416666668,
+          6.470947916666669,
+          7.588718749999998,
+          6.1821770833333325,
+          5.861718750000001
+        ],
+        "df": 9,
+        "t": 41.71562059968384,
+        "p": 1.3032183964221386e-11,
+        "ci95": [
+          6.14047949266168,
+          6.844637174004984
+        ],
+        "shapiro_p": 0.22709631126647517,
+        "lag1": -0.18325229850339983,
+        "reference": "comb4",
+        "candidate": "comb8",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1",
+        "mean_ratio": 1.5528000060310072,
+        "p_holm": 5.2128735856885546e-11
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 11.744859375,
+          "sd": 0.14400830880933432,
+          "median": 11.7742734375,
+          "min": 11.500083333333333,
+          "max": 11.919682291666666
+        },
+        "after": {
+          "mean": 3.095723958333333,
+          "sd": 0.017945140655837567,
+          "median": 3.0866536458333336,
+          "min": 3.084192708333333,
+          "max": 3.1416822916666667
+        },
+        "difference": {
+          "mean": -8.649135416666667,
+          "sd": 0.14641265397505818,
+          "median": -8.661335937499999,
+          "min": -8.822859375,
+          "max": -8.414963541666665
+        },
+        "differences_ns": [
+          -8.547609375,
+          -8.608161458333333,
+          -8.781916666666667,
+          -8.5279375,
+          -8.50165625,
+          -8.776104166666666,
+          -8.822859375,
+          -8.795635416666666,
+          -8.414963541666665,
+          -8.714510416666666
+        ],
+        "df": 9,
+        "t": -186.80740335842447,
+        "p": 1.8359714870640586e-17,
+        "ci95": [
+          -8.753872719809218,
+          -8.544398113524116
+        ],
+        "shapiro_p": 0.23872791287317274,
+        "lag1": -0.1060296767463866,
+        "reference": "comb4",
+        "candidate": "fdn4_house",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1",
+        "mean_ratio": 0.26358118556301,
+        "p_holm": 1.8359714870640586e-16
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 11.744859375,
+          "sd": 0.14400830880933432,
+          "median": 11.7742734375,
+          "min": 11.500083333333333,
+          "max": 11.919682291666666
+        },
+        "after": {
+          "mean": 3.4226479166666666,
+          "sd": 0.0491520277710746,
+          "median": 3.4028255208333333,
+          "min": 3.3807552083333334,
+          "max": 3.5137395833333334
+        },
+        "difference": {
+          "mean": -8.322211458333333,
+          "sd": 0.17115257862431738,
+          "median": -8.379489583333333,
+          "min": -8.53696875,
+          "max": -8.075640624999998
+        },
+        "differences_ns": [
+          -8.129734375,
+          -8.369088541666667,
+          -8.469979166666667,
+          -8.131864583333334,
+          -8.202140625,
+          -8.389890625,
+          -8.53696875,
+          -8.499114583333334,
+          -8.075640624999998,
+          -8.417692708333332
+        ],
+        "df": 9,
+        "t": -153.76422365012306,
+        "p": 1.0580275216264214e-16,
+        "ci95": [
+          -8.444646637426926,
+          -8.19977627923974
+        ],
+        "shapiro_p": 0.19673645213409602,
+        "lag1": -0.11827392605811055,
+        "reference": "comb4",
+        "candidate": "fdn4_hadamard",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1",
+        "mean_ratio": 0.2914166791943106,
+        "p_holm": 8.464220173011371e-16
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 11.744859375,
+          "sd": 0.14400830880933432,
+          "median": 11.7742734375,
+          "min": 11.500083333333333,
+          "max": 11.919682291666666
+        },
+        "after": {
+          "mean": 8.539334375,
+          "sd": 0.04981111982942426,
+          "median": 8.536174479166666,
+          "min": 8.462010416666667,
+          "max": 8.616864583333333
+        },
+        "difference": {
+          "mean": -3.2055249999999997,
+          "sd": 0.12658449946926176,
+          "median": -3.196752604166666,
+          "min": -3.4125625,
+          "max": -3.038072916666666
+        },
+        "differences_ns": [
+          -3.0589947916666667,
+          -3.1804531249999997,
+          -3.315083333333334,
+          -3.1268385416666664,
+          -3.102192708333334,
+          -3.3419791666666665,
+          -3.4125625,
+          -3.266020833333334,
+          -3.038072916666666,
+          -3.2130520833333325
+        ],
+        "df": 9,
+        "t": -80.07899971254167,
+        "p": 3.7386197719400026e-14,
+        "ci95": [
+          -3.2960780958841758,
+          -3.114971904115823
+        ],
+        "shapiro_p": 0.779539939822242,
+        "lag1": 0.12029558211330242,
+        "reference": "comb4",
+        "candidate": "fdn8_house",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1",
+        "mean_ratio": 0.7270699548073558,
+        "p_holm": 2.617033840358002e-13
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 11.744859375,
+          "sd": 0.14400830880933432,
+          "median": 11.7742734375,
+          "min": 11.500083333333333,
+          "max": 11.919682291666666
+        },
+        "after": {
+          "mean": 9.2081515625,
+          "sd": 0.09782799525758167,
+          "median": 9.2240625,
+          "min": 9.072020833333333,
+          "max": 9.348432291666667
+        },
+        "difference": {
+          "mean": -2.5367078124999995,
+          "sd": 0.15698714521066132,
+          "median": -2.524502604166666,
+          "min": -2.795229166666667,
+          "max": -2.3860520833333325
+        },
+        "differences_ns": [
+          -2.507447916666667,
+          -2.4014114583333335,
+          -2.795229166666667,
+          -2.388760416666667,
+          -2.387625,
+          -2.541557291666665,
+          -2.6264322916666654,
+          -2.783213541666667,
+          -2.3860520833333325,
+          -2.549348958333333
+        ],
+        "df": 9,
+        "t": -51.098288557823736,
+        "p": 2.1139759463589783e-12,
+        "ci95": [
+          -2.6490096509750662,
+          -2.4244059740249337
+        ],
+        "shapiro_p": 0.06578315676386462,
+        "lag1": -0.2909986047519169,
+        "reference": "comb4",
+        "candidate": "fdn8_hadamard",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1",
+        "mean_ratio": 0.7840154801768325,
+        "p_holm": 1.0569879731794891e-11
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 11.744859375,
+          "sd": 0.14400830880933432,
+          "median": 11.7742734375,
+          "min": 11.500083333333333,
+          "max": 11.919682291666666
+        },
+        "after": {
+          "mean": 29.0141328125,
+          "sd": 0.7459271059704518,
+          "median": 28.74157291666667,
+          "min": 28.104942708333333,
+          "max": 30.064984375
+        },
+        "difference": {
+          "mean": 17.2692734375,
+          "sd": 0.7210524423979461,
+          "median": 17.114575520833334,
+          "min": 16.490953124999997,
+          "max": 18.197734375000003
+        },
+        "differences_ns": [
+          17.10728125,
+          16.525473958333333,
+          18.197734375000003,
+          16.490953124999997,
+          17.12186979166667,
+          16.519588541666668,
+          16.684203125000003,
+          18.086088541666665,
+          17.859177083333336,
+          18.100364583333334
+        ],
+        "df": 9,
+        "t": 75.73684573778375,
+        "p": 6.170501322439448e-14,
+        "ci95": [
+          16.753463593263614,
+          17.785083281736387
+        ],
+        "shapiro_p": 0.04022661799948868,
+        "lag1": -0.028069567389751193,
+        "reference": "comb4",
+        "candidate": "fdn16_house",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1",
+        "mean_ratio": 2.470368685235961,
+        "p_holm": 3.702300793463669e-13
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 11.744859375,
+          "sd": 0.14400830880933432,
+          "median": 11.7742734375,
+          "min": 11.500083333333333,
+          "max": 11.919682291666666
+        },
+        "after": {
+          "mean": 31.579777604166665,
+          "sd": 0.40688198255030567,
+          "median": 31.78608333333333,
+          "min": 30.838739583333332,
+          "max": 32.018770833333335
+        },
+        "difference": {
+          "mean": 19.834918229166668,
+          "sd": 0.3630775538962572,
+          "median": 19.921377604166665,
+          "min": 19.318677083333334,
+          "max": 20.220067708333335
+        },
+        "differences_ns": [
+          19.318677083333334,
+          20.068838541666665,
+          19.91844270833333,
+          20.176770833333336,
+          20.187656249999996,
+          19.9243125,
+          19.823666666666668,
+          19.372093749999998,
+          19.33865625,
+          20.220067708333335
+        ],
+        "df": 9,
+        "t": 172.75515419298657,
+        "p": 3.710701429510826e-17,
+        "ci95": [
+          19.575188193584044,
+          20.094648264749292
+        ],
+        "shapiro_p": 0.04613590895700367,
+        "lag1": 0.15129476057933355,
+        "reference": "comb4",
+        "candidate": "fdn16_hadamard",
+        "question": "\u540c\u6761\u4ef6\u306e\u69cb\u9020\u5225CPU\u6642\u9593\u3002\u97f3\u97ff\u306f\u975e\u7b49\u4fa1",
+        "mean_ratio": 2.688817004602634,
+        "p_holm": 3.3396312865597437e-16
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 3.095723958333333,
+          "sd": 0.017945140655837567,
+          "median": 3.0866536458333336,
+          "min": 3.084192708333333,
+          "max": 3.1416822916666667
+        },
+        "after": {
+          "mean": 3.4226479166666666,
+          "sd": 0.0491520277710746,
+          "median": 3.4028255208333333,
+          "min": 3.3807552083333334,
+          "max": 3.5137395833333334
+        },
+        "difference": {
+          "mean": 0.3269239583333334,
+          "sd": 0.05669680199986556,
+          "median": 0.3057265625000001,
+          "min": 0.23907291666666675,
+          "max": 0.417875
+        },
+        "differences_ns": [
+          0.417875,
+          0.23907291666666675,
+          0.3119375,
+          0.3960729166666668,
+          0.2995156250000002,
+          0.38621354166666677,
+          0.28589062499999995,
+          0.2965208333333331,
+          0.3393229166666667,
+          0.29681770833333365
+        ],
+        "df": 9,
+        "t": 18.23426178453186,
+        "p": 2.0484054736991698e-08,
+        "ci95": [
+          0.28636550947627815,
+          0.3674824071903886
+        ],
+        "shapiro_p": 0.4197166871044118,
+        "lag1": -0.5478176857234159,
+        "reference": "fdn4_house",
+        "candidate": "fdn4_hadamard",
+        "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593",
+        "mean_ratio": 1.105605009598253,
+        "p_holm": 6.120651677683398e-08
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 8.539334375,
+          "sd": 0.04981111982942426,
+          "median": 8.536174479166666,
+          "min": 8.462010416666667,
+          "max": 8.616864583333333
+        },
+        "after": {
+          "mean": 9.2081515625,
+          "sd": 0.09782799525758167,
+          "median": 9.2240625,
+          "min": 9.072020833333333,
+          "max": 9.348432291666667
+        },
+        "difference": {
+          "mean": 0.6688171875000002,
+          "sd": 0.11593677506995478,
+          "median": 0.6891354166666668,
+          "min": 0.482807291666667,
+          "max": 0.8004218750000014
+        },
+        "differences_ns": [
+          0.5515468749999997,
+          0.7790416666666662,
+          0.5198541666666667,
+          0.7380781249999995,
+          0.7145677083333339,
+          0.8004218750000014,
+          0.7861302083333346,
+          0.482807291666667,
+          0.6520208333333333,
+          0.6637031249999996
+        ],
+        "df": 9,
+        "t": 18.24257790068545,
+        "p": 2.040217225894466e-08,
+        "ci95": [
+          0.5858810147977405,
+          0.7517533602022599
+        ],
+        "shapiro_p": 0.2590363582456157,
+        "lag1": -0.2981762045167314,
+        "reference": "fdn8_house",
+        "candidate": "fdn8_hadamard",
+        "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593",
+        "mean_ratio": 1.0783219344891855,
+        "p_holm": 6.120651677683398e-08
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 29.0141328125,
+          "sd": 0.7459271059704518,
+          "median": 28.74157291666667,
+          "min": 28.104942708333333,
+          "max": 30.064984375
+        },
+        "after": {
+          "mean": 31.579777604166665,
+          "sd": 0.40688198255030567,
+          "median": 31.78608333333333,
+          "min": 30.838739583333332,
+          "max": 32.018770833333335
+        },
+        "difference": {
+          "mean": 2.5656447916666654,
+          "sd": 0.9036773015547609,
+          "median": 2.638591145833331,
+          "min": 1.2860052083333322,
+          "max": 3.685817708333335
+        },
+        "differences_ns": [
+          2.211395833333331,
+          3.5433645833333323,
+          1.7207083333333308,
+          3.685817708333335,
+          3.0657864583333314,
+          3.4047239583333315,
+          3.1394635416666645,
+          1.2860052083333322,
+          1.479479166666664,
+          2.119703125000001
+        ],
+        "df": 9,
+        "t": 8.978073472307088,
+        "p": 8.710096895593169e-06,
+        "ci95": [
+          1.9191929932305323,
+          3.2120965901027985
+        ],
+        "shapiro_p": 0.23630522770707119,
+        "lag1": 0.06484156790471393,
+        "reference": "fdn16_house",
+        "candidate": "fdn16_hadamard",
+        "question": "\u540c\u3058\u9045\u5ef6\u9577\u30fb\u6e1b\u8870\u8a2d\u5b9a\u306e\u76f4\u4ea4\u884c\u5217\u65b9\u5f0f\u5225\u6642\u9593",
+        "mean_ratio": 1.0884274159854028,
+        "p_holm": 8.710096895593169e-06
+      }
+    ]
+  }
+}

@@ -21,4 +21,9 @@ Schroeder/Moorer、フィードバック遅延網（FDN）、プレート型、�
 - [RV06: 畳み込みのコールバック負荷分布](Effects-Reverb-RV06-2026-11-05)
 - [RV07: 同一左右IRでのFFT共有](Effects-Reverb-RV07-2026-11-05)
 
+- [RV08: 遅延長別の減衰フィルタ設計](Effects-Reverb-RV08-2026-11-05)
+- [RV11: 入力拡散と周波数着色](Effects-Reverb-RV11-2026-11-05)
+- [3秒burn-inによる独立確認](Effects-Reverb-Confirmation-2026-11-05)
+- [一次資料と比較の用途](Effects-Reverb-References-2026-11-05)
+
 共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。

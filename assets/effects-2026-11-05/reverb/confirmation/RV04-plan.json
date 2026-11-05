@@ -1,0 +1,102 @@
+{
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "conditions": {
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "compiler_flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ],
+    "confirmation": {
+      "original_family": "RV04",
+      "original_result": "reverb/results/rv04/performance.json",
+      "change": "burn-in argument 10 ms -> 3000 ms; fresh random order, same executable/input/cases/comparisons",
+      "one_shot": true
+    }
+  },
+  "experiment": "RV04-C3S",
+  "seed": 202611056103,
+  "jobs": [
+    {
+      "id": "generic_fixed",
+      "case_id": "plate_fixed_60",
+      "argv": [
+        "reverb/snapshots/plate_initial/plate",
+        "bench",
+        "plate_fixed_60",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "generic_mod",
+      "case_id": "plate_mod_60",
+      "argv": [
+        "reverb/snapshots/plate_initial/plate",
+        "bench",
+        "plate_mod_60",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "integer_fixed",
+      "case_id": "plate_fixed_60",
+      "argv": [
+        "reverb/snapshots/rv04/plate",
+        "bench",
+        "plate_fixed_60",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "integer_mod",
+      "case_id": "plate_mod_60",
+      "argv": [
+        "reverb/snapshots/rv04/plate",
+        "bench",
+        "plate_mod_60",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "generic_fixed",
+      "candidate": "integer_fixed",
+      "question": "\u56fa\u5b9a\u9045\u5ef6\u306e\u5206\u6570\u88dc\u9593\u3092\u6574\u6570read\u3078\u7f6e\u63db\u3002\u97f3\u97ff\u51fa\u529b\u306e\u4e00\u81f4\u3092\u78ba\u8a8d\u6e08\u307f\u3002"
+    },
+    {
+      "reference": "generic_mod",
+      "candidate": "integer_mod",
+      "question": "\u56fa\u5b9a\u9045\u5ef6\u306e\u5206\u6570\u88dc\u9593\u3092\u6574\u6570read\u3078\u7f6e\u63db\u3002\u97f3\u97ff\u51fa\u529b\u306e\u4e00\u81f4\u3092\u78ba\u8a8d\u6e08\u307f\u3002"
+    },
+    {
+      "reference": "integer_fixed",
+      "candidate": "integer_mod",
+      "question": "\u540c\u3058plate\u306b1Hz\u30fb\u00b18/29761\u79d2\u306e\u9045\u5ef6\u5909\u8abf\u3092\u52a0\u3048\u308bCPU\u8cbb\u7528\u3002\u97f3\u97ff\u5dee\u306fRV04 IR\u3067\u8a55\u4fa1\u3002"
+    }
+  ]
+}

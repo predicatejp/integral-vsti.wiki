@@ -14,19 +14,13 @@
 - [DM06：補間の実装形とCPU](Effects-Delay-Realizations-2026-11-05)
 - [DM09：変調のaliasと補間誤差を分ける](Effects-Delay-Modulation-Alias-2026-11-05)
 - [DM10：feedbackの帯域減衰とPing-pong](Effects-Delay-Feedback-2026-11-05)
+- [DM11：音声精度と出力バッファ再利用](Effects-Delay-Precision-2026-11-05)
+- [DM14：Crossfade重みと共通帰還](Effects-Delay-Crossfade-Feedback-2026-11-05)
+- [DM12：残響末尾とFTZ/DAZ](Effects-Delay-Denormal-2026-11-05)
+- [再現資料と比較条件の監査](Effects-Delay-Reproduction-2026-11-05)
+- [DM16：同じ入力での聴取用比較音源](Effects-Delay-Listening-2026-11-05)
+- [DM17：時変feedbackの減衰と増幅](Effects-Delay-Time-Varying-Feedback-2026-11-05)
 - [方式の比較](Effects-Delay-Comparison-2026-11-05)
 - [参考資料](Effects-Delay-References-2026-11-05)
 
 [エフェクト調査全体](Effects-2026-11-05) · [Chorus](Effects-Chorus-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)
-
-[DM11：音声精度と出力バッファ再利用](Effects-Delay-Precision-2026-11-05)。
-
-[DM14：Crossfade重みと共通帰還](Effects-Delay-Crossfade-Feedback-2026-11-05)。
-
-[DM12：残響末尾とFTZ/DAZ](Effects-Delay-Denormal-2026-11-05)。
-
-[再現資料と比較条件の監査](Effects-Delay-Reproduction-2026-11-05)。
-
-[DM16：同じ入力での聴取用比較音源](Effects-Delay-Listening-2026-11-05)。
-
-[DM17：時変feedbackの減衰と増幅](Effects-Delay-Time-Varying-Feedback-2026-11-05)。

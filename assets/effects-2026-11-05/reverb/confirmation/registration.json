@@ -1,0 +1,320 @@
+{
+  "purpose": "Independent confirmation at 3 seconds wall-clock burn-in. Original explorations are preserved. Complete successful comparison families are selected before measuring, replacing the confounded DX02 only with its matched-parameter correction DX07. No selection by current p-values, no optional stopping.",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "waves": [
+    [
+      "DM01",
+      "RV01",
+      "RV04",
+      "EQPH01"
+    ],
+    [
+      "DX01",
+      "RV02",
+      "RV03"
+    ],
+    [
+      "DX03",
+      "DX04",
+      "DX05",
+      "DM06"
+    ],
+    [
+      "EQPH02",
+      "EQPH04",
+      "EQPH05",
+      "EQPH06"
+    ],
+    [
+      "RV05",
+      "RV06",
+      "RV07",
+      "RV08"
+    ],
+    [
+      "DM11",
+      "DM12",
+      "DX06",
+      "DX07",
+      "EQPH03"
+    ]
+  ],
+  "families": {
+    "RV01": {
+      "original_result": "reverb/results/rv01/performance.json",
+      "original_result_sha256": "e7fe0d89f45c6cedadfc74ce7cd40b32f9744fac12ed1057a3b9b7218044b4a4",
+      "plan": "common/confirmation/RV01-plan.json",
+      "plan_sha256": "f5fbd1d9e92ef86dee6ab0a9f9d6ae0fbeda204f3e6700f49202426bcd3b9b3f",
+      "jobs": 9,
+      "comparisons": 10,
+      "binary_sha256": {
+        "reverb/prototype/reverb": "79f9d70ce432f701ed038e73f14f3b6bb5d3fb15c43099167dc4dcd51445f00c"
+      }
+    },
+    "RV02": {
+      "original_result": "reverb/results/rv02/performance-b.json",
+      "original_result_sha256": "1c2928f987c897754783d468a22311016d1b8b2cacbc7bae07b72261bf8a8f35",
+      "plan": "common/confirmation/RV02-plan.json",
+      "plan_sha256": "517b0b583af28ac074fd1ea38c4fd770834617df4092f9a9b5354bfadceeaeee",
+      "jobs": 22,
+      "comparisons": 17,
+      "binary_sha256": {
+        "reverb/snapshots/rv02/convolution": "a9b7572f712b0f17aed61e8f22203ea3fd776bc025d3cc09e73bb4a37cf91b7c"
+      }
+    },
+    "RV03": {
+      "original_result": "reverb/results/rv03/performance.json",
+      "original_result_sha256": "32bb05a41a3e526c45ad547c2cab27c1ba22463b374de4327d22bf72c6d3015f",
+      "plan": "common/confirmation/RV03-plan.json",
+      "plan_sha256": "d49c216bcc63c20f3d1b79cd0485f5859050404b562d173fc93f63096630d54e",
+      "jobs": 36,
+      "comparisons": 18,
+      "binary_sha256": {
+        "reverb/snapshots/rv02/convolution": "a9b7572f712b0f17aed61e8f22203ea3fd776bc025d3cc09e73bb4a37cf91b7c",
+        "reverb/snapshots/rv03/convolution_half": "ded061e19c5c3913e7490aac204d25b0c3dea88ccaa3a030c4d88461b69563a7"
+      }
+    },
+    "RV04": {
+      "original_result": "reverb/results/rv04/performance.json",
+      "original_result_sha256": "fca05f5d9f2d382a00f968b38f5adef381edeba4319ee4efca35dd136710d5cc",
+      "plan": "common/confirmation/RV04-plan.json",
+      "plan_sha256": "398d56e72a0f3d72d02c3129a2d5810397211808a011bd94edfb8a848345c61d",
+      "jobs": 4,
+      "comparisons": 3,
+      "binary_sha256": {
+        "reverb/snapshots/plate_initial/plate": "9f57fc289d420223f5d4b6aa75467a63f693b247f18a91b4bfaae86bff08f117",
+        "reverb/snapshots/rv04/plate": "1a977dedf324707c9d2d25b7a9ce2be0e1db420a6de1819e1f9f70c980cab0ed"
+      }
+    },
+    "RV05": {
+      "original_result": "reverb/results/rv05/performance.json",
+      "original_result_sha256": "530661bf9d9bc59021d0ca8549c10bd2d1f5f2ac6eaba62a7e9d10245d5b2edf",
+      "plan": "common/confirmation/RV05-plan.json",
+      "plan_sha256": "2b5e52d1dae71a7093f2d462e5d257b0cdb0779abe25408726466018e40687d0",
+      "jobs": 18,
+      "comparisons": 21,
+      "binary_sha256": {
+        "reverb/snapshots/rv05/fdn_diffusion": "1b4ec602f54ea2fb857097edf419d2a917e1f6d105875a79f849ffcdad9be9f4"
+      }
+    },
+    "RV06": {
+      "original_result": "reverb/results/rv06/performance.json",
+      "original_result_sha256": "e1e33db6b2aba36b361c42f54f56c3a52421e3199ae01f2c275dfb8af64ff165",
+      "plan": "common/confirmation/RV06-plan.json",
+      "plan_sha256": "3267b4ff315a9eb3794a498cd6a5f5f004eb42891321f9c4320b438f45b69cd1",
+      "jobs": 21,
+      "comparisons": 15,
+      "binary_sha256": {
+        "reverb/snapshots/rv06/convolution_callbacks": "3091791bbeb8d844894f4eb0ab4182d92b06983961bf83facfa4def5bca2479c"
+      }
+    },
+    "RV07": {
+      "original_result": "reverb/results/rv07/performance.json",
+      "original_result_sha256": "5f66f80cd59dca798cbf4fbf3a185707b281f952bcf8afe358b607b0fd6f3de4",
+      "plan": "common/confirmation/RV07-plan.json",
+      "plan_sha256": "da8fec43d51f4347dd749d1886c1a28711a64a053317019cdcecbd7b65d2cea9",
+      "jobs": 36,
+      "comparisons": 18,
+      "binary_sha256": {
+        "reverb/snapshots/rv03/convolution_half": "ded061e19c5c3913e7490aac204d25b0c3dea88ccaa3a030c4d88461b69563a7",
+        "reverb/snapshots/rv07/convolution_packed": "5e6c24daf7f5dd69f299f7c0c399d8aea36e8d924251b97948bcd29fa89fcc5b"
+      }
+    },
+    "RV08": {
+      "original_result": "reverb/results/rv08/performance.json",
+      "original_result_sha256": "dc6df993ad6067f3278b0c9bc8e236fff5fde486b2e18ed0c55d6db47b597978",
+      "plan": "common/confirmation/RV08-plan.json",
+      "plan_sha256": "3508c54722b17d978155deb6369420d3cfe59a35151a59870da6ed8c9f13e642",
+      "jobs": 12,
+      "comparisons": 6,
+      "binary_sha256": {
+        "reverb/snapshots/rv05/fdn_diffusion": "1b4ec602f54ea2fb857097edf419d2a917e1f6d105875a79f849ffcdad9be9f4",
+        "reverb/snapshots/rv08/fdn_damping": "9764eb4ba1524e4130c318e2952987879f3d67b2dc2f24ee9ab4a5cd3d88d2bb"
+      }
+    },
+    "EQPH01": {
+      "original_result": "eq_phaser/data/EQPH01-performance.json",
+      "original_result_sha256": "851afe2876fb36af7da1793ff360be875dd25e38a11a82a108f0735885b5209a",
+      "plan": "common/confirmation/EQPH01-plan.json",
+      "plan_sha256": "f8ebe8121470b20ee19851d3d5522bca7780c2fb23cbf5a36ed0f179cb810d2b",
+      "jobs": 36,
+      "comparisons": 35,
+      "binary_sha256": {
+        "eq_phaser/local-sources/bench": "b9308dc811e56fd5d409a4e8e5430ebda04ab176e1ef5e821bef015d6a3fd041"
+      }
+    },
+    "EQPH02": {
+      "original_result": "eq_phaser/data/EQPH02-performance.json",
+      "original_result_sha256": "e28e0c1f3473758cb06e5dcc2cbe1d274b14f8f0c099aa1012fd7c34e0511a04",
+      "plan": "common/confirmation/EQPH02-plan.json",
+      "plan_sha256": "d92bd5e0508abc7febc80f9e6c1bea93181a2a7839d41fe91a1c180976fccd35",
+      "jobs": 33,
+      "comparisons": 23,
+      "binary_sha256": {
+        "eq_phaser/local-sources/bench-v2": "3af7a8828d99d7dafa0ab7e64aa4526ecad4ae8063be5e58034f213fa3b84fd2"
+      }
+    },
+    "EQPH03": {
+      "original_result": "eq_phaser/data/EQPH03-performance.json",
+      "original_result_sha256": "5972119e0bcebca4890a89ba778e321739b7b11ebdec4823fd20e7f01891845e",
+      "plan": "common/confirmation/EQPH03-plan.json",
+      "plan_sha256": "a4f8222e7b5eadffd379c9417e9eb6ad111b4b8bc9858437b8335461d9209fbc",
+      "jobs": 15,
+      "comparisons": 14,
+      "binary_sha256": {
+        "eq_phaser/local-sources/bench-fir": "c1076a2f596d0c65883c1daee0a63821f0d6d74e22712952cd2b545d59e1205c"
+      }
+    },
+    "EQPH04": {
+      "original_result": "eq_phaser/data/EQPH04-performance.json",
+      "original_result_sha256": "32fc8b0ecee0680be5a1b50b6dd757983bb2fc8194976b7bbcd20ee7f5f823f1",
+      "plan": "common/confirmation/EQPH04-plan.json",
+      "plan_sha256": "bd4b491ab4c82e1286f6574ab2cdb20e4b57b0bfb5c4925e409e6d2ee80cd1e4",
+      "jobs": 19,
+      "comparisons": 18,
+      "binary_sha256": {
+        "eq_phaser/local-sources/bench-eq-control": "22a76999ba595fd18b2596533d6d1ca3d11532e15668fc3118cc5f96bc59469f"
+      }
+    },
+    "EQPH05": {
+      "original_result": "eq_phaser/data/EQPH05-performance.json",
+      "original_result_sha256": "2a0180a2fbe0543e18b4764c59c4196ece3c2d8135cd027c68dc9aaab9440901",
+      "plan": "common/confirmation/EQPH05-plan.json",
+      "plan_sha256": "49715ff92e6937825bbde78313646db6e2a2413630778ccff8217263839ae0f6",
+      "jobs": 26,
+      "comparisons": 26,
+      "binary_sha256": {
+        "eq_phaser/local-sources/bench-reuse-f64": "a8518a9a26e34adabb25956f2ff6a82cd32793bfe20d62881a51fe180da36e57",
+        "eq_phaser/local-sources/bench-reuse-f32": "6a9d160940a01499420fc8f486f4ca2fb010c75537c0f2af3b72694c0078e622"
+      }
+    },
+    "EQPH06": {
+      "original_result": "eq_phaser/data/EQPH06-performance.json",
+      "original_result_sha256": "89fc51757fc247b664cfd68eefde6d3dba63eda3e578ce242a7fc9ce8bbb9763",
+      "plan": "common/confirmation/EQPH06-plan.json",
+      "plan_sha256": "28cc13fff7f454f30edc486dcd9b27c90ddfaae6aa52893dadd182f53fa41288",
+      "jobs": 12,
+      "comparisons": 6,
+      "binary_sha256": {
+        "eq_phaser/local-sources/bench-reuse-f64": "a8518a9a26e34adabb25956f2ff6a82cd32793bfe20d62881a51fe180da36e57",
+        "eq_phaser/local-sources/bench-reuse-f64-no-slp": "58c5b0dfbf3cf51dd7b1230fd763d7238fa88155e924a59e6049ab17cbb30c68",
+        "eq_phaser/local-sources/bench-reuse-f32": "6a9d160940a01499420fc8f486f4ca2fb010c75537c0f2af3b72694c0078e622",
+        "eq_phaser/local-sources/bench-reuse-f32-no-slp": "4c1e59b48db488e660d6a16fcc239c2c9d6def7b20511df90d23d81e13178e7c"
+      }
+    },
+    "DM01": {
+      "original_result": "delay_modulation/results/DM01-performance.json",
+      "original_result_sha256": "f1ba3d9175b335582f3d6da89a2a6dfd15eaa0df6fe9634c4f83f0c3e75b30e2",
+      "plan": "common/confirmation/DM01-plan.json",
+      "plan_sha256": "adf6dbdcda6b1dccef529aee4d65d981bff8cf27ec710e149eeb8e9614f3b532",
+      "jobs": 44,
+      "comparisons": 46,
+      "binary_sha256": {
+        "delay_modulation/snapshots/DM01/effects": "0de61df32096ee5c01883ed3f9c12842f7082af92a900d08fb34a7702fdfd306"
+      }
+    },
+    "DM06": {
+      "original_result": "delay_modulation/results/DM06-performance.json",
+      "original_result_sha256": "37b38f6ca2f88358b57c811d2388bfe4d9d2868d89364b3194706173a47edb95",
+      "plan": "common/confirmation/DM06-plan.json",
+      "plan_sha256": "570b118021948755de2776ccba772cc0c255bef0a8658f33dd919bc0df1700c4",
+      "jobs": 18,
+      "comparisons": 15,
+      "binary_sha256": {
+        "delay_modulation/snapshots/DM06/effects": "2357a0b0b8c9a97ab465a5aa8127852585168d839dfea5e282fa642a1e1986fd"
+      }
+    },
+    "DM11": {
+      "original_result": "delay_modulation/results/DM11-performance.json",
+      "original_result_sha256": "2a44da4648029f7efbfcaf7d42e702e4875d4c068980a92900b58291e553e9f0",
+      "plan": "common/confirmation/DM11-plan.json",
+      "plan_sha256": "29908dfde857732e40a87ee3605570fd945af2c3f103bc771f75202fc31792a0",
+      "jobs": 30,
+      "comparisons": 35,
+      "binary_sha256": {
+        "delay_modulation/snapshots/DM11/f64": "b43f9e4d139eb821c127b4f5702db53d0de864e1682c4b467b9b830f0470c12c",
+        "delay_modulation/snapshots/DM11/mixed32": "02d0770f93d16b0d93cb7d41b8ab52984b4d4e625896699693d01424102b586a"
+      }
+    },
+    "DM12": {
+      "original_result": "delay_modulation/results/DM12-performance.json",
+      "original_result_sha256": "a82a1c0429d809f143e005cf6f900b30788148923ef73b9ec300922483bcff95",
+      "plan": "common/confirmation/DM12-plan.json",
+      "plan_sha256": "07133dfdb36cfade3d83f3efbaaa2a8eda742181155d576546121b6a14901756",
+      "jobs": 12,
+      "comparisons": 10,
+      "binary_sha256": {
+        "delay_modulation/snapshots/DM12/f64": "05e0a3d051f88780e2a918c3508487776058ffbc15c517513931dcac93daa5eb",
+        "delay_modulation/snapshots/DM12/mixed32": "3ccc61d5862a55316b43691025545c6250308392e44d6d04cbaee3311fda0ca4"
+      }
+    },
+    "DX01": {
+      "original_result": "dynamics/results/DX01-performance.json",
+      "original_result_sha256": "9a91fb3a3cd8a4077709b57da1635409b6cf2715fda5894358a2a70b8af856ae",
+      "plan": "common/confirmation/DX01-plan.json",
+      "plan_sha256": "25386cb6c58aeb49789215ded41a3f7027c52b3d5df0063985d4c6f0461e6f04",
+      "jobs": 39,
+      "comparisons": 42,
+      "binary_sha256": {
+        "dynamics/snapshots/initial/dynamics-bench": "a3811f93e6cedbfb14e98ce28e68672f709fb637146af6903c4a6e53e73d12f0"
+      }
+    },
+    "DX03": {
+      "original_result": "dynamics/results/DX03-performance.json",
+      "original_result_sha256": "b7825e7f18ea6514dfe1a2289f1b235e0cea053ed939a75124861fcd956752c1",
+      "plan": "common/confirmation/DX03-plan.json",
+      "plan_sha256": "ae780fae076646b913df58b5a7e1c94f55311761fa74352f37f6a65a4313dda0",
+      "jobs": 27,
+      "comparisons": 24,
+      "binary_sha256": {
+        "dynamics/compressor-followup/dynamics-bench": "baefa5cab82affdec2da80e2f1742e09af58bf589698087730eecb83fd176c68"
+      }
+    },
+    "DX04": {
+      "original_result": "dynamics/results/DX04-performance.json",
+      "original_result_sha256": "a62bbb9ddb1a0039adf402a0e8accd51ab89b1fcbbbb683400c9b393fab2c9ef",
+      "plan": "common/confirmation/DX04-plan.json",
+      "plan_sha256": "89db0339bdd31feed7d8e2d063ec6d1a623a158bc29ac2a521145438f11c9929",
+      "jobs": 27,
+      "comparisons": 18,
+      "binary_sha256": {
+        "dynamics/stereo-link/dynamics-bench": "986f78e7f54a32f8e85f2d59f4c262d5d04ca220173c02625392d5c6be42e477"
+      }
+    },
+    "DX05": {
+      "original_result": "dynamics/results/DX05-performance.json",
+      "original_result_sha256": "0111b5b574147a1525c5338876a1d2af8499805fee73d87ee7d8d18dcdfd6f9a",
+      "plan": "common/confirmation/DX05-plan.json",
+      "plan_sha256": "5c0965bf857d674bb1224841129100e863cb21ea6613ecfc8fab73ac6e5c5770",
+      "jobs": 27,
+      "comparisons": 18,
+      "binary_sha256": {
+        "dynamics/inverse-limiter/dynamics-bench": "23f98aeea61b75041966fc28a8b05d28d64fd6d7f5636bf695dd6f3981d88e59"
+      }
+    },
+    "DX06": {
+      "original_result": "dynamics/results/DX06-performance.json",
+      "original_result_sha256": "f222b40d49c80c1ea7eacff5925a57e75445149beed93f39d46a2f210ced9645",
+      "plan": "common/confirmation/DX06-plan.json",
+      "plan_sha256": "d88e71cafaeef2d402fa3170c5d7ff3580e09400ed3b8a2912969f0883f288e5",
+      "jobs": 36,
+      "comparisons": 40,
+      "binary_sha256": {
+        "dynamics/precision-buffer/dynamics-bench": "e0c49ae42e072dfb52fc3e8c8e1fa0a225e0ac0b78e7d1b2768794a60be48158"
+      }
+    },
+    "DX07": {
+      "original_result": "dynamics/results/DX07-performance.json",
+      "original_result_sha256": "5dbe83397ea3f54a634b8e259d6dba4206d3530e42535946f6b43f2083122962",
+      "plan": "common/confirmation/DX07-plan.json",
+      "plan_sha256": "149b16a7cdfd2831bcd323f06f9359f7e0d61ee03c11123d82877883732272ff",
+      "jobs": 15,
+      "comparisons": 6,
+      "binary_sha256": {
+        "dynamics/truepeak-matched/dynamics-bench": "0253c5d93b138932ee1cc77425b465f3ef4bfc146bfed1bf4e61f4823ac6fe1d"
+      }
+    }
+  }
+}

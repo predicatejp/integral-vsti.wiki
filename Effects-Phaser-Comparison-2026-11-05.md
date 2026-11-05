@@ -34,6 +34,26 @@ LFOは0.5 Hz、80〜4000 Hz、左右90度差、各段を2octへ分散、Mix0.5�
 
 [全条件の統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-statistics.md) · [生値・実行順・環境JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH01-plan.json)
 
+## EQPH01-C3S: 3秒burn-inによる独立確認
+
+初回と同じbinary、36条件、35比較を固定し、各実行のburn-inを実時間3000 ms以上にした。10ブロック、5秒cooldown、seed202611056108。初回データを保持した別実験で、今回の族内の対応差を検定する。
+
+| 形式 | 固定6段 | 6段LFO/毎sample係数設計 | 6段LFO/64sample保持 | 12段LFO/帰還0.7 |
+|---|---:|---:|---:|---:|
+| DF1 | 14.889 ns | 110.348 ns | 16.461 ns | 212.154 ns |
+| Transposed | 13.716 ns | 110.422 ns | 15.129 ns | 211.284 ns |
+| TPT | 19.830 ns | 117.518 ns | 21.602 ns | 230.710 ns |
+| Lattice | 13.710 ns | 123.136 ns | 15.447 ns | 234.041 ns |
+| 二次（3/6段） | 10.152 ns | 102.064 ns | 11.744 ns | 205.868 ns |
+
+Phaserの全事前比較で、初回と同じ短縮/増加/差未検出の分類になった。固定6段Lattice−DF1は−1.1789 ns（95%CI [−1.3468,−1.0109]、p Holm=6.88e−7）、毎sample係数設計では+12.7879 ns（95%CI [12.3250,13.2508]、p Holm=7.28e−12）。固定処理と係数生成を分けて選ぶという結果を確認した。異なる時刻の初回と今回の平均差を、burn-inだけの効果とは解釈しない。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/EQPH01-C3S-confirmation.png|alt=初回と独立確認の全比較]]
+
+横軸は各実験の対応時間差/reference平均。±10%以内は線形、それより外は対数とする。塗りつぶしは各族内のHolm補正後p<0.05、区間は対応差の95%CIを同じreference平均で割った値である。
+
+[今回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-comparison.json)
+
 ## EQPH02: 制御補間・帰還・二次Schur
 
 共通条件は48 kHz、stereo、256frame、4秒分、準備2秒、10ブロック、5秒cooldown。seed511052で全33条件をブロック内無作為化し、事前登録23比較へHolm補正した。前回と同じCPU・コンパイル条件で、各比較は今回の同一ブロック内の対応差から求めた。

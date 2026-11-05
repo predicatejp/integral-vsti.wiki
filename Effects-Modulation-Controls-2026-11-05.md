@@ -1,6 +1,6 @@
 # DM13：Chorus／Flangerのパラメーター変更が出力へ届く時刻
 
-[調査索引](Effects-2026-11-05) / [Modulation](Effects-Modulation-2026-11-05)
+[調査索引](Effects-2026-11-05) / [Chorus](Effects-Chorus-2026-11-05) / [Flanger](Effects-Flanger-2026-11-05)
 
 Depth・Rate・Mix・Feedbackは、同じsample位置で値を変更しても出力までの経路が異なる。LFO位相を保持したRate変更は現在の読出し位置を跳ばさず、Feedback変更は書込み後にdelayを通ってから聞こえる。
 

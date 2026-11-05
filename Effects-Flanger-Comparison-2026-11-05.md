@@ -11,7 +11,7 @@
 | linear / Lagrange / sinc | combの高域・変調誤差 | 同じMix・feedback・軌跡で比べる |
 | allpass | 固定利得は平坦 | 時間変化する整数readと状態を別に検証する |
 
-今回の48 kHz・中心2.5 ms・深さ2 ms・0.25 Hz・feedback＋0.7・Mix 50%では、linear 7.46、Lagrange3 10.10、sinc32 38.54 ns/stereo frameだった。[CPU・メモリの全表](Effects-Delay-Performance-2026-11-05)。through-zero試作はDryを5 ms遅らせ、全補間に共通なWet最小17 samplesを保つ。
+今回の48 kHz・中心2.5 ms・深さ2 ms・0.25 Hz・feedback＋0.7・Mix 50%では、3秒burn-in確認のlinear 7.48、Lagrange3 10.07、sinc32 38.39 ns/stereo frameだった。[CPU・メモリの全表](Effects-Delay-Performance-2026-11-05)。through-zero試作はDryを5 ms遅らせ、全補間に共通なWet最小17 samplesを保つ。
 
 allpassの「振幅平坦」は固定係数の性質である。[DM05](Effects-Delay-Allpass-State-2026-11-05)では、状態の直交化でsection energyを保存しても、整数readの時間変化と分割境界の位相差は独立に残ることを確認した。
 

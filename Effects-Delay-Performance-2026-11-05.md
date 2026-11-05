@@ -2,6 +2,32 @@
 
 [調査索引](Effects-2026-11-05) / [Delay](Effects-Delay-2026-11-05)
 
+## 3秒burn-inによる独立確認
+
+同じ固定バイナリの全44条件を、各caseのwall-clock burn-inを3秒以上に延ばし、10ブロック・5秒cooldown・seed 202611056114で独立に再測定した。準備2秒／測定4秒分、48 kHz、256 frames、全区間出力保存と46個の事前比較を維持した。全440 runで音声checksumは初回と一致した。
+
+[[assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01/interpolation-cost.png|alt=3秒burn-in確認のCPU比較]]
+
+| 補間 | 固定Delay | 2-tap Chorus | Flanger |
+|---|---:|---:|---:|
+| nearest | 1.263 | 10.739 | 6.103 |
+| linear | 1.251 | 14.535 | 7.480 |
+| lagrange3 | 2.633 | 19.656 | 10.067 |
+| lagrange5 | 1.995 | 33.294 | 17.090 |
+| sinc16 | 10.041 | 59.606 | 30.083 |
+| sinc32 | 18.564 | 76.048 | 38.390 |
+| allpass1 | 1.792 | 15.279 | 8.927 |
+
+単位はns/stereo frame。bypassは0.443 ns/frame。固定Lagrange5が今回のFarrow形Lagrange3より速いことや、動く遅延で5次の費用が増えることは再確認された。
+
+Flangerのallpassは10回中1回が19.243 ns/frame、残る9回は7.676〜7.847 ns/frameだった。全試行を保持した平均は8.927、中央値7.811、SD 3.625。Linearとの差は初回のHolm補正後有意から、確認ではp=1.0の差未検出へ変わった。事前46比較の判定分類が変わったのはこの1件であり、図と統計表もその分散をそのまま示す。独立した2回の測定差をburn-in長だけの因果効果とは扱わない。
+
+[[assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01/topology-cost.png|alt=構成・操作の確認結果]]
+
+[確認の全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01/statistics.md) · [全440 runと検定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01-performance.json) · [事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01-plan.json)
+
+## 初回10ms以上の測定
+
 48 kHzのstereo処理では、固定Delayのlinearが1.26 ns/frame、2-tap Chorusが14.50 ns/frame、Flangerが7.46 ns/frameだった。32点sincのChorusでも76.31 ns/frame、48 kHzに換算した1 core占有率は約0.366%となる。方式選択では、この費用と補間の帯域・変調特性を併せて比較できる。
 
 [[assets/effects-2026-11-05/delay_modulation/results/performance/interpolation-cost.png|alt=7補間方式の処理時間]]

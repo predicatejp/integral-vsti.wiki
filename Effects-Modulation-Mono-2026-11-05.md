@@ -1,6 +1,6 @@
 # DM15：Chorus／Flangerをmonoへ畳み込む場合
 
-[調査索引](Effects-2026-11-05) / [Modulation](Effects-Modulation-2026-11-05)
+[調査索引](Effects-2026-11-05) / [Chorus](Effects-Chorus-2026-11-05) / [Flanger](Effects-Flanger-2026-11-05)
 
 Chorusの左右別tapをmonoへ加算すると、帯域・時刻によって打消し量が変わる。今回のFlangerは左右で同じLFOを使うため、mono化の前後を入れ替えても出力は丸め誤差の範囲で一致した。Dry/Wetによるcombと、左右加算で増えるキャンセルを区別する。
 

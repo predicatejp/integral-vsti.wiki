@@ -29,7 +29,7 @@ C[n]>0、release係数0〜1、包絡の初期値非負、hの支持が0〜Dで�
 
 正規化gain=C/pを履歴へ直接保存すると、ceilingを下げたときに古いCが混ざる。ここでは逆振幅を保存し、出力時点のCと分ける。Input Gainは遅延前の入力時刻に適用する。
 
-[Hämäläinen 2002](https://users.aalto.fi/~hamalap5/dafx2002/dafx_hamalainen.pdf)の最大値窓と先読みの議論を参考に、正のFIRについて独立に導出した比較である。4方式とも最終出力のhard clippingは行わない。
+[Hämäläinen 2002](https://users.aalto.fi/~hamalap5/dafx2002/dafx_hamalainen.pdf)は最大値窓と先読みを扱い、§3.5ではgain計算を前に置いてmin窓へ反転する選択肢も述べている。今回の比較ではceilingを掛ける前の逆振幅を保存し、変化する現在のceilingと分離した上で、正のFIRについて上記の上限を導出した。4方式とも最終出力のhard clippingは行わない。
 
 ## 同じrelease指定での回復
 

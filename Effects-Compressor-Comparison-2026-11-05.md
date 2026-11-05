@@ -54,3 +54,5 @@
 [独立展開での再現確認と資料一覧](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Reproduction-2026-11-05)。
 
 [平均減衰量を揃えた聴取8例](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Listening-2026-11-05)、[無入力120秒と丸めの確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Silence-2026-11-05)。
+
+[設定変更54条件](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Automation-2026-11-05)で、音声検出のattack/releaseとパラメータ補間の責務を分けて比較した。

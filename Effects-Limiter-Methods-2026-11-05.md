@@ -36,3 +36,9 @@ L1は長さ `D+1` の矩形平均。L2は長さ `floor(D/2)+1` と `D−floor(D/
 ## True peak
 
 [ITU-R BS.1770-5 Annex 2](https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en)は再構成された波形の最大値を測る方法を定める。有限倍率の検出には過小読取りがあり、4倍検出だけで出力のtrue-peak上限を保証するものではない。ゲインの時変乗算も新しい高周波成分を作る。サンプル上限試験と独立した高倍率再構成を併用し、検出器の誤差と処理器の超過を分ける。
+
+## 検出と平滑化を別々に選ぶ
+
+振幅を平滑化して最後に逆数を取るL1/L2に対し、先に逆振幅を求めて正のFIRで平滑化する[逆振幅方式](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-Inverse-Domain-2026-11-05)も比較した。同じrelease値でも線形gainの回復曲線が異なる。
+
+サンプル最大値を4倍FIRによるpeak推定へ置き換える[True-peak sidechain](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)は検出方式の比較であり、BoxかTriangleかという制御側の選択とは独立している。有限FIRの誤差と時変gainによるpeakの増加を、別の高倍率再構成で検証した。

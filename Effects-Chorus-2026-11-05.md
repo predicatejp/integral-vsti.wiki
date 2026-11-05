@@ -11,17 +11,12 @@
 - [allpassの時変特性](Effects-Delay-Allpass-State-2026-11-05)
 - [DM07：tap数・stereo・音量則と聴取音源](Effects-Chorus-Stereo-2026-11-05)
 - [DM09：変調によるaliasと補間誤差](Effects-Delay-Modulation-Alias-2026-11-05)
+- [DM11：音声精度と出力バッファ再利用](Effects-Delay-Precision-2026-11-05)
+- [DM13：Depth／Rate／Mix／Feedback変更の到達時刻](Effects-Modulation-Controls-2026-11-05)
+- [再現資料と比較条件の監査](Effects-Delay-Reproduction-2026-11-05)
+- [DM15：mono化の帯域特性とキャンセル](Effects-Modulation-Mono-2026-11-05)
+- [DM16：同じ入力での聴取用比較音源](Effects-Delay-Listening-2026-11-05)
 - [方式の比較](Effects-Chorus-Comparison-2026-11-05)
 - [参考資料](Effects-Chorus-References-2026-11-05)
 
 [エフェクト調査全体](Effects-2026-11-05) · [Delay](Effects-Delay-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)
-
-[DM11：音声精度と出力バッファ再利用](Effects-Delay-Precision-2026-11-05)。
-
-[DM13：Depth／Rate／Mix／Feedback変更の到達時刻](Effects-Modulation-Controls-2026-11-05)。
-
-[再現資料と比較条件の監査](Effects-Delay-Reproduction-2026-11-05)。
-
-[DM15：mono化の帯域特性とキャンセル](Effects-Modulation-Mono-2026-11-05)。
-
-[DM16：同じ入力での聴取用比較音源](Effects-Delay-Listening-2026-11-05)。

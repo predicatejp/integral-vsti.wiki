@@ -32,6 +32,26 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 [全条件の統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-statistics.md) · [生値・実行順・環境JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH01-plan.json)
 
+## EQPH01-C3S: 3秒burn-inによる独立確認
+
+同じbinaryのSHA256、36条件、35比較を維持し、各実行の実時間burn-inを3000 ms以上にした。10ブロック、5秒cooldown、seed202611056108。初回と今回の時刻は異なるため、その平均の差をburn-inだけの因果効果とは扱わない。各実験内の対応差を、それぞれ独立に検定する。
+
+| 形式 | 固定3段 | 固定6段 | 1 Bellを毎sample更新 | 係数64sample保持 |
+|---|---:|---:|---:|---:|
+| DF1 | 9.688 ns | 14.272 ns | 25.735 ns | 10.200 ns |
+| TDF2 | 8.004 ns | 12.738 ns | 24.724 ns | 8.436 ns |
+| SVF | 10.197 ns | 17.931 ns | 26.122 ns | 10.760 ns |
+
+固定3段のTDF2−DF1は−1.6840 ns（95%CI [−1.8602,−1.5078]、p Holm=5.01e−8）、SVF−DF1は+0.5095 ns（p Holm=0.000180）。固定形式の順位と短縮方向は維持された。毎sample更新のTDF2−DF1は−1.0109 ns（95%CI [−1.2864,−0.7355]、p Holm=9.86e−5）となり、初回の差未検出から今回の短縮検出へ変わった。初回の大きい観測値も保持し、この1比較だけが35比較全体で有意性の分類を変えた。
+
+対称直接FIR257/1025/4097は97.466/360.774/1451.673 ns/frame、bypassは3.496 ns/frame。初回と同じ比較族で、処理時間と音響特性の交換条件を確認する結果となった。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/EQPH01-C3S-confirmation.png|alt=初回と独立確認の全比較]]
+
+図は各実験の対応差と95%CIを、その実験のreference平均で割った値。±10%以内は線形、それより外は対数の横軸とし、FIRの大きい差と小さい実装差を同時に示す。塗りつぶしは各族内のHolm補正後p<0.05、白抜きは差未検出を表す。
+
+[今回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-comparison.json)
+
 ## EQPH03: 同一IRの直接和とFFT分割
 
 48 kHz、stereo、256frame、4秒分、準備2秒、10ブロック、5秒cooldown、seed511053。全15条件を無作為化し、14比較にHolm補正を適用した。単位は平均ns/stereo-frame。IRの設計と初回FFTは準備段階、入力FFT・履歴・複素積・逆FFT・出力への加算は計時内である。

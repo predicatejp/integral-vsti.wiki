@@ -12,7 +12,7 @@
 | sinc16/32 | 広帯域の波形近似 | 係数表・読出し数・CPU |
 | allpass | 固定振幅平坦性 | 時変状態、整数read境界、位相誤差 |
 
-2-tap・48 kHzの実装ではlinear 14.50、Lagrange3 19.66、sinc32 76.31 ns/stereo frameだった。[DM01の全条件](Effects-Delay-Performance-2026-11-05)。20 ms±2 ms・0.5 Hzの軌跡で18 kHz入力を読む場合、参照に対する相対RMS誤差はそれぞれ−6.90、−9.69、−72.54 dBとなる。[DM03の帯域別比較](Effects-Delay-Interpolation-Varying-2026-11-05)。
+2-tap・48 kHz・3秒burn-in確認ではlinear 14.54、Lagrange3 19.66、sinc32 76.05 ns/stereo frameだった。[DM01の全条件](Effects-Delay-Performance-2026-11-05)。20 ms±2 ms・0.5 Hzの軌跡で18 kHz入力を読む場合、参照に対する相対RMS誤差はそれぞれ−6.90、−9.69、−72.54 dBとなる。[DM03の帯域別比較](Effects-Delay-Interpolation-Varying-2026-11-05)。
 
 randomの「rate」は新targetへ移る区間の頻度であり、sinusoidの周期と同じ数値を指定しても同じ変調スペクトルにはならない。試作ではその違いを仕様として明示する。[LFOと左右配置の式](Effects-Chorus-Methods-2026-11-05)。
 

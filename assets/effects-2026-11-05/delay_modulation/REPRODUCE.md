@@ -88,3 +88,11 @@ DM15のmono化と固定tapの照合は`python3 analysis/mono_compatibility.py`�
 DM16の共通フレーズとPCM24音源は`python3 analysis/listening_examples.py`で生成する。
 
 DM17の140条件と独立した全履歴参照は`python3 analysis/time_varying_feedback.py`、`python3 analysis/feedback_reference.py`の順に生成する。図だけの更新は`python3 analysis/plot_feedback_tails.py`を使う。
+
+## DM01 3秒burn-in確認
+
+初回の固定snapshotと同じ実行ファイルを使う。確認planと全runは`results/confirmation/`。図と統計表は次で再生成する。
+
+```sh
+python analysis/plot_performance.py --input results/confirmation/DM01-performance.json --output results/confirmation/DM01 --label "DM01 confirmation"
+```
