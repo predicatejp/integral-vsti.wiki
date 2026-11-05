@@ -1,0 +1,253 @@
+{
+  "title": "DX07 matched input-gain sample/true-peak sidechain comparison",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "seed": 2026110507,
+  "jobs": [
+    {
+      "id": "bypass.bass",
+      "case_id": "bypass.bass",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "bypass.bass",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "limit.box.max.1.bass",
+      "case_id": "limit.box.max.1.bass",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "limit.box.max.1.bass",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tp.itu.max.1.bass",
+      "case_id": "tp.itu.max.1.bass",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.1.bass",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "limit.box.max.5.bass",
+      "case_id": "limit.box.max.5.bass",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "limit.box.max.5.bass",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tp.itu.max.5.bass",
+      "case_id": "tp.itu.max.5.bass",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.5.bass",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "bypass.pad",
+      "case_id": "bypass.pad",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "bypass.pad",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "limit.box.max.1.pad",
+      "case_id": "limit.box.max.1.pad",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "limit.box.max.1.pad",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tp.itu.max.1.pad",
+      "case_id": "tp.itu.max.1.pad",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.1.pad",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "limit.box.max.5.pad",
+      "case_id": "limit.box.max.5.pad",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "limit.box.max.5.pad",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tp.itu.max.5.pad",
+      "case_id": "tp.itu.max.5.pad",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.5.pad",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "bypass.drums",
+      "case_id": "bypass.drums",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "bypass.drums",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "limit.box.max.1.drums",
+      "case_id": "limit.box.max.1.drums",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "limit.box.max.1.drums",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tp.itu.max.1.drums",
+      "case_id": "tp.itu.max.1.drums",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.1.drums",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "limit.box.max.5.drums",
+      "case_id": "limit.box.max.5.drums",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "limit.box.max.5.drums",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tp.itu.max.5.drums",
+      "case_id": "tp.itu.max.5.drums",
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.5.drums",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "limit.box.max.1.bass",
+      "candidate": "tp.itu.max.1.bass",
+      "question": "Box limiterを共通に保ち、4倍補間sidechainと6 sample整合遅延を追加したCPU費用。出力特性は異なる。"
+    },
+    {
+      "reference": "limit.box.max.5.bass",
+      "candidate": "tp.itu.max.5.bass",
+      "question": "Box limiterを共通に保ち、4倍補間sidechainと6 sample整合遅延を追加したCPU費用。出力特性は異なる。"
+    },
+    {
+      "reference": "limit.box.max.1.pad",
+      "candidate": "tp.itu.max.1.pad",
+      "question": "Box limiterを共通に保ち、4倍補間sidechainと6 sample整合遅延を追加したCPU費用。出力特性は異なる。"
+    },
+    {
+      "reference": "limit.box.max.5.pad",
+      "candidate": "tp.itu.max.5.pad",
+      "question": "Box limiterを共通に保ち、4倍補間sidechainと6 sample整合遅延を追加したCPU費用。出力特性は異なる。"
+    },
+    {
+      "reference": "limit.box.max.1.drums",
+      "candidate": "tp.itu.max.1.drums",
+      "question": "Box limiterを共通に保ち、4倍補間sidechainと6 sample整合遅延を追加したCPU費用。出力特性は異なる。"
+    },
+    {
+      "reference": "limit.box.max.5.drums",
+      "candidate": "tp.itu.max.5.drums",
+      "question": "Box limiterを共通に保ち、4倍補間sidechainと6 sample整合遅延を追加したCPU費用。出力特性は異なる。"
+    }
+  ],
+  "source_sha256": {
+    "truepeak/processor.rs": "21de1a9be61f4bee63e117d06f7a911fe83011f42412fa670e22bfce6e267e5a",
+    "truepeak/dynamics.rs": "9b64bf7270a7a0c2cc7971ec9d4bd8752c40bd853286834a551a5be88bda79f2",
+    "truepeak/true_peak.rs": "65879d32babc3934783fac5d5657a9314905bdc0b24c1baa5a5e0e46f971b066",
+    "truepeak/main.rs": "493f1a81fe36ce206cc39ecd9605ea284242c9a9602a0e39a3cbb755c87af4b5"
+  },
+  "binary_sha256": "7ef41dbb97402d59422a408a87a85fd425cf32942ab450586a2c2ef6647c167e",
+  "effective_controls": {
+    "ceiling_db": -1,
+    "input_gain_db": 6,
+    "release_ms": 100,
+    "link": "maximum",
+    "sample_detector": "Box",
+    "interpolated_detector": "ITU Annex2 4-phase × 12-tap + Box",
+    "sidechain_delay_samples": 6
+  }
+}

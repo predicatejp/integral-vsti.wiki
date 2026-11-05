@@ -15,3 +15,7 @@
 - [参考資料](Effects-Chorus-References-2026-11-05)
 
 [エフェクト調査全体](Effects-2026-11-05) · [Delay](Effects-Delay-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)
+
+[DM11：音声精度と出力バッファ再利用](Effects-Delay-Precision-2026-11-05)。
+
+[DM13：Depth／Rate／Mix／Feedback変更の到達時刻](Effects-Modulation-Controls-2026-11-05)。

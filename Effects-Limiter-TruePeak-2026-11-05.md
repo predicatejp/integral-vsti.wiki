@@ -83,3 +83,37 @@ quarter-rateはfs/4・位相45°の正弦波。このサンプル列のピーク
 [全75条件の数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/metrics.json)、[事前計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak/PLAN.md)、[入力生成・評価・図作成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_truepeak.py)、[4倍検出器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak/true_peak.rs)、[sidechain結線](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak/processor.rs)、[共通limiter](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak/dynamics.rs)、[CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/truepeak/main.rs)。全波形は[quarter-rate](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/limiter-quarter-rate.npz)、[high-tone](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/limiter-high-tone.npz)、[low-high](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/limiter-low-high.npz)、[hf-burst](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/limiter-hf-burst.npz)、[multitone](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/limiter-multitone.npz)へ保存した。NPZは全headroom条件の波形・ゲインを含む。集約値はJSON、全条件の再生成は評価スクリプトから行える。
 
 追加評価図は[生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_truepeak.py)で再現できる。[共通core117条件と純遅延9条件の検証値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/validation.json)、[検証コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/validate_truepeak.py)も保存した。
+
+検出器検証の各サンプル:
+
+- 44100 Hz: [Test15](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-15-44100.npz), [Test16](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-16-44100.npz), [Test17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-17-44100.npz), [Test18](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-18-44100.npz), [Test19](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-19-44100.npz)。
+- 48000 Hz: [Test15](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-15-48000.npz), [Test16](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-16-48000.npz), [Test17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-17-48000.npz), [Test18](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-18-48000.npz), [Test19](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-19-48000.npz)。
+- 96000 Hz: [Test15](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-15-96000.npz), [Test16](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-16-96000.npz), [Test17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-17-96000.npz), [Test18](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-18-96000.npz), [Test19](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-19-96000.npz)。
+
+[処理器と補間器の単体テスト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-tests.log)、[再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/README.md)。
+
+## CPU費用（DX02の設定差を含む記録）
+
+DX02のfactory条件を監査すると、sample側のInput Gainは+6dB、4倍sidechain側は0dBだった。以下はその条件での元記録として保持する。gainを明示設定した音響試験は同じ条件で比較されている。CPU追加費用の評価には[入力Gainを統一した再比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)を使う。
+
+同じDX02 binaryにsample検出のBox referenceと4倍sidechainを実装し、3信号×2先読み長を比較した。10ブロック、各ブロック内15条件の順序を無作為化、5秒cooldown、48kHz/256frames/4秒分、CPU0固定。seedは2026110502。6比較を1族としてHolm補正した。全出力を書き込む共通bypassは約0.45〜0.46ns/frameで、表から差し引いていない。
+
+[[assets/effects-2026-11-05/dynamics/results/truepeak-audio/cpu.png|alt=CPU費用]]
+
+| 信号 / lookahead | sample | 4倍sidechain | 比率 | 対応差95%CI | Holm p |
+|---|---:|---:|---:|---|---:|
+| bass / 1ms | 9.205 | 24.040 | 2.612 | [14.394, 15.277] | 1.79e-13 |
+| pad / 1ms | 9.593 | 23.764 | 2.477 | [14.067, 14.275] | 1.01e-18 |
+| drums / 1ms | 9.333 | 24.149 | 2.588 | [14.319, 15.314] | 3.54e-13 |
+| bass / 5ms | 9.210 | 23.968 | 2.602 | [14.516, 14.999] | 1.11e-15 |
+| pad / 5ms | 9.730 | 23.720 | 2.438 | [13.507, 14.474] | 3.54e-13 |
+| drums / 5ms | 9.255 | 23.834 | 2.575 | [14.508, 14.649] | 2.89e-20 |
+
+単位はns/stereo frame。4倍sidechainは約23.7〜24.1ns/frame、sample検出は約9.2〜9.7ns/frameだった。これは異なる検出精度・追加6サンプル遅延の費用で、波形が同じ処理の高速化比較ではない。24ns/frameは48kHzの1インスタンスで、計測対象DSPだけなら1論理CPUの約0.115%に相当する計算量である。実ホスト全体のCPU表示とは分けて扱う。
+
+DX02は共有coreの検出値入力を分離し、未使用heapを省いた試作である。117条件で初回coreとbit一致を確認した。初回DX01とはbinaryの構成も異なるため、DX02内部にもInput Gainの差があるため、追加費用の最終比較にはDX07を使う。
+
+4相×12個の係数は論理的に384bytesの共有定数。状態・delay・queueの実容量は各試行JSONのstate_bytesへ記録し、共有入出力配列とコードのサイズを加算していない。
+
+[全試行・環境・検定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX02-performance.json)、[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-truepeak-plan.json)、[図表生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_truepeak_performance.py)。
+

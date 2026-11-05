@@ -1,0 +1,44 @@
+{
+  "rates": [
+    48000
+  ],
+  "fft_frames": 65536,
+  "prepare_frames": 96000,
+  "notes": [
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96
+  ],
+  "bin_rule": "round(MIDI_Hz * N / fs), coherent FFT; assert k is not a multiple of512 so the mean-square window is not at an exact zero",
+  "amplitude_dbFS": -6,
+  "methods": [
+    "rmsiir",
+    "rmswindow"
+  ],
+  "controls": "DX03 threshold calibrated at1kHz; R4,K6,A10,R100,RMS10ms/20ms,Max-link",
+  "metrics": [
+    "THD_harmonics_below_Nyquist",
+    "all_band_noncarrier_RMS",
+    "output_RMS",
+    "gain_ripple_db"
+  ],
+  "selection": "fixed MIDI pitches at3-semitone spacing, not selected using measured quality"
+}

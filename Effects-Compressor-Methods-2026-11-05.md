@@ -32,6 +32,8 @@ RMSは平均パワーへ `10 log10` を適用するため、平方根を計算�
 
 ## 左右の連動
 
-Maxは左右の検出値の最大を使い、左右へ同じゲインを掛ける。Energy averageは左右パワーの平均、Independentは左右に別の履歴とゲインを持つ。共有ゲインは元の瞬間的な左右比を保ち、一方の過渡音が両側の音量を下げる。独立方式では片側の減衰が左右定位を変える。
+初回試作のMaxは、**時間平滑化の前**に左右の瞬時絶対値（RMS方式では二乗値）の最大を選び、1個の検出器と共通ゲインへ渡す。Energy averageは左右パワーの平均、Independentは左右に別の履歴とゲインを持つ。共有ゲインは元の瞬間的な左右比を保ち、一方の過渡音が両側の音量を下げる。独立方式では片側の減衰が左右定位を変える。
+
+RMSで「瞬時powerのmax→平均」と「左右別に平均→max」を入れ替えると結果は変わる。例えば同振幅・90°位相差の正弦波では、連続時間の平均powerは前者が `A²(1/2+1/π)`、後者が `A²/2` となる。この差を、左右へ同じゲインを掛けるという意味のlinkと区別する。
 
 方式の選択は[実験](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Experiments-2026-11-05)と[比較表](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Comparison-2026-11-05)を参照する。

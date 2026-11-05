@@ -1,0 +1,703 @@
+{
+  "title": "DX06 numerical precision and output-buffer reuse",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "seed": 2026110506,
+  "controls": {
+    "compressor": {
+      "threshold_db": -18,
+      "ratio": 4,
+      "knee_db": 6,
+      "attack_ms": 10,
+      "release_ms": 100,
+      "makeup_db": 0
+    },
+    "limiter": {
+      "ceiling_db": -1,
+      "input_gain_db": 6,
+      "release_ms": 100,
+      "lookahead_ms": 5
+    },
+    "signal": "f32-rounded 3-tone drifting stereo pad + noise transients",
+    "prepare_seconds": 2
+  },
+  "jobs": [
+    {
+      "id": "f64.full.bypass.b256",
+      "case_id": "f64.full.bypass.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.bypass.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.full.decoupled.b256",
+      "case_id": "f64.full.decoupled.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.full.rmsafter.b256",
+      "case_id": "f64.full.rmsafter.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.rmsafter.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.full.box.b256",
+      "case_id": "f64.full.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.box.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.full.invbox.b256",
+      "case_id": "f64.full.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.bypass.b256",
+      "case_id": "f64.reuse.bypass.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.bypass.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.decoupled.b256",
+      "case_id": "f64.reuse.decoupled.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.rmsafter.b256",
+      "case_id": "f64.reuse.rmsafter.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.rmsafter.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.box.b256",
+      "case_id": "f64.reuse.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.box.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.invbox.b256",
+      "case_id": "f64.reuse.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.bypass.b32",
+      "case_id": "f64.reuse.bypass.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.bypass.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.decoupled.b32",
+      "case_id": "f64.reuse.decoupled.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.decoupled.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.rmsafter.b32",
+      "case_id": "f64.reuse.rmsafter.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.rmsafter.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.box.b32",
+      "case_id": "f64.reuse.box.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.box.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f64.reuse.invbox.b32",
+      "case_id": "f64.reuse.invbox.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.invbox.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.full.bypass.b256",
+      "case_id": "f32.full.bypass.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.bypass.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.full.decoupled.b256",
+      "case_id": "f32.full.decoupled.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.full.rmsafter.b256",
+      "case_id": "f32.full.rmsafter.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.rmsafter.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.full.box.b256",
+      "case_id": "f32.full.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.box.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.full.invbox.b256",
+      "case_id": "f32.full.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.bypass.b256",
+      "case_id": "f32.reuse.bypass.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.bypass.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.decoupled.b256",
+      "case_id": "f32.reuse.decoupled.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.rmsafter.b256",
+      "case_id": "f32.reuse.rmsafter.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.rmsafter.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.box.b256",
+      "case_id": "f32.reuse.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.box.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.invbox.b256",
+      "case_id": "f32.reuse.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.bypass.b32",
+      "case_id": "f32.reuse.bypass.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.bypass.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.decoupled.b32",
+      "case_id": "f32.reuse.decoupled.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.decoupled.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.rmsafter.b32",
+      "case_id": "f32.reuse.rmsafter.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.rmsafter.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.box.b32",
+      "case_id": "f32.reuse.box.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.box.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "f32.reuse.invbox.b32",
+      "case_id": "f32.reuse.invbox.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.invbox.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "mixed.full.box.b256",
+      "case_id": "mixed.full.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.full.box.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "mixed.reuse.box.b256",
+      "case_id": "mixed.reuse.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.reuse.box.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "mixed.reuse.box.b32",
+      "case_id": "mixed.reuse.box.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.reuse.box.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "mixed.full.invbox.b256",
+      "case_id": "mixed.full.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.full.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "mixed.reuse.invbox.b256",
+      "case_id": "mixed.reuse.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.reuse.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "mixed.reuse.invbox.b32",
+      "case_id": "mixed.reuse.invbox.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.reuse.invbox.b32",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "f64.full.decoupled.b256",
+      "candidate": "f32.full.decoupled.b256",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.reuse.decoupled.b256",
+      "candidate": "f32.reuse.decoupled.b256",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.reuse.decoupled.b32",
+      "candidate": "f32.reuse.decoupled.b32",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.full.decoupled.b256",
+      "candidate": "f64.reuse.decoupled.b256",
+      "question": "同じ型/系列幅で出力領域のみ再利用する費用差。全音声/最終状態一致を別検証。"
+    },
+    {
+      "reference": "f64.reuse.decoupled.b256",
+      "candidate": "f64.reuse.decoupled.b32",
+      "question": "同じ型と出力再利用でcall単位を256から32frameへ短くする費用差。"
+    },
+    {
+      "reference": "f32.full.decoupled.b256",
+      "candidate": "f32.reuse.decoupled.b256",
+      "question": "同じ型/系列幅で出力領域のみ再利用する費用差。全音声/最終状態一致を別検証。"
+    },
+    {
+      "reference": "f32.reuse.decoupled.b256",
+      "candidate": "f32.reuse.decoupled.b32",
+      "question": "同じ型と出力再利用でcall単位を256から32frameへ短くする費用差。"
+    },
+    {
+      "reference": "f64.full.rmsafter.b256",
+      "candidate": "f32.full.rmsafter.b256",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.reuse.rmsafter.b256",
+      "candidate": "f32.reuse.rmsafter.b256",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.reuse.rmsafter.b32",
+      "candidate": "f32.reuse.rmsafter.b32",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.full.rmsafter.b256",
+      "candidate": "f64.reuse.rmsafter.b256",
+      "question": "同じ型/系列幅で出力領域のみ再利用する費用差。全音声/最終状態一致を別検証。"
+    },
+    {
+      "reference": "f64.reuse.rmsafter.b256",
+      "candidate": "f64.reuse.rmsafter.b32",
+      "question": "同じ型と出力再利用でcall単位を256から32frameへ短くする費用差。"
+    },
+    {
+      "reference": "f32.full.rmsafter.b256",
+      "candidate": "f32.reuse.rmsafter.b256",
+      "question": "同じ型/系列幅で出力領域のみ再利用する費用差。全音声/最終状態一致を別検証。"
+    },
+    {
+      "reference": "f32.reuse.rmsafter.b256",
+      "candidate": "f32.reuse.rmsafter.b32",
+      "question": "同じ型と出力再利用でcall単位を256から32frameへ短くする費用差。"
+    },
+    {
+      "reference": "f64.full.box.b256",
+      "candidate": "f32.full.box.b256",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.reuse.box.b256",
+      "candidate": "f32.reuse.box.b256",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.reuse.box.b32",
+      "candidate": "f32.reuse.box.b32",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.full.box.b256",
+      "candidate": "f64.reuse.box.b256",
+      "question": "同じ型/系列幅で出力領域のみ再利用する費用差。全音声/最終状態一致を別検証。"
+    },
+    {
+      "reference": "f64.reuse.box.b256",
+      "candidate": "f64.reuse.box.b32",
+      "question": "同じ型と出力再利用でcall単位を256から32frameへ短くする費用差。"
+    },
+    {
+      "reference": "f32.full.box.b256",
+      "candidate": "f32.reuse.box.b256",
+      "question": "同じ型/系列幅で出力領域のみ再利用する費用差。全音声/最終状態一致を別検証。"
+    },
+    {
+      "reference": "f32.reuse.box.b256",
+      "candidate": "f32.reuse.box.b32",
+      "question": "同じ型と出力再利用でcall単位を256から32frameへ短くする費用差。"
+    },
+    {
+      "reference": "f64.full.invbox.b256",
+      "candidate": "f32.full.invbox.b256",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.reuse.invbox.b256",
+      "candidate": "f32.reuse.invbox.b256",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.reuse.invbox.b32",
+      "candidate": "f32.reuse.invbox.b32",
+      "question": "同じf32量子化済み入力に対する内部演算/履歴/転送の数値型差。誤差は別途評価。"
+    },
+    {
+      "reference": "f64.full.invbox.b256",
+      "candidate": "f64.reuse.invbox.b256",
+      "question": "同じ型/系列幅で出力領域のみ再利用する費用差。全音声/最終状態一致を別検証。"
+    },
+    {
+      "reference": "f64.reuse.invbox.b256",
+      "candidate": "f64.reuse.invbox.b32",
+      "question": "同じ型と出力再利用でcall単位を256から32frameへ短くする費用差。"
+    },
+    {
+      "reference": "f32.full.invbox.b256",
+      "candidate": "f32.reuse.invbox.b256",
+      "question": "同じ型/系列幅で出力領域のみ再利用する費用差。全音声/最終状態一致を別検証。"
+    },
+    {
+      "reference": "f32.reuse.invbox.b256",
+      "candidate": "f32.reuse.invbox.b32",
+      "question": "同じ型と出力再利用でcall単位を256から32frameへ短くする費用差。"
+    },
+    {
+      "reference": "f32.full.box.b256",
+      "candidate": "mixed.full.box.b256",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f64.full.box.b256",
+      "candidate": "mixed.full.box.b256",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f32.reuse.box.b256",
+      "candidate": "mixed.reuse.box.b256",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f64.reuse.box.b256",
+      "candidate": "mixed.reuse.box.b256",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f32.reuse.box.b32",
+      "candidate": "mixed.reuse.box.b32",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f64.reuse.box.b32",
+      "candidate": "mixed.reuse.box.b32",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f32.full.invbox.b256",
+      "candidate": "mixed.full.invbox.b256",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f64.full.invbox.b256",
+      "candidate": "mixed.full.invbox.b256",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f32.reuse.invbox.b256",
+      "candidate": "mixed.reuse.invbox.b256",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f64.reuse.invbox.b256",
+      "candidate": "mixed.reuse.invbox.b256",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f32.reuse.invbox.b32",
+      "candidate": "mixed.reuse.invbox.b32",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    },
+    {
+      "reference": "f64.reuse.invbox.b32",
+      "candidate": "mixed.reuse.invbox.b32",
+      "question": "Limiter移動和だけf64に保つ費用。長時間数値安定性は別途確認。"
+    }
+  ],
+  "numerical_policies": {
+    "f64": "all f64",
+    "f32": "all f32, including recursive moving sum",
+    "mixed": "f32 except moving sum f64; converts each old/new input before subtraction"
+  }
+}

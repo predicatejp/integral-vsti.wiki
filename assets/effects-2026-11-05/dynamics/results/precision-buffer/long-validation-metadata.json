@@ -1,0 +1,26 @@
+{
+  "binary_sha256": "e0c49ae42e072dfb52fc3e8c8e1fa0a225e0ac0b78e7d1b2768794a60be48158",
+  "source_sha256": {
+    "precision-buffer/main.rs": "6e0fdde93bb64efb72d04d53e608737986cb5e92b285506c6d12b5f9059d5f24",
+    "precision-buffer/compressor_f64.rs": "d7287e65206ca0298058237e1f7f413b5d5bc25853c9be2111da044de779cc78",
+    "precision-buffer/compressor_f32.rs": "6121cf0117ae4f12bebba77b1ee4d5c5587137c2115dac2c8ac041c83b17d335",
+    "precision-buffer/limiter_f64.rs": "59a2dd34ae120583a9bfe9e0eb14efd8e2a07484e92cfed44917d734487bfd49",
+    "precision-buffer/limiter_f32.rs": "b09ec78f707b6ce1a14d189b810302f3e4f840255098901251049afbeca122e4",
+    "precision-buffer/limiter_mixed.rs": "72eb4d04bbcbc2747fcb1de69640db24fbb3cfd8766869a3eef0c3c226f1ef23"
+  },
+  "result_sha256": "672be70e7537250f2441d2ce0e747625dbbb6487b82067f76a548f2781723bce",
+  "rate": 48000,
+  "seconds": 600,
+  "frames": 28800000,
+  "buffer": 256,
+  "seed_hex": "d1a61c5e20261105",
+  "random": "u64 LCG, multiplier6364136223846793005 increment1442695040888963407, high53bits to[-1,1)",
+  "input": "alternating amplitude4/0.1 every1s; L=amp*(sin(TAU*73.17*t)+0.2*noise); R=amp*(sin(TAU*83.39*t)+0.3*noise); quantized to f32 for both sides",
+  "parameters": {
+    "ceiling_db": -1,
+    "input_gain_db": 6,
+    "release_ms": 100,
+    "lookahead_ms": 5
+  },
+  "observations": "max absolute/RMS difference over all samples; per-second maximum difference and peak; both worst frame and maximum-peak frame; 512 frames before/after maximum error"
+}

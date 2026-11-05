@@ -1,0 +1,96 @@
+{
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "conditions": {
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "compiler_flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ]
+  },
+  "experiment": "RV04",
+  "seed": 2026110544,
+  "jobs": [
+    {
+      "id": "generic_fixed",
+      "case_id": "plate_fixed_60",
+      "argv": [
+        "reverb/snapshots/plate_initial/plate",
+        "bench",
+        "plate_fixed_60",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "generic_mod",
+      "case_id": "plate_mod_60",
+      "argv": [
+        "reverb/snapshots/plate_initial/plate",
+        "bench",
+        "plate_mod_60",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "integer_fixed",
+      "case_id": "plate_fixed_60",
+      "argv": [
+        "reverb/snapshots/rv04/plate",
+        "bench",
+        "plate_fixed_60",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "integer_mod",
+      "case_id": "plate_mod_60",
+      "argv": [
+        "reverb/snapshots/rv04/plate",
+        "bench",
+        "plate_mod_60",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "generic_fixed",
+      "candidate": "integer_fixed",
+      "question": "固定遅延の分数補間を整数readへ置換。音響出力の一致を確認済み。"
+    },
+    {
+      "reference": "generic_mod",
+      "candidate": "integer_mod",
+      "question": "固定遅延の分数補間を整数readへ置換。音響出力の一致を確認済み。"
+    },
+    {
+      "reference": "integer_fixed",
+      "candidate": "integer_mod",
+      "question": "同じplateに1Hz・±8/29761秒の遅延変調を加えるCPU費用。音響差はRV04 IRで評価。"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+[
+  {
+    "experiment": "rv04",
+    "command": [
+      "rustc",
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16",
+      "reverb/snapshots/rv04/plate_main.rs",
+      "-o",
+      "reverb/snapshots/rv04/plate"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv04",
+    "command": [
+      "rustc",
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16",
+      "reverb/snapshots/plate_initial/plate_main.rs",
+      "-o",
+      "reverb/snapshots/plate_initial/plate"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv04",
+    "step": "independent smoke / acoustic oracle",
+    "exit_code": 0,
+    "output": "Plate block invariance and finite output: passed\n"
+  },
+  {
+    "experiment": "rv04",
+    "step": "regenerate report and figures from archived measurements",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv05",
+    "command": [
+      "rustc",
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16",
+      "reverb/snapshots/rv05/fdn_diffusion_main.rs",
+      "-o",
+      "reverb/snapshots/rv05/fdn_diffusion"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv05",
+    "step": "independent smoke / acoustic oracle",
+    "exit_code": 0,
+    "output": "validated 8_house_original_4 48000\n"
+  },
+  {
+    "experiment": "rv05",
+    "step": "regenerate report and figures from archived measurements",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv06",
+    "command": [
+      "rustc",
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16",
+      "reverb/snapshots/rv03/convolution_half_main.rs",
+      "-o",
+      "reverb/snapshots/rv03/convolution_half"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv06",
+    "command": [
+      "rustc",
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16",
+      "reverb/snapshots/rv06/convolution_callbacks_main.rs",
+      "-o",
+      "reverb/snapshots/rv06/convolution_callbacks"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv06",
+    "step": "independent smoke / acoustic oracle",
+    "exit_code": 0,
+    "output": "{\"case_id\": \"fft_256_1024\", \"frames\": 2400, \"channels\": 2, \"elapsed_ns\": 108082, \"wall_elapsed_ns\": 108415, \"ns_per_frame\": 45.034166666666664, \"burn_in_ns\": 9586208, \"burn_in_cycles\": 1, \"checksum\": \"68c6c7c6480d10d5\", \"peak\": 0.3650592612449685, \"rms\": 0.135957543460055, \"state_bytes\": 78264, \"latency_samples\": 256, \"callback_frames\": 127}"
+  },
+  {
+    "experiment": "rv06",
+    "step": "regenerate report and figures from archived measurements",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv07",
+    "command": [
+      "rustc",
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16",
+      "reverb/snapshots/rv03/convolution_half_main.rs",
+      "-o",
+      "reverb/snapshots/rv03/convolution_half"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv07",
+    "command": [
+      "rustc",
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16",
+      "reverb/snapshots/rv07/convolution_packed_main.rs",
+      "-o",
+      "reverb/snapshots/rv07/convolution_packed"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "experiment": "rv07",
+    "step": "independent smoke / acoustic oracle",
+    "exit_code": 0,
+    "output": "Validated 21 convolvers against SciPy; max error 1.5543122344752192e-15\n"
+  },
+  {
+    "experiment": "rv07",
+    "step": "regenerate report and figures from archived measurements",
+    "exit_code": 0,
+    "output": ""
+  }
+]

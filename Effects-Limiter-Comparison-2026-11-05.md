@@ -4,6 +4,8 @@
 
 48 kHz・stereo・256 framesで、準備2秒、測定4秒分の音声を処理した。各試行は実時間10ms以上かつ全区間1周以上のburn-in後に状態をリセットし、再び準備して測定する。39条件をブロックごとに無作為化し、10ブロック、ブロック間5秒、CPU0固定で実施した。seedは2026110501。入力・全出力配列を先に確保し、処理区間にI/Oや確保を入れない。
 
+性能試験のLimiter設定はceiling−1dB、Input Gain+6dB、release100ms、左右max共通gain。音響試験では入力波形の振幅を直接指定するためInput Gain0dBを使う。
+
 これは**同じ数値設定による異なる音響方式**の比較である。減衰量、過渡応答、歪みが違うため、速度だけで方式を置き換える判断はしない。
 
 [[assets/effects-2026-11-05/dynamics/results/performance-figures/limiter-cpu.png|alt=CPU比較]]
@@ -66,3 +68,7 @@
 ## 保存と再現
 
 [全試行・実行順・環境・対応t検定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX01-performance.json)、[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-methods-plan.json)、[共通測定規約](Effects-Protocol-2026-11-05)、[共通runner](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/run_blocks.py)、[Rust CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/main.rs)、[処理器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/dynamics.rs)、[図・表生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_performance.py)。バイナリSHA-256は `a3811f93e6cedbfb14e98ce28e68672f709fb637146af6903c4a6e53e73d12f0`。
+
+## 追加比較
+
+[入力Gainを統一したTrue-peak sidechain](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)、[逆振幅領域の平滑化](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-Inverse-Domain-2026-11-05)、[数値型・出力再利用と10分の精度](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)へ、検出精度・回復曲線・数値安定性の比較をまとめた。全f32の移動和をそのまま使う場合と、和だけf64にする場合を区別する。

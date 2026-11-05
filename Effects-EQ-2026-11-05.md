@@ -13,6 +13,10 @@ EQの選択は、処理の軽さ、操作中の挙動、低域の数値精度、
 
 固定3段の試作ではTDF2が最も軽かった。一方、DC入力でBellを変更するとTDF2に過渡が現れ、SVFでは低域f32精度にも有利な結果が得られた。線形位相FIRは別の選択軸で、タップ数・遅延・狭帯域の近似誤差を合わせて判断する。
 
+追加実験では、固定時に安定なDF1/TDF2でも急な係数切替で発散する条件を確認した。SVFは同じ状態座標での収縮性を持ち、既知LFOの係数補間とも組み合わせられる。FIRはFFT分割で処理負荷を減らせる一方、分割の追加遅延を持つ。最小位相化は振幅をほぼ保ちながら前鳴りを減らす別の選択となる。f32化はメモリを減らしたが、速度は構造と生成命令に依存した。
+
 [再現手順と独立試作ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/REPRODUCE.md) · [再現アーカイブ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.tar.gz)
 
 [アーカイブSHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.sha256) · [各ファイルのhash一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/reproduction-manifest.json)
+
+[独立展開からの再現監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.json) · [ビルド・機能検証ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.log)

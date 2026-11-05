@@ -105,3 +105,33 @@ Toneの線形位相FIRは群遅延42.667 msで一定、エネルギー重心2048
 後図は主ピークの時刻を表示上だけ揃え、縦軸を±0.03へ拡大して側波形を見せた。主ピークの値は各図中に明記した。最小位相化は振幅を保ちつつ時間方向の分布を変えるため、線形位相が必要か、前側のリンギングや遅延を減らしたいかによって選択が変わる。
 
 [設計条件・誤差・遅延JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-minimum-phase.json) · [両位相の係数NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-minimum-phase.npz)
+
+## EQ10: 係数の線形補間と保持
+
+課題は、係数生成の頻度を下げる際の音響差を、単純な値保持と分けて調べることである。EQ06と同じTone3段の中央Bellを、250〜4000 Hz・±9 dB・Q1.2で動かす。既知のLFOは0.5/3 Hz、48 kHz、入力1 kHz正弦波の振幅0.25。2秒の準備後、4秒について各実現形式の毎sample係数設計を参照とした。
+
+| 64sample線形補間 | 0.5 HzのRMS差/参照RMS | 3 HzのRMS差/参照RMS | 3 Hzの最大絶対差 |
+|---|---:|---:|---:|
+| DF1 | −112.47 dB | −81.40 dB | 8.24e−5 |
+| TDF2 | −112.70 dB | −81.62 dB | 8.29e−5 |
+| SVF | −119.32 dB | −88.06 dB | 4.12e−5 |
+
+[[assets/effects-2026-11-05/eq_phaser/figures/eq-interpolation.png|alt=EQ係数の補間]]
+
+図は16/64/256sampleの区間を比較し、右側には64sample線形補間の差スペクトルを示す。4秒の周期Hann窓、入力振幅0.25基準である。これは指定した既知LFOの近似精度であり、任意の速さの操作に対する誤差上界ではない。
+
+DC=0.25の対照も調べた。SVFは期待するLow shelf後のDC値から7.78e−16以内、毎sample設計との差は数値として0。DF1は期待値から2.41e−12以内だった。一方TDF2は、係数補間と毎sample設計との差が1.51e−6以内でも、期待するDC値から最大0.0003394の変動を持つ。補間が参照波形を近似する精度と、参照となる実現形式自身の過渡は区別する。
+
+1sample区間の補間器は直接係数設計と一致することを3レート・3EQ種類・3形式で検証した。端点を次の区間へ引き継ぐ処理も同じ経路で確認している。
+
+[全54条件の誤差JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-interpolation.json) · [差スペクトルNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-interpolation.npz)
+
+## EQ11: 通常設定での混合精度
+
+課題は、f32の低域・高Q診断だけで通常設定の差まで推測しないことである。Tone3bandのTDF2とSVFについて、係数設計をf64に保ち、入出力・係数・状態・サンプル演算をf32にした。44.1/48/96 kHz、左右の周波数が異なる正弦波、±0.25一様雑音、単発インパルスの9条件を各方式で測った。非インパルスは2秒準備後の4秒、インパルスは全6秒を評価し、FTZ/DAZを有効にした。
+
+通常Toneでの最大絶対差はTDF2=7.90e−5、SVF=2.61e−7。96 kHzの雑音入力では、差のRMS/参照RMSはTDF2=−81.18 dB、SVF=−135.85 dBだった。これらは今回のTone設定の結果であり、EQ04の20 Hz/Q8で確認した直接形の大きい誤差を打ち消すものではない。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-error.png|alt=混合精度の音響差]]
+
+[45条件とf64実装照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json) · [48kHzインパルス複素応答NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.npz)

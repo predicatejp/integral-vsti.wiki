@@ -80,3 +80,44 @@ a,bの線形補間は単位円の内側を通るため微小な減衰を持つ�
 帰還後の信号をDryに使うと、APの位相が奇数πの位置でMix0.5の分子が0になり、深いノッチを保つ。帰還前のDryでは、帰還によるWetの増幅も混合に入るので同じ打消し条件にならない。1サンプル帰還と代数解の差も別々に示した。プロットの有限なノッチ深さは200000点の周波数グリッドによるもので、解析的な零点の下限ではない。
 
 [解析条件JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-dry-tap.json) · [複素応答NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-dry-tap.npz)
+
+## PH08: 係数設計f64・状態と演算f32
+
+課題は、正規化状態の性質と浮動小数点精度を分けることである。一次Lattice固定6段、同6段の既知0.5 Hz LFO/64sample係数補間、固定二次Schur3段を、f64とf32で比較した。係数設計はf64、入力変換は準備段階、FTZ/DAZは有効。44.1/48/96 kHz、正弦波・一様雑音・インパルスを使い、非インパルスは2秒準備後の4秒を比較した。
+
+| 方式 | 9条件での最大絶対差 | 96kHz・雑音のRMS差/参照RMS |
+|---|---:|---:|
+| Lattice固定6段 | 2.21e−7 | −135.21 dB |
+| Lattice係数補間6段 | 5.10e−5 | −100.78 dB |
+| Schur固定3段 | 2.87e−7 | −135.10 dB |
+
+補間版では係数の現在値と増分もf32で保持し、64sampleごとに端点へ戻す。固定版と差が異なるため、状態だけでなく制御係数の精度も選択肢になる。f64版は従来の独立試作と全サンプルの数値差0を確認した。
+
+出力領域の再利用は別に検証した。32/256frameに加えて1/127/511frameで、全サンプルと後続128frameの出力が各精度内でto_bits一致した。DSP状態を保持しながら出力バッファだけを上書きする条件である。
+
+[混合精度45条件のJSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json) · [混合精度の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-error.png)
+
+## PH09: 左右のLFO位相とモノ合成
+
+課題は、左右差による広がりとモノ合成時の干渉を分けて示すことである。48 kHz、正規化Lattice6段、2oct分散、80〜4000 Hzの0.5 Hz LFO、帰還0.7、毎sample係数設計。左右へ同じ20 Hz〜18 kHz帯域のGaussian雑音をRMS0.1で入力した（seed511056）。8秒のうち最初の2秒を除いて集計し、モノはM=(L+R)/2、差成分はS=(L−R)/2とする。音量の再正規化は行わない。
+
+| Mix | 左右LFO位相差 | L/R相関 | モノRMS/入力RMS | Sideエネルギー比 |
+|---:|---:|---:|---:|---:|
+| 0.5 | 0° | 1.0000 | +0.471 dB | 0.0000 |
+| 0.5 | 90° | 0.5001 | −0.791 dB | 0.2499 |
+| 0.5 | 180° | 0.4471 | −0.946 dB | 0.2764 |
+| 1.0 | 0° | 1.0000 | +3.951 dB | 0.0000 |
+| 1.0 | 90° | 0.1011 | +1.337 dB | 0.4495 |
+| 1.0 | 180° | 0.0069 | +0.956 dB | 0.4966 |
+
+Side比はE(S)/(E(M)+E(S))。左右差を増やすと相関が下がり、モノで打ち消す成分が増える。帰還があるためWet単体でも出力レベルは入力と同じとは限らない。図の周波数別比は8192点Hann・4096点重複のWelch PSDによるモノ/入力比で、時変Phaserの固定伝達関数ではない。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/phaser-stereo-mono.png|alt=ステレオとモノ合成]]
+
+[条件・相関・RMS JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-stereo-mono.json) · [PSD NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-stereo-mono.npz)
+
+## PH10: 帰還を含む状態エネルギーの照合
+
+[方式の保存式](Effects-Phaser-Methods-2026-11-05#正規化状態と帰還の無入力安定性)を、44.1/48/96 kHz、1/6/12段、各2000組の係数・内部状態・帰還量で照合した。Latticeの1サンプル帰還と代数解、Schurの1サンプル帰還について、恒等式の最大絶対残差は7.44e−15だった。帰還量は各時点で絶対値0.95以下とした。これは局所状態式の数値検証で、CPU測定や任意信号の瞬間ピーク上限ではない。
+
+[検証コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/check_feedback_energy.rs) · [全条件の残差JSONL](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-energy.jsonl)

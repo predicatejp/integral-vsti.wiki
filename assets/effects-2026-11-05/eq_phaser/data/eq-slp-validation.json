@@ -1,0 +1,90 @@
+{
+  "cases_per_precision": 18,
+  "seconds_per_case": 6,
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "inputs": [
+    "impulse",
+    "two independent tones",
+    "shared deterministic noise"
+  ],
+  "state_fields": "all2 delays and6 coefficients in3 sections x2 channels",
+  "numeric_condition": "every output sample and final state byte-identical",
+  "rows": [
+    {
+      "precision": "f64",
+      "mode": "default",
+      "binary_sha256": "a8518a9a26e34adabb25956f2ff6a82cd32793bfe20d62881a51fe180da36e57",
+      "output_and_final_state_sha256": "e62bd4b1d7b13d8ea17a40c87100079d0b0f33cec39f3c4e98ede1c5ffb7a9e8",
+      "bytes": 108352512,
+      "flags": [
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16"
+      ]
+    },
+    {
+      "precision": "f64",
+      "mode": "no-slp",
+      "binary_sha256": "58c5b0dfbf3cf51dd7b1230fd763d7238fa88155e924a59e6049ab17cbb30c68",
+      "output_and_final_state_sha256": "e62bd4b1d7b13d8ea17a40c87100079d0b0f33cec39f3c4e98ede1c5ffb7a9e8",
+      "bytes": 108352512,
+      "flags": [
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "no-vectorize-slp"
+      ]
+    },
+    {
+      "precision": "f32",
+      "mode": "default",
+      "binary_sha256": "6a9d160940a01499420fc8f486f4ca2fb010c75537c0f2af3b72694c0078e622",
+      "output_and_final_state_sha256": "cdc3ed59d39e6d0050fa2eddf5617deda6b4eaf7d52541ea1a4a99e5df7c0001",
+      "bytes": 54176256,
+      "flags": [
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "--cfg",
+        "sample_f32"
+      ]
+    },
+    {
+      "precision": "f32",
+      "mode": "no-slp",
+      "binary_sha256": "4c1e59b48db488e660d6a16fcc239c2c9d6def7b20511df90d23d81e13178e7c",
+      "output_and_final_state_sha256": "cdc3ed59d39e6d0050fa2eddf5617deda6b4eaf7d52541ea1a4a99e5df7c0001",
+      "bytes": 54176256,
+      "flags": [
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "--cfg",
+        "sample_f32",
+        "-C",
+        "no-vectorize-slp"
+      ]
+    }
+  ]
+}

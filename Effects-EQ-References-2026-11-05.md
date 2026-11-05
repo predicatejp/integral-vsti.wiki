@@ -17,3 +17,5 @@
 
 - Frank Wefers, [Partitioned convolution algorithms for real-time auralization](https://publications.rwth-aachen.de/record/466561), RWTH Aachen博士論文、2015。均等・非均等分割、処理遅延、実数信号の共役対称性。[本文PDF](https://publications.rwth-aachen.de/record/466561/files/466561.pdf)。
 - SciPy, [minimum_phase](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.signal.minimum_phase.html)。homomorphic変換のhalf設定、FFT長、有限長の近似。実行環境は1.17.1。
+
+- [The rustc book: Codegen Options](https://doc.rust-lang.org/rustc/codegen-options/index.html#no-vectorize-slp)。`-C no-vectorize-slp`はSLPベクトル化を無効にする指定。EQPH06は同じソースと他のコンパイル条件を保った生成命令の対照に用いる。

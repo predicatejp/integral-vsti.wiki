@@ -1,0 +1,145 @@
+{
+  "format": "f64 audio and controls versus f32 audio/history/interpolation, f64 positions/LFO; all input generated f64 then converted",
+  "seconds": 6,
+  "source_seed": "0x1879ab3de425",
+  "ftz_daz": true,
+  "f64_equivalence_cases": 12,
+  "rows": [
+    {
+      "case": "delay-fixed-linear",
+      "rate": 44100,
+      "frames": 264600,
+      "f64_matches_DM01": true,
+      "max_abs": 2.0293074498578534e-08,
+      "rms_difference": 2.450480262146699e-09,
+      "relative_rms_db": -144.5173147048954,
+      "reference_peak": 0.17240575335623073
+    },
+    {
+      "case": "delay-fixed-lagrange3",
+      "rate": 44100,
+      "frames": 264600,
+      "f64_matches_DM01": true,
+      "max_abs": 3.0717448806782954e-08,
+      "rms_difference": 2.727391327610855e-09,
+      "relative_rms_db": -143.59468868927362,
+      "reference_peak": 0.17286777527920807
+    },
+    {
+      "case": "chorus2-linear",
+      "rate": 44100,
+      "frames": 264600,
+      "f64_matches_DM01": true,
+      "max_abs": 1.73795731694959e-08,
+      "rms_difference": 1.7173819781158694e-09,
+      "relative_rms_db": -148.0164185505073,
+      "reference_peak": 0.2401449903718627
+    },
+    {
+      "case": "chorus2-lagrange3",
+      "rate": 44100,
+      "frames": 264600,
+      "f64_matches_DM01": true,
+      "max_abs": 2.0315349097410618e-08,
+      "rms_difference": 1.8113434565230559e-09,
+      "relative_rms_db": -147.55638536298727,
+      "reference_peak": 0.24013841790764323
+    },
+    {
+      "case": "delay-fixed-linear",
+      "rate": 48000,
+      "frames": 288000,
+      "f64_matches_DM01": true,
+      "max_abs": 2.345810215520494e-08,
+      "rms_difference": 2.318007111766877e-09,
+      "relative_rms_db": -144.9924087726357,
+      "reference_peak": 0.17022727323055425
+    },
+    {
+      "case": "delay-fixed-lagrange3",
+      "rate": 48000,
+      "frames": 288000,
+      "f64_matches_DM01": true,
+      "max_abs": 2.2210042902037763e-08,
+      "rms_difference": 2.432619353044114e-09,
+      "relative_rms_db": -144.58511982679497,
+      "reference_peak": 0.1706291931272097
+    },
+    {
+      "case": "chorus2-linear",
+      "rate": 48000,
+      "frames": 288000,
+      "f64_matches_DM01": true,
+      "max_abs": 1.9695546582543244e-08,
+      "rms_difference": 1.714010190013696e-09,
+      "relative_rms_db": -148.03332336838858,
+      "reference_peak": 0.2408485828153858
+    },
+    {
+      "case": "chorus2-lagrange3",
+      "rate": 48000,
+      "frames": 288000,
+      "f64_matches_DM01": true,
+      "max_abs": 2.0110951043372793e-08,
+      "rms_difference": 1.8084540339231976e-09,
+      "relative_rms_db": -147.56984850061252,
+      "reference_peak": 0.24109479117967944
+    },
+    {
+      "case": "delay-fixed-linear",
+      "rate": 96000,
+      "frames": 576000,
+      "f64_matches_DM01": true,
+      "max_abs": 2.2423807560789655e-08,
+      "rms_difference": 2.326421914067911e-09,
+      "relative_rms_db": -144.97641298951294,
+      "reference_peak": 0.17460516866086856
+    },
+    {
+      "case": "delay-fixed-lagrange3",
+      "rate": 96000,
+      "frames": 576000,
+      "f64_matches_DM01": true,
+      "max_abs": 2.3400520021699123e-08,
+      "rms_difference": 2.4350875600878606e-09,
+      "relative_rms_db": -144.5848135385707,
+      "reference_peak": 0.1744537454386829
+    },
+    {
+      "case": "chorus2-linear",
+      "rate": 96000,
+      "frames": 576000,
+      "f64_matches_DM01": true,
+      "max_abs": 1.7509032390616852e-08,
+      "rms_difference": 1.7155864213947223e-09,
+      "relative_rms_db": -148.0275876123032,
+      "reference_peak": 0.24141104429499538
+    },
+    {
+      "case": "chorus2-lagrange3",
+      "rate": 96000,
+      "frames": 576000,
+      "f64_matches_DM01": true,
+      "max_abs": 2.0728219890520094e-08,
+      "rms_difference": 1.8076002203106888e-09,
+      "relative_rms_db": -147.5752769157288,
+      "reference_peak": 0.24168188795689768
+    }
+  ],
+  "partition_tests": [
+    {
+      "partition_cases": 72,
+      "audio_bits": 64,
+      "output_and_state_equal": true,
+      "mxcsr": 40928,
+      "precision": "f64"
+    },
+    {
+      "partition_cases": 72,
+      "audio_bits": 32,
+      "output_and_state_equal": true,
+      "mxcsr": 40929,
+      "precision": "mixed32"
+    }
+  ]
+}

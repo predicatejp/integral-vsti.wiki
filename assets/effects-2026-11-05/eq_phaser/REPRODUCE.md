@@ -10,6 +10,9 @@ bash code/build.sh
 local-sources/tests
 local-sources/test-second
 local-sources/test-fir
+local-sources/test-eq-control eq_control
+local-sources/test-reuse-f64 output_reuse
+local-sources/test-reuse-f32 output_reuse
 local-sources/test-bench symmetric_fir_matches_direct_convolution
 python code/analyze.py eq-static
 python code/analyze.py eq-transient
@@ -23,9 +26,16 @@ python code/analyze_ftz.py
 python code/analyze_eq_stability.py
 python code/analyze_dry_tap.py
 python code/analyze_minimum_phase.py
+python code/analyze_eq_interpolation.py
+python code/analyze_mixed.py
+python code/analyze_stereo.py
+local-sources/check-feedback-energy > data/phaser-feedback-energy.jsonl
 python code/summarize_benchmark.py
 python code/summarize_benchmark_v2.py
 python code/summarize_benchmark_fir.py
+python code/summarize_benchmark_eq_control.py
+python code/summarize_benchmark_reuse.py
+python code/inspect_svf_assembly.py
 ```
 
 Pythonには上記のNumPy/SciPy/Matplotlibが必要。`MPLCONFIGDIR`はスクリプトが作業ディレクトリ内へ設定する。個人の絶対パスや製品リポジトリへの参照は不要。入力・出力の一時rawファイルは各レンダリング完了時に削除する。恒久保存するデータは`data/`、図は`figures/`。
@@ -49,3 +59,13 @@ runnerの引数に`eq_phaser/EQPH01-plan.json`と別の結果ファイルを指�
 独立試作コードのライセンスはAGPL-3.0-only、著作権者はYusuke Oda。許諾文は`LICENSE`に収録する。一次文献の本文は各出典から参照する。
 
 EQPH02は33条件・23比較・seed511052、EQPH03は15条件・14比較・seed511053。同じrunnerへ対応するplanと別の結果ファイルを渡す。性能用ソースは各`snapshots/eqph02/`・`snapshots/eqph03/`へ固定しており、後から追加した試作と混同しない。
+
+再現アーカイブには試作ソース、入力IR、固定した性能JSON、条件とhashを収録する。再生成可能な図・音声応答NPZは重複して格納せず、上の解析コマンドで作成する。公開済みの図とNPZは各実験ページから個別に取得できる。
+
+EQPH04は19条件・18比較・seed511054、EQPH05は26条件・26比較・seed511055。後者はFTZ/DAZを有効化し、f32/f64のサンプル型を別binaryで生成する。再利用条件のchecksum/peak/RMSは最後の出力blockの診断値であり、`diagnostic_scope`と`diagnostic_frames`に範囲を記録する。全4秒の指標として扱わない。
+
+アーカイブを独立ディレクトリへ展開し、全manifestのhash、5族の固定ソースのビルド、各コンポーネントのテストと各族の機能用1ケースを確認するには、`python code/audit_reproduction.py`を実行する。この機能確認の時間値は性能比較に使用しない。監査結果のJSONとログはアーカイブ自身のhashを記録するためアーカイブの外に保存する。アセンブリ監査にはGNU objdumpが必要。
+
+EQPH06はEQPH05の固定ソースに`-C no-vectorize-slp`だけを加えた対照。`python code/prepare_slp.py`で2精度のbinary、全出力・最終状態の照合、12条件・6比較・seed511056のplanを生成する。照合は3rate×3入力×2形式×6秒、各精度の全サンプルと最終係数・状態のbyte一致を確認する。
+
+EQPH06の図・統計は`python code/summarize_benchmark_slp.py`、命令列の対照は`python code/inspect_slp_assembly.py`で再生成する。

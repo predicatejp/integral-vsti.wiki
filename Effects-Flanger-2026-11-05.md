@@ -15,3 +15,5 @@
 - [参考資料](Effects-Flanger-References-2026-11-05)
 
 [エフェクト調査全体](Effects-2026-11-05) · [Delay](Effects-Delay-2026-11-05) · [Chorus](Effects-Chorus-2026-11-05)
+
+[DM13：Depth／Rate／Mix／Feedback変更の到達時刻](Effects-Modulation-Controls-2026-11-05)。

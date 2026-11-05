@@ -1,0 +1,3933 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-05T06:16:00.088203+00:00",
+  "plan_sha256": "1d02c776051152ac943a5f67500f4485e8a9ac2567e6053e5f00828627254f44",
+  "plan": {
+    "title": "DX02 True-peak sidechain CPU cost",
+    "blocks": 10,
+    "cooldown_seconds": 5,
+    "burn_in_ms": 10,
+    "cpu": 0,
+    "seed": 2026110502,
+    "jobs": [
+      {
+        "id": "bypass.bass",
+        "case_id": "bypass.bass",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "bypass.bass",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "limit.box.max.1.bass",
+        "case_id": "limit.box.max.1.bass",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "limit.box.max.1.bass",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "tp.itu.max.1.bass",
+        "case_id": "tp.itu.max.1.bass",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "tp.itu.max.1.bass",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "limit.box.max.5.bass",
+        "case_id": "limit.box.max.5.bass",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "limit.box.max.5.bass",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "tp.itu.max.5.bass",
+        "case_id": "tp.itu.max.5.bass",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "tp.itu.max.5.bass",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "bypass.pad",
+        "case_id": "bypass.pad",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "bypass.pad",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "limit.box.max.1.pad",
+        "case_id": "limit.box.max.1.pad",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "limit.box.max.1.pad",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "tp.itu.max.1.pad",
+        "case_id": "tp.itu.max.1.pad",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "tp.itu.max.1.pad",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "limit.box.max.5.pad",
+        "case_id": "limit.box.max.5.pad",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "limit.box.max.5.pad",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "tp.itu.max.5.pad",
+        "case_id": "tp.itu.max.5.pad",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "tp.itu.max.5.pad",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "bypass.drums",
+        "case_id": "bypass.drums",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "bypass.drums",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "limit.box.max.1.drums",
+        "case_id": "limit.box.max.1.drums",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "limit.box.max.1.drums",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "tp.itu.max.1.drums",
+        "case_id": "tp.itu.max.1.drums",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "tp.itu.max.1.drums",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "limit.box.max.5.drums",
+        "case_id": "limit.box.max.5.drums",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "limit.box.max.5.drums",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "tp.itu.max.5.drums",
+        "case_id": "tp.itu.max.5.drums",
+        "argv": [
+          "dynamics/truepeak/dynamics-bench",
+          "bench",
+          "tp.itu.max.5.drums",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "reference": "limit.box.max.1.bass",
+        "candidate": "tp.itu.max.1.bass",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002"
+      },
+      {
+        "reference": "limit.box.max.5.bass",
+        "candidate": "tp.itu.max.5.bass",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002"
+      },
+      {
+        "reference": "limit.box.max.1.pad",
+        "candidate": "tp.itu.max.1.pad",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002"
+      },
+      {
+        "reference": "limit.box.max.5.pad",
+        "candidate": "tp.itu.max.5.pad",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002"
+      },
+      {
+        "reference": "limit.box.max.1.drums",
+        "candidate": "tp.itu.max.1.drums",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002"
+      },
+      {
+        "reference": "limit.box.max.5.drums",
+        "candidate": "tp.itu.max.5.drums",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002"
+      }
+    ],
+    "source_sha256": {
+      "truepeak/processor.rs": "21de1a9be61f4bee63e117d06f7a911fe83011f42412fa670e22bfce6e267e5a",
+      "truepeak/dynamics.rs": "9b64bf7270a7a0c2cc7971ec9d4bd8752c40bd853286834a551a5be88bda79f2",
+      "truepeak/true_peak.rs": "65879d32babc3934783fac5d5657a9314905bdc0b24c1baa5a5e0e46f971b066",
+      "truepeak/main.rs": "493f1a81fe36ce206cc39ecd9605ea284242c9a9602a0e39a3cbb755c87af4b5"
+    },
+    "binary_sha256": "7ef41dbb97402d59422a408a87a85fd425cf32942ab450586a2c2ef6647c167e"
+  },
+  "environment": {
+    "captured_utc": "2026-11-05T05:27:26.536199+00:00",
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-14900K\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      41%\nCPU max MHz:                             6000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6374.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               896 KiB (24 instances)\nL1i cache:                               1.3 MiB (24 instances)\nL2 cache:                                32 MiB (12 instances)\nL3 cache:                                36 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "uname": "Linux debian 6.1.0-41-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.158-1 (2025-11-09) x86_64 GNU/Linux\n",
+    "governor": "powersave",
+    "intel_pstate": "active",
+    "turbo_disabled": "0"
+  },
+  "runner_sha256": "c5852632c411e85c3154b05af37a9352fc0942bf68a76ea80a0927a3c020ece1",
+  "statistics_sha256": "3a8e4637106d01cd86046f533560e30e028ddffb93cd9b0f8cdcb4f91a97ce5e",
+  "binary_sha256": {
+    "dynamics/truepeak/dynamics-bench": "7ef41dbb97402d59422a408a87a85fd425cf32942ab450586a2c2ef6647c167e"
+  },
+  "orders": [
+    [
+      9,
+      6,
+      4,
+      8,
+      14,
+      2,
+      10,
+      11,
+      12,
+      13,
+      0,
+      3,
+      1,
+      5,
+      7
+    ],
+    [
+      0,
+      9,
+      12,
+      7,
+      4,
+      8,
+      14,
+      10,
+      3,
+      13,
+      2,
+      11,
+      5,
+      1,
+      6
+    ],
+    [
+      13,
+      9,
+      7,
+      10,
+      6,
+      4,
+      8,
+      3,
+      11,
+      12,
+      0,
+      14,
+      2,
+      5,
+      1
+    ],
+    [
+      0,
+      7,
+      14,
+      3,
+      11,
+      2,
+      1,
+      9,
+      4,
+      5,
+      10,
+      12,
+      6,
+      8,
+      13
+    ],
+    [
+      0,
+      12,
+      2,
+      7,
+      8,
+      3,
+      9,
+      10,
+      14,
+      6,
+      4,
+      13,
+      11,
+      1,
+      5
+    ],
+    [
+      9,
+      4,
+      8,
+      3,
+      12,
+      7,
+      11,
+      1,
+      0,
+      6,
+      5,
+      14,
+      10,
+      13,
+      2
+    ],
+    [
+      1,
+      2,
+      14,
+      11,
+      13,
+      7,
+      10,
+      0,
+      5,
+      8,
+      6,
+      9,
+      3,
+      12,
+      4
+    ],
+    [
+      10,
+      6,
+      11,
+      2,
+      13,
+      14,
+      0,
+      1,
+      7,
+      4,
+      5,
+      9,
+      8,
+      12,
+      3
+    ],
+    [
+      0,
+      6,
+      3,
+      9,
+      11,
+      12,
+      4,
+      2,
+      1,
+      8,
+      5,
+      7,
+      13,
+      10,
+      14
+    ],
+    [
+      5,
+      9,
+      11,
+      2,
+      8,
+      6,
+      3,
+      0,
+      14,
+      10,
+      4,
+      7,
+      12,
+      13,
+      1
+    ]
+  ],
+  "status": "complete",
+  "blocks": [
+    {
+      "number": 1,
+      "started_utc": "2026-11-05T06:16:00.088586+00:00",
+      "started_ns": 50732,
+      "runs": [
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:00.088602+00:00",
+          "started_ns": 64828,
+          "finished_ns": 36718367,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4653042,
+            "ns_per_frame": 24.23459375,
+            "burn_in_ns": 14713588,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:00.125303+00:00",
+          "started_ns": 36764788,
+          "finished_ns": 65727038,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1835911,
+            "ns_per_frame": 9.562036458333333,
+            "burn_in_ns": 11621566,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:00.154307+00:00",
+          "started_ns": 65768646,
+          "finished_ns": 95750411,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4587145,
+            "ns_per_frame": 23.891380208333334,
+            "burn_in_ns": 14688004,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:00.184322+00:00",
+          "started_ns": 95783693,
+          "finished_ns": 125236189,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1856065,
+            "ns_per_frame": 9.667005208333334,
+            "burn_in_ns": 12012320,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:00.213813+00:00",
+          "started_ns": 125273719,
+          "finished_ns": 155354056,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4560241,
+            "ns_per_frame": 23.751255208333333,
+            "burn_in_ns": 14736451,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:00.243930+00:00",
+          "started_ns": 155391420,
+          "finished_ns": 185221647,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4656765,
+            "ns_per_frame": 24.253984375,
+            "burn_in_ns": 14672751,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:00.273794+00:00",
+          "started_ns": 185255673,
+          "finished_ns": 203908444,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 103971,
+            "ns_per_frame": 0.541515625,
+            "burn_in_ns": 10029786,
+            "burn_in_cycles": 60,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:00.292478+00:00",
+          "started_ns": 203939808,
+          "finished_ns": 226748475,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1813129,
+            "ns_per_frame": 9.443380208333334,
+            "burn_in_ns": 11526448,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:00.315318+00:00",
+          "started_ns": 226779660,
+          "finished_ns": 257299351,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4602851,
+            "ns_per_frame": 23.973182291666667,
+            "burn_in_ns": 14989800,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:00.345876+00:00",
+          "started_ns": 257337742,
+          "finished_ns": 280185042,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1792378,
+            "ns_per_frame": 9.335302083333334,
+            "burn_in_ns": 11487477,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:00.368759+00:00",
+          "started_ns": 280221251,
+          "finished_ns": 298683389,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 110925,
+            "ns_per_frame": 0.577734375,
+            "burn_in_ns": 10131826,
+            "burn_in_cycles": 61,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:00.387252+00:00",
+          "started_ns": 298714314,
+          "finished_ns": 320976759,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1762705,
+            "ns_per_frame": 9.180755208333334,
+            "burn_in_ns": 11259318,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:00.409549+00:00",
+          "started_ns": 321010974,
+          "finished_ns": 343160623,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1757569,
+            "ns_per_frame": 9.154005208333333,
+            "burn_in_ns": 11189972,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:00.431739+00:00",
+          "started_ns": 343200397,
+          "finished_ns": 367935999,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 103322,
+            "ns_per_frame": 0.5381354166666666,
+            "burn_in_ns": 10011803,
+            "burn_in_cycles": 60,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:00.456512+00:00",
+          "started_ns": 367973725,
+          "finished_ns": 404264544,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4571338,
+            "ns_per_frame": 23.809052083333334,
+            "burn_in_ns": 14715867,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        }
+      ],
+      "finished_ns": 404287093
+    },
+    {
+      "number": 2,
+      "started_utc": "2026-11-05T06:16:05.493529+00:00",
+      "started_ns": 5405035438,
+      "runs": [
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:05.493692+00:00",
+          "started_ns": 5405153018,
+          "finished_ns": 5431477705,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84508,
+            "ns_per_frame": 0.44014583333333335,
+            "burn_in_ns": 10105017,
+            "burn_in_cycles": 73,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:05.520050+00:00",
+          "started_ns": 5431512868,
+          "finished_ns": 5467226472,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4503678,
+            "ns_per_frame": 23.45665625,
+            "burn_in_ns": 14487880,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:05.555800+00:00",
+          "started_ns": 5467261940,
+          "finished_ns": 5497209623,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4577626,
+            "ns_per_frame": 23.841802083333334,
+            "burn_in_ns": 14540047,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:05.585770+00:00",
+          "started_ns": 5497232737,
+          "finished_ns": 5532855541,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4552292,
+            "ns_per_frame": 23.709854166666666,
+            "burn_in_ns": 14476597,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:05.621422+00:00",
+          "started_ns": 5532884309,
+          "finished_ns": 5562862792,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4733341,
+            "ns_per_frame": 24.652817708333334,
+            "burn_in_ns": 14687159,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:05.651426+00:00",
+          "started_ns": 5562888453,
+          "finished_ns": 5591833990,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1867692,
+            "ns_per_frame": 9.7275625,
+            "burn_in_ns": 11733095,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:05.680406+00:00",
+          "started_ns": 5591868682,
+          "finished_ns": 5621474439,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4547942,
+            "ns_per_frame": 23.687197916666666,
+            "burn_in_ns": 14450026,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:05.710036+00:00",
+          "started_ns": 5621498853,
+          "finished_ns": 5640110033,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 85722,
+            "ns_per_frame": 0.44646875,
+            "burn_in_ns": 10081632,
+            "burn_in_cycles": 74,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:05.728672+00:00",
+          "started_ns": 5640134999,
+          "finished_ns": 5662043429,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1748521,
+            "ns_per_frame": 9.106880208333333,
+            "burn_in_ns": 11152821,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:05.750608+00:00",
+          "started_ns": 5662070575,
+          "finished_ns": 5684356573,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1768758,
+            "ns_per_frame": 9.21228125,
+            "burn_in_ns": 11297079,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:05.772916+00:00",
+          "started_ns": 5684378834,
+          "finished_ns": 5715455412,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4937907,
+            "ns_per_frame": 25.718265625,
+            "burn_in_ns": 15609349,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:05.804018+00:00",
+          "started_ns": 5715480603,
+          "finished_ns": 5737935331,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1811001,
+            "ns_per_frame": 9.432296875,
+            "burn_in_ns": 11183171,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:05.826497+00:00",
+          "started_ns": 5737960052,
+          "finished_ns": 5762335249,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84765,
+            "ns_per_frame": 0.441484375,
+            "burn_in_ns": 10009583,
+            "burn_in_cycles": 74,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:05.850896+00:00",
+          "started_ns": 5762359185,
+          "finished_ns": 5784235722,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1770400,
+            "ns_per_frame": 9.220833333333333,
+            "burn_in_ns": 11117320,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:05.872797+00:00",
+          "started_ns": 5784259401,
+          "finished_ns": 5812714456,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1845675,
+            "ns_per_frame": 9.612890625,
+            "burn_in_ns": 11401219,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        }
+      ],
+      "finished_ns": 5812732554
+    },
+    {
+      "number": 3,
+      "started_utc": "2026-11-05T06:16:10.902047+00:00",
+      "started_ns": 10813548855,
+      "runs": [
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:10.902208+00:00",
+          "started_ns": 10813669547,
+          "finished_ns": 10845199154,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1766481,
+            "ns_per_frame": 9.200421875,
+            "burn_in_ns": 11549237,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:10.933779+00:00",
+          "started_ns": 10845241075,
+          "finished_ns": 10880594405,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4490956,
+            "ns_per_frame": 23.390395833333333,
+            "burn_in_ns": 14300252,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:10.969158+00:00",
+          "started_ns": 10880620248,
+          "finished_ns": 10916154888,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4573150,
+            "ns_per_frame": 23.818489583333335,
+            "burn_in_ns": 14437090,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:11.004716+00:00",
+          "started_ns": 10916179204,
+          "finished_ns": 10934776812,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 88382,
+            "ns_per_frame": 0.4603229166666667,
+            "burn_in_ns": 10050580,
+            "burn_in_cycles": 74,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:11.023335+00:00",
+          "started_ns": 10934797518,
+          "finished_ns": 10963896795,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1834094,
+            "ns_per_frame": 9.552572916666668,
+            "burn_in_ns": 11782541,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:11.052469+00:00",
+          "started_ns": 10963930846,
+          "finished_ns": 10993465889,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4559261,
+            "ns_per_frame": 23.746151041666668,
+            "burn_in_ns": 14497347,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:11.082029+00:00",
+          "started_ns": 10993491523,
+          "finished_ns": 11022298103,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1919384,
+            "ns_per_frame": 9.996791666666667,
+            "burn_in_ns": 11710089,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:11.110869+00:00",
+          "started_ns": 11022330926,
+          "finished_ns": 11044351261,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1773163,
+            "ns_per_frame": 9.235223958333334,
+            "burn_in_ns": 11148231,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:11.132920+00:00",
+          "started_ns": 11044382488,
+          "finished_ns": 11066968386,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1771093,
+            "ns_per_frame": 9.224442708333333,
+            "burn_in_ns": 11344867,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:11.155549+00:00",
+          "started_ns": 11067010507,
+          "finished_ns": 11097027271,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4587249,
+            "ns_per_frame": 23.891921875,
+            "burn_in_ns": 14616663,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:11.185605+00:00",
+          "started_ns": 11097066394,
+          "finished_ns": 11115316760,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 86186,
+            "ns_per_frame": 0.44888541666666665,
+            "burn_in_ns": 10077292,
+            "burn_in_cycles": 73,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:11.203891+00:00",
+          "started_ns": 11115352775,
+          "finished_ns": 11145151562,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4575683,
+            "ns_per_frame": 23.831682291666667,
+            "burn_in_ns": 14477859,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:11.233733+00:00",
+          "started_ns": 11145194986,
+          "finished_ns": 11174832932,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4562006,
+            "ns_per_frame": 23.760447916666667,
+            "burn_in_ns": 14589399,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:11.263409+00:00",
+          "started_ns": 11174871004,
+          "finished_ns": 11199195496,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 86004,
+            "ns_per_frame": 0.4479375,
+            "burn_in_ns": 10037878,
+            "burn_in_cycles": 73,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:11.287760+00:00",
+          "started_ns": 11199222029,
+          "finished_ns": 11220927890,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1783886,
+            "ns_per_frame": 9.291072916666666,
+            "burn_in_ns": 11210718,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        }
+      ],
+      "finished_ns": 11220940383
+    },
+    {
+      "number": 4,
+      "started_utc": "2026-11-05T06:16:16.310629+00:00",
+      "started_ns": 16222136791,
+      "runs": [
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:16.310791+00:00",
+          "started_ns": 16222252919,
+          "finished_ns": 16249098478,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 101083,
+            "ns_per_frame": 0.5264739583333333,
+            "burn_in_ns": 10070981,
+            "burn_in_cycles": 71,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:16.337671+00:00",
+          "started_ns": 16249133191,
+          "finished_ns": 16285362038,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4566557,
+            "ns_per_frame": 23.784151041666668,
+            "burn_in_ns": 14730467,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:16.373938+00:00",
+          "started_ns": 16285400302,
+          "finished_ns": 16315652811,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4585082,
+            "ns_per_frame": 23.880635416666667,
+            "burn_in_ns": 14746434,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:16.404219+00:00",
+          "started_ns": 16315682227,
+          "finished_ns": 16338243359,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1746523,
+            "ns_per_frame": 9.096473958333334,
+            "burn_in_ns": 11482482,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:16.426809+00:00",
+          "started_ns": 16338270810,
+          "finished_ns": 16361273755,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1757001,
+            "ns_per_frame": 9.151046875,
+            "burn_in_ns": 11477944,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:16.449841+00:00",
+          "started_ns": 16361303160,
+          "finished_ns": 16391229462,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4586562,
+            "ns_per_frame": 23.88834375,
+            "burn_in_ns": 14799853,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:16.479794+00:00",
+          "started_ns": 16391256640,
+          "finished_ns": 16413562852,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1743684,
+            "ns_per_frame": 9.0816875,
+            "burn_in_ns": 11262435,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:16.502132+00:00",
+          "started_ns": 16413594227,
+          "finished_ns": 16449439195,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4492107,
+            "ns_per_frame": 23.396390625,
+            "burn_in_ns": 14618703,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:16.538003+00:00",
+          "started_ns": 16449465734,
+          "finished_ns": 16479550488,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4568374,
+            "ns_per_frame": 23.793614583333333,
+            "burn_in_ns": 14853856,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:16.568115+00:00",
+          "started_ns": 16479577969,
+          "finished_ns": 16504433311,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84578,
+            "ns_per_frame": 0.4405104166666667,
+            "burn_in_ns": 10088263,
+            "burn_in_cycles": 72,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:16.592999+00:00",
+          "started_ns": 16504461887,
+          "finished_ns": 16523400701,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84464,
+            "ns_per_frame": 0.4399166666666667,
+            "burn_in_ns": 10116710,
+            "burn_in_cycles": 70,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:16.611967+00:00",
+          "started_ns": 16523429887,
+          "finished_ns": 16553969417,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4590471,
+            "ns_per_frame": 23.908703125,
+            "burn_in_ns": 14813145,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:16.642537+00:00",
+          "started_ns": 16553999182,
+          "finished_ns": 16583447769,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1882289,
+            "ns_per_frame": 9.803588541666667,
+            "burn_in_ns": 12105114,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:16.672015+00:00",
+          "started_ns": 16583476838,
+          "finished_ns": 16612556889,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1837739,
+            "ns_per_frame": 9.571557291666666,
+            "burn_in_ns": 11976520,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:16.701118+00:00",
+          "started_ns": 16612580960,
+          "finished_ns": 16635537841,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1780946,
+            "ns_per_frame": 9.275760416666667,
+            "burn_in_ns": 11625764,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        }
+      ],
+      "finished_ns": 16635554864
+    },
+    {
+      "number": 5,
+      "started_utc": "2026-11-05T06:16:21.725198+00:00",
+      "started_ns": 21636697960,
+      "runs": [
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:21.725356+00:00",
+          "started_ns": 21636816808,
+          "finished_ns": 21663293941,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84433,
+            "ns_per_frame": 0.4397552083333333,
+            "burn_in_ns": 10096457,
+            "burn_in_cycles": 71,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:21.751871+00:00",
+          "started_ns": 21663333079,
+          "finished_ns": 21693695302,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4624090,
+            "ns_per_frame": 24.08380208333333,
+            "burn_in_ns": 14814079,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:21.782260+00:00",
+          "started_ns": 21693722643,
+          "finished_ns": 21723401567,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4579959,
+            "ns_per_frame": 23.853953125,
+            "burn_in_ns": 14880448,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:21.811963+00:00",
+          "started_ns": 21723425686,
+          "finished_ns": 21758965838,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4574294,
+            "ns_per_frame": 23.824447916666667,
+            "burn_in_ns": 14511721,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:21.847534+00:00",
+          "started_ns": 21758996558,
+          "finished_ns": 21787733754,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1860483,
+            "ns_per_frame": 9.690015625,
+            "burn_in_ns": 11635504,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:21.876296+00:00",
+          "started_ns": 21787758998,
+          "finished_ns": 21809734894,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1791990,
+            "ns_per_frame": 9.33328125,
+            "burn_in_ns": 11317036,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:21.898295+00:00",
+          "started_ns": 21809758065,
+          "finished_ns": 21845101408,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4522156,
+            "ns_per_frame": 23.552895833333334,
+            "burn_in_ns": 14380420,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:21.933660+00:00",
+          "started_ns": 21845122596,
+          "finished_ns": 21863586723,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84665,
+            "ns_per_frame": 0.4409635416666667,
+            "burn_in_ns": 10102184,
+            "burn_in_cycles": 74,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:21.952150+00:00",
+          "started_ns": 21863612978,
+          "finished_ns": 21893358007,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4589444,
+            "ns_per_frame": 23.903354166666666,
+            "burn_in_ns": 14488316,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:21.981918+00:00",
+          "started_ns": 21893381069,
+          "finished_ns": 21921844714,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1847196,
+            "ns_per_frame": 9.6208125,
+            "burn_in_ns": 11593426,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:22.010406+00:00",
+          "started_ns": 21921868859,
+          "finished_ns": 21951108013,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4597183,
+            "ns_per_frame": 23.943661458333334,
+            "burn_in_ns": 14431391,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:22.039669+00:00",
+          "started_ns": 21951132055,
+          "finished_ns": 21973364402,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1763792,
+            "ns_per_frame": 9.186416666666666,
+            "burn_in_ns": 11215005,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:22.061922+00:00",
+          "started_ns": 21973384502,
+          "finished_ns": 21995733609,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1831460,
+            "ns_per_frame": 9.538854166666667,
+            "burn_in_ns": 11282273,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:22.084298+00:00",
+          "started_ns": 21995761028,
+          "finished_ns": 22017806734,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1776977,
+            "ns_per_frame": 9.255088541666666,
+            "burn_in_ns": 11273130,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:22.106374+00:00",
+          "started_ns": 22017836534,
+          "finished_ns": 22042282294,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84434,
+            "ns_per_frame": 0.43976041666666665,
+            "burn_in_ns": 10116300,
+            "burn_in_cycles": 75,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 22042296181
+    },
+    {
+      "number": 6,
+      "started_utc": "2026-11-05T06:16:27.131999+00:00",
+      "started_ns": 27043500886,
+      "runs": [
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:27.132161+00:00",
+          "started_ns": 27043622356,
+          "finished_ns": 27087901406,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4518201,
+            "ns_per_frame": 23.532296875,
+            "burn_in_ns": 14571530,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:27.176479+00:00",
+          "started_ns": 27087940471,
+          "finished_ns": 27117350839,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4551964,
+            "ns_per_frame": 23.708145833333333,
+            "burn_in_ns": 14421768,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:27.205913+00:00",
+          "started_ns": 27117375693,
+          "finished_ns": 27146194702,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1830709,
+            "ns_per_frame": 9.534942708333332,
+            "burn_in_ns": 11793172,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:27.234753+00:00",
+          "started_ns": 27146215932,
+          "finished_ns": 27168216400,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1766447,
+            "ns_per_frame": 9.200244791666666,
+            "burn_in_ns": 11261071,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:27.256782+00:00",
+          "started_ns": 27168243935,
+          "finished_ns": 27198109986,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4556701,
+            "ns_per_frame": 23.732817708333332,
+            "burn_in_ns": 14531308,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:27.286678+00:00",
+          "started_ns": 27198140905,
+          "finished_ns": 27233776703,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4577803,
+            "ns_per_frame": 23.842723958333334,
+            "burn_in_ns": 14471645,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:27.322340+00:00",
+          "started_ns": 27233803073,
+          "finished_ns": 27256387895,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1830144,
+            "ns_per_frame": 9.532,
+            "burn_in_ns": 11357013,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:27.344948+00:00",
+          "started_ns": 27256410223,
+          "finished_ns": 27278229277,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1740237,
+            "ns_per_frame": 9.063734375,
+            "burn_in_ns": 11087266,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:27.366790+00:00",
+          "started_ns": 27278252114,
+          "finished_ns": 27296445430,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84734,
+            "ns_per_frame": 0.4413229166666667,
+            "burn_in_ns": 10023260,
+            "burn_in_cycles": 74,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:27.385004+00:00",
+          "started_ns": 27296467129,
+          "finished_ns": 27324681553,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1807043,
+            "ns_per_frame": 9.411682291666667,
+            "burn_in_ns": 11395220,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:27.413240+00:00",
+          "started_ns": 27324703002,
+          "finished_ns": 27349208932,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84524,
+            "ns_per_frame": 0.44022916666666667,
+            "burn_in_ns": 10088004,
+            "burn_in_cycles": 75,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:27.437767+00:00",
+          "started_ns": 27349229778,
+          "finished_ns": 27379304080,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4592864,
+            "ns_per_frame": 23.921166666666668,
+            "burn_in_ns": 14837223,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:27.467867+00:00",
+          "started_ns": 27379328989,
+          "finished_ns": 27397964484,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84360,
+            "ns_per_frame": 0.439375,
+            "burn_in_ns": 10014694,
+            "burn_in_cycles": 74,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:27.486524+00:00",
+          "started_ns": 27397987052,
+          "finished_ns": 27420258636,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1785927,
+            "ns_per_frame": 9.301703125,
+            "burn_in_ns": 11220349,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:27.508817+00:00",
+          "started_ns": 27420279709,
+          "finished_ns": 27449744860,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4556890,
+            "ns_per_frame": 23.733802083333334,
+            "burn_in_ns": 14547635,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        }
+      ],
+      "finished_ns": 27449756895
+    },
+    {
+      "number": 7,
+      "started_utc": "2026-11-05T06:16:32.539711+00:00",
+      "started_ns": 32451217692,
+      "runs": [
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:32.539897+00:00",
+          "started_ns": 32451357801,
+          "finished_ns": 32481438658,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1778744,
+            "ns_per_frame": 9.264291666666667,
+            "burn_in_ns": 11674456,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:32.570011+00:00",
+          "started_ns": 32481473719,
+          "finished_ns": 32511300999,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4561023,
+            "ns_per_frame": 23.755328125,
+            "burn_in_ns": 14715949,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:32.599868+00:00",
+          "started_ns": 32511329847,
+          "finished_ns": 32541293286,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4559921,
+            "ns_per_frame": 23.749588541666668,
+            "burn_in_ns": 14543145,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:32.629854+00:00",
+          "started_ns": 32541316399,
+          "finished_ns": 32563617266,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1791009,
+            "ns_per_frame": 9.328171875,
+            "burn_in_ns": 11195828,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:32.652181+00:00",
+          "started_ns": 32563643716,
+          "finished_ns": 32585932167,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1761205,
+            "ns_per_frame": 9.172942708333334,
+            "burn_in_ns": 11217281,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:32.674496+00:00",
+          "started_ns": 32585958707,
+          "finished_ns": 32621495342,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4540802,
+            "ns_per_frame": 23.650010416666667,
+            "burn_in_ns": 14472707,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:32.710055+00:00",
+          "started_ns": 32621517389,
+          "finished_ns": 32640109485,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84660,
+            "ns_per_frame": 0.4409375,
+            "burn_in_ns": 10060595,
+            "burn_in_cycles": 74,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:32.728668+00:00",
+          "started_ns": 32640131047,
+          "finished_ns": 32658306670,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84389,
+            "ns_per_frame": 0.43952604166666664,
+            "burn_in_ns": 10008322,
+            "burn_in_cycles": 71,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:32.746868+00:00",
+          "started_ns": 32658329991,
+          "finished_ns": 32682830798,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84914,
+            "ns_per_frame": 0.44226041666666666,
+            "burn_in_ns": 10046159,
+            "burn_in_cycles": 74,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:32.771392+00:00",
+          "started_ns": 32682854438,
+          "finished_ns": 32711660029,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1889164,
+            "ns_per_frame": 9.839395833333333,
+            "burn_in_ns": 11839039,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:32.800220+00:00",
+          "started_ns": 32711682187,
+          "finished_ns": 32740543620,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1831944,
+            "ns_per_frame": 9.541375,
+            "burn_in_ns": 11847385,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:32.829105+00:00",
+          "started_ns": 32740567633,
+          "finished_ns": 32775627032,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4503525,
+            "ns_per_frame": 23.455859375,
+            "burn_in_ns": 14271627,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:32.864185+00:00",
+          "started_ns": 32775648120,
+          "finished_ns": 32797267593,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1745087,
+            "ns_per_frame": 9.088994791666666,
+            "burn_in_ns": 11099574,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:32.885826+00:00",
+          "started_ns": 32797288451,
+          "finished_ns": 32827612064,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4792164,
+            "ns_per_frame": 24.9591875,
+            "burn_in_ns": 14872127,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:32.916178+00:00",
+          "started_ns": 32827640552,
+          "finished_ns": 32856986887,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4562516,
+            "ns_per_frame": 23.76310416666667,
+            "burn_in_ns": 14421687,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        }
+      ],
+      "finished_ns": 32856999729
+    },
+    {
+      "number": 8,
+      "started_utc": "2026-11-05T06:16:37.946956+00:00",
+      "started_ns": 37858463838,
+      "runs": [
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:37.947133+00:00",
+          "started_ns": 37858594554,
+          "finished_ns": 37885225706,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84508,
+            "ns_per_frame": 0.44014583333333335,
+            "burn_in_ns": 10025466,
+            "burn_in_cycles": 72,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:37.973808+00:00",
+          "started_ns": 37885269596,
+          "finished_ns": 37914075775,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1837760,
+            "ns_per_frame": 9.571666666666667,
+            "burn_in_ns": 11632935,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:38.002637+00:00",
+          "started_ns": 37914099642,
+          "finished_ns": 37936629074,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1753310,
+            "ns_per_frame": 9.131822916666666,
+            "burn_in_ns": 11179045,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:38.025189+00:00",
+          "started_ns": 37936652083,
+          "finished_ns": 37966197710,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4560445,
+            "ns_per_frame": 23.752317708333333,
+            "burn_in_ns": 14698965,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:38.054762+00:00",
+          "started_ns": 37966223821,
+          "finished_ns": 37988770394,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1794181,
+            "ns_per_frame": 9.344692708333334,
+            "burn_in_ns": 11386112,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:38.077332+00:00",
+          "started_ns": 37988794958,
+          "finished_ns": 38018524624,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4568895,
+            "ns_per_frame": 23.796328125,
+            "burn_in_ns": 14529974,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:38.107083+00:00",
+          "started_ns": 38018546153,
+          "finished_ns": 38036861117,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84746,
+            "ns_per_frame": 0.44138541666666664,
+            "burn_in_ns": 10050378,
+            "burn_in_cycles": 74,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:38.125424+00:00",
+          "started_ns": 38036886107,
+          "finished_ns": 38058638694,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1776071,
+            "ns_per_frame": 9.250369791666667,
+            "burn_in_ns": 11117693,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:38.147202+00:00",
+          "started_ns": 38058664890,
+          "finished_ns": 38094444129,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4560813,
+            "ns_per_frame": 23.754234375,
+            "burn_in_ns": 14587702,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:38.183008+00:00",
+          "started_ns": 38094470311,
+          "finished_ns": 38123968698,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4586507,
+            "ns_per_frame": 23.888057291666666,
+            "burn_in_ns": 14501105,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:38.212555+00:00",
+          "started_ns": 38124017395,
+          "finished_ns": 38148560711,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 103304,
+            "ns_per_frame": 0.5380416666666666,
+            "burn_in_ns": 10063707,
+            "burn_in_cycles": 74,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:38.237125+00:00",
+          "started_ns": 38148587916,
+          "finished_ns": 38183976684,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4508280,
+            "ns_per_frame": 23.480625,
+            "burn_in_ns": 14359966,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:38.272538+00:00",
+          "started_ns": 38183999900,
+          "finished_ns": 38213296057,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1958544,
+            "ns_per_frame": 10.20075,
+            "burn_in_ns": 12127682,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:38.301859+00:00",
+          "started_ns": 38213321095,
+          "finished_ns": 38244547165,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4915401,
+            "ns_per_frame": 25.601046875,
+            "burn_in_ns": 15509226,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:38.333110+00:00",
+          "started_ns": 38244572778,
+          "finished_ns": 38266897836,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1820193,
+            "ns_per_frame": 9.480171875,
+            "burn_in_ns": 11585171,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        }
+      ],
+      "finished_ns": 38266911800
+    },
+    {
+      "number": 9,
+      "started_utc": "2026-11-05T06:16:43.356894+00:00",
+      "started_ns": 43268395459,
+      "runs": [
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:43.357043+00:00",
+          "started_ns": 43268504984,
+          "finished_ns": 43295348460,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84734,
+            "ns_per_frame": 0.4413229166666667,
+            "burn_in_ns": 10000533,
+            "burn_in_cycles": 60,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:43.383941+00:00",
+          "started_ns": 43295402891,
+          "finished_ns": 43324200895,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1805479,
+            "ns_per_frame": 9.403536458333333,
+            "burn_in_ns": 11584204,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:43.412776+00:00",
+          "started_ns": 43324238131,
+          "finished_ns": 43345977425,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1749721,
+            "ns_per_frame": 9.113130208333333,
+            "burn_in_ns": 11100012,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:43.434538+00:00",
+          "started_ns": 43346000744,
+          "finished_ns": 43382537547,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4829825,
+            "ns_per_frame": 25.155338541666666,
+            "burn_in_ns": 15113136,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:43.471105+00:00",
+          "started_ns": 43382567178,
+          "finished_ns": 43404923059,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1792967,
+            "ns_per_frame": 9.338369791666667,
+            "burn_in_ns": 11301845,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:43.493481+00:00",
+          "started_ns": 43404944120,
+          "finished_ns": 43434591564,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4568911,
+            "ns_per_frame": 23.796411458333335,
+            "burn_in_ns": 14512657,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:43.523152+00:00",
+          "started_ns": 43434614612,
+          "finished_ns": 43464183931,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4650771,
+            "ns_per_frame": 24.222765625,
+            "burn_in_ns": 14627350,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:43.552745+00:00",
+          "started_ns": 43464207948,
+          "finished_ns": 43493546706,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4560564,
+            "ns_per_frame": 23.7529375,
+            "burn_in_ns": 14585806,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:43.582105+00:00",
+          "started_ns": 43493568253,
+          "finished_ns": 43515467093,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1784080,
+            "ns_per_frame": 9.292083333333334,
+            "burn_in_ns": 11325186,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:43.604026+00:00",
+          "started_ns": 43515488952,
+          "finished_ns": 43544102912,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1830100,
+            "ns_per_frame": 9.531770833333333,
+            "burn_in_ns": 11620036,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:43.632662+00:00",
+          "started_ns": 43544124615,
+          "finished_ns": 43568642606,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84573,
+            "ns_per_frame": 0.440484375,
+            "burn_in_ns": 10116256,
+            "burn_in_cycles": 74,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:43.657204+00:00",
+          "started_ns": 43568666742,
+          "finished_ns": 43604236446,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4541877,
+            "ns_per_frame": 23.655609375,
+            "burn_in_ns": 14531649,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:43.692798+00:00",
+          "started_ns": 43604261001,
+          "finished_ns": 43626546779,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1760031,
+            "ns_per_frame": 9.166828125,
+            "burn_in_ns": 11261143,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:43.715109+00:00",
+          "started_ns": 43626571880,
+          "finished_ns": 43645080638,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84829,
+            "ns_per_frame": 0.44181770833333334,
+            "burn_in_ns": 10006110,
+            "burn_in_cycles": 74,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:43.733642+00:00",
+          "started_ns": 43645104441,
+          "finished_ns": 43675071932,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4567451,
+            "ns_per_frame": 23.788807291666668,
+            "burn_in_ns": 14681074,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        }
+      ],
+      "finished_ns": 43675085719
+    },
+    {
+      "number": 10,
+      "started_utc": "2026-11-05T06:16:48.765285+00:00",
+      "started_ns": 48676791477,
+      "runs": [
+        {
+          "job_id": "bypass.pad",
+          "started_utc": "2026-11-05T06:16:48.765465+00:00",
+          "started_ns": 48676926855,
+          "finished_ns": 48710088160,
+          "measurement": {
+            "case_id": "bypass.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84734,
+            "ns_per_frame": 0.4413229166666667,
+            "burn_in_ns": 10068901,
+            "burn_in_cycles": 72,
+            "checksum": "7208ead4b2a3592b",
+            "peak": 1.5640002821284305,
+            "rms": 0.48126565782647246,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.pad",
+          "started_utc": "2026-11-05T06:16:48.798663+00:00",
+          "started_ns": 48710124695,
+          "finished_ns": 48745638558,
+          "measurement": {
+            "case_id": "tp.itu.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4520076,
+            "ns_per_frame": 23.5420625,
+            "burn_in_ns": 14350582,
+            "burn_in_cycles": 2,
+            "checksum": "5b2b5db604c0a9b0",
+            "peak": 0.8898883521116678,
+            "rms": 0.351766983402016,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.drums",
+          "started_utc": "2026-11-05T06:16:48.834203+00:00",
+          "started_ns": 48745665186,
+          "finished_ns": 48767899550,
+          "measurement": {
+            "case_id": "limit.box.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1767591,
+            "ns_per_frame": 9.206203125,
+            "burn_in_ns": 11265076,
+            "burn_in_cycles": 4,
+            "checksum": "76189fbe6f15e623",
+            "peak": 0.8912509381337655,
+            "rms": 0.14049704428806967,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.bass",
+          "started_utc": "2026-11-05T06:16:48.856459+00:00",
+          "started_ns": 48767921859,
+          "finished_ns": 48797189679,
+          "measurement": {
+            "case_id": "tp.itu.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4595559,
+            "ns_per_frame": 23.935203125,
+            "burn_in_ns": 14545751,
+            "burn_in_cycles": 2,
+            "checksum": "9836936f1b22c2a6",
+            "peak": 0.8898445455879797,
+            "rms": 0.18899683787352126,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.pad",
+          "started_utc": "2026-11-05T06:16:48.885753+00:00",
+          "started_ns": 48797216083,
+          "finished_ns": 48825566094,
+          "measurement": {
+            "case_id": "limit.box.max.5.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1830853,
+            "ns_per_frame": 9.535692708333332,
+            "burn_in_ns": 11611140,
+            "burn_in_cycles": 4,
+            "checksum": "df07e61dca93816e",
+            "peak": 0.8912509381337566,
+            "rms": 0.3921084735385733,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.pad",
+          "started_utc": "2026-11-05T06:16:48.914125+00:00",
+          "started_ns": 48825587580,
+          "finished_ns": 48854266621,
+          "measurement": {
+            "case_id": "limit.box.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1891864,
+            "ns_per_frame": 9.853458333333334,
+            "burn_in_ns": 11705191,
+            "burn_in_cycles": 4,
+            "checksum": "b4fa1a548cadcdd1",
+            "peak": 0.8912509381337351,
+            "rms": 0.4031863426265492,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.bass",
+          "started_utc": "2026-11-05T06:16:48.942827+00:00",
+          "started_ns": 48854289949,
+          "finished_ns": 48875973304,
+          "measurement": {
+            "case_id": "limit.box.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1779269,
+            "ns_per_frame": 9.267026041666666,
+            "burn_in_ns": 11060202,
+            "burn_in_cycles": 4,
+            "checksum": "fa2bdfb2cd1da33c",
+            "peak": 0.8912509381337689,
+            "rms": 0.20801580051278656,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "bypass.bass",
+          "started_utc": "2026-11-05T06:16:48.964544+00:00",
+          "started_ns": 48876006126,
+          "finished_ns": 48894268954,
+          "measurement": {
+            "case_id": "bypass.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84523,
+            "ns_per_frame": 0.44022395833333333,
+            "burn_in_ns": 10046035,
+            "burn_in_cycles": 74,
+            "checksum": "8173442f5e6879c4",
+            "peak": 1.228955481859974,
+            "rms": 0.23295782587182662,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.drums",
+          "started_utc": "2026-11-05T06:16:48.982827+00:00",
+          "started_ns": 48894289856,
+          "finished_ns": 48923909608,
+          "measurement": {
+            "case_id": "tp.itu.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4613310,
+            "ns_per_frame": 24.02765625,
+            "burn_in_ns": 14539855,
+            "burn_in_cycles": 2,
+            "checksum": "e78dee5b9c0fa276",
+            "peak": 0.8898430607921827,
+            "rms": 0.1301136801583962,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "bypass.drums",
+          "started_utc": "2026-11-05T06:16:49.012470+00:00",
+          "started_ns": 48923932511,
+          "finished_ns": 48942342085,
+          "measurement": {
+            "case_id": "bypass.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 84267,
+            "ns_per_frame": 0.438890625,
+            "burn_in_ns": 10004940,
+            "burn_in_cycles": 74,
+            "checksum": "1c8f8d148f88e365",
+            "peak": 1.9864415710954808,
+            "rms": 0.27885698868170955,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "tp.itu.max.5.bass",
+          "started_utc": "2026-11-05T06:16:49.030907+00:00",
+          "started_ns": 48942369454,
+          "finished_ns": 48971940024,
+          "measurement": {
+            "case_id": "tp.itu.max.5.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4621494,
+            "ns_per_frame": 24.07028125,
+            "burn_in_ns": 14673441,
+            "burn_in_cycles": 2,
+            "checksum": "833a00bdaa13acdd",
+            "peak": 0.8898445455880007,
+            "rms": 0.18644439735054463,
+            "state_bytes": 10216,
+            "latency_samples": 246
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.pad",
+          "started_utc": "2026-11-05T06:16:49.060501+00:00",
+          "started_ns": 48971963764,
+          "finished_ns": 49007893900,
+          "measurement": {
+            "case_id": "tp.itu.max.1.pad",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4568036,
+            "ns_per_frame": 23.791854166666667,
+            "burn_in_ns": 14715292,
+            "burn_in_cycles": 2,
+            "checksum": "f6ba45a3def9ed2f",
+            "peak": 0.8898883521115691,
+            "rms": 0.3560245441653513,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "tp.itu.max.1.drums",
+          "started_utc": "2026-11-05T06:16:49.096458+00:00",
+          "started_ns": 49007920155,
+          "finished_ns": 49037654743,
+          "measurement": {
+            "case_id": "tp.itu.max.1.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4550231,
+            "ns_per_frame": 23.699119791666668,
+            "burn_in_ns": 14532938,
+            "burn_in_cycles": 2,
+            "checksum": "9e0afc6d52283794",
+            "peak": 0.8898430607989295,
+            "rms": 0.13318090143751973,
+            "state_bytes": 2536,
+            "latency_samples": 54
+          }
+        },
+        {
+          "job_id": "limit.box.max.5.drums",
+          "started_utc": "2026-11-05T06:16:49.126215+00:00",
+          "started_ns": 49037678011,
+          "finished_ns": 49060141178,
+          "measurement": {
+            "case_id": "limit.box.max.5.drums",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1796806,
+            "ns_per_frame": 9.358364583333334,
+            "burn_in_ns": 11487677,
+            "burn_in_cycles": 4,
+            "checksum": "dc9ebfb764ba9ca9",
+            "peak": 0.8912509381337552,
+            "rms": 0.13676535062368603,
+            "state_bytes": 10008,
+            "latency_samples": 240
+          }
+        },
+        {
+          "job_id": "limit.box.max.1.bass",
+          "started_utc": "2026-11-05T06:16:49.148705+00:00",
+          "started_ns": 49060167189,
+          "finished_ns": 49082003293,
+          "measurement": {
+            "case_id": "limit.box.max.1.bass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 1761207,
+            "ns_per_frame": 9.172953125,
+            "burn_in_ns": 11061174,
+            "burn_in_cycles": 4,
+            "checksum": "9d10799944aa413a",
+            "peak": 0.8912509381337469,
+            "rms": 0.21985601688078418,
+            "state_bytes": 2328,
+            "latency_samples": 48
+          }
+        }
+      ],
+      "finished_ns": 49082016653
+    }
+  ],
+  "finished_utc": "2026-11-05T06:16:49.172228+00:00",
+  "analysis": {
+    "unit": "ns/stereo-frame",
+    "method": "paired two-sided t, Holm across predeclared comparisons",
+    "summaries": {
+      "bypass.bass": {
+        "mean": 0.46367760416666665,
+        "sd": 0.04822048935831073,
+        "median": 0.4413229166666667,
+        "min": 0.43952604166666664,
+        "max": 0.577734375
+      },
+      "limit.box.max.1.bass": {
+        "mean": 9.204611979166666,
+        "sd": 0.08307523026101743,
+        "median": 9.235601562500001,
+        "min": 9.063734375,
+        "max": 9.292083333333334
+      },
+      "tp.itu.max.1.bass": {
+        "mean": 24.040458333333333,
+        "sd": 0.6100153687230891,
+        "median": 23.807200520833334,
+        "min": 23.733802083333334,
+        "max": 25.718265625
+      },
+      "limit.box.max.5.bass": {
+        "mean": 9.210218229166667,
+        "sd": 0.12497872813915413,
+        "median": 9.1905,
+        "min": 9.088994791666666,
+        "max": 9.480171875
+      },
+      "tp.itu.max.5.bass": {
+        "mean": 23.96799791666667,
+        "sd": 0.28796793598494647,
+        "median": 23.88971875,
+        "min": 23.708145833333333,
+        "max": 24.652817708333334
+      },
+      "bypass.pad": {
+        "mean": 0.46101666666666663,
+        "sd": 0.040686330708364644,
+        "median": 0.44140364583333336,
+        "min": 0.43976041666666665,
+        "max": 0.5381354166666666
+      },
+      "limit.box.max.1.pad": {
+        "mean": 9.593361979166668,
+        "sd": 0.14446830709946365,
+        "median": 9.5668515625,
+        "min": 9.403536458333333,
+        "max": 9.853458333333334
+      },
+      "tp.itu.max.1.pad": {
+        "mean": 23.764042708333335,
+        "sd": 0.06976262083017339,
+        "median": 23.788002604166667,
+        "min": 23.650010416666667,
+        "max": 23.842723958333334
+      },
+      "limit.box.max.5.pad": {
+        "mean": 9.7295484375,
+        "sd": 0.22373679118370038,
+        "median": 9.678510416666667,
+        "min": 9.531770833333333,
+        "max": 10.20075
+      },
+      "tp.itu.max.5.pad": {
+        "mean": 23.719711458333332,
+        "sd": 0.5607141447460517,
+        "median": 23.5064609375,
+        "min": 23.390395833333333,
+        "max": 25.155338541666666
+      },
+      "bypass.drums": {
+        "mean": 0.4530354166666667,
+        "sd": 0.031741714304474505,
+        "median": 0.4409505208333333,
+        "min": 0.438890625,
+        "max": 0.541515625
+      },
+      "limit.box.max.1.drums": {
+        "mean": 9.332658854166667,
+        "sd": 0.1511117581272612,
+        "median": 9.333270833333334,
+        "min": 9.131822916666666,
+        "max": 9.538854166666667
+      },
+      "tp.itu.max.1.drums": {
+        "mean": 24.148799479166666,
+        "sd": 0.6252223637433093,
+        "median": 23.9003125,
+        "min": 23.699119791666668,
+        "max": 25.601046875
+      },
+      "limit.box.max.5.drums": {
+        "mean": 9.255471354166668,
+        "sd": 0.07586714575040865,
+        "median": 9.244020833333334,
+        "min": 9.166828125,
+        "max": 9.358364583333334
+      },
+      "tp.itu.max.5.drums": {
+        "mean": 23.8337671875,
+        "sd": 0.10059537254008323,
+        "median": 23.814005208333334,
+        "min": 23.687197916666666,
+        "max": 24.02765625
+      }
+    },
+    "comparisons": [
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 9.204611979166666,
+          "sd": 0.08307523026101743,
+          "median": 9.235601562500001,
+          "min": 9.063734375,
+          "max": 9.292083333333334
+        },
+        "after": {
+          "mean": 24.040458333333333,
+          "sd": 0.6100153687230891,
+          "median": 23.807200520833334,
+          "min": 23.733802083333334,
+          "max": 25.718265625
+        },
+        "difference": {
+          "mean": 14.835846354166668,
+          "sd": 0.6169681965445372,
+          "median": 14.634466145833334,
+          "min": 14.460854166666667,
+          "max": 16.49743229166667
+        },
+        "differences_ns": [
+          15.09997916666667,
+          16.49743229166667,
+          14.469375000000001,
+          14.806656250000001,
+          14.598864583333334,
+          14.670067708333335,
+          14.491036458333332,
+          14.501947916666666,
+          14.460854166666667,
+          14.762250000000002
+        ],
+        "df": 9,
+        "t": 76.04130287141162,
+        "p": 5.951982879147041e-14,
+        "ci95": [
+          14.394493894004267,
+          15.277198814329068
+        ],
+        "shapiro_p": 0.0001572072111651864,
+        "lag1": 0.06327567348233148,
+        "reference": "limit.box.max.1.bass",
+        "candidate": "tp.itu.max.1.bass",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002",
+        "mean_ratio": 2.611784004338858,
+        "p_holm": 1.785594863744112e-13
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 9.210218229166667,
+          "sd": 0.12497872813915413,
+          "median": 9.1905,
+          "min": 9.088994791666666,
+          "max": 9.480171875
+        },
+        "after": {
+          "mean": 23.96799791666667,
+          "sd": 0.28796793598494647,
+          "median": 23.88971875,
+          "min": 23.708145833333333,
+          "max": 24.652817708333334
+        },
+        "difference": {
+          "mean": 14.757779687500001,
+          "sd": 0.3378843900315883,
+          "median": 14.685625000000002,
+          "min": 14.407885416666666,
+          "max": 15.5459375
+        },
+        "differences_ns": [
+          14.710625,
+          15.5459375,
+          14.510927083333334,
+          14.697140625,
+          14.610380208333334,
+          14.507901041666667,
+          14.674109375000002,
+          14.407885416666666,
+          15.109635416666668,
+          14.803255208333335
+        ],
+        "df": 9,
+        "t": 138.11883116324194,
+        "p": 2.778157026457857e-16,
+        "ci95": [
+          14.516071755671216,
+          14.999487619328782
+        ],
+        "shapiro_p": 0.03940798934035639,
+        "lag1": -0.22209854582053917,
+        "reference": "limit.box.max.5.bass",
+        "candidate": "tp.itu.max.5.bass",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002",
+        "mean_ratio": 2.6023268200926517,
+        "p_holm": 1.1112628105831429e-15
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 9.593361979166668,
+          "sd": 0.14446830709946365,
+          "median": 9.5668515625,
+          "min": 9.403536458333333,
+          "max": 9.853458333333334
+        },
+        "after": {
+          "mean": 23.764042708333335,
+          "sd": 0.06976262083017339,
+          "median": 23.788002604166667,
+          "min": 23.650010416666667,
+          "max": 23.842723958333334
+        },
+        "difference": {
+          "mean": 14.170680729166667,
+          "sd": 0.1452667187575019,
+          "median": 14.1931015625,
+          "min": 13.938395833333333,
+          "max": 14.431041666666667
+        },
+        "differences_ns": [
+          14.247015625000001,
+          14.096963541666666,
+          14.265916666666667,
+          13.980562500000001,
+          14.203635416666668,
+          14.431041666666667,
+          14.108635416666667,
+          14.182567708333332,
+          14.252072916666668,
+          13.938395833333333
+        ],
+        "df": 9,
+        "t": 308.4782769412428,
+        "p": 2.0122481064904194e-19,
+        "ci95": [
+          14.06676317869579,
+          14.274598279637544
+        ],
+        "shapiro_p": 0.8161569640684678,
+        "lag1": -0.39698759368785197,
+        "reference": "limit.box.max.1.pad",
+        "candidate": "tp.itu.max.1.pad",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002",
+        "mean_ratio": 2.4771339557435956,
+        "p_holm": 1.0061240532452097e-18
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 9.7295484375,
+          "sd": 0.22373679118370038,
+          "median": 9.678510416666667,
+          "min": 9.531770833333333,
+          "max": 10.20075
+        },
+        "after": {
+          "mean": 23.719711458333332,
+          "sd": 0.5607141447460517,
+          "median": 23.5064609375,
+          "min": 23.390395833333333,
+          "max": 25.155338541666666
+        },
+        "difference": {
+          "mean": 13.990163020833334,
+          "sd": 0.6760572215352351,
+          "median": 13.843856770833334,
+          "min": 13.279875,
+          "max": 15.623567708333333
+        },
+        "differences_ns": [
+          14.567588541666664,
+          13.729093750000002,
+          13.393604166666666,
+          13.824833333333332,
+          13.862880208333335,
+          13.997354166666668,
+          13.616463541666667,
+          13.279875,
+          15.623567708333333,
+          14.006369791666668
+        ],
+        "df": 9,
+        "t": 65.43940153827533,
+        "p": 2.2939654814671945e-13,
+        "ci95": [
+          13.506540818576763,
+          14.473785223089902
+        ],
+        "shapiro_p": 0.03439529667290524,
+        "lag1": -0.19069981495383279,
+        "reference": "limit.box.max.5.pad",
+        "candidate": "tp.itu.max.5.pad",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002",
+        "mean_ratio": 2.4379046582379824,
+        "p_holm": 3.5389180645214115e-13
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 9.332658854166667,
+          "sd": 0.1511117581272612,
+          "median": 9.333270833333334,
+          "min": 9.131822916666666,
+          "max": 9.538854166666667
+        },
+        "after": {
+          "mean": 24.148799479166666,
+          "sd": 0.6252223637433093,
+          "median": 23.9003125,
+          "min": 23.699119791666668,
+          "max": 25.601046875
+        },
+        "difference": {
+          "mean": 14.816140625000001,
+          "sd": 0.6955768920225925,
+          "median": 14.537374999999999,
+          "min": 14.200817708333332,
+          "max": 16.469223958333338
+        },
+        "differences_ns": [
+          14.529802083333333,
+          14.409505208333334,
+          14.667479166666668,
+          14.757656249999998,
+          14.544947916666665,
+          14.200817708333332,
+          15.631015624999998,
+          16.469223958333338,
+          14.458041666666668,
+          14.492916666666668
+        ],
+        "df": 9,
+        "t": 67.35811819756208,
+        "p": 1.7694590322607058e-13,
+        "ci95": [
+          14.318554891658026,
+          15.313726358341972
+        ],
+        "shapiro_p": 0.0023722453936130543,
+        "lag1": 0.17113168174669816,
+        "reference": "limit.box.max.1.drums",
+        "candidate": "tp.itu.max.1.drums",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002",
+        "mean_ratio": 2.5875583642902766,
+        "p_holm": 3.5389180645214115e-13
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 9.255471354166668,
+          "sd": 0.07586714575040865,
+          "median": 9.244020833333334,
+          "min": 9.166828125,
+          "max": 9.358364583333334
+        },
+        "after": {
+          "mean": 23.8337671875,
+          "sd": 0.10059537254008323,
+          "median": 23.814005208333334,
+          "min": 23.687197916666666,
+          "max": 24.02765625
+        },
+        "difference": {
+          "mean": 14.578295833333334,
+          "sd": 0.09871646104368657,
+          "median": 14.612169270833334,
+          "min": 14.415953125,
+          "max": 14.7169375
+        },
+        "differences_ns": [
+          14.415953125,
+          14.474916666666665,
+          14.631260416666667,
+          14.604875,
+          14.7169375,
+          14.619463541666669,
+          14.576645833333334,
+          14.451635416666665,
+          14.621979166666668,
+          14.669291666666666
+        ],
+        "df": 9,
+        "t": 467.0003234483267,
+        "p": 4.818844167556236e-21,
+        "ci95": [
+          14.507678331192748,
+          14.64891333547392
+        ],
+        "shapiro_p": 0.35097228732883917,
+        "lag1": 0.32976240611385793,
+        "reference": "limit.box.max.5.drums",
+        "candidate": "tp.itu.max.5.drums",
+        "question": "Box limiter\u3092\u5171\u901a\u306b\u4fdd\u3061\u30014\u500d\u88dc\u9593sidechain\u30686 sample\u6574\u5408\u9045\u5ef6\u3092\u8ffd\u52a0\u3057\u305fCPU\u8cbb\u7528\u3002\u51fa\u529b\u7279\u6027\u306f\u7570\u306a\u308b\u3002",
+        "mean_ratio": 2.575100313693955,
+        "p_holm": 2.8913065005337415e-20
+      }
+    ]
+  }
+}

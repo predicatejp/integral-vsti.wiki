@@ -51,3 +51,59 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 表の追加遅延はFIR固有の群遅延へ加える。4097tap・分割256の合計は2304サンプル=48 ms、Hybridなら2048サンプル=42.667 msとなる。すべて同じ係数を使うので振幅特性やFIRの近似誤差は変わらない。実装の照合ではblock1/127/256/511で直接和との差が最大9.01e−14未満。分割方式は整数遅延を整合して比較した。
 
 [全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH03-plan.json) · [直接和との照合ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-fir-convolution-tests.log)
+
+## EQPH04: 既知LFOの係数補間
+
+48 kHz、stereo、256frame、4秒分、準備2秒。19条件を10ブロック内で無作為化し、5秒cooldown、seed511054、事前登録18比較にHolm補正を適用した。3段EQの中央Bellを250〜4000 Hz・±9 dB・Q1.2で動かす。次の端点を計算できるLFOという前提で、毎sample設計、64sample保持、64sample線形補間を比較した。
+
+| 形式 | 毎sample設計 | 64sample保持 | 64sample補間 | 補間のRMS差/参照RMS |
+|---|---:|---:|---:|---:|
+| DF1 | 25.700 ns | 10.165 ns | 13.873 ns | −112.47 dB |
+| TDF2 | 24.730 ns | 8.512 ns | 9.758 ns | −112.70 dB |
+| SVF | 26.156 ns | 10.811 ns | 10.928 ns | −119.32 dB |
+
+表はLFO0.5 Hz。RMS差は[EQ10](Effects-EQ-Experiments-2026-11-05#eq10-係数の線形補間と保持)の1 kHz正弦波で、性能は共通の複合音と雑音による。LFO3 Hzでは補間のRMS差がそれぞれ−81.40/−81.62/−88.06 dBとなった。係数保持との差はDF1で+3.707 ns、TDF2で+1.247 nsとなり有意だった。SVFの差+0.117 nsはp Holm=0.244で、今回の試行では差を検出しなかった。これは同等性の証明ではない。毎sample設計からの短縮は全形式・両速度で有意だった。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/eq-interpolation-performance.png|alt=EQ係数の保持と補間の負荷]]
+
+[全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-statistics.md) · [生値と実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH04-plan.json)
+
+## EQPH05: 演算精度と出力領域の再利用
+
+係数設計をf64に固定し、入力・係数・状態・サンプル演算をf64/f32で比較した。入力変換は準備時、FTZ/DAZは有効。48 kHz、4秒分、出力領域32/256frameの再利用、10ブロック、5秒cooldown、seed511055。26条件・26事前比較を同じ族でHolm補正した。固定3段EQの所有状態・係数はf64=384 B、f32=192 B。サンプル型を変えるとデータ量は半分になるが、速度は生成命令にも依存する。
+
+| 形式 | f64/32frame | f32/32frame | f64/256frame | f32/256frame |
+|---|---:|---:|---:|---:|
+| TDF2 | 3.848 ns | 3.920 ns | 3.603 ns | 3.785 ns |
+| SVF | 5.358 ns | 10.568 ns | 5.222 ns | 10.272 ns |
+
+256frameでのf32−f64差はTDF2で+0.183 ns（p Holm=2.81e−5）、SVFで+5.050 ns（p Holm=6.27e−12）。このSVF配列配置をLLVMがf32で複雑な4lane命令へまとめ、shuffleとstack退避が増えた。対応するhot loopの静的命令数はf32=177/f64=86、shuffle数64/4、stackメモリー参照31/17だった。静的個数は実行サイクル数ではなく、f32一般の性能を表す結論でもない。[生成命令の集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-svf-assembly-summary.json)と[監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/inspect_svf_assembly.py)で対象binaryのhash・範囲を記録した。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-performance.png|alt=精度と出力領域の負荷]]
+
+同じf64実装・256frame呼出しで、全4秒の出力配列へ書く場合のSVFは8.271 ns、256frameだけ再利用する場合は5.222 ns（差−3.049 ns、p Holm=2.34e−10）。外部出力配列は3,072,000 Bから4,096 Bへ減る。入力と状態進行は同じで、再利用版も毎blockの全出力をblack_boxへ渡す。旧EQPH01とは配列構成が異なるため、その差を出力領域だけの効果と解釈しない。bypassも同じ出力契約で測定し、差し引いていない。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/output-workspace-performance.png|alt=出力領域だけを変えた対照]]
+
+[全26条件の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-statistics.md) · [全生値・診断範囲](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH05-plan.json) · [音響差45条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json)
+
+## EQPH06: 同じソースでSLPだけを切り替える対照
+
+EQPH05の固定ソースをそのまま使い、[rustcの`-C no-vectorize-slp`](https://doc.rust-lang.org/rustc/codegen-options/index.html#no-vectorize-slp)だけを追加した。48 kHz、出力256frame再利用、準備2秒、本測定4秒分、10ブロック、5秒cooldown、seed511056。12条件・6比較を事前登録した。FTZ/DAZは有効、既定コンパイルとの所有メモリと追加遅延は同じ。
+
+| 形式 | 精度 | 既定 | SLP無効 | 変化 | p Holm |
+|---|---|---:|---:|---:|---:|
+| TDF2 | f64 | 3.589 ns | 3.676 ns | +2.41% | 0.0248 |
+| TDF2 | f32 | 3.785 ns | 3.804 ns | +0.49% | 0.286 |
+| SVF | f64 | 5.175 ns | 7.168 ns | +38.51% | 8.89e−14 |
+| SVF | f32 | 10.216 ns | 7.384 ns | −27.72% | 6.70e−20 |
+
+[[assets/effects-2026-11-05/eq_phaser/figures/eq-slp-performance.png|alt=SLP無効化の対照]]
+
+f32 SVFの短縮は全10ブロック、f64 SVFの増加も全10ブロックで同じ向きだった。f64 TDF2の小さい差は対応差のShapiro p=0.0080も併記し、分布の診断を含む全統計を保存した。bypass両精度とf32 TDF2は、補正後に差を検出しなかった。
+
+f32 SVFのhot loopはSLP無効でshuffle64→0、scalar浮動小数点演算15→102となった。一方、静的命令数は177→180、stack参照は31→56へ増えた。それでも処理時間は短縮しており、単なる命令数やメモリー参照数では速度を判断できない。f64では効率のよかった2lane処理がscalar化し、命令数86→178となって遅くなった。この対照は精度・配列配置・コンパイラーの組合せによる費用を示し、全体のSLP無効化を一律に推奨する根拠ではない。
+
+3rate×3入力×2EQ形式×6秒を各精度で比較し、全出力サンプルと最終12状態・36係数はbyte一致した。
+
+[全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-statistics.md) · [生値と実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH06-plan.json) · [精度・最終状態照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-slp-validation.json) · [生成命令の集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-slp-assembly-summary.json)

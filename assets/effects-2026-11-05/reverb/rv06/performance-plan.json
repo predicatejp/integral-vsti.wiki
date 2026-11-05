@@ -1,0 +1,383 @@
+{
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "conditions": {
+    "rate": 48000,
+    "buffer": [
+      32,
+      128,
+      256
+    ],
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "compiler_flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ],
+    "timing": "Each callback measured by Instant; sum of callback intervals excludes per-callback duration-vector write. Separate wall elapsed and bypass timing overhead retained.",
+    "callback_metrics": "retain every callback duration; per block p50/p95/p99/p99.9/max and deadline ratio, descriptive distributions only"
+  },
+  "experiment": "RV06",
+  "seed": 2026110546,
+  "jobs": [
+    {
+      "id": "bypass_0_128_buffer32",
+      "case_id": "bypass_0_128",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "bypass_0_128",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_64_96000_buffer32",
+      "case_id": "fft_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_64_96000",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_256_96000_buffer32",
+      "case_id": "fft_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_256_96000",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_1024_96000_buffer32",
+      "case_id": "fft_1024_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_1024_96000",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid_64_96000_buffer32",
+      "case_id": "hybrid_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_64_96000",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid_256_96000_buffer32",
+      "case_id": "hybrid_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_256_96000",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid2_64_96000_buffer32",
+      "case_id": "hybrid2_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "32",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "bypass_0_128_buffer128",
+      "case_id": "bypass_0_128",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "bypass_0_128",
+        "48000",
+        "128",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_64_96000_buffer128",
+      "case_id": "fft_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_64_96000",
+        "48000",
+        "128",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_256_96000_buffer128",
+      "case_id": "fft_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_256_96000",
+        "48000",
+        "128",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_1024_96000_buffer128",
+      "case_id": "fft_1024_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_1024_96000",
+        "48000",
+        "128",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid_64_96000_buffer128",
+      "case_id": "hybrid_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_64_96000",
+        "48000",
+        "128",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid_256_96000_buffer128",
+      "case_id": "hybrid_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_256_96000",
+        "48000",
+        "128",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid2_64_96000_buffer128",
+      "case_id": "hybrid2_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "128",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "bypass_0_128_buffer256",
+      "case_id": "bypass_0_128",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "bypass_0_128",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_64_96000_buffer256",
+      "case_id": "fft_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_256_96000_buffer256",
+      "case_id": "fft_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_256_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "fft_1024_96000_buffer256",
+      "case_id": "fft_1024_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_1024_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid_64_96000_buffer256",
+      "case_id": "hybrid_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid_256_96000_buffer256",
+      "case_id": "hybrid_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_256_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid2_64_96000_buffer256",
+      "case_id": "hybrid2_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "fft_256_96000_buffer32",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "fft_1024_96000_buffer32",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "hybrid_64_96000_buffer32",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "hybrid_256_96000_buffer32",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "hybrid2_64_96000_buffer32",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "fft_256_96000_buffer128",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "fft_1024_96000_buffer128",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "hybrid_64_96000_buffer128",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "hybrid_256_96000_buffer128",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "hybrid2_64_96000_buffer128",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "fft_256_96000_buffer256",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "fft_1024_96000_buffer256",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "hybrid_64_96000_buffer256",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "hybrid_256_96000_buffer256",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "hybrid2_64_96000_buffer256",
+      "question": "コールバックごとの計時を足した平均CPU費用。分布と周期的集中は別の記述統計で比較。"
+    }
+  ]
+}

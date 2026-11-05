@@ -1,0 +1,218 @@
+{
+  "description": "DM12: linear feedback Delay, 125ms+0.37 sample, gain=.999, zero input with controlled initialized history. Levels 1e-20, 2^-130 for f32 / 2^-1030 for f64, or exact zero. Same history bits on/off. Output block reused; last block statistics after timer with FTZ/DAZ off.",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "seed": 2026110512,
+  "jobs": [
+    {
+      "id": "tail-normal-f64-off",
+      "case_id": "tail-normal-f64-off",
+      "argv": [
+        "delay_modulation/snapshots/DM12/f64",
+        "bench",
+        "tail-normal-f64-off",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-normal-f64-on",
+      "case_id": "tail-normal-f64-on",
+      "argv": [
+        "delay_modulation/snapshots/DM12/f64",
+        "bench",
+        "tail-normal-f64-on",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-subnormal-f64-off",
+      "case_id": "tail-subnormal-f64-off",
+      "argv": [
+        "delay_modulation/snapshots/DM12/f64",
+        "bench",
+        "tail-subnormal-f64-off",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-subnormal-f64-on",
+      "case_id": "tail-subnormal-f64-on",
+      "argv": [
+        "delay_modulation/snapshots/DM12/f64",
+        "bench",
+        "tail-subnormal-f64-on",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-zero-f64-off",
+      "case_id": "tail-zero-f64-off",
+      "argv": [
+        "delay_modulation/snapshots/DM12/f64",
+        "bench",
+        "tail-zero-f64-off",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-zero-f64-on",
+      "case_id": "tail-zero-f64-on",
+      "argv": [
+        "delay_modulation/snapshots/DM12/f64",
+        "bench",
+        "tail-zero-f64-on",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-normal-mixed32-off",
+      "case_id": "tail-normal-mixed32-off",
+      "argv": [
+        "delay_modulation/snapshots/DM12/mixed32",
+        "bench",
+        "tail-normal-mixed32-off",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-normal-mixed32-on",
+      "case_id": "tail-normal-mixed32-on",
+      "argv": [
+        "delay_modulation/snapshots/DM12/mixed32",
+        "bench",
+        "tail-normal-mixed32-on",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-subnormal-mixed32-off",
+      "case_id": "tail-subnormal-mixed32-off",
+      "argv": [
+        "delay_modulation/snapshots/DM12/mixed32",
+        "bench",
+        "tail-subnormal-mixed32-off",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-subnormal-mixed32-on",
+      "case_id": "tail-subnormal-mixed32-on",
+      "argv": [
+        "delay_modulation/snapshots/DM12/mixed32",
+        "bench",
+        "tail-subnormal-mixed32-on",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-zero-mixed32-off",
+      "case_id": "tail-zero-mixed32-off",
+      "argv": [
+        "delay_modulation/snapshots/DM12/mixed32",
+        "bench",
+        "tail-zero-mixed32-off",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "tail-zero-mixed32-on",
+      "case_id": "tail-zero-mixed32-on",
+      "argv": [
+        "delay_modulation/snapshots/DM12/mixed32",
+        "bench",
+        "tail-zero-mixed32-on",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "tail-normal-f64-off",
+      "candidate": "tail-normal-f64-on",
+      "question": "Same initialized history bits, FTZ/DAZ disabled versus enabled"
+    },
+    {
+      "reference": "tail-subnormal-f64-off",
+      "candidate": "tail-subnormal-f64-on",
+      "question": "Same initialized history bits, FTZ/DAZ disabled versus enabled"
+    },
+    {
+      "reference": "tail-zero-f64-off",
+      "candidate": "tail-zero-f64-on",
+      "question": "Same initialized history bits, FTZ/DAZ disabled versus enabled"
+    },
+    {
+      "reference": "tail-normal-f64-off",
+      "candidate": "tail-subnormal-f64-off",
+      "question": "Controlled tail level: normal versus native-format subnormal history with FTZ/DAZ off"
+    },
+    {
+      "reference": "tail-zero-f64-on",
+      "candidate": "tail-normal-f64-on",
+      "question": "Zero history versus normal small history with FTZ/DAZ on"
+    },
+    {
+      "reference": "tail-normal-mixed32-off",
+      "candidate": "tail-normal-mixed32-on",
+      "question": "Same initialized history bits, FTZ/DAZ disabled versus enabled"
+    },
+    {
+      "reference": "tail-subnormal-mixed32-off",
+      "candidate": "tail-subnormal-mixed32-on",
+      "question": "Same initialized history bits, FTZ/DAZ disabled versus enabled"
+    },
+    {
+      "reference": "tail-zero-mixed32-off",
+      "candidate": "tail-zero-mixed32-on",
+      "question": "Same initialized history bits, FTZ/DAZ disabled versus enabled"
+    },
+    {
+      "reference": "tail-normal-mixed32-off",
+      "candidate": "tail-subnormal-mixed32-off",
+      "question": "Controlled tail level: normal versus native-format subnormal history with FTZ/DAZ off"
+    },
+    {
+      "reference": "tail-zero-mixed32-on",
+      "candidate": "tail-normal-mixed32-on",
+      "question": "Zero history versus normal small history with FTZ/DAZ on"
+    }
+  ]
+}

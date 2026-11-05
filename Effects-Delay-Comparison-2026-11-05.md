@@ -14,4 +14,6 @@
 
 この表のCPUは[DM01](Effects-Delay-Performance-2026-11-05)、補間特性は[DM02](Effects-Delay-Interpolation-Static-2026-11-05)、Time操作は[DM04](Effects-Delay-Time-Changes-2026-11-05)、allpassは[DM05](Effects-Delay-Allpass-State-2026-11-05)の条件に対応する。異なる方式は意図した波形自体が異なるため、同一実装の最適化のような「波形一致のまま速い」という判定にはしない。
 
+[DM06](Effects-Delay-Realizations-2026-11-05)では、同じ3次多項式の直接係数形が固定Delayで40.60%短縮する一方、Chorus/Flangerでは約10%増加した。補間次数だけでなく、固定係数を再利用できる場面と毎sampleの更新を分ける。[DM10](Effects-Delay-Feedback-2026-11-05)では、補間の色付けがechoごとに累積することを確認した。Mixやfeedbackも含めた出力を比較する必要がある。
+
 [方式](Effects-Delay-Methods-2026-11-05) · [Delayの一覧](Effects-Delay-2026-11-05)

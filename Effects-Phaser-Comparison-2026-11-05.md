@@ -56,3 +56,21 @@ RMS差は[PH04](Effects-Phaser-Experiments-2026-11-05#ph04-係数の保持と補
 [[assets/effects-2026-11-05/eq_phaser/figures/phaser-feedback-performance.png|alt=帰還構造の処理時間]]
 
 [全33条件・23検定の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-statistics.md) · [全生値・実行順JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH02-plan.json)
+
+## EQPH05: 状態精度と小さい出力作業領域
+
+係数設計をf64、入力変換を準備段階に固定し、f32/f64のサンプル・係数・状態演算を比較した。48 kHz、4秒分、32/256frame出力再利用、FTZ/DAZ有効。全26条件を10ブロックで無作為化、5秒cooldown、seed511055、26事前比較へHolm補正した。
+
+| 形式 | f64/32frame | f32/32frame | f64/256frame | f32/256frame | 所有メモリf64/f32 |
+|---|---:|---:|---:|---:|---:|
+| Lattice固定6段 | 9.933 ns | 9.276 ns | 9.796 ns | 9.259 ns | 712/368 B |
+| Lattice補間6段 | 10.592 ns | 10.506 ns | 11.092 ns | 10.514 ns | 712/368 B |
+| Schur固定3段 | 5.728 ns | 6.040 ns | 5.655 ns | 6.030 ns | 192/96 B |
+
+256frameで固定Latticeのf32は−0.537 ns（p Holm=1.16e−9）、Schurは+0.375 ns（p Holm=1.54e−8）。同じ精度変更が全形式を同じ方向へ動かすわけではない。補間Latticeのf64/256frameは1つの大きい観測値16.294 nsも保持し、平均11.092・SD1.828・中央値10.519 nsとなった。f32との差−0.578 nsのp Holm=1であり、平均だけから短縮を断定しない。固定Latticeも補間用領域を予約した同じ型であるため、表のメモリは理論最小値ではない。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-performance.png|alt=精度と作業領域のCPU比較]]
+
+同じf64補間Lattice・256frame呼出しで、全4秒出力配列13.786 nsから256frame再利用11.092 nsへ短縮した（差−2.694 ns、p Holm=0.0146）。外部出力領域3,072,000 Bと4,096 Bの対照であり、DSP状態を初期化する比較ではない。再利用版のchecksum・peak・RMSは最後のblockだけを診断し、全4秒の指標とは区別する。音響精度は[PH08](Effects-Phaser-Experiments-2026-11-05#ph08-係数設計f64状態と演算f32)の全出力比較で別に確認した。
+
+[全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-statistics.md) · [生値と診断範囲](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH05-plan.json)

@@ -1,0 +1,1249 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-05T06:59:57.829358+00:00",
+  "plan_sha256": "6a489a29d544ce8b5e2d639e7bb56f549211dccfbba6f1faa15caad8069f22e9",
+  "plan": {
+    "blocks": 10,
+    "cooldown_seconds": 5,
+    "burn_in_ms": 10,
+    "cpu": 0,
+    "conditions": {
+      "rate": 48000,
+      "buffer": 256,
+      "audio_seconds": 4,
+      "preparation_audio_seconds": 2,
+      "compiler_flags": [
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16"
+      ]
+    },
+    "experiment": "RV04",
+    "seed": 2026110544,
+    "jobs": [
+      {
+        "id": "generic_fixed",
+        "case_id": "plate_fixed_60",
+        "argv": [
+          "reverb/snapshots/plate_initial/plate",
+          "bench",
+          "plate_fixed_60",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "generic_mod",
+        "case_id": "plate_mod_60",
+        "argv": [
+          "reverb/snapshots/plate_initial/plate",
+          "bench",
+          "plate_mod_60",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "integer_fixed",
+        "case_id": "plate_fixed_60",
+        "argv": [
+          "reverb/snapshots/rv04/plate",
+          "bench",
+          "plate_fixed_60",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "integer_mod",
+        "case_id": "plate_mod_60",
+        "argv": [
+          "reverb/snapshots/rv04/plate",
+          "bench",
+          "plate_mod_60",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "reference": "generic_fixed",
+        "candidate": "integer_fixed",
+        "question": "\u56fa\u5b9a\u9045\u5ef6\u306e\u5206\u6570\u88dc\u9593\u3092\u6574\u6570read\u3078\u7f6e\u63db\u3002\u97f3\u97ff\u51fa\u529b\u306e\u4e00\u81f4\u3092\u78ba\u8a8d\u6e08\u307f\u3002"
+      },
+      {
+        "reference": "generic_mod",
+        "candidate": "integer_mod",
+        "question": "\u56fa\u5b9a\u9045\u5ef6\u306e\u5206\u6570\u88dc\u9593\u3092\u6574\u6570read\u3078\u7f6e\u63db\u3002\u97f3\u97ff\u51fa\u529b\u306e\u4e00\u81f4\u3092\u78ba\u8a8d\u6e08\u307f\u3002"
+      },
+      {
+        "reference": "integer_fixed",
+        "candidate": "integer_mod",
+        "question": "\u540c\u3058plate\u306b1Hz\u30fb\u00b18/29761\u79d2\u306e\u9045\u5ef6\u5909\u8abf\u3092\u52a0\u3048\u308bCPU\u8cbb\u7528\u3002\u97f3\u97ff\u5dee\u306fRV04 IR\u3067\u8a55\u4fa1\u3002"
+      }
+    ]
+  },
+  "environment": {
+    "captured_utc": "2026-11-05T05:27:26.536199+00:00",
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-14900K\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      41%\nCPU max MHz:                             6000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6374.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               896 KiB (24 instances)\nL1i cache:                               1.3 MiB (24 instances)\nL2 cache:                                32 MiB (12 instances)\nL3 cache:                                36 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "uname": "Linux debian 6.1.0-41-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.158-1 (2025-11-09) x86_64 GNU/Linux\n",
+    "governor": "powersave",
+    "intel_pstate": "active",
+    "turbo_disabled": "0"
+  },
+  "runner_sha256": "c5852632c411e85c3154b05af37a9352fc0942bf68a76ea80a0927a3c020ece1",
+  "statistics_sha256": "3a8e4637106d01cd86046f533560e30e028ddffb93cd9b0f8cdcb4f91a97ce5e",
+  "binary_sha256": {
+    "reverb/snapshots/plate_initial/plate": "9f57fc289d420223f5d4b6aa75467a63f693b247f18a91b4bfaae86bff08f117",
+    "reverb/snapshots/rv04/plate": "1a977dedf324707c9d2d25b7a9ce2be0e1db420a6de1819e1f9f70c980cab0ed"
+  },
+  "orders": [
+    [
+      3,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      3,
+      2
+    ],
+    [
+      1,
+      2,
+      3,
+      0
+    ],
+    [
+      3,
+      1,
+      2,
+      0
+    ],
+    [
+      3,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      3,
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      2,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      3,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      0
+    ]
+  ],
+  "status": "complete",
+  "blocks": [
+    {
+      "number": 1,
+      "started_utc": "2026-11-05T06:59:57.829657+00:00",
+      "started_ns": 51561,
+      "runs": [
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T06:59:57.829672+00:00",
+          "started_ns": 64509,
+          "finished_ns": 28644571,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3214315,
+            "ns_per_frame": 16.741223958333332,
+            "burn_in_ns": 12160068,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T06:59:57.858284+00:00",
+          "started_ns": 28675829,
+          "finished_ns": 57942462,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2580673,
+            "ns_per_frame": 13.441005208333333,
+            "burn_in_ns": 13672355,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T06:59:57.887576+00:00",
+          "started_ns": 57967713,
+          "finished_ns": 91809776,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4428595,
+            "ns_per_frame": 23.065598958333332,
+            "burn_in_ns": 16243842,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T06:59:57.921443+00:00",
+          "started_ns": 91834878,
+          "finished_ns": 125433841,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4426719,
+            "ns_per_frame": 23.055828125,
+            "burn_in_ns": 16274804,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 125451731
+    },
+    {
+      "number": 2,
+      "started_utc": "2026-11-05T07:00:02.955523+00:00",
+      "started_ns": 5125957374,
+      "runs": [
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:02.955704+00:00",
+          "started_ns": 5126094675,
+          "finished_ns": 5168730961,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4429357,
+            "ns_per_frame": 23.069567708333334,
+            "burn_in_ns": 16575993,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:02.998386+00:00",
+          "started_ns": 5168777506,
+          "finished_ns": 5202571901,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4439581,
+            "ns_per_frame": 23.122817708333333,
+            "burn_in_ns": 16325879,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:03.032211+00:00",
+          "started_ns": 5202602978,
+          "finished_ns": 5230431371,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3184597,
+            "ns_per_frame": 16.586442708333333,
+            "burn_in_ns": 11845173,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:03.060065+00:00",
+          "started_ns": 5230456364,
+          "finished_ns": 5259535478,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2620596,
+            "ns_per_frame": 13.6489375,
+            "burn_in_ns": 13603454,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 5259548604
+    },
+    {
+      "number": 3,
+      "started_utc": "2026-11-05T07:00:08.089636+00:00",
+      "started_ns": 10260067451,
+      "runs": [
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:08.089802+00:00",
+          "started_ns": 10260192222,
+          "finished_ns": 10302613026,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4430543,
+            "ns_per_frame": 23.075744791666665,
+            "burn_in_ns": 16467499,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:08.132258+00:00",
+          "started_ns": 10302649169,
+          "finished_ns": 10332311222,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2625326,
+            "ns_per_frame": 13.673572916666666,
+            "burn_in_ns": 13972091,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:08.161947+00:00",
+          "started_ns": 10332338637,
+          "finished_ns": 10360409413,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3224501,
+            "ns_per_frame": 16.794276041666667,
+            "burn_in_ns": 12017381,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:08.190043+00:00",
+          "started_ns": 10360434730,
+          "finished_ns": 10394217985,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4468915,
+            "ns_per_frame": 23.275598958333333,
+            "burn_in_ns": 16414713,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 10394233844
+    },
+    {
+      "number": 4,
+      "started_utc": "2026-11-05T07:00:13.224345+00:00",
+      "started_ns": 15394775392,
+      "runs": [
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:13.224505+00:00",
+          "started_ns": 15394894593,
+          "finished_ns": 15431400634,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3209462,
+            "ns_per_frame": 16.715947916666668,
+            "burn_in_ns": 12231114,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:13.261051+00:00",
+          "started_ns": 15431442394,
+          "finished_ns": 15465193075,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4482719,
+            "ns_per_frame": 23.347494791666666,
+            "burn_in_ns": 16260799,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:13.294833+00:00",
+          "started_ns": 15465224754,
+          "finished_ns": 15494478176,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2659941,
+            "ns_per_frame": 13.853859375,
+            "burn_in_ns": 13552759,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:13.324110+00:00",
+          "started_ns": 15494502362,
+          "finished_ns": 15528210780,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4447180,
+            "ns_per_frame": 23.162395833333335,
+            "burn_in_ns": 16291206,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 15528224986
+    },
+    {
+      "number": 5,
+      "started_utc": "2026-11-05T07:00:18.358249+00:00",
+      "started_ns": 20528679617,
+      "runs": [
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:18.358421+00:00",
+          "started_ns": 20528811483,
+          "finished_ns": 20565743460,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3172030,
+            "ns_per_frame": 16.520989583333332,
+            "burn_in_ns": 12165028,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:18.395390+00:00",
+          "started_ns": 20565781052,
+          "finished_ns": 20595778280,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2649100,
+            "ns_per_frame": 13.797395833333333,
+            "burn_in_ns": 14060863,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:18.425441+00:00",
+          "started_ns": 20595831825,
+          "finished_ns": 20629548016,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4465919,
+            "ns_per_frame": 23.259994791666667,
+            "burn_in_ns": 16339864,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:18.459189+00:00",
+          "started_ns": 20629580014,
+          "finished_ns": 20663101993,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4475799,
+            "ns_per_frame": 23.311453125,
+            "burn_in_ns": 16166631,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 20663122185
+    },
+    {
+      "number": 6,
+      "started_utc": "2026-11-05T07:00:23.493224+00:00",
+      "started_ns": 25663660563,
+      "runs": [
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:23.493396+00:00",
+          "started_ns": 25663787125,
+          "finished_ns": 25705718598,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4431361,
+            "ns_per_frame": 23.080005208333333,
+            "burn_in_ns": 16415247,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:23.535372+00:00",
+          "started_ns": 25705762750,
+          "finished_ns": 25739372910,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4449041,
+            "ns_per_frame": 23.172088541666668,
+            "burn_in_ns": 16271705,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:23.569009+00:00",
+          "started_ns": 25739400552,
+          "finished_ns": 25768411895,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2632392,
+            "ns_per_frame": 13.710375,
+            "burn_in_ns": 13835235,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:23.598043+00:00",
+          "started_ns": 25768434840,
+          "finished_ns": 25796287973,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3175994,
+            "ns_per_frame": 16.541635416666665,
+            "burn_in_ns": 11957299,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 25796306155
+    },
+    {
+      "number": 7,
+      "started_utc": "2026-11-05T07:00:28.627212+00:00",
+      "started_ns": 30797650418,
+      "runs": [
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:28.627399+00:00",
+          "started_ns": 30797789129,
+          "finished_ns": 30834679469,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3308645,
+            "ns_per_frame": 17.232526041666667,
+            "burn_in_ns": 12263793,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:28.664324+00:00",
+          "started_ns": 30834715819,
+          "finished_ns": 30868590485,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4428149,
+            "ns_per_frame": 23.063276041666665,
+            "burn_in_ns": 16318415,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:28.698244+00:00",
+          "started_ns": 30868635162,
+          "finished_ns": 30902243526,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4423410,
+            "ns_per_frame": 23.03859375,
+            "burn_in_ns": 16244381,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:28.731876+00:00",
+          "started_ns": 30902267404,
+          "finished_ns": 30931767842,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2597549,
+            "ns_per_frame": 13.528901041666666,
+            "burn_in_ns": 13852797,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 30931784202
+    },
+    {
+      "number": 8,
+      "started_utc": "2026-11-05T07:00:33.762096+00:00",
+      "started_ns": 35932530657,
+      "runs": [
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:33.762281+00:00",
+          "started_ns": 35932671310,
+          "finished_ns": 35969371513,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3208633,
+            "ns_per_frame": 16.711630208333332,
+            "burn_in_ns": 12457304,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:33.799020+00:00",
+          "started_ns": 35969411303,
+          "finished_ns": 35998844845,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2620715,
+            "ns_per_frame": 13.649557291666667,
+            "burn_in_ns": 13701972,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:33.828489+00:00",
+          "started_ns": 35998881264,
+          "finished_ns": 36032945355,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4476802,
+            "ns_per_frame": 23.31667708333333,
+            "burn_in_ns": 16351488,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:33.862588+00:00",
+          "started_ns": 36032979636,
+          "finished_ns": 36066762068,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4521964,
+            "ns_per_frame": 23.551895833333333,
+            "burn_in_ns": 16316413,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 36066778551
+    },
+    {
+      "number": 9,
+      "started_utc": "2026-11-05T07:00:38.897179+00:00",
+      "started_ns": 41067614414,
+      "runs": [
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:38.897359+00:00",
+          "started_ns": 41067749551,
+          "finished_ns": 41105502363,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2578035,
+            "ns_per_frame": 13.427265625,
+            "burn_in_ns": 13905880,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:38.935151+00:00",
+          "started_ns": 41105541987,
+          "finished_ns": 41139298681,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4460094,
+            "ns_per_frame": 23.22965625,
+            "burn_in_ns": 16386105,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:38.968933+00:00",
+          "started_ns": 41139325167,
+          "finished_ns": 41167509789,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3172071,
+            "ns_per_frame": 16.521203125,
+            "burn_in_ns": 12048806,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:38.997150+00:00",
+          "started_ns": 41167541163,
+          "finished_ns": 41201429905,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4458644,
+            "ns_per_frame": 23.222104166666668,
+            "burn_in_ns": 16491118,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 41201444245
+    },
+    {
+      "number": 10,
+      "started_utc": "2026-11-05T07:00:44.031755+00:00",
+      "started_ns": 46202184508,
+      "runs": [
+        {
+          "job_id": "integer_mod",
+          "started_utc": "2026-11-05T07:00:44.031911+00:00",
+          "started_ns": 46202301321,
+          "finished_ns": 46239176595,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 3219431,
+            "ns_per_frame": 16.767869791666666,
+            "burn_in_ns": 12227169,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "integer_fixed",
+          "started_utc": "2026-11-05T07:00:44.068826+00:00",
+          "started_ns": 46239217576,
+          "finished_ns": 46268761896,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 2612078,
+            "ns_per_frame": 13.604572916666667,
+            "burn_in_ns": 13871980,
+            "burn_in_cycles": 3,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_mod",
+          "started_utc": "2026-11-05T07:00:44.098396+00:00",
+          "started_ns": 46268787674,
+          "finished_ns": 46302326733,
+          "measurement": {
+            "case_id": "plate_mod_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4467397,
+            "ns_per_frame": 23.267692708333332,
+            "burn_in_ns": 16254831,
+            "burn_in_cycles": 2,
+            "checksum": "d1ee892e1015f323",
+            "peak": 0.28415331314732595,
+            "rms": 0.07516822791076233,
+            "state_bytes": 291448,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "generic_fixed",
+          "started_utc": "2026-11-05T07:00:44.131963+00:00",
+          "started_ns": 46302354595,
+          "finished_ns": 46335937594,
+          "measurement": {
+            "case_id": "plate_fixed_60",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 4439807,
+            "ns_per_frame": 23.123994791666668,
+            "burn_in_ns": 16235670,
+            "burn_in_cycles": 2,
+            "checksum": "9f72bd3f3c06dca5",
+            "peak": 0.2918616717859282,
+            "rms": 0.07391323727438248,
+            "state_bytes": 291240,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 46335950855
+    }
+  ],
+  "finished_utc": "2026-11-05T07:00:44.166204+00:00",
+  "analysis": {
+    "unit": "ns/stereo-frame",
+    "method": "paired two-sided t, Holm across predeclared comparisons",
+    "summaries": {
+      "generic_fixed": {
+        "mean": 23.1881984375,
+        "sd": 0.1520201952956963,
+        "median": 23.1431953125,
+        "min": 23.063276041666665,
+        "max": 23.551895833333333
+      },
+      "generic_mod": {
+        "mean": 23.193049479166667,
+        "sd": 0.11613731025264169,
+        "median": 23.197096354166668,
+        "min": 23.03859375,
+        "max": 23.347494791666666
+      },
+      "integer_fixed": {
+        "mean": 13.633544270833333,
+        "sd": 0.13936220455165257,
+        "median": 13.649247395833335,
+        "min": 13.427265625,
+        "max": 13.853859375
+      },
+      "integer_mod": {
+        "mean": 16.713374479166667,
+        "sd": 0.21065141369863077,
+        "median": 16.7137890625,
+        "min": 16.520989583333332,
+        "max": 17.232526041666667
+      }
+    },
+    "comparisons": [
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 23.1881984375,
+          "sd": 0.1520201952956963,
+          "median": 23.1431953125,
+          "min": 23.063276041666665,
+          "max": 23.551895833333333
+        },
+        "after": {
+          "mean": 13.633544270833333,
+          "sd": 0.13936220455165257,
+          "median": 13.649247395833335,
+          "min": 13.427265625,
+          "max": 13.853859375
+        },
+        "difference": {
+          "mean": -9.554654166666667,
+          "sd": 0.1862764822463087,
+          "median": -9.5268984375,
+          "min": -9.902338541666666,
+          "max": -9.308536458333334
+        },
+        "differences_ns": [
+          -9.624593749999999,
+          -9.420630208333334,
+          -9.602026041666667,
+          -9.308536458333334,
+          -9.462598958333334,
+          -9.369630208333332,
+          -9.534374999999999,
+          -9.902338541666666,
+          -9.802390625000001,
+          -9.519421875
+        ],
+        "df": 9,
+        "t": -162.20227619465612,
+        "p": 6.542604579229252e-17,
+        "ci95": [
+          -9.687908334661486,
+          -9.421399998671848
+        ],
+        "shapiro_p": 0.6601641449275205,
+        "lag1": 0.2806563983859727,
+        "reference": "generic_fixed",
+        "candidate": "integer_fixed",
+        "question": "\u56fa\u5b9a\u9045\u5ef6\u306e\u5206\u6570\u88dc\u9593\u3092\u6574\u6570read\u3078\u7f6e\u63db\u3002\u97f3\u97ff\u51fa\u529b\u306e\u4e00\u81f4\u3092\u78ba\u8a8d\u6e08\u307f\u3002",
+        "mean_ratio": 0.5879518543702447,
+        "p_holm": 1.9627813737687754e-16
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 23.193049479166667,
+          "sd": 0.11613731025264169,
+          "median": 23.197096354166668,
+          "min": 23.03859375,
+          "max": 23.347494791666666
+        },
+        "after": {
+          "mean": 16.713374479166667,
+          "sd": 0.21065141369863077,
+          "median": 16.7137890625,
+          "min": 16.520989583333332,
+          "max": 17.232526041666667
+        },
+        "difference": {
+          "mean": -6.479675,
+          "sd": 0.2849852637646911,
+          "median": -6.5707109374999995,
+          "min": -6.790463541666668,
+          "max": -5.806067708333334
+        },
+        "differences_ns": [
+          -6.314604166666669,
+          -6.536375,
+          -6.281468749999998,
+          -6.631546874999998,
+          -6.790463541666668,
+          -6.6304531250000025,
+          -5.806067708333334,
+          -6.605046874999999,
+          -6.700901041666668,
+          -6.499822916666666
+        ],
+        "df": 9,
+        "t": -71.90031943044723,
+        "p": 9.844713193325274e-14,
+        "ci95": [
+          -6.683541176533944,
+          -6.275808823466057
+        ],
+        "shapiro_p": 0.0625121148528869,
+        "lag1": -0.15388491735186882,
+        "reference": "generic_mod",
+        "candidate": "integer_mod",
+        "question": "\u56fa\u5b9a\u9045\u5ef6\u306e\u5206\u6570\u88dc\u9593\u3092\u6574\u6570read\u3078\u7f6e\u63db\u3002\u97f3\u97ff\u51fa\u529b\u306e\u4e00\u81f4\u3092\u78ba\u8a8d\u6e08\u307f\u3002",
+        "mean_ratio": 0.7206199639327111,
+        "p_holm": 1.9689426386650547e-13
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 13.633544270833333,
+          "sd": 0.13936220455165257,
+          "median": 13.649247395833335,
+          "min": 13.427265625,
+          "max": 13.853859375
+        },
+        "after": {
+          "mean": 16.713374479166667,
+          "sd": 0.21065141369863077,
+          "median": 16.7137890625,
+          "min": 16.520989583333332,
+          "max": 17.232526041666667
+        },
+        "difference": {
+          "mean": 3.0798302083333327,
+          "sd": 0.2795237741544785,
+          "median": 3.078005208333332,
+          "min": 2.723593749999999,
+          "max": 3.7036250000000006
+        },
+        "differences_ns": [
+          3.300218749999999,
+          2.9375052083333326,
+          3.1207031250000004,
+          2.862088541666667,
+          2.723593749999999,
+          2.831260416666664,
+          3.7036250000000006,
+          3.062072916666665,
+          3.093937499999999,
+          3.1632968749999986
+        ],
+        "df": 9,
+        "t": 34.84239683863821,
+        "p": 6.527925223144874e-11,
+        "ci95": [
+          2.8798709461089422,
+          3.279789470557723
+        ],
+        "shapiro_p": 0.3673443429571023,
+        "lag1": -0.07026860451868439,
+        "reference": "integer_fixed",
+        "candidate": "integer_mod",
+        "question": "\u540c\u3058plate\u306b1Hz\u30fb\u00b18/29761\u79d2\u306e\u9045\u5ef6\u5909\u8abf\u3092\u52a0\u3048\u308bCPU\u8cbb\u7528\u3002\u97f3\u97ff\u5dee\u306fRV04 IR\u3067\u8a55\u4fa1\u3002",
+        "mean_ratio": 1.2259009210775889,
+        "p_holm": 6.527925223144874e-11
+      }
+    ]
+  }
+}

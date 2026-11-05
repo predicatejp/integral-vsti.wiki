@@ -1,0 +1,587 @@
+{
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "conditions": {
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "compiler_flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ]
+  },
+  "experiment": "RV07",
+  "seed": 2026110547,
+  "jobs": [
+    {
+      "id": "half_fft_64_128",
+      "case_id": "fft_64_128",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_64_128",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_64_128",
+      "case_id": "fft_64_128",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_64_128",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_64_1024",
+      "case_id": "fft_64_1024",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_64_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_64_1024",
+      "case_id": "fft_64_1024",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_64_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_256_1024",
+      "case_id": "fft_256_1024",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_256_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_256_1024",
+      "case_id": "fft_256_1024",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_256_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_1024_1024",
+      "case_id": "fft_1024_1024",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_1024_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_1024_1024",
+      "case_id": "fft_1024_1024",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_1024_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_hybrid_64_1024",
+      "case_id": "hybrid_64_1024",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "hybrid_64_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_hybrid_64_1024",
+      "case_id": "hybrid_64_1024",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid_64_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_hybrid2_64_1024",
+      "case_id": "hybrid2_64_1024",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "hybrid2_64_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_hybrid2_64_1024",
+      "case_id": "hybrid2_64_1024",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid2_64_1024",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_64_8192",
+      "case_id": "fft_64_8192",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_64_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_64_8192",
+      "case_id": "fft_64_8192",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_64_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_256_8192",
+      "case_id": "fft_256_8192",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_256_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_256_8192",
+      "case_id": "fft_256_8192",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_256_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_1024_8192",
+      "case_id": "fft_1024_8192",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_1024_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_1024_8192",
+      "case_id": "fft_1024_8192",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_1024_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_hybrid_64_8192",
+      "case_id": "hybrid_64_8192",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "hybrid_64_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_hybrid_64_8192",
+      "case_id": "hybrid_64_8192",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid_64_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_hybrid_256_8192",
+      "case_id": "hybrid_256_8192",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "hybrid_256_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_hybrid_256_8192",
+      "case_id": "hybrid_256_8192",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid_256_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_hybrid2_64_8192",
+      "case_id": "hybrid2_64_8192",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "hybrid2_64_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_hybrid2_64_8192",
+      "case_id": "hybrid2_64_8192",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid2_64_8192",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_64_96000",
+      "case_id": "fft_64_96000",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_64_96000",
+      "case_id": "fft_64_96000",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_256_96000",
+      "case_id": "fft_256_96000",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_256_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_256_96000",
+      "case_id": "fft_256_96000",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_256_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_fft_1024_96000",
+      "case_id": "fft_1024_96000",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "fft_1024_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_fft_1024_96000",
+      "case_id": "fft_1024_96000",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "fft_1024_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_hybrid_64_96000",
+      "case_id": "hybrid_64_96000",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "hybrid_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_hybrid_64_96000",
+      "case_id": "hybrid_64_96000",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_hybrid_256_96000",
+      "case_id": "hybrid_256_96000",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "hybrid_256_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_hybrid_256_96000",
+      "case_id": "hybrid_256_96000",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid_256_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "half_hybrid2_64_96000",
+      "case_id": "hybrid2_64_96000",
+      "argv": [
+        "reverb/snapshots/rv03/convolution_half",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "packed_hybrid2_64_96000",
+      "case_id": "hybrid2_64_96000",
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "half_fft_64_128",
+      "candidate": "packed_fft_64_128",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_64_1024",
+      "candidate": "packed_fft_64_1024",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_256_1024",
+      "candidate": "packed_fft_256_1024",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_1024_1024",
+      "candidate": "packed_fft_1024_1024",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_hybrid_64_1024",
+      "candidate": "packed_hybrid_64_1024",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_hybrid2_64_1024",
+      "candidate": "packed_hybrid2_64_1024",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_64_8192",
+      "candidate": "packed_fft_64_8192",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_256_8192",
+      "candidate": "packed_fft_256_8192",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_1024_8192",
+      "candidate": "packed_fft_1024_8192",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_hybrid_64_8192",
+      "candidate": "packed_hybrid_64_8192",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_hybrid_256_8192",
+      "candidate": "packed_hybrid_256_8192",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_hybrid2_64_8192",
+      "candidate": "packed_hybrid2_64_8192",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_64_96000",
+      "candidate": "packed_fft_64_96000",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_256_96000",
+      "candidate": "packed_fft_256_96000",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_fft_1024_96000",
+      "candidate": "packed_fft_1024_96000",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_hybrid_64_96000",
+      "candidate": "packed_hybrid_64_96000",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_hybrid_256_96000",
+      "candidate": "packed_hybrid_256_96000",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    },
+    {
+      "reference": "half_hybrid2_64_96000",
+      "candidate": "packed_hybrid2_64_96000",
+      "question": "左右同一の実IRでL+jRを1本の複素signalとして畳み込み、FFT回数を半分にする。half版よりIR保持範囲は倍になる。"
+    }
+  ]
+}

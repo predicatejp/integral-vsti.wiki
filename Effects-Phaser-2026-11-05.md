@@ -13,6 +13,10 @@ Phaserはオールパスの位相と原音の干渉でノッチを動かす。�
 
 初回試作では正規化Latticeの固定6段処理がDF1より軽く、係数急変時のエネルギー保存も確認できた。毎sample係数生成では費用が逆転するため、構造と係数更新方法を別々に比較する。二次オールパスはQを追加でき、同じノッチ数でも異なる音響設計になる。
 
+既知LFOの64sample係数補間は、単なる保持より小さい音響差で係数計算を削減した。二次SchurはQと正規化状態を両立する。帰還遅延・Dryの取り出し位置・左右LFO位相は、それぞれノッチやモノ合成を変える独立した設計軸として比較した。
+
 [再現手順と独立試作ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/REPRODUCE.md) · [再現アーカイブ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.tar.gz)
 
 [アーカイブSHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.sha256) · [各ファイルのhash一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/reproduction-manifest.json)
+
+[独立展開からの再現監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.json) · [ビルド・機能検証ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.log)

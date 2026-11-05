@@ -42,6 +42,8 @@ C1は指定したdB減衰の時定数と直接対応する。C2は入力検出�
 
 この条件ではRMS方式の周期内ゲイン変動と高調波が小さい。平均音量・減衰量そのものも方式間で異なるため、この表だけから同一音量における優劣を決めない。
 
+20msの矩形RMS窓は50Hz刻みのpower変動を打ち消すため、1kHz・19kHz正弦波では2倍周波数のpower成分が窓の零点に一致する。そこで得られた非常に小さい残差はこの同期条件の結果であり、[非同期21周波数の補助試験](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-RMS-Frequency-Grid-2026-11-05)と合わせて評価する。
+
 ## ステレオ
 
 左右共通の220 Hz音へ左だけ短い1 kHzバーストを加えた。MaxとEnergy averageは左右のゲイン差が0 dB。Independentでは最大8.780 dBのゲイン差となった。Maxで右側も最大11.162 dB、Energy averageでは9.162 dB減衰し、共通ゲインを用いる際の片側過渡音の影響が表れた。
