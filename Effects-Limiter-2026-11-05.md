@@ -12,4 +12,9 @@
 
 ## 調査記録
 
-方式・実験・比較・参考資料をこのページの子ページとして追加する。共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。
+- [方式と数式](Effects-Limiter-Methods-2026-11-05)
+- [音響実験](Effects-Limiter-Experiments-2026-11-05)
+- [CPU・メモリ・遅延の比較](Effects-Limiter-Comparison-2026-11-05)
+- [一次資料](Effects-Limiter-References-2026-11-05)
+
+共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。
