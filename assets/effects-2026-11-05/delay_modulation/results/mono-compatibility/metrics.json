@@ -1,0 +1,430 @@
+{
+  "sample_rate": 48000,
+  "seconds": 10,
+  "exclude_initial_seconds": 2,
+  "method": "Lagrange3 Farrow from fixed DM01",
+  "input_seed": 2026110503,
+  "lfo_seed": "0x74321abc + tap_index*137",
+  "psd": {
+    "window": "Hann symmetric",
+    "samples": 8192,
+    "hop": 4096,
+    "averaging": "mean unnormalized squared FFT; ratios cancel scale"
+  },
+  "frequency_bands": "1/3 octave, centers 1000*2^(k/3), k=-15..12",
+  "fold_definition": "(L+R)/2; PSD ratio versus (P_L+P_R)/2",
+  "frozen_definition": "Keep actual sine-LFO tap delays fixed; valid FIR response for that frozen configuration, not an LTI model of the moving effect",
+  "binary_sha256": "b86bd2bbf281024ea916100c1d3b44ef0b7f68d86de79b2fdd2ad124b90594da",
+  "chorus": [
+    {
+      "name": "1_sine_0.5",
+      "lfo": "sine",
+      "voices": 1,
+      "mix": 0.5,
+      "broadband_fold_db": 0.0,
+      "deepest_third_octave_fold_db": -9.643274665532873e-16,
+      "deepest_band_center_hz": 62.5,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "1_sine_1",
+      "lfo": "sine",
+      "voices": 1,
+      "mix": 1.0,
+      "broadband_fold_db": 0.0,
+      "deepest_third_octave_fold_db": -9.643274665532873e-16,
+      "deepest_band_center_hz": 157.49013123685916,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "2_sine_0.5",
+      "lfo": "sine",
+      "voices": 2,
+      "mix": 0.5,
+      "broadband_fold_db": -1.0649759055702284,
+      "deepest_third_octave_fold_db": -1.326496466450752,
+      "deepest_band_center_hz": 125.0,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "2_sine_1",
+      "lfo": "sine",
+      "voices": 2,
+      "mix": 1.0,
+      "broadband_fold_db": -2.9710006546222982,
+      "deepest_third_octave_fold_db": -3.139029231756172,
+      "deepest_band_center_hz": 5039.684199579493,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "4_sine_0.5",
+      "lfo": "sine",
+      "voices": 4,
+      "mix": 0.5,
+      "broadband_fold_db": -0.6465483485817831,
+      "deepest_third_octave_fold_db": -1.0494819328187632,
+      "deepest_band_center_hz": 125.0,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "4_sine_1",
+      "lfo": "sine",
+      "voices": 4,
+      "mix": 1.0,
+      "broadband_fold_db": -2.9083052600107404,
+      "deepest_third_octave_fold_db": -3.039748245528697,
+      "deepest_band_center_hz": 2000.0,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "2_random_0.5",
+      "lfo": "random",
+      "voices": 2,
+      "mix": 0.5,
+      "broadband_fold_db": -1.024140274944026,
+      "deepest_third_octave_fold_db": -1.364314315933692,
+      "deepest_band_center_hz": 2519.8420997897465,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "2_random_1",
+      "lfo": "random",
+      "voices": 2,
+      "mix": 1.0,
+      "broadband_fold_db": -2.8537644101228765,
+      "deepest_third_octave_fold_db": -3.425076814540862,
+      "deepest_band_center_hz": 2519.8420997897465,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "4_random_0.5",
+      "lfo": "random",
+      "voices": 4,
+      "mix": 0.5,
+      "broadband_fold_db": -0.6492630481572641,
+      "deepest_third_octave_fold_db": -0.9216889311275176,
+      "deepest_band_center_hz": 1259.9210498948732,
+      "previous_DM07_metric_difference": 0.0
+    },
+    {
+      "name": "4_random_1",
+      "lfo": "random",
+      "voices": 4,
+      "mix": 1.0,
+      "broadband_fold_db": -2.8972205573864276,
+      "deepest_third_octave_fold_db": -3.369808688304209,
+      "deepest_band_center_hz": 1259.9210498948732,
+      "previous_DM07_metric_difference": 0.0
+    }
+  ],
+  "frozen": [
+    {
+      "voices": 2,
+      "mix": 0.5,
+      "time": 2.0,
+      "delay_samples": [
+        1016.427368288274,
+        878.3045535170297
+      ],
+      "minimum_fold_db_on_grid": -22.759240924896194,
+      "frequency_hz": 4509.3566109144185
+    },
+    {
+      "voices": 2,
+      "mix": 0.5,
+      "time": 4.0,
+      "delay_samples": [
+        868.698591625234,
+        874.1912326866815
+      ],
+      "minimum_fold_db_on_grid": -36.290182466815736,
+      "frequency_hz": 82.62239042851911
+    },
+    {
+      "voices": 2,
+      "mix": 0.5,
+      "time": 6.0,
+      "delay_samples": [
+        1051.301408376237,
+        951.5662873724634
+      ],
+      "minimum_fold_db_on_grid": -25.00285972079533,
+      "frequency_hz": 1941.2306189720425
+    },
+    {
+      "voices": 2,
+      "mix": 0.5,
+      "time": 8.0,
+      "delay_samples": [
+        903.5726317081937,
+        1036.9504156283574
+      ],
+      "minimum_fold_db_on_grid": -20.007589079670897,
+      "frequency_hz": 4328.785252105969
+    },
+    {
+      "voices": 2,
+      "mix": 1.0,
+      "time": 2.0,
+      "delay_samples": [
+        1016.427368288274,
+        878.3045535170297
+      ],
+      "minimum_fold_db_on_grid": -80.51359058340792,
+      "frequency_hz": 2606.365523135148
+    },
+    {
+      "voices": 2,
+      "mix": 1.0,
+      "time": 4.0,
+      "delay_samples": [
+        868.698591625234,
+        874.1912326866815
+      ],
+      "minimum_fold_db_on_grid": -70.65594156300685,
+      "frequency_hz": 4370.128189476254
+    },
+    {
+      "voices": 2,
+      "mix": 1.0,
+      "time": 6.0,
+      "delay_samples": [
+        1051.301408376237,
+        951.5662873724634
+      ],
+      "minimum_fold_db_on_grid": -73.62993344366596,
+      "frequency_hz": 3609.539738737639
+    },
+    {
+      "voices": 2,
+      "mix": 1.0,
+      "time": 8.0,
+      "delay_samples": [
+        903.5726317081937,
+        1036.9504156283574
+      ],
+      "minimum_fold_db_on_grid": -84.78409370652592,
+      "frequency_hz": 539.8266389940178
+    },
+    {
+      "voices": 4,
+      "mix": 0.5,
+      "time": 2.0,
+      "delay_samples": [
+        1016.427368288274,
+        1010.4167498061354,
+        1042.9366422072892,
+        871.1925929197309
+      ],
+      "minimum_fold_db_on_grid": -14.98896371760954,
+      "frequency_hz": 24.25589061164693
+    },
+    {
+      "voices": 4,
+      "mix": 0.5,
+      "time": 4.0,
+      "delay_samples": [
+        868.698591625234,
+        916.9552159789249,
+        876.462370525444,
+        891.6925819665487
+      ],
+      "minimum_fold_db_on_grid": -13.926314777600858,
+      "frequency_hz": 80.79843730924185
+    },
+    {
+      "voices": 4,
+      "mix": 0.5,
+      "time": 6.0,
+      "delay_samples": [
+        1051.301408376237,
+        864.3711989119021,
+        961.2063396002618,
+        922.4281334396024
+      ],
+      "minimum_fold_db_on_grid": -14.570640821077399,
+      "frequency_hz": 25.471859357831768
+    },
+    {
+      "voices": 4,
+      "mix": 0.5,
+      "time": 8.0,
+      "delay_samples": [
+        903.5726317081937,
+        902.6011327455768,
+        1042.3225405517799,
+        958.7936604003949
+      ],
+      "minimum_fold_db_on_grid": -25.095530917418674,
+      "frequency_hz": 1727.220119643511
+    },
+    {
+      "voices": 4,
+      "mix": 1.0,
+      "time": 2.0,
+      "delay_samples": [
+        1016.427368288274,
+        1010.4167498061354,
+        1042.9366422072892,
+        871.1925929197309
+      ],
+      "minimum_fold_db_on_grid": -35.8451641029295,
+      "frequency_hz": 3780.3833475766082
+    },
+    {
+      "voices": 4,
+      "mix": 1.0,
+      "time": 4.0,
+      "delay_samples": [
+        868.698591625234,
+        916.9552159789249,
+        876.462370525444,
+        891.6925819665487
+      ],
+      "minimum_fold_db_on_grid": -26.049533719517246,
+      "frequency_hz": 1502.8738859724087
+    },
+    {
+      "voices": 4,
+      "mix": 1.0,
+      "time": 6.0,
+      "delay_samples": [
+        1051.301408376237,
+        864.3711989119021,
+        961.2063396002618,
+        922.4281334396024
+      ],
+      "minimum_fold_db_on_grid": -29.342841218423402,
+      "frequency_hz": 640.1440605542668
+    },
+    {
+      "voices": 4,
+      "mix": 1.0,
+      "time": 8.0,
+      "delay_samples": [
+        903.5726317081937,
+        902.6011327455768,
+        1042.3225405517799,
+        958.7936604003949
+      ],
+      "minimum_fold_db_on_grid": -20.026376919772844,
+      "frequency_hz": 3940.2832376999145
+    }
+  ],
+  "frozen_transfer_checks": [
+    {
+      "delay_samples": 864.3711989119021,
+      "max_complex_difference": 3.342213888644167e-16
+    },
+    {
+      "delay_samples": 868.698591625234,
+      "max_complex_difference": 3.1401849173675503e-16
+    },
+    {
+      "delay_samples": 871.1925929197309,
+      "max_complex_difference": 1.5700924586837752e-16
+    },
+    {
+      "delay_samples": 874.1912326866815,
+      "max_complex_difference": 2.482534153247273e-16
+    },
+    {
+      "delay_samples": 876.462370525444,
+      "max_complex_difference": 3.1401849173675503e-16
+    },
+    {
+      "delay_samples": 878.3045535170297,
+      "max_complex_difference": 4.443059973708341e-16
+    },
+    {
+      "delay_samples": 891.6925819665487,
+      "max_complex_difference": 3.510833468576701e-16
+    },
+    {
+      "delay_samples": 902.6011327455768,
+      "max_complex_difference": 3.1401849173675503e-16
+    },
+    {
+      "delay_samples": 903.5726317081937,
+      "max_complex_difference": 3.510833468576701e-16
+    },
+    {
+      "delay_samples": 916.9552159789249,
+      "max_complex_difference": 3.510833468576701e-16
+    },
+    {
+      "delay_samples": 922.4281334396024,
+      "max_complex_difference": 3.1401849173675503e-16
+    },
+    {
+      "delay_samples": 951.5662873724634,
+      "max_complex_difference": 3.1401849173675503e-16
+    },
+    {
+      "delay_samples": 958.7936604003949,
+      "max_complex_difference": 3.1401849173675503e-16
+    },
+    {
+      "delay_samples": 961.2063396002618,
+      "max_complex_difference": 2.2887833992611187e-16
+    },
+    {
+      "delay_samples": 1010.4167498061354,
+      "max_complex_difference": 1.5700924586837752e-16
+    },
+    {
+      "delay_samples": 1016.427368288274,
+      "max_complex_difference": 3.342213888644167e-16
+    },
+    {
+      "delay_samples": 1036.9504156283574,
+      "max_complex_difference": 2.482534153247273e-16
+    },
+    {
+      "delay_samples": 1042.3225405517799,
+      "max_complex_difference": 3.342213888644167e-16
+    },
+    {
+      "delay_samples": 1042.9366422072892,
+      "max_complex_difference": 3.376611507232129e-16
+    },
+    {
+      "delay_samples": 1051.301408376237,
+      "max_complex_difference": 4.47545209131181e-16
+    }
+  ],
+  "flanger": [
+    {
+      "name": "regular-positive",
+      "feedback": 0.7,
+      "wet_sign": 1,
+      "dry_delay_samples": 0,
+      "fold_before_vs_after_max_abs": 8.326672684688674e-17,
+      "folded_input_channel_difference": 0.0
+    },
+    {
+      "name": "regular-negative-wet",
+      "feedback": 0.7,
+      "wet_sign": -1,
+      "dry_delay_samples": 0,
+      "fold_before_vs_after_max_abs": 5.551115123125783e-17,
+      "folded_input_channel_difference": 0.0
+    },
+    {
+      "name": "regular-negative-feedback",
+      "feedback": -0.7,
+      "wet_sign": 1,
+      "dry_delay_samples": 0,
+      "fold_before_vs_after_max_abs": 8.326672684688674e-17,
+      "folded_input_channel_difference": 0.0
+    },
+    {
+      "name": "through-zero",
+      "feedback": 0,
+      "wet_sign": -1,
+      "dry_delay_samples": 240,
+      "fold_before_vs_after_max_abs": 5.551115123125783e-17,
+      "folded_input_channel_difference": 0.0
+    }
+  ]
+}

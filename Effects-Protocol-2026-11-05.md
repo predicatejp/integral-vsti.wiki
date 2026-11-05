@@ -47,3 +47,7 @@ burn-inは実時間10ms以上かつ準備+測定の1周以上。本測定前に�
 ## 保存
 
 Wikiを恒久保存先とする。各エフェクタの索引から方式、実験、比較表、参考資料へ辿れるようにする。公開データ内の環境依存絶対パスを正規化してからmanifestを作る。push成功と読戻し・リンクを検証した後に一時資料を削除する。
+
+## Burn-inの確認
+
+[10ms・100ms・3秒の独立比較](Effects-Burnin-2026-11-05)で測定時間の感度を調べ、主要な性能族は3秒burn-inでも確認する。探索測定と確認測定は別に保存する。[全24性能族・574条件の事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/registration.json)。

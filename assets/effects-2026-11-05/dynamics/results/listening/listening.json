@@ -1,0 +1,971 @@
+{
+  "sample_rate": 48000,
+  "frames": 804000,
+  "seconds": 16.75,
+  "input_scale": 0.9518881651388511,
+  "active_rule": {
+    "block_frames": 240,
+    "minimum_rms_dbfs": -45.0,
+    "active_frames": 711120
+  },
+  "target_mean_gr_db": 6.0,
+  "calibration_iterations": 22,
+  "compressor": {
+    "ratio": 4,
+    "knee_db": 6,
+    "attack_ms": 10,
+    "release_ms": 100,
+    "makeup_db": 0
+  },
+  "limiter": {
+    "lookahead_ms": 5,
+    "ceiling_db": -1,
+    "release_ms": 100
+  },
+  "sections": [
+    {
+      "name": "pluck",
+      "start_frame": 12000,
+      "end_frame": 252000
+    },
+    {
+      "name": "chord",
+      "start_frame": 276000,
+      "end_frame": 516000
+    },
+    {
+      "name": "bass",
+      "start_frame": 540000,
+      "end_frame": 780000
+    }
+  ],
+  "common_output_trim": 0.6097441335286876,
+  "common_output_trim_db": -4.297047388579035,
+  "alignment": "Each limiter output shifted earlier by its integer latency for listening; raw output retained in NPZ. Ending padding exceeds latency.",
+  "methods": [
+    {
+      "name": "peaklog",
+      "case_id": "comp.peaklog.max.listen",
+      "source": "stereo-link/main.rs",
+      "binary_sha256": "986f78e7f54a32f8e85f2d59f4c262d5d04ca220173c02625392d5c6be42e477",
+      "calibration": [
+        {
+          "value_db": -30.0,
+          "mean_gr_db": 11.055216019169421
+        },
+        {
+          "value_db": -15.0,
+          "mean_gr_db": 2.5391827799798046
+        },
+        {
+          "value_db": -22.5,
+          "mean_gr_db": 6.368585457840292
+        },
+        {
+          "value_db": -18.75,
+          "mean_gr_db": 4.297031120913195
+        },
+        {
+          "value_db": -20.625,
+          "mean_gr_db": 5.301626094258291
+        },
+        {
+          "value_db": -21.5625,
+          "mean_gr_db": 5.8282315758818495
+        },
+        {
+          "value_db": -22.03125,
+          "mean_gr_db": 6.096799045553992
+        },
+        {
+          "value_db": -21.796875,
+          "mean_gr_db": 5.962100826714875
+        },
+        {
+          "value_db": -21.9140625,
+          "mean_gr_db": 6.029347567771784
+        },
+        {
+          "value_db": -21.85546875,
+          "mean_gr_db": 5.995698082108472
+        },
+        {
+          "value_db": -21.884765625,
+          "mean_gr_db": 6.012516337726114
+        },
+        {
+          "value_db": -21.8701171875,
+          "mean_gr_db": 6.004105513054347
+        },
+        {
+          "value_db": -21.86279296875,
+          "mean_gr_db": 5.999901396492288
+        },
+        {
+          "value_db": -21.866455078125,
+          "mean_gr_db": 6.002003352197273
+        },
+        {
+          "value_db": -21.8646240234375,
+          "mean_gr_db": 6.00095235034236
+        },
+        {
+          "value_db": -21.86370849609375,
+          "mean_gr_db": 6.000426867902617
+        },
+        {
+          "value_db": -21.863250732421875,
+          "mean_gr_db": 6.000164130818506
+        },
+        {
+          "value_db": -21.863021850585938,
+          "mean_gr_db": 6.000032763288136
+        },
+        {
+          "value_db": -21.86290740966797,
+          "mean_gr_db": 5.99996707980778
+        },
+        {
+          "value_db": -21.862964630126953,
+          "mean_gr_db": 5.9999999215270705
+        },
+        {
+          "value_db": -21.862993240356445,
+          "mean_gr_db": 6.000016342402106
+        },
+        {
+          "value_db": -21.8629789352417,
+          "mean_gr_db": 6.000008131963308
+        }
+      ],
+      "threshold_db": -21.862971782684326,
+      "input_gain_db": 0,
+      "output_correction_db": 6.0,
+      "mean_gr_db": 6.000004026744868,
+      "state_bytes": 240,
+      "latency_samples": 0
+    },
+    {
+      "name": "peaklinear",
+      "case_id": "comp.peaklinear.max.listen",
+      "source": "stereo-link/main.rs",
+      "binary_sha256": "986f78e7f54a32f8e85f2d59f4c262d5d04ca220173c02625392d5c6be42e477",
+      "calibration": [
+        {
+          "value_db": -30.0,
+          "mean_gr_db": 11.809807605062511
+        },
+        {
+          "value_db": -15.0,
+          "mean_gr_db": 2.367176609118886
+        },
+        {
+          "value_db": -22.5,
+          "mean_gr_db": 6.699925676087715
+        },
+        {
+          "value_db": -18.75,
+          "mean_gr_db": 4.361219559772888
+        },
+        {
+          "value_db": -20.625,
+          "mean_gr_db": 5.504041141267661
+        },
+        {
+          "value_db": -21.5625,
+          "mean_gr_db": 6.096484446176342
+        },
+        {
+          "value_db": -21.09375,
+          "mean_gr_db": 5.798761213898781
+        },
+        {
+          "value_db": -21.328125,
+          "mean_gr_db": 5.947262429794869
+        },
+        {
+          "value_db": -21.4453125,
+          "mean_gr_db": 6.021785815088032
+        },
+        {
+          "value_db": -21.38671875,
+          "mean_gr_db": 5.984501863745211
+        },
+        {
+          "value_db": -21.416015625,
+          "mean_gr_db": 6.003138319155755
+        },
+        {
+          "value_db": -21.4013671875,
+          "mean_gr_db": 5.993818706650064
+        },
+        {
+          "value_db": -21.40869140625,
+          "mean_gr_db": 5.99847816728497
+        },
+        {
+          "value_db": -21.412353515625,
+          "mean_gr_db": 6.000808156898319
+        },
+        {
+          "value_db": -21.4105224609375,
+          "mean_gr_db": 5.999643140499501
+        },
+        {
+          "value_db": -21.41143798828125,
+          "mean_gr_db": 6.000225643302205
+        },
+        {
+          "value_db": -21.410980224609375,
+          "mean_gr_db": 5.999934390551518
+        },
+        {
+          "value_db": -21.411209106445312,
+          "mean_gr_db": 6.000080016589542
+        },
+        {
+          "value_db": -21.411094665527344,
+          "mean_gr_db": 6.000007203486198
+        },
+        {
+          "value_db": -21.41103744506836,
+          "mean_gr_db": 5.999970796997775
+        },
+        {
+          "value_db": -21.41106605529785,
+          "mean_gr_db": 5.999989000236716
+        },
+        {
+          "value_db": -21.411080360412598,
+          "mean_gr_db": 5.999998101860139
+        }
+      ],
+      "threshold_db": -21.41108751296997,
+      "input_gain_db": 0,
+      "output_correction_db": 6.0,
+      "mean_gr_db": 6.000002652672838,
+      "state_bytes": 240,
+      "latency_samples": 0
+    },
+    {
+      "name": "rmsiir",
+      "case_id": "comp.rmsiir.after.listen",
+      "source": "stereo-link/main.rs",
+      "binary_sha256": "986f78e7f54a32f8e85f2d59f4c262d5d04ca220173c02625392d5c6be42e477",
+      "calibration": [
+        {
+          "value_db": -30.0,
+          "mean_gr_db": 10.650029276377797
+        },
+        {
+          "value_db": -15.0,
+          "mean_gr_db": 1.7134266254998185
+        },
+        {
+          "value_db": -22.5,
+          "mean_gr_db": 5.66854606422084
+        },
+        {
+          "value_db": -26.25,
+          "mean_gr_db": 8.104588468093917
+        },
+        {
+          "value_db": -24.375,
+          "mean_gr_db": 6.8697667678261585
+        },
+        {
+          "value_db": -23.4375,
+          "mean_gr_db": 6.264058248550981
+        },
+        {
+          "value_db": -22.96875,
+          "mean_gr_db": 5.964839895786721
+        },
+        {
+          "value_db": -23.203125,
+          "mean_gr_db": 6.1141101857654006
+        },
+        {
+          "value_db": -23.0859375,
+          "mean_gr_db": 6.039387181208471
+        },
+        {
+          "value_db": -23.02734375,
+          "mean_gr_db": 6.0020911441680145
+        },
+        {
+          "value_db": -22.998046875,
+          "mean_gr_db": 5.983459869765324
+        },
+        {
+          "value_db": -23.0126953125,
+          "mean_gr_db": 5.992774098104123
+        },
+        {
+          "value_db": -23.02001953125,
+          "mean_gr_db": 5.997432269313782
+        },
+        {
+          "value_db": -23.023681640625,
+          "mean_gr_db": 5.999761618771431
+        },
+        {
+          "value_db": -23.0255126953125,
+          "mean_gr_db": 6.00092635951867
+        },
+        {
+          "value_db": -23.02459716796875,
+          "mean_gr_db": 6.000343983673776
+        },
+        {
+          "value_db": -23.024139404296875,
+          "mean_gr_db": 6.000052799838262
+        },
+        {
+          "value_db": -23.023910522460938,
+          "mean_gr_db": 5.999907208945482
+        },
+        {
+          "value_db": -23.024024963378906,
+          "mean_gr_db": 5.999980004305203
+        },
+        {
+          "value_db": -23.02408218383789,
+          "mean_gr_db": 6.000016402050444
+        },
+        {
+          "value_db": -23.0240535736084,
+          "mean_gr_db": 5.999998203172501
+        },
+        {
+          "value_db": -23.024067878723145,
+          "mean_gr_db": 6.000007302610141
+        }
+      ],
+      "threshold_db": -23.02406072616577,
+      "input_gain_db": 0,
+      "output_correction_db": 6.0,
+      "mean_gr_db": 6.000002752890988,
+      "state_bytes": 240,
+      "latency_samples": 0
+    },
+    {
+      "name": "rmswindow",
+      "case_id": "comp.rmswindow.after.listen",
+      "source": "stereo-link/main.rs",
+      "binary_sha256": "986f78e7f54a32f8e85f2d59f4c262d5d04ca220173c02625392d5c6be42e477",
+      "calibration": [
+        {
+          "value_db": -30.0,
+          "mean_gr_db": 10.591437921759258
+        },
+        {
+          "value_db": -15.0,
+          "mean_gr_db": 1.6766030677267085
+        },
+        {
+          "value_db": -22.5,
+          "mean_gr_db": 5.613405036510226
+        },
+        {
+          "value_db": -26.25,
+          "mean_gr_db": 8.047552928225448
+        },
+        {
+          "value_db": -24.375,
+          "mean_gr_db": 6.813622387885128
+        },
+        {
+          "value_db": -23.4375,
+          "mean_gr_db": 6.208261220126456
+        },
+        {
+          "value_db": -22.96875,
+          "mean_gr_db": 5.90929070632462
+        },
+        {
+          "value_db": -23.203125,
+          "mean_gr_db": 6.0584226946950555
+        },
+        {
+          "value_db": -23.0859375,
+          "mean_gr_db": 5.983764811074865
+        },
+        {
+          "value_db": -23.14453125,
+          "mean_gr_db": 6.021071235296482
+        },
+        {
+          "value_db": -23.115234375,
+          "mean_gr_db": 6.00241234201851
+        },
+        {
+          "value_db": -23.1005859375,
+          "mean_gr_db": 5.993087147814999
+        },
+        {
+          "value_db": -23.10791015625,
+          "mean_gr_db": 5.9977493892908935
+        },
+        {
+          "value_db": -23.111572265625,
+          "mean_gr_db": 6.000080776954848
+        },
+        {
+          "value_db": -23.1097412109375,
+          "mean_gr_db": 5.998915060946806
+        },
+        {
+          "value_db": -23.11065673828125,
+          "mean_gr_db": 5.999497913408025
+        },
+        {
+          "value_db": -23.111114501953125,
+          "mean_gr_db": 5.999789343795857
+        },
+        {
+          "value_db": -23.111343383789062,
+          "mean_gr_db": 5.999935060028974
+        },
+        {
+          "value_db": -23.11145782470703,
+          "mean_gr_db": 6.000007918405316
+        },
+        {
+          "value_db": -23.111400604248047,
+          "mean_gr_db": 5.999971489195499
+        },
+        {
+          "value_db": -23.11142921447754,
+          "mean_gr_db": 5.999989703794996
+        },
+        {
+          "value_db": -23.111443519592285,
+          "mean_gr_db": 5.999998811098808
+        }
+      ],
+      "threshold_db": -23.111450672149658,
+      "input_gain_db": 0,
+      "output_correction_db": 6.0,
+      "mean_gr_db": 6.000003364751724,
+      "state_bytes": 15584,
+      "latency_samples": 0
+    },
+    {
+      "name": "decoupled",
+      "case_id": "comp.decoupled.max.listen",
+      "source": "stereo-link/main.rs",
+      "binary_sha256": "986f78e7f54a32f8e85f2d59f4c262d5d04ca220173c02625392d5c6be42e477",
+      "calibration": [
+        {
+          "value_db": -30.0,
+          "mean_gr_db": 12.671849385135964
+        },
+        {
+          "value_db": -15.0,
+          "mean_gr_db": 3.584248039690201
+        },
+        {
+          "value_db": -22.5,
+          "mean_gr_db": 7.803992562372381
+        },
+        {
+          "value_db": -18.75,
+          "mean_gr_db": 5.574490310341612
+        },
+        {
+          "value_db": -20.625,
+          "mean_gr_db": 6.66688152665481
+        },
+        {
+          "value_db": -19.6875,
+          "mean_gr_db": 6.114029222707461
+        },
+        {
+          "value_db": -19.21875,
+          "mean_gr_db": 5.842353122517021
+        },
+        {
+          "value_db": -19.453125,
+          "mean_gr_db": 5.977633898769397
+        },
+        {
+          "value_db": -19.5703125,
+          "mean_gr_db": 6.045724167500782
+        },
+        {
+          "value_db": -19.51171875,
+          "mean_gr_db": 6.0116526838169735
+        },
+        {
+          "value_db": -19.482421875,
+          "mean_gr_db": 5.9946356111525105
+        },
+        {
+          "value_db": -19.4970703125,
+          "mean_gr_db": 6.003142923789655
+        },
+        {
+          "value_db": -19.48974609375,
+          "mean_gr_db": 5.998888954674731
+        },
+        {
+          "value_db": -19.493408203125,
+          "mean_gr_db": 6.001015863334887
+        },
+        {
+          "value_db": -19.4915771484375,
+          "mean_gr_db": 5.999952390027639
+        },
+        {
+          "value_db": -19.49249267578125,
+          "mean_gr_db": 6.000484121968526
+        },
+        {
+          "value_db": -19.492034912109375,
+          "mean_gr_db": 6.000218254820857
+        },
+        {
+          "value_db": -19.491806030273438,
+          "mean_gr_db": 6.00008532213016
+        },
+        {
+          "value_db": -19.49169158935547,
+          "mean_gr_db": 6.000018856005379
+        },
+        {
+          "value_db": -19.491634368896484,
+          "mean_gr_db": 5.999985622998128
+        },
+        {
+          "value_db": -19.491662979125977,
+          "mean_gr_db": 6.0000022394971575
+        },
+        {
+          "value_db": -19.49164867401123,
+          "mean_gr_db": 5.999993931246494
+        }
+      ],
+      "threshold_db": -19.491655826568604,
+      "input_gain_db": 0,
+      "output_correction_db": 6.0,
+      "mean_gr_db": 5.999998085371538,
+      "state_bytes": 240,
+      "latency_samples": 0
+    },
+    {
+      "name": "box",
+      "case_id": "limit.box.max.5.listen",
+      "source": "inverse-limiter/main.rs",
+      "binary_sha256": "23f98aeea61b75041966fc28a8b05d28d64fd6d7f5636bf695dd6f3981d88e59",
+      "calibration": [
+        {
+          "value_db": 21.0,
+          "mean_gr_db": 11.8516641652901
+        },
+        {
+          "value_db": 10.5,
+          "mean_gr_db": 3.3539167710332447
+        },
+        {
+          "value_db": 15.75,
+          "mean_gr_db": 7.245154061474134
+        },
+        {
+          "value_db": 13.125,
+          "mean_gr_db": 5.164292734427221
+        },
+        {
+          "value_db": 14.4375,
+          "mean_gr_db": 6.1783724170959475
+        },
+        {
+          "value_db": 13.78125,
+          "mean_gr_db": 5.664101458054534
+        },
+        {
+          "value_db": 14.109375,
+          "mean_gr_db": 5.919489276655865
+        },
+        {
+          "value_db": 14.2734375,
+          "mean_gr_db": 6.048537990406878
+        },
+        {
+          "value_db": 14.19140625,
+          "mean_gr_db": 5.983931502032587
+        },
+        {
+          "value_db": 14.232421875,
+          "mean_gr_db": 6.016219127673323
+        },
+        {
+          "value_db": 14.2119140625,
+          "mean_gr_db": 6.000070866973562
+        },
+        {
+          "value_db": 14.20166015625,
+          "mean_gr_db": 5.99199903910991
+        },
+        {
+          "value_db": 14.206787109375,
+          "mean_gr_db": 5.996034673494229
+        },
+        {
+          "value_db": 14.2093505859375,
+          "mean_gr_db": 5.998052719511776
+        },
+        {
+          "value_db": 14.21063232421875,
+          "mean_gr_db": 5.9990617834450095
+        },
+        {
+          "value_db": 14.211273193359375,
+          "mean_gr_db": 5.999566322599865
+        },
+        {
+          "value_db": 14.211593627929688,
+          "mean_gr_db": 5.999818594388796
+        },
+        {
+          "value_db": 14.211753845214844,
+          "mean_gr_db": 5.999944730589356
+        },
+        {
+          "value_db": 14.211833953857422,
+          "mean_gr_db": 6.000007798758448
+        },
+        {
+          "value_db": 14.211793899536133,
+          "mean_gr_db": 5.999976264668286
+        },
+        {
+          "value_db": 14.211813926696777,
+          "mean_gr_db": 5.999992031712226
+        },
+        {
+          "value_db": 14.2118239402771,
+          "mean_gr_db": 5.999999915234629
+        }
+      ],
+      "threshold_db": -18,
+      "input_gain_db": 14.21182894706726,
+      "output_correction_db": -8.21182894706726,
+      "mean_gr_db": 6.000003856997237,
+      "state_bytes": 10008,
+      "latency_samples": 240
+    },
+    {
+      "name": "invbox",
+      "case_id": "limit.invbox.max.5.listen",
+      "source": "inverse-limiter/main.rs",
+      "binary_sha256": "23f98aeea61b75041966fc28a8b05d28d64fd6d7f5636bf695dd6f3981d88e59",
+      "calibration": [
+        {
+          "value_db": 21.0,
+          "mean_gr_db": 11.022893044432921
+        },
+        {
+          "value_db": 10.5,
+          "mean_gr_db": 3.045040692705347
+        },
+        {
+          "value_db": 15.75,
+          "mean_gr_db": 6.656287018586145
+        },
+        {
+          "value_db": 13.125,
+          "mean_gr_db": 4.716728152629504
+        },
+        {
+          "value_db": 14.4375,
+          "mean_gr_db": 5.65867437082621
+        },
+        {
+          "value_db": 15.09375,
+          "mean_gr_db": 6.151338196801701
+        },
+        {
+          "value_db": 14.765625,
+          "mean_gr_db": 5.903359120254722
+        },
+        {
+          "value_db": 14.9296875,
+          "mean_gr_db": 6.026933451705075
+        },
+        {
+          "value_db": 14.84765625,
+          "mean_gr_db": 5.965014802269631
+        },
+        {
+          "value_db": 14.888671875,
+          "mean_gr_db": 5.995926257152785
+        },
+        {
+          "value_db": 14.9091796875,
+          "mean_gr_db": 6.011424588367217
+        },
+        {
+          "value_db": 14.89892578125,
+          "mean_gr_db": 6.0036745705297525
+        },
+        {
+          "value_db": 14.893798828125,
+          "mean_gr_db": 5.999800051649878
+        },
+        {
+          "value_db": 14.8963623046875,
+          "mean_gr_db": 6.001737235294036
+        },
+        {
+          "value_db": 14.89508056640625,
+          "mean_gr_db": 6.000768613164567
+        },
+        {
+          "value_db": 14.894439697265625,
+          "mean_gr_db": 6.00028433115248
+        },
+        {
+          "value_db": 14.894119262695312,
+          "mean_gr_db": 6.000042191220278
+        },
+        {
+          "value_db": 14.893959045410156,
+          "mean_gr_db": 5.99992112149202
+        },
+        {
+          "value_db": 14.894039154052734,
+          "mean_gr_db": 5.999981656353065
+        },
+        {
+          "value_db": 14.894079208374023,
+          "mean_gr_db": 6.000011923769261
+        },
+        {
+          "value_db": 14.894059181213379,
+          "mean_gr_db": 5.999996790062098
+        },
+        {
+          "value_db": 14.894069194793701,
+          "mean_gr_db": 6.000004356916368
+        }
+      ],
+      "threshold_db": -18,
+      "input_gain_db": 14.89406418800354,
+      "output_correction_db": -8.89406418800354,
+      "mean_gr_db": 6.000000573489872,
+      "state_bytes": 10008,
+      "latency_samples": 240
+    }
+  ],
+  "audio": [
+    {
+      "name": "dry",
+      "file": "00-dry.wav",
+      "bytes": 6432056,
+      "sha256": "38d782a55f5b017f3483a81e69f0493b4c4fcecdb922eb49221e6543544ce7e1",
+      "sections": [
+        {
+          "name": "pluck",
+          "rms_dbfs": -21.230782503115215,
+          "peak_dbfs": -7.606814853013687,
+          "mean_gr_db": 0.0
+        },
+        {
+          "name": "chord",
+          "rms_dbfs": -18.038873751928033,
+          "peak_dbfs": -6.235247648740163,
+          "mean_gr_db": 0.0
+        },
+        {
+          "name": "bass",
+          "rms_dbfs": -17.76248728598974,
+          "peak_dbfs": -7.481434552217314,
+          "mean_gr_db": 0.0
+        }
+      ]
+    },
+    {
+      "name": "peaklog",
+      "file": "01-peaklog.wav",
+      "bytes": 6432056,
+      "sha256": "10715eb654d09f5f3d0f53e51a6c8de43bc79484210b38cdb487af5e1fddc1ee",
+      "sections": [
+        {
+          "name": "pluck",
+          "rms_dbfs": -22.124576120519293,
+          "peak_dbfs": -3.552999066478578,
+          "mean_gr_db": 3.55412193717131
+        },
+        {
+          "name": "chord",
+          "rms_dbfs": -20.995241512939412,
+          "peak_dbfs": -6.711585650702318,
+          "mean_gr_db": 7.8761115372847375
+        },
+        {
+          "name": "bass",
+          "rms_dbfs": -19.739387566984735,
+          "peak_dbfs": -5.335928974099681,
+          "mean_gr_db": 6.479280968464337
+        }
+      ]
+    },
+    {
+      "name": "peaklinear",
+      "file": "02-peaklinear.wav",
+      "bytes": 6432056,
+      "sha256": "6751674bf3a13d6b21a5b9d62c19473ab18f722b3b933aa46f98c682b174ca1a",
+      "sections": [
+        {
+          "name": "pluck",
+          "rms_dbfs": -22.266666169944664,
+          "peak_dbfs": -2.2114057109933922,
+          "mean_gr_db": 3.4756852886733296
+        },
+        {
+          "name": "chord",
+          "rms_dbfs": -21.12017940799884,
+          "peak_dbfs": -5.453725421760552,
+          "mean_gr_db": 7.994181692705387
+        },
+        {
+          "name": "bass",
+          "rms_dbfs": -19.866181278755413,
+          "peak_dbfs": -3.8730048853181396,
+          "mean_gr_db": 6.436741234171819
+        }
+      ]
+    },
+    {
+      "name": "rmsiir",
+      "file": "03-rmsiir.wav",
+      "bytes": 6432056,
+      "sha256": "6d9b397446c56d0f2f96de835dffe65bc3d96fbf24ff3a0dc13a16dc286f7ed7",
+      "sections": [
+        {
+          "name": "pluck",
+          "rms_dbfs": -22.09802180071929,
+          "peak_dbfs": -2.2103236436881186,
+          "mean_gr_db": 4.103934982889162
+        },
+        {
+          "name": "chord",
+          "rms_dbfs": -19.781318739298992,
+          "peak_dbfs": -5.188166921072913,
+          "mean_gr_db": 6.701923342395726
+        },
+        {
+          "name": "bass",
+          "rms_dbfs": -20.089900168014346,
+          "peak_dbfs": -4.193713993613818,
+          "mean_gr_db": 7.123995425898009
+        }
+      ]
+    },
+    {
+      "name": "rmswindow",
+      "file": "04-rmswindow.wav",
+      "bytes": 6432056,
+      "sha256": "20358b65dbf60ff31a02c0621c2074795299c835ff1c94f8c2cf2b8664df0482",
+      "sections": [
+        {
+          "name": "pluck",
+          "rms_dbfs": -21.882675560202912,
+          "peak_dbfs": -1.938200260161128,
+          "mean_gr_db": 4.137758948621644
+        },
+        {
+          "name": "chord",
+          "rms_dbfs": -19.69760541080437,
+          "peak_dbfs": -4.885230165587629,
+          "mean_gr_db": 6.61982804328268
+        },
+        {
+          "name": "bass",
+          "rms_dbfs": -20.07345377328173,
+          "peak_dbfs": -4.0358409815538066,
+          "mean_gr_db": 7.173520058954038
+        }
+      ]
+    },
+    {
+      "name": "decoupled",
+      "file": "05-decoupled.wav",
+      "bytes": 6432056,
+      "sha256": "4a3ec70eead5b7fb4f2ff665394cf9a7f3002e64e6e9cbfeaab1181be10184a4",
+      "sections": [
+        {
+          "name": "pluck",
+          "rms_dbfs": -22.34803227381281,
+          "peak_dbfs": -3.6596106609486827,
+          "mean_gr_db": 3.3381910671686335
+        },
+        {
+          "name": "chord",
+          "rms_dbfs": -21.68025451985371,
+          "peak_dbfs": -7.103150848923541,
+          "mean_gr_db": 8.549692637748237
+        },
+        {
+          "name": "bass",
+          "rms_dbfs": -19.367400461221216,
+          "peak_dbfs": -4.520298811107918,
+          "mean_gr_db": 6.01362369152424
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "file": "06-box.wav",
+      "bytes": 6432056,
+      "sha256": "8cbf49ae4be7dbc3de27cee6565c8ff392a6bd2f3e09422924a7e8d96b6f4ac3",
+      "sections": [
+        {
+          "name": "pluck",
+          "rms_dbfs": -24.879446992871102,
+          "peak_dbfs": -13.508876335646335,
+          "mean_gr_db": 4.428834581325441
+        },
+        {
+          "name": "chord",
+          "rms_dbfs": -21.243323425196515,
+          "peak_dbfs": -13.508876335646374,
+          "mean_gr_db": 7.9415338451550985
+        },
+        {
+          "name": "bass",
+          "rms_dbfs": -19.485183871477723,
+          "peak_dbfs": -13.508876335646427,
+          "mean_gr_db": 5.571509881311313
+        }
+      ]
+    },
+    {
+      "name": "invbox",
+      "file": "07-invbox.wav",
+      "bytes": 6432056,
+      "sha256": "7d32938959340d105d9355f643807d0d324c81cfabb15ea6d4f18f4f99e24e30",
+      "sections": [
+        {
+          "name": "pluck",
+          "rms_dbfs": -24.72211523558199,
+          "peak_dbfs": -14.19111157658271,
+          "mean_gr_db": 3.9698466102296597
+        },
+        {
+          "name": "chord",
+          "rms_dbfs": -21.757182630989803,
+          "peak_dbfs": -14.191111576582543,
+          "mean_gr_db": 8.406498029807434
+        },
+        {
+          "name": "bass",
+          "rms_dbfs": -19.51433181938859,
+          "peak_dbfs": -14.19111157658277,
+          "mean_gr_db": 5.548541383791894
+        }
+      ]
+    }
+  ]
+}

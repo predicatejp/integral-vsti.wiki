@@ -1,0 +1,72 @@
+{
+  "rates": [
+    48000,
+    96000
+  ],
+  "lfo_hz": [
+    0.5,
+    3.0
+  ],
+  "input_tones_hz": [
+    80,
+    1000,
+    8000,
+    18000
+  ],
+  "other_inputs": [
+    "bandlimited20-20000Hz noise RMS0.1",
+    "unit clicks at2.125,3.125,4.125,5.125s"
+  ],
+  "seconds": 6,
+  "preparation_seconds": 2,
+  "future_guard_samples": 64,
+  "coefficient_step_samples": 64,
+  "modes": [
+    "hold",
+    "linear"
+  ],
+  "methods": [
+    "eq-df1",
+    "eq-tdf2",
+    "eq-svf",
+    "phaser-lattice"
+  ],
+  "seed": 511057,
+  "eq_fixed_bands": [
+    {
+      "kind": "low shelf",
+      "frequency_hz": 120,
+      "gain_db": 6,
+      "q": 0.7071067811865476
+    },
+    {
+      "kind": "high shelf",
+      "frequency_hz": 7000,
+      "gain_db": 4,
+      "q": 0.7071067811865476
+    }
+  ],
+  "eq_automated_bell": {
+    "frequency_hz": [
+      250,
+      4000
+    ],
+    "gain_db": [
+      -9,
+      9
+    ],
+    "gain_phase_offset_radians": 0.3,
+    "q": 1.2
+  },
+  "phaser": {
+    "stages": 6,
+    "spread_octaves": 2,
+    "center_hz": [
+      80,
+      4000
+    ],
+    "feedback": 0.7,
+    "mix": 0.5,
+    "stereo_lfo_phase_degrees": 90
+  }
+}

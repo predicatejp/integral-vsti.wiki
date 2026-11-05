@@ -1,0 +1,206 @@
+{
+  "experiment": "EQPH06-C3S",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 202611056113,
+  "jobs": [
+    {
+      "id": "f64-bypass-default",
+      "case_id": "f64-bypass-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-bypass-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64-bypass-no-slp",
+      "case_id": "f64-bypass-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f64-no-slp",
+        "bench",
+        "f64-bypass-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64-eq-tdf2-default",
+      "case_id": "f64-eq-tdf2-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-eq-tdf2-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64-eq-tdf2-no-slp",
+      "case_id": "f64-eq-tdf2-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f64-no-slp",
+        "bench",
+        "f64-eq-tdf2-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64-eq-svf-default",
+      "case_id": "f64-eq-svf-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-eq-svf-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64-eq-svf-no-slp",
+      "case_id": "f64-eq-svf-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f64-no-slp",
+        "bench",
+        "f64-eq-svf-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32-bypass-default",
+      "case_id": "f32-bypass-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f32",
+        "bench",
+        "f32-bypass-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32-bypass-no-slp",
+      "case_id": "f32-bypass-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f32-no-slp",
+        "bench",
+        "f32-bypass-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32-eq-tdf2-default",
+      "case_id": "f32-eq-tdf2-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f32",
+        "bench",
+        "f32-eq-tdf2-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32-eq-tdf2-no-slp",
+      "case_id": "f32-eq-tdf2-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f32-no-slp",
+        "bench",
+        "f32-eq-tdf2-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32-eq-svf-default",
+      "case_id": "f32-eq-svf-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f32",
+        "bench",
+        "f32-eq-svf-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32-eq-svf-no-slp",
+      "case_id": "f32-eq-svf-reuse",
+      "argv": [
+        "eq_phaser/local-sources/bench-reuse-f32-no-slp",
+        "bench",
+        "f32-eq-svf-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "f64-bypass-default",
+      "candidate": "f64-bypass-no-slp",
+      "question": "\u540c\u3058\u56fa\u5b9a\u30bd\u30fc\u30b9\u3067SLP\u30d9\u30af\u30c8\u30eb\u5316\u3060\u3051\u3092\u7121\u52b9\u306b\u3057\u305f\u5834\u5408\u306e\u51e6\u7406\u6642\u9593"
+    },
+    {
+      "reference": "f64-eq-tdf2-default",
+      "candidate": "f64-eq-tdf2-no-slp",
+      "question": "\u540c\u3058\u56fa\u5b9a\u30bd\u30fc\u30b9\u3067SLP\u30d9\u30af\u30c8\u30eb\u5316\u3060\u3051\u3092\u7121\u52b9\u306b\u3057\u305f\u5834\u5408\u306e\u51e6\u7406\u6642\u9593"
+    },
+    {
+      "reference": "f64-eq-svf-default",
+      "candidate": "f64-eq-svf-no-slp",
+      "question": "\u540c\u3058\u56fa\u5b9a\u30bd\u30fc\u30b9\u3067SLP\u30d9\u30af\u30c8\u30eb\u5316\u3060\u3051\u3092\u7121\u52b9\u306b\u3057\u305f\u5834\u5408\u306e\u51e6\u7406\u6642\u9593"
+    },
+    {
+      "reference": "f32-bypass-default",
+      "candidate": "f32-bypass-no-slp",
+      "question": "\u540c\u3058\u56fa\u5b9a\u30bd\u30fc\u30b9\u3067SLP\u30d9\u30af\u30c8\u30eb\u5316\u3060\u3051\u3092\u7121\u52b9\u306b\u3057\u305f\u5834\u5408\u306e\u51e6\u7406\u6642\u9593"
+    },
+    {
+      "reference": "f32-eq-tdf2-default",
+      "candidate": "f32-eq-tdf2-no-slp",
+      "question": "\u540c\u3058\u56fa\u5b9a\u30bd\u30fc\u30b9\u3067SLP\u30d9\u30af\u30c8\u30eb\u5316\u3060\u3051\u3092\u7121\u52b9\u306b\u3057\u305f\u5834\u5408\u306e\u51e6\u7406\u6642\u9593"
+    },
+    {
+      "reference": "f32-eq-svf-default",
+      "candidate": "f32-eq-svf-no-slp",
+      "question": "\u540c\u3058\u56fa\u5b9a\u30bd\u30fc\u30b9\u3067SLP\u30d9\u30af\u30c8\u30eb\u5316\u3060\u3051\u3092\u7121\u52b9\u306b\u3057\u305f\u5834\u5408\u306e\u51e6\u7406\u6642\u9593"
+    }
+  ],
+  "conditions": {
+    "confirmation": {
+      "original_family": "EQPH06",
+      "original_result": "eq_phaser/data/EQPH06-performance.json",
+      "change": "burn-in argument 10 ms -> 3000 ms; fresh random order, same executable/input/cases/comparisons",
+      "one_shot": true
+    }
+  }
+}

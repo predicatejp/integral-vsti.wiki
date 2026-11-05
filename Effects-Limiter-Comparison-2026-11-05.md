@@ -72,3 +72,7 @@
 ## 追加比較
 
 [入力Gainを統一したTrue-peak sidechain](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)、[逆振幅領域の平滑化](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-Inverse-Domain-2026-11-05)、[数値型・出力再利用と10分の精度](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)へ、検出精度・回復曲線・数値安定性の比較をまとめた。全f32の移動和をそのまま使う場合と、和だけf64にする場合を区別する。
+
+[独立展開での再現確認と資料一覧](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Reproduction-2026-11-05)。
+
+[平均減衰量を揃えた聴取8例](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Listening-2026-11-05)、[無入力120秒と丸めの確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Silence-2026-11-05)。

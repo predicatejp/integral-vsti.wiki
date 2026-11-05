@@ -1,0 +1,285 @@
+{
+  "experiment": "EQPH03-C3S",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 202611056110,
+  "jobs": [
+    {
+      "id": "bypass",
+      "case_id": "bypass",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "bypass",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "direct-257",
+      "case_id": "direct-257",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "direct-257",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "partition-257-64",
+      "case_id": "partition-257-64",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-257-64",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "partition-257-256",
+      "case_id": "partition-257-256",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-257-256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid-257",
+      "case_id": "hybrid-257",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "hybrid-257",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "direct-1025",
+      "case_id": "direct-1025",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "direct-1025",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "partition-1025-64",
+      "case_id": "partition-1025-64",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-1025-64",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "partition-1025-256",
+      "case_id": "partition-1025-256",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-1025-256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid-1025",
+      "case_id": "hybrid-1025",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "hybrid-1025",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "twolevel-1025",
+      "case_id": "twolevel-1025",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "twolevel-1025",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "direct-4097",
+      "case_id": "direct-4097",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "direct-4097",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "partition-4097-64",
+      "case_id": "partition-4097-64",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-4097-64",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "partition-4097-256",
+      "case_id": "partition-4097-256",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-4097-256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid-4097",
+      "case_id": "hybrid-4097",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "hybrid-4097",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "twolevel-4097",
+      "case_id": "twolevel-4097",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "twolevel-4097",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "direct-257",
+      "candidate": "partition-257-64",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "direct-257",
+      "candidate": "partition-257-256",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "direct-257",
+      "candidate": "hybrid-257",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "partition-257-64",
+      "candidate": "partition-257-256",
+      "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6"
+    },
+    {
+      "reference": "direct-1025",
+      "candidate": "partition-1025-64",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "direct-1025",
+      "candidate": "partition-1025-256",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "direct-1025",
+      "candidate": "hybrid-1025",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "direct-1025",
+      "candidate": "twolevel-1025",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "partition-1025-64",
+      "candidate": "partition-1025-256",
+      "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6"
+    },
+    {
+      "reference": "direct-4097",
+      "candidate": "partition-4097-64",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "direct-4097",
+      "candidate": "partition-4097-256",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "direct-4097",
+      "candidate": "hybrid-4097",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "direct-4097",
+      "candidate": "twolevel-4097",
+      "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+    },
+    {
+      "reference": "partition-4097-64",
+      "candidate": "partition-4097-256",
+      "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6"
+    }
+  ],
+  "conditions": {
+    "confirmation": {
+      "original_family": "EQPH03",
+      "original_result": "eq_phaser/data/EQPH03-performance.json",
+      "change": "burn-in argument 10 ms -> 3000 ms; fresh random order, same executable/input/cases/comparisons",
+      "one_shot": true
+    }
+  }
+}

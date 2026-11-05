@@ -1,0 +1,712 @@
+{
+  "title": "DX06 numerical precision and output-buffer reuse",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 202611056122,
+  "controls": {
+    "compressor": {
+      "threshold_db": -18,
+      "ratio": 4,
+      "knee_db": 6,
+      "attack_ms": 10,
+      "release_ms": 100,
+      "makeup_db": 0
+    },
+    "limiter": {
+      "ceiling_db": -1,
+      "input_gain_db": 6,
+      "release_ms": 100,
+      "lookahead_ms": 5
+    },
+    "signal": "f32-rounded 3-tone drifting stereo pad + noise transients",
+    "prepare_seconds": 2
+  },
+  "jobs": [
+    {
+      "id": "f64.full.bypass.b256",
+      "case_id": "f64.full.bypass.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.bypass.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.full.decoupled.b256",
+      "case_id": "f64.full.decoupled.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.full.rmsafter.b256",
+      "case_id": "f64.full.rmsafter.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.rmsafter.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.full.box.b256",
+      "case_id": "f64.full.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.box.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.full.invbox.b256",
+      "case_id": "f64.full.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.full.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.bypass.b256",
+      "case_id": "f64.reuse.bypass.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.bypass.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.decoupled.b256",
+      "case_id": "f64.reuse.decoupled.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.rmsafter.b256",
+      "case_id": "f64.reuse.rmsafter.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.rmsafter.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.box.b256",
+      "case_id": "f64.reuse.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.box.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.invbox.b256",
+      "case_id": "f64.reuse.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.bypass.b32",
+      "case_id": "f64.reuse.bypass.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.bypass.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.decoupled.b32",
+      "case_id": "f64.reuse.decoupled.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.decoupled.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.rmsafter.b32",
+      "case_id": "f64.reuse.rmsafter.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.rmsafter.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.box.b32",
+      "case_id": "f64.reuse.box.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.box.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64.reuse.invbox.b32",
+      "case_id": "f64.reuse.invbox.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.invbox.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.full.bypass.b256",
+      "case_id": "f32.full.bypass.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.bypass.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.full.decoupled.b256",
+      "case_id": "f32.full.decoupled.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.full.rmsafter.b256",
+      "case_id": "f32.full.rmsafter.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.rmsafter.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.full.box.b256",
+      "case_id": "f32.full.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.box.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.full.invbox.b256",
+      "case_id": "f32.full.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.full.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.bypass.b256",
+      "case_id": "f32.reuse.bypass.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.bypass.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.decoupled.b256",
+      "case_id": "f32.reuse.decoupled.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.rmsafter.b256",
+      "case_id": "f32.reuse.rmsafter.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.rmsafter.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.box.b256",
+      "case_id": "f32.reuse.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.box.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.invbox.b256",
+      "case_id": "f32.reuse.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.bypass.b32",
+      "case_id": "f32.reuse.bypass.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.bypass.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.decoupled.b32",
+      "case_id": "f32.reuse.decoupled.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.decoupled.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.rmsafter.b32",
+      "case_id": "f32.reuse.rmsafter.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.rmsafter.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.box.b32",
+      "case_id": "f32.reuse.box.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.box.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32.reuse.invbox.b32",
+      "case_id": "f32.reuse.invbox.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f32.reuse.invbox.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "mixed.full.box.b256",
+      "case_id": "mixed.full.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.full.box.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "mixed.reuse.box.b256",
+      "case_id": "mixed.reuse.box.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.reuse.box.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "mixed.reuse.box.b32",
+      "case_id": "mixed.reuse.box.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.reuse.box.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "mixed.full.invbox.b256",
+      "case_id": "mixed.full.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.full.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "mixed.reuse.invbox.b256",
+      "case_id": "mixed.reuse.invbox.b256",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.reuse.invbox.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "mixed.reuse.invbox.b32",
+      "case_id": "mixed.reuse.invbox.b32",
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "mixed.reuse.invbox.b32",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "f64.full.decoupled.b256",
+      "candidate": "f32.full.decoupled.b256",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.reuse.decoupled.b256",
+      "candidate": "f32.reuse.decoupled.b256",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.reuse.decoupled.b32",
+      "candidate": "f32.reuse.decoupled.b32",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.full.decoupled.b256",
+      "candidate": "f64.reuse.decoupled.b256",
+      "question": "\u540c\u3058\u578b/\u7cfb\u5217\u5e45\u3067\u51fa\u529b\u9818\u57df\u306e\u307f\u518d\u5229\u7528\u3059\u308b\u8cbb\u7528\u5dee\u3002\u5168\u97f3\u58f0/\u6700\u7d42\u72b6\u614b\u4e00\u81f4\u3092\u5225\u691c\u8a3c\u3002"
+    },
+    {
+      "reference": "f64.reuse.decoupled.b256",
+      "candidate": "f64.reuse.decoupled.b32",
+      "question": "\u540c\u3058\u578b\u3068\u51fa\u529b\u518d\u5229\u7528\u3067call\u5358\u4f4d\u3092256\u304b\u308932frame\u3078\u77ed\u304f\u3059\u308b\u8cbb\u7528\u5dee\u3002"
+    },
+    {
+      "reference": "f32.full.decoupled.b256",
+      "candidate": "f32.reuse.decoupled.b256",
+      "question": "\u540c\u3058\u578b/\u7cfb\u5217\u5e45\u3067\u51fa\u529b\u9818\u57df\u306e\u307f\u518d\u5229\u7528\u3059\u308b\u8cbb\u7528\u5dee\u3002\u5168\u97f3\u58f0/\u6700\u7d42\u72b6\u614b\u4e00\u81f4\u3092\u5225\u691c\u8a3c\u3002"
+    },
+    {
+      "reference": "f32.reuse.decoupled.b256",
+      "candidate": "f32.reuse.decoupled.b32",
+      "question": "\u540c\u3058\u578b\u3068\u51fa\u529b\u518d\u5229\u7528\u3067call\u5358\u4f4d\u3092256\u304b\u308932frame\u3078\u77ed\u304f\u3059\u308b\u8cbb\u7528\u5dee\u3002"
+    },
+    {
+      "reference": "f64.full.rmsafter.b256",
+      "candidate": "f32.full.rmsafter.b256",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.reuse.rmsafter.b256",
+      "candidate": "f32.reuse.rmsafter.b256",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.reuse.rmsafter.b32",
+      "candidate": "f32.reuse.rmsafter.b32",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.full.rmsafter.b256",
+      "candidate": "f64.reuse.rmsafter.b256",
+      "question": "\u540c\u3058\u578b/\u7cfb\u5217\u5e45\u3067\u51fa\u529b\u9818\u57df\u306e\u307f\u518d\u5229\u7528\u3059\u308b\u8cbb\u7528\u5dee\u3002\u5168\u97f3\u58f0/\u6700\u7d42\u72b6\u614b\u4e00\u81f4\u3092\u5225\u691c\u8a3c\u3002"
+    },
+    {
+      "reference": "f64.reuse.rmsafter.b256",
+      "candidate": "f64.reuse.rmsafter.b32",
+      "question": "\u540c\u3058\u578b\u3068\u51fa\u529b\u518d\u5229\u7528\u3067call\u5358\u4f4d\u3092256\u304b\u308932frame\u3078\u77ed\u304f\u3059\u308b\u8cbb\u7528\u5dee\u3002"
+    },
+    {
+      "reference": "f32.full.rmsafter.b256",
+      "candidate": "f32.reuse.rmsafter.b256",
+      "question": "\u540c\u3058\u578b/\u7cfb\u5217\u5e45\u3067\u51fa\u529b\u9818\u57df\u306e\u307f\u518d\u5229\u7528\u3059\u308b\u8cbb\u7528\u5dee\u3002\u5168\u97f3\u58f0/\u6700\u7d42\u72b6\u614b\u4e00\u81f4\u3092\u5225\u691c\u8a3c\u3002"
+    },
+    {
+      "reference": "f32.reuse.rmsafter.b256",
+      "candidate": "f32.reuse.rmsafter.b32",
+      "question": "\u540c\u3058\u578b\u3068\u51fa\u529b\u518d\u5229\u7528\u3067call\u5358\u4f4d\u3092256\u304b\u308932frame\u3078\u77ed\u304f\u3059\u308b\u8cbb\u7528\u5dee\u3002"
+    },
+    {
+      "reference": "f64.full.box.b256",
+      "candidate": "f32.full.box.b256",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.reuse.box.b256",
+      "candidate": "f32.reuse.box.b256",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.reuse.box.b32",
+      "candidate": "f32.reuse.box.b32",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.full.box.b256",
+      "candidate": "f64.reuse.box.b256",
+      "question": "\u540c\u3058\u578b/\u7cfb\u5217\u5e45\u3067\u51fa\u529b\u9818\u57df\u306e\u307f\u518d\u5229\u7528\u3059\u308b\u8cbb\u7528\u5dee\u3002\u5168\u97f3\u58f0/\u6700\u7d42\u72b6\u614b\u4e00\u81f4\u3092\u5225\u691c\u8a3c\u3002"
+    },
+    {
+      "reference": "f64.reuse.box.b256",
+      "candidate": "f64.reuse.box.b32",
+      "question": "\u540c\u3058\u578b\u3068\u51fa\u529b\u518d\u5229\u7528\u3067call\u5358\u4f4d\u3092256\u304b\u308932frame\u3078\u77ed\u304f\u3059\u308b\u8cbb\u7528\u5dee\u3002"
+    },
+    {
+      "reference": "f32.full.box.b256",
+      "candidate": "f32.reuse.box.b256",
+      "question": "\u540c\u3058\u578b/\u7cfb\u5217\u5e45\u3067\u51fa\u529b\u9818\u57df\u306e\u307f\u518d\u5229\u7528\u3059\u308b\u8cbb\u7528\u5dee\u3002\u5168\u97f3\u58f0/\u6700\u7d42\u72b6\u614b\u4e00\u81f4\u3092\u5225\u691c\u8a3c\u3002"
+    },
+    {
+      "reference": "f32.reuse.box.b256",
+      "candidate": "f32.reuse.box.b32",
+      "question": "\u540c\u3058\u578b\u3068\u51fa\u529b\u518d\u5229\u7528\u3067call\u5358\u4f4d\u3092256\u304b\u308932frame\u3078\u77ed\u304f\u3059\u308b\u8cbb\u7528\u5dee\u3002"
+    },
+    {
+      "reference": "f64.full.invbox.b256",
+      "candidate": "f32.full.invbox.b256",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.reuse.invbox.b256",
+      "candidate": "f32.reuse.invbox.b256",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.reuse.invbox.b32",
+      "candidate": "f32.reuse.invbox.b32",
+      "question": "\u540c\u3058f32\u91cf\u5b50\u5316\u6e08\u307f\u5165\u529b\u306b\u5bfe\u3059\u308b\u5185\u90e8\u6f14\u7b97/\u5c65\u6b74/\u8ee2\u9001\u306e\u6570\u5024\u578b\u5dee\u3002\u8aa4\u5dee\u306f\u5225\u9014\u8a55\u4fa1\u3002"
+    },
+    {
+      "reference": "f64.full.invbox.b256",
+      "candidate": "f64.reuse.invbox.b256",
+      "question": "\u540c\u3058\u578b/\u7cfb\u5217\u5e45\u3067\u51fa\u529b\u9818\u57df\u306e\u307f\u518d\u5229\u7528\u3059\u308b\u8cbb\u7528\u5dee\u3002\u5168\u97f3\u58f0/\u6700\u7d42\u72b6\u614b\u4e00\u81f4\u3092\u5225\u691c\u8a3c\u3002"
+    },
+    {
+      "reference": "f64.reuse.invbox.b256",
+      "candidate": "f64.reuse.invbox.b32",
+      "question": "\u540c\u3058\u578b\u3068\u51fa\u529b\u518d\u5229\u7528\u3067call\u5358\u4f4d\u3092256\u304b\u308932frame\u3078\u77ed\u304f\u3059\u308b\u8cbb\u7528\u5dee\u3002"
+    },
+    {
+      "reference": "f32.full.invbox.b256",
+      "candidate": "f32.reuse.invbox.b256",
+      "question": "\u540c\u3058\u578b/\u7cfb\u5217\u5e45\u3067\u51fa\u529b\u9818\u57df\u306e\u307f\u518d\u5229\u7528\u3059\u308b\u8cbb\u7528\u5dee\u3002\u5168\u97f3\u58f0/\u6700\u7d42\u72b6\u614b\u4e00\u81f4\u3092\u5225\u691c\u8a3c\u3002"
+    },
+    {
+      "reference": "f32.reuse.invbox.b256",
+      "candidate": "f32.reuse.invbox.b32",
+      "question": "\u540c\u3058\u578b\u3068\u51fa\u529b\u518d\u5229\u7528\u3067call\u5358\u4f4d\u3092256\u304b\u308932frame\u3078\u77ed\u304f\u3059\u308b\u8cbb\u7528\u5dee\u3002"
+    },
+    {
+      "reference": "f32.full.box.b256",
+      "candidate": "mixed.full.box.b256",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f64.full.box.b256",
+      "candidate": "mixed.full.box.b256",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f32.reuse.box.b256",
+      "candidate": "mixed.reuse.box.b256",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f64.reuse.box.b256",
+      "candidate": "mixed.reuse.box.b256",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f32.reuse.box.b32",
+      "candidate": "mixed.reuse.box.b32",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f64.reuse.box.b32",
+      "candidate": "mixed.reuse.box.b32",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f32.full.invbox.b256",
+      "candidate": "mixed.full.invbox.b256",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f64.full.invbox.b256",
+      "candidate": "mixed.full.invbox.b256",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f32.reuse.invbox.b256",
+      "candidate": "mixed.reuse.invbox.b256",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f64.reuse.invbox.b256",
+      "candidate": "mixed.reuse.invbox.b256",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f32.reuse.invbox.b32",
+      "candidate": "mixed.reuse.invbox.b32",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    },
+    {
+      "reference": "f64.reuse.invbox.b32",
+      "candidate": "mixed.reuse.invbox.b32",
+      "question": "Limiter\u79fb\u52d5\u548c\u3060\u3051f64\u306b\u4fdd\u3064\u8cbb\u7528\u3002\u9577\u6642\u9593\u6570\u5024\u5b89\u5b9a\u6027\u306f\u5225\u9014\u78ba\u8a8d\u3002"
+    }
+  ],
+  "numerical_policies": {
+    "f64": "all f64",
+    "f32": "all f32, including recursive moving sum",
+    "mixed": "f32 except moving sum f64; converts each old/new input before subtraction"
+  },
+  "experiment": "DX06-C3S",
+  "conditions": {
+    "confirmation": {
+      "original_family": "DX06",
+      "original_result": "dynamics/results/DX06-performance.json",
+      "change": "burn-in argument 10 ms -> 3000 ms; fresh random order, same executable/input/cases/comparisons",
+      "one_shot": true
+    }
+  }
+}

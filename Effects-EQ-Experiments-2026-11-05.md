@@ -130,8 +130,71 @@ DC=0.25の対照も調べた。SVFは期待するLow shelf後のDC値から7.78e
 
 課題は、f32の低域・高Q診断だけで通常設定の差まで推測しないことである。Tone3bandのTDF2とSVFについて、係数設計をf64に保ち、入出力・係数・状態・サンプル演算をf32にした。44.1/48/96 kHz、左右の周波数が異なる正弦波、±0.25一様雑音、単発インパルスの9条件を各方式で測った。非インパルスは2秒準備後の4秒、インパルスは全6秒を評価し、FTZ/DAZを有効にした。
 
+f64入力を基準とし、f32側では処理前の入力量子化も差に含める。内部演算だけを切り離した比較とは区別する。
+
 通常Toneでの最大絶対差はTDF2=7.90e−5、SVF=2.61e−7。96 kHzの雑音入力では、差のRMS/参照RMSはTDF2=−81.18 dB、SVF=−135.85 dBだった。これらは今回のTone設定の結果であり、EQ04の20 Hz/Q8で確認した直接形の大きい誤差を打ち消すものではない。
 
 [[assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-error.png|alt=混合精度の音響差]]
 
 [45条件とf64実装照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json) · [48kHzインパルス複素応答NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.npz)
+
+## EQ12: 入力周波数・帯域雑音・クリックによる補間差
+
+課題は、1 kHz正弦波の補間差を他の入力へ一般化できるか確かめることである。EQ10の3段設定と既知LFOを維持し、80/1000/8000/18000 Hzの正弦波（ピーク0.25）、20〜20000 Hz帯域のGaussian雑音（RMS0.1）、2.125/3.125/4.125/5.125秒の単位クリックを比較した。48/96 kHz、LFO0.5/3 Hz、係数保持と線形補間はいずれも64sample。毎sample設計の同じ形式を参照とし、2秒準備後の4秒を評価する。未来の補間端点を保つため64sampleのガードを追加し、評価区間から除いた。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/control-input-dependence.png|alt=入力周波数に対する補間差]]
+
+| 48 kHz・LFO3 Hz・線形補間 | 1 kHz正弦波 | 帯域雑音 | クリック | 6入力での最大絶対差 |
+|---|---:|---:|---:|---:|
+| DF1 | −81.40 dB | −86.41 dB | −92.69 dB | 8.24e−5 |
+| TDF2 | −81.62 dB | −86.49 dB | −91.96 dB | 8.29e−5 |
+| SVF | −88.06 dB | −87.13 dB | −101.96 dB | 7.66e−5 |
+
+各dB値は差のRMS/参照出力RMS。今回の4周波数では1 kHz付近の差が大きかったが、SVFの帯域雑音は1 kHz正弦波よりRMS差が大きく、単一正弦波だけでは全入力の上限を表せない。96 kHzでは64sampleが0.667 msとなり、48 kHzの1.333 msより細かい時間分割になる。多くの条件で差は約12 dB小さくなった。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/control-input-transients.png|alt=雑音と短いクリック]]
+
+[全192条件のJSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-dependence.json) · [固定条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-plan.json) · [雑音の1024sample窓](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-windows.npz) · [再現コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/analyze_control_inputs.py)
+
+## EQ13: 打撃音の聴取例
+
+70 Hzの減衰音と短い帯域雑音から合成した打撃を、0.75/2.75/4.75秒に配置した。48 kHz stereo・24-bit PCM・各6秒で、入力や方式を変えるごとの音量正規化は行わない。Phaser例を含む全25ファイルへ共通+1.69337 dBを掛け、丸め前の全体最大ピークを−1 dBFSにした。24-bit化の最大絶対差は5.97e−8未満。
+
+EQ01のTone3（120 Hz Low shelf +6 dB/Q0.7071、1200 Hz Bell −8 dB/Q1.2、7000 Hz High shelf +4 dB/Q0.7071）を共通の振幅目標とする。IIRはTPT SVF、線形FIRは4097tap、最小位相FIRは同じ線形FIRのhomomorphic変換である。20〜20000 Hzの振幅差は線形FIR対IIRで最大0.04786 dB、最小位相対線形で8.69e−7 dB。
+
+| 聴取ファイル | 時刻の扱い |
+|---|---|
+| [Dry](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-dry.wav) | 合成した元の打撃 |
+| [IIR](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-iir.wav) | 元の出力時刻 |
+| [最小位相FIR](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-minimum.wav) | 元の因果的な出力時刻 |
+| [線形位相FIR・整合版](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-linear-aligned.wav) | 2048sample=42.667 msをオフラインで前へ移動し、主な打撃時刻を整合 |
+| [線形位相FIR・因果版](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-linear-causal.wav) | 2048sampleの群遅延を保った出力 |
+
+整合版も前リンギングを残しており、実時間処理で遅延を消せるという意味ではない。最初の打撃まで十分な無音を置き、移動によって聴取対象の前リンギングを切らない構成とした。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/listening-examples.png|alt=聴取例の波形と共通レベル]]
+
+[全ファイルの設定・RMS・peak・SHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-examples.json) · [合成・処理・WAV生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/create_listening_examples.py)
+
+## EQ14: 高域Bellの0 dB近傍と帯域端の数値条件
+
+課題は、EQ05の固定±12 dBで得られた形状を、連続値のGain入力まで使う場合の数値条件を明らかにすることである。既存のOrfanidis式の評価器をそのまま使い、44.1/48/96 kHz、中心20/80/1000/8000/16000/20000 Hzと0.49fs、Q0.5/1/4/10から有効な帯域幅を選んだ。さらに上側の半ゲイン帯域端がNyquistへ近づく条件として、有効帯域幅上限の99%を加えた。
+
+1577設定について係数の有限性、極半径、DC・中心・Nyquistゲインを照合した。帯域幅上限は、アナログ半ゲイン端の関係から`BW < fN − f0²/fN`（fN=fs/2）である。数式の実装や許容入力の処理は変更していない。
+
+| Gainの絶対値 | 設定数 | 有限な係数を返した数 | 直接式のassertで拒否した数 |
+|---|---:|---:|---:|
+| ちょうど0 dB | 83 | 83 | 0 |
+| 1e−12〜12 dBの7水準・両符号 | 1162 | 1162 | 0 |
+| 1e−14 dB・両符号 | 166 | 129 | 37 |
+| 1e−16 dB・両符号 | 166 | 0 | 166 |
+
+有限な係数の極半径は全て1未満。中心Gainの最大誤差は4.10e−11 dB、DCは1.59e−8 dB、Nyquist目標との差は9.72e−13 dB未満だった。±1e−14 dBの拒否は帯域幅上限99%の条件に集中した。±1e−16 dBでは倍率計算が1へ丸められ、式中の利得差が消える。ちょうど0は既存のidentity分岐で扱えるため、極小の非ゼロ値だけが別の経路になる。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/eq-nyquist-numerical-domain.png|alt=0dB近傍の数値条件]]
+
+これは聴感上の大きいGain誤差ではなく、ほぼunityの要求値を連続パラメーターとして受けた際の係数評価の問題である。この方式を実装へ選ぶ場合は、unity近傍を安定な式または精度に応じたidentity領域で扱う方針を合わせて決める必要がある。
+
+[固定した数値範囲](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist-domain-plan.json) · [全設定の係数・極・制約誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist-domain.json) · [監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/audit_nyquist_domain.py)
+
+[WAVヘッダー・全hash・24-bit復号後のレベル検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-validation.json)

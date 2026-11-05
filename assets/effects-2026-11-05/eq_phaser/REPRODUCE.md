@@ -69,3 +69,9 @@ EQPH04は19条件・18比較・seed511054、EQPH05は26条件・26比較・seed5
 EQPH06はEQPH05の固定ソースに`-C no-vectorize-slp`だけを加えた対照。`python code/prepare_slp.py`で2精度のbinary、全出力・最終状態の照合、12条件・6比較・seed511056のplanを生成する。照合は3rate×3入力×2形式×6秒、各精度の全サンプルと最終係数・状態のbyte一致を確認する。
 
 EQPH06の図・統計は`python code/summarize_benchmark_slp.py`、命令列の対照は`python code/inspect_slp_assembly.py`で再生成する。
+
+入力依存性EQ12/PH11の192条件・図2枚は`python code/analyze_control_inputs.py`で再生成する。6秒の本体に64sampleの未来端点用ガードを付け、2〜6秒を評価する。係数保持と線形補間の全指標をJSONへ保存し、雑音の短い波形窓も保存する。
+
+聴取WAVは`python code/create_listening_examples.py`で`audio/`へ生成する。先にEQ01/EQ09で`eq-static.npz`と`eq-minimum-phase.npz`を生成しておく。全25ファイルを共通gainで処理し、各ファイル6秒・48kHz stereo/24-bit PCMとする。再現可能なWAVはソースアーカイブへ重複格納せず、EQ13/PH12から個別取得できる。
+
+WAVのヘッダー、全hash、24-bit復号後のpeak/RMSは`python code/audit_listening_examples.py`で照合する。高域Bellの数値範囲EQ14は`python code/audit_nyquist_domain.py`で再生成する。係数評価器のassert拒否も結果として保存し、core dumpは作成しない。

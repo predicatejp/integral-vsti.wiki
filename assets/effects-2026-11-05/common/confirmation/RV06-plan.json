@@ -1,0 +1,389 @@
+{
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "conditions": {
+    "rate": 48000,
+    "buffer": [
+      32,
+      128,
+      256
+    ],
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "compiler_flags": [
+      "--edition=2024",
+      "-D",
+      "warnings",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-C",
+      "codegen-units=16"
+    ],
+    "timing": "Each callback measured by Instant; sum of callback intervals excludes per-callback duration-vector write. Separate wall elapsed and bypass timing overhead retained.",
+    "callback_metrics": "retain every callback duration; per block p50/p95/p99/p99.9/max and deadline ratio, descriptive distributions only",
+    "confirmation": {
+      "original_family": "RV06",
+      "original_result": "reverb/results/rv06/performance.json",
+      "change": "burn-in argument 10 ms -> 3000 ms; fresh random order, same executable/input/cases/comparisons",
+      "one_shot": true
+    }
+  },
+  "experiment": "RV06-C3S",
+  "seed": 202611056105,
+  "jobs": [
+    {
+      "id": "bypass_0_128_buffer32",
+      "case_id": "bypass_0_128",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "bypass_0_128",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_64_96000_buffer32",
+      "case_id": "fft_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_64_96000",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_256_96000_buffer32",
+      "case_id": "fft_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_256_96000",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_1024_96000_buffer32",
+      "case_id": "fft_1024_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_1024_96000",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid_64_96000_buffer32",
+      "case_id": "hybrid_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_64_96000",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid_256_96000_buffer32",
+      "case_id": "hybrid_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_256_96000",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid2_64_96000_buffer32",
+      "case_id": "hybrid2_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "32",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "bypass_0_128_buffer128",
+      "case_id": "bypass_0_128",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "bypass_0_128",
+        "48000",
+        "128",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_64_96000_buffer128",
+      "case_id": "fft_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_64_96000",
+        "48000",
+        "128",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_256_96000_buffer128",
+      "case_id": "fft_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_256_96000",
+        "48000",
+        "128",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_1024_96000_buffer128",
+      "case_id": "fft_1024_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_1024_96000",
+        "48000",
+        "128",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid_64_96000_buffer128",
+      "case_id": "hybrid_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_64_96000",
+        "48000",
+        "128",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid_256_96000_buffer128",
+      "case_id": "hybrid_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_256_96000",
+        "48000",
+        "128",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid2_64_96000_buffer128",
+      "case_id": "hybrid2_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "128",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "bypass_0_128_buffer256",
+      "case_id": "bypass_0_128",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "bypass_0_128",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_64_96000_buffer256",
+      "case_id": "fft_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_64_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_256_96000_buffer256",
+      "case_id": "fft_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_256_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "fft_1024_96000_buffer256",
+      "case_id": "fft_1024_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "fft_1024_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid_64_96000_buffer256",
+      "case_id": "hybrid_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_64_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid_256_96000_buffer256",
+      "case_id": "hybrid_256_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid_256_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "hybrid2_64_96000_buffer256",
+      "case_id": "hybrid2_64_96000",
+      "argv": [
+        "reverb/snapshots/rv06/convolution_callbacks",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "fft_256_96000_buffer32",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "fft_1024_96000_buffer32",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "hybrid_64_96000_buffer32",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "hybrid_256_96000_buffer32",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer32",
+      "candidate": "hybrid2_64_96000_buffer32",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "fft_256_96000_buffer128",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "fft_1024_96000_buffer128",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "hybrid_64_96000_buffer128",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "hybrid_256_96000_buffer128",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer128",
+      "candidate": "hybrid2_64_96000_buffer128",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "fft_256_96000_buffer256",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "fft_1024_96000_buffer256",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "hybrid_64_96000_buffer256",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "hybrid_256_96000_buffer256",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    },
+    {
+      "reference": "fft_64_96000_buffer256",
+      "candidate": "hybrid2_64_96000_buffer256",
+      "question": "\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3054\u3068\u306e\u8a08\u6642\u3092\u8db3\u3057\u305f\u5e73\u5747CPU\u8cbb\u7528\u3002\u5206\u5e03\u3068\u5468\u671f\u7684\u96c6\u4e2d\u306f\u5225\u306e\u8a18\u8ff0\u7d71\u8a08\u3067\u6bd4\u8f03\u3002"
+    }
+  ]
+}

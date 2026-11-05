@@ -1,0 +1,39 @@
+{
+  "source_sha256": {
+    "silence/limiter_mixed.rs": "d5f9abd3ff5eb8319a4bec578b9df64afdaf8363b0318b89a5434130d7299ade",
+    "silence/compressor_f64.rs": "704b7710333e4aa7a4d95c82d7045c22ce7327ece04a358b6190a57e52e49aac",
+    "silence/compressor_f32.rs": "e0950486b04f7876fb9971c94f78a5bb5ed5c7ca07017e9047830422fea74344",
+    "silence/limiter_f64.rs": "bc61cac4349751718348ad6d5fc0675ac9cfd848b783083c139eeca10ad95b50",
+    "silence/main.rs": "2704cb1c09f1b32582f9beac7f7a5b98b2bc683e2b7729d850f83da89fcc5297"
+  },
+  "binary_sha256": "233f24fb2e5f8f3e67b71dede8781ce0d2a21c0a249fdcf64ff7a159f1c110f7",
+  "result_sha256": "b36f24943941b99ca7c142b7f1d32b46b2c69eb29a54743641653fe6921a458e",
+  "cases": 32,
+  "nonzero_after_first_silent_second": 0,
+  "state_fields": {
+    "Compressor": [
+      "detector_L",
+      "detector_R",
+      "reduction_db_L",
+      "reduction_db_R",
+      "gain_L",
+      "gain_R",
+      "window_sum_L",
+      "window_sum_R"
+    ],
+    "Limiter": [
+      "envelope_L",
+      "envelope_R",
+      "gain_L",
+      "gain_R",
+      "average_sum_L_0",
+      "average_sum_L_1",
+      "average_sum_R_0",
+      "average_sum_R_1"
+    ]
+  },
+  "references": [
+    "https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2023-2/set-the-ftz-and-daz-flags.html",
+    "https://cdrdv2-public.intel.com/786447/floating-point-reference-sheet-for-intel-architecture.pdf"
+  ]
+}

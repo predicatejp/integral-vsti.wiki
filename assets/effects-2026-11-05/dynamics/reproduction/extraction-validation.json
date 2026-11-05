@@ -1,0 +1,1039 @@
+{
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "builds": [
+    {
+      "source": "snapshots/initial/main.rs",
+      "binary_sha256": "8b909f6de064939a8c48dc6844ff036f3afaa76fddbd8e96c17a8026984a48c2"
+    },
+    {
+      "source": "truepeak/main.rs",
+      "binary_sha256": "2d9fa0608a8ab955f6d6e1ab95e56a38f4273371a0b750ed79c0e765c88e5167"
+    },
+    {
+      "source": "compressor-followup/main.rs",
+      "binary_sha256": "746bb252d9df4a42fb1a44cca14eb926b603d497489927585c9fb91d5bf5feb2"
+    },
+    {
+      "source": "stereo-link/main.rs",
+      "binary_sha256": "69e489e19f7c24cbbf212f5aa044177fcd4d302572b7766e67c2a38ddc943bde"
+    },
+    {
+      "source": "inverse-limiter/main.rs",
+      "binary_sha256": "d99d91a3315096be020d40a60d854a2533215cad8b7809b1e93aecccd81afc60"
+    },
+    {
+      "source": "truepeak-matched/main.rs",
+      "binary_sha256": "096b5404f567c5e427bbfb2b51ba4174bfec2f14abac7ae3cfb085ed75a7c14d"
+    },
+    {
+      "source": "precision-buffer/main.rs",
+      "binary_sha256": "2682f841ce95ed953644c9aaa641177a76e17a389eefd580127660889c9f9495"
+    }
+  ],
+  "tests": [
+    {
+      "source": "snapshots/initial/main.rs",
+      "output": "\nrunning 4 tests\ntest dynamics::tests::limiter_obeys_sample_ceiling ... ok\ntest dynamics::tests::maxima_match_direct_window ... ok\ntest dynamics::tests::series_and_scalar_match ... ok\ntest dynamics::tests::static_curve_is_continuous_and_has_expected_ratio ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s\n\n"
+    },
+    {
+      "source": "truepeak/main.rs",
+      "output": "\nrunning 5 tests\ntest dynamics::tests::limiter_obeys_sample_ceiling ... ok\ntest dynamics::tests::maxima_match_direct_window ... ok\ntest dynamics::tests::series_and_scalar_match ... ok\ntest dynamics::tests::static_curve_is_continuous_and_has_expected_ratio ... ok\ntest true_peak::tests::under_threshold_impulse_has_six_frame_delay ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s\n\n"
+    },
+    {
+      "source": "compressor-followup/main.rs",
+      "output": "\nrunning 4 tests\ntest dynamics::tests::limiter_obeys_sample_ceiling ... ok\ntest dynamics::tests::maxima_match_direct_window ... ok\ntest dynamics::tests::series_and_scalar_match ... ok\ntest dynamics::tests::static_curve_is_continuous_and_has_expected_ratio ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s\n\n"
+    },
+    {
+      "source": "stereo-link/main.rs",
+      "output": "\nrunning 4 tests\ntest dynamics::tests::limiter_obeys_sample_ceiling ... ok\ntest dynamics::tests::maxima_match_direct_window ... ok\ntest dynamics::tests::series_and_scalar_match ... ok\ntest dynamics::tests::static_curve_is_continuous_and_has_expected_ratio ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s\n\n"
+    },
+    {
+      "source": "inverse-limiter/main.rs",
+      "output": "\nrunning 5 tests\ntest dynamics::tests::changing_ceiling_is_applied_at_the_current_output_time ... ok\ntest dynamics::tests::limiter_obeys_sample_ceiling ... ok\ntest dynamics::tests::maxima_match_direct_window ... ok\ntest dynamics::tests::series_and_scalar_match ... ok\ntest dynamics::tests::static_curve_is_continuous_and_has_expected_ratio ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s\n\n"
+    },
+    {
+      "source": "truepeak-matched/main.rs",
+      "output": "\nrunning 5 tests\ntest dynamics::tests::limiter_obeys_sample_ceiling ... ok\ntest dynamics::tests::maxima_match_direct_window ... ok\ntest dynamics::tests::series_and_scalar_match ... ok\ntest dynamics::tests::static_curve_is_continuous_and_has_expected_ratio ... ok\ntest true_peak::tests::under_threshold_impulse_has_six_frame_delay ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s\n\n"
+    }
+  ],
+  "audio": [
+    {
+      "folder": "snapshots/initial",
+      "case": "comp.peaklog.max.fixture",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "be18c75ef064935715be1d1267bab1fcc434711daa3978e84fa84bb40fefcc15",
+      "gain_sha256": "81124478c6417ec52dd149bb9fcc056561e721a4d5d88bed249c26ae74d21a5c"
+    },
+    {
+      "folder": "snapshots/initial",
+      "case": "limit.box.max.5.fixture",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "040607149e9ec68cc49a47423024ae2244ef01779c864e79e40bf71e9ffe8356",
+      "gain_sha256": "9e7452df90922424dcdbc44f0912a0ae46cb65bd693d447dfb8a805e382df8ae"
+    },
+    {
+      "folder": "truepeak",
+      "case": "tp.itu.max.5.fixture",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "6ec8743da74f1de6371808ae628bb3571f7dd7564e2af7b3367ac14eb50b52b0",
+      "gain_sha256": "88421f0081a500942f5bb1fea24adef6bcc758e648a17bd5cbff6e194db8e4c4"
+    },
+    {
+      "folder": "compressor-followup",
+      "case": "comp.decoupled.max.matched.fixture",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "f35774d3f821f864d7a93e1983c9773ab6c2ac1e75f905740eaeee4e51ea6e4f",
+      "gain_sha256": "7601ec2417501ed718a76f0ae2f0c2f9bf29c5fb741ef5ee51817756f3903a4c"
+    },
+    {
+      "folder": "stereo-link",
+      "case": "comp.rmsiir.after.fixture",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "5b68ef3d2b13d2abc6a9dab70298893e96e44d7a9716370ce2b0bec60488cc59",
+      "gain_sha256": "c98ac79fea4caaf7809177d8c2c778055f392dad0a6dd9dab83450cd4a714c00"
+    },
+    {
+      "folder": "inverse-limiter",
+      "case": "limit.invbox.max.5.fixture",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "b17fc2e54cdb1f3de5316682747dc2a34800ac239f528b53d53863b32f6242d1",
+      "gain_sha256": "a08199f6145209607b951b3fb84cb7dd38e8a0224b3e262f609fbe2e297a5ff7"
+    },
+    {
+      "folder": "truepeak-matched",
+      "case": "tp.itu.max.5.fixture",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "f5b7c99d473a8c501bafa286991a2ecd7e8acba1a948330ec58216f02c40d2d8",
+      "gain_sha256": "05bc8176b7bb481f569684ecef00d6c2dd3a2c06cb5f966e9cf4002827beec30"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "f64",
+      "case": "decoupled",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "48fd8580cc19171051f0d598a5e5ef5e0ffc4be63d6ecc9cbec18c35d0b7cf8b",
+      "gain_sha256": "b9e3e15976fa9a73ca0041a0b67bb4590a5b734cff2494571e32cfa7dff0d406"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "f64",
+      "case": "rmsafter",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "70d68b4342fb3962aa135415d38b62c1f86876c6331da0bb712df3244607c790",
+      "gain_sha256": "304a8e89830e58fb358643665a56ea304d213424d9c2c66f94ef8c954370619e"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "f64",
+      "case": "box",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "6117a5d19946aa620cfa8d029f4454a8ad8978adc2272f1eedec5f50faac03fa",
+      "gain_sha256": "765b5fb002c1da2d220d959495ec7c5257c68fb5eb754ac30d892d9ee3406347"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "f64",
+      "case": "invbox",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "8332cdf0afe2b22d37eec8fd21409663f6c20257b211a31dd70fd7da4d0e4923",
+      "gain_sha256": "975593a3d00c8e7bdabc4754bd0985f9efc058663f5242139f84062f0423361b"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "f32",
+      "case": "decoupled",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "c1bb4b1bc555b3cdbcc1dfe1b6a75ce0969394baeee6a37b1cecc27d0176c078",
+      "gain_sha256": "7c80ba3b0710c07adf186936046ecb95bc8794d2c3ef7a701ae4c097e9b39eca"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "f32",
+      "case": "rmsafter",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "a31ef2acb301f1454154b32394cf3f0246a9fac80bf9d3af4347f980084b1b7b",
+      "gain_sha256": "a7b735187b05e696b490c36a1be5b992afdeede95bd8da0e5b8e69c5ad38a9d5"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "f32",
+      "case": "box",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "2d42aa894fd179fefe99b917d3be93f90d885e7ffb039346cf3a7ddfad8bd41c",
+      "gain_sha256": "437c09f33b04c7e989764831ae6c3e3bbca10831cb5d7c51acdcd3e5d434503c"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "f32",
+      "case": "invbox",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "4acc17e1ff1bd66b3f34d72d24d1d3430dc472ed93f2a4738a14f4c68ae451a6",
+      "gain_sha256": "0f3fa5bc69eb21f74b8f4f536965e31d222348abdba16acb62eb3f3b35a41089"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "mixed",
+      "case": "decoupled",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "c1bb4b1bc555b3cdbcc1dfe1b6a75ce0969394baeee6a37b1cecc27d0176c078",
+      "gain_sha256": "7c80ba3b0710c07adf186936046ecb95bc8794d2c3ef7a701ae4c097e9b39eca"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "mixed",
+      "case": "rmsafter",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "a31ef2acb301f1454154b32394cf3f0246a9fac80bf9d3af4347f980084b1b7b",
+      "gain_sha256": "a7b735187b05e696b490c36a1be5b992afdeede95bd8da0e5b8e69c5ad38a9d5"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "mixed",
+      "case": "box",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "f9ad76787eb6ff4ca7a9aa440df32baa8da5f32bb43268cf89cfde8b50330546",
+      "gain_sha256": "310528bca12dbb532435d700f2cc908fd45b67e02e1a36d7cd373615620c4e36"
+    },
+    {
+      "folder": "precision-buffer",
+      "policy": "mixed",
+      "case": "invbox",
+      "frames": 4096,
+      "reference_bits_equal": true,
+      "audio_sha256": "d468ef14dcc1c49b390b0f36e36b6761eb288ac7946ea5c52ac0b85232a89907",
+      "gain_sha256": "130ea82ea075d9a52175081529182750398a716b91de239d886074c32604d8e7"
+    }
+  ],
+  "state_checks": {
+    "cases": [
+      {
+        "precision": "f64",
+        "method": "bypass",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "bypass",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "decoupled",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "decoupled",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "rmsafter",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "rmsafter",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "box",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "box",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "invbox",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "invbox",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "bypass",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "bypass",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "decoupled",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "decoupled",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "rmsafter",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "rmsafter",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "box",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "box",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "invbox",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "invbox",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "bypass",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "bypass",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "decoupled",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "decoupled",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "rmsafter",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "rmsafter",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "box",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "box",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "invbox",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f64",
+        "method": "invbox",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "bypass",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "bypass",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "decoupled",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "decoupled",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "rmsafter",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "rmsafter",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "box",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "box",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "invbox",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "invbox",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "bypass",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "bypass",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "decoupled",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "decoupled",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "rmsafter",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "rmsafter",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "box",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "box",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "invbox",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "invbox",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "bypass",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "bypass",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "decoupled",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "decoupled",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "rmsafter",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "rmsafter",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "box",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "box",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "invbox",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32",
+        "method": "invbox",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "bypass",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "bypass",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "decoupled",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "decoupled",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "rmsafter",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "rmsafter",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "box",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "box",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "invbox",
+        "rate": 44100,
+        "buffer": 32,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "invbox",
+        "rate": 44100,
+        "buffer": 256,
+        "frames": 264607,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "bypass",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "bypass",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "decoupled",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "decoupled",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "rmsafter",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "rmsafter",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "box",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "box",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "invbox",
+        "rate": 48000,
+        "buffer": 32,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "invbox",
+        "rate": 48000,
+        "buffer": 256,
+        "frames": 288007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "bypass",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "bypass",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "decoupled",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "decoupled",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "rmsafter",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "rmsafter",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "box",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "box",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "invbox",
+        "rate": 96000,
+        "buffer": 32,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      },
+      {
+        "precision": "f32-sum64",
+        "method": "invbox",
+        "rate": 96000,
+        "buffer": 256,
+        "frames": 576007,
+        "audio_bits_equal": true,
+        "final_state_equal": true
+      }
+    ]
+  }
+}

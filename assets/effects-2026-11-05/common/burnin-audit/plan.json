@@ -1,0 +1,493 @@
+{
+  "experiment": "COMMON01",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "seed": 2026110561,
+  "conditions": {
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "preparation_audio_seconds": 2,
+    "burn_in_ms_values": [
+      10,
+      100,
+      3000
+    ],
+    "question": "same case, fresh process and reset/preparation: sensitivity to wall-clock burn-in duration",
+    "note": "No cross-effect ranking; exact case-specific arithmetic, precision, buffer use and FTZ mode preserved from frozen binaries. All individual requested burn-in minima are checked again after collection."
+  },
+  "jobs": [
+    {
+      "id": "delay_10ms",
+      "case_id": "delay-fixed-linear",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "delay-fixed-linear",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "delay_100ms",
+      "case_id": "delay-fixed-linear",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "delay-fixed-linear",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "delay_3000ms",
+      "case_id": "delay-fixed-linear",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "delay-fixed-linear",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "chorus_10ms",
+      "case_id": "chorus2-lagrange3",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "chorus2-lagrange3",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "chorus_100ms",
+      "case_id": "chorus2-lagrange3",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "chorus2-lagrange3",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "chorus_3000ms",
+      "case_id": "chorus2-lagrange3",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "chorus2-lagrange3",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "flanger_10ms",
+      "case_id": "flanger-linear",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "flanger-linear",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "flanger_100ms",
+      "case_id": "flanger-linear",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "flanger-linear",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "flanger_3000ms",
+      "case_id": "flanger-linear",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "delay_modulation/snapshots/DM01/effects",
+        "bench",
+        "flanger-linear",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "eq_10ms",
+      "case_id": "f64-eq-svf-reuse",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "eq_phaser/snapshots/eqph05/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-eq-svf-reuse",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "eq_100ms",
+      "case_id": "f64-eq-svf-reuse",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "eq_phaser/snapshots/eqph05/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-eq-svf-reuse",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "eq_3000ms",
+      "case_id": "f64-eq-svf-reuse",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "eq_phaser/snapshots/eqph05/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-eq-svf-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "phaser_10ms",
+      "case_id": "f64-lattice-linear-reuse",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "eq_phaser/snapshots/eqph05/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-lattice-linear-reuse",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "phaser_100ms",
+      "case_id": "f64-lattice-linear-reuse",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "eq_phaser/snapshots/eqph05/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-lattice-linear-reuse",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "phaser_3000ms",
+      "case_id": "f64-lattice-linear-reuse",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "eq_phaser/snapshots/eqph05/local-sources/bench-reuse-f64",
+        "bench",
+        "f64-lattice-linear-reuse",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "compressor_10ms",
+      "case_id": "f64.reuse.decoupled.b256",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "compressor_100ms",
+      "case_id": "f64.reuse.decoupled.b256",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "compressor_3000ms",
+      "case_id": "f64.reuse.decoupled.b256",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "dynamics/precision-buffer/dynamics-bench",
+        "bench",
+        "f64.reuse.decoupled.b256",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "limiter_10ms",
+      "case_id": "tp.itu.max.5.pad",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.5.pad",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "limiter_100ms",
+      "case_id": "tp.itu.max.5.pad",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.5.pad",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "limiter_3000ms",
+      "case_id": "tp.itu.max.5.pad",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "dynamics/truepeak-matched/dynamics-bench",
+        "bench",
+        "tp.itu.max.5.pad",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "plate_10ms",
+      "case_id": "plate_mod_60",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "reverb/snapshots/rv04/plate",
+        "bench",
+        "plate_mod_60",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "plate_100ms",
+      "case_id": "plate_mod_60",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "reverb/snapshots/rv04/plate",
+        "bench",
+        "plate_mod_60",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "plate_3000ms",
+      "case_id": "plate_mod_60",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "reverb/snapshots/rv04/plate",
+        "bench",
+        "plate_mod_60",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "convolution_10ms",
+      "case_id": "hybrid2_64_96000",
+      "burn_in_ms_requested": 10,
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "convolution_100ms",
+      "case_id": "hybrid2_64_96000",
+      "burn_in_ms_requested": 100,
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "256",
+        "4",
+        "100"
+      ]
+    },
+    {
+      "id": "convolution_3000ms",
+      "case_id": "hybrid2_64_96000",
+      "burn_in_ms_requested": 3000,
+      "argv": [
+        "reverb/snapshots/rv07/convolution_packed",
+        "bench",
+        "hybrid2_64_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "delay_10ms",
+      "candidate": "delay_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "delay_10ms",
+      "candidate": "delay_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "chorus_10ms",
+      "candidate": "chorus_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "chorus_10ms",
+      "candidate": "chorus_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "flanger_10ms",
+      "candidate": "flanger_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "flanger_10ms",
+      "candidate": "flanger_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "eq_10ms",
+      "candidate": "eq_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "eq_10ms",
+      "candidate": "eq_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "phaser_10ms",
+      "candidate": "phaser_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "phaser_10ms",
+      "candidate": "phaser_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "compressor_10ms",
+      "candidate": "compressor_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "compressor_10ms",
+      "candidate": "compressor_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "limiter_10ms",
+      "candidate": "limiter_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "limiter_10ms",
+      "candidate": "limiter_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "plate_10ms",
+      "candidate": "plate_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "plate_10ms",
+      "candidate": "plate_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "convolution_10ms",
+      "candidate": "convolution_100ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    },
+    {
+      "reference": "convolution_10ms",
+      "candidate": "convolution_3000ms",
+      "question": "same implementation and input; burn-in duration sensitivity"
+    }
+  ]
+}

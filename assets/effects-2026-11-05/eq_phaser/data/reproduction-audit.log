@@ -937,7 +937,7 @@ test eq::tests::same_frozen_impulse_response ... ok
 test phaser::tests::frozen_first_order_responses_match ... ok
 test phaser::tests::normalized_update_preserves_instantaneous_energy ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.38s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.37s
 
 
 $ local-sources/test-second
@@ -962,7 +962,7 @@ test phaser::tests::frozen_first_order_responses_match ... ok
 test phaser::tests::normalized_update_preserves_instantaneous_energy ... ok
 test tests::symmetric_fir_matches_direct_convolution ... ok
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.53s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.52s
 
 
 $ local-sources/test-eq-control eq_control
@@ -1009,20 +1009,20 @@ $ local-sources/check-feedback-energy
 {"rate":96000,"stages":12,"arbitrary_states_tested":2000,"max_abs_residual_lattice_unit":0.000000000000004773959005888173,"max_abs_residual_lattice_zero":0.00000000000000347725320759551,"max_abs_residual_schur_unit":0.000000000000007438494264988549}
 
 $ ../eq_phaser/local-sources/bench bench eq-df1-tone3 48000 256 4 10
-{"case_id":"eq-df1-tone3","frames":192000,"channels":2,"elapsed_ns":2700762,"ns_per_frame":14.06646875,"burn_in_ns":11937055,"burn_in_cycles":4,"checksum":"e2e94810fd912e26","peak":0.43078271242453303,"rms":0.1805172515764341,"state_bytes":488,"latency_samples":0}
+{"case_id":"eq-df1-tone3","frames":192000,"channels":2,"elapsed_ns":2706334,"ns_per_frame":14.095489583333332,"burn_in_ns":11927770,"burn_in_cycles":4,"checksum":"e2e94810fd912e26","peak":0.43078271242453303,"rms":0.1805172515764341,"state_bytes":488,"latency_samples":0}
 
 $ ../eq_phaser/local-sources/bench-v2 bench phaser-direct-feedback6 48000 256 4 10
-{"case_id":"phaser-direct-feedback6","frames":192000,"channels":2,"elapsed_ns":44541077,"ns_per_frame":231.98477604166666,"burn_in_ns":66791074,"burn_in_cycles":1,"checksum":"aa38ae648f21092f","peak":0.4183440040746401,"rms":0.1122087756605008,"state_bytes":928,"latency_samples":0}
+{"case_id":"phaser-direct-feedback6","frames":192000,"channels":2,"elapsed_ns":44594847,"ns_per_frame":232.264828125,"burn_in_ns":66778306,"burn_in_cycles":1,"checksum":"aa38ae648f21092f","peak":0.4183440040746401,"rms":0.1122087756605008,"state_bytes":928,"latency_samples":0}
 
 $ ../eq_phaser/local-sources/bench-fir bench direct-257 48000 256 4 10
-{"case_id":"direct-257","frames":192000,"channels":2,"elapsed_ns":36867874,"ns_per_frame":192.02017708333332,"burn_in_ns":55217152,"burn_in_cycles":1,"checksum":"ea036554488d5736","peak":0.4286768010865188,"rms":0.17666724825753358,"state_bytes":9344,"latency_samples":128}
+{"case_id":"direct-257","frames":192000,"channels":2,"elapsed_ns":36861154,"ns_per_frame":191.98517708333333,"burn_in_ns":55301552,"burn_in_cycles":1,"checksum":"ea036554488d5736","peak":0.4286768010865188,"rms":0.17666724825753358,"state_bytes":9344,"latency_samples":128}
 
 $ ../eq_phaser/local-sources/bench-eq-control bench eq-df1-auto1 48000 256 4 10
-{"case_id":"eq-df1-auto1","frames":192000,"channels":2,"elapsed_ns":11392324,"ns_per_frame":59.33502083333333,"burn_in_ns":17114577,"burn_in_cycles":1,"checksum":"7706ab06ce8dd80d","peak":0.4590408524773325,"rms":0.1763552085056838,"state_bytes":488,"latency_samples":0}
+{"case_id":"eq-df1-auto1","frames":192000,"channels":2,"elapsed_ns":11007051,"ns_per_frame":57.328390625,"burn_in_ns":16495776,"burn_in_cycles":1,"checksum":"7706ab06ce8dd80d","peak":0.4590408524773325,"rms":0.1763552085056838,"state_bytes":488,"latency_samples":0}
 
 $ ../eq_phaser/local-sources/bench-reuse-f64 bench f64-eq-tdf2-reuse 48000 32 4 10
-{"case_id":"f64-eq-tdf2-reuse","frames":192000,"channels":2,"elapsed_ns":1062448,"ns_per_frame":5.5335833333333335,"burn_in_ns":10918452,"burn_in_cycles":7,"checksum":"4025f19d0627ac16","peak":0.24839970006738735,"rms":0.16402324735135068,"state_bytes":384,"latency_samples":0,"sample_bits":64,"mxcsr":40896,"diagnostic_scope":"last_output_block","diagnostic_frames":32}
+{"case_id":"f64-eq-tdf2-reuse","frames":192000,"channels":2,"elapsed_ns":1063787,"ns_per_frame":5.5405572916666666,"burn_in_ns":10997967,"burn_in_cycles":7,"checksum":"4025f19d0627ac16","peak":0.24839970006738735,"rms":0.16402324735135068,"state_bytes":384,"latency_samples":0,"sample_bits":64,"mxcsr":40896,"diagnostic_scope":"last_output_block","diagnostic_frames":32}
 
 $ ../eq_phaser/local-sources/bench-reuse-f64 bench f64-eq-tdf2-reuse 48000 256 4 10
-{"case_id":"f64-eq-tdf2-reuse","frames":192000,"channels":2,"elapsed_ns":1023401,"ns_per_frame":5.330213541666667,"burn_in_ns":10752410,"burn_in_cycles":7,"checksum":"47fb5f06c5012219","peak":0.4183995562296037,"rms":0.17641007684158755,"state_bytes":384,"latency_samples":0,"sample_bits":64,"mxcsr":40896,"diagnostic_scope":"last_output_block","diagnostic_frames":256}
+{"case_id":"f64-eq-tdf2-reuse","frames":192000,"channels":2,"elapsed_ns":1006323,"ns_per_frame":5.241265625,"burn_in_ns":10524874,"burn_in_cycles":7,"checksum":"47fb5f06c5012219","peak":0.4183995562296037,"rms":0.17641007684158755,"state_bytes":384,"latency_samples":0,"sample_bits":64,"mxcsr":40896,"diagnostic_scope":"last_output_block","diagnostic_frames":256}
 

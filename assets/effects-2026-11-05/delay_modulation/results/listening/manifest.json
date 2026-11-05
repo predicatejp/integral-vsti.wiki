@@ -1,0 +1,287 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "seconds": 10,
+  "format": "PCM signed 24-bit little endian; round to nearest, no dither",
+  "common_gain": 0.8,
+  "source": "Mono synthetic phrase: 5 decaying harmonic plucks; 3-note sustained chord; four bipolar 2-sample clicks; final 2s zero input",
+  "sections": [
+    {
+      "start": 0,
+      "end": 3,
+      "name": "plucks"
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "name": "sustained chord"
+    },
+    {
+      "start": 6,
+      "end": 8,
+      "name": "clicks"
+    },
+    {
+      "start": 8,
+      "end": 10,
+      "name": "zero input / tail"
+    }
+  ],
+  "alignment": "Original time retained; only through-zero includes 240-sample Dry latency. No per-file loudness or peak normalization.",
+  "purpose": "Compare pitch trajectory, stereo/tap averaging and comb/feedback character; not a perceptual ranking.",
+  "binary_sha256": {
+    "modulation-probe": "b86bd2bbf281024ea916100c1d3b44ef0b7f68d86de79b2fdd2ad124b90594da",
+    "transition-probe": "76463a6faa06773a3835124bd271b44df54e2e449d32fbd74884d8f7c8e92967"
+  },
+  "files": [
+    {
+      "name": "00-dry",
+      "parameters": {
+        "kind": "source"
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.35,
+      "published_peak": 0.2799999713897705,
+      "published_rms": 0.040088291182355566,
+      "pcm24_max_abs_quantization": 5.9604422897319154e-08,
+      "sha256": "56f93ff77f90aef03c6f75996b0e2ec90fa78fc9ba938e426770bac47fee8185",
+      "bytes": 2880044
+    },
+    {
+      "name": "01-delay-ramp50",
+      "parameters": {
+        "kind": "delay",
+        "method": "lagrange3",
+        "time_ms": [
+          375,
+          525
+        ],
+        "change_seconds": 4.5,
+        "transition": "ramp",
+        "transition_ms": 50,
+        "feedback": 0.35,
+        "mix": 0.5,
+        "dry_delay_samples": 0
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.19623024638742081,
+      "published_peak": 0.15698421001434326,
+      "published_rms": 0.029184796223917477,
+      "pcm24_max_abs_quantization": 5.960438530044042e-08,
+      "sha256": "8f8a79219d9f18f05b8382a5fd1e900d8872d65560381479f725c6e413b93d55",
+      "bytes": 2880044
+    },
+    {
+      "name": "02-delay-fade50",
+      "parameters": {
+        "kind": "delay",
+        "method": "lagrange3",
+        "time_ms": [
+          375,
+          525
+        ],
+        "change_seconds": 4.5,
+        "transition": "fade",
+        "transition_ms": 50,
+        "feedback": 0.35,
+        "mix": 0.5,
+        "dry_delay_samples": 0
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.19623024638742081,
+      "published_peak": 0.15698421001434326,
+      "published_rms": 0.029083462086211754,
+      "pcm24_max_abs_quantization": 5.960438530044042e-08,
+      "sha256": "59e2301f531506e2da143e00a7beb153aafbbad3a0802bb327715cd04f874fdf",
+      "bytes": 2880044
+    },
+    {
+      "name": "03-chorus2",
+      "parameters": {
+        "kind": "chorus",
+        "method": "lagrange3",
+        "center_ms": 20.0,
+        "depth_ms": 2.0,
+        "rate_hz": 0.7,
+        "rate_ratios": [
+          1,
+          0.83
+        ],
+        "initial_phase": [
+          0.0,
+          0.5
+        ],
+        "lfo": "sine",
+        "feedback": 0,
+        "mix": 0.5,
+        "wet_sign": 1,
+        "taps": 2,
+        "tap_gain": 1.0,
+        "dry_delay_samples": 0
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.175,
+      "published_peak": 0.13999998569488525,
+      "published_rms": 0.026706741437108997,
+      "pcm24_max_abs_quantization": 5.960441347430123e-08,
+      "sha256": "cf5d6c85b7cde6333c88513bcd4b24b5c8df475553227e69ed6600828fdfffb7",
+      "bytes": 2880044
+    },
+    {
+      "name": "04-chorus4",
+      "parameters": {
+        "kind": "chorus",
+        "method": "lagrange3",
+        "center_ms": 20.0,
+        "depth_ms": 2.0,
+        "rate_hz": 0.7,
+        "rate_ratios": [
+          1,
+          0.83,
+          1.19,
+          0.67
+        ],
+        "initial_phase": [
+          0.0,
+          0.25,
+          0.5,
+          0.75
+        ],
+        "lfo": "sine",
+        "feedback": 0,
+        "mix": 0.5,
+        "wet_sign": 1,
+        "taps": 4,
+        "tap_gain": 0.5,
+        "dry_delay_samples": 0
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.175,
+      "published_peak": 0.13999998569488525,
+      "published_rms": 0.024867939962108718,
+      "pcm24_max_abs_quantization": 5.960457231946048e-08,
+      "sha256": "5bb718c77580321f4cb85ba7b575c68443f1f7e774a20d0d10d53325a5500532",
+      "bytes": 2880044
+    },
+    {
+      "name": "05-flanger-positive-feedback",
+      "parameters": {
+        "kind": "flanger",
+        "method": "lagrange3",
+        "center_ms": 2.5,
+        "depth_ms": 2.0,
+        "rate_hz": 0.25,
+        "rate_ratios": [
+          1
+        ],
+        "initial_phase": [
+          0.0
+        ],
+        "lfo": "sine",
+        "feedback": 0.7,
+        "mix": 0.5,
+        "wet_sign": 1,
+        "taps": 1,
+        "tap_gain": 1,
+        "dry_delay_samples": 0
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.21851151018514364,
+      "published_peak": 0.17480921745300293,
+      "published_rms": 0.0234309441247262,
+      "pcm24_max_abs_quantization": 5.9604470872831605e-08,
+      "sha256": "f45e006894f21204c523b0729b53399bcb46b8d93a587547ea9597bae2183226",
+      "bytes": 2880044
+    },
+    {
+      "name": "06-flanger-negative-feedback",
+      "parameters": {
+        "kind": "flanger",
+        "method": "lagrange3",
+        "center_ms": 2.5,
+        "depth_ms": 2.0,
+        "rate_hz": 0.25,
+        "rate_ratios": [
+          1
+        ],
+        "initial_phase": [
+          0.0
+        ],
+        "lfo": "sine",
+        "feedback": -0.7,
+        "mix": 0.5,
+        "wet_sign": 1,
+        "taps": 1,
+        "tap_gain": 1,
+        "dry_delay_samples": 0
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.23176716035793266,
+      "published_peak": 0.18541371822357178,
+      "published_rms": 0.03525213387044805,
+      "pcm24_max_abs_quantization": 5.960408377969628e-08,
+      "sha256": "c9c9a47b132840b253064b63df927ee7c407e7ba64f0248ee8dec86a349e7db6",
+      "bytes": 2880044
+    },
+    {
+      "name": "07-flanger-negative-wet",
+      "parameters": {
+        "kind": "flanger",
+        "method": "lagrange3",
+        "center_ms": 2.5,
+        "depth_ms": 2.0,
+        "rate_hz": 0.25,
+        "rate_ratios": [
+          1
+        ],
+        "initial_phase": [
+          0.0
+        ],
+        "lfo": "sine",
+        "feedback": 0.7,
+        "mix": 0.5,
+        "wet_sign": -1,
+        "taps": 1,
+        "tap_gain": 1,
+        "dry_delay_samples": 0
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.25813019894435646,
+      "published_peak": 0.20650410652160645,
+      "published_rms": 0.03300332533946598,
+      "pcm24_max_abs_quantization": 5.96044774673829e-08,
+      "sha256": "6aee6fa89116dac94c23cf1a53f34f6cf23280b54ff5c0ccac3213aa799205a0",
+      "bytes": 2880044
+    },
+    {
+      "name": "08-flanger-through-zero",
+      "parameters": {
+        "kind": "flanger",
+        "method": "lagrange3",
+        "center_ms": 5.0,
+        "depth_ms": 4.645833333333333,
+        "rate_hz": 0.25,
+        "rate_ratios": [
+          1
+        ],
+        "initial_phase": [
+          0.0
+        ],
+        "lfo": "sine",
+        "feedback": 0,
+        "mix": 0.5,
+        "wet_sign": -1,
+        "taps": 1,
+        "tap_gain": 1,
+        "dry_delay_samples": 240
+      },
+      "common_gain": 0.8,
+      "source_peak": 0.20974130861979678,
+      "published_peak": 0.16779303550720215,
+      "published_rms": 0.030946319309216926,
+      "pcm24_max_abs_quantization": 5.960442336395977e-08,
+      "sha256": "93f5a86d3532d481539163556e1044d2e3ab14e77ef7335c521ea7e78e4fc9ad",
+      "bytes": 2880044
+    }
+  ]
+}

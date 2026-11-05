@@ -16,7 +16,7 @@
 
 ## 音響条件と結果
 
-48kHz、12秒、左右同時の単位インパルス。EDCはstereo平均powerの逆積分を各方式で正規化。T20は−5〜−25dB回帰を60dBへ外挿。帯域別T20は左chへoctave bandpassを適用して測定した。帯域別T20は左chへoctave bandpassを適用して測定した。NEDは左chの20ms窓/5ms hop、IACCは80〜1000ms内の±1ms最大絶対相関。最初にNED≥0.9となる時刻は、そこから常に閾値以上となる時刻ではない。
+48kHz、12秒、左右同時の単位インパルス。EDCはstereo平均powerの逆積分を各方式で正規化。T20は−5〜−25dB回帰を60dBへ外挿。帯域別T20は左chへoctave bandpassを適用して測定した。NEDは左chの20ms窓/5ms hop、IACCは80〜1000ms内の±1ms最大絶対相関。最初にNED≥0.9となる時刻は、そこから常に閾値以上となる時刻ではない。
 
 [[assets/effects-2026-11-05/reverb/rv04/plate-acoustics.png|alt=Plate decay modulation density and stereo correlation]]
 

@@ -28,7 +28,7 @@ for frequency in [40,80,1000,19000]:
 fig,axs=plt.subplots(1,2,figsize=(12,4))
 for method in METHODS:
  r=[v for v in results['cases']if v['kind']=='tone'and v['method']==method and v['frequency']<19000];values=db([v['thd_ratio']for v in r]);line=axs[0].semilogx([v['frequency']for v in r],np.maximum(values,-130),'o-',label=method)[0];mask=values<-130
- if mask.any():axs[0].scatter(np.array([v['frequency']for v in r])[mask],np.full(mask.sum(),-130),marker='v',c=line.get_color())
+ if mask.any():axs[0].scatter(np.array([v['frequency']for v in r])[mask],np.full(mask.sum(),-130),marker='v',color=line.get_color())
  axs[1].semilogx([v['frequency']for v in r],[v['gain_ripple_db']for v in r],'o-',label=method)
 axs[0].set(xlabel='Frequency (Hz)',ylabel='THD (dB rel. carrier)',title='Threshold calibrated for 6 dB reduction at 1 kHz',ylim=(-135,-30));axs[1].set(xlabel='Frequency (Hz)',ylabel='Gain ripple (dB p-p)',title='Reduction at other frequencies can differ');axs[0].legend(fontsize=8)
 for ax in axs:ax.grid(alpha=.2)

@@ -14,6 +14,7 @@ for kind,methods in [('compressor',comp),('limiter',lim)]:
  ax.set_xticks(x,methods if kind=='compressor'else[f'{m}\n{d} ms'for m,d in methods]);ax.set_ylabel('ns / stereo frame');ax.set_title('10 blocks: mean and 95% CI, 48 kHz, buffer 256');ax.grid(axis='y',alpha=.2);ax.legend();fig.tight_layout();fig.savefig(out/f'{kind}-cpu.png',dpi=160);plt.close(fig)
 for group,methods in [('compressor',comp),('limiter',lim)]:
  text=f'# {group.capitalize()}: CPU・メモリ・遅延の比較\n\n48 kHz・stereo・256 framesで、準備2秒、測定4秒分の音声を処理した。各試行は実時間10ms以上かつ全区間1周以上のburn-in後に状態をリセットし、再び準備して測定する。39条件をブロックごとに無作為化し、10ブロック、ブロック間5秒、CPU0固定で実施した。seedは2026110501。入力・全出力配列を先に確保し、処理区間にI/Oや確保を入れない。\n\n'
+ if group=='limiter':text+='性能試験のLimiter設定はceiling−1dB、Input Gain+6dB、release100ms、左右max共通gain。音響試験ではInput Gain0dBを使う。\n\n'
  text+='これは**同じ数値設定による異なる音響方式**の比較である。減衰量、過渡応答、歪みが違うため、速度だけで方式を置き換える判断はしない。\n\n'
  text+=f'![CPU比較](../../results/performance-figures/{group}-cpu.png)\n\n| 方式 | Bass | Pad | Drums |\n|---|---:|---:|---:|\n'
  for method in methods:
@@ -26,5 +27,7 @@ for group,methods in [('compressor',comp),('limiter',lim)]:
  if group=='compressor':text+='## 選択時の読み方\n\nこの3信号ではC5が軽い一方、80 Hzの歪みとゲイン変動はC1より大きかった。RMS2方式は低音のゲイン変動を抑える代わりに検出遅れを追加し、矩形窓は履歴メモリを増やす。一定設定のCPU差と、意図した時間応答を分けて選ぶ。\n\n'
  else:text+='## 選択時の読み方\n\n即時版は軽く遅延0、先読み版は数倍の計算量で制御を先行させる。1msから5msへの変更は状態容量を増やす一方、最大値queueと移動平均が逐次更新されるため、1フレーム当たりの時間が窓長に比例して増える構成ではない。Box・Triangle・補償IIRのCPU差は、異なるゲイン曲線の費用として読む。\n\n'
  text+='## 保存と再現\n\n[全試行・実行順・環境・対応t検定](../../results/DX01-performance.json)、[固定plan](../../performance-methods-plan.json)、[共通測定規約](../../../common/PROTOCOL.md)、[共通runner](../../../common/run_blocks.py)、[Rust CLI](../../snapshots/initial/main.rs)、[処理器](../../snapshots/initial/dynamics.rs)、[図・表生成](../../summarize_performance.py)。バイナリSHA-256は `a3811f93e6cedbfb14e98ce28e68672f709fb637146af6903c4a6e53e73d12f0`。\n'
+ if group=='compressor':text+='\n## 追加比較\n\n[定常減衰を揃えた比較とC6](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Calibrated-2026-11-05)、[RMS前後のstereo link](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Stereo-Link-2026-11-05)、[窓零点へ同期しない21周波数](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-RMS-Frequency-Grid-2026-11-05)、[数値型と出力領域](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)を独立条件で比較した。\n'
+ else:text+='\n## 追加比較\n\n[入力Gainを統一したtrue-peak検出](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)、[逆振幅領域](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-Inverse-Domain-2026-11-05)、[数値型と10分精度](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)で追加の選択条件を比較した。\n'
  (ROOT/'manuscripts'/group/'Comparison.md').write_text(text)
 print(json.dumps({'comparisons':len(j['analysis']['comparisons']),'holm_significant':sum(v['p_holm']<.05 for v in j['analysis']['comparisons'])}))

@@ -1,0 +1,284 @@
+{
+  "archive_sha256": "3fec329a2ab99f16f80843def89c10179ce7c03ce48f5721e17bae73a76e7a39",
+  "verified_members": 175,
+  "builds": 12,
+  "scope": "Independent extraction, exact member hashes, all fixed kernels and acoustic probes compiled; 8 unit tests and 144 full-output/state partition checks.",
+  "runs": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "snapshots/DM01/main.rs",
+        "-o",
+        "snapshots/DM01/effects"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "--test",
+        "snapshots/DM01/main.rs",
+        "-o",
+        "snapshots/DM01/tests"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "snapshots/DM01/tests"
+      ],
+      "stdout": "\nrunning 4 tests\ntest delay::tests::exact_linear_impulse_weights ... ok\ntest delay::tests::integer_delays_and_dc_gain ... ok\ntest delay::tests::pure_delay_feedback_peaks ... ok\ntest integration_tests::block_partition_and_supported_rates ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.65s\n\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "snapshots/DM06/main.rs",
+        "-o",
+        "snapshots/DM06/effects"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "--test",
+        "snapshots/DM06/main.rs",
+        "-o",
+        "snapshots/DM06/tests"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "snapshots/DM06/tests"
+      ],
+      "stdout": "\nrunning 4 tests\ntest delay::tests::exact_linear_impulse_weights ... ok\ntest delay::tests::integer_delays_and_dc_gain ... ok\ntest delay::tests::pure_delay_feedback_peaks ... ok\ntest integration_tests::block_partition_and_supported_rates ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s\n\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "snapshots/DM11/main.rs",
+        "-o",
+        "snapshots/DM11/f64"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "snapshots/DM11/f64",
+        "validate"
+      ],
+      "stdout": "{\"partition_cases\":72,\"audio_bits\":64,\"output_and_state_equal\":true,\"mxcsr\":40928}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "--cfg",
+        "signal_f32",
+        "snapshots/DM11/main.rs",
+        "-o",
+        "snapshots/DM11/mixed32"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "snapshots/DM11/mixed32",
+        "validate"
+      ],
+      "stdout": "{\"partition_cases\":72,\"audio_bits\":32,\"output_and_state_equal\":true,\"mxcsr\":40929}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "snapshots/DM12/main.rs",
+        "-o",
+        "snapshots/DM12/f64"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "--cfg",
+        "signal_f32",
+        "snapshots/DM12/main.rs",
+        "-o",
+        "snapshots/DM12/mixed32"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-A",
+        "dead_code",
+        "analysis/transition_probe.rs",
+        "-o",
+        "analysis/transition-probe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-A",
+        "dead_code",
+        "analysis/allpass_probe.rs",
+        "-o",
+        "analysis/allpass-probe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-A",
+        "dead_code",
+        "analysis/modulation_probe.rs",
+        "-o",
+        "analysis/modulation-probe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-A",
+        "dead_code",
+        "analysis/crossfade_probe.rs",
+        "-o",
+        "analysis/crossfade-probe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "snapshots/DM12/f64",
+        "compare",
+        "tail-linear",
+        "48000",
+        "1"
+      ],
+      "stdout": "{\"max_abs_difference\":0,\"maximum_frame\":0,\"first_difference_frame\":null,\"rate\":48000,\"seconds\":1}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "snapshots/DM12/mixed32",
+        "compare",
+        "tail-linear",
+        "48000",
+        "1"
+      ],
+      "stdout": "{\"max_abs_difference\":0,\"maximum_frame\":0,\"first_difference_frame\":null,\"rate\":48000,\"seconds\":1}\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}

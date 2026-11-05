@@ -1,6 +1,6 @@
 # Compressor / Limiter: 数値型と出力バッファ
 
-[調査索引](Effects-2026-11-05) / [Dynamics](Effects-Dynamics-2026-11-05)
+[調査索引](https://github.com/predicatejp/sample-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-2026-11-05)
 
 同じ処理式をf32へ置き換える場合、短時間の波形差だけでは安全性を判断できない。10分の連続試験で、移動和の丸め誤差が蓄積し、逆振幅Limiterのサンプル上限が約52%超過した。移動和だけをf64に保つ対照では、この試験の超過を出力f32の丸め程度まで抑えられた。
 

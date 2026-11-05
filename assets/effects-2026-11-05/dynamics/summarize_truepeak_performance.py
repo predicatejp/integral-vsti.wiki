@@ -16,7 +16,7 @@ for i,side in enumerate([2,3]):
 ax.set_xticks(x,[f'{r[1]} / {r[0]} ms'for r in rows]);ax.set(ylabel='ns / stereo frame',title='DX02: 10 blocks, mean and 95% CI, 48 kHz / 256 frames');ax.legend();ax.grid(axis='y',alpha=.2);fig.tight_layout();fig.savefig(ROOT/'results'/'truepeak-audio'/'cpu.png',dpi=160);plt.close(fig)
 text='''## CPU費用（DX02の設定差を含む記録）
 
-DX02のfactory条件を監査すると、sample側のInput Gainは+6dB、4倍sidechain側は0dBだった。以下はその条件での元記録として保持する。音響renderは両側に同じパラメーターを明示適用している。CPU追加費用は入力Gainを統一したDX07で再評価する。
+DX02のfactory条件を監査すると、sample側のInput Gainは+6dB、4倍sidechain側は0dBだった。以下はその条件での元記録として保持する。音響renderは両側に同じパラメーターを明示適用している。CPU追加費用は[入力Gainを統一したDX07](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)で再評価する。
 
 同じDX02 binaryにsample検出のBox referenceと4倍sidechainを実装し、3信号×2先読み長を比較した。10ブロック、各ブロック内15条件の順序を無作為化、5秒cooldown、48kHz/256frames/4秒分、CPU0固定。seedは2026110502。6比較を1族としてHolm補正した。全出力を書き込む共通bypassは約0.45〜0.46ns/frameで、表から差し引いていない。
 

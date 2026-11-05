@@ -50,3 +50,7 @@
 ## 追加比較
 
 [1kHzで定常減衰を揃えた6方式とC6](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Calibrated-2026-11-05)、[RMS前後のstereo link](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Stereo-Link-2026-11-05)、[窓の零点に同期しない21周波数](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-RMS-Frequency-Grid-2026-11-05)、[数値型と出力バッファ](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)をそれぞれ独立した条件で比較した。f32の短時間誤差とCPU費用を、長時間の状態蓄積とは分けて判断する。
+
+[独立展開での再現確認と資料一覧](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Reproduction-2026-11-05)。
+
+[平均減衰量を揃えた聴取8例](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Listening-2026-11-05)、[無入力120秒と丸めの確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Silence-2026-11-05)。

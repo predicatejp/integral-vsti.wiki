@@ -24,3 +24,9 @@
 [DM14：Crossfade重みと共通帰還](Effects-Delay-Crossfade-Feedback-2026-11-05)。
 
 [DM12：残響末尾とFTZ/DAZ](Effects-Delay-Denormal-2026-11-05)。
+
+[再現資料と比較条件の監査](Effects-Delay-Reproduction-2026-11-05)。
+
+[DM16：同じ入力での聴取用比較音源](Effects-Delay-Listening-2026-11-05)。
+
+[DM17：時変feedbackの減衰と増幅](Effects-Delay-Time-Varying-Feedback-2026-11-05)。
