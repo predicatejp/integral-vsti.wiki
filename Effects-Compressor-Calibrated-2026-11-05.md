@@ -85,7 +85,9 @@ kneeは時間平滑化へ入る前の静的な遷移を変える。図は共通�
 
 AMの全波形: [1Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/compressor-followup/matched-am-1.npz), [2Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/compressor-followup/matched-am-2.npz), [4Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/compressor-followup/matched-am-4.npz), [8Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/compressor-followup/matched-am-8.npz), [16Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/compressor-followup/matched-am-16.npz), [32Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/compressor-followup/matched-am-32.npz).
 
-## CPU費用
+## CPU費用（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 基準音の減衰を揃えた6方式と、C1/C6の同じcontrolsでの比較を含む27条件を10ブロックで無作為順に実行した。seed2026110503、5秒cooldown。24比較を1族としてHolm補正した。C6のC1に対する追加費用は、校正済み条件で0.552〜0.700ns/frame、同一controlsで0.777〜0.906ns/frameで、6比較とも有意だった。図は校正済み6方式、表は事前登録した全24比較を示す。共有bypassは差し引かない。[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-compressor-followup-plan.json)。
 

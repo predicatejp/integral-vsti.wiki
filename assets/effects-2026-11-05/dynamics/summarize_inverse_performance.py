@@ -15,7 +15,9 @@ fig.suptitle('DX05: 10 blocks, mean and 95% CI; all observed trials retained');f
 fig,ax=plt.subplots(figsize=(9,4));key='limit.invtriangle.max.1.bass';values=[]
 for b in j['blocks']:values.append(next(r['measurement']['ns_per_frame']for r in b['runs']if r['job_id']==key))
 ax.plot(range(1,11),values,'o-');ax.set(xlabel='Block',ylabel='ns / stereo frame',title='Inverse Triangle, 1 ms, Bass: every preregistered trial');ax.grid(alpha=.2);fig.tight_layout();fig.savefig(ROOT/'results/inverse-limiter/outlier-all-trials.png',dpi=160);plt.close(fig)
-text='''## CPU費用
+text='''## CPU費用（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 3信号×4方式×2先読み長とbypass3の27条件を10ブロックで測った。48kHz/256frames、準備2秒、測定4秒分、10ms以上のburn-in、ブロック間5秒、seed2026110505。Input Gainは両方式とも+6dB、ceiling−1dB、release100ms。18比較をHolm補正した。
 

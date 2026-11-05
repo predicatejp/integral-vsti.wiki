@@ -27,13 +27,16 @@ def meter(x):
         d=Path(d);x.astype('<f8').tofile(d/'input');subprocess.check_call([str(BIN),'meter',str(d/'input'),str(d/'output')]);return np.fromfile(d/'output',dtype='<f8').reshape(-1,2)
 def fig(name):plt.tight_layout();plt.savefig(OUT/f'{name}.png',dpi=160);plt.close()
 metrics={'binary_sha256':hashlib.sha256(BIN.read_bytes()).hexdigest(),'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in (ROOT/'truepeak').glob('*.rs')},'meter_tests':[],'limiter_tests':[],'reference':{'fir':'128*factor+1 taps, cutoff1/factor, Kaiser beta12','boundary':'periodic extension for steady tones, zero extension for signals with silence guard'}}
-# Published EBU test definitions; independent original synthesis, not copied audio.
+# Steady sinusoids use the frequency/amplitude/phase from EBU Table 1 rows 15--19.
+# Signals are 0.25 s without fades; discard the first 64 detector frames.
+# Rounded table values (-6/+3 dBTP) define the numeric tolerance comparison.
+# This is a steady-wave diagnostic, not the complete EBU compliance waveform.
 ebu=[(15,4,.5,0,-6),(16,4,.5,45,-6),(17,6,.5,60,-6),(18,8,.5,67.5,-6),(19,4,1.41,45,3)]
 for rate in [44100,48000,96000]:
     for ident,divisor,amplitude,phase,expected in ebu:
         n=np.arange(int(rate*.25));tone=amplitude*np.sin(2*np.pi*n/divisor+phase*np.pi/180);x=np.column_stack((tone,tone));detected=meter(x);np.savez_compressed(OUT/f'meter-{ident}-{rate}.npz',input=x,detector=detected);estimated=float(detected[64:].max());ref=reconstructed_peak(x[128:-128],64,periodic=True)if len(x[128:-128])%divisor==0 else reconstructed_peak(x[:int(len(x)/divisor)*divisor],64,periodic=True)
         metrics['meter_tests'].append({'id':ident,'rate':rate,'frequency':rate/divisor,'phase_deg':phase,'amplitude':amplitude,'expected_dbTP':expected,'sample_peak':float(abs(x).max()),'detector_peak':estimated,'detector_dbTP':float(db(estimated)),'reference64_peak':ref,'reference64_amplitude_error':ref-amplitude,'passes_ebu_tolerance':bool(expected-.4<=db(estimated)<=expected+.2)})
-plt.figure(figsize=(9,4));r=[v for v in metrics['meter_tests']if v['rate']==48000];pos=np.arange(len(r));plt.bar(pos-.2,[db(v['sample_peak'])-v['expected_dbTP']for v in r],.4,label='Sample peak');plt.bar(pos+.2,[v['detector_dbTP']-v['expected_dbTP']for v in r],.4,label='4x ITU-coefficient detector');plt.axhline(.2,color='r',ls=':');plt.axhline(-.4,color='r',ls=':');plt.xticks(pos,[f'EBU {v["id"]}'for v in r]);plt.ylabel('Difference from specified true peak (dB)');plt.title('Detector validation at 48 kHz (EBU tolerance +0.2 / -0.4 dB)');plt.legend();plt.grid(axis='y',alpha=.2);fig('meter-validation')
+plt.figure(figsize=(9,4));r=[v for v in metrics['meter_tests']if v['rate']==48000];pos=np.arange(len(r));plt.bar(pos-.2,[db(v['sample_peak'])-v['expected_dbTP']for v in r],.4,label='Sample peak');plt.bar(pos+.2,[v['detector_dbTP']-v['expected_dbTP']for v in r],.4,label='4x ITU-coefficient detector');plt.axhline(.2,color='r',ls=':');plt.axhline(-.4,color='r',ls=':');plt.xticks(pos,[f'Tone {v["id"]}'for v in r]);plt.ylabel('Difference from rounded -6/+3 dBTP reference (dB)');plt.title('Steady sine comparison at 48 kHz: published tolerance +0.2 / -0.4 dB\n0.25 s untapered; first 64 detector frames omitted');plt.legend();plt.grid(axis='y',alpha=.2);fig('meter-validation')
 # Detectors compared using exactly the same Box limiter and release.
 rate=48000;n=np.arange(rate);t=n/rate;signals={
 'quarter-rate':np.column_stack((1.41*np.sin(2*np.pi*n/4+np.pi/4),1.41*np.sin(2*np.pi*n/4+np.pi/4))),

@@ -13,7 +13,7 @@ def publish(study,folder,page,methods,ids,caption):
  for ax,signal in zip(axs,SIGNALS):
   keys=[ids(m,signal)for m in methods];x=np.arange(len(keys));ax.bar(x,[stats[k]['mean']for k in keys],yerr=[2.262157*stats[k]['sd']/np.sqrt(10)for k in keys],capsize=2);ax.set_xticks(x,methods,rotation=45,ha='right');ax.set_title(signal);ax.grid(axis='y',alpha=.2)
  axs[0].set_ylabel('ns / stereo frame');fig.suptitle(f'{study}: 10 blocks, mean and 95% CI, 48 kHz / 256 frames');fig.tight_layout();fig.savefig(ROOT/'results'/folder/'cpu.png',dpi=160);plt.close(fig)
- text='## CPU費用\n\n'+caption+'\n\n'+f'![処理時間](../../results/{folder}/cpu.png)\n\n| 比較 | 対応差平均 (ns/frame) | 対応差95%CI | Holm p |\n|---|---:|---|---:|\n'
+ text='## CPU費用（初回10ms以上のburn-in）\n\n同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。\n\n'+caption+'\n\n'+f'![処理時間](../../results/{folder}/cpu.png)\n\n| 比較 | 対応差平均 (ns/frame) | 対応差95%CI | Holm p |\n|---|---:|---|---:|\n'
  for c in j['analysis']['comparisons']:
   text+=f"| {c['reference']} → {c['candidate']} | {c['difference']['mean']:+.4f} | [{c['ci95'][0]:+.4f}, {c['ci95'][1]:+.4f}] | {c['p_holm']:.3g} |\n"
  text+=f'\n差はcandidate−reference、正は処理時間の増加。全測定値・各sideの統計・t値・自由度・順序は[元JSON](../../results/{study}-performance.json)へ保存した。[図表生成](../../summarize_followup_performance.py)。\n'
@@ -26,7 +26,9 @@ for row,method in enumerate(['rmsiir','rmswindow']):
   keys=[f'comp.{method}.{link}.{signal}'for link in links];ax.bar(range(4),[stats[k]['mean']for k in keys],yerr=[2.262157*stats[k]['sd']/np.sqrt(10)for k in keys],capsize=2);ax.set_xticks(range(4),links,rotation=30);ax.set_title(f'{method} / {signal}');ax.grid(axis='y',alpha=.2)
  axs[row,0].set_ylabel('ns / stereo frame')
 fig.suptitle('DX04: 10 blocks, mean and 95% CI, 48 kHz / 256 frames');fig.tight_layout();fig.savefig(ROOT/'results/stereo-link/cpu.png',dpi=160);plt.close(fig)
-text='''## CPU費用
+text='''## CPU費用（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 RMS2方式×4link×3入力とbypass3を同じbinaryで比較した。10ブロック、5秒cooldown、各ブロック内27条件を無作為化、seed2026110504。全18比較をHolm補正した。
 

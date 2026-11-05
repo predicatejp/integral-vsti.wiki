@@ -4,13 +4,15 @@
 
 [Phaser索引](Effects-Phaser-2026-11-05) · [方式](Effects-Phaser-Methods-2026-11-05) · [音響実験](Effects-Phaser-Experiments-2026-11-05)
 
+冒頭表の固定処理時間は、EQPH01-C3S（3秒burn-in）の独立確認値を示す。初回の数値と比較族は後段に保持する。
+
 | 選択肢 | 今回の結果から見える性質 | 判断時に分けること |
 |---|---|---|
-| 一次DF1 | 小さい式、固定6段14.40 ns/frame | 係数変化時にエネルギーを増減させ得る。 |
-| 一次Transposed | 固定6段13.36 ns/frame、1状態/段 | 固定時の等価性はDF1と同じ時変応答を保証しない。 |
-| 一次TPT | 回路状態に対応する積分器形式、19.54 ns/frame | 正規化Latticeのような任意係数のエネルギー保存とは異なる。 |
-| 正規化Lattice | 固定6段13.26 ns/frame、直交状態更新 | エネルギー保存を保つ設計。係数生成には平方根も必要。 |
-| 二次オールパス | Qを独立に変えられる。3段9.77 ns/frame | 一次6段と同じノッチ数でも音響特性は異なる。 |
+| 一次DF1 | 小さい式、固定6段14.889 ns/frame | 係数変化時にエネルギーを増減させ得る。 |
+| 一次Transposed | 固定6段13.716 ns/frame、1状態/段 | 固定時の等価性はDF1と同じ時変応答を保証しない。 |
+| 一次TPT | 回路状態に対応する積分器形式、19.830 ns/frame | 正規化Latticeのような任意係数のエネルギー保存とは異なる。 |
+| 正規化Lattice | 固定6段13.710 ns/frame、直交状態更新 | エネルギー保存を保つ設計。係数生成には平方根も必要。 |
+| 二次オールパス | Qを独立に変えられる。3段10.152 ns/frame | 一次6段と同じノッチ数でも音響特性は異なる。 |
 
 ## EQPH01: 係数生成を含むCPU比較
 
@@ -77,6 +79,27 @@ RMS差は[PH04](Effects-Phaser-Experiments-2026-11-05#ph04-係数の保持と補
 
 [全33条件・23検定の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-statistics.md) · [全生値・実行順JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH02-plan.json)
 
+## EQPH02-C3S: 制御補間・帰還・二次Schurの独立確認
+
+初回と同じ33条件・23比較・バイナリを使い、実時間burn-inを3000 ms以上とした。10ブロック、5秒cooldown、seed202611056109。全23比較のうち22比較で、初回と同じ短縮／増加／差未検出の分類になった。初回との平均差をburn-inだけの因果効果とは扱わない。
+
+| 6段Lattice・LFO0.5 Hz・帰還0.7 | 確認の平均ns/frame |
+|---|---:|
+| 毎sample係数設計 | 123.316 |
+| 64sample保持 | 15.879 |
+| 64sample a,b線形補間 | 16.056 |
+| 64sample a補間＋b正規化 | 18.499 |
+
+正規化版−線形補間は+2.4427 ns（95%CI [2.1362,2.7493]、p Holm=9.06e−8）。代数解による帰還は、中心1 kHz・固定6段Latticeで13.749→17.838 ns、TPTで19.879→23.352 nsとなり、初回と同様に追加費用を検出した。これらは音響応答の異なる選択である。
+
+二次AP・固定3段のSchur−TDF2は−0.0444 ns（95%CI [−0.6067,0.5180]、p Holm=0.862）で、初回の小さい短縮から今回の差未検出へ変わった。Schurの全観測を保持し、平均10.185 ns・SD0.710 ns・中央値9.934 ns・最大12.180 nsである。固定時の小さい速度差を一貫した優位とはしない。一方、毎sample LFOの3段は101.751→80.124 ns、6段・帰還0.7は206.003→160.435 nsとなり、係数生成を含む大きい短縮は再確認できた。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/EQPH02-C3S-confirmation.png|alt=EQPH02の初回と独立確認]]
+
+各点は、その実験の対応時間差/reference平均。区間は対応差の95%CIを同じreference平均で割った値で、塗りつぶしは各族内Holm補正後p<0.05を表す。
+
+[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-comparison.json)
+
 ## EQPH05: 状態精度と小さい出力作業領域
 
 係数設計をf64、入力変換を準備段階に固定し、f32/f64のサンプル・係数・状態演算を比較した。48 kHz、4秒分、32/256frame出力再利用、FTZ/DAZ有効。全26条件を10ブロックで無作為化、5秒cooldown、seed511055、26事前比較へHolm補正した。
@@ -94,3 +117,21 @@ RMS差は[PH04](Effects-Phaser-Experiments-2026-11-05#ph04-係数の保持と補
 同じf64補間Lattice・256frame呼出しで、全4秒出力配列13.786 nsから256frame再利用11.092 nsへ短縮した（差−2.694 ns、p Holm=0.0146）。外部出力領域3,072,000 Bと4,096 Bの対照であり、DSP状態を初期化する比較ではない。再利用版のchecksum・peak・RMSは最後のblockだけを診断し、全4秒の指標とは区別する。音響精度は[PH08](Effects-Phaser-Experiments-2026-11-05#ph08-係数設計f64状態と演算f32)の全出力比較で別に確認した。
 
 [全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-statistics.md) · [生値と診断範囲](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH05-plan.json)
+
+## EQPH05-C3S: 精度と出力領域の独立確認
+
+初回と同じ26条件・26比較・バイナリを、burn-in実時間3000 ms以上、10ブロック、5秒cooldown、seed202611056112で測定した。全26比較の短縮／増加／差未検出の分類は維持された。
+
+| 形式 | f64/32frame | f32/32frame | f64/256frame | f32/256frame |
+|---|---:|---:|---:|---:|
+| Lattice固定6段 | 9.958 ns | 9.308 ns | 9.774 ns | 9.225 ns |
+| Lattice補間6段 | 10.550 ns | 10.539 ns | 10.557 ns | 10.503 ns |
+| Schur固定3段 | 5.745 ns | 6.045 ns | 5.674 ns | 6.000 ns |
+
+256frameのf32−f64は固定Latticeで−0.5489 ns（95%CI [−0.5715,−0.5264]、p Holm=2.37e−11）、Schurで+0.3262 ns（p Holm=3.85e−7）。補間Latticeは−0.0538 ns（95%CI [−0.1570,0.0494]、p Holm=0.806）で、初回に大きい観測値があった比較も今回の差未検出と整合した。初回の観測を除去したり、二つの実験を混ぜて平均したりはしない。
+
+同じf64補間Latticeでは全区間出力13.806 ns→256frame再利用10.557 ns、差−3.2484 ns（95%CI [−3.4294,−3.0673]、p Holm=3.50e−10）。型を小さくしたことと、出力領域を再利用したことの費用を区別する。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/EQPH05-C3S-confirmation.png|alt=EQPH05の初回と独立確認]]
+
+[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-comparison.json)

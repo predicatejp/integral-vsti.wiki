@@ -17,7 +17,7 @@ sinusoidのtap別rateは基準に[1,0.83,1.19,0.67]倍、開始位相はk/K周�
 
 周期とrandomでは「rate」という数値の意味が一致しない。random側は新しい目標へ向かう区間の頻度であり、sinusoidの一往復周波数ではない。両者の聴感や揺れを比べるときは、遅延の分布とその時間微分も示す。ランダム化したmodulationの検討例として、DAFx 1998の論文がある。[Fernández-Cid／Casajús-Quirós](https://dafx.de/paper-archive/1998/FER09.PS.pdf)
 
-この構成はfeedbackを持たない。1本のfeedback delayで多数のechoを作る方式とは、tap間の独立性と繰返しの時間関係が違う。Dryは現在の入力を維持し、意図したWet遅延と補間器の制約を別に記録する。
+DM01／DM07で比較した基本構成はfeedbackを持たない。1本のfeedback delayで多数のechoを作る方式とは、tap間の独立性と繰返しの時間関係が違う。Dryは現在の入力を維持し、意図したWet遅延と補間器の制約を別に記録する。[DM13の操作応答](Effects-Modulation-Controls-2026-11-05)では、帰還を加えた派生条件も比較する。
 
 tap平均は相関した音のgainを保つ一方、無相関tapを増やすとWet powerが下がる。[DM07](Effects-Chorus-Stereo-2026-11-05)では1/√N補正との対照を、noise・chord・80 Hz・同期tapで分けて比較した。
 

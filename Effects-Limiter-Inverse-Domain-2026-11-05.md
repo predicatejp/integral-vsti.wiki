@@ -74,7 +74,9 @@ ceiling−1→−12→−1dB、Input Gain0→12→0dB、release100→0→300ms�
 
 全波形は[40Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-40.npz)、[80Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-80.npz)、[1kHz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-1000.npz)、[19kHz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-19000.npz)、[過渡音](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/transient.npz)、[release段差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/release.npz)、[設定変更](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/automation.npz)へ保存した。
 
-## CPU費用
+## CPU費用（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 3信号×4方式×2先読み長とbypass3の27条件を10ブロックで測った。48kHz/256frames、準備2秒、測定4秒分、10ms以上のburn-in、ブロック間5秒、seed2026110505。Input Gainは両方式とも+6dB、ceiling−1dB、release100ms。18比較をHolm補正した。
 

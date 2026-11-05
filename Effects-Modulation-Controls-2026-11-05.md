@@ -10,7 +10,7 @@ Depth・Rate・Mix・Feedbackは、同じsample位置で値を変更しても出
 
 ## 条件
 
-48 kHz、stereoの997 Hz・振幅0.25の正弦波。右は位相を0.3 radずらした。Chorusは中心20 ms・2 taps、Flangerは中心2.5 ms・1 tap。初期Depth 1 ms、Rate 0.7 Hz、Feedback 0.2、Mix 50%。Linear／Lagrange3／sinc32を使い、2秒のsample位置で次のいずれか1つを変更した。
+48 kHz、stereoの997 Hz・振幅0.25の正弦波。右は位相を0.3 radずらした。Chorusは中心20 ms・2 taps、Flangerは中心2.5 ms・1 tap。初期Depth 1 ms、Rate 0.7 Hz、Feedback 0.2、Mix 50%。ChorusはDM01／DM07のfeedbackなしの基本構成へ帰還を加えた、操作応答用の派生条件である。Linear／Lagrange3／sinc32を使い、2秒のsample位置で次のいずれか1つを変更した。
 
 | パラメーター | 初期値→変更値 | 変更する処理 |
 |---|---|---|

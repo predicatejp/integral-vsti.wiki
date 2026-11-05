@@ -36,7 +36,7 @@
 
 出力を16倍、過渡音については64倍でも再構成した。再構成FIRは `firwin(128×倍率+1, 1/倍率, Kaiser β=12)`。定常正弦波は周期パディングを使い、切出し端点を0につなぐことによる人工的なピークを除いた。有限FIR・有限倍率の最大値はtrue peakの推定値として扱う。
 
-sample ceilingが守られていても、サンプル間の波形が上限を超える場合がある。この区別を明確にするため、次の検出器実験では[EBU Tech 3341](https://tech.ebu.ch/docs/tech/tech3341.pdf)の定義から信号を合成し、既知の振幅と照合する。
+sample ceilingが守られていても、サンプル間の波形が上限を超える場合がある。この区別を明確にするため、[定常正弦波による検出器実験](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-2026-11-05)では、EBU Tech 3341のTest15〜19にある周波数・振幅・位相を用いた無窓sin波を合成し、冒頭64sampleを除いた値を既知の振幅と照合した。
 
 ## パラメーター急変
 

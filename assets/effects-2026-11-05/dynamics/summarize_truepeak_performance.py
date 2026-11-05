@@ -27,9 +27,9 @@ DX02のfactory条件を監査すると、sample側のInput Gainは+6dB、4倍sid
 '''
 for delay,signal,ref,cand,c in rows:text+=f"| {signal} / {delay}ms | {stats[ref]['mean']:.3f} | {stats[cand]['mean']:.3f} | {c['mean_ratio']:.3f} | [{c['ci95'][0]:.3f}, {c['ci95'][1]:.3f}] | {c['p_holm']:.3g} |\n"
 text+='''
-単位はns/stereo frame。4倍sidechainは約23.7〜24.1ns/frame、sample検出は約9.2〜9.7ns/frameだった。これは異なる検出精度・追加6サンプル遅延の費用で、波形が同じ処理の高速化比較ではない。24ns/frameは48kHzの1インスタンスで、計測対象DSPだけなら1論理CPUの約0.115%に相当する計算量である。実ホスト全体のCPU表示とは分けて扱う。
+単位はns/stereo frame。4倍sidechainは約23.7〜24.1ns/frame、sample検出は約9.2〜9.7ns/frameだった。これは検出方式とInput Gainが共に異なる条件の費用である。追加費用の同条件比較には[DX07](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)を使う。24ns/frameは48kHzの1インスタンスで、計測対象DSPだけなら1論理CPUの約0.115%に相当する計算量である。実ホスト全体のCPU表示とは分けて扱う。
 
-DX02は共有coreの検出値入力を分離し、未使用heapを省いた試作である。117条件で初回coreとbit一致を確認した。初回DX01とはbinaryの構成も異なるため、DX02内部にもInput Gainの差があるため、追加費用の最終比較にはDX07を使う。
+DX02は共有coreの検出値入力を分離し、未使用heapを省いた試作である。117条件で初回coreとbit一致を確認した。初回DX01とはbinaryの構成も異なり、DX02内部にもInput Gainの差がある。追加費用の同条件比較にはDX07を使う。
 
 4相×12個の係数は論理的に384bytesの共有定数。状態・delay・queueの実容量は各試行JSONのstate_bytesへ記録し、共有入出力配列とコードのサイズを加算していない。
 

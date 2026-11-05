@@ -54,7 +54,7 @@ Normalizedの局所恒等式の最大残差は2.78×10⁻¹⁶だった。整数
 
 ## 状態の再構成という別の対策
 
-Välimäki・Laakso・Mackenzieの[ICMC 1995論文](https://quod.lib.umich.edu/cgi/p/pod/dod-idx/elimination-of-transients-in-time-varying-allpass-fractional.pdf?c=icmc%3Bidno%3Dbbp2372.1995.096%3Bformat%3Dpdf)は、係数変更と併せて過去入力から内部状態を更新する過渡抑制を扱う。直交構造によるenergy保存とは異なる目的・計算である。また整数delayを増減する場合の状態整合は独立した問題として区別されている。この実験の境界図を評価する際も、係数変化、整数read移動、内部状態の移し替えをまとめて「allpassが不安定」と説明しない。
+Välimäki・Laakso・Mackenzieの[ICMC 1995論文](https://research.aalto.fi/en/publications/elimination-of-transients-in-time-varying-allpass-fractional-dela/)は、係数変更と併せて過去入力から内部状態を更新する過渡抑制を扱う。直交構造によるenergy保存とは異なる目的・計算である。また整数delayを増減する場合の状態整合は独立した問題として区別されている。この実験の境界図を評価する際も、係数変化、整数read移動、内部状態の移し替えをまとめて「allpassが不安定」と説明しない。
 
 
 時間伸縮そのものも総energyを変える。単調な読出し時刻`u=t−D(t)`で`du/dt>0`なら、理想出力`y(t)=x(u)`のenergyは `∫|x(u)|²/(du/dt) du` となる。したがって入力と出力の総energyが異なることだけを、補間器の破綻とは判定できない。DM05は整数read後の入力とallpass section出力も個別に測り、局所保存則と時間伸縮の影響を分離している。この式は連続時間の変数変換であり、離散readでの同じ等式を仮定していない。

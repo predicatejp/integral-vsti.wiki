@@ -4,11 +4,13 @@
 
 [EQ索引](Effects-EQ-2026-11-05) · [方式](Effects-EQ-Methods-2026-11-05) · [音響実験](Effects-EQ-Experiments-2026-11-05)
 
+冒頭表の固定処理時間は、EQPH01-C3S（3秒burn-in）の独立確認値を示す。初回の数値と比較族は後段に保持する。
+
 | 選択肢 | 適する判断軸 | 今回明らかになった交換条件 |
 |---|---|---|
-| f64 DF1 | 入出力履歴が明瞭な小さいIIR | 固定3段9.40 ns/frame。DCのBell操作では過渡がほぼ出なかった。任意時変の安定性は別問題。 |
-| f64 TDF2 | 状態の少なさと固定設定の処理費用 | 固定3段7.63 ns/frame。DF1より18.81%短縮。ただしBell操作でDCにも過渡が出た。 |
-| f64 TPT SVF混合 | 連続操作・内部状態の性質・低域精度 | 固定3段9.94 ns/frame。DF1より5.75%増。操作時とf32低域精度の面では有利な結果。 |
+| f64 DF1 | 入出力履歴が明瞭な小さいIIR | 固定3段9.688 ns/frame。DCのBell操作では過渡がほぼ出なかった。任意時変の安定性は別問題。 |
+| f64 TDF2 | 状態の少なさと固定設定の処理費用 | 固定3段8.004 ns/frame。DF1より17.38%短縮。ただしBell操作でDCにも過渡が出た。 |
+| f64 TPT SVF混合 | 連続操作・内部状態の性質・低域精度 | 固定3段10.197 ns/frame。DF1より5.26%増。操作時とf32低域精度の面では有利な結果。 |
 | 線形位相FIR | 周波数によらない群遅延 | タップ数と遅延が必要。4097タップでも80 Hz/Q8の狭帯域形状には大きな誤差が残った。 |
 | Nyquistゲイン指定IIR | 高域のBell形状をアナログ原型へ近づける | 位相線形化とは別の設計軸。同じ数値のQと同じ物理帯域幅を区別して比較する。 |
 
@@ -88,6 +90,24 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 [全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-statistics.md) · [生値と実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH04-plan.json)
 
+## EQPH04-C3S: 既知LFOの係数補間の独立確認
+
+初回と同じ19条件・18比較・バイナリを固定し、実時間burn-inを3000 ms以上とした。10ブロック、5秒cooldown、seed202611056111。全18比較で初回と同じ短縮／増加／差未検出の分類だった。
+
+| 形式・LFO0.5 Hz | 毎sample設計 | 64sample保持 | 64sample補間 |
+|---|---:|---:|---:|
+| DF1 | 25.471 ns | 10.136 ns | 13.841 ns |
+| TDF2 | 24.891 ns | 8.464 ns | 10.170 ns |
+| SVF | 25.887 ns | 10.731 ns | 10.784 ns |
+
+毎sample設計からの短縮は全形式・両LFO速度で再確認した。保持から補間への費用はDF1で+3.7046 ns（p Holm=1.31e−10）、TDF2で+1.7058 ns（p Holm=0.0211）。TDF2補間では最大14.569 nsの観測も保持し、平均10.170 ns・SD1.554 ns・中央値9.632 nsとなった。SVFの差は+0.0529 ns（95%CI [−0.2642,0.3700]、p Holm=1）で、初回同様に差を検出しなかった。差未検出を同等性の証明とは扱わない。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/EQPH04-C3S-confirmation.png|alt=EQPH04の初回と独立確認]]
+
+各点と95%CIは各実験内の対応差であり、初回と今回の平均差に対する検定ではない。音響差と、未来の端点が既知であるLFOの前提はEQ10の条件を維持する。
+
+[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-comparison.json)
+
 ## EQPH05: 演算精度と出力領域の再利用
 
 係数設計をf64に固定し、入力・係数・状態・サンプル演算をf64/f32で比較した。入力変換は準備時、FTZ/DAZは有効。48 kHz、4秒分、出力領域32/256frameの再利用、10ブロック、5秒cooldown、seed511055。26条件・26事前比較を同じ族でHolm補正した。固定3段EQの所有状態・係数はf64=384 B、f32=192 B。サンプル型を変えるとデータ量は半分になるが、速度は生成命令にも依存する。
@@ -106,6 +126,21 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 [[assets/effects-2026-11-05/eq_phaser/figures/output-workspace-performance.png|alt=出力領域だけを変えた対照]]
 
 [全26条件の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-statistics.md) · [全生値・診断範囲](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH05-plan.json) · [音響差45条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json)
+
+## EQPH05-C3S: 精度と出力領域の独立確認
+
+同じ26条件・26比較・バイナリを、burn-in実時間3000 ms以上、10ブロック、5秒cooldown、seed202611056112で測定した。全26比較で初回と同じ有意性の分類となった。単位は平均ns/stereo-frame。
+
+| 形式 | f64/32frame | f32/32frame | f64/256frame | f32/256frame |
+|---|---:|---:|---:|---:|
+| TDF2 | 3.830 | 3.883 | 3.615 | 3.790 |
+| SVF | 5.331 | 10.555 | 5.199 | 10.269 |
+
+256frameのf32−f64はTDF2で+0.1747 ns（p Holm=9.73e−5）、SVFで+5.0704 ns（p Holm=1.14e−14）。同じf64 SVFで全区間出力8.211 ns→256frame再利用5.199 ns、差−3.0124 ns（95%CI [−3.1197,−2.9052]、p Holm=6.88e−12）だった。音声型と命令生成、出力領域の効果をそれぞれ同一試作内で比較するという結論を確認した。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/EQPH05-C3S-confirmation.png|alt=EQPH05の初回と独立確認]]
+
+[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-comparison.json)
 
 ## EQPH06: 同じソースでSLPだけを切り替える対照
 
@@ -127,3 +162,20 @@ f32 SVFのhot loopはSLP無効でshuffle64→0、scalar浮動小数点演算15�
 3rate×3入力×2EQ形式×6秒を各精度で比較し、全出力サンプルと最終12状態・36係数はbyte一致した。
 
 [全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-statistics.md) · [生値と実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH06-plan.json) · [精度・最終状態照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-slp-validation.json) · [生成命令の集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-slp-assembly-summary.json)
+
+## EQPH06-C3S: SLPの独立確認
+
+初回と同じ12条件・6比較・バイナリ、burn-in実時間3000 ms以上、10ブロック、5秒cooldown、seed202611056113。全6比較で初回と同じ分類となった。
+
+| 形式 | 精度 | 既定 | SLP無効 | 対応差 | p Holm |
+|---|---|---:|---:|---:|---:|
+| TDF2 | f64 | 3.637 ns | 3.705 ns | +0.0677 ns | 0.0434 |
+| TDF2 | f32 | 3.840 ns | 3.806 ns | −0.0346 ns | 0.472 |
+| SVF | f64 | 5.185 ns | 7.166 ns | +1.9812 ns | 1.61e−12 |
+| SVF | f32 | 10.222 ns | 7.437 ns | −2.7853 ns | 1.27e−12 |
+
+f32 SVFの短縮、f64 SVFの増加は再確認できた。f32 TDF2と両bypassは差未検出である。既定のf64 TDF2に対する増加は約0.068 nsと小さく、方式全体の一律設定より、音声型・配置ごとのコード生成を確認する材料として扱う。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/EQPH06-C3S-confirmation.png|alt=EQPH06の初回と独立確認]]
+
+[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-comparison.json)

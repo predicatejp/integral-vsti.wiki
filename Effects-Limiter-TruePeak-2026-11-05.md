@@ -12,11 +12,11 @@
 
 ## 検出器の検証
 
-[EBU Tech 3341](https://tech.ebu.ch/docs/tech/tech3341.pdf)のTest15〜19を公開定義から独立に合成し、44.1/48/96 kHzの15条件を確認した。全条件が規定の＋0.2/−0.4 dBの許容範囲に入った。これは列挙した信号の検証結果であり、任意の波形についての上限保証とは区別する。
+[EBU Tech 3341のTest15〜19](https://tech.ebu.ch/docs/tech/tech3341.pdf#page=9)に記載された周波数・振幅・位相を使い、44.1/48/96 kHzの15条件で定常正弦波を比較した。各入力は0.25秒の無窓sin波で、検出器の冒頭64サンプルを除いた区間の最大値を測る。この定常値を同資料の＋0.2/−0.4 dBの許容幅と照合すると、15条件すべてが範囲内だった。規格のTest15にある10msのfade-in/outを含む波形とは区別し、本結果は定常波の検出誤差として扱う。
 
 [[assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-validation.png|alt=既知の波形による検出器比較]]
 
-48 kHzの結果:
+48 kHzの結果。図表の差分と許容幅の基準は、EBU表の丸め値−6.0/+3.0 dBTPとする:
 
 | Test | 既定true peak | 4倍検出値 |
 |---|---:|---:|
@@ -26,7 +26,9 @@
 | 18 | -6.000 dBTP | -6.028 dBTP |
 | 19 | +3.000 dBTP | +3.029 dBTP |
 
-独立した64倍のKaiser補間による既知振幅との差は最大1.8e-07。評価用FIRは `firwin(128×倍率+1, 1/倍率, Kaiser β=12)` で、定常周期波では切出し端を周期接続した。
+独立した64倍のKaiser補間による既知の線形振幅0.5/1.41との差は最大1.8e-07。この線形振幅差は、上表の丸めたdB基準との比較とは分けて評価する。評価用FIRは `firwin(128×倍率+1, 1/倍率, Kaiser β=12)` で、定常周期波では切出し端を周期接続した。
+
+[実際の波形・評価区間・各数値の基準](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/truepeak-audio/meter-scope.json)と[保存済み数値からの図の再生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/refresh_truepeak_scope.py)を保存した。
 
 ## 出力のピーク
 
@@ -94,7 +96,7 @@ quarter-rateはfs/4・位相45°の正弦波。このサンプル列のピーク
 
 ## CPU費用（DX02の設定差を含む記録）
 
-DX02のfactory条件を監査すると、sample側のInput Gainは+6dB、4倍sidechain側は0dBだった。以下はその条件での元記録として保持する。gainを明示設定した音響試験は同じ条件で比較されている。CPU追加費用の評価には[入力Gainを統一した再比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)を使う。
+DX02のfactory条件を監査すると、sample側のInput Gainは+6dB、4倍sidechain側は0dBだった。以下はその条件での元記録として保持する。音響renderは両側に同じパラメーターを明示適用している。CPU追加費用は[入力Gainを統一したDX07](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)で再評価する。
 
 同じDX02 binaryにsample検出のBox referenceと4倍sidechainを実装し、3信号×2先読み長を比較した。10ブロック、各ブロック内15条件の順序を無作為化、5秒cooldown、48kHz/256frames/4秒分、CPU0固定。seedは2026110502。6比較を1族としてHolm補正した。全出力を書き込む共通bypassは約0.45〜0.46ns/frameで、表から差し引いていない。
 
@@ -109,9 +111,9 @@ DX02のfactory条件を監査すると、sample側のInput Gainは+6dB、4倍sid
 | pad / 5ms | 9.730 | 23.720 | 2.438 | [13.507, 14.474] | 3.54e-13 |
 | drums / 5ms | 9.255 | 23.834 | 2.575 | [14.508, 14.649] | 2.89e-20 |
 
-単位はns/stereo frame。4倍sidechainは約23.7〜24.1ns/frame、sample検出は約9.2〜9.7ns/frameだった。これは異なる検出精度・追加6サンプル遅延の費用で、波形が同じ処理の高速化比較ではない。24ns/frameは48kHzの1インスタンスで、計測対象DSPだけなら1論理CPUの約0.115%に相当する計算量である。実ホスト全体のCPU表示とは分けて扱う。
+単位はns/stereo frame。4倍sidechainは約23.7〜24.1ns/frame、sample検出は約9.2〜9.7ns/frameだった。これは検出方式とInput Gainが共に異なる条件の費用である。追加費用の同条件比較には[DX07](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)を使う。24ns/frameは48kHzの1インスタンスで、計測対象DSPだけなら1論理CPUの約0.115%に相当する計算量である。実ホスト全体のCPU表示とは分けて扱う。
 
-DX02は共有coreの検出値入力を分離し、未使用heapを省いた試作である。117条件で初回coreとbit一致を確認した。初回DX01とはbinaryの構成も異なるため、DX02内部にもInput Gainの差があるため、追加費用の最終比較にはDX07を使う。
+DX02は共有coreの検出値入力を分離し、未使用heapを省いた試作である。117条件で初回coreとbit一致を確認した。初回DX01とはbinaryの構成も異なり、DX02内部にもInput Gainの差がある。追加費用の同条件比較にはDX07を使う。
 
 4相×12個の係数は論理的に384bytesの共有定数。状態・delay・queueの実容量は各試行JSONのstate_bytesへ記録し、共有入出力配列とコードのサイズを加算していない。
 

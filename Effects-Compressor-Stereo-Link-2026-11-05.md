@@ -52,7 +52,9 @@
 
 全波形は [0°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-0.npz), [45°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-45.npz), [90°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-90.npz), [135°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-135.npz), [180°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-180.npz), [位相ドリフト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-drift.npz)、[片側バースト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/unilateral.npz)へ保存した。
 
-## CPU費用
+## CPU費用（初回10ms以上のburn-in）
+
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 RMS2方式×4link×3入力とbypass3を同じbinaryで比較した。10ブロック、5秒cooldown、各ブロック内27条件を無作為化、seed2026110504。全18比較をHolm補正した。
 
