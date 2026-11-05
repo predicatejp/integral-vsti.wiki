@@ -1,0 +1,62 @@
+{
+  "study": "DM01",
+  "purpose": "First method comparison; independently written Rust prototype",
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "flags": [
+    "--edition=2024",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-C",
+    "codegen-units=16"
+  ],
+  "files": {
+    "prototype/delay.rs": {
+      "sha256": "3f3ed389421bab468120eafc181b3621fe744460a8c24c01c192b648a54c8c2c",
+      "bytes": 10455
+    },
+    "prototype/main.rs": {
+      "sha256": "e6ac63192381eaa0d010097db1b24c225dbed787538ee53559ab5a561ee62d36",
+      "bytes": 16929
+    },
+    "prototype/modulation.rs": {
+      "sha256": "9791ced928900fdba0a145b35f96d3fde246c52801125152e8c5a3eb52f46e4f",
+      "bytes": 9258
+    }
+  },
+  "binary": {
+    "path": "prototype/effects",
+    "sha256": "0de61df32096ee5c01883ed3f9c12842f7082af92a900d08fb34a7702fdfd306",
+    "bytes": 4796016
+  },
+  "audio": {
+    "sample_type": "f64",
+    "channels": 2,
+    "input_seed": "0x1879ab3de425",
+    "input_rng": "xorshift64 with shifts 13,7,17",
+    "lfo_rng": "SplitMix64",
+    "lfo_seed": "0x74321abc + voice_index * 137",
+    "warmup_seconds": 2
+  },
+  "tests": {
+    "rust_unit_tests": 4,
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "block_sizes": [
+      1,
+      7,
+      127,
+      256,
+      257
+    ],
+    "methods": 7,
+    "settings": 15,
+    "partition_audio_comparison": "f64 to_bits equality"
+  },
+  "snapshot": "snapshots/DM01",
+  "performance_plan_sha256": "ed4d93e5966b530835d2129589bb04ac0046e22c59cb6463ef5c30f30788bb8b"
+}

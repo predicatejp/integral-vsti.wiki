@@ -1,0 +1,17 @@
+# Delay：方式を選ぶための比較
+
+[調査索引](Effects-2026-11-05) / [Delay](Effects-Delay-2026-11-05)
+
+| 重視する性質 | 比較対象 | 実験から読める交換条件 |
+|---|---|---|
+| 固定echoの小さいCPU | nearest / linear | 今回は1.28 / 1.26 ns/stereo frame。nearestは時刻量子化、linearは高域減衰を持つ |
+| 高域を含む小数時間の忠実度 | Lagrange / sinc | 48 kHz・半sample・18 kHzでLagrange3は−5.26 dB、sinc32は＋0.0028 dB |
+| feedback内の振幅維持 | allpass / sinc | allpassは固定利得が平坦だが位相近似と時変状態が課題。sincも小さいリップルを持つ |
+| Timeを即時反映 | step | 読出し波形が不連続になる |
+| Timeを音程効果として動かす | read-head ramp | `1−dD/dt`で音程・読出し方向が変わる |
+| Time変更中のピッチ維持 | 2-head crossfade | 二重読出しと位相干渉を伴う |
+| 左右を往復するecho | cross-feedback | stereoを保ったまま各周回で左右を交換できる |
+
+この表のCPUは[DM01](Effects-Delay-Performance-2026-11-05)、補間特性は[DM02](Effects-Delay-Interpolation-Static-2026-11-05)、Time操作は[DM04](Effects-Delay-Time-Changes-2026-11-05)、allpassは[DM05](Effects-Delay-Allpass-State-2026-11-05)の条件に対応する。異なる方式は意図した波形自体が異なるため、同一実装の最適化のような「波形一致のまま速い」という判定にはしない。
+
+[方式](Effects-Delay-Methods-2026-11-05) · [Delayの一覧](Effects-Delay-2026-11-05)

@@ -1,15 +1,17 @@
-# ディレイ: 実装方式と性能
+# Delayの方式比較
 
-[調査索引](Effects-2026-11-05) / ディレイ
+[調査索引](Effects-2026-11-05) / [Delay](Effects-Delay-2026-11-05)
 
-## 比較する問い
+遅延線の補間、feedbackのつなぎ方、Time変更時の挙動を別々に比較する。音質・CPU・メモリ・操作への応答を併記し、どの性質を優先するかで方式を選べる資料とする。
 
-補間による帯域変化、時間変更時のピッチ/クリック、フィードバックを測り、音響目的と計算資源の交換条件を整理する。
+- [方式・式・仮定](Effects-Delay-Methods-2026-11-05)
+- [共通の小数遅延方式](Effects-Delay-Interpolation-Methods-2026-11-05)
+- [DM01：CPU・メモリ・latency](Effects-Delay-Performance-2026-11-05)
+- [DM02：固定小数遅延の周波数応答](Effects-Delay-Interpolation-Static-2026-11-05)
+- [DM03：時間変化時の補間誤差](Effects-Delay-Interpolation-Varying-2026-11-05)
+- [DM04：Time操作の3方式と聴取音源](Effects-Delay-Time-Changes-2026-11-05)
+- [DM05：allpassの状態・整数read・分割範囲](Effects-Delay-Allpass-State-2026-11-05)
+- [方式の比較](Effects-Delay-Comparison-2026-11-05)
+- [参考資料](Effects-Delay-References-2026-11-05)
 
-## 方式候補
-
-整数/分数ディレイ、補間方式、移動読出し/2ヘッド切替。
-
-## 調査記録
-
-方式・実験・比較・参考資料をこのページの子ページとして追加する。共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。
+[エフェクト調査全体](Effects-2026-11-05) · [Chorus](Effects-Chorus-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)

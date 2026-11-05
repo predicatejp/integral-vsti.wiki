@@ -15,4 +15,6 @@ Schroeder/Moorer、フィードバック遅延網（FDN）、プレート型、�
 - [方式・数式・比較の軸](Effects-Reverb-Methods-2026-11-05)
 - [RV01: comb/allpassとFDNの音響・処理負荷](Effects-Reverb-RV01-2026-11-05)
 
+- [RV02: 畳み込みの分割・遅延・計算量](Effects-Reverb-RV02-2026-11-05)
+
 共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。

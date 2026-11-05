@@ -1,15 +1,15 @@
-# コーラス: 実装方式と性能
+# Chorusの方式比較
 
-[調査索引](Effects-2026-11-05) / コーラス
+[調査索引](Effects-2026-11-05) / [Chorus](Effects-Chorus-2026-11-05)
 
-## 比較する問い
+短い遅延を複数読み、遅延時間を緩やかに変化させて音を重ねる。tap数・左右配置・LFO・補間器を分けて検討する。
 
-広がり・ピッチ揺れ・折返し・モノ互換性と負荷を測り、音響目的と計算資源の交換条件を整理する。
+- [方式・式・仮定](Effects-Chorus-Methods-2026-11-05)
+- [共通補間の固定応答](Effects-Delay-Interpolation-Static-2026-11-05)
+- [Chorus軌跡での補間誤差](Effects-Delay-Interpolation-Varying-2026-11-05)
+- [tap数・LFO・補間のCPU比較](Effects-Delay-Performance-2026-11-05)
+- [allpassの時変特性](Effects-Delay-Allpass-State-2026-11-05)
+- [方式の比較](Effects-Chorus-Comparison-2026-11-05)
+- [参考資料](Effects-Chorus-References-2026-11-05)
 
-## 方式候補
-
-変調ディレイの補間、タップ数、周期/ランダム変調。
-
-## 調査記録
-
-方式・実験・比較・参考資料をこのページの子ページとして追加する。共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。
+[エフェクト調査全体](Effects-2026-11-05) · [Delay](Effects-Delay-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)
