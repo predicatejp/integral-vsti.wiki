@@ -14,3 +14,6 @@
 | Sophocles J. Orfanidis, [Digital Parametric Equalizer Design With Prescribed Nyquist-Frequency Gain](https://octovoid.com/wp-content/uploads/2017/11/orfanidis.pdf), AES 101st Convention, 1996 / JAES 45, 1997 | Nyquistでのゲインを追加条件にした高域Bellの設計。リンク先は著者論文の公開ミラー。 |
 
 実験コードは式から独立して記述した。論文本文や既存実装の複製ではなく、出典・仮定・再現条件を付した試作と測定結果を保存する。
+
+- Frank Wefers, [Partitioned convolution algorithms for real-time auralization](https://publications.rwth-aachen.de/record/466561), RWTH Aachen博士論文、2015。均等・非均等分割、処理遅延、実数信号の共役対称性。[本文PDF](https://publications.rwth-aachen.de/record/466561/files/466561.pdf)。
+- SciPy, [minimum_phase](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.signal.minimum_phase.html)。homomorphic変換のhalf設定、FFT長、有限長の近似。実行環境は1.17.1。

@@ -1,0 +1,277 @@
+{
+  "experiment": "EQPH03",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 10,
+  "cpu": 0,
+  "seed": 511053,
+  "jobs": [
+    {
+      "id": "bypass",
+      "case_id": "bypass",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "bypass",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "direct-257",
+      "case_id": "direct-257",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "direct-257",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "partition-257-64",
+      "case_id": "partition-257-64",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-257-64",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "partition-257-256",
+      "case_id": "partition-257-256",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-257-256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid-257",
+      "case_id": "hybrid-257",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "hybrid-257",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "direct-1025",
+      "case_id": "direct-1025",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "direct-1025",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "partition-1025-64",
+      "case_id": "partition-1025-64",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-1025-64",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "partition-1025-256",
+      "case_id": "partition-1025-256",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-1025-256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid-1025",
+      "case_id": "hybrid-1025",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "hybrid-1025",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "twolevel-1025",
+      "case_id": "twolevel-1025",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "twolevel-1025",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "direct-4097",
+      "case_id": "direct-4097",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "direct-4097",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "partition-4097-64",
+      "case_id": "partition-4097-64",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-4097-64",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "partition-4097-256",
+      "case_id": "partition-4097-256",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "partition-4097-256",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "hybrid-4097",
+      "case_id": "hybrid-4097",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "hybrid-4097",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "twolevel-4097",
+      "case_id": "twolevel-4097",
+      "argv": [
+        "eq_phaser/local-sources/bench-fir",
+        "bench",
+        "twolevel-4097",
+        "48000",
+        "256",
+        "4",
+        "10"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "direct-257",
+      "candidate": "partition-257-64",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "direct-257",
+      "candidate": "partition-257-256",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "direct-257",
+      "candidate": "hybrid-257",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "partition-257-64",
+      "candidate": "partition-257-256",
+      "question": "分割64対256: 追加遅延とCPU負荷の交換条件"
+    },
+    {
+      "reference": "direct-1025",
+      "candidate": "partition-1025-64",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "direct-1025",
+      "candidate": "partition-1025-256",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "direct-1025",
+      "candidate": "hybrid-1025",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "direct-1025",
+      "candidate": "twolevel-1025",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "partition-1025-64",
+      "candidate": "partition-1025-256",
+      "question": "分割64対256: 追加遅延とCPU負荷の交換条件"
+    },
+    {
+      "reference": "direct-4097",
+      "candidate": "partition-4097-64",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "direct-4097",
+      "candidate": "partition-4097-256",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "direct-4097",
+      "candidate": "hybrid-4097",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "direct-4097",
+      "candidate": "twolevel-4097",
+      "question": "同一の線形位相EQ FIR: 対称直接和とhalf-spectrum FFT畳込みの処理負荷"
+    },
+    {
+      "reference": "partition-4097-64",
+      "candidate": "partition-4097-256",
+      "question": "分割64対256: 追加遅延とCPU負荷の交換条件"
+    }
+  ]
+}

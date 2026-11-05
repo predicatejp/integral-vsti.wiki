@@ -9,6 +9,8 @@
 - [時間変化時の補間誤差](Effects-Delay-Interpolation-Varying-2026-11-05)
 - [通常／through-zeroと補間のCPU比較](Effects-Delay-Performance-2026-11-05)
 - [allpassの時変特性](Effects-Delay-Allpass-State-2026-11-05)
+- [DM08：combの符号とthrough-zeroの聴取音源](Effects-Flanger-Comb-2026-11-05)
+- [DM09：変調によるaliasと補間誤差](Effects-Delay-Modulation-Alias-2026-11-05)
 - [方式の比較](Effects-Flanger-Comparison-2026-11-05)
 - [参考資料](Effects-Flanger-References-2026-11-05)
 

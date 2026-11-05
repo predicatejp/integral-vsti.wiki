@@ -11,12 +11,14 @@ Chorusは時間の揺れる複数の遅延音を原音へ重ね、少し異な�
 | 1 tap sinusoid | 小さい処理で単純な揺れ | 周期性、mono入力時の左右相関 |
 | 2 tap sinusoid | 左右で異なる揺れ | ステレオの広がり、mono合成 |
 | 4 tap sinusoid | 複数のゆらぎの重なり | 側帯波の密度、ピーク、追加CPU |
-| 2 tap smooth random | 明確な周期の弱い揺れ | 速度・深さの分布、mono合成、再現性 |
+| 2 / 4 tap smooth random | 明確な周期の弱い揺れ | 速度・深さの分布、mono合成、再現性 |
 
 sinusoidのtap別rateは基準に[1,0.83,1.19,0.67]倍、開始位相はk/K周期とした。この係数は方式比較用の実験設定で、固有の最適値とするものではない。LFOは4096区間のsin tableを線形補間し、固定seedのrandomは区間ごとに[-1,1)の目標を選んで `3u²−2u³` で接続する。
 
 周期とrandomでは「rate」という数値の意味が一致しない。random側は新しい目標へ向かう区間の頻度であり、sinusoidの一往復周波数ではない。両者の聴感や揺れを比べるときは、遅延の分布とその時間微分も示す。ランダム化したmodulationの検討例として、DAFx 1998の論文がある。[Fernández-Cid／Casajús-Quirós](https://dafx.de/paper-archive/1998/FER09.PS.pdf)
 
 この構成はfeedbackを持たない。1本のfeedback delayで多数のechoを作る方式とは、tap間の独立性と繰返しの時間関係が違う。Dryは現在の入力を維持し、意図したWet遅延と補間器の制約を別に記録する。
+
+tap平均は相関した音のgainを保つ一方、無相関tapを増やすとWet powerが下がる。[DM07](Effects-Chorus-Stereo-2026-11-05)では1/√N補正との対照を、noise・chord・80 Hz・同期tapで分けて比較した。
 
 [補間](Effects-Delay-Interpolation-Methods-2026-11-05) · [比較](Effects-Chorus-Comparison-2026-11-05) · [参考資料](Effects-Chorus-References-2026-11-05)

@@ -11,6 +11,7 @@
 - [DM03：時間変化時の補間誤差](Effects-Delay-Interpolation-Varying-2026-11-05)
 - [DM04：Time操作の3方式と聴取音源](Effects-Delay-Time-Changes-2026-11-05)
 - [DM05：allpassの状態・整数read・分割範囲](Effects-Delay-Allpass-State-2026-11-05)
+- [DM09：変調のaliasと補間誤差を分ける](Effects-Delay-Modulation-Alias-2026-11-05)
 - [方式の比較](Effects-Delay-Comparison-2026-11-05)
 - [参考資料](Effects-Delay-References-2026-11-05)
 

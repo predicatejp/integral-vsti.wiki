@@ -31,3 +31,52 @@
 ## 元データ
 
 [固定特性JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-static.json) · [固定インパルスNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-static.npz) · [時変JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-ltv.json) · [時変波形・スペクトルNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-ltv.npz)
+
+## PH04: 係数の保持と補間
+
+課題は、毎sample係数生成の費用を減らす場合の音響差を調べることである。48 kHz、一次6段、2oct分散、80〜4000 Hz、帰還0.7、Mix0.5、左右LFO位相90度、振幅0.25の1 kHz正弦波で比較した。2秒準備後の4秒について、**同じ実現形式で係数を毎sample計算した出力**を参照とした。RMS差はその参照出力RMSを基準とする。スペクトルは4秒の周期Hann窓、入力振幅0.25基準である。
+
+| Latticeの64sample区間（1.333 ms） | LFO0.5 HzのRMS差 | LFO3 HzのRMS差 |
+|---|---:|---:|
+| 係数を保持 | −30.45 dB | −14.98 dB |
+| a,bを線形補間 | −91.57 dB | −60.43 dB |
+| aを補間しbを平方根で再計算 | −90.55 dB | −59.41 dB |
+
+a,bの線形補間は単位円の内側を通るため微小な減衰を持つ。平方根版は保存則を維持するが、毎sampleの厳密な周波数換算を再現するわけではない。どちらも次の端点が分かる既知LFOを前提とする。LFO速度・区間長によって差は変わる。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/phaser-control-rate.png|alt=係数更新間隔と補間]]
+
+[制御間隔JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-control-rate.json) · [差スペクトルNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-control-rate.npz)
+
+## PH05: 帰還内の1サンプルと代数解
+
+課題は、帰還内へ挿入した1サンプルによる特性の変化を区別することである。Dryの取り出し位置、段数、係数、帰還量を固定し、帰還だけを変えた。図は48 kHz、6段、2oct分散、帰還+0.7、Mix0.5。1/8 kHzの中心で振幅と群遅延を示す。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/phaser-feedback-topology.png|alt=帰還構造による違い]]
+
+44.1/48/96 kHz、中心80/1000/8000 Hz、帰還±0.7、TPT/Latticeを独立した閉ループ伝達関数と照合した。131072サンプルのインパルスFFTの最大複素誤差は2.34e−8。最大だった96 kHz/80 Hz/帰還0.7の条件を524288サンプルへ延ばすと8.29e−13となり、有限長打切りの影響と分離できた。FFTは矩形窓、出力のレベル正規化なし。
+
+## PH06: Qを持つ二次APの状態形式
+
+課題は、二次オールパスのQと正規化された時変状態を両立できるかを確認することである。44.1/48/96 kHz、1/3/6段、中心80/1000/8000 Hz、Q0.5/1/4/8、帰還0.7で108組を比較し、TDF2とSchurの32768サンプルの固定応答差は1e−11未満。独立した複素伝達関数でも照合した。
+
+時変実験は48 kHz、3段、Q4、Wetのみ、帰還なし。振幅0.25の1 kHz正弦波を2秒入力し、その後2秒の無入力を処理した。中心80〜4000 Hzを3 Hzで掃引する条件と、25 msごとに交互変更する条件を分けた。
+
+| 係数の変化 | TDF2の全出力/入力エネルギー比 | Schurの比 |
+|---|---:|---:|
+| 3 Hzの滑らかなLFO | 1.002910 | 1.000000 |
+| 25 msごとの交互変更 | 6.187932 | 1.000000 |
+
+[[assets/effects-2026-11-05/eq_phaser/figures/phaser-second-energy.png|alt=二次APのエネルギー]]
+
+[帰還・二次APの測定JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-second.json) · [応答・エネルギーNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-second.npz)
+
+## PH07: Dryを帰還前・帰還後から取る違い
+
+課題は、同じMix・帰還値でも内部の取り出し位置でノッチが変わることを示すことである。48 kHz、一次6段、2oct分散、帰還0.7、Mix0.5、中心1/8 kHzを使い、[方式の閉ループ式](Effects-Phaser-Methods-2026-11-05#原音を取り出す位置)から解析応答を求めた。Rustの時間測定はすべてDryを帰還前から取る構成であり、この図は取り出し位置だけを分けた固定特性の計算である。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/phaser-dry-tap.png|alt=Dry位置によるノッチ]]
+
+帰還後の信号をDryに使うと、APの位相が奇数πの位置でMix0.5の分子が0になり、深いノッチを保つ。帰還前のDryでは、帰還によるWetの増幅も混合に入るので同じ打消し条件にならない。1サンプル帰還と代数解の差も別々に示した。プロットの有限なノッチ深さは200000点の周波数グリッドによるもので、解析的な零点の下限ではない。
+
+[解析条件JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-dry-tap.json) · [複素応答NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-dry-tap.npz)

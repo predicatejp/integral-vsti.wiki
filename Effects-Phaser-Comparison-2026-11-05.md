@@ -33,3 +33,26 @@ LFOは0.5 Hz、80〜4000 Hz、左右90度差、各段を2octへ分散、Mix0.5�
 全形式とも試作では最大12段分を予約し、stereo処理器の所有メモリは928 B。これは形式ごとの理論最小量ではない。追加アルゴリズム遅延は0サンプルで、帰還ループの1サンプルとオールパスの周波数依存群遅延を別に評価する。bypass平均3.117 ns/frameは差し引いていない。
 
 [全条件の統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-statistics.md) · [生値・実行順・環境JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH01-plan.json)
+
+## EQPH02: 制御補間・帰還・二次Schur
+
+共通条件は48 kHz、stereo、256frame、4秒分、準備2秒、10ブロック、5秒cooldown。seed511052で全33条件をブロック内無作為化し、事前登録23比較へHolm補正した。前回と同じCPU・コンパイル条件で、各比較は今回の同一ブロック内の対応差から求めた。
+
+| 6段Lattice・LFO0.5 Hz・帰還0.7 | 平均ns/frame | 毎sample設計に対するRMS差 |
+|---|---:|---:|
+| 毎sample係数設計 | 122.954 | 参照 |
+| 64sample保持 | 15.193 | −30.45 dB |
+| 64sample a,b線形補間 | 15.693 | −91.57 dB |
+| 64sample a補間＋b正規化 | 17.820 | −90.55 dB |
+
+RMS差は[PH04](Effects-Phaser-Experiments-2026-11-05#ph04-係数の保持と補間)の正弦波試験、処理時間は複合音＋雑音の共通性能入力である。LFOの端点が既知の場合、単なる保持より係数補間の音響差が小さかった。正規化を保つ平方根計算は線形補間に対して+2.1268 ns、95%CIと全統計は下表資料に示す。LFO3 Hzでは線形補間の差が−60.43 dBへ増えるため、この精度を速度に依存しない保証とはしない。補間器は端点と増分を保持し、所有メモリ1696 B。通常Latticeの928 Bに対して768 B増える。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/phaser-control-performance.png|alt=制御補間と二次APの処理時間]]
+
+二次APは同じ固定伝達関数・同じ段数同士で比較した。Q1・3段固定でTDF2=9.816 ns、Schur=9.506 ns（差−0.3095 ns、p Holm=0.000811）。3段の毎sample LFOでは101.803→80.171 ns、6段・帰還0.7では205.955→160.164 nsとなり、いずれも有意に短縮した。Schurの係数生成は対称性から`k1=−cos(w)`、`b1=sin(w)`を使用する独立構成である。試作の所有メモリはTDF2=928 B、Schur=1296 B。時変のエネルギー保存という性質は[PH06](Effects-Phaser-Experiments-2026-11-05#ph06-qを持つ二次apの状態形式)で別に照合した。
+
+帰還の代数解は音響特性を変える選択であり、単なる高速化ではない。Lattice固定6段・中心1 kHzでは1サンプル帰還13.267→代数解17.506 ns、TPTでは19.609→23.031 ns。連続LFOでも代数解の追加費用が観測された。全方式は外部の追加遅延0サンプルで、帰還内部の遅延と位相による群遅延を区別する。
+
+[[assets/effects-2026-11-05/eq_phaser/figures/phaser-feedback-performance.png|alt=帰還構造の処理時間]]
+
+[全33条件・23検定の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-statistics.md) · [全生値・実行順JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH02-plan.json)

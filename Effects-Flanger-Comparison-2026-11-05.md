@@ -15,4 +15,6 @@
 
 allpassの「振幅平坦」は固定係数の性質である。[DM05](Effects-Delay-Allpass-State-2026-11-05)では、状態の直交化でsection energyを保存しても、整数readの時間変化と分割境界の位相差は独立に残ることを確認した。
 
+[DM08](Effects-Flanger-Comb-2026-11-05)では固定comb 72条件と動くFlanger 32条件を比較し、Wet符号とfeedback符号の違い、およびthrough-zeroの打消しとDry latencyを図示した。[DM09](Effects-Delay-Modulation-Alias-2026-11-05)では補間と変調aliasを分離した。
+
 [方式とcombの式](Effects-Flanger-Methods-2026-11-05) · [Flangerの一覧](Effects-Flanger-2026-11-05) · [参考資料](Effects-Flanger-References-2026-11-05)

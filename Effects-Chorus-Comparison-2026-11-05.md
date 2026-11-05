@@ -16,4 +16,6 @@
 
 randomの「rate」は新targetへ移る区間の頻度であり、sinusoidの周期と同じ数値を指定しても同じ変調スペクトルにはならない。試作ではその違いを仕様として明示する。[LFOと左右配置の式](Effects-Chorus-Methods-2026-11-05)。
 
+[DM07](Effects-Chorus-Stereo-2026-11-05)では、tap平均の4-tapは2-tapよりWetが小さくなり、同じMixでもDryが相対的に強まることを確認した。1/√Nで補う場合は、同期tapや低域のgain増加とpeakも併せて評価する。[DM09](Effects-Delay-Modulation-Alias-2026-11-05)はNyquist付近の入力・速い変化では、補間の高精度化だけでaliasを除けないことを示す。
+
 [Chorusの一覧](Effects-Chorus-2026-11-05) · [参考資料](Effects-Chorus-References-2026-11-05)

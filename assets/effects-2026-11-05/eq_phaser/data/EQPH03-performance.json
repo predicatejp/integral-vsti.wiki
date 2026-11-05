@@ -1,0 +1,4366 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-05T06:35:43.612342+00:00",
+  "plan_sha256": "76c326f841607a1587f1dd62005091466acddd3b4fa96f5fad47ce57e9361540",
+  "plan": {
+    "experiment": "EQPH03",
+    "blocks": 10,
+    "cooldown_seconds": 5,
+    "burn_in_ms": 10,
+    "cpu": 0,
+    "seed": 511053,
+    "jobs": [
+      {
+        "id": "bypass",
+        "case_id": "bypass",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "bypass",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "direct-257",
+        "case_id": "direct-257",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "direct-257",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "partition-257-64",
+        "case_id": "partition-257-64",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "partition-257-64",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "partition-257-256",
+        "case_id": "partition-257-256",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "partition-257-256",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "hybrid-257",
+        "case_id": "hybrid-257",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "hybrid-257",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "direct-1025",
+        "case_id": "direct-1025",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "direct-1025",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "partition-1025-64",
+        "case_id": "partition-1025-64",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "partition-1025-64",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "partition-1025-256",
+        "case_id": "partition-1025-256",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "partition-1025-256",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "hybrid-1025",
+        "case_id": "hybrid-1025",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "hybrid-1025",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "twolevel-1025",
+        "case_id": "twolevel-1025",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "twolevel-1025",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "direct-4097",
+        "case_id": "direct-4097",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "direct-4097",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "partition-4097-64",
+        "case_id": "partition-4097-64",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "partition-4097-64",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "partition-4097-256",
+        "case_id": "partition-4097-256",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "partition-4097-256",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "hybrid-4097",
+        "case_id": "hybrid-4097",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "hybrid-4097",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": "twolevel-4097",
+        "case_id": "twolevel-4097",
+        "argv": [
+          "eq_phaser/local-sources/bench-fir",
+          "bench",
+          "twolevel-4097",
+          "48000",
+          "256",
+          "4",
+          "10"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "reference": "direct-257",
+        "candidate": "partition-257-64",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "direct-257",
+        "candidate": "partition-257-256",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "direct-257",
+        "candidate": "hybrid-257",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "partition-257-64",
+        "candidate": "partition-257-256",
+        "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6"
+      },
+      {
+        "reference": "direct-1025",
+        "candidate": "partition-1025-64",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "direct-1025",
+        "candidate": "partition-1025-256",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "direct-1025",
+        "candidate": "hybrid-1025",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "direct-1025",
+        "candidate": "twolevel-1025",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "partition-1025-64",
+        "candidate": "partition-1025-256",
+        "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6"
+      },
+      {
+        "reference": "direct-4097",
+        "candidate": "partition-4097-64",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "direct-4097",
+        "candidate": "partition-4097-256",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "direct-4097",
+        "candidate": "hybrid-4097",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "direct-4097",
+        "candidate": "twolevel-4097",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377"
+      },
+      {
+        "reference": "partition-4097-64",
+        "candidate": "partition-4097-256",
+        "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6"
+      }
+    ]
+  },
+  "environment": {
+    "captured_utc": "2026-11-05T05:27:26.536199+00:00",
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-14900K\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      41%\nCPU max MHz:                             6000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6374.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               896 KiB (24 instances)\nL1i cache:                               1.3 MiB (24 instances)\nL2 cache:                                32 MiB (12 instances)\nL3 cache:                                36 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "uname": "Linux debian 6.1.0-41-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.158-1 (2025-11-09) x86_64 GNU/Linux\n",
+    "governor": "powersave",
+    "intel_pstate": "active",
+    "turbo_disabled": "0"
+  },
+  "runner_sha256": "c5852632c411e85c3154b05af37a9352fc0942bf68a76ea80a0927a3c020ece1",
+  "statistics_sha256": "3a8e4637106d01cd86046f533560e30e028ddffb93cd9b0f8cdcb4f91a97ce5e",
+  "binary_sha256": {
+    "eq_phaser/local-sources/bench-fir": "c1076a2f596d0c65883c1daee0a63821f0d6d74e22712952cd2b545d59e1205c"
+  },
+  "orders": [
+    [
+      0,
+      4,
+      11,
+      12,
+      14,
+      2,
+      13,
+      9,
+      5,
+      3,
+      1,
+      7,
+      6,
+      8,
+      10
+    ],
+    [
+      5,
+      12,
+      10,
+      14,
+      13,
+      8,
+      0,
+      2,
+      6,
+      11,
+      3,
+      9,
+      4,
+      7,
+      1
+    ],
+    [
+      1,
+      10,
+      8,
+      9,
+      6,
+      14,
+      13,
+      11,
+      12,
+      4,
+      5,
+      0,
+      3,
+      7,
+      2
+    ],
+    [
+      9,
+      14,
+      7,
+      2,
+      11,
+      4,
+      6,
+      5,
+      12,
+      1,
+      10,
+      0,
+      3,
+      13,
+      8
+    ],
+    [
+      5,
+      13,
+      12,
+      4,
+      0,
+      1,
+      2,
+      10,
+      14,
+      8,
+      7,
+      3,
+      9,
+      11,
+      6
+    ],
+    [
+      13,
+      5,
+      12,
+      6,
+      7,
+      2,
+      8,
+      1,
+      10,
+      11,
+      9,
+      4,
+      0,
+      14,
+      3
+    ],
+    [
+      13,
+      3,
+      7,
+      9,
+      5,
+      10,
+      11,
+      2,
+      4,
+      12,
+      14,
+      8,
+      1,
+      6,
+      0
+    ],
+    [
+      6,
+      10,
+      7,
+      9,
+      8,
+      0,
+      14,
+      12,
+      3,
+      1,
+      4,
+      11,
+      2,
+      5,
+      13
+    ],
+    [
+      14,
+      5,
+      11,
+      7,
+      4,
+      13,
+      2,
+      1,
+      0,
+      10,
+      9,
+      3,
+      6,
+      8,
+      12
+    ],
+    [
+      3,
+      14,
+      11,
+      8,
+      5,
+      13,
+      10,
+      2,
+      4,
+      12,
+      0,
+      7,
+      1,
+      6,
+      9
+    ]
+  ],
+  "status": "complete",
+  "blocks": [
+    {
+      "number": 1,
+      "started_utc": "2026-11-05T06:35:43.612697+00:00",
+      "started_ns": 49248,
+      "runs": [
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:35:43.612711+00:00",
+          "started_ns": 61223,
+          "finished_ns": 22408518,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 580290,
+            "ns_per_frame": 3.02234375,
+            "burn_in_ns": 10094634,
+            "burn_in_cycles": 73,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:35:43.635094+00:00",
+          "started_ns": 22442435,
+          "finished_ns": 74395595,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13703582,
+            "ns_per_frame": 71.37282291666666,
+            "burn_in_ns": 20383720,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:35:43.687078+00:00",
+          "started_ns": 74426997,
+          "finished_ns": 164770050,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26378359,
+            "ns_per_frame": 137.38728645833334,
+            "burn_in_ns": 39649965,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:35:43.777455+00:00",
+          "started_ns": 164803613,
+          "finished_ns": 217326522,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13763004,
+            "ns_per_frame": 71.6823125,
+            "burn_in_ns": 20714954,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:35:43.830013+00:00",
+          "started_ns": 217361655,
+          "finished_ns": 307212862,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 25709357,
+            "ns_per_frame": 133.90290104166667,
+            "burn_in_ns": 39171168,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:35:43.919909+00:00",
+          "started_ns": 307257839,
+          "finished_ns": 345293139,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 8904363,
+            "ns_per_frame": 46.376890625,
+            "burn_in_ns": 13429462,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:35:43.957970+00:00",
+          "started_ns": 345318802,
+          "finished_ns": 448862926,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 30818641,
+            "ns_per_frame": 160.51375520833332,
+            "burn_in_ns": 46269203,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:35:44.061554+00:00",
+          "started_ns": 448902427,
+          "finished_ns": 532995496,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24326120,
+            "ns_per_frame": 126.69854166666667,
+            "burn_in_ns": 36286806,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:35:44.145681+00:00",
+          "started_ns": 533029917,
+          "finished_ns": 754275412,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 69984758,
+            "ns_per_frame": 364.5039479166667,
+            "burn_in_ns": 104865259,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:35:44.366978+00:00",
+          "started_ns": 754325851,
+          "finished_ns": 794413396,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9534360,
+            "ns_per_frame": 49.658125,
+            "burn_in_ns": 14433282,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:35:44.407098+00:00",
+          "started_ns": 794447371,
+          "finished_ns": 860906576,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18492129,
+            "ns_per_frame": 96.313171875,
+            "burn_in_ns": 27591554,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:35:44.473588+00:00",
+          "started_ns": 860936803,
+          "finished_ns": 902984459,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10314618,
+            "ns_per_frame": 53.72196875,
+            "burn_in_ns": 15554524,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:35:44.515660+00:00",
+          "started_ns": 903009164,
+          "finished_ns": 951779828,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12565930,
+            "ns_per_frame": 65.44755208333333,
+            "burn_in_ns": 18842094,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:35:44.564467+00:00",
+          "started_ns": 951816349,
+          "finished_ns": 1013666769,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 16953566,
+            "ns_per_frame": 88.29982291666667,
+            "burn_in_ns": 25347090,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:35:44.626358+00:00",
+          "started_ns": 1013706895,
+          "finished_ns": 1863037732,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279582085,
+            "ns_per_frame": 1456.1566927083334,
+            "burn_in_ns": 418853084,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        }
+      ],
+      "finished_ns": 1863061914
+    },
+    {
+      "number": 2,
+      "started_utc": "2026-11-05T06:35:50.476363+00:00",
+      "started_ns": 6863751390,
+      "runs": [
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:35:50.476523+00:00",
+          "started_ns": 6863871394,
+          "finished_ns": 7093569906,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 70003705,
+            "ns_per_frame": 364.6026302083333,
+            "burn_in_ns": 105140261,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:35:50.706275+00:00",
+          "started_ns": 7093623129,
+          "finished_ns": 7146533865,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13813548,
+            "ns_per_frame": 71.9455625,
+            "burn_in_ns": 20893972,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:35:50.759223+00:00",
+          "started_ns": 7146571860,
+          "finished_ns": 7995963007,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279628236,
+            "ns_per_frame": 1456.3970625,
+            "burn_in_ns": 418914694,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:35:51.608657+00:00",
+          "started_ns": 7996005701,
+          "finished_ns": 8087060081,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 25970583,
+            "ns_per_frame": 135.263453125,
+            "burn_in_ns": 40101239,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:35:51.699751+00:00",
+          "started_ns": 8087099186,
+          "finished_ns": 8191503958,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 30541577,
+            "ns_per_frame": 159.07071354166666,
+            "burn_in_ns": 47172475,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:35:51.804193+00:00",
+          "started_ns": 8191542285,
+          "finished_ns": 8254688791,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 17414705,
+            "ns_per_frame": 90.70158854166667,
+            "burn_in_ns": 25592396,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:35:51.867374+00:00",
+          "started_ns": 8254722783,
+          "finished_ns": 8276665250,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 497585,
+            "ns_per_frame": 2.591588541666667,
+            "burn_in_ns": 10116875,
+            "burn_in_cycles": 74,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:35:51.889349+00:00",
+          "started_ns": 8276697682,
+          "finished_ns": 8314656722,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 8881925,
+            "ns_per_frame": 46.26002604166667,
+            "burn_in_ns": 13534017,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:35:51.927339+00:00",
+          "started_ns": 8314688307,
+          "finished_ns": 8363930979,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12762693,
+            "ns_per_frame": 66.472359375,
+            "burn_in_ns": 19085915,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:35:51.976614+00:00",
+          "started_ns": 8363963581,
+          "finished_ns": 8454364564,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26291532,
+            "ns_per_frame": 136.9350625,
+            "burn_in_ns": 39832955,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:35:52.067049+00:00",
+          "started_ns": 8454398067,
+          "finished_ns": 8494890089,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9679688,
+            "ns_per_frame": 50.41504166666667,
+            "burn_in_ns": 14599840,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:35:52.107581+00:00",
+          "started_ns": 8494929918,
+          "finished_ns": 8580348761,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24624291,
+            "ns_per_frame": 128.251515625,
+            "burn_in_ns": 37119679,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:35:52.193041+00:00",
+          "started_ns": 8580389571,
+          "finished_ns": 8633168885,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13775867,
+            "ns_per_frame": 71.74930729166667,
+            "burn_in_ns": 20869641,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:35:52.245855+00:00",
+          "started_ns": 8633203674,
+          "finished_ns": 8675499093,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10402959,
+            "ns_per_frame": 54.182078125,
+            "burn_in_ns": 15521444,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:35:52.288186+00:00",
+          "started_ns": 8675534703,
+          "finished_ns": 8741875951,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18466627,
+            "ns_per_frame": 96.18034895833334,
+            "burn_in_ns": 27449084,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        }
+      ],
+      "finished_ns": 8741894503
+    },
+    {
+      "number": 3,
+      "started_utc": "2026-11-05T06:35:57.355185+00:00",
+      "started_ns": 13742579230,
+      "runs": [
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:35:57.355364+00:00",
+          "started_ns": 13742713007,
+          "finished_ns": 13817225112,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18529410,
+            "ns_per_frame": 96.50734375,
+            "burn_in_ns": 27622695,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:35:57.429916+00:00",
+          "started_ns": 13817264828,
+          "finished_ns": 14668253853,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 281196261,
+            "ns_per_frame": 1464.563859375,
+            "burn_in_ns": 419012834,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:35:58.280951+00:00",
+          "started_ns": 14668299002,
+          "finished_ns": 14731395817,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 17185624,
+            "ns_per_frame": 89.50845833333334,
+            "burn_in_ns": 25657939,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:35:58.344092+00:00",
+          "started_ns": 14731440450,
+          "finished_ns": 14816984580,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24725852,
+            "ns_per_frame": 128.78047916666668,
+            "burn_in_ns": 36645281,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:35:58.429681+00:00",
+          "started_ns": 14817029296,
+          "finished_ns": 14866059768,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12606389,
+            "ns_per_frame": 65.65827604166667,
+            "burn_in_ns": 18937435,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:35:58.478749+00:00",
+          "started_ns": 14866097651,
+          "finished_ns": 14955527513,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 25952243,
+            "ns_per_frame": 135.16793229166666,
+            "burn_in_ns": 38728608,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:35:58.568214+00:00",
+          "started_ns": 14955563062,
+          "finished_ns": 15061463707,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 31524575,
+            "ns_per_frame": 164.19049479166668,
+            "burn_in_ns": 47301884,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:35:58.674152+00:00",
+          "started_ns": 15061500679,
+          "finished_ns": 15152206456,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26515289,
+            "ns_per_frame": 138.10046354166667,
+            "burn_in_ns": 39826034,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:35:58.764892+00:00",
+          "started_ns": 15152240822,
+          "finished_ns": 15205063370,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13772664,
+            "ns_per_frame": 71.732625,
+            "burn_in_ns": 20872664,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:35:58.817749+00:00",
+          "started_ns": 15205097744,
+          "finished_ns": 15256563148,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13367545,
+            "ns_per_frame": 69.62263020833333,
+            "burn_in_ns": 20155813,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:35:58.869252+00:00",
+          "started_ns": 15256601060,
+          "finished_ns": 15477669619,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 69821243,
+            "ns_per_frame": 363.65230729166666,
+            "burn_in_ns": 104858686,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:35:59.090361+00:00",
+          "started_ns": 15477710095,
+          "finished_ns": 15499700972,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 510338,
+            "ns_per_frame": 2.6580104166666665,
+            "burn_in_ns": 10039806,
+            "burn_in_cycles": 68,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:35:59.112382+00:00",
+          "started_ns": 15499730946,
+          "finished_ns": 15539581044,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9653100,
+            "ns_per_frame": 50.2765625,
+            "burn_in_ns": 14245706,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:35:59.152266+00:00",
+          "started_ns": 15539615288,
+          "finished_ns": 15582091438,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10291409,
+            "ns_per_frame": 53.60108854166667,
+            "burn_in_ns": 15788744,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:35:59.194772+00:00",
+          "started_ns": 15582121333,
+          "finished_ns": 15620300383,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 8972151,
+            "ns_per_frame": 46.729953125,
+            "burn_in_ns": 13526174,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        }
+      ],
+      "finished_ns": 15620315763
+    },
+    {
+      "number": 4,
+      "started_utc": "2026-11-05T06:36:04.234008+00:00",
+      "started_ns": 20621398057,
+      "runs": [
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:36:04.234170+00:00",
+          "started_ns": 20621518886,
+          "finished_ns": 20714202666,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24442018,
+            "ns_per_frame": 127.30217708333333,
+            "burn_in_ns": 36416025,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:36:04.326905+00:00",
+          "started_ns": 20714254135,
+          "finished_ns": 20805223768,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26373303,
+            "ns_per_frame": 137.360953125,
+            "burn_in_ns": 39028634,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:36:04.417918+00:00",
+          "started_ns": 20805267071,
+          "finished_ns": 20847872212,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10472093,
+            "ns_per_frame": 54.54215104166666,
+            "burn_in_ns": 15631082,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:36:04.460571+00:00",
+          "started_ns": 20847919597,
+          "finished_ns": 20886434994,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9112856,
+            "ns_per_frame": 47.46279166666667,
+            "burn_in_ns": 13590920,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:36:04.499114+00:00",
+          "started_ns": 20886463248,
+          "finished_ns": 20976594472,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26186642,
+            "ns_per_frame": 136.38876041666666,
+            "burn_in_ns": 39534666,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:36:04.589284+00:00",
+          "started_ns": 20976632526,
+          "finished_ns": 21028775992,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13572809,
+            "ns_per_frame": 70.69171354166667,
+            "burn_in_ns": 20461386,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:36:04.641463+00:00",
+          "started_ns": 21028811598,
+          "finished_ns": 21077477290,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12493321,
+            "ns_per_frame": 65.06938020833333,
+            "burn_in_ns": 18758533,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:36:04.690159+00:00",
+          "started_ns": 21077508054,
+          "finished_ns": 21298964994,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 70029063,
+            "ns_per_frame": 364.734703125,
+            "burn_in_ns": 105003815,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:36:04.911652+00:00",
+          "started_ns": 21299001121,
+          "finished_ns": 21351851321,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13707058,
+            "ns_per_frame": 71.39092708333334,
+            "burn_in_ns": 20900828,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:36:04.964537+00:00",
+          "started_ns": 21351885896,
+          "finished_ns": 21418186725,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18285395,
+            "ns_per_frame": 95.23643229166667,
+            "burn_in_ns": 27750065,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:36:05.030887+00:00",
+          "started_ns": 21418236046,
+          "finished_ns": 22269302323,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279979158,
+            "ns_per_frame": 1458.22478125,
+            "burn_in_ns": 419912001,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:36:05.881997+00:00",
+          "started_ns": 22269345890,
+          "finished_ns": 22291625826,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 523789,
+            "ns_per_frame": 2.728067708333333,
+            "burn_in_ns": 10110310,
+            "burn_in_cycles": 73,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:36:05.904320+00:00",
+          "started_ns": 22291668217,
+          "finished_ns": 22331318422,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9579139,
+            "ns_per_frame": 49.89134895833333,
+            "burn_in_ns": 14253884,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:36:05.944009+00:00",
+          "started_ns": 22331357585,
+          "finished_ns": 22434859380,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 30626641,
+            "ns_per_frame": 159.51375520833332,
+            "burn_in_ns": 46350929,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:36:06.047546+00:00",
+          "started_ns": 22434895013,
+          "finished_ns": 22498192794,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 17564449,
+            "ns_per_frame": 91.48150520833333,
+            "burn_in_ns": 25672978,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        }
+      ],
+      "finished_ns": 22498210591
+    },
+    {
+      "number": 5,
+      "started_utc": "2026-11-05T06:36:11.111924+00:00",
+      "started_ns": 27499314323,
+      "runs": [
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:36:11.112087+00:00",
+          "started_ns": 27499435396,
+          "finished_ns": 27728434618,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 69944099,
+            "ns_per_frame": 364.2921822916667,
+            "burn_in_ns": 104854036,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:36:11.341131+00:00",
+          "started_ns": 27728479514,
+          "finished_ns": 27832719880,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 31108281,
+            "ns_per_frame": 162.022296875,
+            "burn_in_ns": 46424977,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:36:11.445408+00:00",
+          "started_ns": 27832757035,
+          "finished_ns": 27885063816,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13691832,
+            "ns_per_frame": 71.311625,
+            "burn_in_ns": 20593727,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:36:11.497746+00:00",
+          "started_ns": 27885094786,
+          "finished_ns": 27936116543,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13382046,
+            "ns_per_frame": 69.69815625,
+            "burn_in_ns": 20148329,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:36:11.548802+00:00",
+          "started_ns": 27936151183,
+          "finished_ns": 27957921848,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 476931,
+            "ns_per_frame": 2.484015625,
+            "burn_in_ns": 10039085,
+            "burn_in_cycles": 74,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:36:11.570603+00:00",
+          "started_ns": 27957952288,
+          "finished_ns": 28023991591,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18425530,
+            "ns_per_frame": 95.96630208333333,
+            "burn_in_ns": 27336844,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:36:11.636675+00:00",
+          "started_ns": 28024023871,
+          "finished_ns": 28062069528,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 8905820,
+            "ns_per_frame": 46.384479166666665,
+            "burn_in_ns": 13524903,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:36:11.674748+00:00",
+          "started_ns": 28062097412,
+          "finished_ns": 28911624601,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279244598,
+            "ns_per_frame": 1454.3989479166667,
+            "burn_in_ns": 419373953,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:36:12.524331+00:00",
+          "started_ns": 28911678753,
+          "finished_ns": 29001755759,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26104439,
+            "ns_per_frame": 135.96061979166666,
+            "burn_in_ns": 39005145,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:36:12.614459+00:00",
+          "started_ns": 29001807344,
+          "finished_ns": 29064272556,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 16978247,
+            "ns_per_frame": 88.42836979166667,
+            "burn_in_ns": 25708113,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:36:12.676959+00:00",
+          "started_ns": 29064308086,
+          "finished_ns": 29106908226,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10478458,
+            "ns_per_frame": 54.575302083333334,
+            "burn_in_ns": 15746963,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:36:12.719589+00:00",
+          "started_ns": 29106937765,
+          "finished_ns": 29146750536,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9529102,
+            "ns_per_frame": 49.63073958333333,
+            "burn_in_ns": 14397155,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:36:12.759432+00:00",
+          "started_ns": 29146781370,
+          "finished_ns": 29231385318,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24082827,
+            "ns_per_frame": 125.431390625,
+            "burn_in_ns": 36535507,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:36:12.844073+00:00",
+          "started_ns": 29231422622,
+          "finished_ns": 29322197925,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26398456,
+            "ns_per_frame": 137.49195833333334,
+            "burn_in_ns": 39839703,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:36:12.934889+00:00",
+          "started_ns": 29322237718,
+          "finished_ns": 29370961104,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12527562,
+            "ns_per_frame": 65.24771875,
+            "burn_in_ns": 18850401,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        }
+      ],
+      "finished_ns": 29370977852
+    },
+    {
+      "number": 6,
+      "started_utc": "2026-11-05T06:36:17.984779+00:00",
+      "started_ns": 34372166187,
+      "runs": [
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:36:17.984937+00:00",
+          "started_ns": 34372284935,
+          "finished_ns": 34483681763,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 30630694,
+            "ns_per_frame": 159.53486458333333,
+            "burn_in_ns": 46550144,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:36:18.096375+00:00",
+          "started_ns": 34483723917,
+          "finished_ns": 34705075184,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 69856205,
+            "ns_per_frame": 363.8344010416667,
+            "burn_in_ns": 104895513,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:36:18.317768+00:00",
+          "started_ns": 34705116012,
+          "finished_ns": 34758176194,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13913159,
+            "ns_per_frame": 72.46436979166667,
+            "burn_in_ns": 20952937,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:36:18.370874+00:00",
+          "started_ns": 34758222731,
+          "finished_ns": 34807183053,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12586394,
+            "ns_per_frame": 65.55413541666667,
+            "burn_in_ns": 18928361,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:36:18.419875+00:00",
+          "started_ns": 34807223750,
+          "finished_ns": 34850102913,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10453701,
+            "ns_per_frame": 54.446359375,
+            "burn_in_ns": 15743236,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:36:18.462793+00:00",
+          "started_ns": 34850142375,
+          "finished_ns": 34887785585,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 8884026,
+            "ns_per_frame": 46.27096875,
+            "burn_in_ns": 13337533,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:36:18.500465+00:00",
+          "started_ns": 34887814212,
+          "finished_ns": 34949555055,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 16929627,
+            "ns_per_frame": 88.175140625,
+            "burn_in_ns": 25463927,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:36:18.562240+00:00",
+          "started_ns": 34949588868,
+          "finished_ns": 35016137079,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18568410,
+            "ns_per_frame": 96.71046875,
+            "burn_in_ns": 27719275,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:36:18.628827+00:00",
+          "started_ns": 35016175783,
+          "finished_ns": 35866843893,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279696035,
+            "ns_per_frame": 1456.7501822916668,
+            "burn_in_ns": 419956016,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:36:19.479541+00:00",
+          "started_ns": 35866889415,
+          "finished_ns": 35958033397,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26510485,
+            "ns_per_frame": 138.07544270833333,
+            "burn_in_ns": 40040862,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:36:19.570724+00:00",
+          "started_ns": 35958072173,
+          "finished_ns": 36042531796,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24345255,
+            "ns_per_frame": 126.798203125,
+            "burn_in_ns": 36316458,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:36:19.655219+00:00",
+          "started_ns": 36042567282,
+          "finished_ns": 36093988417,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13391422,
+            "ns_per_frame": 69.74698958333333,
+            "burn_in_ns": 20133721,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:36:19.706679+00:00",
+          "started_ns": 36094027654,
+          "finished_ns": 36115968811,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 532188,
+            "ns_per_frame": 2.7718125,
+            "burn_in_ns": 10002463,
+            "burn_in_cycles": 73,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:36:19.728646+00:00",
+          "started_ns": 36115995476,
+          "finished_ns": 36205354780,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 25688695,
+            "ns_per_frame": 133.79528645833332,
+            "burn_in_ns": 38560565,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:36:19.818040+00:00",
+          "started_ns": 36205389482,
+          "finished_ns": 36245076468,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9491965,
+            "ns_per_frame": 49.43731770833333,
+            "burn_in_ns": 14432608,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        }
+      ],
+      "finished_ns": 36245095938
+    },
+    {
+      "number": 7,
+      "started_utc": "2026-11-05T06:36:24.859105+00:00",
+      "started_ns": 41246500162,
+      "runs": [
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:36:24.859287+00:00",
+          "started_ns": 41246635989,
+          "finished_ns": 41357991773,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 30691762,
+            "ns_per_frame": 159.85292708333333,
+            "burn_in_ns": 46249860,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:36:24.970683+00:00",
+          "started_ns": 41358031754,
+          "finished_ns": 41398043303,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9545576,
+            "ns_per_frame": 49.716541666666664,
+            "burn_in_ns": 14430589,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:36:25.010728+00:00",
+          "started_ns": 41398076761,
+          "finished_ns": 41440379284,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10389950,
+            "ns_per_frame": 54.114322916666666,
+            "burn_in_ns": 15652674,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:36:25.053058+00:00",
+          "started_ns": 41440406873,
+          "finished_ns": 41525011074,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24536249,
+            "ns_per_frame": 127.79296354166667,
+            "burn_in_ns": 36112066,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:36:25.137698+00:00",
+          "started_ns": 41525046969,
+          "finished_ns": 41746637868,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 70291731,
+            "ns_per_frame": 366.102765625,
+            "burn_in_ns": 104823493,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:36:25.359345+00:00",
+          "started_ns": 41746692839,
+          "finished_ns": 42596077482,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279297265,
+            "ns_per_frame": 1454.6732552083333,
+            "burn_in_ns": 419123344,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:36:26.208785+00:00",
+          "started_ns": 42596132762,
+          "finished_ns": 42687116892,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26409775,
+            "ns_per_frame": 137.55091145833333,
+            "burn_in_ns": 39837438,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:36:26.299809+00:00",
+          "started_ns": 42687153605,
+          "finished_ns": 42725510546,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9098752,
+            "ns_per_frame": 47.38933333333333,
+            "burn_in_ns": 13411988,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:36:26.338201+00:00",
+          "started_ns": 42725549236,
+          "finished_ns": 42776704170,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13398571,
+            "ns_per_frame": 69.78422395833333,
+            "burn_in_ns": 20027337,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:36:26.389391+00:00",
+          "started_ns": 42776739879,
+          "finished_ns": 42829361047,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13850103,
+            "ns_per_frame": 72.135953125,
+            "burn_in_ns": 20799706,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:36:26.442048+00:00",
+          "started_ns": 42829396680,
+          "finished_ns": 42919273817,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26573333,
+            "ns_per_frame": 138.40277604166667,
+            "burn_in_ns": 39023137,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:36:26.531965+00:00",
+          "started_ns": 42919313579,
+          "finished_ns": 42983539710,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 17626502,
+            "ns_per_frame": 91.80469791666667,
+            "burn_in_ns": 26552997,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:36:26.596224+00:00",
+          "started_ns": 42983573318,
+          "finished_ns": 43050130213,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18453198,
+            "ns_per_frame": 96.11040625,
+            "burn_in_ns": 27598870,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:36:26.662815+00:00",
+          "started_ns": 43050164402,
+          "finished_ns": 43099343939,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12658459,
+            "ns_per_frame": 65.92947395833333,
+            "burn_in_ns": 18969282,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:36:26.712031+00:00",
+          "started_ns": 43099380290,
+          "finished_ns": 43121264146,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 478258,
+            "ns_per_frame": 2.4909270833333332,
+            "burn_in_ns": 10064385,
+            "burn_in_cycles": 74,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        }
+      ],
+      "finished_ns": 43121276973
+    },
+    {
+      "number": 8,
+      "started_utc": "2026-11-05T06:36:31.735390+00:00",
+      "started_ns": 48122781606,
+      "runs": [
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:36:31.735552+00:00",
+          "started_ns": 48122900784,
+          "finished_ns": 48189582851,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12721691,
+            "ns_per_frame": 66.25880729166667,
+            "burn_in_ns": 19090924,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:36:31.802274+00:00",
+          "started_ns": 48189622897,
+          "finished_ns": 49039340818,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279438702,
+            "ns_per_frame": 1455.40990625,
+            "burn_in_ns": 419264095,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:36:32.652038+00:00",
+          "started_ns": 49039386782,
+          "finished_ns": 49081897929,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10363603,
+            "ns_per_frame": 53.977098958333336,
+            "burn_in_ns": 15577533,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:36:32.694589+00:00",
+          "started_ns": 49081937861,
+          "finished_ns": 49166904578,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24282402,
+            "ns_per_frame": 126.47084375,
+            "burn_in_ns": 36429467,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:36:32.779589+00:00",
+          "started_ns": 49166938176,
+          "finished_ns": 49228774154,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 16854559,
+            "ns_per_frame": 87.78416145833333,
+            "burn_in_ns": 25427555,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:36:32.841459+00:00",
+          "started_ns": 49228808186,
+          "finished_ns": 49250743174,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 503249,
+            "ns_per_frame": 2.6210885416666665,
+            "burn_in_ns": 10012653,
+            "burn_in_cycles": 73,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:36:32.863429+00:00",
+          "started_ns": 49250778429,
+          "finished_ns": 49340871614,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26106597,
+            "ns_per_frame": 135.971859375,
+            "burn_in_ns": 38998017,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:36:32.953556+00:00",
+          "started_ns": 49340904515,
+          "finished_ns": 49393635435,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13657547,
+            "ns_per_frame": 71.13305729166666,
+            "burn_in_ns": 20939070,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:36:33.006325+00:00",
+          "started_ns": 49393674004,
+          "finished_ns": 49433508432,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9538771,
+            "ns_per_frame": 49.68109895833334,
+            "burn_in_ns": 14398112,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:36:33.046190+00:00",
+          "started_ns": 49433539405,
+          "finished_ns": 49499581972,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18418072,
+            "ns_per_frame": 95.92745833333333,
+            "burn_in_ns": 27502100,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:36:33.112268+00:00",
+          "started_ns": 49499616616,
+          "finished_ns": 49551484589,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13376101,
+            "ns_per_frame": 69.66719270833333,
+            "burn_in_ns": 20436705,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:36:33.164167+00:00",
+          "started_ns": 49551516204,
+          "finished_ns": 49641570034,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26149183,
+            "ns_per_frame": 136.19366145833334,
+            "burn_in_ns": 39448101,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:36:33.254255+00:00",
+          "started_ns": 49641603568,
+          "finished_ns": 49679977488,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9048105,
+            "ns_per_frame": 47.125546875,
+            "burn_in_ns": 13447207,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:36:33.292659+00:00",
+          "started_ns": 49680008450,
+          "finished_ns": 49902412805,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 69926801,
+            "ns_per_frame": 364.2020885416667,
+            "burn_in_ns": 105836181,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:36:33.515109+00:00",
+          "started_ns": 49902457356,
+          "finished_ns": 50006689834,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 30681238,
+            "ns_per_frame": 159.79811458333333,
+            "burn_in_ns": 46614868,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        }
+      ],
+      "finished_ns": 50006718313
+    },
+    {
+      "number": 9,
+      "started_utc": "2026-11-05T06:36:38.620983+00:00",
+      "started_ns": 55008372234,
+      "runs": [
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:36:38.621140+00:00",
+          "started_ns": 55008488840,
+          "finished_ns": 55107000925,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26045256,
+            "ns_per_frame": 135.652375,
+            "burn_in_ns": 39823857,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:36:38.719693+00:00",
+          "started_ns": 55107041486,
+          "finished_ns": 55328489726,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 69960880,
+            "ns_per_frame": 364.37958333333336,
+            "burn_in_ns": 105087206,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:36:38.941181+00:00",
+          "started_ns": 55328529639,
+          "finished_ns": 55419262263,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26507717,
+            "ns_per_frame": 138.06102604166668,
+            "burn_in_ns": 39738759,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:36:39.031947+00:00",
+          "started_ns": 55419295803,
+          "finished_ns": 55461859986,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10474532,
+            "ns_per_frame": 54.554854166666665,
+            "burn_in_ns": 15657728,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:36:39.074547+00:00",
+          "started_ns": 55461895718,
+          "finished_ns": 55513590215,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13257632,
+            "ns_per_frame": 69.05016666666667,
+            "burn_in_ns": 20664106,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:36:39.126270+00:00",
+          "started_ns": 55513619048,
+          "finished_ns": 55617123412,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 30762610,
+            "ns_per_frame": 160.22192708333333,
+            "burn_in_ns": 46376303,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:36:39.229816+00:00",
+          "started_ns": 55617164369,
+          "finished_ns": 55655575433,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 8987264,
+            "ns_per_frame": 46.80866666666667,
+            "burn_in_ns": 13533063,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:36:39.268259+00:00",
+          "started_ns": 55655607818,
+          "finished_ns": 55721820856,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18287774,
+            "ns_per_frame": 95.24882291666667,
+            "burn_in_ns": 27524700,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:36:39.334507+00:00",
+          "started_ns": 55721855540,
+          "finished_ns": 55743827480,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 527123,
+            "ns_per_frame": 2.7454322916666665,
+            "burn_in_ns": 10045860,
+            "burn_in_cycles": 73,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:36:39.356507+00:00",
+          "started_ns": 55743855924,
+          "finished_ns": 56593815404,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279488757,
+            "ns_per_frame": 1455.670609375,
+            "burn_in_ns": 419533758,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:36:40.206513+00:00",
+          "started_ns": 56593861513,
+          "finished_ns": 56678866648,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24313672,
+            "ns_per_frame": 126.63370833333333,
+            "burn_in_ns": 36549698,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:36:40.291563+00:00",
+          "started_ns": 56678911141,
+          "finished_ns": 56719229089,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9743097,
+            "ns_per_frame": 50.745296875,
+            "burn_in_ns": 14531722,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:36:40.331922+00:00",
+          "started_ns": 56719270379,
+          "finished_ns": 56768560737,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12723983,
+            "ns_per_frame": 66.27074479166667,
+            "burn_in_ns": 19123214,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:36:40.381245+00:00",
+          "started_ns": 56768593444,
+          "finished_ns": 56832094909,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 17624850,
+            "ns_per_frame": 91.79609375,
+            "burn_in_ns": 25960704,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:36:40.444776+00:00",
+          "started_ns": 56832125513,
+          "finished_ns": 56884860917,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13858547,
+            "ns_per_frame": 72.17993229166666,
+            "burn_in_ns": 20824668,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        }
+      ],
+      "finished_ns": 56884885205
+    },
+    {
+      "number": 10,
+      "started_utc": "2026-11-05T06:36:45.499347+00:00",
+      "started_ns": 61886737005,
+      "runs": [
+        {
+          "job_id": "partition-257-256",
+          "started_utc": "2026-11-05T06:36:45.499505+00:00",
+          "started_ns": 61886853161,
+          "finished_ns": 61934712178,
+          "measurement": {
+            "case_id": "partition-257-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9644654,
+            "ns_per_frame": 50.23257291666667,
+            "burn_in_ns": 14390935,
+            "burn_in_cycles": 1,
+            "checksum": "1a05556be99f7c0c",
+            "peak": 0.4286768010865135,
+            "rms": 0.17666214918895765,
+            "state_bytes": 53600,
+            "latency_samples": 384
+          }
+        },
+        {
+          "job_id": "twolevel-4097",
+          "started_utc": "2026-11-05T06:36:45.547402+00:00",
+          "started_ns": 61934750666,
+          "finished_ns": 62024610261,
+          "measurement": {
+            "case_id": "twolevel-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26261015,
+            "ns_per_frame": 136.77611979166667,
+            "burn_in_ns": 38867246,
+            "burn_in_cycles": 1,
+            "checksum": "3b3c9e88b4342816",
+            "peak": 0.4294626377842045,
+            "rms": 0.1809038622231612,
+            "state_bytes": 286464,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-4097-64",
+          "started_utc": "2026-11-05T06:36:45.637298+00:00",
+          "started_ns": 62024647423,
+          "finished_ns": 62115201753,
+          "measurement": {
+            "case_id": "partition-4097-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 26361258,
+            "ns_per_frame": 137.29821875,
+            "burn_in_ns": 39887733,
+            "burn_in_cycles": 1,
+            "checksum": "e59c96e654cc59f8",
+            "peak": 0.42946263778420446,
+            "rms": 0.18089896440998882,
+            "state_bytes": 210224,
+            "latency_samples": 2112
+          }
+        },
+        {
+          "job_id": "hybrid-1025",
+          "started_utc": "2026-11-05T06:36:45.727885+00:00",
+          "started_ns": 62115234354,
+          "finished_ns": 62178328662,
+          "measurement": {
+            "case_id": "hybrid-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 17272829,
+            "ns_per_frame": 89.96265104166666,
+            "burn_in_ns": 25930129,
+            "burn_in_cycles": 1,
+            "checksum": "14e4e8039e2e6932",
+            "peak": 0.433716070581218,
+            "rms": 0.1833836328951556,
+            "state_bytes": 59960,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "direct-1025",
+          "started_utc": "2026-11-05T06:36:45.791019+00:00",
+          "started_ns": 62178368100,
+          "finished_ns": 62399158082,
+          "measurement": {
+            "case_id": "direct-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 69917372,
+            "ns_per_frame": 364.1529791666667,
+            "burn_in_ns": 104484768,
+            "burn_in_cycles": 1,
+            "checksum": "424ddfc90a6a3edf",
+            "peak": 0.43371607058123873,
+            "rms": 0.18338363289516413,
+            "state_bytes": 36992,
+            "latency_samples": 512
+          }
+        },
+        {
+          "job_id": "hybrid-4097",
+          "started_utc": "2026-11-05T06:36:46.011844+00:00",
+          "started_ns": 62399192453,
+          "finished_ns": 62502630266,
+          "measurement": {
+            "case_id": "hybrid-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 30798460,
+            "ns_per_frame": 160.40864583333334,
+            "burn_in_ns": 46156257,
+            "burn_in_cycles": 1,
+            "checksum": "ba4469c9e7d90356",
+            "peak": 0.4294626377842044,
+            "rms": 0.1809038622231612,
+            "state_bytes": 209720,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "direct-4097",
+          "started_utc": "2026-11-05T06:36:46.115315+00:00",
+          "started_ns": 62502663683,
+          "finished_ns": 63351917912,
+          "measurement": {
+            "case_id": "direct-4097",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 279362165,
+            "ns_per_frame": 1455.0112760416666,
+            "burn_in_ns": 419134167,
+            "burn_in_cycles": 1,
+            "checksum": "6e0244ba032fb97e",
+            "peak": 0.4294626377842877,
+            "rms": 0.18090386222319568,
+            "state_bytes": 147584,
+            "latency_samples": 2048
+          }
+        },
+        {
+          "job_id": "partition-257-64",
+          "started_utc": "2026-11-05T06:36:46.964613+00:00",
+          "started_ns": 63351961978,
+          "finished_ns": 63390504337,
+          "measurement": {
+            "case_id": "partition-257-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 8923748,
+            "ns_per_frame": 46.47785416666667,
+            "burn_in_ns": 13755147,
+            "burn_in_cycles": 1,
+            "checksum": "30bd5ed2d7b84e2e",
+            "peak": 0.42867680108651357,
+            "rms": 0.1766963061183117,
+            "state_bytes": 23024,
+            "latency_samples": 192
+          }
+        },
+        {
+          "job_id": "hybrid-257",
+          "started_utc": "2026-11-05T06:36:47.003193+00:00",
+          "started_ns": 63390541353,
+          "finished_ns": 63441927465,
+          "measurement": {
+            "case_id": "hybrid-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13372167,
+            "ns_per_frame": 69.646703125,
+            "burn_in_ns": 20319429,
+            "burn_in_cycles": 1,
+            "checksum": "47bfbc0b79d5da40",
+            "peak": 0.4286768010865135,
+            "rms": 0.1766672482575314,
+            "state_bytes": 22520,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-4097-256",
+          "started_utc": "2026-11-05T06:36:47.054608+00:00",
+          "started_ns": 63441957307,
+          "finished_ns": 63494465290,
+          "measurement": {
+            "case_id": "partition-4097-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 13740112,
+            "ns_per_frame": 71.56308333333334,
+            "burn_in_ns": 20691883,
+            "burn_in_cycles": 1,
+            "checksum": "c070144c894d7b30",
+            "peak": 0.42946263778420446,
+            "rms": 0.18091789235028985,
+            "state_bytes": 238640,
+            "latency_samples": 2304
+          }
+        },
+        {
+          "job_id": "bypass",
+          "started_utc": "2026-11-05T06:36:47.107149+00:00",
+          "started_ns": 63494498258,
+          "finished_ns": 63516691891,
+          "measurement": {
+            "case_id": "bypass",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 521912,
+            "ns_per_frame": 2.7182916666666666,
+            "burn_in_ns": 10102575,
+            "burn_in_cycles": 73,
+            "checksum": "516444d711d1a110",
+            "peak": 0.3591418366473307,
+            "rms": 0.14008907123739747,
+            "state_bytes": 0,
+            "latency_samples": 0
+          }
+        },
+        {
+          "job_id": "partition-1025-256",
+          "started_utc": "2026-11-05T06:36:47.129371+00:00",
+          "started_ns": 63516720419,
+          "finished_ns": 63558881947,
+          "measurement": {
+            "case_id": "partition-1025-256",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 10321266,
+            "ns_per_frame": 53.75659375,
+            "burn_in_ns": 15534302,
+            "burn_in_cycles": 1,
+            "checksum": "2053d0ff27c161d0",
+            "peak": 0.43371607058121786,
+            "rms": 0.1833860267944133,
+            "state_bytes": 90608,
+            "latency_samples": 768
+          }
+        },
+        {
+          "job_id": "direct-257",
+          "started_utc": "2026-11-05T06:36:47.171564+00:00",
+          "started_ns": 63558913607,
+          "finished_ns": 63625492575,
+          "measurement": {
+            "case_id": "direct-257",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 18462259,
+            "ns_per_frame": 96.15759895833334,
+            "burn_in_ns": 27574674,
+            "burn_in_cycles": 1,
+            "checksum": "ea036554488d5736",
+            "peak": 0.4286768010865188,
+            "rms": 0.17666724825753358,
+            "state_bytes": 9344,
+            "latency_samples": 128
+          }
+        },
+        {
+          "job_id": "partition-1025-64",
+          "started_utc": "2026-11-05T06:36:47.238192+00:00",
+          "started_ns": 63625540818,
+          "finished_ns": 63674703219,
+          "measurement": {
+            "case_id": "partition-1025-64",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 12728358,
+            "ns_per_frame": 66.29353125,
+            "burn_in_ns": 18846967,
+            "burn_in_cycles": 1,
+            "checksum": "d92a1ad2c8cbf9d6",
+            "peak": 0.4337160705812179,
+            "rms": 0.18335023768251651,
+            "state_bytes": 60464,
+            "latency_samples": 576
+          }
+        },
+        {
+          "job_id": "twolevel-1025",
+          "started_utc": "2026-11-05T06:36:47.287394+00:00",
+          "started_ns": 63674743025,
+          "finished_ns": 63759395474,
+          "measurement": {
+            "case_id": "twolevel-1025",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 24233830,
+            "ns_per_frame": 126.21786458333334,
+            "burn_in_ns": 36485146,
+            "burn_in_cycles": 1,
+            "checksum": "99386c4b4a5f845a",
+            "peak": 0.43371607058121797,
+            "rms": 0.1833836328951556,
+            "state_bytes": 138720,
+            "latency_samples": 512
+          }
+        }
+      ],
+      "finished_ns": 63759423370
+    }
+  ],
+  "finished_utc": "2026-11-05T06:36:47.373925+00:00",
+  "analysis": {
+    "unit": "ns/stereo-frame",
+    "method": "paired two-sided t, Holm across predeclared comparisons",
+    "summaries": {
+      "bypass": {
+        "mean": 2.6831578124999997,
+        "sd": 0.15617523361755592,
+        "median": 2.6881510416666665,
+        "min": 2.484015625,
+        "max": 3.02234375
+      },
+      "direct-257": {
+        "mean": 96.03583541666667,
+        "sd": 0.47965862803186227,
+        "median": 96.13400260416667,
+        "min": 95.23643229166667,
+        "max": 96.71046875
+      },
+      "partition-257-64": {
+        "mean": 46.728651041666666,
+        "sd": 0.4562608001150162,
+        "median": 46.603903645833334,
+        "min": 46.26002604166667,
+        "max": 47.46279166666667
+      },
+      "partition-257-256": {
+        "mean": 49.96846458333333,
+        "sd": 0.4232222757407275,
+        "median": 49.8039453125,
+        "min": 49.43731770833333,
+        "max": 50.745296875
+      },
+      "hybrid-257": {
+        "mean": 70.102990625,
+        "sd": 0.8691611289761361,
+        "median": 69.72257291666666,
+        "min": 69.05016666666667,
+        "max": 71.74930729166667
+      },
+      "direct-1025": {
+        "mean": 364.4457588541667,
+        "sd": 0.6694557244209199,
+        "median": 364.3358828125,
+        "min": 363.65230729166666,
+        "max": 366.102765625
+      },
+      "partition-1025-64": {
+        "mean": 65.82019791666667,
+        "sd": 0.4926124719737887,
+        "median": 65.793875,
+        "min": 65.06938020833333,
+        "max": 66.472359375
+      },
+      "partition-1025-256": {
+        "mean": 54.147181770833335,
+        "sd": 0.3738389880717616,
+        "median": 54.14820052083333,
+        "min": 53.60108854166667,
+        "max": 54.575302083333334
+      },
+      "hybrid-1025": {
+        "mean": 89.79424895833333,
+        "sd": 1.5843091920565615,
+        "median": 89.7355546875,
+        "min": 87.78416145833333,
+        "max": 91.80469791666667
+      },
+      "twolevel-1025": {
+        "mean": 127.03776875,
+        "sd": 1.0033433562463687,
+        "median": 126.74837239583334,
+        "min": 125.431390625,
+        "max": 128.78047916666668
+      },
+      "direct-4097": {
+        "mean": 1456.7256572916667,
+        "sd": 2.9725866412807793,
+        "median": 1455.9136510416665,
+        "min": 1454.3989479166667,
+        "max": 1464.563859375
+      },
+      "partition-4097-64": {
+        "mean": 137.34827916666666,
+        "sd": 0.6743600850217903,
+        "median": 137.43962239583334,
+        "min": 136.19366145833334,
+        "max": 138.10046354166667
+      },
+      "partition-4097-256": {
+        "mean": 71.75394479166667,
+        "sd": 0.4247562047140045,
+        "median": 71.70746875,
+        "min": 71.13305729166666,
+        "max": 72.46436979166667
+      },
+      "hybrid-4097": {
+        "mean": 160.51274947916667,
+        "sd": 1.5231453154010144,
+        "median": 160.03742708333334,
+        "min": 159.07071354166666,
+        "max": 164.19049479166668
+      },
+      "twolevel-4097": {
+        "mean": 135.82542760416666,
+        "sd": 1.4352600414940202,
+        "median": 135.80649739583333,
+        "min": 133.79528645833332,
+        "max": 138.40277604166667
+      }
+    },
+    "comparisons": [
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 96.03583541666667,
+          "sd": 0.47965862803186227,
+          "median": 96.13400260416667,
+          "min": 95.23643229166667,
+          "max": 96.71046875
+        },
+        "after": {
+          "mean": 46.728651041666666,
+          "sd": 0.4562608001150162,
+          "median": 46.603903645833334,
+          "min": 46.26002604166667,
+          "max": 47.46279166666667
+        },
+        "difference": {
+          "mean": -49.307184375,
+          "sd": 0.8294230591077727,
+          "median": -49.630783854166665,
+          "min": -50.4395,
+          "max": -47.773640625000006
+        },
+        "differences_ns": [
+          -49.93628124999999,
+          -49.92032291666667,
+          -49.777390625,
+          -47.773640625000006,
+          -49.58182291666667,
+          -50.4395,
+          -48.721072916666664,
+          -48.801911458333336,
+          -48.44015625,
+          -49.67974479166667
+        ],
+        "df": 9,
+        "t": -187.98971878427812,
+        "p": 1.734648743980314e-17,
+        "ci95": [
+          -49.900517888304066,
+          -48.713850861695946
+        ],
+        "shapiro_p": 0.46948281917020235,
+        "lag1": -0.07394525939742451,
+        "reference": "direct-257",
+        "candidate": "partition-257-64",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.48657515019187386,
+        "p_holm": 6.938594975921257e-17
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 96.03583541666667,
+          "sd": 0.47965862803186227,
+          "median": 96.13400260416667,
+          "min": 95.23643229166667,
+          "max": 96.71046875
+        },
+        "after": {
+          "mean": 49.96846458333333,
+          "sd": 0.4232222757407275,
+          "median": 49.8039453125,
+          "min": 49.43731770833333,
+          "max": 50.745296875
+        },
+        "difference": {
+          "mean": -46.067370833333335,
+          "sd": 0.7539045054423934,
+          "median": -46.2385703125,
+          "min": -47.27315104166667,
+          "max": -44.50352604166667
+        },
+        "differences_ns": [
+          -46.655046875,
+          -45.76530729166667,
+          -46.23078125000001,
+          -45.34508333333334,
+          -46.3355625,
+          -47.27315104166667,
+          -46.39386458333333,
+          -46.246359375,
+          -44.50352604166667,
+          -45.92502604166667
+        ],
+        "df": 9,
+        "t": -193.2311275463969,
+        "p": 1.3544059226799879e-17,
+        "ci95": [
+          -46.60668162774395,
+          -45.52806003892272
+        ],
+        "shapiro_p": 0.6810872906804151,
+        "lag1": 0.038475312674485646,
+        "reference": "direct-257",
+        "candidate": "partition-257-256",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.520310614954691,
+        "p_holm": 6.77202961339994e-17
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 96.03583541666667,
+          "sd": 0.47965862803186227,
+          "median": 96.13400260416667,
+          "min": 95.23643229166667,
+          "max": 96.71046875
+        },
+        "after": {
+          "mean": 70.102990625,
+          "sd": 0.8691611289761361,
+          "median": 69.72257291666666,
+          "min": 69.05016666666667,
+          "max": 71.74930729166667
+        },
+        "difference": {
+          "mean": -25.932844791666668,
+          "sd": 0.9377727847795116,
+          "median": -26.26420572916667,
+          "min": -26.963479166666673,
+          "max": -24.431041666666673
+        },
+        "differences_ns": [
+          -24.94034895833333,
+          -24.431041666666673,
+          -26.88471354166667,
+          -24.54471875,
+          -26.268145833333335,
+          -26.963479166666673,
+          -26.32618229166667,
+          -26.260265625000002,
+          -26.19865625,
+          -26.510895833333336
+        ],
+        "df": 9,
+        "t": -87.44853452809764,
+        "p": 1.69437010486784e-14,
+        "ci95": [
+          -26.603687029490033,
+          -25.262002553843303
+        ],
+        "shapiro_p": 0.04169993484656613,
+        "lag1": -0.07550259369192287,
+        "reference": "direct-257",
+        "candidate": "hybrid-257",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.7299669995147862,
+        "p_holm": 5.08311031460352e-14
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 46.728651041666666,
+          "sd": 0.4562608001150162,
+          "median": 46.603903645833334,
+          "min": 46.26002604166667,
+          "max": 47.46279166666667
+        },
+        "after": {
+          "mean": 49.96846458333333,
+          "sd": 0.4232222757407275,
+          "median": 49.8039453125,
+          "min": 49.43731770833333,
+          "max": 50.745296875
+        },
+        "difference": {
+          "mean": 3.2398135416666656,
+          "sd": 0.6367235910537009,
+          "median": 3.263747395833331,
+          "min": 2.3272083333333313,
+          "max": 4.155015624999997
+        },
+        "differences_ns": [
+          3.281234374999997,
+          4.155015624999997,
+          3.5466093749999956,
+          2.428557291666664,
+          3.246260416666665,
+          3.16634895833333,
+          2.3272083333333313,
+          2.555552083333339,
+          3.9366302083333338,
+          3.754718750000002
+        ],
+        "df": 9,
+        "t": 16.090482793277594,
+        "p": 6.123836936635161e-08,
+        "ci95": [
+          2.7843289236119593,
+          3.695298159721372
+        ],
+        "shapiro_p": 0.5296265945429347,
+        "lag1": 0.18162385180169094,
+        "reference": "partition-257-64",
+        "candidate": "partition-257-256",
+        "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6",
+        "mean_ratio": 1.0693324859469582,
+        "p_holm": 6.123836936635161e-08
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 364.4457588541667,
+          "sd": 0.6694557244209199,
+          "median": 364.3358828125,
+          "min": 363.65230729166666,
+          "max": 366.102765625
+        },
+        "after": {
+          "mean": 65.82019791666667,
+          "sd": 0.4926124719737887,
+          "median": 65.793875,
+          "min": 65.06938020833333,
+          "max": 66.472359375
+        },
+        "difference": {
+          "mean": -298.62556093750004,
+          "sd": 0.8110679609768079,
+          "median": -298.2052682291667,
+          "min": -300.17329166666667,
+          "max": -297.8594479166667
+        },
+        "differences_ns": [
+          -299.05639583333334,
+          -298.1302708333333,
+          -297.99403125,
+          -299.6653229166667,
+          -299.0444635416667,
+          -298.280265625,
+          -300.17329166666667,
+          -297.94328125000004,
+          -298.10883854166667,
+          -297.8594479166667
+        ],
+        "df": 9,
+        "t": -1164.312962098265,
+        "p": 1.2948857285810709e-24,
+        "ci95": [
+          -299.2057640045963,
+          -298.0453578704037
+        ],
+        "shapiro_p": 0.05724982505235609,
+        "lag1": -0.1953143052395969,
+        "reference": "direct-1025",
+        "candidate": "partition-1025-64",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.18060355023367053,
+        "p_holm": 1.2931077124528641e-23
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 364.4457588541667,
+          "sd": 0.6694557244209199,
+          "median": 364.3358828125,
+          "min": 363.65230729166666,
+          "max": 366.102765625
+        },
+        "after": {
+          "mean": 54.147181770833335,
+          "sd": 0.3738389880717616,
+          "median": 54.14820052083333,
+          "min": 53.60108854166667,
+          "max": 54.575302083333334
+        },
+        "difference": {
+          "mean": -310.2985770833334,
+          "sd": 0.7136438723427545,
+          "median": -310.20877083333335,
+          "min": -311.98844270833337,
+          "max": -309.3880416666667
+        },
+        "differences_ns": [
+          -310.7819791666667,
+          -310.42055208333335,
+          -310.05121875,
+          -310.19255208333334,
+          -309.71688020833335,
+          -309.3880416666667,
+          -311.98844270833337,
+          -310.22498958333335,
+          -309.8247291666667,
+          -310.3963854166667
+        ],
+        "df": 9,
+        "t": -1374.9858946751779,
+        "p": 2.8985325844462825e-25,
+        "ci95": [
+          -310.80908715581734,
+          -309.7880670108493
+        ],
+        "shapiro_p": 0.14749411712523497,
+        "lag1": -0.232400651434822,
+        "reference": "direct-1025",
+        "candidate": "partition-1025-256",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.14857404827833484,
+        "p_holm": 3.1883858428909106e-24
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 364.4457588541667,
+          "sd": 0.6694557244209199,
+          "median": 364.3358828125,
+          "min": 363.65230729166666,
+          "max": 366.102765625
+        },
+        "after": {
+          "mean": 89.79424895833333,
+          "sd": 1.5843091920565615,
+          "median": 89.7355546875,
+          "min": 87.78416145833333,
+          "max": 91.80469791666667
+        },
+        "difference": {
+          "mean": -274.6515098958333,
+          "sd": 1.3083746769854154,
+          "median": -274.2441979166667,
+          "min": -276.4179270833333,
+          "max": -272.58348958333335
+        },
+        "differences_ns": [
+          -276.204125,
+          -273.90104166666663,
+          -274.1438489583333,
+          -273.2531979166667,
+          -275.8638125,
+          -275.6592604166667,
+          -274.29806770833335,
+          -276.4179270833333,
+          -272.58348958333335,
+          -274.190328125
+        ],
+        "df": 9,
+        "t": -663.8192784931055,
+        "p": 2.0341632155388525e-22,
+        "ci95": [
+          -275.587464756612,
+          -273.71555503505465
+        ],
+        "shapiro_p": 0.43121108118519735,
+        "lag1": -0.2985116415600069,
+        "reference": "direct-1025",
+        "candidate": "hybrid-1025",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.2463857701092485,
+        "p_holm": 1.4770340158852722e-21
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 364.4457588541667,
+          "sd": 0.6694557244209199,
+          "median": 364.3358828125,
+          "min": 363.65230729166666,
+          "max": 366.102765625
+        },
+        "after": {
+          "mean": 127.03776875,
+          "sd": 1.0033433562463687,
+          "median": 126.74837239583334,
+          "min": 125.431390625,
+          "max": 128.78047916666668
+        },
+        "difference": {
+          "mean": -237.4079901041667,
+          "sd": 1.1188432382064302,
+          "median": -237.73855989583336,
+          "min": -238.86079166666667,
+          "max": -234.87182812499998
+        },
+        "differences_ns": [
+          -237.80540625,
+          -236.35111458333333,
+          -234.87182812499998,
+          -237.43252604166668,
+          -238.86079166666667,
+          -237.0361979166667,
+          -238.30980208333335,
+          -237.73124479166668,
+          -237.745875,
+          -237.93511458333336
+        ],
+        "df": 9,
+        "t": -671.0055151742056,
+        "p": 1.8462925198565903e-22,
+        "ci95": [
+          -238.20836234131625,
+          -236.60761786701713
+        ],
+        "shapiro_p": 0.18339375743215203,
+        "lag1": 0.17361686453860606,
+        "reference": "direct-1025",
+        "candidate": "twolevel-1025",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.34857798633577813,
+        "p_holm": 1.4770340158852722e-21
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 65.82019791666667,
+          "sd": 0.4926124719737887,
+          "median": 65.793875,
+          "min": 65.06938020833333,
+          "max": 66.472359375
+        },
+        "after": {
+          "mean": 54.147181770833335,
+          "sd": 0.3738389880717616,
+          "median": 54.14820052083333,
+          "min": 53.60108854166667,
+          "max": 54.575302083333334
+        },
+        "difference": {
+          "mean": -11.673016145833333,
+          "sd": 0.6915198620885483,
+          "median": -11.7703671875,
+          "min": -12.5369375,
+          "max": -10.527229166666665
+        },
+        "differences_ns": [
+          -11.725583333333333,
+          -12.29028125,
+          -12.057187499999998,
+          -10.527229166666665,
+          -10.67241666666667,
+          -11.107776041666668,
+          -11.815151041666667,
+          -12.281708333333334,
+          -11.715890625000007,
+          -12.5369375
+        ],
+        "df": 9,
+        "t": -53.37998256950547,
+        "p": 1.4284401962361905e-12,
+        "ci95": [
+          -12.167699654794259,
+          -11.178332636872408
+        ],
+        "shapiro_p": 0.302879648109856,
+        "lag1": 0.41538769676077786,
+        "reference": "partition-1025-64",
+        "candidate": "partition-1025-256",
+        "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6",
+        "mean_ratio": 0.8226529771209097,
+        "p_holm": 2.856880392472381e-12
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 1456.7256572916667,
+          "sd": 2.9725866412807793,
+          "median": 1455.9136510416665,
+          "min": 1454.3989479166667,
+          "max": 1464.563859375
+        },
+        "after": {
+          "mean": 137.34827916666666,
+          "sd": 0.6743600850217903,
+          "median": 137.43962239583334,
+          "min": 136.19366145833334,
+          "max": 138.10046354166667
+        },
+        "difference": {
+          "mean": -1319.377378125,
+          "sd": 2.872012231188403,
+          "median": -1318.7220729166665,
+          "min": -1326.4633958333334,
+          "max": -1316.9069895833334
+        },
+        "differences_ns": [
+          -1318.76940625,
+          -1319.462,
+          -1326.4633958333334,
+          -1321.8360208333334,
+          -1316.9069895833334,
+          -1318.6747395833333,
+          -1317.12234375,
+          -1319.2162447916667,
+          -1317.6095833333331,
+          -1317.7130572916667
+        ],
+        "df": 9,
+        "t": -1452.7227853934992,
+        "p": 1.7669266441686216e-25,
+        "ci95": [
+          -1321.4318919086127,
+          -1317.3228643413868
+        ],
+        "shapiro_p": 0.00873199398815659,
+        "lag1": 0.2579290098666217,
+        "reference": "direct-4097",
+        "candidate": "partition-4097-64",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.09428561821449863,
+        "p_holm": 2.161450030753891e-24
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 1456.7256572916667,
+          "sd": 2.9725866412807793,
+          "median": 1455.9136510416665,
+          "min": 1454.3989479166667,
+          "max": 1464.563859375
+        },
+        "after": {
+          "mean": 71.75394479166667,
+          "sd": 0.4247562047140045,
+          "median": 71.70746875,
+          "min": 71.13305729166666,
+          "max": 72.46436979166667
+        },
+        "difference": {
+          "mean": -1384.9717125,
+          "sd": 2.994490625111736,
+          "median": -1384.2813307291667,
+          "min": -1392.831234375,
+          "max": -1382.5373020833333
+        },
+        "differences_ns": [
+          -1384.4743802083333,
+          -1384.4515,
+          -1392.831234375,
+          -1386.8338541666667,
+          -1383.0873229166666,
+          -1384.2858125,
+          -1382.5373020833333,
+          -1384.2768489583332,
+          -1383.4906770833331,
+          -1383.4481927083334
+        ],
+        "df": 9,
+        "t": -1462.5743255551085,
+        "p": 1.6626538698106854e-25,
+        "ci95": [
+          -1387.1138420485381,
+          -1382.8295829514618
+        ],
+        "shapiro_p": 0.0007177788707576646,
+        "lag1": 0.19114779662216383,
+        "reference": "direct-4097",
+        "candidate": "partition-4097-256",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.049257006240331525,
+        "p_holm": 2.161450030753891e-24
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 1456.7256572916667,
+          "sd": 2.9725866412807793,
+          "median": 1455.9136510416665,
+          "min": 1454.3989479166667,
+          "max": 1464.563859375
+        },
+        "after": {
+          "mean": 160.51274947916667,
+          "sd": 1.5231453154010144,
+          "median": 160.03742708333334,
+          "min": 159.07071354166666,
+          "max": 164.19049479166668
+        },
+        "difference": {
+          "mean": -1296.2129078125,
+          "sd": 2.268478628661744,
+          "median": -1295.6273645833335,
+          "min": -1300.3733645833333,
+          "max": -1292.3766510416667
+        },
+        "differences_ns": [
+          -1295.6429375,
+          -1297.3263489583333,
+          -1300.3733645833333,
+          -1298.7110260416666,
+          -1292.3766510416667,
+          -1297.2153177083335,
+          -1294.820328125,
+          -1295.6117916666667,
+          -1295.4486822916665,
+          -1294.6026302083333
+        ],
+        "df": 9,
+        "t": -1806.9313368914127,
+        "p": 2.479654003738187e-26,
+        "ci95": [
+          -1297.8356796655598,
+          -1294.59013595944
+        ],
+        "shapiro_p": 0.8689787571587037,
+        "lag1": 0.044574540481673704,
+        "reference": "direct-4097",
+        "candidate": "hybrid-4097",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.11018735660741416,
+        "p_holm": 3.4715156052334617e-25
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 1456.7256572916667,
+          "sd": 2.9725866412807793,
+          "median": 1455.9136510416665,
+          "min": 1454.3989479166667,
+          "max": 1464.563859375
+        },
+        "after": {
+          "mean": 135.82542760416666,
+          "sd": 1.4352600414940202,
+          "median": 135.80649739583333,
+          "min": 133.79528645833332,
+          "max": 138.40277604166667
+        },
+        "difference": {
+          "mean": -1320.9002296875,
+          "sd": 3.5870214867932226,
+          "median": -1320.44103125,
+          "min": -1329.3959270833334,
+          "max": -1316.2704791666667
+        },
+        "differences_ns": [
+          -1322.2537916666668,
+          -1321.1336093749999,
+          -1329.3959270833334,
+          -1320.863828125,
+          -1318.438328125,
+          -1322.9548958333335,
+          -1316.2704791666667,
+          -1319.438046875,
+          -1320.0182343749998,
+          -1318.23515625
+        ],
+        "df": 9,
+        "t": -1164.4907350098772,
+        "p": 1.293107712452864e-24,
+        "ci95": [
+          -1323.4662302799427,
+          -1318.3342290950575
+        ],
+        "shapiro_p": 0.16268419853148058,
+        "lag1": -0.015175551087869908,
+        "reference": "direct-4097",
+        "candidate": "twolevel-4097",
+        "question": "\u540c\u4e00\u306e\u7dda\u5f62\u4f4d\u76f8EQ FIR: \u5bfe\u79f0\u76f4\u63a5\u548c\u3068half-spectrum FFT\u7573\u8fbc\u307f\u306e\u51e6\u7406\u8ca0\u8377",
+        "mean_ratio": 0.09324022469453326,
+        "p_holm": 1.2931077124528641e-23
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 137.34827916666666,
+          "sd": 0.6743600850217903,
+          "median": 137.43962239583334,
+          "min": 136.19366145833334,
+          "max": 138.10046354166667
+        },
+        "after": {
+          "mean": 71.75394479166667,
+          "sd": 0.4247562047140045,
+          "median": 71.70746875,
+          "min": 71.13305729166666,
+          "max": 72.46436979166667
+        },
+        "difference": {
+          "mean": -65.594334375,
+          "sd": 0.4824661712013479,
+          "median": -65.65802343749999,
+          "min": -66.36783854166667,
+          "max": -64.98949999999999
+        },
+        "differences_ns": [
+          -65.70497395833334,
+          -64.98949999999999,
+          -66.36783854166667,
+          -64.99783333333332,
+          -66.18033333333334,
+          -65.61107291666666,
+          -65.41495833333333,
+          -65.06060416666668,
+          -65.88109375000002,
+          -65.73513541666665
+        ],
+        "df": 9,
+        "t": -429.93169388680604,
+        "p": 1.0143531235056441e-20,
+        "ci95": [
+          -65.9394698824661,
+          -65.24919886753388
+        ],
+        "shapiro_p": 0.4871373343767962,
+        "lag1": -0.653574376321515,
+        "reference": "partition-4097-64",
+        "candidate": "partition-4097-256",
+        "question": "\u5206\u527264\u5bfe256: \u8ffd\u52a0\u9045\u5ef6\u3068CPU\u8ca0\u8377\u306e\u4ea4\u63db\u6761\u4ef6",
+        "mean_ratio": 0.5224233257745888,
+        "p_holm": 6.086118741033865e-20
+      }
+    ]
+  }
+}

@@ -9,6 +9,7 @@ cd eq_phaser
 bash code/build.sh
 local-sources/tests
 local-sources/test-second
+local-sources/test-fir
 local-sources/test-bench symmetric_fir_matches_direct_convolution
 python code/analyze.py eq-static
 python code/analyze.py eq-transient
@@ -17,7 +18,14 @@ python code/analyze_phaser_ltv.py
 python code/analyze_precision.py
 python code/analyze_control.py
 python code/analyze_nyquist.py
+python code/analyze_feedback_second.py
+python code/analyze_ftz.py
+python code/analyze_eq_stability.py
+python code/analyze_dry_tap.py
+python code/analyze_minimum_phase.py
 python code/summarize_benchmark.py
+python code/summarize_benchmark_v2.py
+python code/summarize_benchmark_fir.py
 ```
 
 Pythonには上記のNumPy/SciPy/Matplotlibが必要。`MPLCONFIGDIR`はスクリプトが作業ディレクトリ内へ設定する。個人の絶対パスや製品リポジトリへの参照は不要。入力・出力の一時rawファイルは各レンダリング完了時に削除する。恒久保存するデータは`data/`、図は`figures/`。
@@ -39,3 +47,5 @@ runnerの引数に`eq_phaser/EQPH01-plan.json`と別の結果ファイルを指�
 `data/EQPH01-performance.json`に全観測値・実行順・環境・binary/runner/統計コードのhashがある。`data/bench-functional-smoke.json`はCPU18での機能確認であり、性能結果として使用しない。
 
 独立試作コードのライセンスはAGPL-3.0-only、著作権者はYusuke Oda。許諾文は`LICENSE`に収録する。一次文献の本文は各出典から参照する。
+
+EQPH02は33条件・23比較・seed511052、EQPH03は15条件・14比較・seed511053。同じrunnerへ対応するplanと別の結果ファイルを渡す。性能用ソースは各`snapshots/eqph02/`・`snapshots/eqph03/`へ固定しており、後から追加した試作と混同しない。

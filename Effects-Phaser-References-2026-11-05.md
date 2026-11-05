@@ -12,3 +12,5 @@
 | Aaron Wishnick, [Time-Varying Filters for Musical Applications](https://www.dafx.de/paper-archive/2014/dafx14_aaron_wishnick_time_varying_filters_for_.pdf), DAFx-14 | 固定伝達関数だけでは時変の安定性・過渡応答を判断できない理由。 |
 
 固定時の伝達関数はPythonの複素式とRustのインパルス出力で独立に照合した。正規化Latticeは直交行列の恒等式も検証する。これらの検証と、音楽的に好ましい変調の選択は別の判断になる。
+
+- Vadim Zavalishin, [The Art of VA Filter Design](https://www.discodsp.net/VAFilterDesign.pdf), rev.1.0.3, 2012。著者書籍の公開コピー。第3.10節の線形帰還の代数解と第6.1節のPhaser構成を参照。原音を取る位置も比較条件として明示した。

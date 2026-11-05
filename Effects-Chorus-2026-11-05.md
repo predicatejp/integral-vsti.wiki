@@ -9,6 +9,8 @@
 - [Chorus軌跡での補間誤差](Effects-Delay-Interpolation-Varying-2026-11-05)
 - [tap数・LFO・補間のCPU比較](Effects-Delay-Performance-2026-11-05)
 - [allpassの時変特性](Effects-Delay-Allpass-State-2026-11-05)
+- [DM07：tap数・stereo・音量則と聴取音源](Effects-Chorus-Stereo-2026-11-05)
+- [DM09：変調によるaliasと補間誤差](Effects-Delay-Modulation-Alias-2026-11-05)
 - [方式の比較](Effects-Chorus-Comparison-2026-11-05)
 - [参考資料](Effects-Chorus-References-2026-11-05)
 
