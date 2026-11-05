@@ -47,3 +47,11 @@ threshold、attack/release、ceiling、入力gainを段差変更し、内部履�
 ## 再現資料
 
 [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/metrics.json)、[評価コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_initial.py)、[Rust処理器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/dynamics.rs)、[CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/main.rs)。全サンプルは[過渡音](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-transients.npz)、[40 Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-40.npz)、[80 Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-80.npz)、[1 kHz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-1000.npz)、[19 kHz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-19000.npz)、[急変](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/parameter-steps.npz)へ保存した。3レートのsample ceilingを含む[テスト結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/prototype-tests.log)と、[処理中の確保0回の検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/allocations.json)も保存した。
+
+## 高音の非基本波残差
+
+19 kHzの2倍以上の高調波は48 kHzのNyquistより上なので、Nyquist未満の倍音だけを足すTHDでは評価できない。別指標として、基本波bin以外の全FFT成分のRMSを基本波RMSで割った値を示す。折り返された非線形成分に加え、過渡の残りと数値誤差も含むため、純粋なエイリアス量とは呼び分ける。
+
+[[assets/effects-2026-11-05/dynamics/results/initial-audio/high-tone-residual.png|alt=19kHzの全帯域残差]]
+
+[全数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/high-tone-residual.json)、[図の再生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/refresh_initial_figures.py)。THD図・残差図は−130dB以下を下向きマーカーで示し、下限より小さい数値もJSONへ保持した。

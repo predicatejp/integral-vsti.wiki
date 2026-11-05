@@ -1,15 +1,16 @@
-# フェイザー: 実装方式と性能
+# Phaser比較調査
 
-[調査索引](Effects-2026-11-05) / フェイザー
+[調査索引](Effects-2026-11-05) / [Phaser](Effects-Phaser-2026-11-05)
 
-## 比較する問い
+[エフェクタ調査全体](Effects-2026-11-05)
 
-静的ノッチ、時変係数の過渡とエネルギー、段数と負荷を測り、音響目的と計算資源の交換条件を整理する。
+Phaserはオールパスの位相と原音の干渉でノッチを動かす。段数やQで形を選び、LFO・ステレオ位相・帰還で動きを作る。固定特性が同じ実現形式でも、パラメーター変化時の状態とエネルギーは異なる。
 
-## 方式候補
+- [方式と計算式](Effects-Phaser-Methods-2026-11-05)
+- [音響実験と図](Effects-Phaser-Experiments-2026-11-05)
+- [CPU・メモリ・遅延を含む比較](Effects-Phaser-Comparison-2026-11-05)
+- [公開一次資料](Effects-Phaser-References-2026-11-05)
 
-直接形/転置形/正規化格子/TPTのallpass、2次allpass。
+初回試作では正規化Latticeの固定6段処理がDF1より軽く、係数急変時のエネルギー保存も確認できた。毎sample係数生成では費用が逆転するため、構造と係数更新方法を別々に比較する。二次オールパスはQを追加でき、同じノッチ数でも異なる音響設計になる。
 
-## 調査記録
-
-方式・実験・比較・参考資料をこのページの子ページとして追加する。共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。
+[再現手順と独立試作ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/REPRODUCE.md) · [再現アーカイブ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.tar.gz)

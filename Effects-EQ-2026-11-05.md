@@ -1,15 +1,16 @@
-# EQ: 実装方式と性能
+# EQ比較調査
 
-[調査索引](Effects-2026-11-05) / EQ
+[調査索引](Effects-2026-11-05) / [EQ](Effects-EQ-2026-11-05)
 
-## 比較する問い
+[エフェクタ調査全体](Effects-2026-11-05)
 
-帯域/位相、設定変更時の挙動、段数、遅延と負荷を測り、音響目的と計算資源の交換条件を整理する。
+EQの選択は、処理の軽さ、操作中の挙動、低域の数値精度、位相と遅延、高域の形状を分けると判断しやすい。固定設定で同じ周波数特性のDF1・TDF2・SVFでも、係数を変更した瞬間の挙動は異なる。
 
-## 方式候補
+- [方式と計算式](Effects-EQ-Methods-2026-11-05)
+- [音響実験と図](Effects-EQ-Experiments-2026-11-05)
+- [CPU・メモリ・遅延を含む比較](Effects-EQ-Comparison-2026-11-05)
+- [公開一次資料](Effects-EQ-References-2026-11-05)
 
-biquad DF1/TDF2、TPT SVF、線形位相FIR。
+固定3段の試作ではTDF2が最も軽かった。一方、DC入力でBellを変更するとTDF2に過渡が現れ、SVFでは低域f32精度にも有利な結果が得られた。線形位相FIRは別の選択軸で、タップ数・遅延・狭帯域の近似誤差を合わせて判断する。
 
-## 調査記録
-
-方式・実験・比較・参考資料をこのページの子ページとして追加する。共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。
+[再現手順と独立試作ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/REPRODUCE.md) · [再現アーカイブ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.tar.gz)
