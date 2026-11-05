@@ -1,0 +1,16 @@
+[Home](Home)
+
+**主要エフェクタ比較**
+
+- [調査索引](Effects-2026-11-05)
+- [共通測定規約](Effects-Protocol-2026-11-05)
+- [リバーブ](Effects-Reverb-2026-11-05)
+- [ディレイ](Effects-Delay-2026-11-05)
+- [コーラス](Effects-Chorus-2026-11-05)
+- [フランジャー](Effects-Flanger-2026-11-05)
+- [フェイザー](Effects-Phaser-2026-11-05)
+- [EQ](Effects-EQ-2026-11-05)
+- [コンプレッサー](Effects-Compressor-2026-11-05)
+- [リミッター](Effects-Limiter-2026-11-05)
+
+[DSP最適化12時間調査](Optimization-12h-2026-11-04)
