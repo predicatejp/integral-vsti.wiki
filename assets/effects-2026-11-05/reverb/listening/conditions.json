@@ -1,0 +1,95 @@
+{
+  "rate": 48000,
+  "duration_seconds": 12,
+  "format": "stereo PCM24 WAV",
+  "events": [
+    {
+      "type": "coincident impulse",
+      "time_seconds": 0.15,
+      "amplitude_each_channel": 0.15
+    },
+    {
+      "type": "8-harmonic sine-sum pluck",
+      "start_seconds": 0.4,
+      "frequencies_hz": [
+        220
+      ],
+      "duration_seconds": 0.9,
+      "decay_seconds": 0.2,
+      "attack_seconds": 0.004,
+      "final_fade_seconds": 0.03,
+      "amplitude": 0.12,
+      "pan": -0.3
+    },
+    {
+      "type": "8-harmonic sine-sum pluck",
+      "start_seconds": 2.0,
+      "frequencies_hz": [
+        110,
+        138.591315,
+        164.813778,
+        220
+      ],
+      "duration_seconds": 1.4,
+      "decay_seconds": 0.7,
+      "attack_seconds": 0.004,
+      "final_fade_seconds": 0.03,
+      "amplitude": 0.16,
+      "pan": 0.0
+    },
+    {
+      "type": "8-harmonic sine-sum pluck",
+      "start_seconds": 4.0,
+      "frequencies_hz": [
+        261.625565
+      ],
+      "duration_seconds": 0.9,
+      "decay_seconds": 0.25,
+      "attack_seconds": 0.004,
+      "final_fade_seconds": 0.03,
+      "amplitude": 0.1,
+      "pan": -0.5
+    },
+    {
+      "type": "8-harmonic sine-sum pluck",
+      "start_seconds": 4.4,
+      "frequencies_hz": [
+        329.627557
+      ],
+      "duration_seconds": 0.9,
+      "decay_seconds": 0.25,
+      "attack_seconds": 0.004,
+      "final_fade_seconds": 0.03,
+      "amplitude": 0.1,
+      "pan": 0.5
+    },
+    {
+      "type": "8-harmonic sine-sum pluck",
+      "start_seconds": 4.8,
+      "frequencies_hz": [
+        391.995436
+      ],
+      "duration_seconds": 0.9,
+      "decay_seconds": 0.25,
+      "attack_seconds": 0.004,
+      "final_fade_seconds": 0.03,
+      "amplitude": 0.1,
+      "pan": -0.25
+    },
+    {
+      "type": "independent stereo noise burst",
+      "start_seconds": 6,
+      "duration_seconds": 0.25,
+      "decay_seconds": 0.035,
+      "uniform_amplitude": 0.13,
+      "rng": "NumPy PCG64 seed2026110514"
+    }
+  ],
+  "shared_final_gain": 1.0,
+  "shared_final_gain_db": 0.0,
+  "global_peak_before_gain": 0.20577961002124426,
+  "dry_wet_examples": "Dry + 0.25 Wet; Dry reference uses same final gain",
+  "normalization": "One common final gain for every file. No individual RMS or peak normalization. No clipping.",
+  "parameters": "Comb/FDN: low-T60 setting2s, damping coefficient derived from6kHz; Plate: decay0.6, damping6kHz; actual frequency-dependent T20 differs by topology, see RV01/RV04/RV05.",
+  "sources": "Frozen independent research kernels, source-origins.json identifies each snapshot."
+}

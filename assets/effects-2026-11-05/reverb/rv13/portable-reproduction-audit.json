@@ -1,0 +1,49 @@
+{
+  "archive_sha256": "64f415c9528955b1007fa3e453f97a17e7229fdab8f8ba66a77de7ef846c493d",
+  "verified_manifest_files": 44,
+  "build_returncode": 0,
+  "binary_sha256_identical": {
+    "fdn-f64": true,
+    "fdn-f32": true
+  },
+  "runs": [
+    {
+      "binary": "fdn-f64",
+      "args": [
+        "diagnostics"
+      ],
+      "stdout": "diagnostic subnormal observation and FP environment restoration passed"
+    },
+    {
+      "binary": "fdn-f64",
+      "args": [
+        "validate",
+        "f64_8_hadamard",
+        "48000",
+        "8"
+      ],
+      "stdout": "validated f64_8_hadamard 48000 8"
+    },
+    {
+      "binary": "fdn-f32",
+      "args": [
+        "diagnostics"
+      ],
+      "stdout": "diagnostic subnormal observation and FP environment restoration passed"
+    },
+    {
+      "binary": "fdn-f32",
+      "args": [
+        "validate",
+        "f32_8_hadamard",
+        "48000",
+        "8"
+      ],
+      "stdout": "validated f32_8_hadamard 48000 8"
+    },
+    {
+      "binary": "reference",
+      "stdout": "{\"cases\":36,\"criterion\":\"all stereo samples to_bits equality with frozen RV05 f64\",\"program_seconds\":0.5,\"tail_seconds\":1}"
+    }
+  ]
+}

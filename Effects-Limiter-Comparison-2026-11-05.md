@@ -76,3 +76,5 @@
 [独立展開での再現確認と資料一覧](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Reproduction-2026-11-05)。
 
 [平均減衰量を揃えた聴取8例](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Listening-2026-11-05)、[無入力120秒と丸めの確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Silence-2026-11-05)。
+
+[3秒burn-inによる別の確認測定](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)では、初回の固定方式・条件・実行ファイルを用い、各族の効果量と検定を独立に保存する。

@@ -1,0 +1,33 @@
+{
+  "rate": 48000,
+  "decay_IR_lengths_seconds": [
+    12,
+    24,
+    48
+  ],
+  "plate_decay_values": [
+    0.6,
+    0.92
+  ],
+  "plate_modulation": [
+    false,
+    true
+  ],
+  "damping_hz": 6000,
+  "rt_estimator": "Backwards integrated squared signal; linear fit -5..-25dB extrapolated to60dB; no extrapolation beyond the actual captured decay before integration",
+  "bandpass": "SciPy butter N4 prototype, eight poles after bandpass transform",
+  "density_input": "RV11 left-only impulses, AP0/AP4, orders4/8/16,Householder/Hadamard",
+  "density_windows_ms": [
+    10,
+    20,
+    40
+  ],
+  "density_hop_ms": 5,
+  "thresholds": [
+    0.8,
+    0.9,
+    1.0
+  ],
+  "sustained": "Twenty consecutive hop centers (95ms from first tolast). Start time reported. Missing crossing within observed 1.5s is null, not infinity.",
+  "source_data": "RV11 full waveforms downloadable separately or reproducible by input_diffusion_coloration.py"
+}

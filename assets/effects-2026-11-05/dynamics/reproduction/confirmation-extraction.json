@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "entry": [
+        "common/audit_confirmations.py",
+        "--metadata-only",
+        "--family",
+        "DX01",
+        "--output",
+        "dynamics/results/reproduced-DX01-audit.json"
+      ],
+      "result": {
+        "families": 1,
+        "all_selected_passed": true,
+        "failed": []
+      }
+    },
+    {
+      "entry": [
+        "dynamics/confirmation_summary.py"
+      ],
+      "result": {
+        "completed": [
+          "DX01"
+        ],
+        "comparisons": 42
+      }
+    }
+  ],
+  "source_files": 250,
+  "scope": "fresh extraction; recorded-hash audit and figure/statistical-summary regeneration"
+}

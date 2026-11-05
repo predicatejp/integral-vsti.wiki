@@ -1,0 +1,2067 @@
+{
+  "status": "passed",
+  "extraction_directory": "<independent-temporary-directory>",
+  "packages": [
+    {
+      "archive": "reverb/results/rv14/reproduction.tar.gz",
+      "archive_sha256": "2cd852e78d8f7a6f629818d51219563d67fb84327d14b40e2ef02a419d16b0b3",
+      "safe_regular_members_only": true,
+      "source_manifest_files": 21,
+      "source_manifest_match": true,
+      "commands": [
+        {
+          "readme_command": "rustc --edition=2024 -D warnings -C opt-level=3 -C panic=abort -C codegen-units=16 reverb/snapshots/rv04/plate_main.rs -o reverb/snapshots/rv04/plate",
+          "exit_code": 0,
+          "elapsed_seconds": 0.30553168058395386,
+          "output": ""
+        },
+        {
+          "readme_command": "rustc --edition=2024 -D warnings -C opt-level=3 -C panic=abort -C codegen-units=16 reverb/snapshots/rv05/fdn_diffusion_main.rs -o reverb/snapshots/rv05/fdn_diffusion",
+          "exit_code": 0,
+          "elapsed_seconds": 1.1393534876406193,
+          "output": ""
+        },
+        {
+          "readme_command": "python3 reverb/analysis/input_diffusion_coloration.py",
+          "exit_code": 0,
+          "elapsed_seconds": 5.888011194765568,
+          "output": "4_house {'single_path_max_complex_error_vs_analytic_allpass': 7.182325845178639e-09, 'single_path_max_abs_magnitude_ratio_db': 8.196385833922926e-07, 'single_path_p99_abs_magnitude_ratio_db': 6.446406424917305e-09, 'mono_p99_abs_magnitude_ratio_db': 19.36762161293666, 'left_energy_ratio': 1.0, 'left_ap0_ned_first_0_9_seconds': 0.815, 'left_ap4_ned_first_0_9_seconds': 0.205, 'mono_ap0_ned_first_0_9_seconds': 0.75, 'mono_ap4_ned_first_0_9_seconds': 0.16}\n4_hadamard {'single_path_max_complex_error_vs_analytic_allpass': 2.516086894388536e-09, 'single_path_max_abs_magnitude_ratio_db': 3.246712137910476e-07, 'single_path_p99_abs_magnitude_ratio_db': 5.817242685499184e-09, 'mono_p99_abs_magnitude_ratio_db': 19.23379790452299, 'left_energy_ratio': 1.0000000000000002, 'left_ap0_ned_first_0_9_seconds': 0.75, 'left_ap4_ned_first_0_9_seconds': 0.21, 'mono_ap0_ned_first_0_9_seconds': 0.755, 'mono_ap4_ned_first_0_9_seconds': 0.185}\n8_house {'single_path_max_complex_error_vs_analytic_allpass': 2.9492417397136705e-09, 'single_path_max_abs_magnitude_ratio_db': 1.0485275499322352e-06, 'single_path_p99_abs_magnitude_ratio_db': 5.752689022548124e-09, 'mono_p99_abs_magnitude_ratio_db': 19.569998237878718, 'left_energy_ratio': 0.9999999999999999, 'left_ap0_ned_first_0_9_seconds': 0.495, 'left_ap4_ned_first_0_9_seconds': 0.13, 'mono_ap0_ned_first_0_9_seconds': 0.34, 'mono_ap4_ned_first_0_9_seconds': 0.12}\n8_hadamard {'single_path_max_complex_error_vs_analytic_allpass': 2.7955753267860928e-09, 'single_path_max_abs_magnitude_ratio_db': 3.5935458382722794e-07, 'single_path_p99_abs_magnitude_ratio_db': 4.519380247470709e-09, 'mono_p99_abs_magnitude_ratio_db': 19.171258460996075, 'left_energy_ratio': 1.0, 'left_ap0_ned_first_0_9_seconds': 0.36, 'left_ap4_ned_first_0_9_seconds': 0.125, 'mono_ap0_ned_first_0_9_seconds': 0.32, 'mono_ap4_ned_first_0_9_seconds': 0.12}\n16_house {'single_path_max_complex_error_vs_analytic_allpass': 1.258686710414736e-09, 'single_path_max_abs_magnitude_ratio_db': 5.123919415906992e-07, 'single_path_p99_abs_magnitude_ratio_db': 5.637174701073663e-09, 'mono_p99_abs_magnitude_ratio_db': 19.61615212770219, 'left_energy_ratio': 1.0000000000000002, 'left_ap0_ned_first_0_9_seconds': 0.42, 'left_ap4_ned_first_0_9_seconds': 0.115, 'mono_ap0_ned_first_0_9_seconds': 0.32, 'mono_ap4_ned_first_0_9_seconds': 0.11}\n16_hadamard {'single_path_max_complex_error_vs_analytic_allpass': 2.0749768570027527e-09, 'single_path_max_abs_magnitude_ratio_db': 2.137949184275922e-07, 'single_path_p99_abs_magnitude_ratio_db': 3.88178886622102e-09, 'mono_p99_abs_magnitude_ratio_db': 19.31980976560972, 'left_energy_ratio': 1.0000000000000002, 'left_ap0_ned_first_0_9_seconds': 0.215, 'left_ap4_ned_first_0_9_seconds': 0.115, 'mono_ap0_ned_first_0_9_seconds': 0.195, 'mono_ap4_ned_first_0_9_seconds': 0.11}\n"
+        },
+        {
+          "readme_command": "python3 reverb/analysis/metric_sensitivity.py",
+          "exit_code": 0,
+          "elapsed_seconds": 7.516571711748838,
+          "output": "RT plate_fixed_60\nRT plate_fixed_92\nRT plate_mod_60\nRT plate_mod_92\nNED 4 house\nNED 4 hadamard\nNED 8 house\nNED 8 hadamard\nNED 16 house\nNED 16 hadamard\n"
+        },
+        {
+          "readme_command": "python3 reverb/analysis/report_rv14.py",
+          "exit_code": 0,
+          "elapsed_seconds": 0.014048580080270767,
+          "output": ""
+        }
+      ],
+      "comparisons": [
+        {
+          "artifact": "rv14/decay-duration-metrics.json",
+          "json_values_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "artifact": "rv14/density-window-metrics.json",
+          "json_values_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "artifact": "rv14/conditions.json",
+          "json_values_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "artifact": "rv14/decay-curves.npz",
+          "arrays": [
+            {
+              "key": "time_step_seconds",
+              "shape": [],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_12_fullband",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_12_125",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_12_250",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_12_500",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_12_1000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_12_2000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_12_4000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_12_8000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_24_fullband",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_24_125",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_24_250",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_24_500",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_24_1000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_24_2000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_24_4000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_24_8000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_48_fullband",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_48_125",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_48_250",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_48_500",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_48_1000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_48_2000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_48_4000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_60_48_8000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_12_fullband",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_12_125",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_12_250",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_12_500",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_12_1000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_12_2000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_12_4000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_12_8000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_24_fullband",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_24_125",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_24_250",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_24_500",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_24_1000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_24_2000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_24_4000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_24_8000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_48_fullband",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_48_125",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_48_250",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_48_500",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_48_1000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_48_2000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_48_4000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_fixed_92_48_8000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_12_fullband",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_12_125",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_12_250",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_12_500",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_12_1000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_12_2000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_12_4000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_12_8000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_24_fullband",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_24_125",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_24_250",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_24_500",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_24_1000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_24_2000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_24_4000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_24_8000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_48_fullband",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_48_125",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_48_250",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_48_500",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_48_1000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_48_2000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_48_4000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_60_48_8000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_12_fullband",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_12_125",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_12_250",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_12_500",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_12_1000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_12_2000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_12_4000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_12_8000",
+              "shape": [
+                1200
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_24_fullband",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_24_125",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_24_250",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_24_500",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_24_1000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_24_2000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_24_4000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_24_8000",
+              "shape": [
+                2400
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_48_fullband",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_48_125",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_48_250",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_48_500",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_48_1000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_48_2000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_48_4000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "plate_mod_92_48_8000",
+              "shape": [
+                4800
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "rv14/density-window-curves.npz",
+          "arrays": [
+            {
+              "key": "4_house_ap0_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap0_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap0_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap0_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap0_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap0_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap4_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap4_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap4_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap4_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap4_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_house_ap4_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap0_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap0_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap0_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap0_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap0_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap0_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap4_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap4_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap4_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap4_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap4_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "4_hadamard_ap4_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap0_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap0_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap0_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap0_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap0_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap0_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap4_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap4_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap4_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap4_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap4_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_house_ap4_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap0_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap0_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap0_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap0_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap0_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap0_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap4_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap4_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap4_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap4_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap4_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "8_hadamard_ap4_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap0_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap0_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap0_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap0_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap0_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap0_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap4_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap4_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap4_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap4_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap4_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_house_ap4_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap0_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap0_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap0_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap0_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap0_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap0_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap4_window10_time",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap4_window10",
+              "shape": [
+                299
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap4_window20_time",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap4_window20",
+              "shape": [
+                297
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap4_window40_time",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "16_hadamard_ap4_window40",
+              "shape": [
+                293
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "rv11/metrics.json",
+          "json_values_equal": true
+        },
+        {
+          "artifact": "rv11/impulses-16_hadamard.npz",
+          "arrays": [
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "rv11/impulses-16_house.npz",
+          "arrays": [
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "rv11/impulses-4_hadamard.npz",
+          "arrays": [
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "rv11/impulses-4_house.npz",
+          "arrays": [
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "rv11/impulses-8_hadamard.npz",
+          "arrays": [
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "rv11/impulses-8_house.npz",
+          "arrays": [
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap0",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "left_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "mono_ap4",
+              "shape": [
+                288000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            }
+          ]
+        }
+      ],
+      "figures": [
+        "reverb/results/rv14/figures/decay-duration-sensitivity.png",
+        "reverb/results/rv14/figures/density-window-sensitivity.png",
+        "reverb/results/rv14/figures/decay-duration-relative-error.png"
+      ],
+      "status": "passed"
+    },
+    {
+      "archive": "reverb/listening/data/reproduction.tar.gz",
+      "archive_sha256": "36a0617e7b966cb908b61de4677a34b9f94e95ca13769c6e47cc6806bf691ace",
+      "safe_regular_members_only": true,
+      "source_manifest_files": 13,
+      "source_manifest_match": true,
+      "commands": [
+        {
+          "readme_command": "rustc --edition=2024 -D warnings -C opt-level=3 -C panic=abort -C codegen-units=16 reverb/listening/main.rs -o reverb/listening/render",
+          "exit_code": 0,
+          "elapsed_seconds": 0.48212116956710815,
+          "output": ""
+        },
+        {
+          "readme_command": "python3 reverb/listening/prepare.py",
+          "exit_code": 0,
+          "elapsed_seconds": 4.32246358692646,
+          "output": "rendered 576000 frames for comb4\nrendered 576000 frames for comb8\nrendered 576000 frames for fdn8_house_original_ap0\nrendered 576000 frames for fdn8_house_dct_ap4\nrendered 576000 frames for fdn8_hadamard_dct_ap0\nrendered 576000 frames for fdn8_hadamard_dct_ap4\nrendered 576000 frames for fdn16_hadamard_dct_ap4\nrendered 576000 frames for plate_fixed\nrendered 576000 frames for plate_mod\nVerified 19 PCM24 WAVs; common gain 1.0\n"
+        },
+        {
+          "readme_command": "python3 reverb/listening/report.py",
+          "exit_code": 0,
+          "elapsed_seconds": 0.012493602931499481,
+          "output": "Listening report <extracted>/reverb-listening/reverb/manuscripts/Effects-Reverb-Listening-2026-11-05.md\n"
+        }
+      ],
+      "comparisons": [
+        {
+          "artifact": "metrics.json",
+          "json_values_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "artifact": "conditions.json",
+          "json_values_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "artifact": "wav-manifest.json",
+          "json_values_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "artifact": "dry.wav",
+          "sha256": "13b66b0e476b670644f1198a9b92be49d6e10260c9502a7aa627e5072a38978d",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_comb4.wav",
+          "sha256": "99d5bf8994a777b9042be2315a1d92ed99343c6bf41dc2898fa05bf17d3d62f1",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_comb4.wav",
+          "sha256": "6798224c6344d3b70000eacfa3faf563e3b62ff753933f24e52fdbad0dbf352f",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_comb8.wav",
+          "sha256": "18efe82f9ad826ae6d89350bac340dfe17b040d730d5a066f16acb33eaebd36f",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_comb8.wav",
+          "sha256": "c1d6c27559fc34c18560f2eeba1bfad2622bf4bb14074e05c0743b86c9996856",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_fdn8_house_original_ap0.wav",
+          "sha256": "d59976f7a22edbee073c99420d9d7f51978fbfdf4d108b493a5af734497c3869",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_fdn8_house_original_ap0.wav",
+          "sha256": "55e30cc36c05a1198ee3b40a7862e521efa017c2dbb1480081af910169e7396d",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_fdn8_house_dct_ap4.wav",
+          "sha256": "625cf37492999a5be53dc89e94592cc4e766c789a33f05ab131e4488f4914a5f",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_fdn8_house_dct_ap4.wav",
+          "sha256": "e2a995d05922b1cafbf655c386e4b172385a92708793633310449d22ed7036c0",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_fdn8_hadamard_dct_ap0.wav",
+          "sha256": "1cc127e648b2b97202e3706915962aff65f1641f7f36467717b8d7401adeef82",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_fdn8_hadamard_dct_ap0.wav",
+          "sha256": "662cfba7b19e74681a3d61ca9784bde1a01b926b00462196fc0abbc9422a38e9",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_fdn8_hadamard_dct_ap4.wav",
+          "sha256": "8160d9f633e6a77a393b710bc421f4c306a3103d1719c702eb3b9e32cf283d33",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_fdn8_hadamard_dct_ap4.wav",
+          "sha256": "12a3d29d92a5d636e826a3b8ed4413b38cd76e09fec562e7c15ea8f19ec39767",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_fdn16_hadamard_dct_ap4.wav",
+          "sha256": "01c7ae7995ebcad86951682189b8a6e78911f34e465947d7feeaa2ed74672aed",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_fdn16_hadamard_dct_ap4.wav",
+          "sha256": "8ab3291aedec9a5010e023261ca5b25dfac507ab0ab3185d4d0f057e8da41bf0",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_plate_fixed.wav",
+          "sha256": "798936b18c973a5f46dea065a3053354f001d186b941692650e7c76d386e2771",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_plate_fixed.wav",
+          "sha256": "150f2e5ede4aff4e10fe3842420cfaa66d98f1f8dd2d37d4d6795398d01dbed2",
+          "matches_parent": true
+        },
+        {
+          "artifact": "wet_plate_mod.wav",
+          "sha256": "8fde24530ab7d1b319fa94924f167e583943669cedd7c8e52baac32ec3ea043e",
+          "matches_parent": true
+        },
+        {
+          "artifact": "send25_plate_mod.wav",
+          "sha256": "3053bb0537e3f0c7b0d47bd0bcbb79d88e060cf14bcf1954537b2ce1222e6ba3",
+          "matches_parent": true
+        },
+        {
+          "artifact": "comb4.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "comb8.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "fdn16_hadamard_dct_ap4.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "fdn8_hadamard_dct_ap0.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "fdn8_hadamard_dct_ap4.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "fdn8_house_dct_ap4.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "fdn8_house_original_ap0.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "input.npz",
+          "arrays": [
+            {
+              "key": "input",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "plate_fixed.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        },
+        {
+          "artifact": "plate_mod.npz",
+          "arrays": [
+            {
+              "key": "wet",
+              "shape": [
+                576000,
+                2
+              ],
+              "dtype": "float64",
+              "bit_equal": true
+            },
+            {
+              "key": "rate",
+              "shape": [],
+              "dtype": "int64",
+              "bit_equal": true
+            }
+          ]
+        }
+      ],
+      "figures": [
+        "reverb/listening/data/figures/listening-levels.png"
+      ],
+      "status": "passed"
+    }
+  ],
+  "figure_visual_review": {
+    "status": "passed",
+    "figures": [
+      "rv14/decay-duration-sensitivity.png",
+      "rv14/decay-duration-relative-error.png",
+      "rv14/density-window-sensitivity.png",
+      "listening/listening-levels.png"
+    ],
+    "finding": "4図とも軸・凡例・注記を読め、描画の欠落や文字の重なりは認められなかった。"
+  }
+}

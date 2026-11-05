@@ -1,0 +1,199 @@
+{
+  "experiment": "RV13",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 202611051313,
+  "protocol": "common/PROTOCOL.md",
+  "jobs": [
+    {
+      "id": "f64_4_house",
+      "case_id": "f64_4_house",
+      "argv": [
+        "reverb/precision/bin/fdn-f64",
+        "bench",
+        "f64_4_house",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32_4_house",
+      "case_id": "f32_4_house",
+      "argv": [
+        "reverb/precision/bin/fdn-f32",
+        "bench",
+        "f32_4_house",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64_4_hadamard",
+      "case_id": "f64_4_hadamard",
+      "argv": [
+        "reverb/precision/bin/fdn-f64",
+        "bench",
+        "f64_4_hadamard",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32_4_hadamard",
+      "case_id": "f32_4_hadamard",
+      "argv": [
+        "reverb/precision/bin/fdn-f32",
+        "bench",
+        "f32_4_hadamard",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64_8_house",
+      "case_id": "f64_8_house",
+      "argv": [
+        "reverb/precision/bin/fdn-f64",
+        "bench",
+        "f64_8_house",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32_8_house",
+      "case_id": "f32_8_house",
+      "argv": [
+        "reverb/precision/bin/fdn-f32",
+        "bench",
+        "f32_8_house",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64_8_hadamard",
+      "case_id": "f64_8_hadamard",
+      "argv": [
+        "reverb/precision/bin/fdn-f64",
+        "bench",
+        "f64_8_hadamard",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32_8_hadamard",
+      "case_id": "f32_8_hadamard",
+      "argv": [
+        "reverb/precision/bin/fdn-f32",
+        "bench",
+        "f32_8_hadamard",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64_16_house",
+      "case_id": "f64_16_house",
+      "argv": [
+        "reverb/precision/bin/fdn-f64",
+        "bench",
+        "f64_16_house",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32_16_house",
+      "case_id": "f32_16_house",
+      "argv": [
+        "reverb/precision/bin/fdn-f32",
+        "bench",
+        "f32_16_house",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f64_16_hadamard",
+      "case_id": "f64_16_hadamard",
+      "argv": [
+        "reverb/precision/bin/fdn-f64",
+        "bench",
+        "f64_16_hadamard",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "f32_16_hadamard",
+      "case_id": "f32_16_hadamard",
+      "argv": [
+        "reverb/precision/bin/fdn-f32",
+        "bench",
+        "f32_16_hadamard",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "f64_4_house",
+      "candidate": "f32_4_house",
+      "question": "AP2/DCT、4線houseの全音声状態・係数をf32化した場合の同一量子化入力に対する処理時間差"
+    },
+    {
+      "reference": "f64_4_hadamard",
+      "candidate": "f32_4_hadamard",
+      "question": "AP2/DCT、4線hadamardの全音声状態・係数をf32化した場合の同一量子化入力に対する処理時間差"
+    },
+    {
+      "reference": "f64_8_house",
+      "candidate": "f32_8_house",
+      "question": "AP2/DCT、8線houseの全音声状態・係数をf32化した場合の同一量子化入力に対する処理時間差"
+    },
+    {
+      "reference": "f64_8_hadamard",
+      "candidate": "f32_8_hadamard",
+      "question": "AP2/DCT、8線hadamardの全音声状態・係数をf32化した場合の同一量子化入力に対する処理時間差"
+    },
+    {
+      "reference": "f64_16_house",
+      "candidate": "f32_16_house",
+      "question": "AP2/DCT、16線houseの全音声状態・係数をf32化した場合の同一量子化入力に対する処理時間差"
+    },
+    {
+      "reference": "f64_16_hadamard",
+      "candidate": "f32_16_hadamard",
+      "question": "AP2/DCT、16線hadamardの全音声状態・係数をf32化した場合の同一量子化入力に対する処理時間差"
+    }
+  ]
+}

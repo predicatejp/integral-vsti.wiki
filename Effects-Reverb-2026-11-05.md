@@ -23,6 +23,9 @@ Schroeder/Moorer、フィードバック遅延網（FDN）、プレート型、�
 
 - [RV08: 遅延長別の減衰フィルタ設計](Effects-Reverb-RV08-2026-11-05)
 - [RV11: 入力拡散と周波数着色](Effects-Reverb-RV11-2026-11-05)
+- [RV13: FDNのf64/f32精度と無音末尾](Effects-Reverb-RV13-2026-11-05)
+- [RV14: 測定窓とIR長への指標の依存](Effects-Reverb-RV14-2026-11-05)
+- [共通入力による聴取資料](Effects-Reverb-Listening-2026-11-05)
 - [3秒burn-inによる独立確認](Effects-Reverb-Confirmation-2026-11-05)
 - [一次資料と比較の用途](Effects-Reverb-References-2026-11-05)
 

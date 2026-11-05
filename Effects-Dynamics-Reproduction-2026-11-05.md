@@ -13,6 +13,7 @@
 - [全音声NPZの取得先・容量・SHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/audio-data-index.json)
 - [ビルド・テスト・音声照合の結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/extraction-validation.json)
 - [図表スクリプト9本の結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/extraction-plots.json)
+- [3秒確認結果の独立展開・監査・図表再生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/confirmation-extraction.json)
 - [展開後の検証コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/build_and_verify.py)
 - [梱包コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/package.py)
 

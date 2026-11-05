@@ -1,0 +1,77 @@
+{
+  "experiment": "RV13-audio",
+  "rate_hz": [
+    44100,
+    48000,
+    96000
+  ],
+  "lines": [
+    4,
+    8,
+    16
+  ],
+  "matrix": [
+    "house",
+    "hadamard"
+  ],
+  "rt60_seconds": [
+    2,
+    8
+  ],
+  "input": [
+    "program",
+    "left_impulse"
+  ],
+  "input_seconds": 4,
+  "tail_seconds_multiplier_rt60": 4,
+  "input_quantization_bits": 32,
+  "coefficient_design_bits": 64,
+  "cutoff_hz": 6000,
+  "input_allpass_per_channel": 2,
+  "input_matrix": "dct",
+  "sample_bits": [
+    64,
+    32
+  ],
+  "flush_to_zero": true,
+  "block_frames": 127,
+  "band_centers_hz": [
+    125,
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000
+  ],
+  "band_filter": "causal scipy.signal.butter N=4 lowpass prototype -> order-8 bandpass / 4 SOS, center/sqrt(2)..center*sqrt(2), sosfilt on left output",
+  "t20": "Schroeder backward energy; fit -5..-25dB; extrapolate slope to -60dB",
+  "tail_diagnostic": {
+    "rate_hz": 48000,
+    "lines": 8,
+    "matrix": [
+      "house",
+      "hadamard"
+    ],
+    "rt60_tail_seconds": [
+      [
+        2,
+        40
+      ],
+      [
+        8,
+        160
+      ]
+    ],
+    "sample_bits": [
+      64,
+      32
+    ],
+    "flush_to_zero": [
+      false,
+      true
+    ],
+    "summary_seconds": 1,
+    "probe": "canonical full audio state: after one extra zero sample fixed point; after one-second interval recurrence only"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "purpose": "New questions registered before timing: distinct-IR stereo FFT sharing, time-varying damping state, output-buffer reuse. All cases use 3-second wall-clock burn-in, 10 blocks, 5-second cooldown.",
+  "sequence": [
+    "RV09",
+    "RV10",
+    "RV12"
+  ],
+  "families": {
+    "RV09": {
+      "plan": "reverb/results/rv09/performance-plan.json",
+      "plan_sha256": "046bf3c9f7413bf841fc938a83a8eb7da5bf6de4a7bc8bb6727e48754152c234",
+      "jobs": 36,
+      "comparisons": 18,
+      "binary_sha256": {
+        "reverb/snapshots/rv09/convolution_stereo": "c00eda25d60d8957746760b5b958fce7917f216fcfa44a6cf0c5e44ecdf499e2"
+      }
+    },
+    "RV10": {
+      "plan": "reverb/results/rv10/performance-plan.json",
+      "plan_sha256": "1c9453f85ae6d3162091269b3de274b68d1d0ab1ddf61150fb66710076945d9a",
+      "jobs": 24,
+      "comparisons": 12,
+      "binary_sha256": {
+        "reverb/snapshots/rv10/fdn_passive": "4473745bc77db97f45434e6393b83c61ff989a28ccbc7a2f86d3ab462a34bf21"
+      }
+    },
+    "RV12": {
+      "plan": "reverb/output_buffer/plan.json",
+      "plan_sha256": "1d4504277a6c68c5f5bbf56124651ef9b57f7978061a418e7ea84fcd3bfb9b77",
+      "jobs": 12,
+      "comparisons": 6,
+      "binary_sha256": {
+        "reverb/output_buffer/effects": "c8e9b187578e33af6103cf72b573190da7fa2d8110875e0c49a415921e2a6a37"
+      }
+    }
+  }
+}
