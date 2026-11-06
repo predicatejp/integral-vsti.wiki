@@ -1,0 +1,197 @@
+{
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 2026110609,
+  "jobs": [
+    {
+      "id": "peaklog-f64-gradual",
+      "case_id": "peaklog-f64-gradual",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "peaklog-f64-gradual",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "peaklog-f64-flush",
+      "case_id": "peaklog-f64-flush",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "peaklog-f64-flush",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "peaklog-f32-gradual",
+      "case_id": "peaklog-f32-gradual",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "peaklog-f32-gradual",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "peaklog-f32-flush",
+      "case_id": "peaklog-f32-flush",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "peaklog-f32-flush",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "rmsiir-f64-gradual",
+      "case_id": "rmsiir-f64-gradual",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "rmsiir-f64-gradual",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "rmsiir-f64-flush",
+      "case_id": "rmsiir-f64-flush",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "rmsiir-f64-flush",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "rmsiir-f32-gradual",
+      "case_id": "rmsiir-f32-gradual",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "rmsiir-f32-gradual",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "rmsiir-f32-flush",
+      "case_id": "rmsiir-f32-flush",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "rmsiir-f32-flush",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "gainlinear-f64-gradual",
+      "case_id": "gainlinear-f64-gradual",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "gainlinear-f64-gradual",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "gainlinear-f64-flush",
+      "case_id": "gainlinear-f64-flush",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "gainlinear-f64-flush",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "gainlinear-f32-gradual",
+      "case_id": "gainlinear-f32-gradual",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "gainlinear-f32-gradual",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "gainlinear-f32-flush",
+      "case_id": "gainlinear-f32-flush",
+      "argv": [
+        "dynamics/silence_performance/effects",
+        "bench",
+        "gainlinear-f32-flush",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "peaklog-f64-gradual",
+      "candidate": "peaklog-f64-flush",
+      "question": "Same naturally reached silence state preparation and compressor precision; FTZ+DAZ versus gradual underflow."
+    },
+    {
+      "reference": "peaklog-f32-gradual",
+      "candidate": "peaklog-f32-flush",
+      "question": "Same naturally reached silence state preparation and compressor precision; FTZ+DAZ versus gradual underflow."
+    },
+    {
+      "reference": "rmsiir-f64-gradual",
+      "candidate": "rmsiir-f64-flush",
+      "question": "Same naturally reached silence state preparation and compressor precision; FTZ+DAZ versus gradual underflow."
+    },
+    {
+      "reference": "rmsiir-f32-gradual",
+      "candidate": "rmsiir-f32-flush",
+      "question": "Same naturally reached silence state preparation and compressor precision; FTZ+DAZ versus gradual underflow."
+    },
+    {
+      "reference": "gainlinear-f64-gradual",
+      "candidate": "gainlinear-f64-flush",
+      "question": "Same naturally reached silence state preparation and compressor precision; FTZ+DAZ versus gradual underflow."
+    },
+    {
+      "reference": "gainlinear-f32-gradual",
+      "candidate": "gainlinear-f32-flush",
+      "question": "Same naturally reached silence state preparation and compressor precision; FTZ+DAZ versus gradual underflow."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "study": "DX09",
+  "reviewer": "independent agent",
+  "reviewed_utc": "2026-11-06T03:52:22.511254+00:00",
+  "kind": "static source and plan review",
+  "sources": {
+    "dynamics/silence_performance/main.rs": "00c0cb3558d45f206c2398839fc788d0cf1bec8cd4c694bb85e32e19b3985fd5",
+    "dynamics/silence_performance/plan.json": "bfaa21221f91e0357d0dad753c871bbb4b0c7ef5755fbdcf623ecf4c1fc86da8",
+    "dynamics/silence_performance/compressor_f32.rs": "e0950486b04f7876fb9971c94f78a5bb5ed5c7ca07017e9047830422fea74344",
+    "dynamics/silence_performance/compressor_f64.rs": "704b7710333e4aa7a4d95c82d7045c22ce7327ece04a358b6190a57e52e49aac",
+    "dynamics/silence_performance/PLAN.md": "655e0702ba6162921641d1b1f0b4997bc157528819bcbfa980926593ab46be17",
+    "dynamics/silence_performance/validate.py": "b6ee8f27bd145efdaddfd732ea8301bad63ff2865b06b8360cfe7dd1697e7051"
+  },
+  "conclusions": {
+    "prepared_interval": "DC=1 for 48000 stereo frames then 120*48000 zero frames, under each assigned FP mode",
+    "measurement_interval": "192000 zero stereo frames; fresh clone of prepared state for each burn iteration and final timed interval",
+    "outside_timed_interval": "all allocation, preparation, cloning, diagnostics, full-output scan, checksum and printing",
+    "floating_point_guard": "thread MXCSR saved; only FTZ/DAZ flags switched; complete saved MXCSR restored and asserted after bench",
+    "diagnostics": "temporarily disables FTZ and DAZ through f32-to-f64 conversion, classification, Debug fingerprint and JSON formatting, then restores the measurement mode",
+    "output_zero_check": "raw bit shift removes only sign; tests exact positive or negative zero without DAZ floating comparisons",
+    "prepared_state_integrity": "diagnostic equality before timing for clone and after timing for original prepared state",
+    "compressor_copies": "both exact byte copies of pre-existing silence experiment sources",
+    "plan": "12 jobs; 6 within-method/precision gradual-to-flush paired comparisons; 10 randomized blocks; >=3 second burn; 5 second cooldown",
+    "interpretation": "mode-specific naturally reached silence state; not a general performance ratio for active audio; GainLinear normal-state control included"
+  },
+  "required_changes_remaining": [],
+  "passed": true
+}
