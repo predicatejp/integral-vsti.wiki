@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "archive_sha256": "61e9e0d80a689a4642b7c7513e34521de97d32cb5b3f10715526556cf4019896",
+  "source_files_checked": 23,
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "delay_modulation/lfo_mcf_precision/build.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "delay_modulation/lfo_mcf_precision/analyze.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"paths\": 36, \"checkpoints\": 129636, \"independent_trace_cases\": 18}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "delay_modulation/lfo_mcf_precision/report.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "byte_equal": [
+    "metrics.json",
+    "checkpoints.jsonl",
+    "radius-errors.png",
+    "comparison.png",
+    "checkpoints.jsonl.gz"
+  ],
+  "two_manuscripts_byte_equal": true
+}

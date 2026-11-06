@@ -42,8 +42,28 @@ Rust実装・解析コードはYusuke Oda名義のAGPL-3.0-only。元DM18の指�
 
 [全音声指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/audio.json)、[波形窓](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/waveforms.npz)、[境界・位相検証記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/validation.jsonl)。
 
+## CPU比較
+
+| 条件 | 2D平均ns/stereo frame | MCF平均ns/stereo frame | 差% | 対応差95%CI (ns/stereo frame) | t(9) | Holm p |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| chorus2 / fixed | 15.0123 | 14.6932 | -2.13 | [-0.4205, -0.2178] | -7.1229 | 5.5273e-05 |
+| chorus2 / moving | 15.3535 | 14.8944 | -2.99 | [-0.5291, -0.3892] | -14.849 | 4.9276e-07 |
+| chorus4 / fixed | 27.3253 | 26.5592 | -2.80 | [-0.8539, -0.6784] | -19.747 | 5.0791e-08 |
+| chorus4 / moving | 27.9560 | 26.9464 | -3.61 | [-1.0927, -0.9264] | -27.472 | 3.2655e-09 |
+| flanger / fixed | 7.1398 | 6.9544 | -2.60 | [-0.2260, -0.1448] | -10.337 | 8.1433e-06 |
+| flanger / moving | 7.5268 | 7.2922 | -3.12 | [-0.2957, -0.1736] | -8.6967 | 2.2585e-05 |
+
+[[assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/performance.png|alt=平均CPUと対応差]]
+
+[全120試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/performance.json)、[全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/statistics.md)。区間は個別比較の95%信頼区間であり、Holm補正した同時区間ではない。MCFのRate変更時には座標変換を含む。表の差は同じ音響設定の実装比較であり、異なる更新頻度同士の差を改善率とは扱わない。
+
+今回の6条件ではMCFが2.13〜3.61%短縮し、全6比較でHolm補正後p<0.05だった。両方式のLFO状態は1slotあたり32B、4slotで128B。LFO更新の乗算が4回から2回へ減っても、エフェクト全体の時間には遅延読み出し・補間・帰還が含まれる。
+
+## 長時間・保存精度との関係
+
+[MCFのf32／f64長時間比較](Effects-Modulation-LFO-MCF-Precision-2026-11-06)では、同じ18条件を1時間進めた。f64の最大半径誤差は約1.25×10⁻¹¹だった一方、f32はRate操作中の96kHz・基準0.1Hzで最大約4.5%の半径誤差が残った。固定係数の実数演算で不変量を保つことと、保存・演算をf32へ丸める長時間の結果は区別する。CPU比較は本ページのf64同士を使う。
+
 ## 保存資料
 
-[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/plan.json)、[凍結ソース指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/frozen-manifest.json)、[再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/reproduction.tar.gz)、[独立展開監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/reproduction-audit.json)。
-
-[共通runner・実行環境の事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/dm20-registration.json)、[独立監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_dm20.py)。
+[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/plan.json)、[凍結ソース指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/frozen-manifest.json)、[測定前の再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/source-reproduction.tar.gz)、[完成版の再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/reproduction.tar.gz)、[独立展開監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/reproduction-audit.json)。
+[実行・統計の独立監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/parent-audit.json)、[親登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/dm20-registration.json)、[監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/audit_dm20.py)。

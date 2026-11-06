@@ -38,10 +38,12 @@ DenseはN²係数、Butterflyはlog2(N)組のcos/sinだけを用いる。試作�
 | 16 | fixed | 3.46944695e-18 | -315.347 |
 | 16 | mod | 6.9388939e-18 | -315.128 |
 
-200角度組×2サイズの直交性残差最大は8.8817842e-16、36音声条件のDense/Butterfly最大差は1.11022302e-16。24設定×7ブロック長で全出力・全内部履歴をbit比較して一致した。
+200角度組×2サイズの直交性残差最大は8.8817842e-16、36音声条件のDense/Butterfly最大差は1.11022302e-16。DenseとButterflyを含む24設定について、各方式内で7種類のブロック分割を比較し、全出力・全内部履歴のbit一致を確認した。
 
 固定長遅延・零外部入力・damping bypassで初期履歴の減衰を分離確認した。24条件の各4096sampleで書戻しenergyは読出しenergy以下となり、最大step増分は-3.0707882e-05。これは時刻ごとの直交混合と対角減衰に対する確認であり、可変fractional-readや6kHz LPF内部状態へ単純二乗和の保存を一般化しない。
 
 ## 再現資料
 
 [条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/conditions.json) · [音響指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/metrics.json) · [曲線](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/curves.npz) · [全validation](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/validation.json) · [全性能生値・統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/performance.json) · [事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/plan.json) · [再現archive](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/reproduction.tar.gz)
+
+[最終文書の再現手順と測定時ソースの保持](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/README-final.md)、[測定時の指紋照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/documentation-update.json)、[最終archiveの独立再現](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/full-archive-audit.json)、[監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/audit_final.py)。

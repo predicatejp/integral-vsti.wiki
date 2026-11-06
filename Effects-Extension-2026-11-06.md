@@ -15,6 +15,19 @@ CPU0に固定し、各実行3秒以上のburn-in後に4秒分の音声を計時�
 
 クールタイム自体が独立性を保証するわけではない。差の時系列・自己相関・分布を併せて確認する。数値結果を見て比較対象・反復数を変えず、外れ値の削除もしない。CPU計測中は他のコンパイル・数値解析・描画・圧縮を停止する。
 
+## 追加比較から分かった交換条件
+
+| 比較 | 今回の測定結果 | 併せて確認した点 |
+| --- | --- | --- |
+| IR切替の入力FFT・履歴共有 | 処理時間4.98〜19.31%短縮、状態メモリ25.00〜25.61%削減 | 同じ2つのIRを継続駆動する条件。432境界条件で出力一致 |
+| LFOの直接sin→2D rotation（f64） | Chorus／Flanger全体で45.61〜49.07%短縮 | Rate変更・長期精度を別に確認。f32へ置換すると結果が異なる |
+| 全周期表→四分の一周期表 | 表は32,776 B→8,200 B、処理時間は30.07〜36.98%増加 | 同じ位相解像度でも折り畳み計算の費用がある |
+| Limiterのdeque→segment tree | 平均処理時間49.25〜94.08%増加。16frame時の試行別p99中央値は6.1〜31.0%短縮 | 平均・p99・観測最大値を区別。最大値は実時間締切の保証ではない |
+| 2D rotation→MCF（f64） | Chorus／Flanger全体で2.13〜3.61%短縮 | Rate変更時の座標変換を含む。18条件の長期精度も比較 |
+| レート・処理ブロック長 | 1frame当たりの費用と、実時間当たりの推定CPU割合を分離 | 同じレートの24組はブロック長を変えても音声一致 |
+
+CPUの範囲は、各実験で登録した全比較の効果量である。p99の行は試行別要約の記述統計。速度差の対応検定・信頼区間・条件の詳細は各ページで確認できる。
+
 ## COMMON02の固定条件
 
 各エフェクタ1方式を選び、既存実験と同じ実行ファイルを使用する。ReverbはFDN8 Householder、Delayは固定線形補間、Chorusは2tap線形補間、Flangerは線形補間、Phaserは固定6段正規化格子、EQはTDF2の3band、CompressorはPeakLog/Max、Limiterは5ms Max/Box。設定値・実行ファイルの出典は[条件一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/origins.json)、[48条件・56比較の登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/plan.json)へ保存した。
@@ -37,7 +50,7 @@ CPU0に固定し、各実行3秒以上のburn-in後に4秒分の音声を計時�
 
 02:18 UTCのサーバ復旧時、計測プロセスの終了とlockの解放を確認した。RV18は全10ブロックを完了していたため、その結果を保持した。DM18は8ブロック・192実行を完了した時点の記録を保存した。
 
-DM18は同じ実装・入力・24条件・18比較で、新しいseedのDM18-R1として全10ブロックを再実行する。中断した実行は新しい検定へ混ぜない。DX08とCOMMON02は登録条件のまま続ける。
+DM18は同じ実装・入力・24条件・18比較で、新しいseedのDM18-R1として全10ブロックを再実行した。中断した実行は新しい検定へ混ぜず、DX08とCOMMON02は登録条件のまま完了した。
 
 [再登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-recovery-registration.json)、[DM18-R1のplan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_methods/recovery-plan.json)、[中断時の全生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance-interrupted-20261106.json)、[中断ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-interrupted-timing.log)、[登録の対応付け](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension_registration.py)、[再開スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/run_extension_recovery.py)を保存した。
 
@@ -63,3 +76,15 @@ DM18は同じ実装・入力・24条件・18比較で、新しいseedのDM18-R1�
 [実行条件・出力指紋・全92比較の独立再計算](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-audit.json)、[時系列補助診断](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-diagnostics.json)、[登録・生値・監査コードの再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-reproduction.tar.gz)、[一式の独立展開監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-package-audit.json)を保存した。
 
 再現一式を展開し、NumPy/SciPyがあるPython環境で `python3 common/audit_extension.py --metadata-only` を実行すると、測定時刻・全条件・対応差・統計量を照合できる。実測時間の再生成と、保存済み値からの再計算は区別する。各実装の音響・図表の再現手順は個別ページに置く。
+
+## 再帰LFOの追加比較
+
+単純な2D rotationのf32長期誤差を受け、[modified coupled formの音響・処理時間](Effects-Modulation-MCF-2026-11-06)と[MCFのf32/f64長期精度](Effects-Modulation-LFO-MCF-Precision-2026-11-06)を追加で比較した。速度実験DM20は、同じChorus2/4・Flangerの固定Rate／Rate操作に対して12条件・6比較を別途事前登録し、全120試行を完了した。長期精度は3レート・3周波数・固定／操作の18条件を両精度で1時間進める。
+
+[DM20の共通実行環境・runner登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/dm20-registration.json)、[独立統計監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_dm20.py)。MCFではsとcが直交座標ではないため、診断とRate変更に同じ座標変換を使う。
+
+DM20は2026-11-06T03:29:29.455894+00:00〜2026-11-06T03:36:25.228656+00:00 UTCに実行した。MCFは2D rotationに対して全6条件で平均処理時間が2.13〜3.61%短縮し、6比較のHolm補正後も有意だった。個々の平均値・対応差・信頼区間は個別ページに示す。DM18の直接sin比較とDM20は別に取得した対応実験であり、改善率を掛け合わせて新しい検定結果とは扱わない。
+
+f64のMCFは長期精度でも小さい誤差だった。一方、f32のMCFは直接回転で生じた大きな半径変化を抑えても、96kHz・0.1HzのRate操作時に毎秒観測した最大出力差が0.04534となった。構造だけで保存精度の影響が消えるとは判断しない。全18条件を比較資料に残す。
+
+追加枠のCPU実験は計120条件・98対応比較・1,200試行となった。最初の4群とDM20は別の登録群として解析し、精度実験や中断した192試行をこの統計へ混ぜていない。

@@ -1,0 +1,77 @@
+{
+  "family": "rv15",
+  "status": "passed",
+  "archive_sha256": "b4ffde552672a205ca1d85a77faf4335758246e54ad0145fb3fbacd8fd894631",
+  "source_members_verified": 37,
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "reverb/parametric_matrix/build.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "reverb/parametric_matrix/analyze.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"validation_records\": 86, \"audio_conditions\": 8, \"max_dense_fast\": 6.938893903907228e-18}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "reverb/parametric_matrix/report_final.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "metric_json_equal": [
+    "validation.json",
+    "conditions.json",
+    "metrics.json"
+  ],
+  "arrays": [
+    {
+      "file": "curves.npz",
+      "arrays": 16,
+      "dtype_shape_bytes_identical": true
+    }
+  ],
+  "figures_byte_identical": [
+    {
+      "file": "performance-memory.png",
+      "sha256": "6b8579744e2153ef67ad85f6985b90e2f5d8b1cf9c1fd88850059df17cfb2ac1"
+    },
+    {
+      "file": "acoustic-comparison.png",
+      "sha256": "81b6d9541babd432c59671bdc5b5dbbd2da53bbd5ee5efb32d41e044362a25ba"
+    }
+  ],
+  "manuscript_byte_identical": true,
+  "rebuilt_binary_sha256": "73173dc83f46df44bec69a853e39541a33b4f56b67de84a4f0ceba5df61aa35f",
+  "saved_measured_manifest_restored": true,
+  "measured_source_hashes_unchanged": {
+    "reverb/parametric_matrix/README.md": "80f13562e79a8a02f636eda3558db86a186d7bdd61ae56de966e09cd23b88e98",
+    "reverb/parametric_matrix/analyze.py": "0af338b02efeba9947f1bd9e9c56ecdf65b8ab4a558a020678b70db4d654349b",
+    "reverb/parametric_matrix/build.sh": "1ffa7672c15e668a7a0052714d10aa5e8a2e497adf37a3ff7fc335c09c82e78a",
+    "reverb/parametric_matrix/fdn.rs": "bace22659a5edf377328717327d97a6a8f636c64fb19bc2f4ea039f81fd9b53f",
+    "reverb/parametric_matrix/fdn_reference.rs": "0d2dfbee91a91b219de8e2e412ecb1c42e074bf5205395fb3180de8544564809",
+    "reverb/parametric_matrix/fixture.rs": "0d8c325a3c43c3114d8c0dbeeb9dae7b6833bc13e7f8e0d06099d5bea4f6bb86",
+    "reverb/parametric_matrix/freeze.py": "f8407ebe1523361209ccad498eaa352e3d5aaab6de9678a6d556466dccd95b6f",
+    "reverb/parametric_matrix/main.rs": "a86cd731f6a303359f509573ededafcb64a1601fd4fd2a27dd1205e032060844",
+    "reverb/parametric_matrix/package.py": "fe9ade4b64a19c500db2d100c0a978fa369ad53a1434e4e911c69810b6db5e13",
+    "reverb/parametric_matrix/plan.json": "1a9888e5fe94b0fb9ffdf9e09b8f1e0281c181a3a3df24ecdc80dbf214466e7c",
+    "reverb/parametric_matrix/report.py": "e6fd3ae15df42623d79c100b741b160eadaceeef57e0e2abe65291c7896f2411",
+    "reverb/parametric_matrix/source-origins.json": "0323b7096ccb6915f7058236029a9414bc207fb91cf774f0c6c0ab509875fb36",
+    "reverb/parametric_matrix/validation.rs": "dd784ff6f063a7f8f738c292e92cfe77b2b6dd27bb558e35b461155246056511"
+  },
+  "performance_sha256": "30612e0a23c25ba69ab17ba680bfb1a0a29be48ec26a76bd38a928c531dc6a2e",
+  "scope": "Original measured sources, plan, binary and raw performance remain unchanged. Final documentation overlay clarifies within-method block partition equivalence. Safe extraction, all member SHA checks, new build, acoustic validation, saved-result figures and final manuscript were independently reproduced."
+}

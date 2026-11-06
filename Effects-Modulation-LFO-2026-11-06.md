@@ -8,3 +8,9 @@
 
 CPU比較は[実験ページ](Effects-Modulation-LFO-Experiments-2026-11-06)の全18比較と音響差を併読する。表の縮小、sinの代替、Rate操作の頻度は異なる判断軸として残す。
 
+
+## 長時間精度と追加方式
+
+- [2D rotationのf32/f64長時間精度](Effects-Modulation-LFO-Precision-2026-11-06)
+- [Modified coupled formの音響・処理時間](Effects-Modulation-MCF-2026-11-06)
+- [Modified coupled formのf32/f64長時間精度](Effects-Modulation-LFO-MCF-Precision-2026-11-06)
