@@ -1,0 +1,203 @@
+{
+  "cases": [
+    {
+      "signal": "music",
+      "lookahead_ms": 5,
+      "samples_per_channel": 4096,
+      "exact_bits": true,
+      "maximum_absolute_output_difference": 0.0,
+      "metadata": {
+        "deque": {
+          "frames": 4096,
+          "rate": 48000,
+          "lookahead_ms": 5,
+          "method": "deque",
+          "signal": "music",
+          "columns": [
+            "input_l",
+            "input_r",
+            "output_l",
+            "output_r",
+            "gain"
+          ],
+          "state_valid": true,
+          "state_bytes": 9792,
+          "latency_samples": 240,
+          "checksum": "92278974cde10bb7",
+          "peak": 0.8912509381337577,
+          "rms": 0.39146205413077584
+        },
+        "tree": {
+          "frames": 4096,
+          "rate": 48000,
+          "lookahead_ms": 5,
+          "method": "tree",
+          "signal": "music",
+          "columns": [
+            "input_l",
+            "input_r",
+            "output_l",
+            "output_r",
+            "gain"
+          ],
+          "state_valid": true,
+          "state_bytes": 10032,
+          "latency_samples": 240,
+          "checksum": "92278974cde10bb7",
+          "peak": 0.8912509381337577,
+          "rms": 0.39146205413077584
+        }
+      }
+    },
+    {
+      "signal": "music",
+      "lookahead_ms": 10,
+      "samples_per_channel": 4096,
+      "exact_bits": true,
+      "maximum_absolute_output_difference": 0.0,
+      "metadata": {
+        "deque": {
+          "frames": 4096,
+          "rate": 48000,
+          "lookahead_ms": 10,
+          "method": "deque",
+          "signal": "music",
+          "columns": [
+            "input_l",
+            "input_r",
+            "output_l",
+            "output_r",
+            "gain"
+          ],
+          "state_valid": true,
+          "state_bytes": 19392,
+          "latency_samples": 480,
+          "checksum": "e3019f69f2f22102",
+          "peak": 0.8912509381337591,
+          "rms": 0.3632843994255456
+        },
+        "tree": {
+          "frames": 4096,
+          "rate": 48000,
+          "lookahead_ms": 10,
+          "method": "tree",
+          "signal": "music",
+          "columns": [
+            "input_l",
+            "input_r",
+            "output_l",
+            "output_r",
+            "gain"
+          ],
+          "state_valid": true,
+          "state_bytes": 19888,
+          "latency_samples": 480,
+          "checksum": "e3019f69f2f22102",
+          "peak": 0.8912509381337591,
+          "rms": 0.3632843994255456
+        }
+      }
+    },
+    {
+      "signal": "stress",
+      "lookahead_ms": 5,
+      "samples_per_channel": 4096,
+      "exact_bits": true,
+      "maximum_absolute_output_difference": 0.0,
+      "metadata": {
+        "deque": {
+          "frames": 4096,
+          "rate": 48000,
+          "lookahead_ms": 5,
+          "method": "deque",
+          "signal": "stress",
+          "columns": [
+            "input_l",
+            "input_r",
+            "output_l",
+            "output_r",
+            "gain"
+          ],
+          "state_valid": true,
+          "state_bytes": 9792,
+          "latency_samples": 240,
+          "checksum": "84d1e38cdc02af58",
+          "peak": 0.8912509381337459,
+          "rms": 0.46608609419900354
+        },
+        "tree": {
+          "frames": 4096,
+          "rate": 48000,
+          "lookahead_ms": 5,
+          "method": "tree",
+          "signal": "stress",
+          "columns": [
+            "input_l",
+            "input_r",
+            "output_l",
+            "output_r",
+            "gain"
+          ],
+          "state_valid": true,
+          "state_bytes": 10032,
+          "latency_samples": 240,
+          "checksum": "84d1e38cdc02af58",
+          "peak": 0.8912509381337459,
+          "rms": 0.46608609419900354
+        }
+      }
+    },
+    {
+      "signal": "stress",
+      "lookahead_ms": 10,
+      "samples_per_channel": 4096,
+      "exact_bits": true,
+      "maximum_absolute_output_difference": 0.0,
+      "metadata": {
+        "deque": {
+          "frames": 4096,
+          "rate": 48000,
+          "lookahead_ms": 10,
+          "method": "deque",
+          "signal": "stress",
+          "columns": [
+            "input_l",
+            "input_r",
+            "output_l",
+            "output_r",
+            "gain"
+          ],
+          "state_valid": true,
+          "state_bytes": 19392,
+          "latency_samples": 480,
+          "checksum": "09c20be95aa215de",
+          "peak": 0.8912509381337493,
+          "rms": 0.4406027863291591
+        },
+        "tree": {
+          "frames": 4096,
+          "rate": 48000,
+          "lookahead_ms": 10,
+          "method": "tree",
+          "signal": "stress",
+          "columns": [
+            "input_l",
+            "input_r",
+            "output_l",
+            "output_r",
+            "gain"
+          ],
+          "state_valid": true,
+          "state_bytes": 19888,
+          "latency_samples": 480,
+          "checksum": "09c20be95aa215de",
+          "peak": 0.8912509381337493,
+          "rms": 0.4406027863291591
+        }
+      }
+    }
+  ],
+  "binary_sha256": "7d0827d8951fa49587cdea9e4fb10a81e3408befc853d99210b1090e7e0742b4",
+  "tests": "tests.log: 8 tests; includes existing MaxBox output/gain bits, common State, dynamic parameters, naive maximum, counted/uncounted path, varying chunks, and allocation/deallocation 0.",
+  "audio_layout": "One shared array per condition because both methods have identical bits. Columns: inputL,inputR,outputL,outputR,gain."
+}

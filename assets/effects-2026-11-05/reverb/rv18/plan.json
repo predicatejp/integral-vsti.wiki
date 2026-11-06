@@ -1,0 +1,198 @@
+{
+  "experiment": "RV18",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 2026110618,
+  "jobs": [
+    {
+      "id": "independent_64_8192",
+      "case_id": "independent_64_8192",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "independent_64_8192",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "shared_64_8192",
+      "case_id": "shared_64_8192",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "shared_64_8192",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "independent_64_96000",
+      "case_id": "independent_64_96000",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "independent_64_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "shared_64_96000",
+      "case_id": "shared_64_96000",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "shared_64_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "independent_256_8192",
+      "case_id": "independent_256_8192",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "independent_256_8192",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "shared_256_8192",
+      "case_id": "shared_256_8192",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "shared_256_8192",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "independent_256_96000",
+      "case_id": "independent_256_96000",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "independent_256_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "shared_256_96000",
+      "case_id": "shared_256_96000",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "shared_256_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "independent_1024_8192",
+      "case_id": "independent_1024_8192",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "independent_1024_8192",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "shared_1024_8192",
+      "case_id": "shared_1024_8192",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "shared_1024_8192",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "independent_1024_96000",
+      "case_id": "independent_1024_96000",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "independent_1024_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "shared_1024_96000",
+      "case_id": "shared_1024_96000",
+      "argv": [
+        "reverb/ir_crossfade_share/effects",
+        "bench",
+        "shared_1024_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "independent_64_8192",
+      "candidate": "shared_64_8192",
+      "question": "同じ2bank出力crossfade、P64/IR8192: 入力FFT・FDL共有の処理時間差"
+    },
+    {
+      "reference": "independent_64_96000",
+      "candidate": "shared_64_96000",
+      "question": "同じ2bank出力crossfade、P64/IR96000: 入力FFT・FDL共有の処理時間差"
+    },
+    {
+      "reference": "independent_256_8192",
+      "candidate": "shared_256_8192",
+      "question": "同じ2bank出力crossfade、P256/IR8192: 入力FFT・FDL共有の処理時間差"
+    },
+    {
+      "reference": "independent_256_96000",
+      "candidate": "shared_256_96000",
+      "question": "同じ2bank出力crossfade、P256/IR96000: 入力FFT・FDL共有の処理時間差"
+    },
+    {
+      "reference": "independent_1024_8192",
+      "candidate": "shared_1024_8192",
+      "question": "同じ2bank出力crossfade、P1024/IR8192: 入力FFT・FDL共有の処理時間差"
+    },
+    {
+      "reference": "independent_1024_96000",
+      "candidate": "shared_1024_96000",
+      "question": "同じ2bank出力crossfade、P1024/IR96000: 入力FFT・FDL共有の処理時間差"
+    }
+  ]
+}

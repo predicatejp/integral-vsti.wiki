@@ -1,0 +1,88 @@
+{
+  "frozen_utc": "2026-11-06T01:56:26.694826+00:00",
+  "session": {
+    "resumed_utc": "2026-11-06T01:35:21Z",
+    "deadline_utc": "2026-11-06T04:35:21Z",
+    "reason": "User requested three more hours after an API interruption.",
+    "families": [
+      "RV18",
+      "DM18",
+      "DX08",
+      "COMMON02"
+    ],
+    "prior_measurements_preserved": true
+  },
+  "blocks": 10,
+  "burn_in_ms": 3000,
+  "cooldown_seconds": 5,
+  "family_order": [
+    "RV18",
+    "DM18",
+    "DX08",
+    "COMMON02"
+  ],
+  "environment": "common/extension-environment.json",
+  "environment_sha256": "9f6cc4590536b89583a431d7b490f13ba8330c0a258ebde6ff71349ddf2c191f",
+  "runner_sha256": "c5852632c411e85c3154b05af37a9352fc0942bf68a76ea80a0927a3c020ece1",
+  "statistics_sha256": "3a8e4637106d01cd86046f533560e30e028ddffb93cd9b0f8cdcb4f91a97ce5e",
+  "environment_note": "The unchanged runner embeds the original campaign environment; this separately captured extension environment is authoritative for the additional session.",
+  "families": {
+    "RV18": {
+      "plan": "reverb/ir_crossfade_share/plan.json",
+      "plan_sha256": "e42c527b50891fc2ce336da3cd3686dc79218b82c2b909b84c7e8cdeda2959fd",
+      "result": "reverb/ir_crossfade_share/results/performance.json",
+      "source_registration": "reverb/ir_crossfade_share/results/frozen-manifest.json",
+      "source_registration_sha256": "81bc295b6632c4796fa43474e97f23e1369a81426f5b07e60ddddde5f5f98ae1",
+      "binary_sha256": {
+        "reverb/ir_crossfade_share/effects": "58ffd9d36e19693092aa0a49b541ff3f955988cb94726dc28e44f3e282deba69"
+      },
+      "jobs": 12,
+      "comparisons": 6
+    },
+    "DM18": {
+      "plan": "delay_modulation/lfo_methods/plan.json",
+      "plan_sha256": "b450a23016fa2fa26461650f4aa483fbc738c4c87b2e5d8ecb812f76b8d70b46",
+      "result": "delay_modulation/results/lfo-methods/performance.json",
+      "source_registration": "delay_modulation/results/lfo-methods/handoff.json",
+      "source_registration_sha256": "99e0f5bc07fc4fbf408763822fd28fa62c2c135e069f36e28243e8ca5ecba594",
+      "binary_sha256": {
+        "delay_modulation/lfo_methods/effects": "26dedf1e5ec1ba02bfa092b8849fd43a3bedd7f63669fa814d0f7d406854dfc1"
+      },
+      "jobs": 24,
+      "comparisons": 18
+    },
+    "DX08": {
+      "plan": "dynamics/maximum_methods/performance-plan.json",
+      "plan_sha256": "aa6c5500ff2352513427c2133ceba6b47a548991eb8b686b7a0650cc817b7073",
+      "result": "dynamics/results/DX08-performance.json",
+      "source_registration": "dynamics/maximum_methods/registration.json",
+      "source_registration_sha256": "03155dcdb54b07b3f472e4b5c1f0770c9445d4fccee37371945ff0aee21de784",
+      "binary_sha256": {
+        "dynamics/maximum_methods/dynamics-bench": "7d0827d8951fa49587cdea9e4fb10a81e3408befc853d99210b1090e7e0742b4"
+      },
+      "jobs": 24,
+      "comparisons": 12
+    },
+    "COMMON02": {
+      "plan": "common/rate-buffer/plan.json",
+      "plan_sha256": "5eb08819de35cb3fced733061cfd4882e1e390e7b011603e4784609c6bee08c0",
+      "result": "common/rate-buffer/performance.json",
+      "source_registration": "common/rate-buffer/origins.json",
+      "source_registration_sha256": "7837a0db7795b097f11e84748263bc12fe96cc0afc62f8093ab506aaafbd43fb",
+      "binary_sha256": {
+        "reverb/prototype/reverb": "79f9d70ce432f701ed038e73f14f3b6bb5d3fb15c43099167dc4dcd51445f00c",
+        "delay_modulation/snapshots/DM01/effects": "0de61df32096ee5c01883ed3f9c12842f7082af92a900d08fb34a7702fdfd306",
+        "eq_phaser/local-sources/bench": "b9308dc811e56fd5d409a4e8e5430ebda04ab176e1ef5e821bef015d6a3fd041",
+        "dynamics/snapshots/initial/dynamics-bench": "a3811f93e6cedbfb14e98ce28e68672f709fb637146af6903c4a6e53e73d12f0"
+      },
+      "jobs": 48,
+      "comparisons": 56
+    }
+  },
+  "source_manifest_sha256": {
+    "reverb/ir_crossfade_share/results/frozen-manifest.json": "81bc295b6632c4796fa43474e97f23e1369a81426f5b07e60ddddde5f5f98ae1",
+    "delay_modulation/results/lfo-methods/manifest.json": "06d2a69c2b21c780b17f4eea592e5d4110c043aff4ddead88a21b23cac0263e8",
+    "dynamics/maximum_methods/registration.json": "03155dcdb54b07b3f472e4b5c1f0770c9445d4fccee37371945ff0aee21de784",
+    "common/rate-buffer/source-manifest.json": "3f44b11d565975b462591f56231915d83a277fcc7a925a8112d8ab7d90643efe"
+  }
+}

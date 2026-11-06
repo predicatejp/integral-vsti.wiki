@@ -1,0 +1,37 @@
+{
+  "family": "DX08",
+  "frozen_utc": "2026-11-06T01:47:59.115016+00:00",
+  "plan": "dynamics/maximum_methods/performance-plan.json",
+  "plan_sha256": "aa6c5500ff2352513427c2133ceba6b47a548991eb8b686b7a0650cc817b7073",
+  "jobs": 24,
+  "comparisons": 12,
+  "blocks": 10,
+  "seed": 2026110608,
+  "binary_sha256": {
+    "dynamics/maximum_methods/dynamics-bench": "7d0827d8951fa49587cdea9e4fb10a81e3408befc853d99210b1090e7e0742b4"
+  },
+  "sources": {
+    "dynamics/maximum_methods/limiter.rs": "0bbcc64f73050818dd6dc1e3314d33c5461b2de0ec03d9047a36d141ea6ec83c",
+    "dynamics/maximum_methods/main.rs": "3758a075762ef27d8612ae36831f56bb7a7106be5d0d3d2fa26b4f9041d24c17",
+    "dynamics/maximum_methods/maximum.rs": "64e9317f2fa9336c09430ceff3614032e8dc8d93f7a5ea0b6b817037db960bc9",
+    "dynamics/maximum_methods/reference.rs": "e790a637af2d3b9d1aee814c45d0581449b0b88ff4382538f70e540931c8780f"
+  },
+  "build": [
+    "rustc",
+    "--edition=2024",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-C",
+    "codegen-units=16",
+    "dynamics/maximum_methods/main.rs",
+    "-o",
+    "dynamics/maximum_methods/dynamics-bench"
+  ],
+  "additional_timing_field": "callback_timing",
+  "timing_field_semantics": "Separate post-primary effect callback diagnostic and bypass-copy reference, all raw durations, not subtracted. Exclude the entire callback_timing field from non-timing fingerprint equality.",
+  "audio_validation": "dynamics/results/maximum-methods/audio-validation.json",
+  "tests": "dynamics/results/maximum-methods/tests.log",
+  "operations": "dynamics/results/maximum-methods/operations.json"
+}
