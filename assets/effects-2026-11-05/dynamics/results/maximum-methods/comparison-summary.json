@@ -1,0 +1,45 @@
+{
+  "mean_cpu_change_percent": [
+    49.254761405995765,
+    94.07822731003364
+  ],
+  "b16_p99_median_reduction_percent": [
+    6.077348066298338,
+    31.029810298102976
+  ],
+  "b16_conditions": [
+    {
+      "signal": "music",
+      "lookahead_ms": 5,
+      "buffer_frames": 16,
+      "deque_p99_median_ns": 263.0,
+      "tree_p99_median_ns": 236.0,
+      "reduction_percent": 10.266159695817489
+    },
+    {
+      "signal": "music",
+      "lookahead_ms": 10,
+      "buffer_frames": 16,
+      "deque_p99_median_ns": 271.5,
+      "tree_p99_median_ns": 255.0,
+      "reduction_percent": 6.077348066298338
+    },
+    {
+      "signal": "stress",
+      "lookahead_ms": 5,
+      "buffer_frames": 16,
+      "deque_p99_median_ns": 256.0,
+      "tree_p99_median_ns": 236.0,
+      "reduction_percent": 7.8125
+    },
+    {
+      "signal": "stress",
+      "lookahead_ms": 10,
+      "buffer_frames": 16,
+      "deque_p99_median_ns": 369.0,
+      "tree_p99_median_ns": 254.5,
+      "reduction_percent": 31.029810298102976
+    }
+  ],
+  "calculation": "Each p99 is nearest-rank within one trial. The ratio uses the unrounded median of ten trial p99 values. Primary CPU ratios use unrounded recorded means."
+}

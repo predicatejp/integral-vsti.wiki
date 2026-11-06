@@ -62,14 +62,18 @@ Phaserの928 Bは最大12段を予約した試作の所有量である。Phaser�
 | --- | --- | --- |
 | Plateの固定tapを整数読出しへ分離 | 同じ遅延長・係数・出力波形。固定時と変調時で不要な計算の範囲が異なる | [RV04](Effects-Reverb-RV04-2026-11-05) |
 | 畳み込みの共役対称性・分割・FFT共有 | 同じIRと経路構成で比較し、追加遅延を整合する。分割サイズによってCPUと遅延を交換する | [RV02](Effects-Reverb-RV02-2026-11-05)、[RV03](Effects-Reverb-RV03-2026-11-05)、[RV07](Effects-Reverb-RV07-2026-11-05)、[RV09](Effects-Reverb-RV09-2026-11-05)、[RV17](Effects-Reverb-RV17-2026-11-05) |
-| 畳み込みIRの切替と保存尾部 | 同じ入力履歴を共有して出力を混ぜる方式、ブロック保持、IRスペクトルだけの更新、新系を空で始める方式では応答が異なる | [RV16](Effects-Reverb-RV16-2026-11-05) |
+| 畳み込みIRの切替と保存尾部 | 同じ入力履歴を共有して出力を混ぜる方式、ブロック保持、IRスペクトルだけの更新、新系を空で始める方式では応答が異なる。2つのIRを継続駆動する同じ切替方式内では、入力FFT・履歴共有によって波形を保ちCPUとメモリを減らせる | [RV16](Effects-Reverb-RV16-2026-11-05)、[RV18](Effects-Reverb-RV18-2026-11-05) |
 | FDNの行列・入力配分・拡散段数 | 反射密度、周波数着色、左右相関が変わる。処理時間だけで同じ音の高速化とは扱わない | [RV05](Effects-Reverb-RV05-2026-11-05)、[RV11](Effects-Reverb-RV11-2026-11-05) |
 | FDN行列のdense／butterfly計算 | 同じ角度列・同じ直交行列を異なる計算順序で適用する。固定角度と変調角度の間は別の音響条件になる | [RV15](Effects-Reverb-RV15-2026-11-05) |
 | FDNの減衰状態の正規化 | 固定応答が一致しても、係数変更時に保持する状態が異なる。内部エネルギーの保証条件と操作時の波形を同時に比較する | [RV10](Effects-Reverb-RV10-2026-11-05) |
 | 観測用出力バッファの再利用 | DSPの出力は保てるが、メモリへの書込み量とキャッシュ使用が変わる。全出力保存の数値を実機負荷へ直結させない | [RV12](Effects-Reverb-RV12-2026-11-05)、[Delay](Effects-Delay-Precision-2026-11-05) |
 | パラメータ更新頻度・係数補間 | 既知LFOなら次の端点を計算できる。ホスト由来の未知の将来値とは条件が異なり、誤差も更新間隔へ依存する | [EQ](Effects-EQ-Experiments-2026-11-05)、[Phaser](Effects-Phaser-Experiments-2026-11-05) |
 | 音声型をf64からf32へ変更 | 丸め誤差とメモリが変わる。生成命令、移動和の精度、極小の残留状態が処理ごとに異なる | [FDN](Effects-Reverb-RV13-2026-11-05)、[EQ](Effects-EQ-Comparison-2026-11-05)、[Dynamics](Effects-Dynamics-Precision-Buffer-2026-11-05) |
+| Chorus/FlangerのLFO生成 | 直接sin・全周期表・四分の一周期表・回転漸化式を同じ効果内で比較する。小さい表が速いとは限らず、漸化式ではRate変更と長時間の状態精度も確認する | [4方式](Effects-Modulation-LFO-2026-11-06)、[f32/f64長期精度](Effects-Modulation-LFO-Precision-2026-11-06) |
+| Limiterの最大値探索 | dequeとsegment treeは出力が一致しても、平均時間と短いcallbackのp99が異なる。今回のtreeは平均CPUが増え、16frame時のp99が減った | [DX08](Effects-Limiter-Maximum-Methods-2026-11-06) |
 | Compressor/Limiterの検出・平滑化領域 | 静特性が似ていても、attack/release、低音歪み、上限への追従が変わる | [Compressor](Effects-Compressor-Calibrated-2026-11-05)、[Limiter](Effects-Limiter-Inverse-Domain-2026-11-05) |
+
+[44.1/48/96 kHzと32/256 frameの横断比較](Effects-Rate-Buffer-2026-11-06)では、1 frameの処理時間と実時間当たりの推定CPU割合を分けた。同じレートでブロック長を変えた24組は音声指紋が一致した。測定した条件と方式ごとの結果を参照する。
 
 ## エフェクタごとの資料
 

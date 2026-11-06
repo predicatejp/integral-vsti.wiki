@@ -1,0 +1,33 @@
+# DM20: modified coupled formによる正弦LFO
+
+2D rotationとmodified coupled form（MCF）を、同じChorus／Flangerの中で比較する。MCFの2回の更新は順序を持ち、2行目で更新済みのsを使う。
+
+```
+e = 2 sin(ω/2)
+s' = s + e c
+c' = c - e s'
+```
+
+式はJulius O. Smith, *Physical Audio Signal Processing*, [Digital Sinusoid Generators](https://dsprelated.com/freebooks/pasp/Digital_Sinusoid_Generators.html)のMCFで、x1をs、x2をcと表記したもの。以下の状態対応とRate変更時の変換は、同じ意図した位相を比較するための導出である。
+
+## 状態の意味とRate変更
+
+意図した位相をφとすると、`s=sinφ`、`c=cos(φ+ω/2)`。cはsと直交するcosφそのものではない。保存した`e`から`h=e/2`、`g=sqrt(1-h²)`を計算し、初期値を`s=sinφ, c=cosφ*g−sinφ*h`とする。
+
+Rateを変える時は、旧座標から`cosφ=(c+s*h_old)/g_old`を復元して、`c_new=cosφ*g_new−s*h_new`とする。sは変更しない。古いcをそのまま使ってeだけ変更する方式とは、変更時の状態の意味が異なる。固定時の不変量は`(s²+c²+e*s*c)/(1-e²/4)`で、診断用の半径は`sqrt(s²+cosφ²)`で求める。通常の`sqrt(s²+c²)`ではMCFの楕円座標の変形まで振幅ドリフトと誤認する。
+
+今回の音声・性能版はf64。eの生成にはsin、gにはsqrtを用いる。状態更新は2乗算と2加減算。Rate変更時の座標変換・sin・sqrtも、操作中のCPU測定へ含める。再正規化や位相リセットは行わない。
+
+## 固定条件
+
+DM18のEffect・入力・4点Lagrange/Farrow補間・測定入口をコピーし、LFOのみ変更した。2D rotation対MCF、Chorus2/4とFlanger、固定Rate／64sample境界のRate操作で12ジョブ・6比較。48kHz、stereo f64、256frame、2秒の音声準備＋4秒分の計時。3秒以上の実時間burn-in、10無作為化ブロック、5秒間隔、seed2026110620。CPU0で実行する。MXCSRは0x1f80を指定して終了時に復帰する。
+
+Chorusは20±2ms、基準Rate0.7Hz、全体tap数2/4、tapごとのRate比1/.83/1.19/.67、位相k/K、帰還0。Flangerは2.5±2ms、Rate0.25Hz、帰還0.7。Mix=.5。Rate操作は4秒周期で基準値の0.5〜2倍を三角形状に動かし、絶対sample番号の64点境界で更新する。
+
+検証は44.1/48/96kHzの3レート、3効果、固定／操作中、program／18kHz tone、2方式の72出力を生成する。10秒のうち先頭2秒を除く36差分を保存する。MCF自身も9レート・周波数組×固定／操作の18条件について10秒間の全sampleを補償和位相のsinと照合し、Rate変更直後のsのbit保持と、1/7/31/64/127/256/511点chunkの一致を確認する。
+
+## 再現
+
+調査ルートから `sh delay_modulation/lfo_mcf/build.sh`、`python3 delay_modulation/lfo_mcf/analyze.py` を実行する。性能測定は親の専用静粛区間で `python3 common/run_blocks.py delay_modulation/lfo_mcf/plan.json delay_modulation/lfo_mcf/results/performance.json` を実行する。
+
+Rust実装・解析コードはYusuke Oda名義のAGPL-3.0-only。元DM18の指紋はsource-origins.jsonに保存する。

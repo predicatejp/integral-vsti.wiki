@@ -1,0 +1,198 @@
+{
+  "experiment": "DM20",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 2026110620,
+  "jobs": [
+    {
+      "id": "chorus2_fixed_rotation",
+      "case_id": "chorus2_fixed_rotation",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "chorus2_fixed_rotation",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "chorus2_fixed_mcf",
+      "case_id": "chorus2_fixed_mcf",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "chorus2_fixed_mcf",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "chorus2_moving_rotation",
+      "case_id": "chorus2_moving_rotation",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "chorus2_moving_rotation",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "chorus2_moving_mcf",
+      "case_id": "chorus2_moving_mcf",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "chorus2_moving_mcf",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "chorus4_fixed_rotation",
+      "case_id": "chorus4_fixed_rotation",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "chorus4_fixed_rotation",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "chorus4_fixed_mcf",
+      "case_id": "chorus4_fixed_mcf",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "chorus4_fixed_mcf",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "chorus4_moving_rotation",
+      "case_id": "chorus4_moving_rotation",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "chorus4_moving_rotation",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "chorus4_moving_mcf",
+      "case_id": "chorus4_moving_mcf",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "chorus4_moving_mcf",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "flanger_fixed_rotation",
+      "case_id": "flanger_fixed_rotation",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "flanger_fixed_rotation",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "flanger_fixed_mcf",
+      "case_id": "flanger_fixed_mcf",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "flanger_fixed_mcf",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "flanger_moving_rotation",
+      "case_id": "flanger_moving_rotation",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "flanger_moving_rotation",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "flanger_moving_mcf",
+      "case_id": "flanger_moving_mcf",
+      "argv": [
+        "delay_modulation/lfo_mcf/effects",
+        "bench",
+        "flanger_moving_mcf",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "chorus2_fixed_rotation",
+      "candidate": "chorus2_fixed_mcf",
+      "question": "chorus2/fixed: f64 2D rotation vs modified coupled form with coordinate conversion at Rate changes"
+    },
+    {
+      "reference": "chorus2_moving_rotation",
+      "candidate": "chorus2_moving_mcf",
+      "question": "chorus2/moving: f64 2D rotation vs modified coupled form with coordinate conversion at Rate changes"
+    },
+    {
+      "reference": "chorus4_fixed_rotation",
+      "candidate": "chorus4_fixed_mcf",
+      "question": "chorus4/fixed: f64 2D rotation vs modified coupled form with coordinate conversion at Rate changes"
+    },
+    {
+      "reference": "chorus4_moving_rotation",
+      "candidate": "chorus4_moving_mcf",
+      "question": "chorus4/moving: f64 2D rotation vs modified coupled form with coordinate conversion at Rate changes"
+    },
+    {
+      "reference": "flanger_fixed_rotation",
+      "candidate": "flanger_fixed_mcf",
+      "question": "flanger/fixed: f64 2D rotation vs modified coupled form with coordinate conversion at Rate changes"
+    },
+    {
+      "reference": "flanger_moving_rotation",
+      "candidate": "flanger_moving_mcf",
+      "question": "flanger/moving: f64 2D rotation vs modified coupled form with coordinate conversion at Rate changes"
+    }
+  ]
+}

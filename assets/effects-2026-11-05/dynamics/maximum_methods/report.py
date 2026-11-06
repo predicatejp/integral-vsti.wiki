@@ -206,11 +206,20 @@ def main():
     slower = sum(c['p_holm'] is not None and c['p_holm'] < .05 and c['difference']['mean'] > 0 for c in comparisons)
     mean_changes = [(c['mean_ratio'] - 1) * 100 for c in comparisons]
     b16_p99_changes = []
+    b16_p99_details = []
     for signal in ('music', 'stress'):
         for ms in (5, 10):
             medians = [statistics.median(r['effect']['p99_nearest_rank_ns']
                        for r in callbacks[f'{method}-{ms}-16-{signal}']) for method in ('deque', 'tree')]
             b16_p99_changes.append((medians[1] / medians[0] - 1) * 100)
+            b16_p99_details.append({'signal': signal, 'lookahead_ms': ms, 'buffer_frames': 16,
+                'deque_p99_median_ns': medians[0], 'tree_p99_median_ns': medians[1],
+                'reduction_percent': 100 * (1 - medians[1] / medians[0])})
+    comparison_summary = {'mean_cpu_change_percent': [min(mean_changes), max(mean_changes)],
+        'b16_p99_median_reduction_percent': [-max(b16_p99_changes), -min(b16_p99_changes)],
+        'b16_conditions': b16_p99_details,
+        'calculation': 'Each p99 is nearest-rank within one trial. The ratio uses the unrounded median of ten trial p99 values. Primary CPU ratios use unrounded recorded means.'}
+    dump(OUT / 'comparison-summary.json', comparison_summary)
     memory = []
     for ms in (5, 10):
         a, b = [fingerprints[f'{method}-{ms}-16-music'] for method in ('deque', 'tree')]
@@ -308,7 +317,7 @@ state_bytesはコンポーネント本体と保持bufferの容量であり、共
 |---|---:|---:|---:|
 {chr(10).join(memory)}
 
-今回のtreeは主DSP平均が{min(mean_changes):.1f}〜{max(mean_changes):.1f}%長くなった。一方、B16の4条件では、各試行p99の中央値がdequeより{-max(b16_p99_changes):.1f}〜{-min(b16_p99_changes):.1f}%短かった。これは別passの記述統計であり、主DSP平均に対する対応t検定の結論とは区別する。B64/256では同じp99上の利点は見られず、入力依存の集中処理がブロックへどう収まるかによって判断が変わる。
+今回のtreeは主DSP平均が{min(mean_changes):.1f}〜{max(mean_changes):.1f}%長くなった。一方、B16の4条件では、各試行p99の中央値がdequeより{-max(b16_p99_changes):.1f}〜{-min(b16_p99_changes):.1f}%短かった。[丸め前の中央値と割合](../../results/maximum-methods/comparison-summary.json)から計算した値である。これは別passの記述統計であり、主DSP平均に対する対応t検定の結論とは区別する。B64/256では同じp99上の利点は見られず、入力依存の集中処理がブロックへどう収まるかによって判断が変わる。
 
 平均の軽さ、瞬間の操作数、実測callback分布は別の判断材料である。treeは根までの固定段数を持つ一方で、毎sampleの比較・書込みを増やす。dequeは平均費用が小さくても、入力列によって削除処理が集中する。この試験のmusic/stress・buffer・CPUで観測した差を、全入力・全環境の優劣へ広げない。
 

@@ -56,6 +56,7 @@ def main():
             'dynamics/results/maximum-methods/callback-performance.png',
             'dynamics/results/maximum-methods/callback-prefix.png',
             'dynamics/results/maximum-methods/callback-summary.json',
+            'dynamics/results/maximum-methods/comparison-summary.json',
             'dynamics/results/maximum-methods/statistics.md',
             'dynamics/results/maximum-methods/performance-audit.json')}
         environment = dict(os.environ, MPLCONFIGDIR=str(target / '.mplconfig'))
