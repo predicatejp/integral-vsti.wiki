@@ -1,0 +1,1403 @@
+{
+  "checked_utc": "2026-11-06T01:40:52.933779+00:00",
+  "source_page": "common/Effects-Decision-Matrix-2026-11-05.md",
+  "source_page_sha256": "d740d4e21c26e06884f381d8090f513a8e0382fd0d0053bb7841fb544a9581d8",
+  "scope": "20 recorded table rows; no DSP run or new timing. Raw recorded means, rounded display, all ten state/latency observations, and frozen-source configuration review.",
+  "rows": [
+    {
+      "row": 1,
+      "label": "Reverb: 8線Householder、入力APなし",
+      "family": "RV01",
+      "job": "fdn8_house",
+      "source_result": "common/confirmation/RV01-performance.json",
+      "source_result_sha256": "d2e65a7e4d8d4ae2cea960498da74259c90c48422592e228d3aab92647644b18",
+      "job_definition": {
+        "id": "fdn8_house",
+        "case_id": "fdn8_house",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "fdn8_house",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "8.539",
+      "recorded_mean_ns_per_frame": 8.539334375,
+      "raw_runs_mean_ns_per_frame": 8.539334375,
+      "displayed_state_bytes": 162504,
+      "observed_state_bytes": [
+        162504
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "feedback_lines": 8,
+        "matrix": "Householder",
+        "input_allpass_stages": 0,
+        "rt60_seconds": 2,
+        "damping_hz": 6000,
+        "evidence": [
+          {
+            "path": "reverb/prototype/reverb.rs",
+            "line": 28,
+            "excerpt": "pub struct FdnState<const N:usize>"
+          },
+          {
+            "path": "reverb/prototype/reverb.rs",
+            "line": 93,
+            "excerpt": "match name{"
+          },
+          {
+            "path": "reverb/prototype/main.rs",
+            "line": 14,
+            "excerpt": "Reverb::new(name,rate,2.,6000.)"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 2,
+      "label": "Reverb: 16線Hadamard、入力APなし",
+      "family": "RV01",
+      "job": "fdn16_hadamard",
+      "source_result": "common/confirmation/RV01-performance.json",
+      "source_result_sha256": "d2e65a7e4d8d4ae2cea960498da74259c90c48422592e228d3aab92647644b18",
+      "job_definition": {
+        "id": "fdn16_hadamard",
+        "case_id": "fdn16_hadamard",
+        "argv": [
+          "reverb/prototype/reverb",
+          "bench",
+          "fdn16_hadamard",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "31.580",
+      "recorded_mean_ns_per_frame": 31.579777604166665,
+      "raw_runs_mean_ns_per_frame": 31.579777604166665,
+      "displayed_state_bytes": 331720,
+      "observed_state_bytes": [
+        331720
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "feedback_lines": 16,
+        "matrix": "Hadamard",
+        "input_allpass_stages": 0,
+        "rt60_seconds": 2,
+        "damping_hz": 6000,
+        "evidence": [
+          {
+            "path": "reverb/prototype/reverb.rs",
+            "line": 28,
+            "excerpt": "pub struct FdnState<const N:usize>"
+          },
+          {
+            "path": "reverb/prototype/reverb.rs",
+            "line": 93,
+            "excerpt": "match name{"
+          },
+          {
+            "path": "reverb/prototype/main.rs",
+            "line": 14,
+            "excerpt": "Reverb::new(name,rate,2.,6000.)"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 3,
+      "label": "Reverb: Plate、整数tap、固定",
+      "family": "RV04",
+      "job": "integer_fixed",
+      "source_result": "common/confirmation/RV04-performance.json",
+      "source_result_sha256": "ed763238f9dbf646716d6ff8848ba6ba0c3ea35d9f15620b448eeafc5fad05b0",
+      "job_definition": {
+        "id": "integer_fixed",
+        "case_id": "plate_fixed_60",
+        "argv": [
+          "reverb/snapshots/rv04/plate",
+          "bench",
+          "plate_fixed_60",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "13.501",
+      "recorded_mean_ns_per_frame": 13.501455729166667,
+      "raw_runs_mean_ns_per_frame": 13.501455729166667,
+      "displayed_state_bytes": 291240,
+      "observed_state_bytes": [
+        291240
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "input_allpass_stages": 4,
+        "tank_branches": 2,
+        "allpass_stages_per_tank": 2,
+        "decay": 0.6,
+        "damping_hz": 6000,
+        "modulated": false,
+        "readout": "Fixed taps use integer indices; each tank first allpass uses linear fractional reads when modulated.",
+        "evidence": [
+          {
+            "path": "reverb/snapshots/rv04/plate.rs",
+            "line": 23,
+            "excerpt": "struct PlateState"
+          },
+          {
+            "path": "reverb/snapshots/rv04/plate.rs",
+            "line": 41,
+            "excerpt": "let y=if self.depth==0."
+          },
+          {
+            "path": "reverb/snapshots/rv04/plate_main.rs",
+            "line": 13,
+            "excerpt": "let mut effect=Plate::new("
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 4,
+      "label": "Reverb: Plate、固定tapを整数化、変調あり",
+      "family": "RV04",
+      "job": "integer_mod",
+      "source_result": "common/confirmation/RV04-performance.json",
+      "source_result_sha256": "ed763238f9dbf646716d6ff8848ba6ba0c3ea35d9f15620b448eeafc5fad05b0",
+      "job_definition": {
+        "id": "integer_mod",
+        "case_id": "plate_mod_60",
+        "argv": [
+          "reverb/snapshots/rv04/plate",
+          "bench",
+          "plate_mod_60",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "16.598",
+      "recorded_mean_ns_per_frame": 16.598386979166666,
+      "raw_runs_mean_ns_per_frame": 16.598386979166666,
+      "displayed_state_bytes": 291448,
+      "observed_state_bytes": [
+        291448
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "input_allpass_stages": 4,
+        "tank_branches": 2,
+        "allpass_stages_per_tank": 2,
+        "decay": 0.6,
+        "damping_hz": 6000,
+        "modulated": true,
+        "readout": "Fixed taps use integer indices; each tank first allpass uses linear fractional reads when modulated.",
+        "evidence": [
+          {
+            "path": "reverb/snapshots/rv04/plate.rs",
+            "line": 23,
+            "excerpt": "struct PlateState"
+          },
+          {
+            "path": "reverb/snapshots/rv04/plate.rs",
+            "line": 41,
+            "excerpt": "let y=if self.depth==0."
+          },
+          {
+            "path": "reverb/snapshots/rv04/plate_main.rs",
+            "line": 13,
+            "excerpt": "let mut effect=Plate::new("
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 5,
+      "label": "Reverb: 96,000-tap IR、分割1024、全スペクトル",
+      "family": "RV02",
+      "job": "fft_1024_96000",
+      "source_result": "common/confirmation/RV02-performance.json",
+      "source_result_sha256": "b343fe79984405079ee1681d0fae4c5c08e7cdde5104db7cde3706c4e9228ae0",
+      "job_definition": {
+        "id": "fft_1024_96000",
+        "case_id": "fft_1024_96000",
+        "argv": [
+          "reverb/snapshots/rv02/convolution",
+          "bench",
+          "fft_1024_96000",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "323.401",
+      "recorded_mean_ns_per_frame": 323.4009614583333,
+      "raw_runs_mean_ns_per_frame": 323.4009614583333,
+      "displayed_state_bytes": 9355512,
+      "observed_state_bytes": [
+        9355512
+      ],
+      "displayed_latency_samples": 1024,
+      "observed_latency_samples": [
+        1024
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "ir_taps": 96000,
+        "partition_frames": 1024,
+        "fft_length": 2048,
+        "spectrum": "full",
+        "convolution_paths": 2,
+        "distinct_ir_count": 1,
+        "routing": "The same mono IR is shared by independent L-to-L and R-to-R paths; no cross paths.",
+        "evidence": [
+          {
+            "path": "reverb/snapshots/rv02/convolution.rs",
+            "line": 46,
+            "excerpt": "for channel in 0..2"
+          },
+          {
+            "path": "reverb/snapshots/rv02/convolution.rs",
+            "line": 39,
+            "excerpt": "pub fn new(ir:&[f64],partition:usize)"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 6,
+      "label": "Reverb: 同条件、半スペクトル",
+      "family": "RV03",
+      "job": "half_fft_1024_96000",
+      "source_result": "common/confirmation/RV03-performance.json",
+      "source_result_sha256": "d61950bedc123ba554419ca4c5952cce537171ec75e7f513d7167986537e1372",
+      "job_definition": {
+        "id": "half_fft_1024_96000",
+        "case_id": "fft_1024_96000",
+        "argv": [
+          "reverb/snapshots/rv03/convolution_half",
+          "bench",
+          "fft_1024_96000",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "189.344",
+      "recorded_mean_ns_per_frame": 189.34419166666666,
+      "raw_runs_mean_ns_per_frame": 189.34419166666666,
+      "displayed_state_bytes": 4739736,
+      "observed_state_bytes": [
+        4739736
+      ],
+      "displayed_latency_samples": 1024,
+      "observed_latency_samples": [
+        1024
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "ir_taps": 96000,
+        "partition_frames": 1024,
+        "fft_length": 2048,
+        "spectrum": "half",
+        "convolution_paths": 2,
+        "distinct_ir_count": 1,
+        "routing": "The same mono IR is shared by independent L-to-L and R-to-R paths; no cross paths.",
+        "evidence": [
+          {
+            "path": "reverb/snapshots/rv03/convolution_half.rs",
+            "line": 46,
+            "excerpt": "for channel in 0..2"
+          },
+          {
+            "path": "reverb/snapshots/rv03/convolution_half.rs",
+            "line": 39,
+            "excerpt": "pub fn new(ir:&[f64],partition:usize)"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 7,
+      "label": "Delay: 固定Linear、最大2秒ring",
+      "family": "DM01",
+      "job": "delay-fixed-linear",
+      "source_result": "common/confirmation/DM01-performance.json",
+      "source_result_sha256": "dec4dec88c1a4bc3e2d8654c5c5bb411493a2b558f2521971d33cf43b2332353",
+      "job_definition": {
+        "id": "delay-fixed-linear",
+        "case_id": "delay-fixed-linear",
+        "argv": [
+          "delay_modulation/snapshots/DM01/effects",
+          "bench",
+          "delay-fixed-linear",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "1.251",
+      "recorded_mean_ns_per_frame": 1.2506223958333333,
+      "raw_runs_mean_ns_per_frame": 1.2506223958333333,
+      "displayed_state_bytes": 2097608,
+      "observed_state_bytes": [
+        2097608
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "requested_max_delay_seconds": 2,
+        "allocated_ring_frames": 131072,
+        "delay_samples_at_48k": 18000.37,
+        "feedback": 0.6,
+        "mix": 0.5,
+        "interpolation": "Linear",
+        "cross_feedback": false,
+        "delay_note": "The zero reported additional latency excludes the intentionally selected echo delay.",
+        "evidence": [
+          {
+            "path": "delay_modulation/snapshots/DM01/main.rs",
+            "line": 31,
+            "excerpt": "fn new(setting: &str, rate: f64)"
+          },
+          {
+            "path": "delay_modulation/snapshots/DM01/delay.rs",
+            "line": 31,
+            "excerpt": "(max_delay_samples + 34).next_power_of_two()"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 8,
+      "label": "Delay: 同条件、Sinc32",
+      "family": "DM01",
+      "job": "delay-fixed-sinc32",
+      "source_result": "common/confirmation/DM01-performance.json",
+      "source_result_sha256": "dec4dec88c1a4bc3e2d8654c5c5bb411493a2b558f2521971d33cf43b2332353",
+      "job_definition": {
+        "id": "delay-fixed-sinc32",
+        "case_id": "delay-fixed-sinc32",
+        "argv": [
+          "delay_modulation/snapshots/DM01/effects",
+          "bench",
+          "delay-fixed-sinc32",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "18.564",
+      "recorded_mean_ns_per_frame": 18.564302083333335,
+      "raw_runs_mean_ns_per_frame": 18.564302083333335,
+      "displayed_state_bytes": 2360008,
+      "observed_state_bytes": [
+        2360008
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "requested_max_delay_seconds": 2,
+        "allocated_ring_frames": 131072,
+        "delay_samples_at_48k": 18000.37,
+        "feedback": 0.6,
+        "mix": 0.5,
+        "interpolation": "Sinc32",
+        "cross_feedback": false,
+        "delay_note": "The zero reported additional latency excludes the intentionally selected echo delay.",
+        "evidence": [
+          {
+            "path": "delay_modulation/snapshots/DM01/main.rs",
+            "line": 31,
+            "excerpt": "fn new(setting: &str, rate: f64)"
+          },
+          {
+            "path": "delay_modulation/snapshots/DM01/delay.rs",
+            "line": 31,
+            "excerpt": "(max_delay_samples + 34).next_power_of_two()"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 9,
+      "label": "Chorus: 計2 taps（左右各1）、Linear",
+      "family": "DM01",
+      "job": "chorus2-linear",
+      "source_result": "common/confirmation/DM01-performance.json",
+      "source_result_sha256": "dec4dec88c1a4bc3e2d8654c5c5bb411493a2b558f2521971d33cf43b2332353",
+      "job_definition": {
+        "id": "chorus2-linear",
+        "case_id": "chorus2-linear",
+        "argv": [
+          "delay_modulation/snapshots/DM01/effects",
+          "bench",
+          "chorus2-linear",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "14.535",
+      "recorded_mean_ns_per_frame": 14.535320833333333,
+      "raw_runs_mean_ns_per_frame": 14.535320833333333,
+      "displayed_state_bytes": 99792,
+      "observed_state_bytes": [
+        99792
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "taps_total": 2,
+        "retained_wet_taps_per_channel": 1,
+        "center_ms": 20,
+        "depth_ms": 2,
+        "base_rate_hz": 0.7,
+        "tap_rate_multipliers": [
+          1,
+          0.83
+        ],
+        "feedback": 0,
+        "mix": 0.5,
+        "interpolation": "Linear",
+        "evidence": [
+          {
+            "path": "delay_modulation/snapshots/DM01/main.rs",
+            "line": 31,
+            "excerpt": "fn new(setting: &str, rate: f64)"
+          },
+          {
+            "path": "delay_modulation/snapshots/DM01/modulation.rs",
+            "line": 132,
+            "excerpt": "wet[i % 2] += value[i % 2]"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 10,
+      "label": "Chorus: 2 taps、Sinc32",
+      "family": "DM01",
+      "job": "chorus2-sinc32",
+      "source_result": "common/confirmation/DM01-performance.json",
+      "source_result_sha256": "dec4dec88c1a4bc3e2d8654c5c5bb411493a2b558f2521971d33cf43b2332353",
+      "job_definition": {
+        "id": "chorus2-sinc32",
+        "case_id": "chorus2-sinc32",
+        "argv": [
+          "delay_modulation/snapshots/DM01/effects",
+          "bench",
+          "chorus2-sinc32",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "76.048",
+      "recorded_mean_ns_per_frame": 76.04770885416667,
+      "raw_runs_mean_ns_per_frame": 76.04770885416667,
+      "displayed_state_bytes": 362192,
+      "observed_state_bytes": [
+        362192
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "taps_total": 2,
+        "retained_wet_taps_per_channel": 1,
+        "center_ms": 20,
+        "depth_ms": 2,
+        "base_rate_hz": 0.7,
+        "tap_rate_multipliers": [
+          1,
+          0.83
+        ],
+        "feedback": 0,
+        "mix": 0.5,
+        "interpolation": "Sinc32",
+        "evidence": [
+          {
+            "path": "delay_modulation/snapshots/DM01/main.rs",
+            "line": 31,
+            "excerpt": "fn new(setting: &str, rate: f64)"
+          },
+          {
+            "path": "delay_modulation/snapshots/DM01/modulation.rs",
+            "line": 132,
+            "excerpt": "wet[i % 2] += value[i % 2]"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 11,
+      "label": "Flanger: Linear、中心2.5 ms、深さ2 ms、0.25 Hz、帰還0.7",
+      "family": "DM01",
+      "job": "flanger-linear",
+      "source_result": "common/confirmation/DM01-performance.json",
+      "source_result_sha256": "dec4dec88c1a4bc3e2d8654c5c5bb411493a2b558f2521971d33cf43b2332353",
+      "job_definition": {
+        "id": "flanger-linear",
+        "case_id": "flanger-linear",
+        "argv": [
+          "delay_modulation/snapshots/DM01/effects",
+          "bench",
+          "flanger-linear",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "7.480",
+      "recorded_mean_ns_per_frame": 7.4800635416666665,
+      "raw_runs_mean_ns_per_frame": 7.4800635416666665,
+      "displayed_state_bytes": 99792,
+      "observed_state_bytes": [
+        99792
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "taps_total": 1,
+        "interpolation": "Linear",
+        "through_zero": false,
+        "center_samples": 120,
+        "depth_samples": 96,
+        "rate_hz": 0.25,
+        "feedback": 0.7,
+        "mix": 0.5,
+        "dry_delay_samples": 0,
+        "evidence": [
+          {
+            "path": "delay_modulation/snapshots/DM01/main.rs",
+            "line": 31,
+            "excerpt": "fn new(setting: &str, rate: f64)"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 12,
+      "label": "Flanger: Through-zero、Linear",
+      "family": "DM01",
+      "job": "flanger-zero-linear",
+      "source_result": "common/confirmation/DM01-performance.json",
+      "source_result_sha256": "dec4dec88c1a4bc3e2d8654c5c5bb411493a2b558f2521971d33cf43b2332353",
+      "job_definition": {
+        "id": "flanger-zero-linear",
+        "case_id": "flanger-zero-linear",
+        "argv": [
+          "delay_modulation/snapshots/DM01/effects",
+          "bench",
+          "flanger-zero-linear",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "7.863",
+      "recorded_mean_ns_per_frame": 7.862528645833334,
+      "raw_runs_mean_ns_per_frame": 7.862528645833334,
+      "displayed_state_bytes": 164304,
+      "observed_state_bytes": [
+        164304
+      ],
+      "displayed_latency_samples": 240,
+      "observed_latency_samples": [
+        240
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "taps_total": 1,
+        "interpolation": "Linear",
+        "through_zero": true,
+        "center_samples": 240,
+        "depth_samples": 223,
+        "rate_hz": 0.25,
+        "feedback": 0.7,
+        "mix": 0.5,
+        "dry_delay_samples": 240,
+        "evidence": [
+          {
+            "path": "delay_modulation/snapshots/DM01/main.rs",
+            "line": 31,
+            "excerpt": "fn new(setting: &str, rate: f64)"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 13,
+      "label": "Phaser: 正規化Lattice6段、固定係数",
+      "family": "EQPH01",
+      "job": "phaser-lattice-static6",
+      "source_result": "common/confirmation/EQPH01-performance.json",
+      "source_result_sha256": "eae3230fe5d6df8a9d1d319a0e6b49195b7382958caefb3d76e5c893a4f64d75",
+      "job_definition": {
+        "id": "phaser-lattice-static6",
+        "case_id": "phaser-lattice-static6",
+        "argv": [
+          "eq_phaser/local-sources/bench",
+          "bench",
+          "phaser-lattice-static6",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "13.710",
+      "recorded_mean_ns_per_frame": 13.710301041666666,
+      "raw_runs_mean_ns_per_frame": 13.710301041666666,
+      "displayed_state_bytes": 928,
+      "observed_state_bytes": [
+        928
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "method": "normalized lattice",
+        "allpass_stages_per_channel": 6,
+        "channels": 2,
+        "reserved_stages_per_channel": 12,
+        "feedback": 0,
+        "mix": 0.5,
+        "spread_octaves": 2,
+        "coefficient_update_samples": 0,
+        "static_center_hz": 1000,
+        "modulated_center_range_hz": null,
+        "modulation_rate_hz": null,
+        "control_note": "LFO values are prepared before timing; the lfo6 case designs coefficients every sample.",
+        "evidence": [
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/bench.rs",
+            "line": 42,
+            "excerpt": "\"phaser\"=>"
+          },
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/bench.rs",
+            "line": 38,
+            "excerpt": "let phaser_control:"
+          },
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/phaser.rs",
+            "line": 14,
+            "excerpt": "pub struct PhaserState"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 14,
+      "label": "Phaser: 同6段、毎sample係数設計",
+      "family": "EQPH01",
+      "job": "phaser-lattice-lfo6",
+      "source_result": "common/confirmation/EQPH01-performance.json",
+      "source_result_sha256": "eae3230fe5d6df8a9d1d319a0e6b49195b7382958caefb3d76e5c893a4f64d75",
+      "job_definition": {
+        "id": "phaser-lattice-lfo6",
+        "case_id": "phaser-lattice-lfo6",
+        "argv": [
+          "eq_phaser/local-sources/bench",
+          "bench",
+          "phaser-lattice-lfo6",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "123.136",
+      "recorded_mean_ns_per_frame": 123.13597083333333,
+      "raw_runs_mean_ns_per_frame": 123.13597083333333,
+      "displayed_state_bytes": 928,
+      "observed_state_bytes": [
+        928
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "method": "normalized lattice",
+        "allpass_stages_per_channel": 6,
+        "channels": 2,
+        "reserved_stages_per_channel": 12,
+        "feedback": 0,
+        "mix": 0.5,
+        "spread_octaves": 2,
+        "coefficient_update_samples": 1,
+        "static_center_hz": 1000,
+        "modulated_center_range_hz": [
+          80,
+          4000
+        ],
+        "modulation_rate_hz": 0.5,
+        "control_note": "LFO values are prepared before timing; the lfo6 case designs coefficients every sample.",
+        "evidence": [
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/bench.rs",
+            "line": 42,
+            "excerpt": "\"phaser\"=>"
+          },
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/bench.rs",
+            "line": 38,
+            "excerpt": "let phaser_control:"
+          },
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/phaser.rs",
+            "line": 14,
+            "excerpt": "pub struct PhaserState"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 15,
+      "label": "EQ: 固定3段TDF2",
+      "family": "EQPH01",
+      "job": "eq-tdf2-tone3",
+      "source_result": "common/confirmation/EQPH01-performance.json",
+      "source_result_sha256": "eae3230fe5d6df8a9d1d319a0e6b49195b7382958caefb3d76e5c893a4f64d75",
+      "job_definition": {
+        "id": "eq-tdf2-tone3",
+        "case_id": "eq-tdf2-tone3",
+        "argv": [
+          "eq_phaser/local-sources/bench",
+          "bench",
+          "eq-tdf2-tone3",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "8.004",
+      "recorded_mean_ns_per_frame": 8.003540625,
+      "raw_runs_mean_ns_per_frame": 8.003540625,
+      "displayed_state_bytes": 392,
+      "observed_state_bytes": [
+        392
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "method": "TDF2",
+        "bands_per_channel": 3,
+        "channels": 2,
+        "coefficient_update_samples": 0,
+        "bands": [
+          {
+            "kind": "LowShelf",
+            "frequency_hz": 120,
+            "gain_db": 6,
+            "q": "1/sqrt(2)"
+          },
+          {
+            "kind": "Bell",
+            "frequency_hz": 1200,
+            "gain_db": -8,
+            "q": 1.2
+          },
+          {
+            "kind": "HighShelf",
+            "frequency_hz": 7000,
+            "gain_db": 4,
+            "q": "1/sqrt(2)"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/bench.rs",
+            "line": 12,
+            "excerpt": "fn tone_parameters("
+          },
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/bench.rs",
+            "line": 41,
+            "excerpt": "\"eq\"=>"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 16,
+      "label": "EQ: 同目標の固定3段SVF",
+      "family": "EQPH01",
+      "job": "eq-svf-tone3",
+      "source_result": "common/confirmation/EQPH01-performance.json",
+      "source_result_sha256": "eae3230fe5d6df8a9d1d319a0e6b49195b7382958caefb3d76e5c893a4f64d75",
+      "job_definition": {
+        "id": "eq-svf-tone3",
+        "case_id": "eq-svf-tone3",
+        "argv": [
+          "eq_phaser/local-sources/bench",
+          "bench",
+          "eq-svf-tone3",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "10.197",
+      "recorded_mean_ns_per_frame": 10.197005208333334,
+      "raw_runs_mean_ns_per_frame": 10.197005208333334,
+      "displayed_state_bytes": 440,
+      "observed_state_bytes": [
+        440
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "method": "SVF",
+        "bands_per_channel": 3,
+        "channels": 2,
+        "coefficient_update_samples": 0,
+        "bands": [
+          {
+            "kind": "LowShelf",
+            "frequency_hz": 120,
+            "gain_db": 6,
+            "q": "1/sqrt(2)"
+          },
+          {
+            "kind": "Bell",
+            "frequency_hz": 1200,
+            "gain_db": -8,
+            "q": 1.2
+          },
+          {
+            "kind": "HighShelf",
+            "frequency_hz": 7000,
+            "gain_db": 4,
+            "q": "1/sqrt(2)"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/bench.rs",
+            "line": 12,
+            "excerpt": "fn tone_parameters("
+          },
+          {
+            "path": "eq_phaser/snapshots/eqph01/code/bench.rs",
+            "line": 41,
+            "excerpt": "\"eq\"=>"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "row": 17,
+      "label": "Compressor: Bass、Peak→dBゲイン平滑化",
+      "family": "DX01",
+      "job": "comp.peaklog.max.bass",
+      "source_result": "common/confirmation/DX01-performance.json",
+      "source_result_sha256": "ae0a39c0b25cdb89fdd241f9facbe183dc60e1752fa3ba6b64c83f62e73594a0",
+      "job_definition": {
+        "id": "comp.peaklog.max.bass",
+        "case_id": "comp.peaklog.max.bass",
+        "argv": [
+          "dynamics/snapshots/initial/dynamics-bench",
+          "bench",
+          "comp.peaklog.max.bass",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "11.195",
+      "recorded_mean_ns_per_frame": 11.194578645833333,
+      "raw_runs_mean_ns_per_frame": 11.194578645833333,
+      "displayed_state_bytes": 240,
+      "observed_state_bytes": [
+        240
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "input": "Bass",
+        "stereo_link": "instantaneous max before detection",
+        "evidence": [
+          {
+            "path": "dynamics/snapshots/initial/main.rs",
+            "line": 111,
+            "excerpt": "fn signal("
+          },
+          {
+            "path": "dynamics/snapshots/initial/main.rs",
+            "line": 21,
+            "excerpt": "fn new("
+          }
+        ],
+        "method": "Peak to dB gain-reduction AR",
+        "threshold_db": -18,
+        "ratio": 4,
+        "knee_db": 6,
+        "attack_ms": 10,
+        "release_ms": 100,
+        "makeup_db": 0,
+        "rms_window_ms": null
+      },
+      "passed": true
+    },
+    {
+      "row": 18,
+      "label": "Compressor: Bass、窓RMS検波",
+      "family": "DX01",
+      "job": "comp.rmswindow.max.bass",
+      "source_result": "common/confirmation/DX01-performance.json",
+      "source_result_sha256": "ae0a39c0b25cdb89fdd241f9facbe183dc60e1752fa3ba6b64c83f62e73594a0",
+      "job_definition": {
+        "id": "comp.rmswindow.max.bass",
+        "case_id": "comp.rmswindow.max.bass",
+        "argv": [
+          "dynamics/snapshots/initial/dynamics-bench",
+          "bench",
+          "comp.rmswindow.max.bass",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "13.878",
+      "recorded_mean_ns_per_frame": 13.878302083333333,
+      "raw_runs_mean_ns_per_frame": 13.878302083333333,
+      "displayed_state_bytes": 15584,
+      "observed_state_bytes": [
+        15584
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "input": "Bass",
+        "stereo_link": "instantaneous max before detection",
+        "evidence": [
+          {
+            "path": "dynamics/snapshots/initial/main.rs",
+            "line": 111,
+            "excerpt": "fn signal("
+          },
+          {
+            "path": "dynamics/snapshots/initial/main.rs",
+            "line": 21,
+            "excerpt": "fn new("
+          }
+        ],
+        "method": "rectangular RMS to dB AR",
+        "threshold_db": -18,
+        "ratio": 4,
+        "knee_db": 6,
+        "attack_ms": 10,
+        "release_ms": 100,
+        "makeup_db": 0,
+        "rms_window_ms": 20
+      },
+      "passed": true
+    },
+    {
+      "row": 19,
+      "label": "Limiter: Bass、即時制御",
+      "family": "DX01",
+      "job": "limit.instant.max.0.bass",
+      "source_result": "common/confirmation/DX01-performance.json",
+      "source_result_sha256": "ae0a39c0b25cdb89fdd241f9facbe183dc60e1752fa3ba6b64c83f62e73594a0",
+      "job_definition": {
+        "id": "limit.instant.max.0.bass",
+        "case_id": "limit.instant.max.0.bass",
+        "argv": [
+          "dynamics/snapshots/initial/dynamics-bench",
+          "bench",
+          "limit.instant.max.0.bass",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "2.794",
+      "recorded_mean_ns_per_frame": 2.7938010416666668,
+      "raw_runs_mean_ns_per_frame": 2.7938010416666668,
+      "displayed_state_bytes": 424,
+      "observed_state_bytes": [
+        424
+      ],
+      "displayed_latency_samples": 0,
+      "observed_latency_samples": [
+        0
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "input": "Bass",
+        "stereo_link": "instantaneous max before detection",
+        "evidence": [
+          {
+            "path": "dynamics/snapshots/initial/main.rs",
+            "line": 111,
+            "excerpt": "fn signal("
+          },
+          {
+            "path": "dynamics/snapshots/initial/main.rs",
+            "line": 21,
+            "excerpt": "fn new("
+          }
+        ],
+        "method": "Instant",
+        "lookahead_ms": 0,
+        "ceiling_db": -1,
+        "input_gain_db": 6,
+        "release_ms": 100
+      },
+      "passed": true
+    },
+    {
+      "row": 20,
+      "label": "Limiter: Bass、Box先読み5 ms",
+      "family": "DX01",
+      "job": "limit.box.max.5.bass",
+      "source_result": "common/confirmation/DX01-performance.json",
+      "source_result_sha256": "ae0a39c0b25cdb89fdd241f9facbe183dc60e1752fa3ba6b64c83f62e73594a0",
+      "job_definition": {
+        "id": "limit.box.max.5.bass",
+        "case_id": "limit.box.max.5.bass",
+        "argv": [
+          "dynamics/snapshots/initial/dynamics-bench",
+          "bench",
+          "limit.box.max.5.bass",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      "displayed_mean_ns_per_frame": "7.900",
+      "recorded_mean_ns_per_frame": 7.89966875,
+      "raw_runs_mean_ns_per_frame": 7.89966875,
+      "displayed_state_bytes": 15768,
+      "observed_state_bytes": [
+        15768
+      ],
+      "displayed_latency_samples": 240,
+      "observed_latency_samples": [
+        240
+      ],
+      "checks": {
+        "family_link": true,
+        "completed_ten_runs": true,
+        "mean_agrees_with_raw_runs": true,
+        "rounded_mean": true,
+        "state_bytes_all_runs": true,
+        "latency_samples_all_runs": true,
+        "stereo_all_runs": true,
+        "common_cli": true,
+        "common_protocol": true
+      },
+      "configuration_source_review": {
+        "input": "Bass",
+        "stereo_link": "instantaneous max before detection",
+        "evidence": [
+          {
+            "path": "dynamics/snapshots/initial/main.rs",
+            "line": 111,
+            "excerpt": "fn signal("
+          },
+          {
+            "path": "dynamics/snapshots/initial/main.rs",
+            "line": 21,
+            "excerpt": "fn new("
+          }
+        ],
+        "method": "MaxBox",
+        "lookahead_ms": 5,
+        "ceiling_db": -1,
+        "input_gain_db": 6,
+        "release_ms": 100
+      },
+      "passed": true
+    }
+  ],
+  "row_count": 20,
+  "all_passed": true,
+  "issues": [],
+  "interpretation_notes": [
+    "Convolution examples are two independent channels sharing one mono IR, rather than four distinct true-stereo paths.",
+    "Plate integer-tap labels describe the optimized fixed reads; the modulated first tank allpasses still use fractional interpolation.",
+    "Chorus 2 taps means two total tap/LFO paths, with one retained wet tap per channel.",
+    "Delay additional latency excludes the intentional echo delay; the ring is power-of-two padded beyond its requested two-second maximum.",
+    "The full-spectrum example is from RV02 and the half-spectrum example from RV03. Their settings match, but the cross-row ratio is not a new within-family paired comparison."
+  ]
+}

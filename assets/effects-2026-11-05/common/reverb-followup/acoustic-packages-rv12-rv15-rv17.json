@@ -1,0 +1,209 @@
+{
+  "all_passed": true,
+  "families": [
+    {
+      "family": "rv12",
+      "status": "passed",
+      "archive_sha256": "ff36c5f29c0d044c21400acca7e09b8bfd0209231983efa8d3249cc751e401cc",
+      "source_members_verified": 27,
+      "commands": [
+        {
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "panic=abort",
+            "-C",
+            "codegen-units=16",
+            "reverb/output_buffer/main.rs",
+            "-o",
+            "reverb/output_buffer/effects"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "warning: field `rate` is never read\n  --> reverb/output_buffer/frozen/plate.rs:24:35\n   |\n24 | pub struct Plate{state:PlateState,rate:f64,decay:f64,damping:f64,bandwidth:f64,depth:f64,rotation:[f64;2],taps:[usize;14]}\n   |            -----                  ^^^^\n   |            |\n   |            field in this struct\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: method `set_parameters` is never used\n  --> reverb/output_buffer/frozen/plate.rs:46:12\n   |\n25 | impl Plate{\n   | ---------- method in this implementation\n...\n46 |     pub fn set_parameters(&mut self,decay:f64,cutoff:f64){self.decay=decay;self.damping=if cutoff==0.{1.}else{1.-(-2.*PI*cutoff/self...\n   |            ^^^^^^^^^^^^^^\n\nwarning: struct `DirectState` is never constructed\n  --> reverb/output_buffer/frozen/convolution_half.rs:23:12\n   |\n23 | pub struct DirectState{history:Vec<[f64;2]>,cursor:usize}\n   |            ^^^^^^^^^^^\n\nwarning: struct `Direct` is never constructed\n  --> reverb/output_buffer/frozen/convolution_half.rs:24:12\n   |\n24 | pub struct Direct{state:DirectState,impulse:Vec<f64>}\n   |            ^^^^^^\n\nwarning: associated items `new`, `process_sample`, `process_samples`, `reset`, and `state_bytes` are never used\n  --> reverb/output_buffer/frozen/convolution_half.rs:26:12\n   |\n25 | impl Direct{\n   | ----------- associated items in this implementation\n26 |     pub fn new(impulse:&[f64])->Self{assert!(!impulse.is_empty());Self{state:DirectState{history:vec![[0.;2];impulse.len()*2],cursor...\n   |            ^^^\n27 |     #[inline]pub fn process_sample(&mut self,x:[f64;2])->[f64;2]{\n   |                     ^^^^^^^^^^^^^^\n...\n32 |     pub fn process_samples(&mut self,input:&[[f64;2]],output:&mut[[f64;2]]){for(x,y)in input.iter().zip(output){*y=self.process_samp...\n   |            ^^^^^^^^^^^^^^^\n33 |     pub fn reset(&mut self){self.state.history.fill([0.;2]);self.state.cursor=0;}\n   |            ^^^^^\n34 |     pub fn state_bytes(&self)->usize{size_of::<Self>()+self.state.history.capacity()*size_of::<[f64;2]>()+self.impulse.capacity()*si...\n   |            ^^^^^^^^^^^\n\nwarning: struct `Hybrid` is never constructed\n  --> reverb/output_buffer/frozen/convolution_half.rs:64:12\n   |\n64 | pub struct Hybrid{head:Direct,tail:Partitioned}\n   |            ^^^^^^\n\nwarning: associated items `new`, `process_samples`, `reset`, and `state_bytes` are never used\n  --> reverb/output_buffer/frozen/convolution_half.rs:66:12\n   |\n65 | impl Hybrid{\n   | ----------- associated items in this implementation\n66 |     pub fn new(ir:&[f64],partition:usize)->Self{assert!(ir.len()>partition);Self{head:Direct::new(&ir[..partition]),tail:Partitioned...\n   |            ^^^\n67 |     pub fn process_samples(&mut self,input:&[[f64;2]],output:&mut[[f64;2]]){for(x,y)in input.iter().zip(output){let a=self.head.proc...\n   |            ^^^^^^^^^^^^^^^\n68 |     pub fn reset(&mut self){self.head.reset();self.tail.reset();}\n   |            ^^^^^\n69 |     pub fn state_bytes(&self)->usize{self.head.state_bytes()+self.tail.state_bytes()}\n   |            ^^^^^^^^^^^\n\nwarning: struct `HybridTwoLevel` is never constructed\n  --> reverb/output_buffer/frozen/convolution_half.rs:77:12\n   |\n77 | pub struct HybridTwoLevel{head:Direct,middle:Partitioned,tail:Partitioned}\n   |            ^^^^^^^^^^^^^^\n\nwarning: associated items `new`, `process_samples`, `reset`, and `state_bytes` are never used\n  --> reverb/output_buffer/frozen/convolution_half.rs:79:12\n   |\n78 | impl HybridTwoLevel{\n   | ------------------- associated items in this implementation\n79 |     pub fn new(ir:&[f64],partition:usize)->Self{let split=partition*8;assert!(ir.len()>split);Self{head:Direct::new(&ir[..partition]...\n   |            ^^^\n80 |     pub fn process_samples(&mut self,input:&[[f64;2]],output:&mut[[f64;2]]){for(x,y)in input.iter().zip(output){let a=self.head.proc...\n   |            ^^^^^^^^^^^^^^^\n81 |     pub fn reset(&mut self){self.head.reset();self.middle.reset();self.tail.reset();}\n   |            ^^^^^\n82 |     pub fn state_bytes(&self)->usize{self.head.state_bytes()+self.middle.state_bytes()+self.tail.state_bytes()}\n   |            ^^^^^^^^^^^\n\nwarning: 9 warnings emitted\n\n"
+        },
+        {
+          "command": [
+            "reverb/output_buffer/effects",
+            "validate"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"validation_cases\":90,\"bit_equal\":true,\"rates\":[44100,48000,96000],\"blocks\":[1,31,127,256,511],\"prepare_seconds\":2,\"audio_seconds\":4,\"extra_frames\":7,\"continuation_frames\":4097}\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/output_buffer/report.py"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"comparisons\": 6, \"outcomes\": {\"faster\": 1, \"slower\": 0, \"not_detected\": 5, \"undefined\": 0}, \"validation_cases\": 90}\n",
+          "stderr": ""
+        }
+      ],
+      "metric_json_equal": [
+        "validation.json",
+        "summary.json"
+      ],
+      "arrays": [],
+      "figures_byte_identical": [
+        {
+          "file": "output-reuse.png",
+          "sha256": "47295496d3f7915e4683cad4fd253bf22963ac613c6163e76b8f740028941cfa"
+        }
+      ],
+      "manuscript_byte_identical": true,
+      "scope": "Safe extraction and every member SHA, a new build, all acoustic validations, saved-result plots and report; performance timing is not repeated."
+    },
+    {
+      "family": "rv15",
+      "status": "passed",
+      "archive_sha256": "04662e930e99426f77a470b764d93b3c6a33055cf64e02e6dfdc3ecdd0652df4",
+      "source_members_verified": 31,
+      "commands": [
+        {
+          "command": [
+            "cp",
+            "reverb/parametric_matrix/manifest.json",
+            "manifest-rv15-measured.json"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "sh",
+            "reverb/parametric_matrix/build.sh"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/parametric_matrix/analyze.py"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"validation_records\": 86, \"audio_conditions\": 8, \"max_dense_fast\": 6.938893903907228e-18}\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "mv",
+            "manifest-rv15-measured.json",
+            "reverb/parametric_matrix/manifest.json"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/parametric_matrix/report.py"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "metric_json_equal": [
+        "validation.json",
+        "conditions.json",
+        "metrics.json"
+      ],
+      "arrays": [
+        {
+          "file": "curves.npz",
+          "arrays": 16,
+          "dtype_shape_bytes_identical": true
+        }
+      ],
+      "figures_byte_identical": [
+        {
+          "file": "performance-memory.png",
+          "sha256": "6b8579744e2153ef67ad85f6985b90e2f5d8b1cf9c1fd88850059df17cfb2ac1"
+        },
+        {
+          "file": "acoustic-comparison.png",
+          "sha256": "81b6d9541babd432c59671bdc5b5dbbd2da53bbd5ee5efb32d41e044362a25ba"
+        }
+      ],
+      "manuscript_byte_identical": true,
+      "scope": "Safe extraction and every member SHA, a new build, all acoustic validations, saved-result plots and report; performance timing is not repeated.",
+      "rebuilt_binary_sha256": "73173dc83f46df44bec69a853e39541a33b4f56b67de84a4f0ceba5df61aa35f",
+      "saved_measured_manifest_restored": true
+    },
+    {
+      "family": "rv17",
+      "status": "passed",
+      "archive_sha256": "5faacc699b4a377d3649d884b51b820d1b3062896eafc85978923a3efbc31cc3",
+      "source_members_verified": 36,
+      "commands": [
+        {
+          "command": [
+            "sh",
+            "reverb/block_schedule/build.sh"
+          ],
+          "exit_code": 0,
+          "stdout": "\nrunning 6 tests\ntest tests::aligned_rejects_partial_partition - should panic ... ok\ntest tests::aligned_rejects_pending_stream_input - should panic ... ok\ntest tests::packed_diagonal ... ok\ntest tests::packed_matrix ... ok\ntest tests::separate_diagonal ... ok\ntest tests::separate_matrix ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\n",
+          "stderr": "validated 108 shifted-output and aligned-chunk conditions\n"
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/block_schedule/analyze.py"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"oracle_cases\": 24, \"all_shifted_outputs_bits_equal\": true, \"all_state_sizes_equal\": true, \"maximum_oracle_error\": 3.3306690738754696e-16}\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "common/audit_rv17_performance.py"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"status\": \"passed\", \"runs\": 80, \"comparisons\": 4, \"errors\": []}\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/block_schedule/report.py"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "metric_json_equal": [
+        "validation.json"
+      ],
+      "arrays": [
+        {
+          "file": "selected-waveforms.npz",
+          "arrays": 12,
+          "dtype_shape_bytes_identical": true
+        }
+      ],
+      "figures_byte_identical": [
+        {
+          "file": "schedule-waveform.png",
+          "sha256": "16dbd76aa2972d76dbb0c16b89a0100051b4cde7ef9c391ff1f4d91ea5e85851"
+        },
+        {
+          "file": "schedule-cost.png",
+          "sha256": "aba9c243bf07403e07c4fa52e018e788223e4d2c9190cc200603a9bf1a898e02"
+        }
+      ],
+      "manuscript_byte_identical": true,
+      "scope": "Safe extraction and every member SHA, a new build, all acoustic validations, saved-result plots and report; performance timing is not repeated."
+    }
+  ]
+}

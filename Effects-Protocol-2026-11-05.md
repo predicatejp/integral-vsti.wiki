@@ -1,6 +1,6 @@
 # エフェクタ比較実験の共通測定規約
 
-期間: 2026-11-05 05:19:57–17:19:57 UTC。基準コミット: d63b2b5f0a66605b8f3906bb0aeed74b5f22da6a。
+初回調査枠: 2026-11-05 05:19:57–17:19:57 UTC。追加調査枠: 2026-11-06 01:35:21–04:35:21 UTC。基準コミット: d63b2b5f0a66605b8f3906bb0aeed74b5f22da6a。
 
 ## 問いを分ける
 
@@ -23,7 +23,7 @@
 
 入力と全測定区間の出力を事前確保し、指定フレーム数ごとの処理で全出力へ書き込む。計測内のallocation、I/O、ロック、入力生成、出力ハッシュは禁止。入力・出力はblack_boxで観測可能にし、ハッシュ・peak・RMSは計時後に計算する。同じ入出力配列方式のbypassも測り、短い処理での観測コストを示す。測定値からbypass時間を機械的に差し引かない。実機の再利用ブロックバッファとの差は必要時に補助比較する。
 
-初回探索のburn-inは実時間10ms以上かつ準備+測定の1周以上とした。COMMON01で10/100/3000msを比較した後、実行が正常完了した24比較族の全条件（p値による選別なし）を、同じ実行ファイル・各ケース3秒以上のburn-inで独立に再測定した。初回と確認の記録は別に保持する。追加のRV09/RV10/RV12/RV13/RV15/RV17は初回から3秒を用いる。本測定前に状態を初期化し直し、同じ準備音声を処理する。初期化・係数設計の単発コストは音声ループ時間へ混ぜない。連続係数更新はそのケースの計時へ含める。長い残響など準備2秒で定常化しない場合は、経過時点を明記する。
+初回探索のburn-inは実時間10ms以上かつ準備+測定の1周以上とした。COMMON01で10/100/3000msを比較した後、条件監査後に事前登録した24比較族の全条件（p値による選別なし）を、同じ実行ファイル・各ケース3秒以上のburn-inで独立に再測定した。Input Gainが揃っていなかったDX02には、設定を揃えたDX07を対応させた。初回と確認の記録は別に保持する。追加のRV09/RV10/RV12/RV13/RV15/RV17は初回から3秒を用いる。本測定前に状態を初期化し直し、同じ準備音声を処理する。初期化・係数設計の単発コストは音声ループ時間へ混ぜない。連続係数更新はそのケースの計時へ含める。長い残響など準備2秒で定常化しない場合は、経過時点を明記する。
 
 - 10ブロック以上。各ブロック内の全case×variantを固定seedで無作為化。
 - ブロック間5秒のcooldown。測定CPU0、兄弟CPU1を空ける。性能測定中は全エージェントのコンパイル・重い分析を止める。
@@ -56,3 +56,13 @@ RV15の[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effec
 Wikiを恒久保存先とする。各エフェクタの索引から方式、実験、比較表、参考資料へ辿れるようにする。公開データ内の環境依存絶対パスを正規化してからmanifestを作る。push成功と読戻し・リンクを検証した後に一時資料を削除する。
 
 RV17はホストから利用できるブロックと信号の追加遅延を区別するため、同じFFT処理の出力スケジュールを比較する。[事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-block-schedule-registration.json)、[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/plan.json)、[測定前の検証済みソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/source-reproduction.tar.gz)、[独立展開と再生成の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/source-archive-audit.json)を保存した。
+
+## 追加6群の検証記録
+
+RV09/RV10/RV12/RV13/RV15/RV17は計100条件・1,000試行・50対応比較。各群で10ブロック、各ケース3秒以上のburn-in、ブロック間5秒を守り、登録した全条件を測定した。既存24群の再測定とは別の、新しい問いに対する比較である。
+
+- RV09/RV10/RV12/RV13/RV15の92条件・920試行・46比較: [実行条件と統計の検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup-audit.json)、[生値・登録・監査コードの一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/reproduction.tar.gz)、[一式の独立展開と再計算](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/package-audit.json)。
+- RV17の8条件・80試行・4比較: [結果・登録照合・再現資料](Effects-Reverb-RV17-2026-11-05)。
+- 音響・図表の独立再現: [RV09/RV10](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/acoustic-packages-rv09-rv10.json)、[RV12/RV15/RV17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/acoustic-packages-rv12-rv15-rv17.json)、[RV13](Effects-Reverb-RV13-2026-11-05)。
+- 上記の展開・ビルド・再生成・照合を行うコード: [RV09/RV10](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_new_reverb_packages.py)、[RV12/RV15/RV17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_reverb_final_packages.py)。
+- RV15の保存済み結果を再生成する場合の[5コマンド](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/rv15-REPRODUCE-SAVED.md)。ビルド時の新しい実行ファイルと、性能測定に使った実行ファイルの指紋を区別する。

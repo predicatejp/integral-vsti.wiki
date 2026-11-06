@@ -2,7 +2,7 @@
 
 [調査索引](Effects-2026-11-05) / [Delay](Effects-Delay-2026-11-05)
 
-read-headのrampは連続した時刻を読むが、変更量が大きいと極端なピッチ変化や逆方向の読出しを生む。2-head crossfadeはピッチを保って二つの音を混ぜる代わりに、相関による音量変化を生む。この性質はどちらも「20 msで滑らかにする」という時間だけでは表せない。
+read-headのrampは連続した時刻を読むが、変更量が大きいと極端なピッチ変化や逆方向の読出しを生む。2-head crossfadeは各read headの読出し速度を変えずに二つの音を混ぜる。fade中の重みと相関によって、合成音の振幅・位相は変化する。この性質はどちらも「20 msで滑らかにする」という時間だけでは表せない。
 
 [[assets/effects-2026-11-05/delay_modulation/results/delay-time-change/time-change.png|alt=Time変更時の音量と波形]]
 

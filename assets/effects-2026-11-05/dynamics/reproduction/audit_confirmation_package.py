@@ -41,6 +41,10 @@ def main():
             'dynamics/results/confirmation/comparison-summary.json',
             'dynamics/results/confirmation/effect-replication.png',
             'dynamics/manuscripts/compressor/Confirmation.md',
+            'dynamics/manuscripts/compressor/Comparison.md',
+            'dynamics/manuscripts/limiter/Comparison.md',
+            'dynamics/results/performance-figures/compressor-cpu.png',
+            'dynamics/results/performance-figures/limiter-cpu.png',
         ]
         expected = {name: sha(base / name) for name in reproduced}
         audit_command = ['common/audit_confirmations.py', '--metadata-only']
@@ -48,7 +52,8 @@ def main():
             audit_command += ['--family', name]
         audit_command += ['--output', 'dynamics/results/reproduced-confirmation-audit.json']
         checks = []
-        for command in [audit_command, ['dynamics/confirmation_summary.py']]:
+        for command in [audit_command, ['dynamics/confirmation_summary.py'],
+                        ['dynamics/summarize_performance.py']]:
             result = subprocess.run([sys.executable, *command], cwd=base,
                                     capture_output=True, text=True, check=True)
             checks.append({'entry': command, 'exit_code': result.returncode,

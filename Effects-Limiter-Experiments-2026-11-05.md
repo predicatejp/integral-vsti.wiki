@@ -40,7 +40,7 @@ sample ceilingが守られていても、サンプル間の波形が上限を超
 
 ## パラメーター急変
 
-threshold、attack/release、ceiling、入力gainを段差変更し、内部履歴を維持して処理した。全出力は有限だった。時変パラメーターをそのまま変えればゲインに段差が生じる場合があり、音響上の平滑化と数値的な安定性を別の観点で扱う。
+図上段のCompressorはthresholdとattack/release、下段のLimiterはrelease・ceiling・入力gainを段差変更し、内部履歴を維持して処理した。各変更点の設定は既定値を基に当該項目だけを上書きするため、前の変更項目は既定値へ戻る。処理Stateは継続する。全出力は有限だった。時変パラメーターをそのまま変えればゲインに段差が生じる場合があり、音響上の平滑化と数値的な安定性を別の観点で扱う。
 
 [[assets/effects-2026-11-05/dynamics/results/initial-audio/parameter-steps.png|alt=パラメーター急変]]
 

@@ -9,7 +9,7 @@
 | feedback内の振幅維持 | allpass / sinc | allpassは固定利得が平坦だが位相近似と時変状態が課題。sincも小さいリップルを持つ |
 | Timeを即時反映 | step | 読出し波形が不連続になる |
 | Timeを音程効果として動かす | read-head ramp | `1−dD/dt`で音程・読出し方向が変わる |
-| Time変更中のピッチ維持 | 2-head crossfade | 二重読出しと位相干渉を伴う |
+| 各read headの読出し速度を維持 | 2-head crossfade | fadeの重みと位相干渉で合成音の振幅・位相は変わる |
 | 左右を往復するecho | cross-feedback | stereoを保ったまま各周回で左右を交換できる |
 
 この表のCPUは[DM01](Effects-Delay-Performance-2026-11-05)、補間特性は[DM02](Effects-Delay-Interpolation-Static-2026-11-05)、Time操作は[DM04](Effects-Delay-Time-Changes-2026-11-05)、allpassは[DM05](Effects-Delay-Allpass-State-2026-11-05)の条件に対応する。異なる方式は意図した波形自体が異なるため、同一実装の最適化のような「波形一致のまま速い」という判定にはしない。

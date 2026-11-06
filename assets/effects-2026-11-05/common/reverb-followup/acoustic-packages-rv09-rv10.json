@@ -1,0 +1,210 @@
+{
+  "all_passed": true,
+  "experiments": [
+    {
+      "experiment": "rv09",
+      "archive_sha256": "8bf26a6b72d51d2d5d252fbccab23fac9011c253a36c699415d689f6114c4b41",
+      "source_files": 17,
+      "commands": [
+        {
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-D",
+            "warnings",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "panic=abort",
+            "-C",
+            "codegen-units=16",
+            "reverb/snapshots/rv09/convolution_stereo_main.rs",
+            "-o",
+            "reverb/snapshots/rv09/convolution_stereo"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-D",
+            "warnings",
+            "-C",
+            "opt-level=3",
+            "--test",
+            "reverb/snapshots/rv09/convolution_stereo.rs",
+            "-o",
+            "reverb/snapshots/rv09/unit-tests"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "reverb/snapshots/rv09/unit-tests"
+          ],
+          "exit_code": 0,
+          "stdout": "\nrunning 4 tests\ntest tests::packed_diagonal ... ok\ntest tests::packed_matrix ... ok\ntest tests::separate_diagonal ... ok\ntest tests::separate_matrix ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/analysis/stereo_convolution_validation.py"
+          ],
+          "exit_code": 0,
+          "stdout": "diag 1024 64 maximum oracle error 3.0531133177191805e-16\ndiag 1024 256 maximum oracle error 3.608224830031759e-16\ndiag 1024 1024 maximum oracle error 2.7755575615628914e-16\ndiag 8192 64 maximum oracle error 1.8041124150158794e-16\ndiag 8192 256 maximum oracle error 2.0122792321330962e-16\ndiag 8192 1024 maximum oracle error 2.0816681711721685e-16\ndiag 96000 64 maximum oracle error 6.38378239159465e-16\ndiag 96000 256 maximum oracle error 3.0531133177191805e-16\ndiag 96000 1024 maximum oracle error 2.3592239273284576e-16\nmatrix 1024 64 maximum oracle error 6.661338147750939e-16\nmatrix 1024 256 maximum oracle error 6.661338147750939e-16\nmatrix 1024 1024 maximum oracle error 6.661338147750939e-16\nmatrix 8192 64 maximum oracle error 3.885780586188048e-16\nmatrix 8192 256 maximum oracle error 4.996003610813204e-16\nmatrix 8192 1024 maximum oracle error 4.996003610813204e-16\nmatrix 96000 64 maximum oracle error 1.2065001775418693e-15\nmatrix 96000 256 maximum oracle error 8.326672684688674e-16\nmatrix 96000 1024 maximum oracle error 5.551115123125783e-16\nvalidated 36 variants with direct SciPy 2x2 oracle and 108 split/rate checks\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/analysis/report_rv09.py"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "exact_metric_files": [
+        "validation.json"
+      ],
+      "audio_arrays": [
+        {
+          "file": "selected-waveforms.npz",
+          "arrays": 12,
+          "identical_dtype_shape_and_bytes": true
+        }
+      ],
+      "exact_figures": [
+        {
+          "file": "stereo-routing-cost.png",
+          "sha256": "78a552f9a37efcb410414fafc7213b5245e85740abe7174beabae07c684791f2"
+        },
+        {
+          "file": "stereo-sharing-differences.png",
+          "sha256": "9183bd597b6db9d658261430fc1c37fd61b2cbfdc2aa33ffac26601bda3a349a"
+        }
+      ],
+      "manuscript_exact": true,
+      "passed": true
+    },
+    {
+      "experiment": "rv10",
+      "archive_sha256": "d208977a809753105e42c6cf2088d71760d43b26bf644b2cb5096d3fbacb2664",
+      "source_files": 20,
+      "commands": [
+        {
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-D",
+            "warnings",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "panic=abort",
+            "-C",
+            "codegen-units=16",
+            "reverb/snapshots/rv10/fdn_passive_main.rs",
+            "-o",
+            "reverb/snapshots/rv10/fdn_passive"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-D",
+            "warnings",
+            "-C",
+            "opt-level=3",
+            "--test",
+            "reverb/snapshots/rv10/fdn_passive.rs",
+            "-o",
+            "reverb/snapshots/rv10/unit-tests"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "reverb/snapshots/rv10/unit-tests"
+          ],
+          "exit_code": 0,
+          "stdout": "\nrunning 2 tests\ntest tests::fixed_network_matches_raw_ema ... ok\ntest tests::normalized_section_is_passive_including_endpoints ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/analysis/passive_damping_validation.py"
+          ],
+          "exit_code": 0,
+          "stdout": "audio 4 house fixed\naudio 4 house step\naudio 4 house sweep\naudio 4 hadamard fixed\naudio 4 hadamard step\naudio 4 hadamard sweep\naudio 8 house fixed\naudio 8 house step\naudio 8 house sweep\naudio 8 hadamard fixed\naudio 8 hadamard step\naudio 8 hadamard sweep\naudio 16 house fixed\naudio 16 house step\naudio 16 house sweep\naudio 16 hadamard fixed\naudio 16 hadamard step\naudio 16 hadamard sweep\nenergy 8 house fixed\nenergy 8 house step\nenergy 8 house sweep\nenergy 8 hadamard fixed\nenergy 8 hadamard step\nenergy 8 hadamard sweep\nenergy 16 house fixed\nenergy 16 house step\nenergy 16 house sweep\nenergy 16 hadamard fixed\nenergy 16 hadamard step\nenergy 16 hadamard sweep\ncomplete 36 audio cases, 24 energy cases\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "reverb/analysis/report_rv10.py"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "exact_metric_files": [
+        "audio-metrics.json",
+        "energy-metrics.json",
+        "conditions.json"
+      ],
+      "audio_arrays": [
+        {
+          "file": "energy-traces.npz",
+          "arrays": 26,
+          "identical_dtype_shape_and_bytes": true
+        },
+        {
+          "file": "audio-n4.npz",
+          "arrays": 13,
+          "identical_dtype_shape_and_bytes": true
+        },
+        {
+          "file": "audio-n8.npz",
+          "arrays": 13,
+          "identical_dtype_shape_and_bytes": true
+        },
+        {
+          "file": "audio-n16.npz",
+          "arrays": 13,
+          "identical_dtype_shape_and_bytes": true
+        }
+      ],
+      "exact_figures": [
+        {
+          "file": "passive-damping-cost.png",
+          "sha256": "cf04cc51a025f7e3cbda3e98088f4067e5b91cbdde8728dfd219e30502e85828"
+        },
+        {
+          "file": "time-varying-damping-audio.png",
+          "sha256": "adb739243589e1a038f61c735222a801f72576881667d72899a4fa24ee3a1282"
+        },
+        {
+          "file": "time-varying-damping-energy.png",
+          "sha256": "5d18d6f63b88c39d6ef3632d31ef374c87e8a8ad9d2e85e24ec72edf4fcc8402"
+        }
+      ],
+      "manuscript_exact": true,
+      "passed": true
+    }
+  ]
+}

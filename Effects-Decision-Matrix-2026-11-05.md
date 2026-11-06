@@ -28,12 +28,12 @@
 | Reverb: 8線Householder、入力APなし | 8.539 | 162,504 | 0 | [RV01確認](Effects-Reverb-Confirmation-2026-11-05#rv01) |
 | Reverb: 16線Hadamard、入力APなし | 31.580 | 331,720 | 0 | [RV01確認](Effects-Reverb-Confirmation-2026-11-05#rv01) |
 | Reverb: Plate、整数tap、固定 | 13.501 | 291,240 | 0 | [RV04確認](Effects-Reverb-Confirmation-2026-11-05#rv04) |
-| Reverb: Plate、整数tap、変調あり | 16.598 | 291,448 | 0 | [RV04確認](Effects-Reverb-Confirmation-2026-11-05#rv04) |
+| Reverb: Plate、固定tapを整数化、変調あり | 16.598 | 291,448 | 0 | [RV04確認](Effects-Reverb-Confirmation-2026-11-05#rv04) |
 | Reverb: 96,000-tap IR、分割1024、全スペクトル | 323.401 | 9,355,512 | 1024 | [RV02確認](Effects-Reverb-Confirmation-2026-11-05#rv02) |
 | Reverb: 同条件、半スペクトル | 189.344 | 4,739,736 | 1024 | [RV03確認](Effects-Reverb-Confirmation-2026-11-05#rv03) |
 | Delay: 固定Linear、最大2秒ring | 1.251 | 2,097,608 | 0 | [DM01確認](Effects-Delay-Performance-2026-11-05) |
 | Delay: 同条件、Sinc32 | 18.564 | 2,360,008 | 0 | [DM01確認](Effects-Delay-Performance-2026-11-05) |
-| Chorus: 2 taps、Linear | 14.535 | 99,792 | 0 | [DM01確認](Effects-Delay-Performance-2026-11-05) |
+| Chorus: 計2 taps（左右各1）、Linear | 14.535 | 99,792 | 0 | [DM01確認](Effects-Delay-Performance-2026-11-05) |
 | Chorus: 2 taps、Sinc32 | 76.048 | 362,192 | 0 | [DM01確認](Effects-Delay-Performance-2026-11-05) |
 | Flanger: Linear、中心2.5 ms、深さ2 ms、0.25 Hz、帰還0.7 | 7.480 | 99,792 | 0 | [DM01確認](Effects-Delay-Performance-2026-11-05) |
 | Flanger: Through-zero、Linear | 7.863 | 164,304 | 240 | [DM01確認](Effects-Delay-Performance-2026-11-05) |
@@ -48,6 +48,8 @@
 
 表の追加遅延は各試作が実際に加えた信号の遅延である。特にuniform FFTのPサンプルは今回の逐次出力スケジュールに対応し、分割法一般の必須値とは区別する。[ホストのブロック待ちとの関係](Effects-Placement-2026-11-05#畳み込みの分割長とホストのブロック待ち)に条件を整理した。
 
+表のChorusは全体で2 tapを持ち、左右へ1 tapずつ出す構成。変調Plateの「固定tapを整数化」は、時間が動かない読出しだけを整数にする意味で、動く拡散器の読出しは線形補間を使う。
+
 Phaserの928 Bは最大12段を予約した試作の所有量である。Phaserの毎sample設計は、事前生成済みLFO値から係数を設計して音声を処理する費用を測っている。
 
 窓RMSの検出応答の遅れは音声経路の先読み遅延とは異なる。PhaserのAllpass群遅延や帰還内1 sampleも、ここでの追加バッファ遅延とは分けて記録している。各試作の表と遅延線は、その試作が実際に所有している量を計上した。
@@ -59,9 +61,12 @@ Phaserの928 Bは最大12段を予約した試作の所有量である。Phaser�
 | 比較 | 保たれる条件・変わる条件 | 実験 |
 | --- | --- | --- |
 | Plateの固定tapを整数読出しへ分離 | 同じ遅延長・係数・出力波形。固定時と変調時で不要な計算の範囲が異なる | [RV04](Effects-Reverb-RV04-2026-11-05) |
-| 畳み込みの共役対称性・分割・FFT共有 | 同じIRと経路構成で比較し、追加遅延を整合する。分割サイズによってCPUと遅延を交換する | [RV02](Effects-Reverb-RV02-2026-11-05)、[RV03](Effects-Reverb-RV03-2026-11-05)、[RV07](Effects-Reverb-RV07-2026-11-05) |
+| 畳み込みの共役対称性・分割・FFT共有 | 同じIRと経路構成で比較し、追加遅延を整合する。分割サイズによってCPUと遅延を交換する | [RV02](Effects-Reverb-RV02-2026-11-05)、[RV03](Effects-Reverb-RV03-2026-11-05)、[RV07](Effects-Reverb-RV07-2026-11-05)、[RV09](Effects-Reverb-RV09-2026-11-05)、[RV17](Effects-Reverb-RV17-2026-11-05) |
 | 畳み込みIRの切替と保存尾部 | 同じ入力履歴を共有して出力を混ぜる方式、ブロック保持、IRスペクトルだけの更新、新系を空で始める方式では応答が異なる | [RV16](Effects-Reverb-RV16-2026-11-05) |
 | FDNの行列・入力配分・拡散段数 | 反射密度、周波数着色、左右相関が変わる。処理時間だけで同じ音の高速化とは扱わない | [RV05](Effects-Reverb-RV05-2026-11-05)、[RV11](Effects-Reverb-RV11-2026-11-05) |
+| FDN行列のdense／butterfly計算 | 同じ角度列・同じ直交行列を異なる計算順序で適用する。固定角度と変調角度の間は別の音響条件になる | [RV15](Effects-Reverb-RV15-2026-11-05) |
+| FDNの減衰状態の正規化 | 固定応答が一致しても、係数変更時に保持する状態が異なる。内部エネルギーの保証条件と操作時の波形を同時に比較する | [RV10](Effects-Reverb-RV10-2026-11-05) |
+| 観測用出力バッファの再利用 | DSPの出力は保てるが、メモリへの書込み量とキャッシュ使用が変わる。全出力保存の数値を実機負荷へ直結させない | [RV12](Effects-Reverb-RV12-2026-11-05)、[Delay](Effects-Delay-Precision-2026-11-05) |
 | パラメータ更新頻度・係数補間 | 既知LFOなら次の端点を計算できる。ホスト由来の未知の将来値とは条件が異なり、誤差も更新間隔へ依存する | [EQ](Effects-EQ-Experiments-2026-11-05)、[Phaser](Effects-Phaser-Experiments-2026-11-05) |
 | 音声型をf64からf32へ変更 | 丸め誤差とメモリが変わる。生成命令、移動和の精度、極小の残留状態が処理ごとに異なる | [FDN](Effects-Reverb-RV13-2026-11-05)、[EQ](Effects-EQ-Comparison-2026-11-05)、[Dynamics](Effects-Dynamics-Precision-Buffer-2026-11-05) |
 | Compressor/Limiterの検出・平滑化領域 | 静特性が似ていても、attack/release、低音歪み、上限への追従が変わる | [Compressor](Effects-Compressor-Calibrated-2026-11-05)、[Limiter](Effects-Limiter-Inverse-Domain-2026-11-05) |
@@ -73,3 +78,5 @@ Phaserの928 Bは最大12段を予約した試作の所有量である。Phaser�
 - [Chorus](Effects-Chorus-2026-11-05) / [Flanger](Effects-Flanger-2026-11-05): ステレオ構成、Mono合成、Comb特性、操作。
 - [EQ](Effects-EQ-2026-11-05) / [Phaser](Effects-Phaser-2026-11-05): 固定・時変応答、精度、係数生成、FIR、聴取資料。
 - [Compressor](Effects-Compressor-2026-11-05) / [Limiter](Effects-Limiter-2026-11-05): 検出・時間応答、定位、長時間精度、true-peak、聴取資料。
+
+[表の全20行と元の測定条件の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/decision-matrix-audit.json)では、平均値の丸め・全試行の状態容量と遅延・構成を確認した。[照合コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_decision_matrix.py)も保存する。

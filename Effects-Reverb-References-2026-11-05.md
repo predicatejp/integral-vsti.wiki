@@ -14,6 +14,7 @@
 | Frank Wefers, Michael Vorländer (2011), [Optimal Filter Partitions for Real-Time FIR Filtering Using Uniformly-Partitioned FFT-Based Convolution in the Frequency-Domain](https://www.dafx.de/paper-archive/2011/Papers/74_e.pdf), DAFx, 155–161 | uniform分割サイズと計算量の関係。 |
 | Frank Wefers (2015), [Partitioned Convolution Algorithms for Real-Time Auralization](https://publications.rwth-aachen.de/record/466561) | uniform/nonuniform分割、多ch、時変FIRの設計を比較する資料。学位審査は2014年、刊行は2015年。 |
 | Gloria Dal Santo, Karolina Prawda, Sebastian J. Schlecht, Vesa Välimäki (2023), [Differentiable Feedback Delay Network for Colorless Reverberation](https://www.dafx.de/paper-archive/2023/DAFx23_paper_32.pdf), DAFx | モードの励起の偏りと時間的なecho densityを分けた設計目的。行列や入出力係数をオフライン設計する方向を比較する資料。 |
+| Andrea Coppola (2026), [Fast Parametric Matrices for Lossless Feedback Delay Networks](https://www.dafx.de/paper-archive/2026/papers/DAFx26_paper_04.pdf), DAFx | 2×2の回転・反射行列のKronecker積と、in-placeの段階計算。RV15では反射kernelを用い、同じ行列のdense／butterfly処理を比較する。 |
 
 ## 実験の式と文献の関係
 

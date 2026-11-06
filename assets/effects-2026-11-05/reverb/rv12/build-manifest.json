@@ -1,0 +1,81 @@
+{
+  "experiment": "RV12",
+  "compile_argv": [
+    "rustc",
+    "--edition=2024",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-C",
+    "codegen-units=16",
+    "main.rs",
+    "-o",
+    "effects"
+  ],
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "binary": {
+    "path": "effects",
+    "sha256": "c8e9b187578e33af6103cf72b573190da7fa2d8110875e0c49a415921e2a6a37",
+    "bytes": 4696032
+  },
+  "files": {
+    "main.rs": {
+      "sha256": "770f48b7128f77d4ff611b7160f72a55a0a3ad7bf3a533b2de98348dff907463",
+      "bytes": 7672
+    },
+    "README.md": {
+      "sha256": "62c921fccf5711535d45e767cca9427d11f3c2e8a6f22f76ebc003101ed0e846",
+      "bytes": 2041
+    },
+    "plan.json": {
+      "sha256": "1d4504277a6c68c5f5bbf56124651ef9b57f7978061a418e7ea84fcd3bfb9b77",
+      "bytes": 4588
+    },
+    "source-origins.json": {
+      "sha256": "3f837b6a70dbc2cbb11e1b4b95ccdd37c170c17e97718cbbea7675838b1d475f",
+      "bytes": 1053
+    },
+    "validation.json": {
+      "sha256": "45eb39ba10fd3f6acac179d71fba4cdeb566dc79997f68820520a915590279d7",
+      "bytes": 179
+    },
+    "frozen/convolution_half.rs": {
+      "sha256": "540f2b49122efd0fb1a0600c93c7b81e465c044a248e4e3ea554fb7ced67aa93",
+      "bytes": 8948
+    },
+    "frozen/fdn_diffusion.rs": {
+      "sha256": "0d2dfbee91a91b219de8e2e412ecb1c42e074bf5205395fb3180de8544564809",
+      "bytes": 5399
+    },
+    "frozen/fixture.rs": {
+      "sha256": "0d8c325a3c43c3114d8c0dbeeb9dae7b6833bc13e7f8e0d06099d5bea4f6bb86",
+      "bytes": 1551
+    },
+    "frozen/plate.rs": {
+      "sha256": "c45bdfd90d67d9cde645ef081c927085f03d01d1c17005762bdd87391e821c0c",
+      "bytes": 5544
+    }
+  },
+  "validation": {
+    "validation_cases": 90,
+    "bit_equal": true,
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "blocks": [
+      1,
+      31,
+      127,
+      256,
+      511
+    ],
+    "prepare_seconds": 2,
+    "audio_seconds": 4,
+    "extra_frames": 7,
+    "continuation_frames": 4097
+  },
+  "timing_status": "prepared; formal measurement run by shared campaign runner"
+}

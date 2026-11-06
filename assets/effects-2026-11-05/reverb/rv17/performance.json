@@ -1,0 +1,2526 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-05T15:28:57.418607+00:00",
+  "plan_sha256": "c95b84790621c950b361f55357f8cfff4dd37a5b1fbd9912349290ea15855f89",
+  "plan": {
+    "description": "RV17: identical separate-FFT stereo convolution; per-sample stream schedule versus aligned current-block output; B=256 and P divides B",
+    "blocks": 10,
+    "cooldown_seconds": 5,
+    "burn_in_ms": 3000,
+    "cpu": 0,
+    "seed": 2026110517,
+    "jobs": [
+      {
+        "id": "stream_64_1024",
+        "case_id": "stream_64_1024",
+        "argv": [
+          "reverb/block_schedule/effects",
+          "bench",
+          "stream_64_1024",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "current_64_1024",
+        "case_id": "current_64_1024",
+        "argv": [
+          "reverb/block_schedule/effects",
+          "bench",
+          "current_64_1024",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "stream_64_96000",
+        "case_id": "stream_64_96000",
+        "argv": [
+          "reverb/block_schedule/effects",
+          "bench",
+          "stream_64_96000",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "current_64_96000",
+        "case_id": "current_64_96000",
+        "argv": [
+          "reverb/block_schedule/effects",
+          "bench",
+          "current_64_96000",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "stream_256_1024",
+        "case_id": "stream_256_1024",
+        "argv": [
+          "reverb/block_schedule/effects",
+          "bench",
+          "stream_256_1024",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "current_256_1024",
+        "case_id": "current_256_1024",
+        "argv": [
+          "reverb/block_schedule/effects",
+          "bench",
+          "current_256_1024",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "stream_256_96000",
+        "case_id": "stream_256_96000",
+        "argv": [
+          "reverb/block_schedule/effects",
+          "bench",
+          "stream_256_96000",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      },
+      {
+        "id": "current_256_96000",
+        "case_id": "current_256_96000",
+        "argv": [
+          "reverb/block_schedule/effects",
+          "bench",
+          "current_256_96000",
+          "48000",
+          "256",
+          "4",
+          "3000"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "reference": "stream_64_1024",
+        "candidate": "current_64_1024",
+        "question": "Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=64/IR=1024"
+      },
+      {
+        "reference": "stream_64_96000",
+        "candidate": "current_64_96000",
+        "question": "Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=64/IR=96000"
+      },
+      {
+        "reference": "stream_256_1024",
+        "candidate": "current_256_1024",
+        "question": "Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=256/IR=1024"
+      },
+      {
+        "reference": "stream_256_96000",
+        "candidate": "current_256_96000",
+        "question": "Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=256/IR=96000"
+      }
+    ]
+  },
+  "environment": {
+    "captured_utc": "2026-11-05T05:27:26.536199+00:00",
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-14900K\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      41%\nCPU max MHz:                             6000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6374.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               896 KiB (24 instances)\nL1i cache:                               1.3 MiB (24 instances)\nL2 cache:                                32 MiB (12 instances)\nL3 cache:                                36 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "uname": "Linux debian 6.1.0-41-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.158-1 (2025-11-09) x86_64 GNU/Linux\n",
+    "governor": "powersave",
+    "intel_pstate": "active",
+    "turbo_disabled": "0"
+  },
+  "runner_sha256": "c5852632c411e85c3154b05af37a9352fc0942bf68a76ea80a0927a3c020ece1",
+  "statistics_sha256": "3a8e4637106d01cd86046f533560e30e028ddffb93cd9b0f8cdcb4f91a97ce5e",
+  "binary_sha256": {
+    "reverb/block_schedule/effects": "72c7d377e29764b0e00d5454144eec0712413c7ee1efe0f13570c4c54badd4c1"
+  },
+  "orders": [
+    [
+      1,
+      2,
+      6,
+      5,
+      7,
+      4,
+      0,
+      3
+    ],
+    [
+      2,
+      4,
+      6,
+      7,
+      5,
+      0,
+      1,
+      3
+    ],
+    [
+      5,
+      2,
+      6,
+      7,
+      1,
+      4,
+      3,
+      0
+    ],
+    [
+      2,
+      7,
+      0,
+      3,
+      4,
+      5,
+      1,
+      6
+    ],
+    [
+      1,
+      0,
+      3,
+      5,
+      4,
+      2,
+      6,
+      7
+    ],
+    [
+      4,
+      5,
+      7,
+      3,
+      2,
+      1,
+      0,
+      6
+    ],
+    [
+      4,
+      2,
+      1,
+      0,
+      7,
+      3,
+      6,
+      5
+    ],
+    [
+      1,
+      4,
+      5,
+      6,
+      3,
+      0,
+      2,
+      7
+    ],
+    [
+      3,
+      2,
+      1,
+      6,
+      5,
+      0,
+      4,
+      7
+    ],
+    [
+      1,
+      2,
+      5,
+      6,
+      3,
+      4,
+      0,
+      7
+    ]
+  ],
+  "status": "complete",
+  "blocks": [
+    {
+      "number": 1,
+      "started_utc": "2026-11-05T15:28:57.418917+00:00",
+      "started_ns": 48746,
+      "runs": [
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:28:57.418929+00:00",
+          "started_ns": 59608,
+          "finished_ns": 3030750702,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11448908,
+            "ns_per_frame": 59.629729166666664,
+            "burn_in_ns": 3005807205,
+            "burn_in_cycles": 176,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:29:00.449672+00:00",
+          "started_ns": 3030800676,
+          "finished_ns": 7373365688,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 479879206,
+            "ns_per_frame": 2499.3708645833335,
+            "burn_in_ns": 3844698065,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:29:04.792301+00:00",
+          "started_ns": 7373428488,
+          "finished_ns": 10639527184,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120063262,
+            "ns_per_frame": 625.3294895833334,
+            "burn_in_ns": 3127199925,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:29:08.058450+00:00",
+          "started_ns": 10639578769,
+          "finished_ns": 13673734657,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9958680,
+            "ns_per_frame": 51.868125,
+            "burn_in_ns": 3010719437,
+            "burn_in_cycles": 202,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:29:11.092654+00:00",
+          "started_ns": 13673782305,
+          "finished_ns": 16946999493,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 121179343,
+            "ns_per_frame": 631.1424114583333,
+            "burn_in_ns": 3133184359,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:29:14.365920+00:00",
+          "started_ns": 16947048870,
+          "finished_ns": 19980114063,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9821765,
+            "ns_per_frame": 51.155026041666666,
+            "burn_in_ns": 3009586428,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:29:17.399033+00:00",
+          "started_ns": 19980162017,
+          "finished_ns": 23013028804,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11494896,
+            "ns_per_frame": 59.86925,
+            "burn_in_ns": 3007797350,
+            "burn_in_cycles": 175,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:29:20.431958+00:00",
+          "started_ns": 23013086142,
+          "finished_ns": 27424561103,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 486336515,
+            "ns_per_frame": 2533.0026822916666,
+            "burn_in_ns": 3906918870,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        }
+      ],
+      "finished_ns": 27424586132
+    },
+    {
+      "number": 2,
+      "started_utc": "2026-11-05T15:29:29.844033+00:00",
+      "started_ns": 32425203896,
+      "runs": [
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:29:29.844218+00:00",
+          "started_ns": 32425347130,
+          "finished_ns": 36819140644,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 485557804,
+            "ns_per_frame": 2528.946895833333,
+            "burn_in_ns": 3882350937,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:29:34.238074+00:00",
+          "started_ns": 36819202669,
+          "finished_ns": 39850925206,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9775573,
+            "ns_per_frame": 50.91444270833333,
+            "burn_in_ns": 3008631286,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:29:37.269855+00:00",
+          "started_ns": 39850983091,
+          "finished_ns": 43120193109,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120248780,
+            "ns_per_frame": 626.2957291666667,
+            "burn_in_ns": 3130413187,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:29:40.539111+00:00",
+          "started_ns": 43120239513,
+          "finished_ns": 46393723604,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120246930,
+            "ns_per_frame": 626.28609375,
+            "burn_in_ns": 3134627168,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:29:43.812648+00:00",
+          "started_ns": 46393776565,
+          "finished_ns": 49430342057,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9558788,
+            "ns_per_frame": 49.785354166666664,
+            "burn_in_ns": 3013361995,
+            "burn_in_cycles": 209,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:29:46.849265+00:00",
+          "started_ns": 49430393170,
+          "finished_ns": 52469512227,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11422654,
+            "ns_per_frame": 59.49298958333333,
+            "burn_in_ns": 3014345722,
+            "burn_in_cycles": 176,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:29:49.888431+00:00",
+          "started_ns": 52469559377,
+          "finished_ns": 55500832650,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11240030,
+            "ns_per_frame": 58.54182291666667,
+            "burn_in_ns": 3006593876,
+            "burn_in_cycles": 177,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:29:52.919749+00:00",
+          "started_ns": 55500878007,
+          "finished_ns": 59889107011,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 486687621,
+            "ns_per_frame": 2534.831359375,
+            "burn_in_ns": 3883298113,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        }
+      ],
+      "finished_ns": 59889131312
+    },
+    {
+      "number": 3,
+      "started_utc": "2026-11-05T15:30:02.308630+00:00",
+      "started_ns": 64889797311,
+      "runs": [
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:30:02.308809+00:00",
+          "started_ns": 64889937572,
+          "finished_ns": 67927210546,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9633160,
+            "ns_per_frame": 50.17270833333333,
+            "burn_in_ns": 3008727527,
+            "burn_in_cycles": 208,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:30:05.346128+00:00",
+          "started_ns": 67927256819,
+          "finished_ns": 72321029353,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 485241124,
+            "ns_per_frame": 2527.2975208333332,
+            "burn_in_ns": 3890538429,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:30:09.739945+00:00",
+          "started_ns": 72321074242,
+          "finished_ns": 75591296530,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120086006,
+            "ns_per_frame": 625.4479479166666,
+            "burn_in_ns": 3131445370,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:30:13.010212+00:00",
+          "started_ns": 75591341034,
+          "finished_ns": 78864706935,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120285376,
+            "ns_per_frame": 626.4863333333333,
+            "burn_in_ns": 3134319829,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:30:16.283633+00:00",
+          "started_ns": 78864761332,
+          "finished_ns": 81897282775,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11276745,
+            "ns_per_frame": 58.733046875,
+            "burn_in_ns": 3007526642,
+            "burn_in_cycles": 177,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:30:19.316201+00:00",
+          "started_ns": 81897329634,
+          "finished_ns": 84928744357,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9803975,
+            "ns_per_frame": 51.06236979166667,
+            "burn_in_ns": 3008123701,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:30:22.347671+00:00",
+          "started_ns": 84928799833,
+          "finished_ns": 89337577473,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 485609793,
+            "ns_per_frame": 2529.217671875,
+            "burn_in_ns": 3904873331,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:30:26.756495+00:00",
+          "started_ns": 89337623326,
+          "finished_ns": 92380517690,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11327479,
+            "ns_per_frame": 58.997286458333335,
+            "burn_in_ns": 3017841762,
+            "burn_in_cycles": 176,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        }
+      ],
+      "finished_ns": 92380553975
+    },
+    {
+      "number": 4,
+      "started_utc": "2026-11-05T15:30:34.800171+00:00",
+      "started_ns": 97381339308,
+      "runs": [
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:30:34.800360+00:00",
+          "started_ns": 97381488579,
+          "finished_ns": 101788176360,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 487961324,
+            "ns_per_frame": 2541.4652291666666,
+            "burn_in_ns": 3883709326,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:30:39.207094+00:00",
+          "started_ns": 101788222911,
+          "finished_ns": 105057049609,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120464533,
+            "ns_per_frame": 627.4194427083333,
+            "burn_in_ns": 3129611447,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:30:42.475968+00:00",
+          "started_ns": 105057097407,
+          "finished_ns": 108100181358,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11342915,
+            "ns_per_frame": 59.07768229166667,
+            "burn_in_ns": 3018076005,
+            "burn_in_cycles": 176,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:30:45.519136+00:00",
+          "started_ns": 108100264139,
+          "finished_ns": 112486995260,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 490755302,
+            "ns_per_frame": 2556.0171979166666,
+            "burn_in_ns": 3877793460,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:30:49.905926+00:00",
+          "started_ns": 112487054457,
+          "finished_ns": 115528285522,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9681065,
+            "ns_per_frame": 50.422213541666665,
+            "burn_in_ns": 3018117434,
+            "burn_in_cycles": 206,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:30:52.947212+00:00",
+          "started_ns": 115528340901,
+          "finished_ns": 118558342018,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9565862,
+            "ns_per_frame": 49.82219791666667,
+            "burn_in_ns": 3006851254,
+            "burn_in_cycles": 208,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:30:55.977260+00:00",
+          "started_ns": 118558389111,
+          "finished_ns": 121593193669,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11222210,
+            "ns_per_frame": 58.44901041666667,
+            "burn_in_ns": 3010021252,
+            "burn_in_cycles": 177,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:30:59.012112+00:00",
+          "started_ns": 121593241246,
+          "finished_ns": 124864283297,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120177852,
+            "ns_per_frame": 625.9263125,
+            "burn_in_ns": 3132330939,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        }
+      ],
+      "finished_ns": 124864310286
+    },
+    {
+      "number": 5,
+      "started_utc": "2026-11-05T15:31:07.283882+00:00",
+      "started_ns": 129865056579,
+      "runs": [
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:31:07.284081+00:00",
+          "started_ns": 129865210232,
+          "finished_ns": 132910996681,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11231307,
+            "ns_per_frame": 58.496390625,
+            "burn_in_ns": 3015336588,
+            "burn_in_cycles": 178,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:31:10.329925+00:00",
+          "started_ns": 132911053196,
+          "finished_ns": 135957558706,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11381529,
+            "ns_per_frame": 59.278796875,
+            "burn_in_ns": 3021541439,
+            "burn_in_cycles": 176,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:31:13.376478+00:00",
+          "started_ns": 135957606333,
+          "finished_ns": 140326189325,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 484214593,
+            "ns_per_frame": 2521.9510052083333,
+            "burn_in_ns": 3866138568,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:31:17.745107+00:00",
+          "started_ns": 140326235807,
+          "finished_ns": 143358515742,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9539113,
+            "ns_per_frame": 49.68288020833333,
+            "burn_in_ns": 3009139456,
+            "burn_in_cycles": 208,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:31:20.777467+00:00",
+          "started_ns": 143358595649,
+          "finished_ns": 146388995528,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9791976,
+            "ns_per_frame": 50.999875,
+            "burn_in_ns": 3007021508,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:31:23.807918+00:00",
+          "started_ns": 146389046792,
+          "finished_ns": 150785909231,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 484266558,
+            "ns_per_frame": 2522.22165625,
+            "burn_in_ns": 3894296081,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:31:28.204826+00:00",
+          "started_ns": 150785954610,
+          "finished_ns": 154059805944,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120179173,
+            "ns_per_frame": 625.9331927083333,
+            "burn_in_ns": 3134620470,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:31:31.478723+00:00",
+          "started_ns": 154059852154,
+          "finished_ns": 157322812955,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120242311,
+            "ns_per_frame": 626.2620364583333,
+            "burn_in_ns": 3123843683,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        }
+      ],
+      "finished_ns": 157322838738
+    },
+    {
+      "number": 6,
+      "started_utc": "2026-11-05T15:31:39.742512+00:00",
+      "started_ns": 162323678558,
+      "runs": [
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:31:39.742690+00:00",
+          "started_ns": 162323818787,
+          "finished_ns": 165363887700,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9773870,
+            "ns_per_frame": 50.905572916666664,
+            "burn_in_ns": 3008703244,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:31:42.782806+00:00",
+          "started_ns": 165363934307,
+          "finished_ns": 168403125437,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9620019,
+            "ns_per_frame": 50.104265625,
+            "burn_in_ns": 3015927470,
+            "burn_in_cycles": 209,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:31:45.822041+00:00",
+          "started_ns": 168403170015,
+          "finished_ns": 171670501136,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120106573,
+            "ns_per_frame": 625.5550677083334,
+            "burn_in_ns": 3128663105,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:31:49.089418+00:00",
+          "started_ns": 171670546683,
+          "finished_ns": 176043995456,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 482767760,
+            "ns_per_frame": 2514.4154166666667,
+            "burn_in_ns": 3872267481,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:31:53.462914+00:00",
+          "started_ns": 176044042624,
+          "finished_ns": 180432115443,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 484029503,
+            "ns_per_frame": 2520.986994791667,
+            "burn_in_ns": 3885586734,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:31:57.851043+00:00",
+          "started_ns": 180432171436,
+          "finished_ns": 183470508007,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11254819,
+            "ns_per_frame": 58.61884895833333,
+            "burn_in_ns": 3013473520,
+            "burn_in_cycles": 177,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:32:00.889434+00:00",
+          "started_ns": 183470562323,
+          "finished_ns": 186516724025,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11407744,
+            "ns_per_frame": 59.415333333333336,
+            "burn_in_ns": 3021287875,
+            "burn_in_cycles": 176,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:32:03.935653+00:00",
+          "started_ns": 186516781936,
+          "finished_ns": 189786551699,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 122893445,
+            "ns_per_frame": 640.0700260416667,
+            "burn_in_ns": 3128300096,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        }
+      ],
+      "finished_ns": 189786578888
+    },
+    {
+      "number": 7,
+      "started_utc": "2026-11-05T15:32:12.206283+00:00",
+      "started_ns": 194787454185,
+      "runs": [
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:32:12.206495+00:00",
+          "started_ns": 194787623943,
+          "finished_ns": 197831296140,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9733957,
+            "ns_per_frame": 50.697692708333335,
+            "burn_in_ns": 3014421336,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:32:15.250214+00:00",
+          "started_ns": 197831342424,
+          "finished_ns": 202198160094,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 484197721,
+            "ns_per_frame": 2521.863130208333,
+            "burn_in_ns": 3864609862,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:32:19.617082+00:00",
+          "started_ns": 202198210503,
+          "finished_ns": 205236134737,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11291471,
+            "ns_per_frame": 58.80974479166667,
+            "burn_in_ns": 3012923414,
+            "burn_in_cycles": 177,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:32:22.655054+00:00",
+          "started_ns": 205236182709,
+          "finished_ns": 208269794041,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11393590,
+            "ns_per_frame": 59.34161458333333,
+            "burn_in_ns": 3008717719,
+            "burn_in_cycles": 175,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:32:25.688711+00:00",
+          "started_ns": 208269839806,
+          "finished_ns": 211536945624,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 119940244,
+            "ns_per_frame": 624.6887708333334,
+            "burn_in_ns": 3128707542,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:32:28.955869+00:00",
+          "started_ns": 211536998065,
+          "finished_ns": 215896359481,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 483205954,
+            "ns_per_frame": 2516.6976770833335,
+            "burn_in_ns": 3857942893,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:32:33.315288+00:00",
+          "started_ns": 215896416688,
+          "finished_ns": 219165390512,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120235093,
+            "ns_per_frame": 626.2244427083333,
+            "burn_in_ns": 3129858364,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:32:36.584308+00:00",
+          "started_ns": 219165436252,
+          "finished_ns": 222206823499,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9587135,
+            "ns_per_frame": 49.932994791666665,
+            "burn_in_ns": 3018246645,
+            "burn_in_cycles": 209,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        }
+      ],
+      "finished_ns": 222206849473
+    },
+    {
+      "number": 8,
+      "started_utc": "2026-11-05T15:32:44.626669+00:00",
+      "started_ns": 227207837011,
+      "runs": [
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:32:44.626850+00:00",
+          "started_ns": 227207978984,
+          "finished_ns": 230247936498,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11377500,
+            "ns_per_frame": 59.2578125,
+            "burn_in_ns": 3007729546,
+            "burn_in_cycles": 177,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:32:47.666855+00:00",
+          "started_ns": 230247984171,
+          "finished_ns": 233286654489,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9812811,
+            "ns_per_frame": 51.108390625,
+            "burn_in_ns": 3015173318,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:32:50.705572+00:00",
+          "started_ns": 233286700763,
+          "finished_ns": 236318129920,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9623061,
+            "ns_per_frame": 50.120109375,
+            "burn_in_ns": 3008332082,
+            "burn_in_cycles": 208,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:32:53.737061+00:00",
+          "started_ns": 236318188816,
+          "finished_ns": 239582178433,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120035902,
+            "ns_per_frame": 625.1869895833333,
+            "burn_in_ns": 3125386449,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:32:57.001095+00:00",
+          "started_ns": 239582224110,
+          "finished_ns": 243979235329,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 483649173,
+            "ns_per_frame": 2519.006109375,
+            "burn_in_ns": 3894841651,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:33:01.398153+00:00",
+          "started_ns": 243979282320,
+          "finished_ns": 247026054441,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11469858,
+            "ns_per_frame": 59.73884375,
+            "burn_in_ns": 3021835231,
+            "burn_in_cycles": 176,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:33:04.444984+00:00",
+          "started_ns": 247026112757,
+          "finished_ns": 251421512474,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 493096529,
+            "ns_per_frame": 2568.211088541667,
+            "burn_in_ns": 3884058746,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:33:08.840433+00:00",
+          "started_ns": 251421562079,
+          "finished_ns": 254740208310,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 121490019,
+            "ns_per_frame": 632.760515625,
+            "burn_in_ns": 3177888372,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        }
+      ],
+      "finished_ns": 254740234075
+    },
+    {
+      "number": 9,
+      "started_utc": "2026-11-05T15:33:17.160408+00:00",
+      "started_ns": 259741563496,
+      "runs": [
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:33:17.160488+00:00",
+          "started_ns": 259741617865,
+          "finished_ns": 264144714315,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 485650850,
+            "ns_per_frame": 2529.4315104166667,
+            "burn_in_ns": 3898528994,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:33:21.563633+00:00",
+          "started_ns": 264144761710,
+          "finished_ns": 268564776182,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 489176581,
+            "ns_per_frame": 2547.7946927083335,
+            "burn_in_ns": 3912321511,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:33:25.983695+00:00",
+          "started_ns": 268564823864,
+          "finished_ns": 271600313553,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11231788,
+            "ns_per_frame": 58.498895833333336,
+            "burn_in_ns": 3010673407,
+            "burn_in_cycles": 177,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:33:29.019232+00:00",
+          "started_ns": 271600360923,
+          "finished_ns": 274854903809,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 119706692,
+            "ns_per_frame": 623.4723541666667,
+            "burn_in_ns": 3116535478,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:33:32.273823+00:00",
+          "started_ns": 274854951264,
+          "finished_ns": 277886528578,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9573132,
+            "ns_per_frame": 49.8600625,
+            "burn_in_ns": 3008581994,
+            "burn_in_cycles": 208,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:33:35.305448+00:00",
+          "started_ns": 277886576688,
+          "finished_ns": 280924490103,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11542503,
+            "ns_per_frame": 60.117203125,
+            "burn_in_ns": 3013066585,
+            "burn_in_cycles": 175,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:33:38.343407+00:00",
+          "started_ns": 280924536171,
+          "finished_ns": 283964566444,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9739033,
+            "ns_per_frame": 50.724130208333335,
+            "burn_in_ns": 3016871841,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:33:41.383485+00:00",
+          "started_ns": 283964614105,
+          "finished_ns": 287223186019,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 120152073,
+            "ns_per_frame": 625.792046875,
+            "burn_in_ns": 3119770644,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        }
+      ],
+      "finished_ns": 287223213349
+    },
+    {
+      "number": 10,
+      "started_utc": "2026-11-05T15:33:49.643680+00:00",
+      "started_ns": 292224829021,
+      "runs": [
+        {
+          "job_id": "current_64_1024",
+          "started_utc": "2026-11-05T15:33:49.643755+00:00",
+          "started_ns": 292224884949,
+          "finished_ns": 295262907681,
+          "measurement": {
+            "case_id": "current_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11236926,
+            "ns_per_frame": 58.52565625,
+            "burn_in_ns": 3013570619,
+            "burn_in_cycles": 178,
+            "checksum": "9bb74d16b1be123d",
+            "peak": 0.3650592612449685,
+            "rms": 0.0616832565869392,
+            "state_bytes": 76128,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_64_96000",
+          "started_utc": "2026-11-05T15:33:52.681827+00:00",
+          "started_ns": 295262954952,
+          "finished_ns": 299664352288,
+          "measurement": {
+            "case_id": "stream_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 486771889,
+            "ns_per_frame": 2535.2702552083333,
+            "burn_in_ns": 3896733510,
+            "burn_in_cycles": 5,
+            "checksum": "a215765522b35727",
+            "peak": 0.18142940376040284,
+            "rms": 0.04908757338663544,
+            "state_bytes": 6249568,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_1024",
+          "started_utc": "2026-11-05T15:33:57.083273+00:00",
+          "started_ns": 299664401538,
+          "finished_ns": 302703097751,
+          "measurement": {
+            "case_id": "current_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9601062,
+            "ns_per_frame": 50.00553125,
+            "burn_in_ns": 3015441095,
+            "burn_in_cycles": 208,
+            "checksum": "5a3a56c4bb78897c",
+            "peak": 0.3650592612449685,
+            "rms": 0.061683256586939204,
+            "state_bytes": 103008,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_96000",
+          "started_utc": "2026-11-05T15:34:00.122018+00:00",
+          "started_ns": 302703146719,
+          "finished_ns": 305956236271,
+          "measurement": {
+            "case_id": "stream_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 119811461,
+            "ns_per_frame": 624.0180260416666,
+            "burn_in_ns": 3114481228,
+            "burn_in_cycles": 17,
+            "checksum": "006ab4ca6a3b5d89",
+            "peak": 0.1814294037604029,
+            "rms": 0.049078888661527244,
+            "state_bytes": 6205216,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_64_96000",
+          "started_utc": "2026-11-05T15:34:03.375155+00:00",
+          "started_ns": 305956284165,
+          "finished_ns": 310357112064,
+          "measurement": {
+            "case_id": "current_64_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 482625026,
+            "ns_per_frame": 2513.6720104166666,
+            "burn_in_ns": 3900011433,
+            "burn_in_cycles": 5,
+            "checksum": "3a74f46ae344f4d3",
+            "peak": 0.18142940376040284,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6249568,
+            "latency_samples": 0,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        },
+        {
+          "job_id": "stream_256_1024",
+          "started_utc": "2026-11-05T15:34:07.776030+00:00",
+          "started_ns": 310357158521,
+          "finished_ns": 313388874491,
+          "measurement": {
+            "case_id": "stream_256_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 9742571,
+            "ns_per_frame": 50.742557291666664,
+            "burn_in_ns": 3008361031,
+            "burn_in_cycles": 205,
+            "checksum": "2d00dff3390c88ac",
+            "peak": 0.3650592612449685,
+            "rms": 0.061682830336399826,
+            "state_bytes": 103008,
+            "latency_samples": 256,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "stream_64_1024",
+          "started_utc": "2026-11-05T15:34:10.807803+00:00",
+          "started_ns": 313388931547,
+          "finished_ns": 316436413683,
+          "measurement": {
+            "case_id": "stream_64_1024",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 11368976,
+            "ns_per_frame": 59.21341666666667,
+            "burn_in_ns": 3022843005,
+            "burn_in_cycles": 176,
+            "checksum": "a0fe045475a2cf39",
+            "peak": 0.3650592612449685,
+            "rms": 0.06168323855573169,
+            "state_bytes": 76128,
+            "latency_samples": 64,
+            "partition": 64,
+            "paths": 2,
+            "packed": false,
+            "aligned": false
+          }
+        },
+        {
+          "job_id": "current_256_96000",
+          "started_utc": "2026-11-05T15:34:13.855330+00:00",
+          "started_ns": 316436458416,
+          "finished_ns": 319703404047,
+          "measurement": {
+            "case_id": "current_256_96000",
+            "frames": 192000,
+            "channels": 2,
+            "elapsed_ns": 119846305,
+            "ns_per_frame": 624.1995052083333,
+            "burn_in_ns": 3128507884,
+            "burn_in_cycles": 17,
+            "checksum": "944675c4516094ab",
+            "peak": 0.1814294037604029,
+            "rms": 0.0490877358540126,
+            "state_bytes": 6205216,
+            "latency_samples": 0,
+            "partition": 256,
+            "paths": 2,
+            "packed": false,
+            "aligned": true
+          }
+        }
+      ],
+      "finished_ns": 319703430512
+    }
+  ],
+  "finished_utc": "2026-11-05T15:34:17.123871+00:00",
+  "analysis": {
+    "unit": "ns/stereo-frame",
+    "method": "paired two-sided t, Holm across predeclared comparisons",
+    "summaries": {
+      "stream_64_1024": {
+        "mean": 59.45424166666667,
+        "sd": 0.357122894818128,
+        "median": 59.37847395833333,
+        "min": 58.997286458333335,
+        "max": 60.117203125
+      },
+      "current_64_1024": {
+        "mean": 58.75609583333333,
+        "sd": 0.38931797306721305,
+        "median": 58.580335937499996,
+        "min": 58.44901041666667,
+        "max": 59.629729166666664
+      },
+      "stream_64_96000": {
+        "mean": 2531.3428328125,
+        "sd": 18.476517676634142,
+        "median": 2528.122208333333,
+        "min": 2499.3708645833335,
+        "max": 2568.211088541667
+      },
+      "current_64_96000": {
+        "mean": 2526.8242640625,
+        "sd": 12.829744852236459,
+        "median": 2525.5843385416665,
+        "min": 2513.6720104166666,
+        "max": 2556.0171979166666
+      },
+      "stream_256_1024": {
+        "mean": 50.87322708333333,
+        "sd": 0.22676522073112768,
+        "median": 50.9100078125,
+        "min": 50.422213541666665,
+        "max": 51.155026041666666
+      },
+      "current_256_1024": {
+        "mean": 50.13542291666666,
+        "sd": 0.6292833027792273,
+        "median": 49.96926302083333,
+        "min": 49.68288020833333,
+        "max": 51.868125
+      },
+      "stream_256_96000": {
+        "mean": 626.7904510416666,
+        "sd": 4.756256389000057,
+        "median": 625.6871302083333,
+        "min": 623.4723541666667,
+        "max": 640.0700260416667
+      },
+      "current_256_96000": {
+        "mean": 627.0592223958333,
+        "sd": 2.7595009493597455,
+        "median": 626.2740651041667,
+        "min": 624.1995052083333,
+        "max": 632.760515625
+      }
+    },
+    "comparisons": [
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 59.45424166666667,
+          "sd": 0.357122894818128,
+          "median": 59.37847395833333,
+          "min": 58.997286458333335,
+          "max": 60.117203125
+        },
+        "after": {
+          "mean": 58.75609583333333,
+          "sd": 0.38931797306721305,
+          "median": 58.580335937499996,
+          "min": 58.44901041666667,
+          "max": 59.629729166666664
+        },
+        "difference": {
+          "mean": -0.698145833333335,
+          "sd": 0.3952241859734002,
+          "median": -0.658216145833336,
+          "min": -1.6183072916666674,
+          "max": -0.23952083333333718
+        },
+        "differences_ns": [
+          -0.23952083333333718,
+          -0.9511666666666656,
+          -0.2642395833333353,
+          -0.628671875000002,
+          -0.7824062500000011,
+          -0.7964843750000057,
+          -0.531869791666665,
+          -0.4810312500000009,
+          -1.6183072916666674,
+          -0.68776041666667
+        ],
+        "df": 9,
+        "t": -5.586021935505307,
+        "p": 0.0003403125445430678,
+        "ci95": [
+          -0.980872184176041,
+          -0.41541948249062893
+        ],
+        "shapiro_p": 0.16404095166172256,
+        "lag1": -0.2986655376264306,
+        "reference": "stream_64_1024",
+        "candidate": "current_64_1024",
+        "question": "Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=64/IR=1024",
+        "mean_ratio": 0.9882574259840445,
+        "p_holm": 0.0013612501781722713
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 2531.3428328125,
+          "sd": 18.476517676634142,
+          "median": 2528.122208333333,
+          "min": 2499.3708645833335,
+          "max": 2568.211088541667
+        },
+        "after": {
+          "mean": 2526.8242640625,
+          "sd": 12.829744852236459,
+          "median": 2525.5843385416665,
+          "min": 2513.6720104166666,
+          "max": 2556.0171979166666
+        },
+        "difference": {
+          "mean": -4.518568749999986,
+          "sd": 22.290405575181,
+          "median": -2.7180520833330775,
+          "min": -49.20497916666682,
+          "max": 33.631817708333074
+        },
+        "differences_ns": [
+          33.631817708333074,
+          5.884463541666719,
+          1.9201510416669407,
+          14.551968750000015,
+          -0.2706510416664969,
+          -6.571578125000087,
+          -5.165453124999658,
+          -49.20497916666682,
+          -18.363182291666817,
+          -21.59824479166673
+        ],
+        "df": 9,
+        "t": -0.6410367440765549,
+        "p": 0.5374782129216507,
+        "ci95": [
+          -20.46416431509272,
+          11.427026815092749
+        ],
+        "shapiro_p": 0.8889010895814273,
+        "lag1": 0.46984892287969593,
+        "reference": "stream_64_96000",
+        "candidate": "current_64_96000",
+        "question": "Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=64/IR=96000",
+        "mean_ratio": 0.9982149518858416,
+        "p_holm": 1.0
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 50.87322708333333,
+          "sd": 0.22676522073112768,
+          "median": 50.9100078125,
+          "min": 50.422213541666665,
+          "max": 51.155026041666666
+        },
+        "after": {
+          "mean": 50.13542291666666,
+          "sd": 0.6292833027792273,
+          "median": 49.96926302083333,
+          "min": 49.68288020833333,
+          "max": 51.868125
+        },
+        "difference": {
+          "mean": -0.7378041666666683,
+          "sd": 0.5496634543033782,
+          "median": -0.8326875000000022,
+          "min": -1.3169947916666729,
+          "max": 0.7130989583333331
+        },
+        "differences_ns": [
+          0.7130989583333331,
+          -1.1290885416666683,
+          -0.889661458333336,
+          -0.6000156249999975,
+          -1.3169947916666729,
+          -0.8013072916666673,
+          -0.7646979166666696,
+          -0.98828125,
+          -0.8640677083333372,
+          -0.7370260416666667
+        ],
+        "df": 9,
+        "t": -4.24467301866755,
+        "p": 0.0021593592242248895,
+        "ci95": [
+          -1.1310097146622806,
+          -0.34459861867105585
+        ],
+        "shapiro_p": 0.0021321359756598887,
+        "lag1": -0.5236530587184411,
+        "reference": "stream_256_1024",
+        "candidate": "current_256_1024",
+        "question": "Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=256/IR=1024",
+        "mean_ratio": 0.9854972013971494,
+        "p_holm": 0.006478077672674668
+      },
+      {
+        "blocks": 10,
+        "before": {
+          "mean": 626.7904510416666,
+          "sd": 4.756256389000057,
+          "median": 625.6871302083333,
+          "min": 623.4723541666667,
+          "max": 640.0700260416667
+        },
+        "after": {
+          "mean": 627.0592223958333,
+          "sd": 2.7595009493597455,
+          "median": 626.2740651041667,
+          "min": 624.1995052083333,
+          "max": 632.760515625
+        },
+        "difference": {
+          "mean": 0.2687713541666653,
+          "sd": 5.890652695785632,
+          "median": 0.6836145833333376,
+          "min": -14.514958333333311,
+          "max": 7.573526041666696
+        },
+        "differences_ns": [
+          5.812921874999915,
+          -0.009635416666696983,
+          1.0383854166666424,
+          1.4931302083333549,
+          0.32884375000003274,
+          -14.514958333333311,
+          -1.5356718749999345,
+          7.573526041666696,
+          2.319692708333264,
+          0.18147916666669062
+        ],
+        "df": 9,
+        "t": 0.14428446097026176,
+        "p": 0.8884550779837939,
+        "ci95": [
+          -3.9451477324382993,
+          4.48269044077163
+        ],
+        "shapiro_p": 0.013411497564643092,
+        "lag1": 0.09066655333627371,
+        "reference": "stream_256_96000",
+        "candidate": "current_256_96000",
+        "question": "Same IR and partition arithmetic: effect of processing complete aligned chunks instead of returning the previous partition, P=256/IR=96000",
+        "mean_ratio": 1.0004288057575224,
+        "p_holm": 1.0
+      }
+    ]
+  }
+}

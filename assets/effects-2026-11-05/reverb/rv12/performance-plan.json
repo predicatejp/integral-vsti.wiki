@@ -1,0 +1,198 @@
+{
+  "experiment": "RV12",
+  "blocks": 10,
+  "cooldown_seconds": 5,
+  "burn_in_ms": 3000,
+  "cpu": 0,
+  "seed": 2026110512,
+  "jobs": [
+    {
+      "id": "full:fdn8_hadamard_dct_ap2",
+      "case_id": "full:fdn8_hadamard_dct_ap2",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "full:fdn8_hadamard_dct_ap2",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "reuse:fdn8_hadamard_dct_ap2",
+      "case_id": "reuse:fdn8_hadamard_dct_ap2",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "reuse:fdn8_hadamard_dct_ap2",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "full:plate_fixed",
+      "case_id": "full:plate_fixed",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "full:plate_fixed",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "reuse:plate_fixed",
+      "case_id": "reuse:plate_fixed",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "reuse:plate_fixed",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "full:plate_mod",
+      "case_id": "full:plate_mod",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "full:plate_mod",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "reuse:plate_mod",
+      "case_id": "reuse:plate_mod",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "reuse:plate_mod",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "full:fft256_8192",
+      "case_id": "full:fft256_8192",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "full:fft256_8192",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "reuse:fft256_8192",
+      "case_id": "reuse:fft256_8192",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "reuse:fft256_8192",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "full:fft1024_96000",
+      "case_id": "full:fft1024_96000",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "full:fft1024_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "reuse:fft1024_96000",
+      "case_id": "reuse:fft1024_96000",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "reuse:fft1024_96000",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "full:bypass",
+      "case_id": "full:bypass",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "full:bypass",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    },
+    {
+      "id": "reuse:bypass",
+      "case_id": "reuse:bypass",
+      "argv": [
+        "reverb/output_buffer/effects",
+        "bench",
+        "reuse:bypass",
+        "48000",
+        "256",
+        "4",
+        "3000"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "full:fdn8_hadamard_dct_ap2",
+      "candidate": "reuse:fdn8_hadamard_dct_ap2",
+      "question": "fdn8_hadamard_dct_ap2: 同じ全区間入力を使い、出力だけを256 frameへ再利用した場合の処理時間差"
+    },
+    {
+      "reference": "full:plate_fixed",
+      "candidate": "reuse:plate_fixed",
+      "question": "plate_fixed: 同じ全区間入力を使い、出力だけを256 frameへ再利用した場合の処理時間差"
+    },
+    {
+      "reference": "full:plate_mod",
+      "candidate": "reuse:plate_mod",
+      "question": "plate_mod: 同じ全区間入力を使い、出力だけを256 frameへ再利用した場合の処理時間差"
+    },
+    {
+      "reference": "full:fft256_8192",
+      "candidate": "reuse:fft256_8192",
+      "question": "fft256_8192: 同じ全区間入力を使い、出力だけを256 frameへ再利用した場合の処理時間差"
+    },
+    {
+      "reference": "full:fft1024_96000",
+      "candidate": "reuse:fft1024_96000",
+      "question": "fft1024_96000: 同じ全区間入力を使い、出力だけを256 frameへ再利用した場合の処理時間差"
+    },
+    {
+      "reference": "full:bypass",
+      "candidate": "reuse:bypass",
+      "question": "bypass: 同じ全区間入力を使い、出力だけを256 frameへ再利用した場合の処理時間差"
+    }
+  ]
+}
