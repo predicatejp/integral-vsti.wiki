@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "archive_sha256": "d20390eec97ffd0f2ff288d7e16e7a579efea8cc407127ee41610b4dadccd00a",
+  "source_files_checked": 48,
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "delay_modulation/lfo_methods/build.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "delay_modulation/lfo_methods/analyze.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"audio_comparisons\": 144, \"drift_checkpoints\": 21606, \"max_audio_error\": 7.728471653392632e-05, \"drift_summaries\": [{\"base_rate\": 0.1, \"moving\": false, \"checkpoints\": 3601, \"seconds\": 3600, \"max_abs_at_checkpoints\": {\"rotation_amplitude_error\": 7.106988664240532e-09, \"rotation_phase_error_cycles\": 1.0014211682118912e-13, \"direct_phase_error_cycles\": 2.7375952615926735e-09, \"rotation_sample_error\": 7.02512970018887e-09, \"lut_sample_error\": 2.562192165100896e-07, \"direct_sample_error\": 1.6950346570787644e-08}, \"last\": {\"base_rate\": 0.1, \"moving\": false, \"seconds\": 3600, \"rotation_amplitude_error\": -7.106988664240532e-09, \"rotation_phase_error_cycles\": 7.283063041541027e-14, \"direct_phase_error_cycles\": -2.7372524247226693e-09, \"rotation_sample_error\": -6.291116072532077e-09, \"lut_sample_error\": -2.562192165100896e-07, \"direct_sample_error\": -7.999977347239451e-09}}, {\"base_rate\": 0.1, \"moving\": true, \"checkpoints\": 3601, \"seconds\": 3600, \"max_abs_at_checkpoints\": {\"rotation_amplitude_error\": 9.992762173283154e-11, \"rotation_phase_error_cycles\": 1.7226220450083929e-12, \"direct_phase_error_cycles\": 3.9192649126107426e-11, \"rotation_sample_error\": 9.893130759053292e-11, \"lut_sample_error\": 2.4821671795738354e-07, \"direct_sample_error\": 2.1780233172563612e-10}, \"last\": {\"base_rate\": 0.1, \"moving\": true, \"seconds\": 3600, \"rotation_amplitude_error\": 9.992762173283154e-11, \"rotation_phase_error_cycles\": 1.7188472867246674e-12, \"direct_phase_error_cycles\": 3.9192649126107426e-11, \"rotation_sample_error\": 9.348266605258004e-11, \"lut_sample_error\": -2.4810213627990407e-07, \"direct_sample_error\": 1.1454559523116359e-10}}, {\"base_rate\": 0.7, \"moving\": false, \"checkpoints\": 3601, \"seconds\": 3600, \"max_abs_at_checkpoints\": {\"rotation_amplitude_error\": 2.7593793916480536e-09, \"rotation_phase_error_cycles\": 3.134159598516817e-13, \"direct_phase_error_cycles\": 3.0246862792182583e-09, \"rotation_sample_error\": 2.7290363302512333e-09, \"lut_sample_error\": 2.4821671795738354e-07, \"direct_sample_error\": 1.872221999654755e-08}, \"last\": {\"base_rate\": 0.7, \"moving\": false, \"seconds\": 3600, \"rotation_amplitude_error\": -2.7593793916480536e-09, \"rotation_phase_error_cycles\": 3.0120350658080497e-13, \"direct_phase_error_cycles\": 3.0246862792182583e-09, \"rotation_sample_error\": -2.4418087551936196e-09, \"lut_sample_error\": -2.393738920414279e-07, \"direct_sample_error\": 8.840039922297649e-09}}, {\"base_rate\": 0.7, \"moving\": true, \"checkpoints\": 3601, \"seconds\": 3600, \"max_abs_at_checkpoints\": {\"rotation_amplitude_error\": 2.2329249560471e-11, \"rotation_phase_error_cycles\": 1.7696955012524995e-13, \"direct_phase_error_cycles\": 2.1869173139066334e-12, \"rotation_sample_error\": 2.1608381750581884e-11, \"lut_sample_error\": 2.4821671795738354e-07, \"direct_sample_error\": 1.2677581207043431e-11}, \"last\": {\"base_rate\": 0.7, \"moving\": true, \"seconds\": 3600, \"rotation_amplitude_error\": 2.2278401345943166e-11, \"rotation_phase_error_cycles\": -1.687538997430238e-14, \"direct_phase_error_cycles\": 8.113509863960644e-13, \"rotation_sample_error\": 1.967215279563561e-11, \"lut_sample_error\": -2.4821434607691373e-07, \"direct_sample_error\": 2.3714363805993344e-12}}, {\"base_rate\": 5.0, \"moving\": false, \"checkpoints\": 3601, \"seconds\": 3600, \"max_abs_at_checkpoints\": {\"rotation_amplitude_error\": 4.111256446392986e-09, \"rotation_phase_error_cycles\": 1.4206413823103503e-12, \"direct_phase_error_cycles\": 1.8959783743000003e-09, \"rotation_sample_error\": 3.6435648942401144e-09, \"lut_sample_error\": 2.4821671795738354e-07, \"direct_sample_error\": 5.541244019191538e-09}, \"last\": {\"base_rate\": 5, \"moving\": false, \"seconds\": 3600, \"rotation_amplitude_error\": -4.111256446392986e-09, \"rotation_phase_error_cycles\": -1.4206413823103503e-12, \"direct_phase_error_cycles\": 1.8959783743000003e-09, \"rotation_sample_error\": -3.6435648942401144e-09, \"lut_sample_error\": -2.426737251148836e-07, \"direct_sample_error\": 5.541244019191538e-09}}, {\"base_rate\": 5.0, \"moving\": true, \"checkpoints\": 3601, \"seconds\": 3600, \"max_abs_at_checkpoints\": {\"rotation_amplitude_error\": 1.5956058696531272e-10, \"rotation_phase_error_cycles\": 2.5153212845907547e-12, \"direct_phase_error_cycles\": 8.43947134399059e-11, \"rotation_sample_error\": 1.5516377072088972e-10, \"lut_sample_error\": 2.626675658090605e-07, \"direct_sample_error\": 5.004177072720495e-10}, \"last\": {\"base_rate\": 5, \"moving\": true, \"seconds\": 3600, \"rotation_amplitude_error\": 1.5956058696531272e-10, \"rotation_phase_error_cycles\": 1.0236256287043943e-13, \"direct_phase_error_cycles\": 8.43947134399059e-11, \"rotation_sample_error\": 1.4154732941307202e-10, \"lut_sample_error\": -2.4796998687737215e-07, \"direct_sample_error\": 2.4665436360038484e-10}}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "delay_modulation/lfo_methods/report_recovery.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "metrics_and_drift_byte_equal": true,
+  "arrays": [
+    {
+      "file": "spectra.npz",
+      "array_count": 43,
+      "dtype_shape_bytes_equal": true
+    },
+    {
+      "file": "waveform-windows.npz",
+      "array_count": 24,
+      "dtype_shape_bytes_equal": true
+    }
+  ],
+  "figures_byte_equal": [
+    "audio-error.png",
+    "spectral-error.png",
+    "long-drift.png",
+    "performance.png"
+  ],
+  "three_manuscripts_byte_equal": true,
+  "timing_repeated": false
+}

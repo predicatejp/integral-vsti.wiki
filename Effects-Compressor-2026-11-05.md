@@ -18,3 +18,7 @@
 - [一次資料](Effects-Compressor-References-2026-11-05)
 
 共通条件は[測定規約](Effects-Protocol-2026-11-05)に従う。
+
+## 追加比較（2026-11-06）
+
+- [サンプルレート・処理ブロック長による負荷](Effects-Rate-Buffer-2026-11-06)

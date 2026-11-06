@@ -4,7 +4,7 @@
 """Check provenance, all trials, and independently recompute paired statistics."""
 from pathlib import Path
 import argparse,datetime,hashlib,json
-from audit_confirmations import audit_structure
+from audit_confirmations import audit_structure, FINGERPRINT_FIELDS, OPTIONAL_FIELDS
 from verify_confirmation_statistics import verify
 from extension_registration import load_registration
 ROOT=Path(__file__).resolve().parent.parent
@@ -25,8 +25,23 @@ for name,entry in registration['families'].items():
   assert sha(ROOT/path)==registration[key]==result[key]
  structure=audit_structure(result,errors,name);structure.pop('fingerprints')
  statistics=verify(result)
+ recovery_audio=None
+ if name=='DM18'and registration.get('recovery_registration_sha256'):
+  recovery=json.loads((ROOT/'common/extension-recovery-registration.json').read_text())
+  old_path=ROOT/recovery['interrupted_result'];assert sha(old_path)==recovery['interrupted_result_sha256']
+  interrupted=json.loads(old_path.read_text())
+  new_rows={r['job_id']:r['measurement']for r in result['blocks'][0]['runs']}
+  checked=0
+  for block in interrupted['blocks']:
+   for run in block['runs']:
+    previous=run['measurement'];current=new_rows[run['job_id']]
+    for key in FINGERPRINT_FIELDS+OPTIONAL_FIELDS:
+     if key in previous:assert previous[key]==current[key],(run['job_id'],key)
+    checked+=1
+  recovery_audio={'preserved_trials_checked':checked,'audio_control_fingerprints_equal':True,
+                  'interrupted_times_used_for_new_statistics':False}
  records.append({'family':name,'result_sha256':sha(ROOT/entry['result']),'structure':structure,
-  'structure_errors':errors,'statistics':statistics,'passed':not errors and statistics['passed']})
+  'structure_errors':errors,'statistics':statistics,'recovery_audio':recovery_audio,'passed':not errors and statistics['passed']})
 report={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
  'registration_sha256':sha(ROOT/'common/extension-registration.json'),
  'recovery_registration_sha256':registration.get('recovery_registration_sha256'),

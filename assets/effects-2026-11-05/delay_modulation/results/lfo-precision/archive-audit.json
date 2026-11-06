@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "archive_sha256": "0c41c6c34a40ce63bb6beaf254cdabcf130b00b3cad73d01a168a8650a91fc5e",
+  "source_files_checked": 25,
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "delay_modulation/lfo_precision/build.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "delay_modulation/lfo_precision/analyze.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"condition_count\": 18, \"precision_paths\": 36, \"checkpoint_rows\": 129636, \"short_reference_cases\": 18}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "delay_modulation/lfo_precision/report_publication.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "byte_equal": [
+    "metrics.json",
+    "checkpoints.jsonl",
+    "radius-trajectories.png",
+    "checkpoint-errors.png",
+    "checkpoints.jsonl.gz"
+  ],
+  "two_manuscripts_byte_equal": true
+}

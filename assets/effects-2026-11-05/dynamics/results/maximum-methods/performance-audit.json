@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "family": "DX08",
+  "blocks": 10,
+  "jobs": 24,
+  "runs": 240,
+  "comparison_pairs": [
+    {
+      "reference": "deque-5-16-music",
+      "candidate": "tree-5-16-music",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-5-64-music",
+      "candidate": "tree-5-64-music",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-5-256-music",
+      "candidate": "tree-5-256-music",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-10-16-music",
+      "candidate": "tree-10-16-music",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-10-64-music",
+      "candidate": "tree-10-64-music",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-10-256-music",
+      "candidate": "tree-10-256-music",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-5-16-stress",
+      "candidate": "tree-5-16-stress",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-5-64-stress",
+      "candidate": "tree-5-64-stress",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-5-256-stress",
+      "candidate": "tree-5-256-stress",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-10-16-stress",
+      "candidate": "tree-10-16-stress",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-10-64-stress",
+      "candidate": "tree-10-64-stress",
+      "audio_fingerprint_equal": true
+    },
+    {
+      "reference": "deque-10-256-stress",
+      "candidate": "tree-10-256-stress",
+      "audio_fingerprint_equal": true
+    }
+  ],
+  "callback_durations_recomputed": 2520000,
+  "plan_sha256": "aa6c5500ff2352513427c2133ceba6b47a548991eb8b686b7a0650cc817b7073",
+  "binary_sha256": {
+    "dynamics/maximum_methods/dynamics-bench": "7d0827d8951fa49587cdea9e4fb10a81e3408befc853d99210b1090e7e0742b4"
+  },
+  "checks": [
+    "registered source/plan/binary identity",
+    "randomized orders and complete blocks",
+    "3-second wall burn-in, >=1 cycle, 5-second block cooldown",
+    "per-job non-timing identity and pair audio identity",
+    "audio identity across 16/64/256-frame chunk sizes",
+    "primary means/SD and paired difference vectors from raw runs",
+    "all callback mean/nearest-rank p99/maximum from raw durations"
+  ]
+}

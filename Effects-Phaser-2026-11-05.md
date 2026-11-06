@@ -20,3 +20,7 @@ Phaserはオールパスの位相と原音の干渉でノッチを動かす。�
 [アーカイブSHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.sha256) · [各ファイルのhash一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/reproduction-manifest.json)
 
 [独立展開からの再現監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.json) · [ビルド・機能検証ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.log)
+
+## 追加比較（2026-11-06）
+
+- [サンプルレート・処理ブロック長による負荷](Effects-Rate-Buffer-2026-11-06)

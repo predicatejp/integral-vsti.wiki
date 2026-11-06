@@ -1,0 +1,1235 @@
+{
+  "plan": {
+    "id": "DM19",
+    "purpose": "Long-duration accuracy of the same 2D rotation with f32 or f64 state and coefficients",
+    "sample_rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "base_hz": [
+      0.1,
+      0.7,
+      5.0
+    ],
+    "modes": [
+      "fixed",
+      "moving"
+    ],
+    "precision": [
+      32,
+      64
+    ],
+    "seconds": 3600,
+    "checkpoint_seconds": 1,
+    "initial_phase_cycles": 0.173,
+    "rate_grid_samples": 64,
+    "moving_rate": "base * (0.5 + 1.5 * (1 - abs(2 * fract(frame/(rate*4)) - 1)))",
+    "coefficient_design": "sin_cos in f64; cast coefficient and initial state to each stored precision",
+    "reference_phase": "per-sample compensated sum of the same f64 increments, modulo one at checkpoints",
+    "mxcsr_control": "0x1f80: round-to-nearest, FTZ/DAZ off",
+    "cpu_timing": false,
+    "all_registered_conditions_retained": true
+  },
+  "condition_count": 18,
+  "precision_paths": 36,
+  "checkpoint_rows": 129636,
+  "short_reference": [
+    {
+      "rate": 44100,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 44100,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 44100,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 48000,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 48000,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 96000,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    },
+    {
+      "rate": 96000,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "states_checked": {
+        "32": 4098,
+        "64": 4098
+      },
+      "state_bits_equal": true,
+      "max_abs": {
+        "32": 0.0,
+        "64": 0.0
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "rate": 44100,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.016240953381078782,
+        "phase_error_cycles": 3.976290537754945e-05,
+        "sample_error": 0.016055924282146528,
+        "normalized_sample_error": 0.00024593594428296006,
+        "coefficient_phase_error_cycles": 4.1262285133785695e-06
+      },
+      "final_radius": 1.0162409533810788,
+      "final_coefficient_predicted_radius": 1.0162441654856889,
+      "max_actual_minus_predicted_radius": 1.2933803269277178e-05,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 1.4247585568227805e-05,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": 4.221905423040795e-07,
+      "final_sample_error": 0.014378254402402812
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 6.124782014893526e-09,
+        "phase_error_cycles": 4.551914400963142e-14,
+        "sample_error": 6.0541872626274085e-09,
+        "normalized_sample_error": 2.8141378116686155e-13,
+        "coefficient_phase_error_cycles": 0
+      },
+      "final_radius": 1.000000006124782,
+      "final_coefficient_predicted_radius": 1.000000006130892,
+      "max_actual_minus_predicted_radius": 6.121103623968338e-12,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 1.4247585730083928e-05,
+        "cosine_step": 0.9999999998985032
+      },
+      "final_phase_error_cycles": -2.609024107869118e-14,
+      "final_sample_error": 5.4217725864447175e-09
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.03717811123203196,
+        "phase_error_cycles": 0.0007148277514695822,
+        "sample_error": 0.036817348744783485,
+        "normalized_sample_error": 0.003974582097430068,
+        "coefficient_phase_error_cycles": 9.738730448814574e-08
+      },
+      "final_radius": 1.035291346170793,
+      "final_coefficient_predicted_radius": 1.0286002225087223,
+      "max_actual_minus_predicted_radius": 0.010808165348197063,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 7.123792784113903e-06,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": 0.00045035282940542043,
+      "final_sample_error": 0.03259980675186269
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 2.5444535367569188e-11,
+        "phase_error_cycles": 8.903988657493755e-14,
+        "sample_error": 2.5380364476745854e-11,
+        "normalized_sample_error": 4.808375919651553e-13,
+        "coefficient_phase_error_cycles": 1.954138890633561e-16
+      },
+      "final_radius": 1.0000000000253846,
+      "final_coefficient_predicted_radius": 1.0000000000267266,
+      "max_actual_minus_predicted_radius": 1.4008794124720225e-12,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 7.123792865222724e-06,
+        "cosine_step": 0.9999999999746257
+      },
+      "final_phase_error_cycles": 2.853273173286652e-14,
+      "final_sample_error": 2.255440278986498e-11
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 1.202686264779076,
+        "phase_error_cycles": 1.104637912940909e-05,
+        "sample_error": 1.1891748732183518,
+        "normalized_sample_error": 6.765054329588294e-05,
+        "coefficient_phase_error_cycles": 8.892897879268476e-06
+      },
+      "final_radius": 2.202686264779076,
+      "final_coefficient_predicted_radius": 2.2024455577686606,
+      "max_actual_minus_predicted_radius": 0.00024070701041534193,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 9.973310079658404e-05,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": 7.325230241717051e-06,
+      "final_sample_error": 1.0647026944055087
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 9.157918867686021e-11,
+        "phase_error_cycles": 2.6201263381153694e-13,
+        "sample_error": 9.041689619238014e-11,
+        "normalized_sample_error": 1.149302875091962e-12,
+        "coefficient_phase_error_cycles": 0
+      },
+      "final_radius": 1.0000000000915792,
+      "final_coefficient_predicted_radius": 1.0000000001322866,
+      "max_actual_minus_predicted_radius": 4.0711656268399565e-11,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 9.973309994862596e-05,
+        "cosine_step": 0.9999999950266544
+      },
+      "final_phase_error_cycles": 5.750955267558311e-14,
+      "final_sample_error": 8.123668404635964e-11
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 2.9815515998321227,
+        "phase_error_cycles": 2.1811202127908214e-05,
+        "sample_error": 2.9041334315383662,
+        "normalized_sample_error": 0.0001266927866285794,
+        "coefficient_phase_error_cycles": 3.3188304000786534e-05
+      },
+      "final_radius": 3.9815515998321227,
+      "final_coefficient_predicted_radius": 3.981842212656757,
+      "max_actual_minus_predicted_radius": 0.00037918408654880054,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 4.986655039829202e-05,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": -1.9506170632788145e-05,
+      "final_sample_error": 2.639000271435413
+    },
+    {
+      "rate": 44100,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 1.6738721519971023e-10,
+        "phase_error_cycles": 3.4350300381902343e-13,
+        "sample_error": 1.6323820073438355e-10,
+        "normalized_sample_error": 2.006006472043964e-12,
+        "coefficient_phase_error_cycles": 7.832371361725377e-15
+      },
+      "final_radius": 0.9999999998326234,
+      "final_coefficient_predicted_radius": 0.9999999998334669,
+      "max_actual_minus_predicted_radius": 8.711920074233603e-13,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 4.986655003631387e-05,
+        "cosine_step": 0.9999999987566636
+      },
+      "final_phase_error_cycles": -2.423061751244404e-13,
+      "final_sample_error": -1.48867584925938e-10
+    },
+    {
+      "rate": 44100,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 9.942654223525977,
+        "phase_error_cycles": 0.00019115961051074937,
+        "sample_error": 8.795462315064038,
+        "normalized_sample_error": 0.0005593272845038078,
+        "coefficient_phase_error_cycles": 0.00015345566613321308
+      },
+      "final_radius": 10.942654223525977,
+      "final_coefficient_predicted_radius": 11.3903235944012,
+      "max_actual_minus_predicted_radius": 0.8067770491355581,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 0.0007123792311176658,
+        "cosine_step": 0.9999997615814209
+      },
+      "final_phase_error_cycles": -0.00019009879369658034,
+      "final_sample_error": 8.795462315064038
+    },
+    {
+      "rate": 44100,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 5.076256082148234e-10,
+        "phase_error_cycles": 8.264167128402278e-12,
+        "sample_error": 4.699146627373807e-10,
+        "normalized_sample_error": 2.4153234967627668e-11,
+        "coefficient_phase_error_cycles": 0
+      },
+      "final_radius": 0.9999999994923744,
+      "final_coefficient_predicted_radius": 0.9999999994614278,
+      "max_actual_minus_predicted_radius": 4.124678376626889e-11,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 0.000712379226274755,
+        "cosine_step": 0.9999997462578868
+      },
+      "final_phase_error_cycles": -7.030820370346191e-12,
+      "final_sample_error": -4.699146627373807e-10
+    },
+    {
+      "rate": 44100,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.20281357778736897,
+        "phase_error_cycles": 0.0016244975631504177,
+        "sample_error": 0.1969484771806035,
+        "normalized_sample_error": 0.009779117339444865,
+        "coefficient_phase_error_cycles": 1.754562779789754e-06
+      },
+      "final_radius": 0.797186422212631,
+      "final_coefficient_predicted_radius": 1.040407707921809,
+      "max_actual_minus_predicted_radius": 0.243221285709178,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 0.00035618964466266334,
+        "cosine_step": 0.9999999403953552
+      },
+      "final_phase_error_cycles": 0.0016232639309798902,
+      "final_sample_error": -0.17572077485833815
+    },
+    {
+      "rate": 44100,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 9.937572986729037e-11,
+        "phase_error_cycles": 2.709166224690307e-12,
+        "sample_error": 9.616019092106853e-11,
+        "normalized_sample_error": 1.567590501849736e-11,
+        "coefficient_phase_error_cycles": 6.817029579719858e-15
+      },
+      "final_radius": 0.9999999999006345,
+      "final_coefficient_predicted_radius": 0.9999999999005432,
+      "max_actual_minus_predicted_radius": 8.404388296412435e-13,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 0.0003561896357324559,
+        "cosine_step": 0.9999999365644697
+      },
+      "final_phase_error_cycles": -1.4099832412739488e-14,
+      "final_sample_error": -8.79705197576186e-11
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.01485264611622017,
+        "phase_error_cycles": 7.924180875429343e-05,
+        "sample_error": 0.01471446214688299,
+        "normalized_sample_error": 0.0004898272433398465,
+        "coefficient_phase_error_cycles": 1.1197970139044736e-05
+      },
+      "final_radius": 1.0148526461162202,
+      "final_coefficient_predicted_radius": 1.0149145367448016,
+      "max_actual_minus_predicted_radius": 8.04001823955236e-05,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 1.3089969797874801e-05,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": -3.5927737917829106e-05,
+      "final_sample_error": 0.013041441429380352
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 7.106988664240532e-09,
+        "phase_error_cycles": 1.0014211682118912e-13,
+        "sample_error": 7.02512970018887e-09,
+        "normalized_sample_error": 4.738431869100168e-13,
+        "coefficient_phase_error_cycles": 7.318364664277155e-14
+      },
+      "final_radius": 0.9999999928930113,
+      "final_coefficient_predicted_radius": 0.9999999929064761,
+      "max_actual_minus_predicted_radius": 1.3464784842653899e-11,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 1.3089969389583651e-05,
+        "cosine_step": 0.9999999999143263
+      },
+      "final_phase_error_cycles": 7.283063041541027e-14,
+      "final_sample_error": -6.291116072532077e-09
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.04833058587057626,
+        "phase_error_cycles": 0.0006264429632834023,
+        "sample_error": 0.048064916656541445,
+        "normalized_sample_error": 0.003485973104758844,
+        "coefficient_phase_error_cycles": 4.7013680780624086e-08
+      },
+      "final_radius": 1.0483305858705763,
+      "final_coefficient_predicted_radius": 1.026246237164214,
+      "max_actual_minus_predicted_radius": 0.022084348706362222,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 6.5449848989374004e-06,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": 0.00019991245915529365,
+      "final_sample_error": 0.043395524013761455
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 9.992762173283154e-11,
+        "phase_error_cycles": 1.7226220450083929e-12,
+        "sample_error": 9.893130759053292e-11,
+        "normalized_sample_error": 9.437450820826143e-12,
+        "coefficient_phase_error_cycles": 2.1793818919674246e-16
+      },
+      "final_radius": 1.0000000000999276,
+      "final_coefficient_predicted_radius": 1.0000000001123566,
+      "max_actual_minus_predicted_radius": 1.2435164009616528e-11,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 6.544984694932009e-06,
+        "cosine_step": 0.9999999999785816
+      },
+      "final_phase_error_cycles": 1.7188472867246674e-12,
+      "final_sample_error": 9.348266605258004e-11
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 1.06546365592621,
+        "phase_error_cycles": 1.4351073963303485e-05,
+        "sample_error": 1.0534999197580697,
+        "normalized_sample_error": 8.82177527233019e-05,
+        "coefficient_phase_error_cycles": 2.145126849588397e-05
+      },
+      "final_radius": 2.06546365592621,
+      "final_coefficient_predicted_radius": 2.065590078759534,
+      "max_actual_minus_predicted_radius": 0.0002086503329046252,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 9.16297867661342e-05,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": 1.4224296175480156e-05,
+      "final_sample_error": 0.9432676482095248
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 2.7593793916480536e-09,
+        "phase_error_cycles": 3.134159598516817e-13,
+        "sample_error": 2.7290363302512333e-09,
+        "normalized_sample_error": 1.2518319714160953e-12,
+        "coefficient_phase_error_cycles": 0
+      },
+      "final_radius": 0.9999999972406206,
+      "final_coefficient_predicted_radius": 0.9999999972439055,
+      "max_actual_minus_predicted_radius": 4.485412041788095e-12,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 9.162978560148142e-05,
+        "cosine_step": 0.9999999958019912
+      },
+      "final_phase_error_cycles": 3.0120350658080497e-13,
+      "final_sample_error": -2.4418087551936196e-09
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 2.5590822400195377,
+        "phase_error_cycles": 4.787631523406333e-05,
+        "sample_error": 2.492804424327397,
+        "normalized_sample_error": 0.00027960361988660365,
+        "coefficient_phase_error_cycles": 3.0861677115082186e-05
+      },
+      "final_radius": 3.5590822400195377,
+      "final_coefficient_predicted_radius": 3.5589941587562945,
+      "max_actual_minus_predicted_radius": 0.00021229538376399404,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 4.58148933830671e-05,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": -4.641259775806095e-05,
+      "final_sample_error": 2.264896814812613
+    },
+    {
+      "rate": 48000,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 2.2329249560471e-11,
+        "phase_error_cycles": 1.7696955012524995e-13,
+        "sample_error": 2.1608381750581884e-11,
+        "normalized_sample_error": 8.699707620962727e-13,
+        "coefficient_phase_error_cycles": 8.36250556648932e-15
+      },
+      "final_radius": 1.0000000000222784,
+      "final_coefficient_predicted_radius": 1.0000000000160882,
+      "max_actual_minus_predicted_radius": 6.689537812576418e-12,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 4.581489284882354e-05,
+        "cosine_step": 0.9999999989504978
+      },
+      "final_phase_error_cycles": -1.687538997430238e-14,
+      "final_sample_error": 1.967215279563561e-11
+    },
+    {
+      "rate": 48000,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.3750559977104142,
+        "phase_error_cycles": 2.498120673277704e-05,
+        "sample_error": 0.3320538354038648,
+        "normalized_sample_error": 7.302173910062049e-05,
+        "coefficient_phase_error_cycles": 1.8935068357012197e-05
+      },
+      "final_radius": 0.6249968816197874,
+      "final_coefficient_predicted_radius": 0.015180913814555535,
+      "max_actual_minus_predicted_radius": 0.6098159678052318,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 0.0006544984062202275,
+        "cosine_step": 0.9999997615814209
+      },
+      "final_phase_error_cycles": -1.7382665611354042e-05,
+      "final_sample_error": -0.3319962573236571
+    },
+    {
+      "rate": 48000,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 4.111256446392986e-09,
+        "phase_error_cycles": 1.4206413823103503e-12,
+        "sample_error": 3.6435648942401144e-09,
+        "normalized_sample_error": 4.1520120674931604e-12,
+        "coefficient_phase_error_cycles": 0
+      },
+      "final_radius": 0.9999999958887436,
+      "final_coefficient_predicted_radius": 0.9999999958846503,
+      "max_actual_minus_predicted_radius": 4.616085291786476e-12,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 0.0006544984227701477,
+        "cosine_step": 0.9999997858158843
+      },
+      "final_phase_error_cycles": -1.4206413823103503e-12,
+      "final_sample_error": -3.6435648942401144e-09
+    },
+    {
+      "rate": 48000,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.24917746406130425,
+        "phase_error_cycles": 0.0008774798396258277,
+        "sample_error": 0.2387417121758466,
+        "normalized_sample_error": 0.005269502932610304,
+        "coefficient_phase_error_cycles": 4.089276035164867e-06
+      },
+      "final_radius": 0.7508691608202913,
+      "final_coefficient_predicted_radius": 1.080012779920704,
+      "max_actual_minus_predicted_radius": 0.3291436191004127,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 0.0003272492322139442,
+        "cosine_step": 0.9999999403953552
+      },
+      "final_phase_error_cycles": -0.0008774798396258277,
+      "final_sample_error": -0.22247415304971896
+    },
+    {
+      "rate": 48000,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 1.5956058696531272e-10,
+        "phase_error_cycles": 2.5153212845907547e-12,
+        "sample_error": 1.5516377072088972e-10,
+        "normalized_sample_error": 7.78677122781346e-12,
+        "coefficient_phase_error_cycles": 1.9191245814731417e-14
+      },
+      "final_radius": 1.0000000001595606,
+      "final_coefficient_predicted_radius": 1.0000000001645153,
+      "max_actual_minus_predicted_radius": 4.955147403506999e-12,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 0.00032724922890797097,
+        "cosine_step": 0.9999999464539696
+      },
+      "final_phase_error_cycles": 1.0236256287043943e-13,
+      "final_sample_error": 1.4154732941307202e-10
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 1.5508296302702007e-05,
+        "phase_error_cycles": 0.0019000484430727882,
+        "sample_error": 0.011770765183462734,
+        "normalized_sample_error": 0.01177193129153628,
+        "coefficient_phase_error_cycles": 1.12133913970653e-05
+      },
+      "final_radius": 1.0000043782081334,
+      "final_coefficient_predicted_radius": 1.0074296689781925,
+      "max_actual_minus_predicted_radius": 0.007425290770059156,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 6.5449848989374004e-06,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": 0.0019000484430727882,
+      "final_sample_error": 0.0054938244707621875
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.1,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 3.537849457835307e-09,
+        "phase_error_cycles": 5.218048215738236e-14,
+        "sample_error": 3.49708562108475e-09,
+        "normalized_sample_error": 2.2870594307278225e-13,
+        "coefficient_phase_error_cycles": 0
+      },
+      "final_radius": 0.9999999964621505,
+      "final_coefficient_predicted_radius": 0.9999999964533173,
+      "max_actual_minus_predicted_radius": 8.836931186806396e-12,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 6.544984694932009e-06,
+        "cosine_step": 0.9999999999785816
+      },
+      "final_phase_error_cycles": 2.653433028854124e-14,
+      "final_sample_error": -3.1317375359662947e-09
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.037619363254664195,
+        "phase_error_cycles": 0.0018259485194549452,
+        "sample_error": 0.03783530472588914,
+        "normalized_sample_error": 0.010154652356003158,
+        "coefficient_phase_error_cycles": 1.021977394911563e-08
+      },
+      "final_radius": 1.037289935880462,
+      "final_coefficient_predicted_radius": 1.0130381219253675,
+      "max_actual_minus_predicted_radius": 0.03373919922557689,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 3.2724924494687002e-06,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": 0.001516694209360736,
+      "final_sample_error": 0.03756648777795213
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.1,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 8.044676036433884e-13,
+        "phase_error_cycles": 7.988054662178001e-14,
+        "sample_error": 7.820410985459603e-13,
+        "normalized_sample_error": 3.7070346792233977e-13,
+        "coefficient_phase_error_cycles": 7.507490180740095e-16
+      },
+      "final_radius": 1.000000000000013,
+      "final_coefficient_predicted_radius": 0.9999999999977477,
+      "max_actual_minus_predicted_radius": 2.3560042805570447e-12,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 3.272492347483527e-06,
+        "cosine_step": 0.9999999999946454
+      },
+      "final_phase_error_cycles": 5.040412531798211e-14,
+      "final_sample_error": 1.5909495942878493e-13
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.43712575953375965,
+        "phase_error_cycles": 2.8369044224096918e-05,
+        "sample_error": 0.4322445219614389,
+        "normalized_sample_error": 0.00017510473632773027,
+        "coefficient_phase_error_cycles": 2.6740759704203115e-05
+      },
+      "final_radius": 1.4371257595337597,
+      "final_coefficient_predicted_radius": 1.437216088799027,
+      "max_actual_minus_predicted_radius": 0.00010913059567441152,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 4.58148933830671e-05,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": 2.7464573394198055e-05,
+      "final_sample_error": 0.38707274674315517
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.7,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 1.7974074895121817e-08,
+        "phase_error_cycles": 3.3345548544616577e-13,
+        "sample_error": 1.777710767481011e-08,
+        "normalized_sample_error": 1.3037904089685526e-12,
+        "coefficient_phase_error_cycles": 2.927345865710862e-13
+      },
+      "final_radius": 1.000000017974075,
+      "final_coefficient_predicted_radius": 1.0000000179969382,
+      "max_actual_minus_predicted_radius": 2.2883916983573727e-11,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 4.581489284882354e-05,
+        "cosine_step": 0.9999999989504978
+      },
+      "final_phase_error_cycles": 3.11972669919669e-14,
+      "final_sample_error": 1.591130505129712e-08
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.8865174252522905,
+        "phase_error_cycles": 2.659282859496237e-05,
+        "sample_error": 0.8636586268914515,
+        "normalized_sample_error": 0.00015260585429405227,
+        "coefficient_phase_error_cycles": 7.139808087311422e-06
+      },
+      "final_radius": 1.8865174252522905,
+      "final_coefficient_predicted_radius": 1.8865295922453948,
+      "max_actual_minus_predicted_radius": 0.00018484961025300173,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 2.290744669153355e-05,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": -2.6243655866231563e-06,
+      "final_sample_error": 0.784758512963248
+    },
+    {
+      "rate": 96000,
+      "base_hz": 0.7,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 1.2088785528163726e-10,
+        "phase_error_cycles": 2.374156427009666e-12,
+        "sample_error": 1.1478717976132202e-10,
+        "normalized_sample_error": 1.3528012043906301e-11,
+        "coefficient_phase_error_cycles": 5.639287864803166e-15
+      },
+      "final_radius": 0.9999999998791121,
+      "final_coefficient_predicted_radius": 0.9999999998741259,
+      "max_actual_minus_predicted_radius": 5.0280890562248715e-12,
+      "f32_cosine_one_sample_fraction": 1.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 2.2907446430422126e-05,
+        "cosine_step": 0.9999999997376244
+      },
+      "final_phase_error_cycles": -2.1716517473180375e-12,
+      "final_sample_error": -1.1336065419698116e-10
+    },
+    {
+      "rate": 96000,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.9999707710911737,
+        "phase_error_cycles": 0.0006494629874161939,
+        "sample_error": 0.8852053817294964,
+        "normalized_sample_error": 0.0018907645531485162,
+        "coefficient_phase_error_cycles": 0.00029089663256334775
+      },
+      "final_radius": 2.9228908826256607e-05,
+      "final_coefficient_predicted_radius": 0.12321103443970831,
+      "max_actual_minus_predicted_radius": 0.5353634187513402,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 0.0003272492322139442,
+        "cosine_step": 0.9999999403953552
+      },
+      "final_phase_error_cycles": 0.0006494629874161939,
+      "final_sample_error": -0.8852053817294964
+    },
+    {
+      "rate": 96000,
+      "base_hz": 5.0,
+      "mode": "fixed",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 1.5001721198615314e-08,
+        "phase_error_cycles": 1.5274448372792904e-12,
+        "sample_error": 1.3280619159949936e-08,
+        "normalized_sample_error": 4.464317804320217e-12,
+        "coefficient_phase_error_cycles": 0
+      },
+      "final_radius": 0.9999999849982788,
+      "final_coefficient_predicted_radius": 0.9999999849972474,
+      "max_actual_minus_predicted_radius": 1.032396390598933e-11,
+      "f32_cosine_one_sample_fraction": 0.0,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 0.00032724922890797097,
+        "cosine_step": 0.9999999464539696
+      },
+      "final_phase_error_cycles": -2.1410651029896144e-13,
+      "final_sample_error": -1.3280619159949936e-08
+    },
+    {
+      "rate": 96000,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "precision": 32,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 0.9092544260556349,
+        "phase_error_cycles": 0.00011391591488540964,
+        "sample_error": 0.8701693732221755,
+        "normalized_sample_error": 0.000684180874775453,
+        "coefficient_phase_error_cycles": 1.9980570297188117e-05
+      },
+      "final_radius": 0.09075028415088335,
+      "final_coefficient_predicted_radius": 1.700894551763179,
+      "max_actual_minus_predicted_radius": 1.6101442676122957,
+      "f32_cosine_one_sample_fraction": 0.16416666666666666,
+      "initial_state": {
+        "sine": 0.8852313160896301,
+        "cosine": 0.4651510715484619,
+        "sine_step": 0.0001636246161069721,
+        "cosine_step": 1
+      },
+      "final_phase_error_cycles": -1.641045613187675e-05,
+      "final_sample_error": -0.804900671251547
+    },
+    {
+      "rate": 96000,
+      "base_hz": 5.0,
+      "mode": "moving",
+      "precision": 64,
+      "checkpoints": 3601,
+      "max_abs": {
+        "radius_error": 4.619644666803424e-10,
+        "phase_error_cycles": 2.2932766796657233e-12,
+        "sample_error": 4.462825664575121e-10,
+        "normalized_sample_error": 1.378080982661345e-11,
+        "coefficient_phase_error_cycles": 1.8293309575478922e-14
+      },
+      "final_radius": 1.0000000004619645,
+      "final_coefficient_predicted_radius": 1.000000000463135,
+      "max_actual_minus_predicted_radius": 9.632294961647858e-12,
+      "f32_cosine_one_sample_fraction": 0.16416666666666666,
+      "initial_state": {
+        "sine": 0.8852313113324551,
+        "cosine": 0.4651510780774585,
+        "sine_step": 0.00016362461664434766,
+        "cosine_step": 0.9999999866134923
+      },
+      "final_phase_error_cycles": 1.8129941992128806e-13,
+      "final_sample_error": 4.0947534252211426e-10
+    }
+  ],
+  "cosine_rounding_threshold_hz": {
+    "44100": 1.713557863228466,
+    "48000": 1.865096993990167,
+    "96000": 3.730193987980334
+  },
+  "checkpoint_sha256": "6b67fb6c4c1ee597f8ef24455694bb8d1cc663a3ab194397505ceb4c2f887d5d"
+}

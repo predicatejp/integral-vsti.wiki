@@ -1,0 +1,292 @@
+{
+  "source_hashes_passed": true,
+  "builds": [
+    {
+      "entry": "reverb/prototype/main.rs",
+      "binary": "reverb/prototype/reverb",
+      "rebuilt_sha256": "f1d44edb8250e92ab6a93300e1195052a7d2305327563ded1d6c5c9c05f111bc",
+      "compiler_output": ""
+    },
+    {
+      "entry": "delay_modulation/snapshots/DM01/main.rs",
+      "binary": "delay_modulation/snapshots/DM01/effects",
+      "rebuilt_sha256": "dfc4c951bddf1781ba676d9f6c91bb8f057eb51e9423f183d39f859b820bc363",
+      "compiler_output": ""
+    },
+    {
+      "entry": "dynamics/snapshots/initial/main.rs",
+      "binary": "dynamics/snapshots/initial/dynamics-bench",
+      "rebuilt_sha256": "e50a496f362b550a5a1d5172a9c2544601a8e091c11890c4e4be539c03fa5560",
+      "compiler_output": ""
+    },
+    {
+      "entry": "eq_phaser/snapshots/eqph01/code/bench.rs",
+      "binary": "eq_phaser/local-sources/bench",
+      "rebuilt_sha256": "fdd54a42ead12cae49f5df4dc62c484d9fff012d1c5c246bf5219af8429f9647",
+      "compiler_output": "warning: method `set_parameters` is never used\n  --> eq_phaser/snapshots/eqph01/code/eq.rs:33:12\n   |\n31 | impl Df1 {\n   | -------- method in this implementation\n32 |     pub fn new(p: Parameters, rate: f64) -> Self { Self { state: Df1State::default(), coefficients: Coefficients::rbj(p, rate) } }\n33 |     pub fn set_parameters(&mut self, p: Parameters, rate: f64) { self.coefficients = Coefficients::rbj(p, rate); }\n   |            ^^^^^^^^^^^^^^\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: method `set_parameters` is never used\n  --> eq_phaser/snapshots/eqph01/code/eq.rs:48:12\n   |\n46 | impl Tdf2 {\n   | --------- method in this implementation\n47 |     pub fn new(p: Parameters, rate: f64) -> Self { Self { state: Tdf2State::default(), coefficients: Coefficients::rbj(p, rate) } }\n48 |     pub fn set_parameters(&mut self, p: Parameters, rate: f64) { self.coefficients = Coefficients::rbj(p, rate); }\n   |            ^^^^^^^^^^^^^^\n\nwarning: method `set_parameters` is never used\n  --> eq_phaser/snapshots/eqph01/code/eq.rs:78:12\n   |\n76 | impl Svf {\n   | -------- method in this implementation\n77 |     pub fn new(p: Parameters, rate: f64) -> Self { Self { state: SvfState::default(), coefficients: SvfCoefficients::new(p,rate) } }\n78 |     pub fn set_parameters(&mut self, p: Parameters, rate: f64) { self.coefficients = SvfCoefficients::new(p,rate); }\n   |            ^^^^^^^^^^^^^^\n\nwarning: method `process_sample` is never used\n  --> eq_phaser/snapshots/eqph01/code/phaser.rs:36:22\n   |\n17 | impl Phaser {\n   | ----------- method in this implementation\n...\n36 |     #[inline] pub fn process_sample(&mut self,x:f64)->f64 {\n   |                      ^^^^^^^^^^^^^^\n\nwarning: 4 warnings emitted\n\n"
+    }
+  ],
+  "statistics": {
+    "comparisons": 56,
+    "runs": 480,
+    "errors": [],
+    "passed": true
+  },
+  "output_checks": [
+    {
+      "job_id": "Reverb_44100_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Reverb_44100_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Reverb_48000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Reverb_48000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Reverb_96000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Reverb_96000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Delay_44100_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Delay_44100_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Delay_48000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Delay_48000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Delay_96000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Delay_96000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Chorus_44100_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Chorus_44100_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Chorus_48000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Chorus_48000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Chorus_96000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Chorus_96000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Flanger_44100_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Flanger_44100_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Flanger_48000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Flanger_48000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Flanger_96000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Flanger_96000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Phaser_44100_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Phaser_44100_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Phaser_48000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Phaser_48000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Phaser_96000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Phaser_96000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "EQ_44100_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "EQ_44100_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "EQ_48000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "EQ_48000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "EQ_96000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "EQ_96000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Compressor_44100_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Compressor_44100_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Compressor_48000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Compressor_48000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Compressor_96000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Compressor_96000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Limiter_44100_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Limiter_44100_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Limiter_48000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Limiter_48000_256",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Limiter_96000_32",
+      "differences": {},
+      "passed": true
+    },
+    {
+      "job_id": "Limiter_96000_256",
+      "differences": {},
+      "passed": true
+    }
+  ],
+  "saved_figures_and_tables_equal": {
+    "common/Rate-Buffer.md": true,
+    "common/rate-buffer/time.png": true,
+    "common/rate-buffer/duty.png": true,
+    "common/rate-buffer/paired-effects.png": true,
+    "common/rate-buffer/summary.csv": true,
+    "common/rate-buffer/statistics.md": true,
+    "common/rate-buffer/buffer-equivalence.json": true
+  },
+  "all_passed": true,
+  "note": "Old elapsed times are retained, not claimed reproducible by rebuilding. Ten-ms calls here validate only audio and metadata; no new inference uses their timing.",
+  "archive_bytes": 592415,
+  "archive_sha256": "c2d36af83b1ea825ee450aeef3c30ed017ff1c96dd85fd8a2d44e78ea390d70d",
+  "members_verified": 34,
+  "stdout": "48 summaries, 56 comparisons, 24 output-equivalence checks and 3 figures written\nfour independent builds, 48 output cases, 56 statistical comparisons and seven regenerated artifacts passed\n"
+}

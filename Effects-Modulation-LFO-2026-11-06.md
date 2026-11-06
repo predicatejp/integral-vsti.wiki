@@ -6,3 +6,5 @@
 
 [式・条件と出典](Effects-Modulation-LFO-Methods-2026-11-06) · [全実験](Effects-Modulation-LFO-Experiments-2026-11-06)
 
+CPU比較は[実験ページ](Effects-Modulation-LFO-Experiments-2026-11-06)の全18比較と音響差を併読する。表の縮小、sinの代替、Rate操作の頻度は異なる判断軸として残す。
+

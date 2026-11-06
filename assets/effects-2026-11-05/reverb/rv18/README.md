@@ -33,6 +33,8 @@ python3 reverb/ir_crossfade_share/analyze.py
 
 Rust 1.99.1、edition2024、opt-level3、panic=abort、codegen-units16、generic x86-64。Python 3.11、NumPy2.4.6、SciPy1.17.1、Matplotlib3.11.2。
 
+追加枠の環境記録はアーカイブ内の`common/extension-environment.json`を参照する。変更せずに使用した共通runnerが測定JSONへ埋め込む`environment`は初回調査時の記録であり、追加枠の実行時刻・環境と対応付けて読む。
+
 性能は専用の静穏区間で次の共通runnerを実行する。
 
 ```sh
@@ -40,5 +42,7 @@ python3 common/run_blocks.py reverb/ir_crossfade_share/plan.json reverb/ir_cross
 python3 reverb/ir_crossfade_share/performance.py
 python3 reverb/ir_crossfade_share/report.py
 ```
+
+保存済みの結果を再生成する場合は共通runnerの行を実行せず、同梱した`results/performance.json`から図表を生成する。独立監査には、取得したアーカイブ自体も`reverb/ir_crossfade_share/results/reproduction.tar.gz`へ置き、`python3 reverb/ir_crossfade_share/audit.py`を実行する。別の一時ディレクトリへ展開し、ソース照合・ビルド・全音響条件・統計の独立再計算・保存した図表と本文の一致を確認する。
 
 入力FFTは4回から2回、bank別の逆FFTは4回のままになる。IR積和・OLA・出力混合も維持する。重みの和が1でも、異なるIR間の相関と位相により混合音の実効値は変わる。入力FFT削減率を全CPU削減率と同一視しない。

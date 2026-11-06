@@ -16,3 +16,5 @@
 - [リミッター](Effects-Limiter-2026-11-05)
 
 [DSP最適化12時間調査](Optimization-12h-2026-11-04)
+
+- [追加比較（2026-11-06）](Effects-Extension-2026-11-06)

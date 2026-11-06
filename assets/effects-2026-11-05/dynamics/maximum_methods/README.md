@@ -2,7 +2,7 @@
 
 この資料は、単調dequeと配列segment treeで同じ先読みLimiterを処理する独立Rust試作と、固定済みの音声・操作数・CPU測定を保存する。音声出力はstereo/f64。実験条件は`PLAN.md`、全性能条件は`performance-plan.json`、測定時のsourceとbinaryの識別子は`registration.json`にある。
 
-アーカイブを任意のディレクトリへ展開し、展開先を作業ディレクトリにする。RustとPython 3、NumPy、Matplotlibを使用する。統計の再計算またはCPU再測定にはSciPyも使用する。元環境のバージョンは`common/environment.json`に保存した。
+アーカイブを任意のディレクトリへ展開し、展開先を作業ディレクトリにする。RustとPython 3、NumPy、Matplotlibを使用する。統計の再計算またはCPU再測定にはSciPyも使用する。追加調査時点の環境は`common/extension-environment.json`に保存した。既存runnerが生測定へ埋め込む`common/environment.json`は初回調査時点の記録であり、追加環境記録と対応付ける。
 
 ```sh
 rustc --edition=2024 -C opt-level=3 -C panic=abort -C codegen-units=16 dynamics/maximum_methods/main.rs -o dynamics/maximum_methods/dynamics-bench

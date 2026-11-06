@@ -17,7 +17,7 @@
 
 x86_64のMXCSR制御を0x1f80（FTZ/DAZ off、round-to-nearest）へ設定し、終了時に元へ復帰する。
 
-48 kHz・stereo f64・256frame、2秒準備＋4秒測定音声、wall burn-in3秒、10ブロック、5秒間隔。Chorus2/4、Flanger1の3設定×固定／Rate操作×4方式の24jobs。Direct→Quarter、Direct→Rotation、Full→Quarterの18対応比較へHolm補正、seed2026110618。初期化のsin/cosや表の生成は計時外、Rate操作中の再計算は計時内。入力と全出力は事前確保し、同じ全区間音声とblack_boxを使う。
+48 kHz・stereo f64・256frame、2秒準備＋4秒測定音声、wall burn-in3秒、10ブロック、5秒間隔。Chorus2/4、Flanger1の3設定×固定／Rate操作×4方式の24jobs。Direct→Quarter、Direct→Rotation、Full→Quarterの18対応比較へHolm補正、初回seed2026110618、完了した再実行DM18-R1のseed20261106180。初期化のsin/cosや表の生成は計時外、Rate操作中の再計算は計時内。入力と全出力は事前確保し、同じ全区間音声とblack_boxを使う。
 
 Chorusは20±2ms、基準0.7Hz、tap比率1/.83/1.19/.67、tap位相k/K、feedback0。Flangerは2.5±2ms、基準0.25Hz、feedback.7。Mixは.5、音声補間は元DM01の4点Lagrange/Farrowを固定する。Rate操作は4秒周期の三角形で基準値の0.5〜2倍、絶対sample番号の64sample境界で更新し次の境界まで保持する。ホストblock分割はこの時刻を動かさない。
 
@@ -32,8 +32,8 @@ Chorusは20±2ms、基準0.7Hz、tap比率1/.83/1.19/.67、tap位相k/K、feedba
 ```sh
 sh delay_modulation/lfo_methods/build.sh
 python3 delay_modulation/lfo_methods/analyze.py
-python3 common/run_blocks.py delay_modulation/lfo_methods/plan.json delay_modulation/results/lfo-methods/performance.json
-python3 delay_modulation/lfo_methods/report.py
+python3 common/run_blocks.py delay_modulation/lfo_methods/recovery-plan.json delay_modulation/results/lfo-methods/performance.json
+python3 delay_modulation/lfo_methods/report_recovery.py
 ```
 
 保存済み結果の再現ではCPU計測行を省き、archive中のperformance.jsonからreportを生成する。コンパイラとソース・実測binaryのSHAはmanifestへ保存する。Rustコードと解析コードはAGPL-3.0-only、著作権者Yusuke Oda。元DM01由来部分の指紋はsource-origins.jsonに記録した。
