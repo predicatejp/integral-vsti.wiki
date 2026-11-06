@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "archive_sha256": "1532bee0e6f8fd85023abb61d901ebe37ec5efd7d903f07b3a264d24dde6418a",
+  "members_verified": 39,
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "dynamics/silence_performance/build.sh"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "dynamics/silence_performance/validate.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"cases\": 12}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "common/audit_dx09.py",
+        "--metadata-only"
+      ],
+      "returncode": 0,
+      "stdout": "{\"all_passed\": true, \"trials\": 120, \"pairs\": 6}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "dynamics/silence_performance/report.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\"cases\": 12, \"pairs\": 6, \"metadata_matches_validation\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "rebuilt_binary_matches": true,
+  "state_cases_reproduced": 12,
+  "stored_performance_trials_recomputed": 120,
+  "paired_comparisons_recomputed": 6,
+  "outputs_identical": {
+    "performance.png": "398f02410351ba5b632fc47ad0b32d9a33925774d5cbc39a33f1da66cd69d983",
+    "state-classes.png": "a61d132368cfd69f81706bc06f3833be3c4fe57fe12a5126f9540b2843d5addc",
+    "statistics.md": "c685eb07f3dc76cc73dcab0fd5e95c3d48c47c2498e269ac358cb7a8f9c59878",
+    "comparison-summary.json": "39efdc0c1bb8f8a9f32201fb7cafc855f38e9fa04edd659c8178075fd9722dbf"
+  },
+  "manuscript_identical": true
+}

@@ -55,3 +55,7 @@ python3 silence/summarize.py
 ```
 
 固定元は[Comp f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f64.rs)、[Comp f32](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f32.rs)、[Limiter f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_f64.rs)、[Limiter mixed](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_mixed.rs)。処理式は同じで、状態抽出だけを追加した。
+
+## 無音尾部のCPU比較
+
+[DX09](Effects-Dynamics-Silence-Performance-2026-11-06)では、この120秒後の状態から始めてgradual underflowとFTZ+DAZの処理時間を比較した。

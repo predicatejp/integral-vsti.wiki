@@ -30,6 +30,7 @@
 | Peak検出で低音歪みを抑える別案を比較する | C1: 係数切替AR、C6: smooth-decoupled AR | 校正後の80 HzではC6のTHDが小さい。同じcontrolsのDC段差では、C6のrelease後にもattack段が作用して回復が遅れた | 今回のCPU比較ではC6に追加費用があり、中間包絡の状態も持つ。低THDと指定ノブ値に対する回復時間を別々に選ぶ | [C1/C6の条件別比較](Effects-Compressor-Calibrated-2026-11-05)・[確認](Effects-Dynamics-Confirmation-2026-11-05) |
 | 左右相関の変化と定位を扱う | RMS前Max、RMS後Max、左右power平均、左右独立 | RMS後Maxとpower平均は今回の位相ドリフトによるgain変動を抑えた。共通gainは片側の過渡で両側を下げ、独立gainは左右比を変える | RMS後Maxは検出履歴を左右に持ち、gain計算は共有する。左右独立はgain計算とARも2系統。power平均は片側だけ大きい入力の検出量も変える | [左右連動の4構成](Effects-Compressor-Stereo-Link-2026-11-05)・[確認](Effects-Dynamics-Confirmation-2026-11-05) |
 | Threshold・Ratio・Makeupを演奏中に動かす | 内部ARの位置と、実単位でのパラメータ補間 | C2は圧縮曲線がARの後にあり、Threshold/Ratioの段差がgainへ直接出る。Makeupは全方式でARより後にあり、別の補間が必要 | 音声検出の時間応答と操作値の補間を別の状態・処理として扱う。DC試験の隣接gain差は、クリックの聴感やalias量そのものではない | [54条件の操作比較](Effects-Compressor-Automation-2026-11-05) |
+| 無音を継続処理する費用を調べる | gradual underflow / FTZ+DAZ | 出力がゼロでも小さい内部値が残る方式がある。通常値でgainが丸め停滞する方式とは区別する | 120秒の無入力後、subnormalが残るPeakLog／RMS IIRでCPUが短縮し、通常値のGainLinear対照は有意差未検出。FP制御の保存・復帰と診断時点を併せて定義する | [DX09：状態とCPU](Effects-Dynamics-Silence-Performance-2026-11-06)・[無音後の小入力](Effects-Dynamics-Silence-2026-11-05) |
 | 計算量と状態容量を減らす | f64、f32のC6／RMS後Max | 入力の量子化を両方式で揃えた短時間試験でも、内部演算の丸めによる出力差が残った | 今回の確認測定では対象Compressorのf32化でCPU短縮を検出した。出力バッファ再利用の費用は型変更とは別で、小さい領域が一律に高速とはならなかった | [数値型・出力領域](Effects-Dynamics-Precision-Buffer-2026-11-05)・[確認](Effects-Dynamics-Confirmation-2026-11-05) |
 
 時間ノブの比較では「何が63.2%へ到達する時間か」を明示する。kneeは静的圧縮曲線の遷移幅であり、操作値を時間方向へ滑らかにする機能とは異なる。音量差を揃えた聴取例は[共通の聴取資料](Effects-Dynamics-Listening-2026-11-05)から辿れる。
@@ -37,3 +38,4 @@
 ## 追加比較（2026-11-06）
 
 - [サンプルレート・処理ブロック長による負荷](Effects-Rate-Buffer-2026-11-06)
+- [無音尾部の微小値とCPU費用](Effects-Dynamics-Silence-Performance-2026-11-06)

@@ -63,6 +63,10 @@ RV09/RV10/RV12/RV13/RV15/RV17は計100条件・1,000試行・50対応比較。�
 
 - RV09/RV10/RV12/RV13/RV15の92条件・920試行・46比較: [実行条件と統計の検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup-audit.json)、[生値・登録・監査コードの一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/reproduction.tar.gz)、[一式の独立展開と再計算](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/package-audit.json)。
 - RV17の8条件・80試行・4比較: [結果・登録照合・再現資料](Effects-Reverb-RV17-2026-11-05)。
-- 音響・図表の独立再現: [RV09/RV10](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/acoustic-packages-rv09-rv10.json)、[RV12/RV15/RV17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/acoustic-packages-rv12-rv15-rv17.json)、[RV13](Effects-Reverb-RV13-2026-11-05)。
-- 上記の展開・ビルド・再生成・照合を行うコード: [RV09/RV10](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_new_reverb_packages.py)、[RV12/RV15/RV17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_reverb_final_packages.py)。
-- RV15の保存済み結果を再生成する場合の[5コマンド](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/rv15-REPRODUCE-SAVED.md)。ビルド時の新しい実行ファイルと、性能測定に使った実行ファイルの指紋を区別する。
+- 音響・図表の独立再現: [RV09/RV10](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/acoustic-packages-rv09-rv10.json)、[RV12/RV17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reverb-followup/acoustic-packages-rv12-rv15-rv17.json)、[RV15の最終archive](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/full-archive-audit.json)、[RV13](Effects-Reverb-RV13-2026-11-05)。
+- 上記の展開・ビルド・再生成・照合を行うコード: [RV09/RV10](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_new_reverb_packages.py)、[RV12/RV17](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_reverb_final_packages.py)、[RV15の最終文書を含む監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/audit_final.py)。
+- RV15の保存済み結果と最終文書を再生成する場合の[5コマンド](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv15/README-final.md)。ビルド時の新しい実行ファイルと、性能測定に使った実行ファイルの指紋を区別する。
+
+## 追加3時間の検証記録
+
+[追加比較の索引](Effects-Extension-2026-11-06)に、RV18・DM18-R1・DX08・COMMON02・DM20・DX09の6群、計132条件・104対応比較・1,320試行をまとめた。各群は測定前に比較を登録し、各ケース3秒以上のburn-in、10ブロック、ブロック間5秒で測定した。LFOの1時間精度試験はCPU試行数と分けて記録する。
