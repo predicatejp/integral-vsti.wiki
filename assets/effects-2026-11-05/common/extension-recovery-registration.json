@@ -1,0 +1,32 @@
+{
+  "registered_utc": "2026-11-06T02:21:15.507114+00:00",
+  "reason": "Server restart interrupted and terminated the measurement process; the filesystem lock was free and the original execution session no longer existed.",
+  "original_registration_sha256": "61e37988c4f591c9c2a82f05ff9ff5dafabba2323a8e6614ff2191c9aebadc45",
+  "original_status": "running",
+  "preserved_completed_blocks": 8,
+  "preserved_trials": 192,
+  "interrupted_result": "delay_modulation/results/lfo-methods/performance-interrupted-20261106.json",
+  "interrupted_result_sha256": "f27237e03d42655e55048cd9e941dd2e83d77fc92c442ecf86b1d9c45bb9274c",
+  "interrupted_log": "common/extension-interrupted-timing.log",
+  "interrupted_log_sha256": "cd3d8fcf80471ea639ad08aaa5bfa06242c1cb9c4c1cc4642122905f659300ef",
+  "analysis_policy": "Do not pool interrupted trials with the fresh ten-block run; retain all interrupted data. No performance-based selection. RV18 completed data retained; DX08 and COMMON02 not yet started.",
+  "replacement_entries": {
+    "DM18": {
+      "plan": "delay_modulation/lfo_methods/recovery-plan.json",
+      "plan_sha256": "81c7ff95daa5790b794805292d48844ed03d2c81f502d31e8b406ae56fd0093e",
+      "result": "delay_modulation/results/lfo-methods/performance.json",
+      "source_registration": "delay_modulation/results/lfo-methods/handoff.json",
+      "source_registration_sha256": "99e0f5bc07fc4fbf408763822fd28fa62c2c135e069f36e28243e8ca5ecba594",
+      "binary_sha256": {
+        "delay_modulation/lfo_methods/effects": "26dedf1e5ec1ba02bfa092b8849fd43a3bedd7f63669fa814d0f7d406854dfc1"
+      },
+      "jobs": 24,
+      "comparisons": 18
+    }
+  },
+  "execution_order": [
+    "DM18",
+    "DX08",
+    "COMMON02"
+  ]
+}

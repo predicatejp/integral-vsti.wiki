@@ -30,3 +30,11 @@ CPU0に固定し、各実行3秒以上のburn-in後に4秒分の音声を計時�
 - [COMMON02のソース一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/source.tar.gz)、[ソース指紋とビルド指定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/source-manifest.json)
 
 既存の計測コードが結果へ埋め込む環境欄は初回調査時点の記録であり、この追加枠では上記の追加環境記録と対応付ける。全実行ファイル・計測コード・登録内容は測定前後にSHA-256で照合する。
+
+## サーバ再起動後の再登録
+
+02:18 UTCのサーバ復旧時、計測プロセスの終了とlockの解放を確認した。RV18は全10ブロックを完了していたため、その結果を保持した。DM18は8ブロック・192実行を完了した時点の記録を保存した。
+
+DM18は同じ実装・入力・24条件・18比較で、新しいseedのDM18-R1として全10ブロックを再実行する。中断した実行は新しい検定へ混ぜない。DX08とCOMMON02は登録条件のまま続ける。
+
+[再登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-recovery-registration.json)、[DM18-R1のplan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_methods/recovery-plan.json)、[中断時の全生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance-interrupted-20261106.json)、[中断ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-interrupted-timing.log)、[登録の対応付け](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension_registration.py)、[再開スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/run_extension_recovery.py)を保存した。

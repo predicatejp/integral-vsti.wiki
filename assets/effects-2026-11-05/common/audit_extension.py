@@ -6,10 +6,12 @@ from pathlib import Path
 import argparse,datetime,hashlib,json
 from audit_confirmations import audit_structure
 from verify_confirmation_statistics import verify
+from extension_registration import load_registration
 ROOT=Path(__file__).resolve().parent.parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 parser=argparse.ArgumentParser();parser.add_argument('--metadata-only',action='store_true');args=parser.parse_args()
-registration=json.loads((ROOT/'common/extension-registration.json').read_text());records=[]
+registration=load_registration();records=[]
+assert sha(ROOT/registration['environment'])==registration['environment_sha256']
 for path,expected in registration['source_manifest_sha256'].items():assert sha(ROOT/path)==expected,path
 for name,entry in registration['families'].items():
  errors=[];result=json.loads((ROOT/entry['result']).read_text());plan=json.loads((ROOT/entry['plan']).read_text())
@@ -27,6 +29,7 @@ for name,entry in registration['families'].items():
   'structure_errors':errors,'statistics':statistics,'passed':not errors and statistics['passed']})
 report={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
  'registration_sha256':sha(ROOT/'common/extension-registration.json'),
+ 'recovery_registration_sha256':registration.get('recovery_registration_sha256'),
  'all_passed':all(x['passed']for x in records),'families':records}
 (ROOT/'common/extension-audit.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({'all_passed':report['all_passed'],'families':len(records)}))
