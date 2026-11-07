@@ -131,3 +131,7 @@ Welcome to the sample-vsti wiki!
 - [実装の合理化と性能回帰](Implementation-cleanup-2026-11-03)
 
 - [12時間の最適化検討（2026-11-04）](Optimization-12h-2026-11-04)
+
+## 操作画面
+
+- [ノブの縮小とOff状態の表示（2026-11-07）](UI-Knob-Size-and-Off-State-2026-11-07)
