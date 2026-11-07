@@ -130,13 +130,15 @@ Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/SampleVsti-windows-x86_64-pr73-0b70cffa32319a986d487c759897e6c552b0e706.zip)、バージョンは`dev-0b70cffa32319a986d487c759897e6c552b0e706`。
+[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-detents-2026-11-07/SampleVsti-windows-x86_64-pr73-71f2eb5079f2e47916f276203165e8ab17d5bc4b.zip)、バージョンは`dev-71f2eb5079f2e47916f276203165e8ab17d5bc4b`。
 
-2026-11-07のUI配置更新を反映し、右上にEQ、右下にMasterを配置した1018×672 pxの操作盤です。
+2026-11-07のUI更新を反映し、右上にEQ、右下にMasterを配置した1018×672 pxの操作盤です。
 
-![EQ GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/gui-panel.png)
+![EQ GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-detents-2026-11-07/gui-panel.png)
+
+全ノブの全tickについて両方向の到達性、EQ Gainの吸着位置、端点操作、大移動と分割入力の一致を確認しました。
 
 ローカルでRust fmt・all-targets test（117件）・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。GUIは全42パラメーターの操作、編集通知、オーバーレイの画面内表示、フォーカス復帰、保存・復元、再表示を検証しています。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[配置更新の検証・ZIPとGUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/validation.json)
+[UI更新の検証・ZIPとGUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-detents-2026-11-07/validation.json)
 <!-- GENERATED:artifacts:END -->
