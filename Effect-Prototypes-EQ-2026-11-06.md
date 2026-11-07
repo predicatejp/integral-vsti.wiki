@@ -1,6 +1,6 @@
 [エフェクト試作一覧](Effect-Prototypes-2026-11-06) / EQ
 
-更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-EQ-2026-11-07)を参照。以下は初期試作の記録。
+性能比較は[最適化調査（2026-11-07）](Effects-Optimization-EQ-2026-11-07)を参照。操作画面と試聴ZIPは2026-11-07の配置更新を反映しています。
 
 # EQ試作 — 3帯域のTPT SVF
 
@@ -9,7 +9,7 @@
 全Voiceの合成音をLow shelf・Peak・High shelfの3帯域で調整する試作です。[EQの方式比較研究](Effects-EQ-2026-11-05)を踏まえ、係数変更時にも台形積分器の状態を保持するTPT SVFを使います。
 
 - Draft PR: [#73](https://github.com/predicatejp/sample-vsti/pull/73)
-- 実装: [`5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d`](https://github.com/predicatejp/sample-vsti/commit/5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d)
+- 実装: [`0b70cffa32319a986d487c759897e6c552b0e706`](https://github.com/predicatejp/sample-vsti/commit/0b70cffa32319a986d487c759897e6c552b0e706)
 - DSP: [`src/eq.rs`](https://github.com/predicatejp/sample-vsti/blob/5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d/src/eq.rs)
 
 ## 処理配置と方式
@@ -66,9 +66,9 @@ ParamIDは`0x45510000`〜`0x45510007`。追加後は42音色パラメータとPr
 
 ## GUI
 
-既存の941×672 pxの操作盤の右へEQパネルを追加し、全体を1277×672 pxに拡張しています。タイトル行にOff/On、Low・Mid・Highの3行に対応するFrequency・Gain・Qを配置します。
+操作盤は1018×672 pxです。右列の上段にEQ、下段にMasterを配置し、幅を249.6 pxに揃えています。EQのタイトル行にOff/On、Low・Mid・Highの3行に対応するFrequency・Gain・Qを配置します。MasterはPhaseラベルと選択欄を横並びにし、その下へPoly・Vol・Panを均等配置します。外周とグループ間隔は9.6 pxで、各列の下端を揃えています。
 
-![EQ試作の操作画面](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/gui/eq.png)
+![EQ試作の操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/gui-panel.png)
 
 ## 検証
 
@@ -79,13 +79,15 @@ ParamIDは`0x45510000`〜`0x45510007`。追加後は42音色パラメータとPr
 - 保存形式の往復、追加値の範囲外・非有限値・選択番号の端数を拒否する試験が成功しました。
 - ローカルのRustテスト、Clippy、fmt、およびLinuxのSDK ABI・GUI試験が成功しました。ABI試験はfloat32/64、100インスタンス、状態保存・復元、ライフサイクルを確認し、GUI試験は追加コントロール、編集通知、再表示を確認しています。
 
+[通常画面](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/gui-panel.png) · [選択状態](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/gui-choices.png) · [操作中](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/gui-overlay.png) · [メーター](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/gui-voices.png) · [配置更新の検証・SHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/validation.json)
+
 ## 試聴と測定
 
-[Windows x86_64 ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr73-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d.zip) · [PR #73](https://github.com/predicatejp/sample-vsti/pull/73)
+[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/SampleVsti-windows-x86_64-pr73-0b70cffa32319a986d487c759897e6c552b0e706.zip) · [PR #73](https://github.com/predicatejp/sample-vsti/pull/73)
 
-ビルドは`dev-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
+ビルドは`dev-0b70cffa32319a986d487c759897e6c552b0e706`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 
-48 kHz・256サンプル、10ブロックの平均 ± 標本SD（ns／ステレオ1フレーム）です。
+以下の測定対象はDSP実装`5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d`です。48 kHz・256サンプル、10ブロックの平均 ± 標本SD（ns／ステレオ1フレーム）です。
 
 | 条件 | コンポーネント | 音源全体 |
 | --- | ---: | ---: |

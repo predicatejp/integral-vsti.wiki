@@ -130,11 +130,13 @@ Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr73-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d.zip)、バージョンは`dev-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d`。
+[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/SampleVsti-windows-x86_64-pr73-0b70cffa32319a986d487c759897e6c552b0e706.zip)、バージョンは`dev-0b70cffa32319a986d487c759897e6c552b0e706`。
 
-![EQ GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/eq-gui-panel.png)
+2026-11-07のUI配置更新を反映し、右上にEQ、右下にMasterを配置した1018×672 pxの操作盤です。
 
-ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
+![EQ GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/gui-panel.png)
 
-[検証ログと各stageのcommit](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
+ローカルでRust fmt・all-targets test（117件）・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。GUIは全42パラメーターの操作、編集通知、オーバーレイの画面内表示、フォーカス復帰、保存・復元、再表示を検証しています。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
+
+[配置更新の検証・ZIPとGUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-ui-2026-11-07/validation.json)
 <!-- GENERATED:artifacts:END -->
