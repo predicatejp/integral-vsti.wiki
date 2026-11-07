@@ -86,7 +86,7 @@ FXだけでなく共通情報をVoice配列の先頭へ集める案も、通常�
 - [換算inline・全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/inline-plain/result/comparisons.csv)
 - [DSP inline・全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/core-inline/result/comparisons.csv)
 - [時間換算・全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/time-conversion/result/comparisons.csv)
-- [全ソース・原データ・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction.tar.gz)
+- [全ソース・原データ・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction-final.tar.gz)
 
 ## 初回探索の全比較図
 

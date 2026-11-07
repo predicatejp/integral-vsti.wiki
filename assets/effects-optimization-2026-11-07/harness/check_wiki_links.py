@@ -40,7 +40,7 @@ def main():
             local = root / relative
             if relative.startswith(("gui/", "windows/")):
                 local = root / "deliverables" / relative
-            elif relative == "reproduction.tar.gz":
+            elif relative == "reproduction-final.tar.gz":
                 local = root / "wiki/assets/effects-optimization-2026-11-07" / relative
             safe = local.resolve().is_relative_to(root)
             exists = safe and local.is_file()

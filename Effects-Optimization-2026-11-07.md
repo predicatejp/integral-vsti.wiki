@@ -160,5 +160,5 @@ Delay・EQ・Flangerは元draftを維持し、同一バイナリを新旧ラベ�
 
 8種類すべてでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）の生成が成功した。ZIP内部の`Contents/x86_64-win/SampleVsti.vst3`はPE AMD64で、版・build-info.json・PR先頭commitを揃えた。
 
-[検証結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [成果物のSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json) · [全実験のソース・生値・図・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction.tar.gz)
+[検証結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [成果物のSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json) · [全実験のソース・生値・図・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction-final.tar.gz)
 <!-- GENERATED:artifacts:END -->

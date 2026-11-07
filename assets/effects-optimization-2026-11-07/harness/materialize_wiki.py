@@ -6,7 +6,7 @@ from pathlib import Path
 import hashlib,json,shutil,subprocess,tarfile
 R=Path(__file__).resolve().parent.parent
 W=R/'wiki';A=W/'assets/effects-optimization-2026-11-07'
-archive=A/'reproduction.tar.gz'
+archive=A/'reproduction-final.tar.gz'
 assert archive.exists()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 with tarfile.open(archive) as tar:

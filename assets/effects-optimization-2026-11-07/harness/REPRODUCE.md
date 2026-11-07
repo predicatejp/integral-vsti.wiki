@@ -43,7 +43,7 @@ SciPy・NumPy・Matplotlibは検証用Python環境へ導入する。本体の`be
 
 ```sh
 python3 harness/preflight_publication.py
-python3 harness/archive_experiments.py --output ../reproduction.tar.gz
+python3 harness/archive_experiments.py --output ../reproduction-final.tar.gz
 ```
 
 ソースsnapshotがdirty、固定headと不一致、未分類の個人パスを含む場合は作成を停止する。実行ファイル、object、Git metadata、build cache、実行用lock、作業連絡用checkpointは除く。各ファイルの公開指紋を含むmanifestも、アーカイブと同名のsidecarへ出力する。アーカイブ内の相対パス・権限・時刻を一定にして、同じ入力から同じ圧縮ファイルを生成する。

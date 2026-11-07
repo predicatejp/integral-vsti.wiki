@@ -84,7 +84,7 @@ fadeのu32化は時間変更時に約32〜36%増加し、要求時間のロー�
 - [f64波形比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/audio-audit.json)
 - [f32波形比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/audio-audit-f32.json)
 - [アセンブリ比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/assembly.json)
-- [全ソースと再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction.tar.gz)
+- [全ソースと再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction-final.tar.gz)
 
 ## 統合時の追加探索
 

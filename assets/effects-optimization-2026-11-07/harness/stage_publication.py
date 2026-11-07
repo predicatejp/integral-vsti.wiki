@@ -65,7 +65,7 @@ section(R/'report-drafts/Effects-Optimization-2026-11-07.md','artifacts','''## �
 
 8種類すべてでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）の生成が成功した。ZIP内部の`Contents/x86_64-win/SampleVsti.vst3`はPE AMD64で、版・build-info.json・PR先頭commitを揃えた。
 
-[検証結果]({URL}reports/final-validation/results.json) · [成果物のSHA-256]({URL}reports/final-validation/artifacts.json) · [全実験のソース・生値・図・再現手順]({URL}reproduction.tar.gz)''')
+[検証結果]({URL}reports/final-validation/results.json) · [成果物のSHA-256]({URL}reports/final-validation/artifacts.json) · [全実験のソース・生値・図・再現手順]({URL}reproduction-final.tar.gz)''')
 # 検証logと配布物manifestは、実験アーカイブのreports対象へ保存する。
 shutil.copytree(R/'final-validation',OUT/'final-validation',dirs_exist_ok=True)
 for p in (R/'report-drafts').glob('*.md'):
