@@ -1,0 +1,72 @@
+{
+  "source_commit": "5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d",
+  "source_sha256": "8379969d92226a7979623ffe2dd5be871c28588eba282b44d98620fe19e8670c",
+  "sample_rate": 48000.0,
+  "fft_samples": 131072,
+  "fft_window": "rectangular, no normalization",
+  "scope": "EQ output relative to EQ input; fixed parameters",
+  "validation": [
+    {
+      "case": "low_boost",
+      "complex_max_absolute_error": 2.7465400791133423e-15,
+      "phase_max_absolute_error_degrees": 4.683651819704002e-14
+    },
+    {
+      "case": "low_cut",
+      "complex_max_absolute_error": 1.2287917140018455e-15,
+      "phase_max_absolute_error_degrees": 1.2322561922228203e-13
+    },
+    {
+      "case": "peak_boost",
+      "complex_max_absolute_error": 8.297013916595377e-15,
+      "phase_max_absolute_error_degrees": 8.656791156123072e-14
+    },
+    {
+      "case": "peak_cut",
+      "complex_max_absolute_error": 8.899114524108741e-16,
+      "phase_max_absolute_error_degrees": 6.390739496918777e-14
+    },
+    {
+      "case": "high_boost",
+      "complex_max_absolute_error": 4.021398830883446e-15,
+      "phase_max_absolute_error_degrees": 1.0607566118151051e-13
+    },
+    {
+      "case": "high_cut",
+      "complex_max_absolute_error": 7.850462293418876e-16,
+      "phase_max_absolute_error_degrees": 5.33611053735375e-14
+    },
+    {
+      "case": "tone",
+      "complex_max_absolute_error": 5.263909126864562e-15,
+      "phase_max_absolute_error_degrees": 1.2694678773940772e-13
+    },
+    {
+      "case": "flat",
+      "complex_max_absolute_error": 0.0,
+      "phase_max_absolute_error_degrees": 0.0
+    },
+    {
+      "case": "off",
+      "complex_max_absolute_error": 0.0,
+      "phase_max_absolute_error_degrees": 0.0
+    }
+  ],
+  "numpy": "2.4.6",
+  "matplotlib": "3.10.8",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "single_band_1000_hz_phase_degrees": {
+    "low": -52.966955772683775,
+    "peak": 0.0,
+    "high": 52.966955772683775
+  },
+  "tone_phase_degrees": {
+    "20.0": -5.526689041800128,
+    "120.0": -31.831872660578323,
+    "1000.0": -20.307324326667764,
+    "1200.0": 0.22382774533143285,
+    "2000.0": 28.434040760691005,
+    "7000.0": 25.370351509980985,
+    "20000.0": 3.415260626933944
+  }
+}

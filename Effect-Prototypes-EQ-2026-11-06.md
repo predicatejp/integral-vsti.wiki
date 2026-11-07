@@ -4,6 +4,8 @@
 
 # EQ試作 — 3帯域のTPT SVF
 
+[現行EQの位相周波数特性（帯域別・3段合成の図）](Effects-EQ-Phase-2026-11-07)
+
 全Voiceの合成音をLow shelf・Peak・High shelfの3帯域で調整する試作です。[EQの方式比較研究](Effects-EQ-2026-11-05)を踏まえ、係数変更時にも台形積分器の状態を保持するTPT SVFを使います。
 
 - Draft PR: [#73](https://github.com/predicatejp/sample-vsti/pull/73)
