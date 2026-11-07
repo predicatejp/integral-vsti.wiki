@@ -1,0 +1,894 @@
+{
+  "purpose": "Limiter u32 timestamp / Compressor zero-reduction shortcut focused comparison; first and original draft references are separate pairs.",
+  "blocks": 10,
+  "burn_in_ms": 100,
+  "cooldown_seconds": 5,
+  "seed": 2026110712,
+  "cpu": 6,
+  "cases": [
+    {
+      "name": "limiter/first/off/sine-mono",
+      "effect": "limiter",
+      "reference": "first",
+      "original_case": "off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/first/on/sine-mono",
+      "effect": "limiter",
+      "reference": "first",
+      "original_case": "on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/first/off/saw-chords",
+      "effect": "limiter",
+      "reference": "first",
+      "original_case": "off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/first/on/saw-chords",
+      "effect": "limiter",
+      "reference": "first",
+      "original_case": "on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/first/on/slow-pad",
+      "effect": "limiter",
+      "reference": "first",
+      "original_case": "on/slow-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/first/on/idle-pad",
+      "effect": "limiter",
+      "reference": "first",
+      "original_case": "on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/first/fx/auto-ceiling",
+      "effect": "limiter",
+      "reference": "first",
+      "original_case": "fx/auto-ceiling",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-ceiling",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-ceiling",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/first/fx/auto-input-gain",
+      "effect": "limiter",
+      "reference": "first",
+      "original_case": "fx/auto-input-gain",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-input-gain",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-input-gain",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/draft/off/sine-mono",
+      "effect": "limiter",
+      "reference": "draft",
+      "original_case": "off/sine-mono",
+      "before": {
+        "binary": "round1/standard-before/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/draft/on/sine-mono",
+      "effect": "limiter",
+      "reference": "draft",
+      "original_case": "on/sine-mono",
+      "before": {
+        "binary": "round1/standard-before/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/draft/off/saw-chords",
+      "effect": "limiter",
+      "reference": "draft",
+      "original_case": "off/saw-chords",
+      "before": {
+        "binary": "round1/standard-before/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/draft/on/saw-chords",
+      "effect": "limiter",
+      "reference": "draft",
+      "original_case": "on/saw-chords",
+      "before": {
+        "binary": "round1/standard-before/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/draft/on/slow-pad",
+      "effect": "limiter",
+      "reference": "draft",
+      "original_case": "on/slow-pad",
+      "before": {
+        "binary": "round1/standard-before/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/draft/on/idle-pad",
+      "effect": "limiter",
+      "reference": "draft",
+      "original_case": "on/idle-pad",
+      "before": {
+        "binary": "round1/standard-before/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/draft/fx/auto-ceiling",
+      "effect": "limiter",
+      "reference": "draft",
+      "original_case": "fx/auto-ceiling",
+      "before": {
+        "binary": "round1/standard-before/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-ceiling",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-ceiling",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/draft/fx/auto-input-gain",
+      "effect": "limiter",
+      "reference": "draft",
+      "original_case": "fx/auto-input-gain",
+      "before": {
+        "binary": "round1/standard-before/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-input-gain",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-limiter",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-input-gain",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/off/sine-mono",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/on/sine-mono",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/off/saw-chords",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/on/saw-chords",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/on/slow-pad",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "on/slow-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/on/idle-pad",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/fx/auto-threshold",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "fx/auto-threshold",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-threshold",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-threshold",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/fx/auto-makeup",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "fx/auto-makeup",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-makeup",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-makeup",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/first/fx/auto-mix",
+      "effect": "compressor",
+      "reference": "first",
+      "original_case": "fx/auto-mix",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-mix",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-mix",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/off/sine-mono",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "off/sine-mono",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/on/sine-mono",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "on/sine-mono",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/off/saw-chords",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "off/saw-chords",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/on/saw-chords",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "on/saw-chords",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/on/slow-pad",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "on/slow-pad",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/on/idle-pad",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "on/idle-pad",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/fx/auto-threshold",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "fx/auto-threshold",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-threshold",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-threshold",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/fx/auto-makeup",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "fx/auto-makeup",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-makeup",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-makeup",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/draft/fx/auto-mix",
+      "effect": "compressor",
+      "reference": "draft",
+      "original_case": "fx/auto-mix",
+      "before": {
+        "binary": "round1/standard-before/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-mix",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/focused/binaries/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-mix",
+          "{burn}"
+        ]
+      }
+    }
+  ]
+}

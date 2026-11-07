@@ -1,5 +1,7 @@
 [エフェクト試作一覧](Effect-Prototypes-2026-11-06) / Reverb
 
+更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-Reverb-2026-11-07)を参照。以下は初期試作の記録。
+
 # Reverb試作 — 8本のFDN
 
 全Voiceの出力へ共通のステレオ残響を加える試作です。[Reverbの方式比較研究](Effects-Reverb-2026-11-05)にあるFDNを、8本の遅延線とHouseholder行列で構成しています。

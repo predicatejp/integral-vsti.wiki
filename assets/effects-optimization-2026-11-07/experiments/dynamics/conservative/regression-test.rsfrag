@@ -1,0 +1,29 @@
+    #[test]
+    fn silent_output_preserves_release_and_signed_zero() {
+        let _mode = crate::float_mode::FloatMode::flush_subnormals();
+        let mut p = parameters();
+        p.release_ms = 100.0;
+        let mut silent = Compressor::new(p, 48000.0);
+        silent.process_sample([1.0; 2]);
+        let mut quiet = silent.clone();
+        let subnormal = std::hint::black_box(f64::from_bits(1));
+        for n in 0..256 {
+            let input = if n % 2 == 0 {
+                [-0.0, 0.0]
+            } else {
+                [-subnormal, subnormal]
+            };
+            assert_eq!(
+                silent.process_sample(input).map(f64::to_bits),
+                [-0.0, 0.0].map(f64::to_bits),
+            );
+            quiet.process_sample([f64::MIN_POSITIVE; 2]);
+        }
+        // 閾値以下で再発音し、attackでrelease履歴を上書きせず比較する。
+        for _ in 0..256 {
+            let input = [0.01, -0.005];
+            let expected = quiet.process_sample(input);
+            assert_ne!(expected[0], 0.0);
+            assert_eq!(silent.process_sample(input), expected);
+        }
+    }

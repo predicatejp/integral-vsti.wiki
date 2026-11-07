@@ -1,0 +1,175 @@
+--- round1
+
++++ hot-order-align64
+
+@@ -16,11 +16,11 @@
+
+ mov    (%r14),%r15
+-cmpb   $0x0,0x1bfbb(%r15)
++cmpb   $0x0,0x1bee9(%r15)
+ jne    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x43a>
+-movzbl 0x1bfba(%r15),%eax
++movzbl 0x1bee8(%r15),%eax
+ mov    %al,0x18(%rsp)
+-cmp    0x1bdb0(%r15),%al
++cmp    0x1bf18(%r15),%al
+ jne    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x43a>
+-cmpb   $0x0,0x1bfb9(%r15)
++cmpb   $0x0,0x1beeb(%r15)
+ jne    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x7ad>
+-movb   $0x1,0x1bfb8(%r15)
++movb   $0x1,0x1beea(%r15)
+ mov    %rbp,%rsi
+@@ -72,5 +72,5 @@
+
+ call   *%r14
+-movsd  0x1bda0(%r15),%xmm0
++movsd  0x1bf08(%r15),%xmm0
+ movsd  %xmm0,0x10(%rsp)
+-movsd  0x1bda8(%r15),%xmm0
++movsd  0x1bf10(%r15),%xmm0
+ movsd  %xmm0,0x20(%rsp)
+@@ -87,3 +87,3 @@
+
+ call   *%r14
+-mov    0x1bdc8(%r15),%rsi
++mov    0x1bd10(%r15),%rsi
+ cmp    $0x21,%rsi
+@@ -104,6 +104,6 @@
+
+ je     ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x300>
+-movsd  0x1bdd0(%r15),%xmm0
++movsd  0x1bd18(%r15),%xmm0
+ mov    %r14,%rdi
+-lea    0x1bf20(%r15),%rsi
+-lea    0x1bf90(%r15),%rdx
++lea    0x1be68(%r15),%rsi
++lea    0x1bed8(%r15),%rdx
+ lea    0x250(%rsp),%rbp
+@@ -182,3 +182,3 @@
+
+ lea    0x40(%rsp),%rdi
+-lea    0x1bd00(%r15),%rsi
++lea    0x1bf20(%r15),%rsi
+ lea    0x30(%rsp),%rdx
+@@ -198,11 +198,11 @@
+
+ movsd  0x8(%r12,%r13,1),%xmm1
+-movsd  0x1bfa0(%r15),%xmm3
+-movsd  0x1bfa8(%r15),%xmm2
++movsd  0x1bef0(%r15),%xmm3
++movsd  0x1bef8(%r15),%xmm2
+ movups 0x458(%rsp,%r13,1),%xmm4
+-lea    0x1bfa0(%r15),%rax
+-movups %xmm4,(%rax)
+-movsd  0x1bf18(%r15),%xmm7
+-movsd  0x1bfb0(%r15),%xmm4
+-movsd  %xmm7,0x1bfb0(%r15)
+-cmpb   $0x0,0x1bd40(%r15)
++lea    0x1bef0(%r15),%rax
++movaps %xmm4,(%rax)
++movsd  0x1be60(%r15),%xmm7
++movsd  0x1bf00(%r15),%xmm4
++movsd  %xmm7,0x1bf00(%r15)
++cmpb   $0x0,0x1bf60(%r15)
+ jne    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x330>
+@@ -258,3 +258,3 @@
+
+ call   *OFFSET(%rip)
+-mov    0x1bdc8(%r15),%rsi
++mov    0x1bd10(%r15),%rsi
+ cmp    $0x21,%rsi
+@@ -279,6 +279,6 @@
+
+ je     ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x4a0>
+-movsd  0x1bdd0(%r15),%xmm0
++movsd  0x1bd18(%r15),%xmm0
+ mov    %rbp,%rdi
+-lea    0x1bf20(%r15),%rsi
+-lea    0x1bf90(%r15),%rdx
++lea    0x1be68(%r15),%rsi
++lea    0x1bed8(%r15),%rdx
+ lea    0x50(%rsp),%rcx
+@@ -320,6 +320,6 @@
+
+ jmp    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x520>
+-lea    0x1bfa0(%r15),%rbp
+-cmpb   $0x1,0x1bd40(%r15)
++lea    0x1bef0(%r15),%rbp
++cmpb   $0x1,0x1bf60(%r15)
+ jne    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x6ed>
+-lea    0x1bd00(%r15),%r14
++lea    0x1bf20(%r15),%r14
+ lea    0x50(%rsp),%rbx
+@@ -347,9 +347,9 @@
+
+ je     ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x470>
+-movupd 0x1bfa0(%r15),%xmm0
++movapd 0x1bef0(%r15),%xmm0
+ movupd (%r12),%xmm1
+-movupd %xmm1,0x0(%rbp)
+-movsd  0x1bf18(%r15),%xmm4
+-movsd  0x1bfb0(%r15),%xmm2
+-movsd  %xmm4,0x1bfb0(%r15)
+-cmpb   $0x0,0x1bd40(%r15)
++movapd %xmm1,0x0(%rbp)
++movsd  0x1be60(%r15),%xmm4
++movsd  0x1bf00(%r15),%xmm2
++movsd  %xmm4,0x1bf00(%r15)
++cmpb   $0x0,0x1bf60(%r15)
+ jne    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x630>
+@@ -365,3 +365,3 @@
+
+ jmp    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x670>
+-movsd  0x1bf18(%r15),%xmm0
++movsd  0x1be60(%r15),%xmm0
+ xorpd  %xmm2,%xmm2
+@@ -371,10 +371,9 @@
+
+ unpcklpd %xmm1,%xmm1
+-movupd 0x1bfa0(%r15),%xmm2
+-movupd (%r12),%xmm3
+-movsd  0x1bfb0(%r15),%xmm4
+-movupd %xmm3,0x0(%rbp)
+-unpcklpd %xmm4,%xmm4
+-mulpd  %xmm2,%xmm4
+-addpd  %xmm1,%xmm4
+-movupd %xmm4,(%r12)
++movups (%r12),%xmm2
++movsd  0x1bf00(%r15),%xmm3
++unpcklpd %xmm3,%xmm3
++mulpd  0x1bef0(%r15),%xmm3
++movaps %xmm2,0x0(%rbp)
++addpd  %xmm1,%xmm3
++movupd %xmm3,(%r12)
+ movapd %xmm0,%xmm2
+@@ -383,9 +382,9 @@
+
+ mov    0x18(%rsp),%rcx
+-nopl   0x0(%rax,%rax,1)
+-movupd 0x0(%rbp),%xmm3
+-mulpd  %xmm2,%xmm3
+-movupd (%r12,%rax,1),%xmm4
+-movupd %xmm4,0x0(%rbp)
+-addpd  %xmm1,%xmm3
+-movupd %xmm3,(%r12,%rax,1)
++data16 cs nopw 0x0(%rax,%rax,1)
++movupd (%r12,%rax,1),%xmm3
++movapd 0x0(%rbp),%xmm4
++mulpd  %xmm2,%xmm4
++movapd %xmm3,0x0(%rbp)
++addpd  %xmm1,%xmm4
++movupd %xmm4,(%r12,%rax,1)
+ add    $0x10,%rax
+@@ -393,3 +392,3 @@
+
+ jne    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x750>
+-movsd  %xmm0,0x1bfb0(%r15)
++movsd  %xmm0,0x1bf00(%r15)
+ jmp    ADDR <<standard_flanger::synth::Synthesizer>::generate_samples+0x470>
+@@ -405,3 +404,3 @@
+
+ call   ADDR <<standard_flanger::synth::Synthesizer>::update_unused_sample>
+-movzbl 0x1bfba(%r15),%eax
++movzbl 0x1bee8(%r15),%eax
+ mov    %al,0x18(%rsp)

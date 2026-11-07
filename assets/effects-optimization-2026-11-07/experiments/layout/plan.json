@@ -1,0 +1,5116 @@
+{
+  "purpose": "\u521d\u56de\u5019\u88dc\u306e\u578b\u30b5\u30a4\u30ba\u5909\u66f4\u304c\u5171\u901a\u97f3\u6e90\u72b6\u614b\u306e\u914d\u7f6e\u3078\u4e0e\u3048\u308b\u5f71\u97ff\u3092\u5206\u96e2\u3002hot-order\u306fC\u9806\uff0bFX\u3092\u672b\u5c3e\u3078\u3001align64\u306fheap\u57fa\u70b9\u306ecacheline\u6574\u5217\u3002\u521d\u56de\u5019\u88dc\u3092\u57fa\u6e96\u3068\u3059\u308b\u63a2\u7d22\u3002",
+  "blocks": 10,
+  "burn_in_ms": 100,
+  "cooldown_seconds": 5,
+  "seed": 2026110713,
+  "cpu": 2,
+  "cases": [
+    {
+      "name": "delay/hot-order/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order/fx/auto-feedback",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fx/auto-feedback",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fx/auto-feedback",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/hot-order-align64/fx/auto-feedback",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fx/auto-feedback",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fx/auto-feedback",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/align64/fx/auto-feedback",
+      "before": {
+        "binary": "round1/standard-after/standard-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fx/auto-feedback",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/delay/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fx/auto-feedback",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/off/triangle-pluck",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/triangle-pluck",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/triangle-pluck",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/off/square-lead",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/square-lead",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/square-lead",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/off/slow-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order/off/hard-lead",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/hard-lead",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/hard-lead",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/off/triangle-pluck",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/triangle-pluck",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/triangle-pluck",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/off/square-lead",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/square-lead",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/square-lead",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/off/slow-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/hot-order-align64/off/hard-lead",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/hard-lead",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/hard-lead",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/off/triangle-pluck",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/triangle-pluck",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/triangle-pluck",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/off/square-lead",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/square-lead",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/square-lead",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/off/slow-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/align64/off/hard-lead",
+      "before": {
+        "binary": "round1/standard-after/standard-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/hard-lead",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/reverb/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/hard-lead",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order/off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/hot-order-align64/off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/align64/off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/chorus/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order/off/auto-phase-mod",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-phase-mod",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-phase-mod",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/hot-order-align64/off/auto-phase-mod",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-phase-mod",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-phase-mod",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/align64/off/auto-phase-mod",
+      "before": {
+        "binary": "round1/standard-after/standard-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-phase-mod",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/flanger/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-phase-mod",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/off/auto-mix",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-mix",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-mix",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order/off/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/off/auto-mix",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-mix",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-mix",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/hot-order-align64/off/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/off/auto-mix",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-mix",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-mix",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/align64/off/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/phaser/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order-align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order-align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order-align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order-align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order-align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order-align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order-align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/hot-order-align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/eq/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order-align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order-align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order-align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order-align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order-align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order-align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order-align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/hot-order-align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/compressor/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order-align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order-align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order-align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order-align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order-align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order-align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order-align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/hot-order-align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/hot-order-align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/align64/off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/align64/on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/align64/off/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/align64/on/phase-mod-bell",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/phase-mod-bell",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/align64/off/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/align64/on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/align64/on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/align64/on/auto-volume",
+      "before": {
+        "binary": "round1/standard-after/standard-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/layout/align64/limiter/standard",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "on/auto-volume",
+          "{burn}"
+        ]
+      }
+    }
+  ]
+}

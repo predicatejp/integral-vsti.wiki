@@ -1,0 +1,226 @@
+--- round1
+
++++ hot-order
+
+@@ -9,6 +9,6 @@
+
+ sub    $0xae8,%rsp
+-lea    0x1bd00(%rsp),%rbx
+-mov    %rbx,%rdi
+-call   ADDR <<standard_chorus::voice::Voice>::new>
+-mov    %rsp,%rdi
++mov    %rsp,%rbx
++mov    %rbx,%rdi
++call   ADDR <<standard_chorus::voice::Voice>::new>
++lea    0xde8(%rsp),%rdi
+ mov    OFFSET(%rip),%r14
+@@ -19,8 +19,2 @@
+
+ call   ADDR <<standard_chorus::voice::Voice>::new>
+-lea    0xde8(%rsp),%rdi
+-mov    $0xde8,%edx
+-mov    %rbx,%rsi
+-call   *%r14
+-mov    %rbx,%rdi
+-call   ADDR <<standard_chorus::voice::Voice>::new>
+ lea    0x1bd0(%rsp),%rdi
+@@ -200,2 +194,8 @@
+
+ lea    0x1af18(%rsp),%rdi
++mov    $0xde8,%edx
++mov    %rbx,%rsi
++call   *%r14
++mov    %rbx,%rdi
++call   ADDR <<standard_chorus::voice::Voice>::new>
++lea    0x1bd00(%rsp),%rdi
+ mov    $0xde8,%edx
+@@ -208,4 +208,6 @@
+
+ test   %rax,%rax
+-je     ADDR <<standard_chorus::synth::Synthesizer>::new+0x664>
+-mov    %rax,%r14
++je     ADDR <<standard_chorus::synth::Synthesizer>::new+0x6a9>
++mov    %rax,%rbx
++xorps  %xmm0,%xmm0
++movups %xmm0,0x4(%rsp)
+ call   *OFFSET(%rip)
+@@ -215,91 +217,94 @@
+
+ test   %rax,%rax
+-je     ADDR <<standard_chorus::synth::Synthesizer>::new+0x654>
+-mov    %rsp,%rsi
++je     ADDR <<standard_chorus::synth::Synthesizer>::new+0x699>
++lea    0xde8(%rsp),%rsi
+ mov    $0x1bd00,%edx
+ mov    %rax,%rdi
+-mov    %rax,%rbx
+-call   *OFFSET(%rip)
+-movq   $0x800,0x1bd00(%rbx)
+-mov    %r14,0x1bd08(%rbx)
+-movq   $0x800,0x1bd10(%rbx)
+-movaps OFFSET(%rip),%xmm0
+-movups %xmm0,0x1bd18(%rbx)
+-movaps OFFSET(%rip),%xmm0
+-movups %xmm0,0x1bd28(%rbx)
+-movb   $0x0,0x1bd38(%rbx)
++mov    %rax,%r14
++call   *OFFSET(%rip)
++movq   $0x0,0x1bd00(%r14)
++movq   $0x1,0x1bd08(%r14)
++movq   $0x0,0x1bd10(%r14)
++movsd  OFFSET(%rip),%xmm0
++movups %xmm0,0x1bd18(%r14)
++movsd  OFFSET(%rip),%xmm0
++movups %xmm0,0x1bd28(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bd38(%r14)
++movabs $0x3fe00a36e71a2cb0,%rax
++mov    %rax,0x1bd48(%r14)
++xorps  %xmm2,%xmm2
++movups %xmm2,0x1bd50(%r14)
++movq   $0x0,0x1bd60(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bd68(%r14)
++movsd  OFFSET(%rip),%xmm0
++movups %xmm0,0x1bd78(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bd88(%r14)
+ xorps  %xmm0,%xmm0
+-movups %xmm0,0x1bd40(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bd50(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bd60(%rbx)
+-movups %xmm0,0x1bd70(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bd80(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bd90(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bda0(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bdb0(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bdc0(%rbx)
+-movb   $0x0,0x1bdd0(%rbx)
+-movq   $0x0,0x1bdd8(%rbx)
+-movq   $0x1,0x1bde0(%rbx)
+-movq   $0x0,0x1bde8(%rbx)
+-movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1bdf0(%rbx)
+-movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be00(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be10(%rbx)
+-movabs $0x3fe00a36e71a2cb0,%rax
+-mov    %rax,0x1be20(%rbx)
+-movups %xmm0,0x1be28(%rbx)
+-movq   $0x0,0x1be38(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be40(%rbx)
+-movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be50(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be60(%rbx)
+-xorps  %xmm2,%xmm2
+-movhps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be70(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be80(%rbx)
+-movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be90(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-xorps  %xmm3,%xmm3
+-movhps OFFSET(%rip),%xmm3
+-movups %xmm2,0x1bea0(%rbx)
+-movups %xmm3,0x1beb0(%rbx)
+-movups %xmm0,0x1bec0(%rbx)
++movhps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bd98(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bda8(%r14)
++movsd  OFFSET(%rip),%xmm0
++movups %xmm0,0x1bdb8(%r14)
++movaps OFFSET(%rip),%xmm0
++xorps  %xmm1,%xmm1
++movhps OFFSET(%rip),%xmm1
++movups %xmm0,0x1bdc8(%r14)
++movups %xmm1,0x1bdd8(%r14)
++movups %xmm2,0x1bde8(%r14)
+ movabs $0x3fe0000000000000,%rax
+-mov    %rax,0x1bed0(%rbx)
+-movups %xmm0,0x1bed8(%rbx)
+-movups %xmm0,0x1bee8(%rbx)
+-movq   $0x0,0x1bef8(%rbx)
+-movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1bf00(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1bf10(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1bf20(%rbx)
+-movups %xmm1,0x1bf30(%rbx)
+-movups %xmm1,0x1bf40(%rbx)
+-movups %xmm1,0x1bf50(%rbx)
+-movups %xmm1,0x1bf60(%rbx)
+-movups %xmm1,0x1bf70(%rbx)
+-movups %xmm1,0x1bf80(%rbx)
+-movups %xmm1,0x1bf90(%rbx)
+-movups %xmm1,0x1bfa0(%rbx)
++mov    %rax,0x1bdf8(%r14)
++movups %xmm2,0x1be10(%r14)
++movups %xmm2,0x1be00(%r14)
++movq   $0x0,0x1be20(%r14)
++movsd  OFFSET(%rip),%xmm0
++movups %xmm0,0x1be28(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1be38(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1be48(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1be58(%r14)
++movups %xmm0,0x1be68(%r14)
++movups %xmm0,0x1be78(%r14)
++movups %xmm0,0x1be88(%r14)
++movups %xmm0,0x1be98(%r14)
++movups %xmm0,0x1bea8(%r14)
++movups %xmm0,0x1beb8(%r14)
++movups %xmm0,0x1bec8(%r14)
+ movabs $0x3ff0000000000000,%rax
+-mov    %rax,0x1bfb0(%rbx)
+-movups %xmm0,0x1bfb8(%rbx)
+-mov    %rax,0x1bfc8(%rbx)
+-movl   $0x0,0x1bfd0(%rbx)
+-mov    %rbx,%rax
++mov    %rax,0x1bed8(%r14)
++movl   $0x0,0x1bee0(%r14)
++movups (%rsp),%xmm1
++movups %xmm1,0x1bee4(%r14)
++mov    0x10(%rsp),%ecx
++mov    %ecx,0x1bef4(%r14)
++movups %xmm0,0x1bef8(%r14)
++mov    %rax,0x1bf08(%r14)
++movb   $0x0,0x1bf10(%r14)
++movq   $0x800,0x1bf18(%r14)
++mov    %rbx,0x1bf20(%r14)
++movq   $0x800,0x1bf28(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bf30(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bf40(%r14)
++movb   $0x0,0x1bf50(%r14)
++movups %xmm2,0x1bf58(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bf68(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bf78(%r14)
++movups %xmm2,0x1bf88(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bf98(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bfa8(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bfb8(%r14)
++movaps OFFSET(%rip),%xmm0
++movups %xmm0,0x1bfc8(%r14)
++mov    %r14,%rax
+ add    $0x1cae8,%rsp

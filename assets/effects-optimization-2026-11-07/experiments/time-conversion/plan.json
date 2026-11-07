@@ -1,0 +1,378 @@
+{
+  "purpose": "FX-only time conversion exp2 and inlining, full synth paired screen",
+  "blocks": 10,
+  "burn_in_ms": 100,
+  "cooldown_seconds": 5,
+  "seed": 2026110707,
+  "cpu": 2,
+  "cases": [
+    {
+      "name": "compressor/exp2/off",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/exp2/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/exp2/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/exp2/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/exp2-inline/off",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2-inline/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/exp2-inline/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2-inline/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/exp2-inline/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2-inline/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/exp2-inline/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2-inline/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/exp2/off",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/exp2/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/exp2/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/exp2/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/exp2-inline/off",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2-inline/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/exp2-inline/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2-inline/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/exp2-inline/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2-inline/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/exp2-inline/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/time-conversion/exp2-inline/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    }
+  ]
+}

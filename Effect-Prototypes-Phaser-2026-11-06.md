@@ -1,5 +1,7 @@
 [エフェクター試作](Effect-Prototypes-2026-11-06) / Phaser
 
+更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-Phaser-2026-11-07)を参照。以下は初期試作の記録。
+
 # Phaser試作
 
 [PR #76](https://github.com/predicatejp/sample-vsti/pull/76) · コミット [`840a805`](https://github.com/predicatejp/sample-vsti/commit/840a80525bc63f3fd16a4462b43c2f11601d0a81) · 基点 `main d63b2b5`

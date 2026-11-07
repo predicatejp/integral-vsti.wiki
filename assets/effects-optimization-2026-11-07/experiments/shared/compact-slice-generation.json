@@ -1,0 +1,82 @@
+[
+  {
+    "effect": "delay",
+    "first_source": "round1/source/delay/src/synth.rs",
+    "first_sha256": "42015a1238018c7fcd078fe8fe9041f721e1d81ec2f9a5f4f670b6acbef5bcf6",
+    "source": "experiments/shared/compact-master/delay/synth.rs",
+    "source_sha256": "d86dee5f5560ef99067af381271fbd0b66c44e2855040de9f3ede8bbd3a5a8c7",
+    "target": "experiments/shared/compact-slice/delay/synth.rs",
+    "target_sha256": "e8f27258918e1e1c41d35e921023bc66a4e273e2fec04951703c8317916c0d94",
+    "diff": "--- compact-master/delay/synth.rs\n+++ compact-slice/delay/synth.rs\n@@ -112,7 +112,7 @@\n         // \u5171\u901a\u30a8\u30d5\u30a7\u30af\u30c8\u3092\u9069\u7528\u3057\u3001\u97f3\u6e90\u8a2d\u5b9a\u304c\u540c\u3058\u306a\u3089Voice\u3078\u306e\u914d\u9001\u3092\u7701\u304f\u3002\n         if values[..34] == self.state.parameters[..34] {\n             if effect_changed {\n-                self.state.parameters = values;\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n             }\n             return effect_changed;\n         }\n@@ -122,7 +122,8 @@\n             if values[..13] == self.state.parameters[..13]\n                 && values[14..34] == self.state.parameters[14..34]\n             {\n-                self.state.parameters = values;\n+                self.state.parameters[13] = values[13];\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n                 return true;\n             }\n         }\n"
+  },
+  {
+    "effect": "reverb",
+    "first_source": "round1/source/reverb/src/synth.rs",
+    "first_sha256": "1cf22f10f7aeda3dbc4f4d0c5f188c00b521f59c8228ab48252a28e0436b6437",
+    "source": "experiments/shared/compact-master/reverb/synth.rs",
+    "source_sha256": "84f255afa550a8c8272a871f1c87f6d5e00884ea18c1b844c07fa5d79378cafb",
+    "target": "experiments/shared/compact-slice/reverb/synth.rs",
+    "target_sha256": "c3729e32e61c55d315a52320500bf5c7a0888ac69a83ff7ed99501e91a221b7c",
+    "diff": "--- compact-master/reverb/synth.rs\n+++ compact-slice/reverb/synth.rs\n@@ -106,7 +106,7 @@\n         // \u5171\u901a\u30a8\u30d5\u30a7\u30af\u30c8\u3092\u9069\u7528\u3057\u3001\u97f3\u6e90\u8a2d\u5b9a\u304c\u540c\u3058\u306a\u3089Voice\u3078\u306e\u914d\u9001\u3092\u7701\u304f\u3002\n         if values[..34] == self.state.parameters[..34] {\n             if effect_changed {\n-                self.state.parameters = values;\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n             }\n             return effect_changed;\n         }\n@@ -116,7 +116,8 @@\n             if values[..13] == self.state.parameters[..13]\n                 && values[14..34] == self.state.parameters[14..34]\n             {\n-                self.state.parameters = values;\n+                self.state.parameters[13] = values[13];\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n                 return true;\n             }\n         }\n"
+  },
+  {
+    "effect": "chorus",
+    "first_source": "round1/source/chorus/src/synth.rs",
+    "first_sha256": "199953c0d881bfd38215d9ea3549a440f1dd9709e46f53cea89f43982de3d6e8",
+    "source": "experiments/shared/compact-master/chorus/synth.rs",
+    "source_sha256": "280faba52a5919ac2299107d9758268225eeb7e86f1b8d370b5cd653eb4eaea9",
+    "target": "experiments/shared/compact-slice/chorus/synth.rs",
+    "target_sha256": "0b8c51d4d05f19b351915c07c3ba604072a309c8aeafa792c1082f8cbf4cc101",
+    "diff": "--- compact-master/chorus/synth.rs\n+++ compact-slice/chorus/synth.rs\n@@ -106,7 +106,7 @@\n         // \u5171\u901a\u30a8\u30d5\u30a7\u30af\u30c8\u3092\u9069\u7528\u3057\u3001\u97f3\u6e90\u8a2d\u5b9a\u304c\u540c\u3058\u306a\u3089Voice\u3078\u306e\u914d\u9001\u3092\u7701\u304f\u3002\n         if values[..34] == self.state.parameters[..34] {\n             if effect_changed {\n-                self.state.parameters = values;\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n             }\n             return effect_changed;\n         }\n@@ -116,7 +116,8 @@\n             if values[..13] == self.state.parameters[..13]\n                 && values[14..34] == self.state.parameters[14..34]\n             {\n-                self.state.parameters = values;\n+                self.state.parameters[13] = values[13];\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n                 return true;\n             }\n         }\n"
+  },
+  {
+    "effect": "flanger",
+    "first_source": "round1/source/flanger/src/synth.rs",
+    "first_sha256": "74de83575344a378487ecfbbb71379d0a979b8b22140b70355ab2e0b9ca84448",
+    "source": "experiments/shared/compact-master/flanger/synth.rs",
+    "source_sha256": "76b8464754ff1f912627c7eebc01fbb80fe72ef52e984021d24dcd19ea86be93",
+    "target": "experiments/shared/compact-slice/flanger/synth.rs",
+    "target_sha256": "19bad5a29236f84fd1bc02c1e32346548d35d3912b497c051cb750180eb8e76c",
+    "diff": "--- compact-master/flanger/synth.rs\n+++ compact-slice/flanger/synth.rs\n@@ -106,7 +106,7 @@\n         // \u5171\u901a\u30a8\u30d5\u30a7\u30af\u30c8\u3092\u9069\u7528\u3057\u3001\u97f3\u6e90\u8a2d\u5b9a\u304c\u540c\u3058\u306a\u3089Voice\u3078\u306e\u914d\u9001\u3092\u7701\u304f\u3002\n         if values[..34] == self.state.parameters[..34] {\n             if effect_changed {\n-                self.state.parameters = values;\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n             }\n             return effect_changed;\n         }\n@@ -116,7 +116,8 @@\n             if values[..13] == self.state.parameters[..13]\n                 && values[14..34] == self.state.parameters[14..34]\n             {\n-                self.state.parameters = values;\n+                self.state.parameters[13] = values[13];\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n                 return true;\n             }\n         }\n"
+  },
+  {
+    "effect": "phaser",
+    "first_source": "round1/source/phaser/src/synth.rs",
+    "first_sha256": "9fa35cddca305ada9b16b7ffbf040cdf48f8e8ca363f86e181dcb0e9fcc5f6db",
+    "source": "experiments/shared/compact-master/phaser/synth.rs",
+    "source_sha256": "8746ff8c1938470e5fcd3786808fff4d139b749775f74733faef4434bf79b2dc",
+    "target": "experiments/shared/compact-slice/phaser/synth.rs",
+    "target_sha256": "dd328796ef9c79074cb59b49367502e0fb2a9663cba5d5cf8ee6785efe47f0a2",
+    "diff": "--- compact-master/phaser/synth.rs\n+++ compact-slice/phaser/synth.rs\n@@ -106,7 +106,7 @@\n         // \u5171\u901a\u30a8\u30d5\u30a7\u30af\u30c8\u3092\u9069\u7528\u3057\u3001\u97f3\u6e90\u8a2d\u5b9a\u304c\u540c\u3058\u306a\u3089Voice\u3078\u306e\u914d\u9001\u3092\u7701\u304f\u3002\n         if values[..34] == self.state.parameters[..34] {\n             if effect_changed {\n-                self.state.parameters = values;\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n             }\n             return effect_changed;\n         }\n@@ -116,7 +116,8 @@\n             if values[..13] == self.state.parameters[..13]\n                 && values[14..34] == self.state.parameters[14..34]\n             {\n-                self.state.parameters = values;\n+                self.state.parameters[13] = values[13];\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n                 return true;\n             }\n         }\n"
+  },
+  {
+    "effect": "eq",
+    "first_source": "round1/source/eq/src/synth.rs",
+    "first_sha256": "f741953ec221306a4737a6c4b7dd8454b37ec89c575fa2b6420cca35c309a2f9",
+    "source": "experiments/shared/compact-master/eq/synth.rs",
+    "source_sha256": "5af2181fc657765b7daa83a661484f61db40d0bb706dc9a0b10e7a6b677dd364",
+    "target": "experiments/shared/compact-slice/eq/synth.rs",
+    "target_sha256": "813d3f044adcb7437a74dbfe3d6f45603dde814ff3630b68dbf04a3be70b4813",
+    "diff": "--- compact-master/eq/synth.rs\n+++ compact-slice/eq/synth.rs\n@@ -104,7 +104,7 @@\n         // \u5171\u901a\u30a8\u30d5\u30a7\u30af\u30c8\u3092\u9069\u7528\u3057\u3001\u97f3\u6e90\u8a2d\u5b9a\u304c\u540c\u3058\u306a\u3089Voice\u3078\u306e\u914d\u9001\u3092\u7701\u304f\u3002\n         if values[..34] == self.state.parameters[..34] {\n             if effect_changed {\n-                self.state.parameters = values;\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n             }\n             return effect_changed;\n         }\n@@ -114,7 +114,8 @@\n             if values[..13] == self.state.parameters[..13]\n                 && values[14..34] == self.state.parameters[14..34]\n             {\n-                self.state.parameters = values;\n+                self.state.parameters[13] = values[13];\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n                 return true;\n             }\n         }\n"
+  },
+  {
+    "effect": "compressor",
+    "first_source": "round1/source/compressor/src/synth.rs",
+    "first_sha256": "058c19e9442415837dd037e04666070d70ec5e78c689fa5adf445e490fb11f7c",
+    "source": "experiments/shared/compact-master/compressor/synth.rs",
+    "source_sha256": "09f28c93da910920e5001db13ef60da87cf0ddf0c6ae469dcc75fa3f9621cecd",
+    "target": "experiments/shared/compact-slice/compressor/synth.rs",
+    "target_sha256": "d8b3ca3065aa7fb4e83b8019b5215fdbc1f4e5f3ac26e9498737c6d46ef410b1",
+    "diff": "--- compact-master/compressor/synth.rs\n+++ compact-slice/compressor/synth.rs\n@@ -105,7 +105,7 @@\n         // \u5171\u901a\u30a8\u30d5\u30a7\u30af\u30c8\u3092\u9069\u7528\u3057\u3001\u97f3\u6e90\u8a2d\u5b9a\u304c\u540c\u3058\u306a\u3089Voice\u3078\u306e\u914d\u9001\u3092\u7701\u304f\u3002\n         if values[..34] == self.state.parameters[..34] {\n             if effect_changed {\n-                self.state.parameters = values;\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n             }\n             return effect_changed;\n         }\n@@ -115,7 +115,8 @@\n             if values[..13] == self.state.parameters[..13]\n                 && values[14..34] == self.state.parameters[14..34]\n             {\n-                self.state.parameters = values;\n+                self.state.parameters[13] = values[13];\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n                 return true;\n             }\n         }\n"
+  },
+  {
+    "effect": "limiter",
+    "first_source": "round1/source/limiter/src/synth.rs",
+    "first_sha256": "a091e2987ad5fc0a243a583055a06a08145bf1e87b8dad6db16200f97dc912bb",
+    "source": "experiments/shared/compact-master/limiter/synth.rs",
+    "source_sha256": "2da705e6922d0c1866b0c00fa3dfdcfc97ffcff9a3d069c45f6d925a5035e29f",
+    "target": "experiments/shared/compact-slice/limiter/synth.rs",
+    "target_sha256": "0fce0cbd11aec9328c3914d1c49760b6fe8655d2bab9fa89cf4dca8645837196",
+    "diff": "--- compact-master/limiter/synth.rs\n+++ compact-slice/limiter/synth.rs\n@@ -102,7 +102,7 @@\n         // \u5171\u901a\u30a8\u30d5\u30a7\u30af\u30c8\u3092\u9069\u7528\u3057\u3001\u97f3\u6e90\u8a2d\u5b9a\u304c\u540c\u3058\u306a\u3089Voice\u3078\u306e\u914d\u9001\u3092\u7701\u304f\u3002\n         if values[..34] == self.state.parameters[..34] {\n             if effect_changed {\n-                self.state.parameters = values;\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n             }\n             return effect_changed;\n         }\n@@ -112,7 +112,8 @@\n             if values[..13] == self.state.parameters[..13]\n                 && values[14..34] == self.state.parameters[14..34]\n             {\n-                self.state.parameters = values;\n+                self.state.parameters[13] = values[13];\n+                self.state.parameters[34..].copy_from_slice(&values[34..]);\n                 return true;\n             }\n         }\n"
+  }
+]

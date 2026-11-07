@@ -2,6 +2,8 @@ Welcome to the sample-vsti wiki!
 
 ## 主要エフェクタの実装方式・性能
 
+- [8種類の最適化比較・更新した試聴ZIP（2026-11-07）](Effects-Optimization-2026-11-07)
+
 - [8種類の独立試作・試聴ZIP・速度比較（2026-11-06）](Effect-Prototypes-2026-11-06)
 
 - [8種類のエフェクタ比較調査（2026-11-05）](Effects-2026-11-05)

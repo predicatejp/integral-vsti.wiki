@@ -1,0 +1,682 @@
+{
+  "purpose": "Third-stage Delay arithmetic and helper inlining candidates, all compared against frozen first candidate. No selection from partial results.",
+  "blocks": 10,
+  "burn_in_ms": 100,
+  "cooldown_seconds": 5,
+  "seed": 2026110716,
+  "cpu": 2,
+  "cases": [
+    {
+      "name": "inline-read/off",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-read/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-read/fixed",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-read/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-read/short",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-read/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-read/tempo",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-read/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-read/time",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-read/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-read/feedback",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-read/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-read/toggle",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-read/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-read/reset",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-read/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-read/off",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-read/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-read/fixed",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-read/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-read/short",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-read/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-read/tempo",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-read/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-read/time",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-read/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-read/feedback",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-read/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-read/toggle",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-read/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-read/reset",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-read/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-inline/off",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-inline/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-inline/fixed",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-inline/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-inline/short",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-inline/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-inline/tempo",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-inline/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-inline/time",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-inline/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-inline/feedback",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-inline/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-inline/toggle",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-inline/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "weighted-inline/reset",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/weighted-inline/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-time/off",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-time/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-time/fixed",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-time/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-time/short",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-time/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-time/tempo",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-time/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-time/time",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-time/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-time/feedback",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-time/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-time/toggle",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-time/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "inline-time/reset",
+      "before": {
+        "binary": "experiments/delay-stage3/first/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay-stage3/inline-time/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    }
+  ]
+}

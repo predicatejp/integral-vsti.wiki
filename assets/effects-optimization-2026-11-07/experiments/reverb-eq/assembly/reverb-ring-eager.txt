@@ -1,0 +1,253 @@
+
+reverb-ring-eager:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000001e8c0 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample>:
+   1e8c0:	push   %r15
+   1e8c2:	push   %r14
+   1e8c4:	push   %r12
+   1e8c6:	push   %rbx
+   1e8c7:	sub    $0x28,%rsp
+   1e8cb:	cmpb   $0x0,0x38(%rsi)
+   1e8cf:	je     1ebf4 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x334>
+   1e8d5:	mov    0x10(%rsi),%rax
+   1e8d9:	mov    0x40(%rsi),%rbx
+   1e8dd:	lea    -0x1(%rax),%r9
+   1e8e1:	mov    0x80(%rsi),%rcx
+   1e8e8:	mov    %rcx,%r8
+   1e8eb:	sub    %rbx,%r8
+   1e8ee:	and    %r9,%r8
+   1e8f1:	mov    %rax,%r10
+   1e8f4:	sub    $0x1,%r10
+   1e8f8:	jb     1ecf3 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x433>
+   1e8fe:	mov    0x88(%rsi),%r9
+   1e905:	mov    0x8(%rsi),%r11
+   1e909:	mov    0x58(%rsi),%r15
+   1e90d:	mov    0x50(%rsi),%r14
+   1e911:	xorpd  %xmm0,%xmm0
+   1e915:	xorpd  %xmm1,%xmm1
+   1e919:	cmp    %r9,%r15
+   1e91c:	jbe    1ec0b <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x34b>
+   1e922:	mov    0x48(%rsi),%r15
+   1e926:	xorpd  %xmm8,%xmm8
+   1e92b:	cmp    %r9,%r14
+   1e92e:	jbe    1ec31 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x371>
+   1e934:	xorpd  %xmm4,%xmm4
+   1e938:	cmp    %r9,%r15
+   1e93b:	jbe    1ec52 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x392>
+   1e941:	movupd 0x110(%rsi),%xmm7
+   1e949:	xorpd  %xmm5,%xmm5
+   1e94d:	cmp    %r9,%rbx
+   1e950:	ja     1e95c <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x9c>
+   1e952:	shl    $0x6,%r8
+   1e956:	movsd  (%r11,%r8,1),%xmm5
+   1e95c:	movupd 0x90(%rsi),%xmm2
+   1e964:	movupd 0xa0(%rsi),%xmm9
+   1e96d:	movapd %xmm5,%xmm6
+   1e971:	unpcklpd %xmm4,%xmm6
+   1e975:	movapd %xmm8,(%rsp)
+   1e97b:	unpcklpd %xmm1,%xmm8
+   1e980:	subpd  %xmm9,%xmm8
+   1e985:	subpd  %xmm2,%xmm6
+   1e989:	unpcklpd %xmm7,%xmm7
+   1e98d:	mulpd  %xmm7,%xmm6
+   1e991:	mulpd  %xmm7,%xmm8
+   1e996:	addpd  %xmm9,%xmm8
+   1e99b:	addpd  %xmm2,%xmm6
+   1e99f:	movupd %xmm6,0x90(%rsi)
+   1e9a7:	movupd %xmm8,0xa0(%rsi)
+   1e9b0:	mov    0x78(%rsi),%rbx
+   1e9b4:	mov    0x70(%rsi),%r8
+   1e9b8:	xorpd  %xmm10,%xmm10
+   1e9bd:	cmp    %r9,%rbx
+   1e9c0:	jbe    1ec80 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x3c0>
+   1e9c6:	mov    0x68(%rsi),%rbx
+   1e9ca:	xorpd  %xmm14,%xmm14
+   1e9cf:	cmp    %r9,%r8
+   1e9d2:	jbe    1eca6 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x3e6>
+   1e9d8:	mov    0x60(%rsi),%r8
+   1e9dc:	xorpd  %xmm2,%xmm2
+   1e9e0:	cmp    %r9,%rbx
+   1e9e3:	jbe    1eccb <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x40b>
+   1e9e9:	movapd %xmm1,0x10(%rsp)
+   1e9ef:	cmp    %r9,%r8
+   1e9f2:	ja     1ea08 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x148>
+   1e9f4:	mov    %rcx,%rbx
+   1e9f7:	sub    %r8,%rbx
+   1e9fa:	and    %r10,%rbx
+   1e9fd:	shl    $0x6,%rbx
+   1ea01:	movsd  0x20(%r11,%rbx,1),%xmm0
+   1ea08:	movupd 0xe0(%rsi),%xmm12
+   1ea11:	movupd 0xd0(%rsi),%xmm13
+   1ea1a:	movsd  0x100(%rsi),%xmm15
+   1ea23:	movupd 0xb0(%rsi),%xmm1
+   1ea2b:	movupd 0xc0(%rsi),%xmm3
+   1ea33:	movapd %xmm0,%xmm9
+   1ea38:	unpcklpd %xmm2,%xmm9
+   1ea3d:	movapd %xmm14,%xmm11
+   1ea42:	unpcklpd %xmm10,%xmm11
+   1ea47:	subpd  %xmm3,%xmm11
+   1ea4c:	subpd  %xmm1,%xmm9
+   1ea51:	mulpd  %xmm7,%xmm9
+   1ea56:	mulpd  %xmm7,%xmm11
+   1ea5b:	addpd  %xmm3,%xmm11
+   1ea60:	addpd  %xmm1,%xmm9
+   1ea65:	movupd %xmm9,0xb0(%rsi)
+   1ea6e:	movupd 0xf0(%rsi),%xmm7
+   1ea76:	movupd %xmm11,0xc0(%rsi)
+   1ea7f:	cmp    %rax,%rcx
+   1ea82:	jae    1ed05 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x445>
+   1ea88:	mov    %rcx,%r8
+   1ea8b:	shl    $0x6,%r8
+   1ea8f:	mulpd  %xmm8,%xmm12
+   1ea94:	mulpd  %xmm6,%xmm13
+   1ea99:	movapd %xmm13,%xmm8
+   1ea9e:	unpckhpd %xmm13,%xmm8
+   1eaa3:	addsd  %xmm13,%xmm8
+   1eaa8:	addsd  %xmm12,%xmm8
+   1eaad:	movapd %xmm12,%xmm6
+   1eab2:	unpckhpd %xmm12,%xmm6
+   1eab7:	addsd  %xmm8,%xmm6
+   1eabc:	subsd  (%rsp),%xmm5
+   1eac1:	subsd  %xmm14,%xmm0
+   1eac6:	addsd  %xmm5,%xmm0
+   1eaca:	subsd  0x10(%rsp),%xmm4
+   1ead0:	subsd  %xmm10,%xmm2
+   1ead5:	addsd  %xmm4,%xmm2
+   1ead9:	movapd %xmm0,%xmm1
+   1eadd:	subsd  %xmm2,%xmm1
+   1eae1:	addsd  %xmm0,%xmm2
+   1eae5:	movsd  (%rdx),%xmm3
+   1eae9:	movsd  0x8(%rdx),%xmm0
+   1eaee:	movapd %xmm3,%xmm5
+   1eaf2:	subsd  %xmm0,%xmm5
+   1eaf6:	movapd %xmm0,%xmm4
+   1eafa:	addsd  %xmm3,%xmm4
+   1eafe:	unpcklpd %xmm5,%xmm4
+   1eb02:	mulpd  -0x18a3a(%rip),%xmm4        # 60d0 <__abi_tag+0x5dd4>
+   1eb0a:	addpd  %xmm4,%xmm12
+   1eb0f:	addpd  %xmm4,%xmm13
+   1eb14:	movhpd 0x108(%rsi),%xmm15
+   1eb1d:	mulpd  %xmm15,%xmm11
+   1eb22:	mulpd  %xmm7,%xmm9
+   1eb27:	addsd  %xmm9,%xmm6
+   1eb2c:	movapd %xmm9,%xmm5
+   1eb31:	unpckhpd %xmm9,%xmm5
+   1eb36:	addsd  %xmm6,%xmm5
+   1eb3a:	addsd  %xmm11,%xmm5
+   1eb3f:	movapd %xmm11,%xmm6
+   1eb44:	unpckhpd %xmm11,%xmm6
+   1eb49:	addsd  %xmm5,%xmm6
+   1eb4d:	mulsd  -0x18c3d(%rip),%xmm6        # 5f18 <__abi_tag+0x5c1c>
+   1eb55:	unpcklpd %xmm6,%xmm6
+   1eb59:	subpd  %xmm6,%xmm13
+   1eb5e:	subpd  %xmm6,%xmm12
+   1eb63:	movupd %xmm12,0x10(%r11,%r8,1)
+   1eb6a:	movupd %xmm13,(%r11,%r8,1)
+   1eb70:	addpd  %xmm4,%xmm11
+   1eb75:	addpd  %xmm4,%xmm9
+   1eb7a:	subpd  %xmm6,%xmm9
+   1eb7f:	subpd  %xmm6,%xmm11
+   1eb84:	movupd %xmm11,0x30(%r11,%r8,1)
+   1eb8b:	movupd %xmm9,0x20(%r11,%r8,1)
+   1eb92:	inc    %rcx
+   1eb95:	and    %r10,%rcx
+   1eb98:	mov    %rcx,0x80(%rsi)
+   1eb9f:	inc    %r9
+   1eba2:	cmp    %r9,%rax
+   1eba5:	cmovb  %rax,%r9
+   1eba9:	mov    %r9,0x88(%rsi)
+   1ebb0:	movsd  0x30(%rsi),%xmm4
+   1ebb5:	movsd  -0x18ced(%rip),%xmm5        # 5ed0 <__abi_tag+0x5bd4>
+   1ebbd:	subsd  %xmm4,%xmm5
+   1ebc1:	mulsd  %xmm5,%xmm3
+   1ebc5:	movsd  -0x18ce5(%rip),%xmm6        # 5ee8 <__abi_tag+0x5bec>
+   1ebcd:	mulsd  %xmm6,%xmm2
+   1ebd1:	mulsd  %xmm4,%xmm2
+   1ebd5:	addsd  %xmm3,%xmm2
+   1ebd9:	mulsd  %xmm0,%xmm5
+   1ebdd:	mulsd  %xmm6,%xmm1
+   1ebe1:	mulsd  %xmm4,%xmm1
+   1ebe5:	addsd  %xmm5,%xmm1
+   1ebe9:	movsd  %xmm2,(%rdi)
+   1ebed:	movsd  %xmm1,0x8(%rdi)
+   1ebf2:	jmp    1ebfc <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x33c>
+   1ebf4:	movupd (%rdx),%xmm0
+   1ebf8:	movupd %xmm0,(%rdi)
+   1ebfc:	mov    %rdi,%rax
+   1ebff:	add    $0x28,%rsp
+   1ec03:	pop    %rbx
+   1ec04:	pop    %r12
+   1ec06:	pop    %r14
+   1ec08:	pop    %r15
+   1ec0a:	ret
+   1ec0b:	mov    %rcx,%r12
+   1ec0e:	sub    %r15,%r12
+   1ec11:	and    %r10,%r12
+   1ec14:	shl    $0x6,%r12
+   1ec18:	movsd  0x18(%r11,%r12,1),%xmm1
+   1ec1f:	mov    0x48(%rsi),%r15
+   1ec23:	xorpd  %xmm8,%xmm8
+   1ec28:	cmp    %r9,%r14
+   1ec2b:	ja     1e934 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x74>
+   1ec31:	mov    %rcx,%r12
+   1ec34:	sub    %r14,%r12
+   1ec37:	and    %r10,%r12
+   1ec3a:	shl    $0x6,%r12
+   1ec3e:	movsd  0x10(%r11,%r12,1),%xmm8
+   1ec45:	xorpd  %xmm4,%xmm4
+   1ec49:	cmp    %r9,%r15
+   1ec4c:	ja     1e941 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x81>
+   1ec52:	mov    %rcx,%r14
+   1ec55:	sub    %r15,%r14
+   1ec58:	and    %r10,%r14
+   1ec5b:	shl    $0x6,%r14
+   1ec5f:	movsd  0x8(%r11,%r14,1),%xmm4
+   1ec66:	movupd 0x110(%rsi),%xmm7
+   1ec6e:	xorpd  %xmm5,%xmm5
+   1ec72:	cmp    %r9,%rbx
+   1ec75:	jbe    1e952 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x92>
+   1ec7b:	jmp    1e95c <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x9c>
+   1ec80:	mov    %rcx,%r14
+   1ec83:	sub    %rbx,%r14
+   1ec86:	and    %r10,%r14
+   1ec89:	shl    $0x6,%r14
+   1ec8d:	movsd  0x38(%r11,%r14,1),%xmm10
+   1ec94:	mov    0x68(%rsi),%rbx
+   1ec98:	xorpd  %xmm14,%xmm14
+   1ec9d:	cmp    %r9,%r8
+   1eca0:	ja     1e9d8 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x118>
+   1eca6:	mov    %rcx,%r14
+   1eca9:	sub    %r8,%r14
+   1ecac:	and    %r10,%r14
+   1ecaf:	shl    $0x6,%r14
+   1ecb3:	movsd  0x30(%r11,%r14,1),%xmm14
+   1ecba:	mov    0x60(%rsi),%r8
+   1ecbe:	xorpd  %xmm2,%xmm2
+   1ecc2:	cmp    %r9,%rbx
+   1ecc5:	ja     1e9e9 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x129>
+   1eccb:	mov    %rcx,%r14
+   1ecce:	sub    %rbx,%r14
+   1ecd1:	and    %r10,%r14
+   1ecd4:	shl    $0x6,%r14
+   1ecd8:	movsd  0x28(%r11,%r14,1),%xmm2
+   1ecdf:	movapd %xmm1,0x10(%rsp)
+   1ece5:	cmp    %r9,%r8
+   1ece8:	jbe    1e9f4 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x134>
+   1ecee:	jmp    1ea08 <_RNvXs2_CsfNbmgqfoNUC_7harnessNtNtB5_9candidate6ReverbNtB5_6Effect6sample+0x148>
+   1ecf3:	lea    0x422be(%rip),%rdx        # 60fb8 <__frame_dummy_init_array_entry+0x288>
+   1ecfa:	mov    %r8,%rdi
+   1ecfd:	xor    %esi,%esi
+   1ecff:	call   *0x44863(%rip)        # 63568 <_DYNAMIC+0x2c8>
+   1ed05:	lea    0x42294(%rip),%rdx        # 60fa0 <__frame_dummy_init_array_entry+0x270>
+   1ed0c:	mov    %rcx,%rdi
+   1ed0f:	mov    %rax,%rsi
+   1ed12:	call   *0x44850(%rip)        # 63568 <_DYNAMIC+0x2c8>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .plt:

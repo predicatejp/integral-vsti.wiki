@@ -1,0 +1,1358 @@
+[
+  {
+    "effect": "limiter",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09015631675720215,
+    "log": "limiter-fmt-0000.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "6fbd20050d4f8b8963db00634c63677f87b47662",
+    "tree": "71107eb3fd837a56036566e8a9c7976b033d19b4"
+  },
+  {
+    "effect": "limiter",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.763024091720581,
+    "log": "limiter-test-0001.log",
+    "log_sha256": "3ce8a86dd3bc1b05e8753f830c57154cfee3d45f3d79de782ec9cab06fc518a8",
+    "commit": "6fbd20050d4f8b8963db00634c63677f87b47662",
+    "tree": "71107eb3fd837a56036566e8a9c7976b033d19b4"
+  },
+  {
+    "effect": "limiter",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.760383129119873,
+    "log": "limiter-clippy-0002.log",
+    "log_sha256": "eaf1616ec509b5da6cae72f8a249fb2502512cbba02a5de62ef5686bf4e92e4e",
+    "commit": "6fbd20050d4f8b8963db00634c63677f87b47662",
+    "tree": "71107eb3fd837a56036566e8a9c7976b033d19b4"
+  },
+  {
+    "effect": "limiter",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 82.55640125274658,
+    "log": "limiter-abi-gui-0003.log",
+    "log_sha256": "96bcd1cf43eafc08dd48b26ca62559e818c7bb8682a7e2c92749d199239f3631",
+    "commit": "6fbd20050d4f8b8963db00634c63677f87b47662",
+    "tree": "71107eb3fd837a56036566e8a9c7976b033d19b4"
+  },
+  {
+    "effect": "limiter",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/limiter/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.016027212142944336,
+    "log": "limiter-validator-0004.log",
+    "log_sha256": "93f25d9ec389a525a2b029bc6edb8ade10ec62672a3290d4765de3f51ebb34b5",
+    "commit": "6fbd20050d4f8b8963db00634c63677f87b47662",
+    "tree": "71107eb3fd837a56036566e8a9c7976b033d19b4"
+  },
+  {
+    "effect": "limiter",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 22.07881808280945,
+    "log": "limiter-windows-build-0005.log",
+    "log_sha256": "88c2fedb32da3e18a4ae9332bce36cf4ee44e75bdbaa565f3a83d8acafa0b57f",
+    "commit": "6fbd20050d4f8b8963db00634c63677f87b47662",
+    "tree": "71107eb3fd837a56036566e8a9c7976b033d19b4"
+  },
+  {
+    "effect": "compressor",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09412550926208496,
+    "log": "compressor-fmt-0006.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "1032100901cc855a327de29f34d7c3e709cb8779",
+    "tree": "12b66b747f909289ce8cc66c3719c8c978943be4"
+  },
+  {
+    "effect": "compressor",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.751331329345703,
+    "log": "compressor-test-0007.log",
+    "log_sha256": "6f878bcfccc136e2137a2ee3d3f9fdd27eb8c6b09cfdd1a7446c111c09270096",
+    "commit": "1032100901cc855a327de29f34d7c3e709cb8779",
+    "tree": "12b66b747f909289ce8cc66c3719c8c978943be4"
+  },
+  {
+    "effect": "compressor",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7379319667816162,
+    "log": "compressor-clippy-0008.log",
+    "log_sha256": "f9ead6f290727a801c9c0da6622eaefde8b53ade409496090ff61ccb50cfed44",
+    "commit": "1032100901cc855a327de29f34d7c3e709cb8779",
+    "tree": "12b66b747f909289ce8cc66c3719c8c978943be4"
+  },
+  {
+    "effect": "compressor",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 64.51592230796814,
+    "log": "compressor-abi-gui-0009.log",
+    "log_sha256": "e8594404bed74fba6330184e95f8e09e2511bdfb4b25fb0da67d40bbc9bba419",
+    "commit": "1032100901cc855a327de29f34d7c3e709cb8779",
+    "tree": "12b66b747f909289ce8cc66c3719c8c978943be4"
+  },
+  {
+    "effect": "compressor",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/compressor/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.006325960159301758,
+    "log": "compressor-validator-0010.log",
+    "log_sha256": "7ddf6fce004b840d1ede1e0e8300eb9e9796bf2dbda06ac3d343bf89f6cd8a89",
+    "commit": "1032100901cc855a327de29f34d7c3e709cb8779",
+    "tree": "12b66b747f909289ce8cc66c3719c8c978943be4"
+  },
+  {
+    "effect": "compressor",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.31675910949707,
+    "log": "compressor-windows-build-0011.log",
+    "log_sha256": "3fe8fd9adbacf9a2fa6f7f0d90642c0281f139e81017835123aa79cab9386a01",
+    "commit": "1032100901cc855a327de29f34d7c3e709cb8779",
+    "tree": "12b66b747f909289ce8cc66c3719c8c978943be4"
+  },
+  {
+    "effect": "phaser",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.08921599388122559,
+    "log": "phaser-fmt-0012.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "0daa1236edd4f19273df4d5163b11b521e67367a",
+    "tree": "01a6002787d8d1514e9c72413eb279d8295a28f3"
+  },
+  {
+    "effect": "phaser",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 3.4139673709869385,
+    "log": "phaser-test-0013.log",
+    "log_sha256": "718a59897bf7f4d09cf9720aae9de8e29d9a06d969af13e7a62f34137f1e4123",
+    "commit": "0daa1236edd4f19273df4d5163b11b521e67367a",
+    "tree": "01a6002787d8d1514e9c72413eb279d8295a28f3"
+  },
+  {
+    "effect": "phaser",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 1.323620080947876,
+    "log": "phaser-clippy-0014.log",
+    "log_sha256": "f39c40806a231b31501635c68ffc052caba539347ad8e169d598e90d48137e73",
+    "commit": "0daa1236edd4f19273df4d5163b11b521e67367a",
+    "tree": "01a6002787d8d1514e9c72413eb279d8295a28f3"
+  },
+  {
+    "effect": "phaser",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 1,
+    "seconds": 5.437887191772461,
+    "log": "phaser-abi-gui-0015.log",
+    "log_sha256": "d3111629e339ca52a95fa7f626b6bb45410e83a62df61271df28bf0d8261d6c6",
+    "commit": "0daa1236edd4f19273df4d5163b11b521e67367a",
+    "tree": "01a6002787d8d1514e9c72413eb279d8295a28f3"
+  },
+  {
+    "effect": "delay",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09230923652648926,
+    "log": "delay-fmt-0016.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "de8708e21f2f138f10826a200f1f60a028b159ad",
+    "tree": "85752318d417f97a889a9f74b94c6690ba25721f"
+  },
+  {
+    "effect": "delay",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 3.0632829666137695,
+    "log": "delay-test-0017.log",
+    "log_sha256": "61c4c60c9c9d930051ea3809cb06eb1fb28eeddd43321515906f1767d5eeddee",
+    "commit": "de8708e21f2f138f10826a200f1f60a028b159ad",
+    "tree": "85752318d417f97a889a9f74b94c6690ba25721f"
+  },
+  {
+    "effect": "delay",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7442548274993896,
+    "log": "delay-clippy-0018.log",
+    "log_sha256": "b2e69466d1b2ed976134c76ad2f170b1d3b6da73f3466d58f6e8c56f778091e7",
+    "commit": "de8708e21f2f138f10826a200f1f60a028b159ad",
+    "tree": "85752318d417f97a889a9f74b94c6690ba25721f"
+  },
+  {
+    "effect": "delay",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 58.223841428756714,
+    "log": "delay-abi-gui-0019.log",
+    "log_sha256": "ab988a9a02ecb7d2e96992422ccc401093b43405d2794907292e7247f2db2d0d",
+    "commit": "de8708e21f2f138f10826a200f1f60a028b159ad",
+    "tree": "85752318d417f97a889a9f74b94c6690ba25721f"
+  },
+  {
+    "effect": "delay",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/delay/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0680539608001709,
+    "log": "delay-validator-0020.log",
+    "log_sha256": "8d603cac9c17ebc1a67542cf896a5ae4bb3bea816ebb425900782d61735a00fe",
+    "commit": "de8708e21f2f138f10826a200f1f60a028b159ad",
+    "tree": "85752318d417f97a889a9f74b94c6690ba25721f"
+  },
+  {
+    "effect": "delay",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.303125619888306,
+    "log": "delay-windows-build-0021.log",
+    "log_sha256": "6c72033ecb5f1817bb79e8709d37ac5936a95954d909f2b40d94fae762ae8272",
+    "commit": "de8708e21f2f138f10826a200f1f60a028b159ad",
+    "tree": "85752318d417f97a889a9f74b94c6690ba25721f"
+  },
+  {
+    "effect": "eq",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09028077125549316,
+    "log": "eq-fmt-0022.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d",
+    "tree": "7b7b99adf04e93b602b6fdac2d14456b9d53e0e5"
+  },
+  {
+    "effect": "eq",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 3.08321475982666,
+    "log": "eq-test-0023.log",
+    "log_sha256": "00759486405a443d09fef30d129a9cadc4355b93546f3514452e066707f87e07",
+    "commit": "5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d",
+    "tree": "7b7b99adf04e93b602b6fdac2d14456b9d53e0e5"
+  },
+  {
+    "effect": "eq",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 1.079334020614624,
+    "log": "eq-clippy-0024.log",
+    "log_sha256": "cf969b419f0b4bdbf7d5a240dbf8d4647dabb5d280b3c6d254299158d06c305f",
+    "commit": "5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d",
+    "tree": "7b7b99adf04e93b602b6fdac2d14456b9d53e0e5"
+  },
+  {
+    "effect": "eq",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 63.883421897888184,
+    "log": "eq-abi-gui-0025.log",
+    "log_sha256": "38acc74b0651d90a6400861a4aba4a686b9d9a0028ef2d927db3c3b674aa8cdb",
+    "commit": "5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d",
+    "tree": "7b7b99adf04e93b602b6fdac2d14456b9d53e0e5"
+  },
+  {
+    "effect": "eq",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/eq/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.006497621536254883,
+    "log": "eq-validator-0026.log",
+    "log_sha256": "eac55bf0dedf2304535874e53f41a43556611c22bd16b4900fd038d44806d6fb",
+    "commit": "5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d",
+    "tree": "7b7b99adf04e93b602b6fdac2d14456b9d53e0e5"
+  },
+  {
+    "effect": "eq",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.576593637466431,
+    "log": "eq-windows-build-0027.log",
+    "log_sha256": "a8fde81f123c26fdec75ff40f62acf06cf6b773ead45029977a22765a3c7ae3d",
+    "commit": "5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d",
+    "tree": "7b7b99adf04e93b602b6fdac2d14456b9d53e0e5"
+  },
+  {
+    "effect": "flanger",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0933523178100586,
+    "log": "flanger-fmt-0028.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "a4aa3ead8f1e095fea73a246b6d4e909153adea6",
+    "tree": "d2d4654502c9d0f532b57403a3345dba4ee31fd1"
+  },
+  {
+    "effect": "flanger",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.731275796890259,
+    "log": "flanger-test-0029.log",
+    "log_sha256": "4c7b8baaceb6e5421e8168935e0d8cb26174db876e03c531bb8ea5bd8be3cdd3",
+    "commit": "a4aa3ead8f1e095fea73a246b6d4e909153adea6",
+    "tree": "d2d4654502c9d0f532b57403a3345dba4ee31fd1"
+  },
+  {
+    "effect": "flanger",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7642016410827637,
+    "log": "flanger-clippy-0030.log",
+    "log_sha256": "cf902823731ecd2d48482c4783c0f0285b65ec493b8e0bcd799403558daf58df",
+    "commit": "a4aa3ead8f1e095fea73a246b6d4e909153adea6",
+    "tree": "d2d4654502c9d0f532b57403a3345dba4ee31fd1"
+  },
+  {
+    "effect": "flanger",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 63.36663341522217,
+    "log": "flanger-abi-gui-0031.log",
+    "log_sha256": "736815c90ed48b6a985b1320ac5257f8015e6f00b414124a68554a6457c61f87",
+    "commit": "a4aa3ead8f1e095fea73a246b6d4e909153adea6",
+    "tree": "d2d4654502c9d0f532b57403a3345dba4ee31fd1"
+  },
+  {
+    "effect": "flanger",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/flanger/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.006586551666259766,
+    "log": "flanger-validator-0032.log",
+    "log_sha256": "d397d30c05707668925fd56def7046ed471381e95e28b321fd1dae5228aca179",
+    "commit": "a4aa3ead8f1e095fea73a246b6d4e909153adea6",
+    "tree": "d2d4654502c9d0f532b57403a3345dba4ee31fd1"
+  },
+  {
+    "effect": "flanger",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.436644077301025,
+    "log": "flanger-windows-build-0033.log",
+    "log_sha256": "346967742ac3380130e8ef5e797ab8e88744c3f702fd108dc4abbed1f89ad5c7",
+    "commit": "a4aa3ead8f1e095fea73a246b6d4e909153adea6",
+    "tree": "d2d4654502c9d0f532b57403a3345dba4ee31fd1"
+  },
+  {
+    "effect": "phaser",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.11757349967956543,
+    "log": "phaser-fmt-0034.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "b0f027a36ecff13028a90b53da1a0ac2beae4e8f",
+    "tree": "43d198ad8a92286a1ab94bc361d9f647e4886c8f"
+  },
+  {
+    "effect": "phaser",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.745435953140259,
+    "log": "phaser-test-0035.log",
+    "log_sha256": "48c5d0a1c8b5ba6a4847388276ee19387be36c749d55c6f3fac20dc2a6d15d1b",
+    "commit": "b0f027a36ecff13028a90b53da1a0ac2beae4e8f",
+    "tree": "43d198ad8a92286a1ab94bc361d9f647e4886c8f"
+  },
+  {
+    "effect": "phaser",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7265756130218506,
+    "log": "phaser-clippy-0036.log",
+    "log_sha256": "4d591e69bdc2866f931cf402f1c1bf58bf62ac93f799e32a62630f916ee0bcd3",
+    "commit": "b0f027a36ecff13028a90b53da1a0ac2beae4e8f",
+    "tree": "43d198ad8a92286a1ab94bc361d9f647e4886c8f"
+  },
+  {
+    "effect": "phaser",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 61.70847678184509,
+    "log": "phaser-abi-gui-0037.log",
+    "log_sha256": "8f92256a107999babb9b4b49a1b06bd077ae195f5f4ca26e832bc4aa13c52062",
+    "commit": "b0f027a36ecff13028a90b53da1a0ac2beae4e8f",
+    "tree": "43d198ad8a92286a1ab94bc361d9f647e4886c8f"
+  },
+  {
+    "effect": "phaser",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/phaser/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.006334781646728516,
+    "log": "phaser-validator-0038.log",
+    "log_sha256": "82178098232af87bf3d1ef8ae38ee113da9accf9c2fe1e562e8b56d201ae9a72",
+    "commit": "b0f027a36ecff13028a90b53da1a0ac2beae4e8f",
+    "tree": "43d198ad8a92286a1ab94bc361d9f647e4886c8f"
+  },
+  {
+    "effect": "phaser",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 5.997803688049316,
+    "log": "phaser-windows-build-0039.log",
+    "log_sha256": "160dbe77f2d5c750e40f4f75368f50463209ddd10218015971c41371e217a1af",
+    "commit": "b0f027a36ecff13028a90b53da1a0ac2beae4e8f",
+    "tree": "43d198ad8a92286a1ab94bc361d9f647e4886c8f"
+  },
+  {
+    "effect": "reverb",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.08982205390930176,
+    "log": "reverb-fmt-0040.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "b9fb5bb590c7f017781e0f83be8aafe9ce371877",
+    "tree": "864144962aea9d863f55a9586fa5e6b8f86017b5"
+  },
+  {
+    "effect": "reverb",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.716707229614258,
+    "log": "reverb-test-0041.log",
+    "log_sha256": "921281f3f6e995768d1f2caa8280e0cb78d147f98d8a6363c60aae28214b5761",
+    "commit": "b9fb5bb590c7f017781e0f83be8aafe9ce371877",
+    "tree": "864144962aea9d863f55a9586fa5e6b8f86017b5"
+  },
+  {
+    "effect": "reverb",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7292966842651367,
+    "log": "reverb-clippy-0042.log",
+    "log_sha256": "c94b4dfd25610eafbefafc515c08f5691ecc6fe8a00db25d0825819b0d197bb0",
+    "commit": "b9fb5bb590c7f017781e0f83be8aafe9ce371877",
+    "tree": "864144962aea9d863f55a9586fa5e6b8f86017b5"
+  },
+  {
+    "effect": "reverb",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 60.41002559661865,
+    "log": "reverb-abi-gui-0043.log",
+    "log_sha256": "625e0ddad9217d63fd4e64516ef284b2b7e6e8695bcf9bf1de204a91e5c4c769",
+    "commit": "b9fb5bb590c7f017781e0f83be8aafe9ce371877",
+    "tree": "864144962aea9d863f55a9586fa5e6b8f86017b5"
+  },
+  {
+    "effect": "reverb",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/reverb/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.01549220085144043,
+    "log": "reverb-validator-0044.log",
+    "log_sha256": "7ced5544bd977e657c3e42d5f1c8295b83bf554a1ae2c98c916d32fbc3463c53",
+    "commit": "b9fb5bb590c7f017781e0f83be8aafe9ce371877",
+    "tree": "864144962aea9d863f55a9586fa5e6b8f86017b5"
+  },
+  {
+    "effect": "reverb",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 5.796136379241943,
+    "log": "reverb-windows-build-0045.log",
+    "log_sha256": "01cfc0277b5d1cbd598ab864346c5d2235883ccb31f805462e7cb63aa2879d36",
+    "commit": "b9fb5bb590c7f017781e0f83be8aafe9ce371877",
+    "tree": "864144962aea9d863f55a9586fa5e6b8f86017b5"
+  },
+  {
+    "effect": "chorus",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.08974623680114746,
+    "log": "chorus-fmt-0046.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "a6247d3d58a432e742227c431704f7d0c4c2c1fa",
+    "tree": "d796743860e76a2d14af21c60191668e2b20dabd"
+  },
+  {
+    "effect": "chorus",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.676039934158325,
+    "log": "chorus-test-0047.log",
+    "log_sha256": "0c1aa19d57606e02b4d11ecb7e278c54e57c78b4ebd33ced82a3a6e356df8c84",
+    "commit": "a6247d3d58a432e742227c431704f7d0c4c2c1fa",
+    "tree": "d796743860e76a2d14af21c60191668e2b20dabd"
+  },
+  {
+    "effect": "chorus",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7336325645446777,
+    "log": "chorus-clippy-0048.log",
+    "log_sha256": "f278863c88ecd3c84f9ed532b8f123204d4ef0db0d8f1aa047a7068108e9ffe2",
+    "commit": "a6247d3d58a432e742227c431704f7d0c4c2c1fa",
+    "tree": "d796743860e76a2d14af21c60191668e2b20dabd"
+  },
+  {
+    "effect": "chorus",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 60.28335475921631,
+    "log": "chorus-abi-gui-0049.log",
+    "log_sha256": "6e29a8125af4ca00fac91fad5aca5d66f4611f6cc33102ba633fb27f276b5fb6",
+    "commit": "a6247d3d58a432e742227c431704f7d0c4c2c1fa",
+    "tree": "d796743860e76a2d14af21c60191668e2b20dabd"
+  },
+  {
+    "effect": "chorus",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/chorus/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0070037841796875,
+    "log": "chorus-validator-0050.log",
+    "log_sha256": "c6fa06d8b9f46ebc8b8125d44711f7a0167e15de831708411049fb14476ee2eb",
+    "commit": "a6247d3d58a432e742227c431704f7d0c4c2c1fa",
+    "tree": "d796743860e76a2d14af21c60191668e2b20dabd"
+  },
+  {
+    "effect": "chorus",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 5.152863502502441,
+    "log": "chorus-windows-build-0051.log",
+    "log_sha256": "be97bbb373a5fdf7ea47e4a56d4780d356eec46cd260f015aa3b757cf22bdf0a",
+    "commit": "a6247d3d58a432e742227c431704f7d0c4c2c1fa",
+    "tree": "d796743860e76a2d14af21c60191668e2b20dabd"
+  },
+  {
+    "effect": "compressor",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09055042266845703,
+    "log": "compressor-fmt-0052.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "195411ef12caccae0d6f8dad9edf652c52ad1e40",
+    "tree": "22952c9088272142f839f115caabd615a89b7b5d"
+  },
+  {
+    "effect": "compressor",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.8839070796966553,
+    "log": "compressor-test-0053.log",
+    "log_sha256": "177a165ea91e0c85afbaa14c69e6ba09bde74ec89a05ef3b466a86b4999e5995",
+    "commit": "195411ef12caccae0d6f8dad9edf652c52ad1e40",
+    "tree": "22952c9088272142f839f115caabd615a89b7b5d"
+  },
+  {
+    "effect": "compressor",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 1.3510358333587646,
+    "log": "compressor-clippy-0054.log",
+    "log_sha256": "76212ebbbf595e84502e7236d05c59bdcd8af56e6e9ce4ee58666bfec48c124c",
+    "commit": "195411ef12caccae0d6f8dad9edf652c52ad1e40",
+    "tree": "22952c9088272142f839f115caabd615a89b7b5d"
+  },
+  {
+    "effect": "compressor",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 65.95850443840027,
+    "log": "compressor-abi-gui-0055.log",
+    "log_sha256": "b53b3512410f3e80d40315bf91672535269e05fa949ffbe04beaa552a6704ef8",
+    "commit": "195411ef12caccae0d6f8dad9edf652c52ad1e40",
+    "tree": "22952c9088272142f839f115caabd615a89b7b5d"
+  },
+  {
+    "effect": "compressor",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/compressor/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.006771087646484375,
+    "log": "compressor-validator-0056.log",
+    "log_sha256": "1a4178322299c34d085d621db938060b4325287439258679a927b3c2cab662c6",
+    "commit": "195411ef12caccae0d6f8dad9edf652c52ad1e40",
+    "tree": "22952c9088272142f839f115caabd615a89b7b5d"
+  },
+  {
+    "effect": "compressor",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.220250844955444,
+    "log": "compressor-windows-build-0057.log",
+    "log_sha256": "9ebe5858c07db6e034b90548dc71be3a4221e044d4eca379953a24aa01414f8f",
+    "commit": "195411ef12caccae0d6f8dad9edf652c52ad1e40",
+    "tree": "22952c9088272142f839f115caabd615a89b7b5d"
+  },
+  {
+    "effect": "limiter",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09804821014404297,
+    "log": "limiter-fmt-0058.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "b38b50366e6b18d84c26bd053df2bfe69b8bd79b",
+    "tree": "f1457a06d085ea6546d2e62bcb14d821271577f3"
+  },
+  {
+    "effect": "limiter",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.7454755306243896,
+    "log": "limiter-test-0059.log",
+    "log_sha256": "7f63ea2ee73f6e3ee99d69a1aa6b63d70b3937c022b1f054a11ae181d26c421f",
+    "commit": "b38b50366e6b18d84c26bd053df2bfe69b8bd79b",
+    "tree": "f1457a06d085ea6546d2e62bcb14d821271577f3"
+  },
+  {
+    "effect": "limiter",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7631711959838867,
+    "log": "limiter-clippy-0060.log",
+    "log_sha256": "eaf1616ec509b5da6cae72f8a249fb2502512cbba02a5de62ef5686bf4e92e4e",
+    "commit": "b38b50366e6b18d84c26bd053df2bfe69b8bd79b",
+    "tree": "f1457a06d085ea6546d2e62bcb14d821271577f3"
+  },
+  {
+    "effect": "limiter",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 61.25881266593933,
+    "log": "limiter-abi-gui-0061.log",
+    "log_sha256": "1bbcaea1333be0db3dd9c6fe55e4515c6f1617f44b5754b9da8ee9a2343dd610",
+    "commit": "b38b50366e6b18d84c26bd053df2bfe69b8bd79b",
+    "tree": "f1457a06d085ea6546d2e62bcb14d821271577f3"
+  },
+  {
+    "effect": "limiter",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/limiter/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.014089345932006836,
+    "log": "limiter-validator-0062.log",
+    "log_sha256": "d1e98d9365d620f0a7d64f203996f14793c05a16f012328039ecf3f70a1fe2c5",
+    "commit": "b38b50366e6b18d84c26bd053df2bfe69b8bd79b",
+    "tree": "f1457a06d085ea6546d2e62bcb14d821271577f3"
+  },
+  {
+    "effect": "limiter",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.229067325592041,
+    "log": "limiter-windows-build-0063.log",
+    "log_sha256": "f7af988d559e1ce762ed5b073e7d26b0b66ce7e9302f7b8a0bc75888226e08b6",
+    "commit": "b38b50366e6b18d84c26bd053df2bfe69b8bd79b",
+    "tree": "f1457a06d085ea6546d2e62bcb14d821271577f3"
+  },
+  {
+    "effect": "reverb",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.08722424507141113,
+    "log": "reverb-fmt-0064.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "9d68a552eb56928dc6533c0db68ff21ca866c54d",
+    "tree": "06e7144178eb80010377ceee971f5c56aab029f1"
+  },
+  {
+    "effect": "reverb",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.714266061782837,
+    "log": "reverb-test-0065.log",
+    "log_sha256": "e3a31f14203f93e481ddb72370b18292c4ab43981e76f55510a39f215246e97e",
+    "commit": "9d68a552eb56928dc6533c0db68ff21ca866c54d",
+    "tree": "06e7144178eb80010377ceee971f5c56aab029f1"
+  },
+  {
+    "effect": "reverb",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7149229049682617,
+    "log": "reverb-clippy-0066.log",
+    "log_sha256": "ac918b2cbc07fa40412c81dfe2e3a0d782093bed38dc9f514ddd2c1d505ccaba",
+    "commit": "9d68a552eb56928dc6533c0db68ff21ca866c54d",
+    "tree": "06e7144178eb80010377ceee971f5c56aab029f1"
+  },
+  {
+    "effect": "reverb",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 62.4000883102417,
+    "log": "reverb-abi-gui-0067.log",
+    "log_sha256": "5c3f18a8e26d01c39c189f2e16571c5e60b7a25e13689256924d666cb8538ca3",
+    "commit": "9d68a552eb56928dc6533c0db68ff21ca866c54d",
+    "tree": "06e7144178eb80010377ceee971f5c56aab029f1"
+  },
+  {
+    "effect": "reverb",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/reverb/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.010503053665161133,
+    "log": "reverb-validator-0068.log",
+    "log_sha256": "a591e2ae34980bb35a91a0800cf73d71987cbc88c8723d511f109259169775aa",
+    "commit": "9d68a552eb56928dc6533c0db68ff21ca866c54d",
+    "tree": "06e7144178eb80010377ceee971f5c56aab029f1"
+  },
+  {
+    "effect": "reverb",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.278693199157715,
+    "log": "reverb-windows-build-0069.log",
+    "log_sha256": "58f6984b908f8fc5f332bd182d9d79e645826100163076feaa4ca47242ad2d75",
+    "commit": "9d68a552eb56928dc6533c0db68ff21ca866c54d",
+    "tree": "06e7144178eb80010377ceee971f5c56aab029f1"
+  },
+  {
+    "effect": "chorus",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.08947587013244629,
+    "log": "chorus-fmt-0070.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "4d41f278ac8f74e954b87c836ba86e47e8cc7ed5",
+    "tree": "9e712a1fa853f951ad09244c9fa3a2f62cac723f"
+  },
+  {
+    "effect": "chorus",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.619272470474243,
+    "log": "chorus-test-0071.log",
+    "log_sha256": "20e4a59022eaf6abd4f4063292974b734232ce9aafdf6b32843ded2406572897",
+    "commit": "4d41f278ac8f74e954b87c836ba86e47e8cc7ed5",
+    "tree": "9e712a1fa853f951ad09244c9fa3a2f62cac723f"
+  },
+  {
+    "effect": "chorus",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7294573783874512,
+    "log": "chorus-clippy-0072.log",
+    "log_sha256": "00e753895c3a626381526a5b7546f6be75ae36b8bdf4ff7432ff80fc8f9a06f2",
+    "commit": "4d41f278ac8f74e954b87c836ba86e47e8cc7ed5",
+    "tree": "9e712a1fa853f951ad09244c9fa3a2f62cac723f"
+  },
+  {
+    "effect": "chorus",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 62.45518779754639,
+    "log": "chorus-abi-gui-0073.log",
+    "log_sha256": "216dc6fdee272a5d43bac1bc19f3ad735a800f49a6921c5fbab2563c66924334",
+    "commit": "4d41f278ac8f74e954b87c836ba86e47e8cc7ed5",
+    "tree": "9e712a1fa853f951ad09244c9fa3a2f62cac723f"
+  },
+  {
+    "effect": "chorus",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/chorus/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.006905555725097656,
+    "log": "chorus-validator-0074.log",
+    "log_sha256": "448c8f69475e5663fd2e5ec01e9fdbb8a001387ccc99143382e6dd1d8f7c1ae3",
+    "commit": "4d41f278ac8f74e954b87c836ba86e47e8cc7ed5",
+    "tree": "9e712a1fa853f951ad09244c9fa3a2f62cac723f"
+  },
+  {
+    "effect": "chorus",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.266192436218262,
+    "log": "chorus-windows-build-0075.log",
+    "log_sha256": "b5a435ebba5828f9d8ec83d031c42813cba6a74dda8686ade4ea0b4700620e6a",
+    "commit": "4d41f278ac8f74e954b87c836ba86e47e8cc7ed5",
+    "tree": "9e712a1fa853f951ad09244c9fa3a2f62cac723f"
+  },
+  {
+    "effect": "phaser",
+    "stage": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09537172317504883,
+    "log": "phaser-fmt-0076.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit": "840a80525bc63f3fd16a4462b43c2f11601d0a81",
+    "tree": "69cbcd5a622cd42ebfb41b120592aca7d2ab46ba"
+  },
+  {
+    "effect": "phaser",
+    "stage": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit_code": 0,
+    "seconds": 2.6523122787475586,
+    "log": "phaser-test-0077.log",
+    "log_sha256": "61fd95fa8bb8163d0b983f34cfaad23c9c416174562c8618991244f14d514119",
+    "commit": "840a80525bc63f3fd16a4462b43c2f11601d0a81",
+    "tree": "69cbcd5a622cd42ebfb41b120592aca7d2ab46ba"
+  },
+  {
+    "effect": "phaser",
+    "stage": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7568051815032959,
+    "log": "phaser-clippy-0078.log",
+    "log_sha256": "2003675841aab40ca75dfe41fd6f147b32174aa78988ea4769267a0eecb0c2c5",
+    "commit": "840a80525bc63f3fd16a4462b43c2f11601d0a81",
+    "tree": "69cbcd5a622cd42ebfb41b120592aca7d2ab46ba"
+  },
+  {
+    "effect": "phaser",
+    "stage": "abi-gui",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1800x1000x24",
+      "python3",
+      "scripts/check-abi.py",
+      "--gui"
+    ],
+    "exit_code": 0,
+    "seconds": 63.8369836807251,
+    "log": "phaser-abi-gui-0079.log",
+    "log_sha256": "134b4b192ae25827ef1fd84122f33e06392e58518e82a2010d8c5c3c3b224874",
+    "commit": "840a80525bc63f3fd16a4462b43c2f11601d0a81",
+    "tree": "69cbcd5a622cd42ebfb41b120592aca7d2ab46ba"
+  },
+  {
+    "effect": "phaser",
+    "stage": "validator",
+    "command": [
+      "@VALIDATION_BUILD@/bin/Release/validator",
+      "@EXPERIMENT_ROOT@/after/phaser/target/vst3/SampleVsti.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.006279468536376953,
+    "log": "phaser-validator-0080.log",
+    "log_sha256": "908f8cedb7e82e81aa476a51e4cbc798e07255bd7c4d90c8d51e409c09f038b1",
+    "commit": "840a80525bc63f3fd16a4462b43c2f11601d0a81",
+    "tree": "69cbcd5a622cd42ebfb41b120592aca7d2ab46ba"
+  },
+  {
+    "effect": "phaser",
+    "stage": "windows-build",
+    "command": [
+      "python3",
+      "scripts/build-vst3.py",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 4.36783766746521,
+    "log": "phaser-windows-build-0081.log",
+    "log_sha256": "4c1bda84149261b8db3786e1ace4d6f5f2a3a36c7a9992634cc7d72370bbf28c",
+    "commit": "840a80525bc63f3fd16a4462b43c2f11601d0a81",
+    "tree": "69cbcd5a622cd42ebfb41b120592aca7d2ab46ba"
+  }
+]

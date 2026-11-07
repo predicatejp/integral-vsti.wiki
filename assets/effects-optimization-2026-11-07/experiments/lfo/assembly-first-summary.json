@@ -1,0 +1,76 @@
+{
+  "phaser_base_set": {
+    "assembly_lines": 103,
+    "division_instructions": [
+      "divpd\t%xmm0, %xmm1",
+      "divsd\t.LCPI8_2(%rip), %xmm0",
+      "divsd\t192(%rbx), %xmm0",
+      "divpd\t%xmm1, %xmm0"
+    ],
+    "calls": [
+      "callq\t*sin@GOTPCREL(%rip)",
+      "callq\t*exp2@GOTPCREL(%rip)",
+      "callq\t*tan@GOTPCREL(%rip)"
+    ],
+    "packed_multiply_count": 0
+  },
+  "phaser_first_set": {
+    "assembly_lines": 98,
+    "division_instructions": [
+      "divsd\t184(%rbx), %xmm2",
+      "divsd\t.LCPI10_1(%rip), %xmm0",
+      "divpd\t%xmm1, %xmm0"
+    ],
+    "calls": [
+      "callq\t*sin@GOTPCREL(%rip)",
+      "callq\t*exp2@GOTPCREL(%rip)",
+      "callq\t*tan@GOTPCREL(%rip)"
+    ],
+    "packed_multiply_count": 0
+  },
+  "flanger_base_set": {
+    "assembly_lines": 96,
+    "division_instructions": [
+      "divpd\t%xmm1, %xmm2"
+    ],
+    "calls": [
+      "callq\t*sin@GOTPCREL(%rip)"
+    ],
+    "packed_multiply_count": 2
+  },
+  "flanger_first_set": {
+    "assembly_lines": 91,
+    "division_instructions": [
+      "divsd\t152(%rbx), %xmm1"
+    ],
+    "calls": [
+      "callq\t*sin@GOTPCREL(%rip)"
+    ],
+    "packed_multiply_count": 2
+  },
+  "phaser_base_sample": {
+    "assembly_lines": 195,
+    "division_instructions": [
+      "divsd\t.LCPI7_0(%rip), %xmm0",
+      "divsd\t192(%r14), %xmm0",
+      "divpd\t%xmm1, %xmm0"
+    ],
+    "calls": [
+      "callq\t*exp2@GOTPCREL(%rip)",
+      "callq\t*tan@GOTPCREL(%rip)"
+    ],
+    "packed_multiply_count": 21
+  },
+  "phaser_first_sample": {
+    "assembly_lines": 180,
+    "division_instructions": [
+      "divsd\t.LCPI9_0(%rip), %xmm0",
+      "divpd\t%xmm1, %xmm0"
+    ],
+    "calls": [
+      "callq\t*exp2@GOTPCREL(%rip)",
+      "callq\t*tan@GOTPCREL(%rip)"
+    ],
+    "packed_multiply_count": 21
+  }
+}

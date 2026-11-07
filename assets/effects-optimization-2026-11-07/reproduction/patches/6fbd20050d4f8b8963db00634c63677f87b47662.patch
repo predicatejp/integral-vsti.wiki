@@ -1,0 +1,1612 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index c1728a7d3504ec787b847d624c096d48cbf0dd82..3d1572c0a38cdc2cd32e38d4d4b5c3b27de8136b 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -58,7 +58,7 @@
+ - 音源方式・主要機能: 各3発振器を持つ1〜32個の独立Voiceによる多声音音源。サイン波・三角波・矩形波・ノコギリ波・ホワイトノイズに対応。既定はサイン波。音量・カットオフ用の独立した線形AHDSRエンベロープ。同一ノートの1〜7ボイスユニゾン。
+ - 現在の入出力: 音声入力なし、ステレオ出力1バス、イベント入力1バス（Note On / Note Off）。float32/float64対応。
+ - サンプルレートは44.1 kHz以上の有限値を受理し、範囲外はVST3の`setupProcessing`で拒否する。フィルタも同じ下限を検証し、カットオフは内部で20〜20,000 Hzにクランプする。
+-- 現在の操作・保存: VST3のWaveform（5択）、AHDSRの5パラメーター、Unison、Detune、Polyphony、Filter、Cutoff、Resonance、Phase（3択）、Volume、Cutoff AHDSRとAmount、Width、Pan。Osc1 Volume、Osc2/3のWaveform・Tune・Volume・Modも公開する。Clipper type・Gain・Mixも公開する。eguiで34パラメーターを操作し、IBStreamで保存・復元。内蔵SineはIUnitInfoとProgram選択パラメーターでDAWへ公開する（ホスト公開は計35パラメーター）。
++- 現在の操作・保存: VST3のWaveform（5択）、AHDSRの5パラメーター、Unison、Detune、Polyphony、Filter、Cutoff、Resonance、Phase（3択）、Volume、Cutoff AHDSRとAmount、Width、Pan。Osc1 Volume、Osc2/3のWaveform・Tune・Volume・Modも公開する。Clipper type・Gain・MixとLimiterの操作値も公開する。eguiで38パラメーターを操作し、IBStreamで保存・復元。内蔵SineはIUnitInfoとProgram選択パラメーターでDAWへ公開する（ホスト公開は計39パラメーター）。
+ 
+ このプロジェクトの開発対象は音源プラグイン。ホストの実装を開発範囲へ追加しないこと。
+ バス構成、最大同時発音数、サンプル精度、対応サンプルレート、MIDI機能、独自GUIの有無は、実装時に対応範囲を明記すること。
+@@ -135,7 +135,7 @@ MiriやRustのカバレッジだけで、ホストとのABI互換性を検証済
+ - Note Offは対応する全枠をreleaseする。同じnoteId、またはID未提供の同チャンネル・同音高が複数あれば全一致に適用する。上書きした旧IDへのNote Offでは新しいノートを消さない。
+ - Polyphonyの減少時は範囲外の枠を即時停止し、次のIDを新しい枠数の剰余へ変更する。増加時に停止済みノートを復活させない。最大32枠を初期化時に確保し、処理中は動的に確保・解放しない。
+ - Widthは0〜100%（初期値0）、Panは−100〜＋100%（初期値0）。GUIは1%刻みの整数tickとし、VST3は連続値とする。`W=Width/100`、`P=Pan/100`、ユニゾン位置`s=2k/(N−1)−1`（1ボイスは0）から`p=P+(1−|P|)*W*s`を求める。equal-powerの左右倍率は`√2*cos((p+1)*π/4)`と`√2*sin((p+1)*π/4)`。Osc1用定位係数とOsc2/3共通のPan倍率はSynthesizerStateに保持し、Voiceの音量処理へ参照で渡す。実発音数・有効なWidth・Panの変更時に、既存の四半周期正弦波表を線形補間して計算する。倍率の最大絶対誤差は4.17×10⁻⁷、二乗和の最大絶対偏差は1.18×10⁻⁶以内とする。中央は左右1、端点の無音側は厳密に0とする。Detune=0では1ボイス相当を維持し、Widthを適用しない。各Voiceのフィルタは左右独立の履歴と共通係数を持ち、左右別に合成する。
+-- 合成音数による音量補正は各オシレータのユニゾンに限定する。ポリフォニー出力は各オシレータの単純加算とし、音数による正規化やクリッピングを追加しない。全Voiceのディストーション出力を加算した後、Volume（−60〜＋12 dB、−60 dB位置は−∞、初期値0 dB）を適用する。振幅倍率は`10^(dB / 20)`とし、Volume変更時だけ計算してSynthesizerStateに保持する。
++- 合成音数による音量補正は各オシレータのユニゾンに限定する。ポリフォニー出力は各オシレータの単純加算とし、音数による正規化やクリッピングを追加しない。全Voiceのディストーション出力を加算し、Limiterを通した後、Volume（−60〜＋12 dB、−60 dB位置は−∞、初期値0 dB）を適用する。振幅倍率は`10^(dB / 20)`とし、Volume変更時だけ計算してSynthesizerStateに保持する。
+ 
+ - フィルタはVoiceのディストーション直前に置き、TPT SVFのlow・band・high出力と、外側のタイプ選択・1段／2段・Noneを分離する。内部フィルタへ具体的なHzとQ（0.5〜10）を渡し、既定値はUI／VST3設定側に置く。ノート基準のCutoff（−2400〜9600 cent）をHzへ換算する。
+ - 全Volumeは−60〜＋12 dB・0.1 dB刻みとし、−60 dB位置を−∞（完全消音）として扱う。Osc1とMasterの初期値は0 dB、Osc2/3は−∞。発音中は消音された発振器の位相・乱数も進める。3発振器の合成後に共通AHDSR、Voiceのフィルタを適用する。Tuneはフィルタの基準ノート周波数へ影響させない。
+@@ -155,10 +155,12 @@ MiriやRustのカバレッジだけで、ホストとのABI互換性を検証済
+ 
+ - ディストーションは各Voiceのフィルタ直後で左右独立に適用する。Clipper typeはNone（初期値・全体バイパス）/Soft（tanh）/Hard（±1）。Gainは0〜48 dB（初期値0）、GUIは0.1 dB刻み。Mixは原音と処理音の線形混合で0〜100%（初期値100）、GUIは1%刻み。原音側へGainを掛けない。DistortionがVoiceと左右ごとのADAA履歴を所有する。Gainの線形換算は設定変更時だけ行う。GUIはFilterの下に配置し、タイプは選択リスト、Gain・Mixは整数tickのノブとする。
+ 
+-- Distortionはホストレートの2階ADAAに固定する。各VoiceのSVF後でGain・Clipper・ADAAを適用し、全Voice加算後にMasterを掛ける。Dryは1サンプルの純遅延だけを通し、出力時点のMixでWetと混合する。申告遅延はClipper=Noneでも1サンプルとする。Clipper変更はWetの32サンプルのフェードアウト・2サンプルの履歴充填・32サンプルのフェードインとし、Dryとノートの時間を継続する。履歴は初期化時に確保し、処理中に確保しない。GUIにはClipper type・Gain・Mixを配置する。
++- Distortionはホストレートの2階ADAAに固定する。各VoiceのSVF後でGain・Clipper・ADAAを適用し、全Voice加算後にLimiterを通してMasterを掛ける。Dryは1サンプルの純遅延だけを通し、出力時点のMixでWetと混合する。Distortion単体はClipper=Noneでも1サンプル遅延し、Limiterを含む申告は241サンプルとする。Clipper変更はWetの32サンプルのフェードアウト・2サンプルの履歴充填・32サンプルのフェードインとし、Dryとノートの時間を継続する。履歴は初期化時に確保し、処理中に確保しない。GUIにはClipper type・Gain・Mixを配置する。
+ 
+ - 位相変調を受ける周期波は2階ADAAで生成する。対応するModが0なら通常の波形読出しとする。変調後位相の直前2点をユニゾンごとに保持し、位相の周期折返しを履歴にも反映する。ノート・波形・有効ユニゾン数の変更時は履歴を初期化する。2階原始関数テーブルは共有の静的データとし、大きい帯域テーブルは対称性で半周期に折り畳む。1階原始関数と生波形はその微分から求める。処理中に確保・読込みを行わない。
+ 
++- Limiterは全Voiceの合成後・Master前へ左右sample peakのMax＋Boxとして置く。固定240 sampleの先読みと共通gainを使用し、Offでも同じ純遅延を通す。VST3申告は既存Distortionを含む241 sampleとする。既存の主パネルを維持して右へ操作欄を追加する。
++
+ ### 状態保存とGUI
+ 
+ - 内蔵音色は編集値と独立して定義し、IUnitInfoの一覧とkIsProgramChangeのProgramパラメーターで公開する。SineはOsc1のみ0 dB、Osc2/3はSine・Tune=0・−∞・Mod=0とし、1ボイス・ユニゾン1・フィルタ無効・定位中央・Volume=0 dB、両AHDSRはA/H/D/R=0 ms・S=1・Cutoff Amount=0とする。同じ番号の再選択でも読み直す。同位置ではProgram→個別パラメーター→ノートの順に適用し、保存時には編集後の実際の音色設定を保持する。
+@@ -169,7 +171,7 @@ MiriやRustのカバレッジだけで、ホストとのABI互換性を検証済
+ - 状態データの読み書き結果、長さ、値の範囲を検証し、破損・途中切れ・未対応バージョンで不正な状態を適用しないこと。
+ - 処理中の状態保存・復元とDSPのデータ共有を設計し、音声スレッドをブロックしないこと。設定の復元と、発音中のボイスや残響履歴の完全な復元を同一視しないこと。
+ - GUIはegui 0.37.0・egui_glow 0.37.0・baseview 0.4.2のOpenGL描画を使用する。GPUは描画専用とし、DSPでは使用しない。LinuxはX11EmbedWindowIDとIPlugFrameから取得するIRunLoop、WindowsはHWNDを使う。
+-- GUIは941×672物理ピクセルの固定サイズ、ライトテーマとする。標準フォントは21.6px、見出しは28.8pxとする。上部に43.2px高のタイトルバーを置き、Sample VSTiと発音数を示す32枠の点灯インジケーターを表示する。発音数インジケータの上に同幅の出力ピークメータを並べる。Master後の左右最大サンプルピークを−60〜＋12 dBFSで表示し、0 dBFSまでは明るい緑、超えた部分は明るい赤とし、発音数の点灯色も同じ明るい緑に揃える。0 dBFSの境界線を示す。音声ブロックごとにatomicで最大値を蓄積し、GUIタイマーが読み取ってクリアする。未点灯部分は白に近い色とする。表示は48 dB/秒で減衰する。発音数は音量AHDSRのリリース中を含むVoice数とし、ユニゾンや発振器の個数は加算しない。音声ブロック末尾にatomicで更新し、GUIは既存タイマーで変化を検出する。処理停止時は0に戻す。主要配置は左にOsc1/2/3の縦並び、中央上段にAmp、その下にカットオフAHDSRを統合したFilter・Distortion、右にMasterとする。ユーザーの明示的な指示なしに、この主要配置を変更しない。AmpのAHDSRは横一列とする。各行のノブは均等割りし、ノブ行は96px高、外周・グループ間・枠内の左右余白は9.6pxに統一する。各列の下端を揃え、見出しの下に残る高さは上余白・行間・下余白へ均等配分する。見出し行とドロップダウンは33.6px高とする。パネル内部だけでなく、ウィンドウ全体に空き領域が残っていないことを描画画像で確認する。WaveformとFilterのドロップダウンはタイトルの右に置く。Waveform・Filter・Phaseは全選択肢が収まる高さのリストとし、スクロールバーを表示しない。配色は淡いグリーンの背景・白いノブ・深緑のアクセントで統一し、ノブは目盛りと値の円弧を表示する。Tune・Pan・Cutoff Amountの円弧は中央のゼロから伸ばす。Masterは172.8px幅とし、Phaseラベルと選択欄を左揃えで上下にまとめ、その下にPoly・Vol・Panを縦に並べる。Osc1はWaveform・Unison・Detune・Width・Vol、Osc2/3はWaveform・Tune・Vol・Mod、Masterは共通Phase・Polyphony・Volume・Panを操作する。余白はコンパクトに保つ。ノブは直径52.8pxとし、省略名A/H/D/S/R・Uni・Det・Poly・Vol・F・Res・Amtを下に表示する。WaveformとPhaseのドロップダウンとAHDSRの5ノブ、Unison（1ボイス刻み）とDetune（1 cent刻み）、Polyphony（1刻み）の整数ノブをマウスで操作する。Filterの7択とCutoff（0〜1200 tickを10 cent刻みへ換算）、Resonance（0〜950 tickをQ=0.5〜10へ換算）、全Volume（tick=0は−∞、1〜720を−59.9〜＋12 dBへ0.1 dB刻みで換算）も操作する。カットオフ用AHDSRも同じ時間軸・Sustain軸で操作し、Cutoff Amountは0〜960 tickを−4800〜＋4800 centへ10 cent刻みで換算する。CutoffのVST3公開値は連続値、初期値は4800 cent、Resonanceの初期値はQ=1とする。時間軸は0ms専用の左端、次が1ms、以降100tickで10倍。sustainは線形。任意倍率・自由なサイズ変更は未対応。
++- GUIは1238×672物理ピクセルの固定サイズ、ライトテーマとする。標準フォントは21.6px、見出しは28.8pxとする。上部に43.2px高のタイトルバーを置き、Sample VSTiと発音数を示す32枠の点灯インジケーターを表示する。発音数インジケータの上に同幅の出力ピークメータを並べる。Master後の左右最大サンプルピークを−60〜＋12 dBFSで表示し、0 dBFSまでは明るい緑、超えた部分は明るい赤とし、発音数の点灯色も同じ明るい緑に揃える。0 dBFSの境界線を示す。音声ブロックごとにatomicで最大値を蓄積し、GUIタイマーが読み取ってクリアする。未点灯部分は白に近い色とする。表示は48 dB/秒で減衰する。発音数は音量AHDSRのリリース中を含むVoice数とし、ユニゾンや発振器の個数は加算しない。音声ブロック末尾にatomicで更新し、GUIは既存タイマーで変化を検出する。処理停止時は0に戻す。主要配置は左にOsc1/2/3の縦並び、中央上段にAmp、その下にカットオフAHDSRを統合したFilter・Distortion、右にMasterとする。ユーザーの明示的な指示なしに、この主要配置を変更しない。AmpのAHDSRは横一列とする。各行のノブは均等割りし、ノブ行は96px高、外周・グループ間・枠内の左右余白は9.6pxに統一する。各列の下端を揃え、見出しの下に残る高さは上余白・行間・下余白へ均等配分する。見出し行とドロップダウンは33.6px高とする。パネル内部だけでなく、ウィンドウ全体に空き領域が残っていないことを描画画像で確認する。WaveformとFilterのドロップダウンはタイトルの右に置く。Waveform・Filter・Phaseは全選択肢が収まる高さのリストとし、スクロールバーを表示しない。配色は淡いグリーンの背景・白いノブ・深緑のアクセントで統一し、ノブは目盛りと値の円弧を表示する。Tune・Pan・Cutoff Amountの円弧は中央のゼロから伸ばす。Masterは172.8px幅とし、Phaseラベルと選択欄を左揃えで上下にまとめ、その下にPoly・Vol・Panを縦に並べる。Osc1はWaveform・Unison・Detune・Width・Vol、Osc2/3はWaveform・Tune・Vol・Mod、Masterは共通Phase・Polyphony・Volume・Panを操作する。余白はコンパクトに保つ。ノブは直径52.8pxとし、省略名A/H/D/S/R・Uni・Det・Poly・Vol・F・Res・Amtを下に表示する。WaveformとPhaseのドロップダウンとAHDSRの5ノブ、Unison（1ボイス刻み）とDetune（1 cent刻み）、Polyphony（1刻み）の整数ノブをマウスで操作する。Filterの7択とCutoff（0〜1200 tickを10 cent刻みへ換算）、Resonance（0〜950 tickをQ=0.5〜10へ換算）、全Volume（tick=0は−∞、1〜720を−59.9〜＋12 dBへ0.1 dB刻みで換算）も操作する。カットオフ用AHDSRも同じ時間軸・Sustain軸で操作し、Cutoff Amountは0〜960 tickを−4800〜＋4800 centへ10 cent刻みで換算する。CutoffのVST3公開値は連続値、初期値は4800 cent、Resonanceの初期値はQ=1とする。時間軸は0ms専用の左端、次が1ms、以降100tickで10倍。sustainは線形。任意倍率・自由なサイズ変更は未対応。
+ - GUIの編集通知はホストのUIスレッドに配送し、描画処理中にはホストを呼ばない。UI専用の32件キューは1件をノブの終了通知用に予約する。途中の値変更が満杯で破棄されても、終了時に最終値とendEditを通知する。
+ - ノブの目盛り位置と強調する基準点は`src/editor.rs`の`knob_marks`でノブごとに整数tickとして定義する。時間の桁・オクターブ・0 dB・定位中央など実単位の意味に沿わせ、目盛りは円弧ガイドから直接伸ばす。基準点と両端の目盛りはガイドと同じ色・2px幅の長い線で示す。値と目盛りの角度は同じtick軸で計算する。
+ - ノブの1tickに必要な上下移動量は`src/editor.rs`の`KNOB_PIXELS_PER_TICK`でノブごとの正の整数として定義する。Cutoff・Resonance・Cutoff Amount・各Volは2物理px、時間（A/H/D/R）・Tune・Distortion Gainは3物理px、その他は4物理pxを使う。Uniは32物理px、Polyは8物理pxとする。1tick未満の移動量を蓄積する。吸着対象はCutoff・Tune・Cutoff Amountの1200 cent刻み、Master・Osc1/2/3のVolの6 dB刻み、Panの中央に限定し、`is_detent`で定義する。全ての吸着位置に描画目盛りを設ける。最大・最小値には吸着させない。吸着中の内部位置は0〜`KNOB_DETENT_PIXELS`（80物理px）とし、小さい側から進入したら0、大きい側から進入したら80、吸着点から操作を開始したら中間の40で初期化する。減少方向で0へ到達すると小さい側、増加方向で80へ到達すると大きい側へ抜ける。方向反転時も内部位置を継続し、入った側へすぐ戻せるようにする。大きな移動でも途中の吸着値で必要な距離を消費する。調整中はノブ中央直上に「正式名称\n現在値」の2行オーバーレイを中央揃えで表示する。全パラメーターで268.8×72 pxに固定し、画面外へ出る場合は枠全体が画面内に収まる位置へ補正する。Unison・Polyphonyのオーバーレイは整数、連続パラメーターは小数点以下最大3桁と単位を表示し、不要な末尾のゼロを省く。カーソル操作はドラッグ期間に限定し、復帰をホストへのendEdit通知の成否に依存させない。Windowsのノブ操作ではキーボードフォーカスを取得・変更しない。開始時のフォーカスと前面ウィンドウをStateへ記録し、既存タイマーでその変化・Esc・キャプチャ解除を検出して終了する。Linuxでは終了時に子が保持しているフォーカスをホストの親へ戻す。他へ移ったフォーカスは奪わない。
+diff --git a/README.md b/README.md
+index 37e6e77d6f74c5ab10eea757b0f6e93337a9995f..1ee9665f283a1fe0fc6df8216f8dc5238461864b 100644
+--- a/README.md
++++ b/README.md
+@@ -343,8 +343,8 @@ Sustainも整数tick（0〜100）を保持し、`音量 = tick / 100` に換算
+ Controllerの `setParamNormalized` は表示値を更新し、DSPの更新はホストが渡す変更キューを通じて行います。
+ 
+ 保存・復元には標準の `IComponent::getState/setState` と `IBStream` を使用します。
+-保存形式v17は276バイト（`SVST`、バージョンu32、波形番号u32、実単位のAttack/Hold/Decay/Sustain/Release/Unison/Detune/Polyphony/Filter/Cutoff/Resonance/Phase/Volume/Cutoff Attack/Cutoff Hold/Cutoff Decay/Cutoff Sustain/Cutoff Release/Cutoff Amount/Width/Pan/Osc1 Volume/Osc2 Waveform/Osc2 Tune/Osc2 Volume/Osc3 Waveform/Osc3 Tune/Osc3 Volume/Osc2 Mod/Osc3 Mod/Clipper type/Gain/Mixを各f64。little endian）です。
+-読み込みは現行形式v17のみです。異なるバージョン・空データ・不正値・途中切れは拒否し、現在の設定を保持します。
++保存形式v25は308バイト（`SVST`、バージョンu32、波形番号u32、実単位のAttack/Hold/Decay/Sustain/Release/Unison/Detune/Polyphony/Filter/Cutoff/Resonance/Phase/Volume/Cutoff Attack/Cutoff Hold/Cutoff Decay/Cutoff Sustain/Cutoff Release/Cutoff Amount/Width/Pan/Osc1 Volume/Osc2 Waveform/Osc2 Tune/Osc2 Volume/Osc3 Waveform/Osc3 Tune/Osc3 Volume/Osc2 Mod/Osc3 Mod/Clipper type/Gain/Mix/Limiter/Ceiling/Limiter Release/Input Gainを各f64。little endian）です。
++読み込みは現行形式v25のみです。異なるバージョン・空データ・不正値・途中切れは拒否し、現在の設定を保持します。
+ `setState` はProcessorと同一インスタンスのControllerの値を復元し、DSPには次の音声処理ブロックから適用します。
+ 標準の `setComponentState` によるControllerの同期にも対応します。
+ 位相・乱数状態・発音中のノートは保存・復元の対象にせず、Controller固有の保存状態は空です。
+@@ -353,7 +353,7 @@ Controllerの `setParamNormalized` は表示値を更新し、DSPの更新はホ
+ ## 内蔵プリセット
+ 
+ DAWのVST3プログラム一覧で「Factory → Sine」を選択できます。`IUnitInfo`でルートユニット0、
+-プログラム一覧0、音色番号0の「Sine」を公開します。音色設定34個に加え、
++プログラム一覧0、音色番号0の「Sine」を公開します。音色設定38個に加え、
+ `Program`（ParamID `0x50524f47`、`kIsList | kIsProgramChange`）をホストへ公開します。
+ 一覧は1音色なので選択番号・正規化値は0です。表示方法はDAWのプログラム選択画面に従います。
+ 
+@@ -373,7 +373,7 @@ DAWのVST3プログラム一覧で「Factory → Sine」を選択できます。
+ ControllerはGUI表示を更新し、`kParamValuesChanged`でホストへ値の再取得を通知します。
+ 音声側はProgramの変更キューの時刻で切り替えます。同位置ではProgram、個別パラメーター、ノートの順に適用します。
+ 連続パラメーターに後続の変更点がある場合、切替時のプリセット値からその点まで補間します。
+-編集内容は実際の34設定として保存し、復元時にも編集後の値を保持します。
++編集内容は実際の38設定として保存し、復元時にも編集後の値を保持します。
+ 
+ 仕様: [VST3 Presets & Program Lists](https://steinbergmedia.github.io/vst3_dev_portal/pages/Technical%2BDocumentation/Presets%2BProgram%2BLists/Index.html)
+ 
+@@ -390,9 +390,9 @@ ControllerはGUI表示を更新し、`kParamValuesChanged`でホストへ値の
+ NoneはGainとMixを含めてバイパスします。Softは`tanh(x × gain)`、Hardは`clamp(x × gain, −1, 1)`で処理します。
+ Gainの線形倍率は`10^(dB/20)`です。Mixは0%でフィルタ出力の原音、100%で処理音になり、その間を線形混合します。Gain・Mixのオートメーションは正規化値を線形補間し、Clipper typeは変更点で切り替えます。
+ 
+-ディストーションはホストレートの2階ADAAで処理します。各Voiceのフィルタ出力へGain・Clipperを適用し、全Voiceを加算してMaster Volumeを掛けます。
+-Dryはフィルタ出力を加算してMaster Volumeと1サンプルの純遅延だけを適用し、出力時点のMixでWetと混合します。
+-Clipper=NoneではDryだけを出力し、クリップ・ADAAを省きます。ホストへの申告遅延も常に1サンプルです。
++ディストーションはホストレートの2階ADAAで処理します。各Voiceのフィルタ出力へGain・Clipperを適用し、全Voiceを加算します。
++Dryはフィルタ出力を加算して1サンプルの純遅延を通し、出力時点のMixでWetと混合してLimiter、Masterへ渡します。LimiterがOffの場合は従来のMaster適用時刻を保ちます。
++Clipper=NoneではDryだけを出力し、クリップ・ADAAを省きます。Distortion単体の遅延は1サンプルで、Limiterを含むホストへの申告は241サンプルです。
+ 
+ ADAA2による平均化はWetの高域特性に影響します。Dryは平均化を通しません。
+ Softの原始関数は1025点の共有テーブルから整合した多項式で求め、近接入力では差分の桁落ちを避ける式を使います。
+@@ -402,6 +402,28 @@ Hardは区分的な関数の積分を直接計算します。履歴はVoiceと
+ 切替中もDryとノート・位相・AHDSRの時間は継続します。停止中の設定は次の処理開始時に即時適用します。
+ Gain・Mixはホストから届いた変更点間をホストレートで補間し、最後の変更点以降は値を保持します。
+ 
++## Limiter
++
++全VoiceのDistortion出力を加算した後、Master Volumeの前に左右連動のsample-peak Limiterを置きます。
++左右の最大振幅を241 sampleの最大値窓へ渡し、即時上昇・Releaseによる下降と241 sampleの矩形平均を適用します。
++音声を240 sample遅らせ、現在のCeilingを超えない共通gainを左右へ掛けます。Masterはその後に適用するため、
++CeilingはMaster前の上限です。Input Gainは音声が遅延へ入る時点で適用します。
++
++先読みは固定240 sample（48 kHzで5 ms、44.1 kHzで約5.44 ms、96 kHzで2.5 ms）です。
++Offでも同じ純遅延を通し、既存のDistortion 1 sampleと合わせて241 sampleをVST3へ申告します。
++切替時にも音声・検出履歴を進め、停止時に全履歴を消去します。初期値と内蔵SineはOffです。
++
++| パラメーター | 範囲・初期値 | ParamID |
++| --- | --- | --- |
++| Limiter | Off / On・Off | `0x4c490000` |
++| Ceiling | −24〜0 dBFS・−1 dBFS、0.1 dB刻み | `0x4c490001` |
++| Release | 0〜10000 ms・100 ms、既存の対数tick | `0x4c490002` |
++| Input Gain | 0〜24 dB・0 dB、0.1 dB刻み | `0x4c490003` |
++
++Releaseは包絡の目標差が63.2%戻る時定数です。矩形平均を含む全体の復帰時間とは区別します。
++VST3の連続値は各変更点へ補間し、Off/Onは変更点で切り替えます。設定は現行308 byte形式で保存・復元します。
++操作盤の右側に専用パネルを配置します。
++
+ ## GUI
+ 
+ ホストのプラグイン画面に、ライトテーマの操作盤を表示します。上部のタイトルバーにSample VSTiと、発音数を示す32枠の点灯インジケーターを表示します。
+@@ -438,7 +460,7 @@ Windowsではノブ操作の開始・終了でキーボードフォーカスを
+ 選択肢・単位・整数tickの換算は`src/parameters.rs`で定義し、GUIとVST3 Controllerが共用します。
+ VST3の `IPlugView` を直接実装し、WindowsではHWND、LinuxではX11EmbedWindowIDへ埋め込みます。
+ Linuxではホストが `IPlugFrame` 経由で `Linux::IRunLoop` を提供する必要があります。Waylandへの直接埋め込みは未対応です。
+-サイズは941×672物理ピクセルで固定です。標準フォントは21.6px、見出しは28.8pxです。
++サイズは1238×672物理ピクセルで固定です。標準フォントは21.6px、見出しは28.8pxです。
+ `python3 scripts/check-abi.py --gui`では、実ウィンドウを撮影した通常画面・選択状態・操作中・発音中の画像を`target/gui-panel.png`、`target/gui-choices.png`、`target/gui-overlay.png`、`target/gui-voices.png`へ保存します。
+ Windowsでは、描画中に再描画と編集配送タイマーを意図的に再入させ、描画の延期と、描画終了後の編集通知を検証します。
+ 画面作成・描画・破棄と作成失敗時に、ホストのOpenGLコンテキストと描画先が復元されることも検証します。
+@@ -745,6 +767,7 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
+ - `src/envelope.rs`: 音量とカットオフで共用する正規化AHDSR計算と経過時間・再トリガー管理。
+ - `src/filter.rs`: TPT SVFの3出力と、フィルタタイプによる出力選択・多段化。
+ - `src/distortion.rs`: フィルタ後のプリゲイン・クリップ・1次／2次ADAA。`src/distortion/`はSoft用の原始関数と共有テーブル。
++- `src/limiter.rs`: 左右sample peakの最大値窓・矩形平均と240サンプル固定先読み。
+ - `src/synth.rs`: Voiceの循環割り当て・加算出力と、共通の定位係数・マスター音量の管理。
+ - `src/voice.rs`: Voiceごとのノート照合と3発振器加算 → 共通音量AHDSR → ステレオFilter → Distortionの処理パイプライン。
+ - `src/float_mode.rs`: 音声処理中の非正規化数処理モードの保存・切り替え・復元。
+diff --git a/benchmarks/dsp.rs b/benchmarks/dsp.rs
+index 7e3b035bfe91e1d80b8bbdc068bf9173bcf3d92b..6524b9d7254683d90dc4b36113d163ffedb74719 100644
+--- a/benchmarks/dsp.rs
++++ b/benchmarks/dsp.rs
+@@ -12,6 +12,8 @@ mod envelope;
+ mod filter;
+ #[path = "../src/float_mode.rs"]
+ mod float_mode;
++#[path = "../src/limiter.rs"]
++mod limiter;
+ #[path = "../src/oscillator.rs"]
+ mod oscillator;
+ #[path = "../src/parameters.rs"]
+diff --git a/benchmarks/standard.rs b/benchmarks/standard.rs
+index 5851c0b936672e30f66f2392d4918474cd14be85..8e30870036e75ec5d8207bdb47478cb3250b5ac1 100644
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -12,6 +12,8 @@ mod envelope;
+ mod filter;
+ #[path = "../src/float_mode.rs"]
+ mod float_mode;
++#[path = "../src/limiter.rs"]
++mod limiter;
+ #[path = "../src/oscillator.rs"]
+ mod oscillator;
+ #[path = "../src/parameters.rs"]
+@@ -67,6 +69,10 @@ const BASE: [f64; parameters::COUNT] = [
+     0.,
+     0.,
+     100.,
++    0.,
++    -1.,
++    100.,
++    0.,
+ ];
+ const BASS: &[(usize, f64)] = &[
+     (0, 3.),
+diff --git a/src/editor.rs b/src/editor.rs
+index 5c6a691b4419e0196e0380641f99b165b76bae8a..bf22d0480dc6ef7e9d677d940d290b0f7d50dcc1 100644
+--- a/src/editor.rs
++++ b/src/editor.rs
+@@ -28,7 +28,8 @@ use std::{
+ const KNOB_NAMES: [&str; parameters::COUNT] = [
+     "Waveform", "A", "H", "D", "S", "R", "Uni", "Det", "Poly", "Filter", "F", "Res", "Phase",
+     "Vol", "A", "H", "D", "S", "R", "Amt", "Width", "Pan", "Vol", "Waveform", "Tune", "Vol",
+-    "Waveform", "Tune", "Vol", "Mod", "Mod", "Clipper", "Gain", "Mix",
++    "Waveform", "Tune", "Vol", "Mod", "Mod", "Clipper", "Gain", "Mix", "Limiter", "Ceiling",
++    "Release", "Gain",
+ ];
+ 
+ /// 各ノブの1tickに必要な上下移動量（物理px、正の整数）。
+@@ -37,6 +38,7 @@ const KNOB_PIXELS_PER_TICK: [u32; parameters::COUNT] = [
+     3, 3, 3, 4, 3, 2, 4, 4, 2, // Cutoff envelope / Amount / Width / Pan / Osc1 Vol
+     4, 3, 2, 4, 3, 2, 4, 4, // Osc2 / Osc3
+     4, 3, 4, // Distortion
++    4, 3, 3, 3, // Limiter
+ ];
+ 
+ /// 吸着中の内部移動量の幅（物理px）。0で小さい側、80で大きい側へ抜ける。
+@@ -59,7 +61,7 @@ fn is_detent(index: usize, tick: u32) -> bool {
+ fn knob_marks(index: usize) -> (&'static [u32], u32) {
+     match index {
+         // 時間: 0 / 10 / 100 / 1000 / 10000 ms。0と隣接する1 msは省く。
+-        1 | 2 | 3 | 5 | 14 | 15 | 16 | 18 => (&[0, 101, 201, 301, 401], 0),
++        1 | 2 | 3 | 5 | 14 | 15 | 16 | 18 | 36 => (&[0, 101, 201, 301, 401], 0),
+         4 | 17 => (&[0, 25, 50, 75, 100], 100), // Sustain: 0〜1
+         6 => (&[0, 1, 2, 3, 4, 5, 6], 0),       // Unison: 1〜7
+         7 | 20 | 33 => (&[0, 25, 50, 75, 100], 0), // Detune / Width / Mix
+@@ -80,6 +82,7 @@ fn knob_marks(index: usize) -> (&'static [u32], u32) {
+         24 | 27 => (&[0, 120, 240, 360, 480], 240),                // Tune: −2〜+2 oct
+         29 | 30 => (&[0, 50, 100, 150, 200], 0),                   // 位相変調: 0〜2回転、半回転刻み
+         32 => (&[0, 120, 240, 360, 480], 0),                       // Gain: 0〜48 dB、12 dB刻み
++        35 | 37 => (&[0, 60, 120, 180, 240], 0),
+         _ => (&[], 0),
+     }
+ }
+@@ -690,7 +693,7 @@ impl WindowHandler for Editor {
+                 egui::FontId::proportional(24.0),
+                 INK,
+             );
+-            let meter_x = title.right() - GAP - 254.0;
++            let meter_x = 941.0 / UI_SCALE - GAP * 2.0 - 254.0;
+             let peak_db = self.state.borrow().peak_db;
+             let peak_rect = egui::Rect::from_min_size(
+                 egui::pos2(meter_x, title.center().y - 10.0),
+@@ -802,6 +805,12 @@ impl WindowHandler for Editor {
+                     &[&[8][..], &[13][..], &[21][..]][..],
+                     [master_x, GAP, 144.0, panel_height],
+                 ),
++                (
++                    "Limiter",
++                    &[34],
++                    &[&[35][..], &[36][..], &[37][..]][..],
++                    [master_x + 144.0 + GAP, GAP, 240.0, panel_height],
++                ),
+             ];
+             for (title, choices, rows, [x, y, width, height]) in groups {
+                 self.group(
+diff --git a/src/gui.rs b/src/gui.rs
+index 917949e4cac9dfc33364fde3cedb35c2cb443885..2d5f548dbe44e56f6c23257feaf6f1fe3ad53606 100644
+--- a/src/gui.rs
++++ b/src/gui.rs
+@@ -21,7 +21,7 @@ use std::{
+     },
+ };
+ 
+-const WIDTH: i32 = 941;
++const WIDTH: i32 = 1238;
+ const HEIGHT: i32 = 672;
+ const RECT: ViewRect = ViewRect {
+     left: 0,
+diff --git a/src/lib.rs b/src/lib.rs
+index efebece7b9b1bcb509d377dca7ce324fe44ddce1..ae94dca639bf73830e612d497d93b7664b92d49c 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -17,6 +17,7 @@ mod filter;
+ mod float_mode;
+ mod gui;
+ mod host;
++mod limiter;
+ mod oscillator;
+ mod parameters;
+ mod plugin;
+diff --git a/src/limiter.rs b/src/limiter.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d9e5e1c0acf27b4c0bfe0ade7c0bd5279644eb84
+--- /dev/null
++++ b/src/limiter.rs
+@@ -0,0 +1,287 @@
++// Copyright (C) 2026 Yusuke Oda
++// SPDX-License-Identifier: AGPL-3.0-only
++
++//! 左右sample peakの最大値窓と矩形平均による固定先読みリミッター。
++
++/// 48 kHzで5 ms。Offも同じサンプル数だけ遅らせる。
++pub const LATENCY: usize = 240;
++const WINDOW: usize = LATENCY + 1;
++// 検出窓は241サンプルのまま、queueの添字だけをmaskで折り返す。
++const QUEUE: usize = WINDOW.next_power_of_two();
++
++#[derive(Clone, Copy, PartialEq)]
++pub struct LimiterParameters {
++    /// Offでは同じ遅延を通した原音を返す。
++    pub enabled: bool,
++    /// Master前のsample peak上限（dBFS）。
++    pub ceiling_db: f64,
++    /// 検出包絡の下降時定数（ms）。
++    pub release_ms: f64,
++    /// 遅延へ入る時点で処理音へ掛ける増幅量（dB）。
++    pub input_gain_db: f64,
++}
++
++#[cfg_attr(test, derive(Clone))]
++struct LimiterState {
++    /// 現在の操作値。切替時も遅延と検出履歴を継続する。
++    parameters: LimiterParameters,
++    /// release係数を計算したサンプルレート。
++    sample_rate: f64,
++    /// 原音とInput Gain適用後の音声を各240 sample保持する。
++    dry: [[f64; 2]; LATENCY],
++    wet: [[f64; 2]; LATENCY],
++    /// 音声遅延の次の読出し・書込み位置。
++    delay_position: usize,
++    /// 減少順の最大値queue。各値は一度だけ追加・削除される。
++    peaks: [f64; QUEUE],
++    /// 各peakの入力sample番号。
++    indices: [u32; QUEUE],
++    /// queue先頭と有効要素数。
++    head: usize,
++    length: usize,
++    /// 現在の入力sample番号。差はwrapping_subで比較する。
++    frame: u32,
++    /// 即時上昇・一次releaseの包絡。
++    envelope: f64,
++    /// 矩形平均の履歴・総和・次の交換位置。
++    mean: [f64; WINDOW],
++    sum: f64,
++    mean_position: usize,
++    /// 平均窓の総和と比較する線形上限（Ceiling × WINDOW）。
++    ceiling_sum: f64,
++    /// 操作値変更時だけ計算する増幅率・release残留係数。
++    input_gain: f64,
++    release: f64,
++}
++
++#[cfg_attr(test, derive(Clone))]
++pub struct Limiter {
++    /// 固定サイズの音声・検出・平均履歴。
++    state: LimiterState,
++}
++
++impl Limiter {
++    pub fn new(parameters: LimiterParameters, sample_rate: f64) -> Self {
++        Self {
++            state: LimiterState {
++                parameters,
++                sample_rate,
++                dry: [[0.0; 2]; LATENCY],
++                wet: [[0.0; 2]; LATENCY],
++                delay_position: 0,
++                peaks: [0.0; QUEUE],
++                indices: [0; QUEUE],
++                head: 0,
++                length: 0,
++                frame: 0,
++                envelope: 0.0,
++                mean: [0.0; WINDOW],
++                sum: 0.0,
++                mean_position: 0,
++                ceiling_sum: (parameters.ceiling_db * (std::f64::consts::LOG2_10 / 20.0)).exp2()
++                    * WINDOW as f64,
++                input_gain: (parameters.input_gain_db * (std::f64::consts::LOG2_10 / 20.0)).exp2(),
++                release: coefficient(parameters.release_ms, sample_rate),
++            },
++        }
++    }
++
++    pub fn set_parameters(&mut self, parameters: LimiterParameters, sample_rate: f64) {
++        let old = self.state.parameters;
++        if parameters.ceiling_db != old.ceiling_db {
++            self.state.ceiling_sum =
++                (parameters.ceiling_db * (std::f64::consts::LOG2_10 / 20.0)).exp2() * WINDOW as f64;
++        }
++        if parameters.input_gain_db != old.input_gain_db {
++            self.state.input_gain =
++                (parameters.input_gain_db * (std::f64::consts::LOG2_10 / 20.0)).exp2();
++        }
++        if parameters.release_ms != old.release_ms || sample_rate != self.state.sample_rate {
++            self.state.release = coefficient(parameters.release_ms, sample_rate);
++        }
++        self.state.parameters = parameters;
++        self.state.sample_rate = sample_rate;
++    }
++
++    pub fn reset(&mut self) {
++        self.state.dry.fill([0.0; 2]);
++        self.state.wet.fill([0.0; 2]);
++        self.state.delay_position = 0;
++        self.state.head = 0;
++        self.state.length = 0;
++        self.state.frame = 0;
++        self.state.envelope = 0.0;
++        self.state.mean.fill(0.0);
++        self.state.sum = 0.0;
++        self.state.mean_position = 0;
++    }
++
++    /// inputはMaster前、bypassは元のMaster時刻を反映した信号。
++    /// On時の戻り値にだけ呼出し元が現在のMasterを適用する。
++    pub fn process_sample(&mut self, input: [f64; 2], bypass: [f64; 2]) -> [f64; 2] {
++        let input = input.map(|x| x * self.state.input_gain);
++        let dry = std::mem::replace(&mut self.state.dry[self.state.delay_position], bypass);
++        let wet = std::mem::replace(&mut self.state.wet[self.state.delay_position], input);
++        self.state.delay_position = if self.state.delay_position + 1 == LATENCY {
++            0
++        } else {
++            self.state.delay_position + 1
++        };
++        let peak = input[0].abs().max(input[1].abs());
++        if self.state.length > 0
++            && self
++                .state
++                .frame
++                .wrapping_sub(self.state.indices[self.state.head])
++                > LATENCY as u32
++        {
++            self.state.head = (self.state.head + 1) & (QUEUE - 1);
++            self.state.length -= 1;
++        }
++        while self.state.length > 0 {
++            let tail = (self.state.head + self.state.length - 1) & (QUEUE - 1);
++            if self.state.peaks[tail] > peak {
++                break;
++            }
++            self.state.length -= 1;
++        }
++        let tail = (self.state.head + self.state.length) & (QUEUE - 1);
++        self.state.peaks[tail] = peak;
++        self.state.indices[tail] = self.state.frame;
++        self.state.length += 1;
++        self.state.frame = self.state.frame.wrapping_add(1);
++        let maximum = self.state.peaks[self.state.head];
++        self.state.envelope =
++            maximum.max(maximum + self.state.release * (self.state.envelope - maximum));
++        let old = std::mem::replace(
++            &mut self.state.mean[self.state.mean_position],
++            self.state.envelope,
++        );
++        self.state.sum += self.state.envelope - old;
++        self.state.mean_position = if self.state.mean_position + 1 == WINDOW {
++            0
++        } else {
++            self.state.mean_position + 1
++        };
++        // 各窓が出力時刻のpeakを含む。比較と除算を総和の単位に揃える。
++        let sum = self.state.sum;
++        let gain = if sum > self.state.ceiling_sum {
++            self.state.ceiling_sum / sum
++        } else {
++            1.0
++        };
++        if self.state.parameters.enabled {
++            wet.map(|x| x * gain)
++        } else {
++            dry
++        }
++    }
++}
++
++fn coefficient(ms: f64, rate: f64) -> f64 {
++    if ms == 0.0 {
++        0.0
++    } else {
++        (-1000.0 * std::f64::consts::LOG2_E / (ms * rate)).exp2()
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn parameters() -> LimiterParameters {
++        LimiterParameters {
++            enabled: true,
++            ceiling_db: -1.0,
++            release_ms: 100.0,
++            input_gain_db: 6.0,
++        }
++    }
++
++    #[test]
++    fn bounds_samples_through_startup_and_rapid_level_changes() {
++        for rate in [44100.0, 48000.0, 96000.0] {
++            let mut p = parameters();
++            let mut limiter = Limiter::new(p, rate);
++            let mut history = std::collections::VecDeque::from(vec![[0.0; 2]; LATENCY]);
++            for n in 0..100_000 {
++                p.ceiling_db = if n % 997 < 500 { -1.0 } else { -12.0 };
++                p.input_gain_db = if n % 601 < 300 { 0.0 } else { 24.0 };
++                p.release_ms = if n % 577 < 200 { 0.0 } else { 100.0 };
++                limiter.set_parameters(p, rate);
++                let x = if n % 479 < 40 {
++                    0.0
++                } else {
++                    ((n as f64 * 0.7).sin() * 3.0).max(-2.0)
++                };
++                let input = [x, -0.25 * x];
++                let output = limiter.process_sample(input, input);
++                let ceiling = 10.0_f64.powf(p.ceiling_db / 20.0);
++                assert!(
++                    output[0].abs() <= ceiling + 1e-10,
++                    "{n}: {} > {ceiling}",
++                    output[0]
++                );
++                assert_eq!(output[1], -0.25 * output[0]);
++                assert!(output.into_iter().all(f64::is_finite));
++                history.push_back(input);
++                let delayed = history.pop_front().unwrap();
++                if n < LATENCY {
++                    assert_eq!(output, delayed);
++                }
++            }
++            limiter.reset();
++            for _ in 0..LATENCY * 2 {
++                assert_eq!(limiter.process_sample([0.0; 2], [0.0; 2]), [0.0; 2]);
++            }
++        }
++    }
++
++    #[test]
++    fn sample_number_wrap_preserves_the_detection_window() {
++        let mut p = parameters();
++        p.release_ms = 0.0;
++        for pattern in 0..3 {
++            let mut reference = Limiter::new(p, 48000.0);
++            let mut wrapped = reference.clone();
++            wrapped.state.frame = u32::MAX - LATENCY as u32;
++            for n in 0..WINDOW * 8 {
++                let x = match pattern {
++                    0 => 2.0 - (n % WINDOW) as f64 / WINDOW as f64,
++                    1 => (n % WINDOW) as f64 / WINDOW as f64,
++                    _ => {
++                        if n % WINDOW == 0 {
++                            2.0
++                        } else {
++                            0.0
++                        }
++                    }
++                };
++                let input = [x, -0.5 * x];
++                assert_eq!(
++                    wrapped.process_sample(input, input).map(f64::to_bits),
++                    reference.process_sample(input, input).map(f64::to_bits),
++                );
++            }
++        }
++    }
++
++    #[test]
++    fn bypass_is_exact_pure_delay_and_switch_keeps_the_signal_time() {
++        let mut p = parameters();
++        p.enabled = false;
++        let mut limiter = Limiter::new(p, 48000.0);
++        let mut reference = std::collections::VecDeque::from(vec![[0.0; 2]; LATENCY]);
++        for n in 0..2000 {
++            let input = [(n as f64 * 0.03).sin() * 0.01, 0.0];
++            reference.push_back(input);
++            let expected = reference.pop_front().unwrap();
++            assert_eq!(limiter.process_sample(input, input), expected);
++        }
++        p.enabled = true;
++        p.input_gain_db = 0.0;
++        // ゼロで埋め直さず、それまで継続した処理音を遅延位置から返す。
++        limiter.set_parameters(p, 48000.0);
++        assert_ne!(limiter.process_sample([0.0; 2], [0.0; 2]), [0.0; 2]);
++    }
++}
+diff --git a/src/parameters.rs b/src/parameters.rs
+index 73fe02bce7eaceb6df03be18dbf09419e66a634f..df39d89fec9a629e369a475468f1bd519a0fce28 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -7,11 +7,12 @@ use crate::abi::*;
+ use crate::distortion::{ClipperType, DistortionParameters};
+ use crate::envelope::{DEFAULT_ENVELOPE, EnvelopeParameters};
+ use crate::filter::FilterType;
++use crate::limiter::LimiterParameters;
+ use crate::oscillator::{PhaseMode, Waveform};
+ use std::ptr;
+ use std::sync::atomic::{AtomicU64, Ordering};
+ 
+-pub const COUNT: usize = 34;
++pub const COUNT: usize = 38;
+ /// Osc1・Osc2・Osc3のVolume設定位置。
+ pub const OSCILLATOR_VOLUMES: [usize; 3] = [22, 25, 28];
+ 
+@@ -46,6 +47,8 @@ pub const CLIPPER_TYPES: [ClipperType; 3] =
+     [ClipperType::None, ClipperType::Soft, ClipperType::Hard];
+ pub const CLIPPER_NAMES: [&str; 3] = ["None", "Soft", "Hard"];
+ 
++pub const LIMITER_MODES: [&str; 2] = ["Off", "On"];
++
+ pub const PHASE_MODES: [PhaseMode; 3] = [PhaseMode::Keep, PhaseMode::Zero, PhaseMode::Random];
+ pub const PHASE_NAMES: [&str; 3] = ["Keep", "Zero", "Random"];
+ 
+@@ -116,6 +119,10 @@ pub const IDS: [u32; COUNT] = [
+     0x43545950, // CTYP
+     0x43474149, // CGAI
+     0x434d4958, // CMIX
++    0x4c490000, // Limiter
++    0x4c490001, // Ceiling
++    0x4c490002, // Release
++    0x4c490003, // Input Gain
+ ];
+ pub const NAMES: [&str; COUNT] = [
+     "Osc1 Waveform",
+@@ -152,6 +159,10 @@ pub const NAMES: [&str; COUNT] = [
+     "Clipper type",
+     "Gain",
+     "Mix",
++    "Limiter",
++    "Limiter Ceiling",
++    "Limiter Release",
++    "Limiter Input Gain",
+ ];
+ /// 離散リストの表示順。連続値や数値ノブでは空のスライスを返す。
+ pub fn choices(index: usize) -> &'static [&'static str] {
+@@ -160,6 +171,7 @@ pub fn choices(index: usize) -> &'static [&'static str] {
+         9 => &FILTER_NAMES,
+         12 => &PHASE_NAMES,
+         31 => &CLIPPER_NAMES,
++        34 => &LIMITER_MODES,
+         _ => &[],
+     }
+ }
+@@ -178,6 +190,7 @@ pub fn max_tick(index: usize) -> u32 {
+             13 | 22 | 25 | 28 => 720,
+             24 | 27 | 32 => 480,
+             11 => 950,
++            35 | 37 => 240,
+             _ => 100,
+         }
+     }
+@@ -194,7 +207,7 @@ pub fn unit(index: usize) -> &'static str {
+         "ms"
+     } else {
+         match index {
+-            13 | 22 | 25 | 28 | 32 => "dB",
++            13 | 22 | 25 | 28 | 32 | 35 | 37 => "dB",
+             20 | 21 | 29 | 30 | 33 => "%",
+             7 | 10 | 19 | 24 | 27 => "cent",
+             _ => "",
+@@ -208,13 +221,13 @@ pub fn index(id: u32) -> Option<usize> {
+     IDS.iter().position(|&candidate| candidate == id)
+ }
+ pub fn is_time(index: usize) -> bool {
+-    matches!(index, 1 | 2 | 3 | 5 | 14 | 15 | 16 | 18)
++    matches!(index, 1 | 2 | 3 | 5 | 14 | 15 | 16 | 18 | 36)
+ }
+ /// 変更点まで直前の値を保持するパラメーター。Cutoffは連続値だが補間しない。
+ pub fn holds_between_points(index: usize) -> bool {
+     matches!(
+         index,
+-        0 | 6 | 8 | 9 | 10 | 12 | 23 | 26 | 31 | PROGRAM_INDEX
++        0 | 6 | 8 | 9 | 10 | 12 | 23 | 26 | 31 | 34 | PROGRAM_INDEX
+     )
+ }
+ /// GUIの整数tickを実単位へ換算する。時間0..=401、sustain/detune/width 0..=100、unison 0..=6、polyphony 0..=31、cutoff 0..=1200、resonance 0..=950、volume 0..=720（0は−∞）、cutoff amount 0..=960、pan 0..=200、tune 0..=480。
+@@ -235,7 +248,9 @@ pub fn tick_to_plain(index: usize, tick: u32) -> f64 {
+         match index {
+             6 | 8 => f64::from(tick) + 1.0,
+             7 | 9 | 20 | 29 | 30 | 31 | 33 => f64::from(tick),
+-            32 => f64::from(tick) / 10.0,
++            32 | 37 => f64::from(tick) / 10.0,
++            35 => f64::from(tick) / 10.0 - 24.0,
++            34 => f64::from(tick),
+             21 => f64::from(tick) - 100.0,
+             10 => f64::from(tick) * 10.0 - 2400.0,
+             11 => 0.5 + f64::from(tick) / 100.0,
+@@ -258,6 +273,9 @@ pub fn to_plain(index: usize, normalized: f64) -> f64 {
+     }
+     match index {
+         4 | 17 => return normalized,
++        34 => return f64::from(normalized >= 0.5),
++        35 => return normalized * 24.0 - 24.0,
++        37 => return normalized * 24.0,
+         6 => return (normalized * 7.0).floor().min(6.0) + 1.0,
+         7 | 20 | 33 => return normalized * 100.0,
+         32 => return normalized * 48.0,
+@@ -279,7 +297,13 @@ pub fn to_plain(index: usize, normalized: f64) -> f64 {
+     if tick <= 1.0 {
+         tick
+     } else {
+-        10.0_f64.powf((tick - 1.0) / 100.0).min(10000.0)
++        if matches!(index, 36) {
++            (((tick - 1.0) / 100.0) * std::f64::consts::LOG2_10)
++                .exp2()
++                .min(10000.0)
++        } else {
++            10.0_f64.powf((tick - 1.0) / 100.0).min(10000.0)
++        }
+     }
+ }
+ pub fn to_normalized(index: usize, plain: f64) -> f64 {
+@@ -295,6 +319,9 @@ pub fn to_normalized(index: usize, plain: f64) -> f64 {
+     }
+     match index {
+         4 | 17 => return plain,
++        34 => return plain.clamp(0.0, 1.0).round(),
++        35 => return (plain + 24.0) / 24.0,
++        37 => return plain / 24.0,
+         6 => return (plain.clamp(1.0, 7.0).round() - 1.0) / 6.0,
+         7 | 20 | 33 => return plain / 100.0,
+         32 => return plain / 48.0,
+@@ -325,6 +352,9 @@ pub fn valid_plain(index: usize, plain: f64) -> bool {
+     match index {
+         0 | 23 | 26 => (0.0..=4.0).contains(&plain) && plain.fract() == 0.0,
+         4 | 17 => (0.0..=1.0).contains(&plain),
++        34 => matches!(plain, 0.0 | 1.0),
++        35 => (-24.0..=0.0).contains(&plain),
++        37 => (0.0..=24.0).contains(&plain),
+         6 => (1.0..=7.0).contains(&plain) && plain.fract() == 0.0,
+         7 | 20 | 33 => (0.0..=100.0).contains(&plain),
+         29 | 30 => (0.0..=200.0).contains(&plain),
+@@ -345,7 +375,7 @@ pub fn canonical(index: usize, value: f64) -> f64 {
+         0.0 // 1音色の一覧は全正規化値を番号0へ対応させる。
+     } else if is_waveform(index) {
+         normalized(from_normalized(value).expect("validated normalized value"))
+-    } else if matches!(index, 6 | 8 | 9 | 12 | 31) {
++    } else if matches!(index, 6 | 8 | 9 | 12 | 31 | 34) {
+         to_normalized(index, to_plain(index, value))
+     } else {
+         value
+@@ -392,9 +422,22 @@ fn initial_values(p: EnvelopeParameters, filter: FilterType) -> [f64; COUNT] {
+         0.0,               // Clipper: None
+         0.0,               // Gain: 0 dB
+         100.0,             // Mix: 100%
++        0.0,               // Off
++        -1.0,              // Ceiling: -1 dBFS
++        100.0,             // Release: 100 ms
++        0.0,               // Input Gain: 0 dB
+     ];
+     std::array::from_fn(|i| to_normalized(i, plain[i]))
+ }
++pub fn limiter(values: &[f64; COUNT]) -> LimiterParameters {
++    LimiterParameters {
++        enabled: values[34] != 0.0,
++        ceiling_db: to_plain(35, values[35]),
++        release_ms: to_plain(36, values[36]),
++        input_gain_db: to_plain(37, values[37]),
++    }
++}
++
+ pub fn distortion(values: &[f64; COUNT]) -> DistortionParameters {
+     DistortionParameters {
+         clipper: CLIPPER_TYPES[to_plain(31, values[31]) as usize],
+@@ -604,9 +647,9 @@ impl<'a> ParameterPoints<'a> {
+     }
+ }
+ 
+-// v17: 固定276バイト。波形番号u32と、その他の実単位f64を保持する。
++// v25: 固定308バイト。波形番号u32と、その他の実単位f64を保持する。
+ const STATE_SIZE: usize = 12 + (COUNT - 1) * 8;
+-const STATE_HEADER: [u8; 8] = *b"SVST\x11\0\0\0";
++const STATE_HEADER: [u8; 8] = *b"SVST\x19\0\0\0";
+ 
+ /// SAFETY: streamは呼び出し中有効なホスト所有のIBStream、またはnull。
+ pub unsafe fn read_state(stream: This) -> Result<[f64; COUNT], TResult> {
+@@ -810,6 +853,10 @@ mod tests {
+             (31, 2),
+             (32, 480),
+             (33, 100),
++            (34, 1),
++            (35, 240),
++            (36, 401),
++            (37, 240),
+         ] {
+             for tick in 0..=max {
+                 let plain = tick_to_plain(index, tick);
+@@ -818,6 +865,9 @@ mod tests {
+                 assert!(
+                     to_plain(index, normalized) == plain
+                         || (to_plain(index, normalized) - plain).abs() < 2e-12
++                        // 追加FX時間はexp2換算の数ulpを相対誤差でも検証する。
++                        || (matches!(index, 36)
++                            && (to_plain(index, normalized) - plain).abs() <= plain.abs() * 2e-15)
+                 );
+                 assert_eq!((normalized * f64::from(max)).round() as u32, tick);
+                 if choices(index).is_empty() {
+@@ -874,6 +924,9 @@ mod tests {
+                 {
+                     values[14 + i] = to_normalized(14 + i, plain);
+                 }
++                for (offset, plain) in [1.0, -3.7, 183.5, 7.8].into_iter().enumerate() {
++                    values[34 + offset] = to_normalized(34 + offset, plain);
++                }
+                 assert_eq!(write_state(stream.cast(), values), OK);
+                 (*stream).position = 0;
+                 let restored = read_state(stream.cast()).unwrap();
+@@ -886,12 +939,14 @@ mod tests {
+                     assert_eq!(read_state(stream.cast()), Err(FALSE));
+                 }
+                 (*stream).length = STATE_SIZE;
+-                for version in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18] {
++                for version in (0..=u8::MAX).filter(|&v| v != STATE_HEADER[4]) {
+                     (*stream).bytes[4] = version;
+                     (*stream).position = 0;
+                     assert_eq!(read_state(stream.cast()), Err(FALSE));
+                 }
+-                (*stream).bytes[4] = 16;
++                (*stream).bytes[4] = STATE_HEADER[4];
++                (*stream).position = 0;
++                assert!(read_state(stream.cast()).is_ok());
+                 // ボイス数の範囲外・端数、detuneの範囲外/非有限を拒否。
+                 for (index, bad) in [
+                     (6, 0.0_f64),
+@@ -955,6 +1010,19 @@ mod tests {
+                     (33, -0.1),
+                     (33, 100.1),
+                     (33, f64::INFINITY),
++                    (34, -1.0),
++                    (34, 0.5),
++                    (34, 2.0),
++                    (34, f64::NAN),
++                    (35, -24.1),
++                    (35, 0.1),
++                    (35, f64::INFINITY),
++                    (36, -0.1),
++                    (36, 10000.1),
++                    (36, f64::NAN),
++                    (37, -0.1),
++                    (37, 24.1),
++                    (37, f64::INFINITY),
+                 ] {
+                     let offset = 12 + (index - 1) * 8;
+                     let original: [u8; 8] =
+diff --git a/src/plugin.rs b/src/plugin.rs
+index c92f2f6b3020e3c346202ffb85d59b41f89c0d9b..7ef4fce69043a7f9a4626f3791b57a61433515e6 100644
+--- a/src/plugin.rs
++++ b/src/plugin.rs
+@@ -737,7 +737,7 @@ unsafe extern "system" fn can_process_sample_size(_: This, size: i32) -> TResult
+ }
+ 
+ unsafe extern "system" fn latency_samples(_: This) -> u32 {
+-    crate::distortion::LATENCY as u32
++    (crate::distortion::LATENCY + crate::limiter::LATENCY) as u32
+ }
+ 
+ unsafe extern "system" fn zero(_: This) -> u32 {
+@@ -1120,6 +1120,7 @@ mod meter_tests {
+                 0.0,
+                 1.0,
+             );
++            synth.generate_samples(&mut [[0.0; 2]; crate::limiter::LATENCY]);
+             let mut left = [0.0_f64; 64];
+             let mut right = [0.0_f64; 64];
+             let mut channels = [left.as_mut_ptr().cast(), right.as_mut_ptr().cast()];
+@@ -1135,11 +1136,16 @@ mod meter_tests {
+             data.outputs = &mut bus;
+             assert_eq!(process(component, &mut data), OK);
+             assert!(left.iter().all(|&v| v.abs() < 1e-15));
+-            let expected = right.iter().fold(0.0_f64, |p, v| p.max(v.abs())) as f32;
++            let mut expected = right.iter().fold(0.0_f64, |p, v| p.max(v.abs())) as f32;
+             assert!(expected > 0.1 && expected < 0.3);
+             values[13] = parameters::to_normalized(13, f64::NEG_INFINITY);
+             plugin.processor_parameters.store(values);
+             assert_eq!(process(component, &mut data), OK);
++            expected = expected.max(right.iter().fold(0.0_f64, |p, v| p.max(v.abs())) as f32);
++            for _ in 0..crate::limiter::LATENCY.div_ceil(64) {
++                assert_eq!(process(component, &mut data), OK);
++                expected = expected.max(right.iter().fold(0.0_f64, |p, v| p.max(v.abs())) as f32);
++            }
+             data.num_samples = 0;
+             assert_eq!(process(component, &mut data), OK);
+             assert_eq!(
+@@ -1150,7 +1156,9 @@ mod meter_tests {
+             assert_eq!(process(component, &mut data), OK);
+             assert_eq!(plugin.output_peak.load(Ordering::Relaxed), 0);
+             plugin.processor_parameters.store(parameters::sine_preset());
+-            assert_eq!(process(component, &mut data), OK);
++            for _ in 0..=crate::limiter::LATENCY.div_ceil(64) {
++                assert_eq!(process(component, &mut data), OK);
++            }
+             assert!(plugin.output_peak.load(Ordering::Relaxed) > 0);
+             assert_eq!(set_processing(component, 0), OK);
+             assert_eq!(plugin.output_peak.load(Ordering::Relaxed), 0);
+diff --git a/src/synth.rs b/src/synth.rs
+index 6a00d1bbac879a23140b72c2cd2a97d5b9f07152..619b08051f062dc266bca43f4b3ce30391a1a865 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -1,8 +1,9 @@
+ // Copyright (C) 2026 Yusuke Oda
+ // SPDX-License-Identifier: AGPL-3.0-only
+ 
++use crate::limiter::Limiter;
+ #[cfg(test)]
+-use crate::distortion::LATENCY;
++const LATENCY: usize = crate::distortion::LATENCY + crate::limiter::LATENCY;
+ use crate::distortion::{ClipperType, DistortionParameters};
+ use crate::envelope::DEFAULT_ENVELOPE;
+ use crate::oscillator::{PanningGains, panning_gains};
+@@ -10,6 +11,8 @@ use crate::parameters;
+ use crate::voice::{Note, Voice};
+ 
+ #[cfg_attr(test, derive(Clone))]
++// エフェクトのサイズ変更で共通状態の配置が動かないよう、宣言順を固定する。
++#[repr(C)]
+ pub struct SynthesizerState {
+     /// 最大32枠を初期化時に確保し、音声処理中は確保・解放しない。
+     voices: [Voice; 32],
+@@ -39,8 +42,12 @@ pub struct SynthesizerState {
+     unused_pending: bool,
+     /// Dryは平均化を通さず、1サンプルの純遅延だけを掛ける。
+     previous_dry: [f64; 2],
++    /// Dryの1サンプル遅延へ対応するMaster倍率。Off時の既存操作時刻を保つ。
++    previous_master_gain: f64,
+     /// 現在のクリップ設定。線形Gainは設定変更時に計算する。
+     distortion: DistortionParameters,
++    /// 全Voiceの合成後へ適用する左右連動リミッター。
++    limiter: Limiter,
+ }
+ 
+ /// Synthesizerの処理を担当し、専用のStateを所有するコンポーネント。
+@@ -68,6 +75,8 @@ impl Synthesizer {
+                 started: false,
+                 unused_pending: false,
+                 previous_dry: [0.0; 2],
++                previous_master_gain: 1.0,
++                limiter: Limiter::new(parameters::limiter(&parameters::defaults()), 44100.0),
+                 distortion: parameters::distortion(&parameters::defaults()),
+             }),
+         }
+@@ -75,6 +84,9 @@ impl Synthesizer {
+ 
+     pub fn set_sample_rate(&mut self, sample_rate: f64) {
+         self.state.sample_rate = sample_rate;
++        self.state
++            .limiter
++            .set_parameters(parameters::limiter(&self.state.parameters), sample_rate);
+     }
+ 
+     pub fn parameters(&self) -> [f64; parameters::COUNT] {
+@@ -239,6 +251,11 @@ impl Synthesizer {
+                 voice.set_resonance(resonance_q);
+             }
+         }
++        if values[34..] != previous[34..] {
++            self.state
++                .limiter
++                .set_parameters(parameters::limiter(&values), self.state.sample_rate);
++        }
+         let clipper_changed = values[31] != previous[31];
+         self.state.parameters = values;
+         if clipper_changed && !self.state.started {
+@@ -276,6 +293,8 @@ impl Synthesizer {
+ 
+     pub fn stop(&mut self) {
+         self.state.previous_dry = [0.0; 2];
++        self.state.previous_master_gain = self.state.master_gain;
++        self.state.limiter.reset();
+         self.state.started = false;
+         self.state.used_voices = 0;
+         self.state.unused_pending = true;
+@@ -310,7 +329,6 @@ impl Synthesizer {
+         }
+         self.state.started = true;
+         let clipper = self.state.processing;
+-        let gain = self.state.master_gain;
+         output.fill([0.0; 2]);
+         if clipper == ClipperType::None {
+             for chunk in output.chunks_mut(32) {
+@@ -329,8 +347,8 @@ impl Synthesizer {
+                 }
+             }
+             for out in output {
+-                let current = out.map(|v| v * gain);
+-                *out = std::mem::replace(&mut self.state.previous_dry, current);
++                let dry = std::mem::replace(&mut self.state.previous_dry, *out);
++                *out = self.finish_sample(dry, [0.0; 2], 0.0, 1.0);
+             }
+         } else {
+             for chunk in output.chunks_mut(32) {
+@@ -356,11 +374,8 @@ impl Synthesizer {
+                     }
+                 }
+                 for (out, dry) in chunk.iter_mut().zip(&dry) {
+-                    let dry =
+-                        std::mem::replace(&mut self.state.previous_dry, dry.map(|v| v * gain));
+-                    *out = std::array::from_fn(|ch| {
+-                        dry[ch] * (1.0 - distortion.mix) + (out[ch] * gain) * distortion.mix
+-                    });
++                    let dry = std::mem::replace(&mut self.state.previous_dry, *dry);
++                    *out = self.finish_sample(dry, *out, distortion.mix, 1.0);
+                 }
+             }
+         }
+@@ -382,7 +397,7 @@ impl Synthesizer {
+         let mut dry = [0.0; 2];
+         let mut wet = [0.0; 2];
+         if clipper == ClipperType::None {
+-            dry = self.mix_sample();
++            dry = self.mix_voice_sample();
+         } else {
+             let mut distortion = self.state.distortion;
+             distortion.clipper = clipper;
+@@ -398,8 +413,6 @@ impl Synthesizer {
+                     wet[ch] += output[ch];
+                 }
+             }
+-            dry = dry.map(|x| x * self.state.master_gain);
+-            wet = wet.map(|x| x * self.state.master_gain);
+         }
+         let dry = std::mem::replace(&mut self.state.previous_dry, dry);
+         let remaining = self.state.transition;
+@@ -416,7 +429,23 @@ impl Synthesizer {
+             self.state.distortion.mix
+         };
+         // Dryをフェードやフィルタへ通さず、ホストレートで最後に混合する。
+-        std::array::from_fn(|ch| dry[ch] * (1.0 - mix) + wet[ch] * mix * gain)
++        self.finish_sample(dry, wet, mix, gain)
++    }
++
++    /// Offは従来のMaster適用時刻を保った信号を純遅延する。
++    fn finish_sample(&mut self, dry: [f64; 2], wet: [f64; 2], mix: f64, fade: f64) -> [f64; 2] {
++        let gain = self.state.master_gain;
++        let previous_gain = std::mem::replace(&mut self.state.previous_master_gain, gain);
++        let bypass = std::array::from_fn(|ch| {
++            (dry[ch] * previous_gain) * (1.0 - mix) + (wet[ch] * gain) * mix * fade
++        });
++        let input = std::array::from_fn(|ch| dry[ch] * (1.0 - mix) + wet[ch] * mix * fade);
++        let output = self.state.limiter.process_sample(input, bypass);
++        if self.state.parameters[34] == 0.0 {
++            output
++        } else {
++            output.map(|sample| sample * gain)
++        }
+     }
+ 
+     /// 未使用枠の遅延停止を消化し、後続ノートと同時刻の停止として残さない。
+@@ -436,8 +465,8 @@ impl Synthesizer {
+         self.state.unused_pending = false;
+     }
+ 
+-    /// フィルタまでのVoice出力を加算しMasterを適用する。
+-    fn mix_sample(&mut self) -> [f64; 2] {
++    /// フィルタまでのVoice出力を加算する。
++    fn mix_voice_sample(&mut self) -> [f64; 2] {
+         let mut sum = [0.0; 2];
+         for voice in &mut self.state.voices[..self.state.used_voices] {
+             let sample = voice.generate_sample(
+@@ -448,7 +477,13 @@ impl Synthesizer {
+             sum[0] += sample[0];
+             sum[1] += sample[1];
+         }
+-        sum.map(|sample| sample * self.state.master_gain)
++        sum
++    }
++
++    #[cfg(test)]
++    fn mix_sample(&mut self) -> [f64; 2] {
++        self.mix_voice_sample()
++            .map(|sample| sample * self.state.master_gain)
+     }
+ }
+ 
+@@ -471,6 +506,44 @@ mod tests {
+         Note { id, channel, pitch }
+     }
+ 
++    #[test]
++    fn limiter_bounds_the_sum_before_master_and_matches_variable_blocks() {
++        for rate in [44100.0, 48000.0, 96000.0] {
++            let mut values = parameters::sine_preset();
++            values[8] = parameters::to_normalized(8, 4.0);
++            values[34] = 1.0;
++            values[37] = parameters::to_normalized(37, 12.0);
++            let mut actual = Synthesizer::new();
++            actual.set_sample_rate(rate);
++            actual.set_parameters(values);
++            for (id, pitch) in [48, 55, 60, 67].into_iter().enumerate() {
++                actual.note_on(note(id as i32, 0, pitch), 0.0, 1.0);
++            }
++            let mut scalar = actual.clone();
++            for ceiling in [-1.0, -12.0, -3.0] {
++                values[35] = parameters::to_normalized(35, ceiling);
++                actual.set_parameters(values);
++                scalar.set_parameters(values);
++                for length in [1, 7, 32, 257, 511] {
++                    let mut output = vec![[0.0; 2]; length];
++                    actual.generate_samples(&mut output);
++                    for sample in output {
++                        assert_eq!(sample, scalar.generate_sample());
++                        assert!(
++                            sample
++                                .into_iter()
++                                .all(|x| x.abs() <= 10.0_f64.powf(ceiling / 20.0) + 1e-10)
++                        );
++                    }
++                }
++            }
++            actual.stop();
++            for _ in 0..LATENCY + 1 {
++                assert_eq!(actual.generate_sample(), [0.0; 2]);
++            }
++        }
++    }
++
+     #[test]
+     fn unused_stop_is_consumed_only_after_a_valid_sample() {
+         for resized in [false, true] {
+@@ -513,7 +586,7 @@ mod tests {
+                 let next = note(2, 0, 69);
+                 assert!(synth.note_on(next, 0.0, 1.0));
+                 synth.note_off(next);
+-                let mut output = [[0.0; 2]; 64];
++                let mut output = [[0.0; 2]; 64 + crate::limiter::LATENCY];
+                 synth.generate_samples(&mut output);
+                 let peak = output.iter().flatten().fold(0.0_f64, |p, v| p.max(v.abs()));
+                 let advanced = matches!(advance, 2 | 3 | 5);
+@@ -1374,6 +1447,8 @@ mod distortion_tests {
+             let mut bypass = p;
+             bypass[31] = 0.0;
+             dry.set_parameters(bypass);
++            let mut mix_history =
++                std::collections::VecDeque::from(vec![0.0; crate::limiter::LATENCY]);
+             for n in 0..500 {
+                 // Gainの段差・ランプ、Mixの急変。Mixは遅延前の値を使わない。
+                 p[32] = (n % 71) as f64 / 70.0;
+@@ -1389,8 +1464,11 @@ mod distortion_tests {
+                 let dry_sample = dry.generate_sample();
+                 let wet_sample = wet.generate_sample();
+                 let actual = mixed.generate_sample();
++                mix_history.push_back(mix);
++                let delayed_mix = mix_history.pop_front().unwrap();
+                 for ch in 0..2 {
+-                    let expected = dry_sample[ch] * (1.0 - mix) + wet_sample[ch] * mix;
++                    let expected =
++                        dry_sample[ch] * (1.0 - delayed_mix) + wet_sample[ch] * delayed_mix;
+                     assert_eq!(actual[ch], expected);
+                     assert!(actual[ch].is_finite());
+                 }
+@@ -1462,7 +1540,7 @@ mod distortion_tests {
+                 s.note_on(note, 0.0, 1.0);
+                 synth.note_on(note, 0.0, 1.0);
+             }
+-            for n in 0..220 {
++            for n in 0..220 + crate::limiter::LATENCY {
+                 if n == 80 {
+                     let note = Note {
+                         id: 1,
+@@ -1505,10 +1583,10 @@ mod distortion_tests {
+                 }
+                 p[31] = parameters::to_normalized(31, target);
+                 synth.set_parameters(p);
+-                for n in 0..66 {
++                for n in 0..66 + crate::limiter::LATENCY {
+                     let out = synth.generate_sample();
+                     assert!(out.into_iter().all(f64::is_finite));
+-                    if (32..34).contains(&n) {
++                    if (32 + crate::limiter::LATENCY..34 + crate::limiter::LATENCY).contains(&n) {
+                         assert_eq!(out, [0.0; 2]);
+                     }
+                     assert_eq!(synth.active_voice_count(), 1);
+diff --git a/src/tests.rs b/src/tests.rs
+index 9532ea5a9ec0edfb0cb1f577c720b8b3df779d24..2e1ce0e3154083ed81573b8622e32686df5085a9 100644
+--- a/src/tests.rs
++++ b/src/tests.rs
+@@ -110,7 +110,7 @@ fn interfaces_share_identity_and_own_the_instance() {
+         assert_eq!((component_table.unknown.release)(component), 1);
+         // ファクトリーとComponentの参照を解放してもProcessorの所有参照は有効。
+         assert_eq!((factory_table.unknown.release)(factory), 0);
+-        assert_eq!((processor_table.get_latency_samples)(processor), 1);
++        assert_eq!((processor_table.get_latency_samples)(processor), 241);
+         assert_eq!((processor_table.unknown.release)(processor), 0);
+     }
+ }
+@@ -373,7 +373,7 @@ fn check_host_events(activate_events: bool) {
+         };
+         assert_eq!((pt.process)(processor, &mut data), OK);
+         let release_start = 0.5 * (2.0 * step - step * step);
+-        assert!((*sample_ptr - 0.5 * step * std::f64::consts::SQRT_2 * sine(1.0)).abs() < 1e-14);
++        assert_eq!(*sample_ptr, 0.0);
+         (*events_ptr).event.event_type = 0;
+         (*events_ptr).event.payload = EventPayload {
+             note_on: NoteOnEvent {
+@@ -387,19 +387,31 @@ fn check_host_events(activate_events: bool) {
+         };
+         assert_eq!((pt.process)(processor, &mut data), OK);
+         let restart = release_start * (1.0 - 1000.0 / setup.sample_rate / 100.0);
+-        assert!((*sample_ptr - release_start * std::f64::consts::SQRT_2 * sine(3.0)).abs() < 1e-14);
++        assert_eq!(*sample_ptr, 0.0);
+         data.input_events = ptr::null_mut();
+         data.input_parameter_changes = ptr::null_mut();
+         // 1サンプル前の再トリガー開始値を確認し、その後も位相を進める。
+         for n in 0..69 {
+             assert_eq!((pt.process)(processor, &mut data), OK);
+             if n == 0 {
+-                assert!(
+-                    (*sample_ptr - restart * std::f64::consts::SQRT_2 * sine(5.0)).abs() < 1e-14
+-                );
++                assert_eq!(*sample_ptr, 0.0);
+             }
+             assert!(sample_ptr.read().is_finite());
+         }
++        // 固定先読みを通過した同じイベント位置で、解析的な包絡と位相を照合する。
++        let expected_events = [
++            0.5 * step * std::f64::consts::SQRT_2 * sine(1.0),
++            release_start * std::f64::consts::SQRT_2 * sine(3.0),
++            restart * std::f64::consts::SQRT_2 * sine(5.0),
++        ];
++        for n in 0..crate::limiter::LATENCY {
++            assert_eq!((pt.process)(processor, &mut data), OK);
++            for (i, expected) in expected_events.iter().enumerate() {
++                if 74 + n == crate::limiter::LATENCY + 3 + i {
++                    assert!((sample_ptr.read() - expected).abs() < 1e-14);
++                }
++            }
++        }
+         data.input_events = events_ptr.cast();
+         data.input_parameter_changes = ptr::from_mut(&mut bypass_changes).cast();
+         assert_eq!((pt.set_processing)(processor, 0), OK);
+@@ -424,16 +436,15 @@ fn check_host_events(activate_events: bool) {
+         assert_eq!((pt.set_processing)(processor, 1), OK);
+         assert_eq!((pt.process)(processor, &mut data), OK);
+         let peak = 0.5 * step * std::f64::consts::SQRT_2;
+-        let expected_sine = [0.0, 0.0, peak * sine(76.0), 2.0 * peak * sine(77.0)];
+-        for (actual, expected) in sample_ptr
+-            .cast::<[f64; 4]>()
+-            .read()
+-            .into_iter()
+-            .zip(expected_sine)
+-        {
+-            assert!((actual - expected).abs() < 1e-14);
+-        }
+-        assert_eq!((*data.outputs).silence_flags, 0);
++        let phase_offset = crate::limiter::LATENCY as f64;
++        let mut expected_audio = vec![
++            0.0,
++            0.0,
++            peak * sine(76.0 + phase_offset),
++            2.0 * peak * sine(77.0 + phase_offset),
++        ];
++        let mut actual_audio = sample_ptr.cast::<[f64; 4]>().read().to_vec();
++        assert_eq!((*data.outputs).silence_flags, STEREO);
+         // 借用キュー経由で矩形波へ変更し、Miriでも入れ子の生ポインターを検査する。
+         let mut point = TestPoint {
+             vtable: &POINT_TABLE,
+@@ -451,26 +462,40 @@ fn check_host_events(activate_events: bool) {
+         let square = |n: usize| {
+             crate::oscillator::reference::audio_sample(
+                 crate::oscillator::Waveform::Square,
+-                (n + 75) as f64 / 128.0,
++                (n + 75 + crate::limiter::LATENCY) as f64 / 128.0,
+                 1.0 / 128.0,
+             ) * n as f64
+                 * 0.5
+                 * step
+         };
+-        let expected = [3.0 * peak * sine(78.0), square(4), square(5), square(6)];
+-        for (actual, expected) in sample_ptr
+-            .cast::<[f64; 4]>()
+-            .read()
+-            .into_iter()
+-            .zip(expected)
+-        {
+-            assert!((actual - expected).abs() < 1e-7);
+-        }
++        expected_audio.extend([
++            3.0 * peak * sine(78.0 + phase_offset),
++            square(4),
++            square(5),
++            square(6),
++        ]);
++        actual_audio.extend(sample_ptr.cast::<[f64; 4]>().read());
+         data.num_samples = 1;
+         data.input_parameter_changes = ptr::null_mut();
+         for n in 7..76 {
+             assert_eq!((pt.process)(processor, &mut data), OK);
+-            assert!((sample_ptr.read() - square(n)).abs() < 1e-7);
++            expected_audio.push(square(n));
++            actual_audio.push(sample_ptr.read());
++        }
++        for _ in 0..crate::limiter::LATENCY {
++            assert_eq!((pt.process)(processor, &mut data), OK);
++            actual_audio.push(sample_ptr.read());
++        }
++        assert!(
++            actual_audio[..crate::limiter::LATENCY]
++                .iter()
++                .all(|&x| x == 0.0)
++        );
++        for (actual, expected) in actual_audio[crate::limiter::LATENCY..]
++            .iter()
++            .zip(expected_audio)
++        {
++            assert!((actual - expected).abs() < 1e-7);
+         }
+         assert_eq!((pt.set_processing)(processor, 0), OK);
+         data.num_samples = 0;
+@@ -648,11 +673,11 @@ fn editor_owns_controller_and_has_fixed_size() {
+             bottom: 0,
+         };
+         assert_eq!((vt.get_size)(view, &mut rect), OK);
+-        assert_eq!((rect.right, rect.bottom), (941, 672));
++        assert_eq!((rect.right, rect.bottom), (1238, 672));
+         rect.right = 800;
+         assert_eq!((vt.on_size)(view, &rect), FALSE);
+         assert_eq!((vt.check_size_constraint)(view, &mut rect), OK);
+-        assert_eq!((rect.right, rect.bottom), (941, 672));
++        assert_eq!((rect.right, rect.bottom), (1238, 672));
+         assert_eq!((vt.on_size)(view, &rect), OK);
+         assert_eq!((vt.removed)(view), OK);
+         assert_eq!((vt.unknown.release)(view), 0);
+diff --git a/tests/abi-smoke.cpp b/tests/abi-smoke.cpp
+index 0f7a832b604361e46bd0f87e5eddc06f4bfc4306..9d32776dce85562c7055ec8b05a5c9979b969825 100644
+--- a/tests/abi-smoke.cpp
++++ b/tests/abi-smoke.cpp
+@@ -352,7 +352,7 @@ void checkParameters(IComponent* component, IAudioProcessor* processor, IEditCon
+     assert(info.id == waveformId && info.stepCount == 4 && info.defaultNormalizedValue == 0.0);
+     assert(info.unitId == 0 && info.flags == (ParameterInfo::kCanAutomate | ParameterInfo::kIsList));
+     assert(std::u16string(info.title) == u"Osc1 Waveform");
+-    assert(controller->getParameterInfo(35, info) == kInvalidArgument);
++    assert(controller->getParameterInfo(39, info) == kInvalidArgument);
+     const std::array<std::u16string, 5> names {u"Sine", u"Triangle", u"Square", u"Sawtooth", u"Noise"};
+     for (size_t i = 0; i < names.size(); ++i) {
+         const double normalized = static_cast<double>(i) / 4.0;
+@@ -380,7 +380,7 @@ void checkParameters(IComponent* component, IAudioProcessor* processor, IEditCon
+     assert(controller->setParamNormalized(0, 0.0) == kInvalidArgument);
+     StateStream initial;
+     assert(component->getState(&initial) == kResultOk);
+-    assert(initial.bytes.size() == 276 && initial.bytes[4] == 17 && initial.bytes[8] == 0);
++    assert(initial.bytes.size() == 308 && initial.bytes[4] == 25 && initial.bytes[8] == 0);
+     configureEnvelope(processor, true);
+     // Controllerへの表示更新だけではProcessorの値は変わらない。
+     assert(controller->getParamNormalized(waveformId) == 1.0);
+@@ -570,7 +570,7 @@ void checkEnvelope(IComponent* component, IAudioProcessor* processor, IEditContr
+     check({.3, .25, .2, .15}); // offset=-1の0.7からoffset=3の0.3へ線形補間。
+     changes.queues.clear(); check({.15, .15});
+     StateStream saved; assert(component->getState(&saved) == kResultOk);
+-    assert(saved.bytes.size() == 276 && saved.bytes[4] == 17);
++    assert(saved.bytes.size() == 308 && saved.bytes[4] == 25);
+     assert(controller->setComponentState(&saved) == kResultOk);
+     assert(std::abs(controller->getParamNormalized(envelopeIds[3]) - .3) < 1e-12);
+     // 不正な時間値はControllerにもDSPにも適用しない。
+@@ -646,7 +646,7 @@ void checkUnison(IComponent* component, IAudioProcessor* processor, IEditControl
+         events.values.clear(); previousCount = n; previousDetune = target;
+     }
+     StateStream saved; assert(component->getState(&saved) == kResultOk);
+-    assert(saved.bytes.size() == 276 && saved.bytes[4] == 17);
++    assert(saved.bytes.size() == 308 && saved.bytes[4] == 25);
+     assert(controller->setComponentState(&saved) == kResultOk);
+     assert(controller->getParamNormalized(unisonId) == 1.0);
+     assert(controller->getParamNormalized(detuneId) == 1.0);
+@@ -748,7 +748,7 @@ void checkPolyphony(IComponent* component, IAudioProcessor* processor, IEditCont
+     events.values = {note(true, 0, 200, 12, 0, .5f), note(false, 0, 100, 12)};
+     check({15.75, 15.75});
+     StateStream saved; assert(component->getState(&saved) == kResultOk);
+-    assert(saved.bytes.size() == 276 && saved.bytes[4] == 17);
++    assert(saved.bytes.size() == 308 && saved.bytes[4] == 25);
+     assert(controller->setComponentState(&saved) == kResultOk);
+     assert(controller->getParamNormalized(polyphonyId) == 1.0);
+     // 次の割り当て位置は2。減少で範囲外の音を止め、増加しても復活させない。
+@@ -839,8 +839,8 @@ void checkFilter(IComponent* component, IAudioProcessor* processor, IEditControl
+             }
+             assert(std::abs(buffer[n] - reference.next(expected)) < 1e-5);
+         }
+-        assert(bus.silenceFlags == 0);
+-        StateStream saved; assert(component->getState(&saved) == kResultOk && saved.bytes.size() == 276);
++        assert(bus.silenceFlags == (std::all_of(buffer.begin(), buffer.begin() + data.numSamples, [](Sample x) { return x == 0; }) ? 3u : 0u));
++        StateStream saved; assert(component->getState(&saved) == kResultOk && saved.bytes.size() == 308);
+         assert(controller->setComponentState(&saved) == kResultOk);
+         assert(controller->getParamNormalized(filterIds[0]) == t / 6.0);
+         assert(controller->getParamNormalized(filterIds[1]) == 1.0);
+@@ -902,6 +902,7 @@ void checkDistortion(IComponent* component, IAudioProcessor* processor, IEditCon
+     if constexpr (std::is_same_v<Sample, float>) bus.channelBuffers32 = channels;
+     else bus.channelBuffers64 = channels;
+     for (int initial = 0; initial < 3; ++initial) {
++        LatencyReference<Sample> reference(processor, false, 1);
+         std::array<Points, 9> points;
+         const std::array<int, 9> indices {9, 10, 8, 0, 12, 31, 32, 33, 13};
+         const std::array<double, 9> plain {1, 4800, 2, 0, 1, double(initial), 0, 25, -6};
+@@ -942,10 +943,11 @@ void checkDistortion(IComponent* component, IAudioProcessor* processor, IEditCon
+                 const double expected = (type == 0 ? previousDry : previousDry*(1-mix) + wetSum*mix)
+                                         * std::pow(10.0, -6.0/20.0);
+                 previousDry = drySum;
+-                assert(std::abs(buffer[n] - expected) < 1e-6);
++                assert(std::abs(buffer[n] - reference.next(expected)) < 1e-6);
+             }
+             data.numSamples = 3; data.inputParameterChanges = nullptr; data.inputEvents = nullptr;
+         }
++        reference.flush();
+         assert(processor->setProcessing(false) == kResultOk);
+     }
+     assert(component->setActive(false) == kResultOk);
+@@ -1021,7 +1023,7 @@ void checkThreeOscillators(IComponent* component, IAudioProcessor* processor, IE
+         data.numSamples = 33; data.numOutputs = 1;
+         assert(processor->process(data) == kResultOk);
+         auto* originalEvents = data.inputEvents; data.inputEvents = nullptr;
+-        for (int i = 0; i < 3; ++i) assert(processor->process(data) == kResultOk);
++        for (uint32 i = 0; i < 3 + processor->getLatencySamples() / 33; ++i) assert(processor->process(data) == kResultOk);
+         data.inputEvents = originalEvents;
+     };
+     data.inputEvents = &events; render(); data.inputEvents = nullptr;
+@@ -1307,14 +1309,14 @@ void checkPanning(IComponent* component, IAudioProcessor* processor, IEditContro
+         const auto delayed = reference.next(l, r);
+         assert(std::abs(left[i]-delayed[0])<1e-6 && std::abs(right[i]-delayed[1])<1e-6);
+     }
+-    assert(bus.silenceFlags == 0);
++    assert(bus.silenceFlags == 3);
+     width.values.clear(); pan.values.clear(); events.values.clear();
+     assert(processor->process(data) == kResultOk); // 最終値を次のブロックでも保持。
+-    assert(bus.silenceFlags == 1);
++    assert(bus.silenceFlags == 3);
+     for (int i = 0; i < 8; ++i) { const auto tone=tones(); const auto delayed=reference.next(0,std::sqrt(.5)*(tone[0]+tone[1])); assert(std::abs(left[i]-delayed[0])<1e-6 && std::abs(right[i]-delayed[1])<1e-6); }
+     pan.values = {{0, 0}};
+     assert(processor->process(data) == kResultOk);
+-    assert(bus.silenceFlags == 0);
++    assert(bus.silenceFlags == 3);
+     for (int i = 0; i < 8; ++i) { const auto tone=tones(); const auto delayed=reference.next(std::sqrt(.5)*(tone[0]+tone[1]),0); assert(std::abs(left[i]-delayed[0])<1e-6 && std::abs(right[i]-delayed[1])<1e-6); }
+     reference.flush();
+     assert(processor->setProcessing(false) == kResultOk && component->setActive(false) == kResultOk);
+@@ -1434,9 +1436,9 @@ void checkNoise(IComponent* component, IAudioProcessor* processor, IEditControll
+ }
+ 
+ void checkStateReload(IPluginFactory* factory, const TUID cid) {
+-    // 全34設定を変更して保存・破棄し、新規インスタンスへ復元する。GUIは開かない。
+-    const std::array<double, 34> plain {3, 25, 15, 250, 0.4567, 350.25, 7, 25.125, 32, 6, 2400.125, 2.5125, 2, -12.345, 25, 15, 250, 0.4567, 350.25, -1234.125, 62.5, -35.25, -3.7, 2, -1234.5, -8.1, 3, 1599.75, -std::numeric_limits<double>::infinity(), 137.5, 200, 2, 12.3, 37.5};
+-    std::array<double, 34> expected {};
++    // 全38設定を変更して保存・破棄し、新規インスタンスへ復元する。GUIは開かない。
++    const std::array<double, 38> plain {3, 25, 15, 250, 0.4567, 350.25, 7, 25.125, 32, 6, 2400.125, 2.5125, 2, -12.345, 25, 15, 250, 0.4567, 350.25, -1234.125, 62.5, -35.25, -3.7, 2, -1234.5, -8.1, 3, 1599.75, -std::numeric_limits<double>::infinity(), 137.5, 200, 2, 12.3, 37.5, 1, -6.3, 127.5, 7.2};
++    std::array<double, 38> expected {};
+     StateStream saved;
+     for (bool restore : {false, true}) {
+         void* object = nullptr;
+@@ -1446,7 +1448,7 @@ void checkStateReload(IPluginFactory* factory, const TUID cid) {
+         auto* controller = query<IEditController>(component, IEditController_iid);
+         assert(component->initialize(factory) == kResultOk);
+         if (!restore) {
+-            std::array<Points, 34> points;
++            std::array<Points, 38> points;
+             Changes changes;
+             for (size_t i = 0; i < points.size(); ++i) {
+                 ParameterInfo info {};
+@@ -1605,10 +1607,10 @@ int main(int argc, char** argv) {
+         assert(bus.channelCount == 2 && bus.name[0] == u'S');
+         SpeakerArrangement output = SpeakerArr::kStereo;
+         assert(processor->setBusArrangements(nullptr, 0, &output, 1) == kResultOk);
+-        assert(controller->getParameterCount() == 35);
++        assert(controller->getParameterCount() == 39);
+         checkViewContract(controller);
+         assert(controller->setComponentHandler(nullptr) == kResultOk);
+-        assert(processor->getLatencySamples() == 1 && processor->getTailSamples() == kInfiniteTail);
++        assert(processor->getLatencySamples() == 241 && processor->getTailSamples() == kInfiniteTail);
+         checkSilence<float>(component, processor, kSample32);
+         checkSilence<double>(component, processor, kSample64);
+         if (iteration == 39) checkDistortionBlocks<float>(component, processor, controller, kSample32);
+diff --git a/tests/distortion-smoke.h b/tests/distortion-smoke.h
+index 2643d0dd00fedcc7181d8b4a59bc482db1a9f0d4..2f9ddcdc2155c22ee9fb8e80dcee7aec6cdd16c7 100644
+--- a/tests/distortion-smoke.h
++++ b/tests/distortion-smoke.h
+@@ -21,7 +21,7 @@ void checkDistortionBlocks(IComponent* component, IAudioProcessor* processor, IE
+             ProcessData data {}; data.symbolicSampleSize = precision;
+             data.inputParameterChanges = &changes;
+             assert(processor->process(data) == kResultOk); // 停止中の0サンプル更新。
+-            assert(processor->getLatencySamples() == 1);
++            assert(processor->getLatencySamples() == 241);
+             assert(component->activateBus(kAudio, kOutput, 0, true) == kResultOk);
+             assert(component->activateBus(kEvent, kInput, 0, true) == kResultOk);
+             assert(component->setActive(true) == kResultOk && processor->setProcessing(true) == kResultOk);
+@@ -50,7 +50,7 @@ void checkDistortionBlocks(IComponent* component, IAudioProcessor* processor, IE
+             // 保持中のノートのままClipperを切り替え、遅延申告と出力の有限性を確認する。
+             clip.values = {{0, (3 - type) / 2.0}}; changes.queues = {&clip};
+             data.inputEvents = nullptr; data.inputParameterChanges = &changes; data.numSamples = 257;
+-            assert(processor->process(data) == kResultOk && processor->getLatencySamples() == 1);
++            assert(processor->process(data) == kResultOk && processor->getLatencySamples() == 241);
+             for (int i = 0; i < 257; ++i) assert(std::isfinite(left[i]) && std::isfinite(right[i]));
+             assert(processor->setProcessing(false) == kResultOk && component->setActive(false) == kResultOk);
+         }
+diff --git a/tests/gui-smoke.h b/tests/gui-smoke.h
+index 79be18b7529b94034b3c5168f0a57550177c5674..2d9093a2ea74a26542ca9cff0ba18b842da8945d 100644
+--- a/tests/gui-smoke.h
++++ b/tests/gui-smoke.h
+@@ -303,7 +303,7 @@ public:
+         assert(!GuiReentry::insideDraw);
+ #endif
+         assert(std::this_thread::get_id() == uiThread);
+-        assert(id == 0x43545950 || id == 0x43474149 || id == 0x434d4958 || id == 0x4f32464d || id == 0x4f33464d || id == 0x4f31564c || id == 0x4f325746 || id == 0x4f32544e || id == 0x4f32564c || id == 0x4f335746 || id == 0x4f33544e || id == 0x4f33564c || id == 0x57494454 || id == 0x4d50414e || std::find(cutoffEnvelopeIds.begin(), cutoffEnvelopeIds.end(), id) != cutoffEnvelopeIds.end() || id == volumeId || id == phaseId || id == waveformId || id == unisonId || id == detuneId || id == polyphonyId || std::find(filterIds.begin(), filterIds.end(), id) != filterIds.end() || std::find(envelopeIds.begin(), envelopeIds.end(), id) != envelopeIds.end());
++        assert((id >= 0x4c490000 && id <= 0x4c490003) || id == 0x43545950 || id == 0x43474149 || id == 0x434d4958 || id == 0x4f32464d || id == 0x4f33464d || id == 0x4f31564c || id == 0x4f325746 || id == 0x4f32544e || id == 0x4f32564c || id == 0x4f335746 || id == 0x4f33544e || id == 0x4f33564c || id == 0x57494454 || id == 0x4d50414e || std::find(cutoffEnvelopeIds.begin(), cutoffEnvelopeIds.end(), id) != cutoffEnvelopeIds.end() || id == volumeId || id == phaseId || id == waveformId || id == unisonId || id == detuneId || id == polyphonyId || std::find(filterIds.begin(), filterIds.end(), id) != filterIds.end() || std::find(envelopeIds.begin(), envelopeIds.end(), id) != envelopeIds.end());
+         editedId = id;
+         sequence.push_back(0); return kResultOk;
+     }
+@@ -332,7 +332,7 @@ void checkViewContract(IEditController* controller) {
+     auto* view = controller->createView("editor"); assert(view);
+     assert(view->canResize() == kResultFalse);
+     ViewRect rect;
+-    assert(view->getSize(&rect) == kResultOk && rect.getWidth() == 941 && rect.getHeight() == 672);
++    assert(view->getSize(&rect) == kResultOk && rect.getWidth() == 1238 && rect.getHeight() == 672);
+     assert(view->isPlatformTypeSupported("unknown") == kResultFalse);
+ #ifdef _WIN32
+     const auto platform = kPlatformTypeHWND;
+@@ -345,7 +345,7 @@ void checkViewContract(IEditController* controller) {
+     assert(view->queryInterface(IPlugViewContentScaleSupport_iid, &result) == kNoInterface && !result);
+     rect.right = 800;
+     assert(view->onSize(&rect) == kResultFalse);
+-    assert(view->checkSizeConstraint(&rect) == kResultOk && rect.getWidth() == 941);
++    assert(view->checkSizeConstraint(&rect) == kResultOk && rect.getWidth() == 1238);
+     assert(view->onKeyDown(u' ', 0, 0) == kResultFalse);
+     assert(view->onKeyUp(u' ', 0, 0) == kResultFalse);
+     assert(view->onWheel(1) == kResultFalse);
+@@ -441,13 +441,14 @@ void checkGui(IComponent* component, IAudioProcessor* processor, IEditController
+         assert(false);
+     };
+     // グループ内のノブ中心とドロップダウン。画面上の実入力で全設定を検証する。
+-    std::array<std::pair<int, int>, 34> controls {{
++    std::array<std::pair<int, int>, 38> controls {{
+         {212, 30}, {328, 82}, {392, 82}, {456, 82}, {520, 82}, {584, 82},
+         {48, 97}, {112, 97}, {704, 196}, {564, 170}, {349, 222}, {456, 222},
+         {704, 118}, {704, 310}, {328, 310}, {392, 310}, {456, 310}, {520, 310},
+         {584, 310}, {563, 222}, {176, 97}, {704, 424}, {240, 97},
+         {212, 199}, {59, 266}, {144, 266}, {212, 369}, {59, 435}, {144, 435}, {229, 266}, {229, 435},
+-        {564, 398}, {376, 450}, {536, 450}
++        {564, 398}, {376, 450}, {536, 450},
++        {951, 30}, {904, 130}, {904, 266}, {904, 402}
+     }};
+     for (auto& [x, y] : controls) y += 44; // タイトルバーと共通間隔。
+     auto uiPixel = [](int point) { return static_cast<int>(std::lround(point * 1.2)); };
+@@ -467,7 +468,7 @@ void checkGui(IComponent* component, IAudioProcessor* processor, IEditController
+ #else
+         assert(view->attached(parent.handle(), kPlatformTypeX11EmbedWindowID) == kResultOk);
+ #endif
+-        waitFor([&] { return parent.drawn(941, 672); }, "first rendered frame");
++        waitFor([&] { return parent.drawn(1238, 672); }, "first rendered frame");
+         pump();
+         if (cycle == 0) parent.screenshot("target/gui-panel.ppm");
+         if (cycle == 0) {
+@@ -560,10 +561,14 @@ void checkGui(IComponent* component, IAudioProcessor* processor, IEditController
+             choose(31, item);
+             assert(handler.editedId == 0x43545950 && handler.value == item / 2.0);
+         }
+-        // 全28ノブを実マウス入力で操作する。1ドラッグはbegin/value/endの一組。
++        for (int item : {1, 0}) {
++            choose(34, item);
++            assert(handler.editedId == 0x4c490000 && handler.value == item);
++        }
++        // 全31ノブを実マウス入力で操作する。1ドラッグはbegin/value/endの一組。
+         parent.unfocus(); pump(); assert(parent.focused());
+-        for (int i = 1; i < 34; ++i) {
+-            if (i == 9 || i == 12 || i == 23 || i == 26 || i == 31) continue;
++        for (int i = 1; i < 38; ++i) {
++            if (i == 9 || i == 12 || i == 23 || i == 26 || i == 31 || i == 34) continue;
+             ParameterInfo info; assert(controller->getParameterInfo(i, info) == kResultOk);
+             assert(controller->setParamNormalized(info.id, 0.0) == kResultOk);
+             pump(); assert(handler.sequence.empty());
+@@ -578,7 +583,7 @@ void checkGui(IComponent* component, IAudioProcessor* processor, IEditController
+             assert(handler.sequence == (std::vector<int>{0}));
+             waitFor([&] { return !parent.cursorVisible(); }, "knob cursor hidden");
+             // 全ノブで224×60論理ポイントの同じ枠が画面内に描画される。
+-            const int overlayX = std::clamp(logicalX - 112, 0, 560);
++            const int overlayX = std::clamp(logicalX - 112, 0, 807);
+             const int overlayY = std::clamp(logicalY - 91, 0, 500);
+ #ifdef _WIN32
+             const uint32 overlayColor = RGB(23, 43, 38);
+@@ -597,16 +602,16 @@ void checkGui(IComponent* component, IAudioProcessor* processor, IEditController
+             const int pixelsPerTick = i == 6 ? 32 : i == 8 ? 8 :
+                 (i == 10 || i == 11 || i == 13 || i == 19 || i == 22 || i == 25 || i == 28) ? 2 :
+                 (i == 1 || i == 2 || i == 3 || i == 5 || i == 14 || i == 15 || i == 16 ||
+-                 i == 18 || i == 24 || i == 27 || i == 32) ? 3 : 4;
++                 i == 18 || i == 24 || i == 27 || i == 32 || i == 35 || i == 36 || i == 37) ? 3 : 4;
+             parent.movePointer(x, y - (pixelsPerTick - 1)); pump(); // 開始値は吸着しない。
+             assert(handler.sequence.size() == 1 && controller->getParamNormalized(info.id) == 0.0);
+             assert(parent.pointerAt(x, y));
+             parent.movePointer(x, y - 1);
+             waitFor([&] { return handler.sequence.size() == 2; }, "knob integer tick");
+             assert(handler.sequence == (std::vector<int>{0, 1}) && handler.editedId == info.id);
+-            const bool time = i == 1 || i == 2 || i == 3 || i == 5 || i == 14 || i == 15 || i == 16 || i == 18;
++            const bool time = i == 1 || i == 2 || i == 3 || i == 5 || i == 14 || i == 15 || i == 16 || i == 18 || i == 36;
+             const double plain = time ? 1.0 : (i == 6 || i == 8) ? 2.0 : i == 7 ? 1.0 : i == 10 ? -2390.0 :
+-                                 i == 11 ? .51 : (i == 13 || i == 22 || i == 25 || i == 28) ? -59.9 : (i == 24 || i == 27) ? -2390.0 : i == 19 ? -4790.0 : i == 20 ? 1.0 : i == 21 ? -99.0 : (i == 29 || i == 30 || i == 33) ? 1.0 : i == 32 ? .1 : .01;
++                                 i == 11 ? .51 : (i == 13 || i == 22 || i == 25 || i == 28) ? -59.9 : (i == 24 || i == 27) ? -2390.0 : i == 19 ? -4790.0 : i == 20 ? 1.0 : i == 21 ? -99.0 : (i == 29 || i == 30 || i == 33) ? 1.0 : (i == 32 || i == 37) ? .1 : i == 35 ? -23.9 : .01;
+             assert(std::abs(controller->normalizedParamToPlain(info.id, handler.value) - plain) < 1e-9);
+             assert(parent.pointerAt(x, y));
+             point.id = info.id; point.values = {{0, handler.value}};
+diff --git a/tests/latency-reference.h b/tests/latency-reference.h
+index 996533d32b9bf198482d001315aab0b06a3df000..47486746b4cfaae2837b239a570a1cac50215156 100644
+--- a/tests/latency-reference.h
++++ b/tests/latency-reference.h
+@@ -9,8 +9,8 @@ class LatencyReference {
+     size_t position = 0;
+     bool absolute;
+ public:
+-    explicit LatencyReference(IAudioProcessor* p, bool abs = false)
+-        : processor(p), history(p->getLatencySamples()), absolute(abs) { assert(history.size() == 1); }
++    explicit LatencyReference(IAudioProcessor* p, bool abs = false, uint32 alreadyDelayed = 0)
++        : processor(p), history(p->getLatencySamples() - alreadyDelayed), absolute(abs) { assert(p->getLatencySamples() == 241); }
+     void reset() { std::fill(history.begin(), history.end(), std::array<double, 2>{}); position = 0; }
+     std::array<double, 2> next(double left, double right) {
+         const auto result = history[position];
+diff --git a/tests/program-smoke.h b/tests/program-smoke.h
+index 0c952b099d7169e48a8ce0ea192474f45f7da391..f7f1ce75198b506606e2838a2a0bea0190dbd109 100644
+--- a/tests/program-smoke.h
++++ b/tests/program-smoke.h
+@@ -61,7 +61,7 @@ void checkPrograms(IPluginFactory* factory, const TUID cid, int32 precision) {
+     assert(units->getUnitByBus(kEvent, kInput, 0, 16, id) == kResultFalse);
+     assert(units->setUnitProgramData(0, 0, nullptr) == kNotImplemented);
+     ParameterInfo info {};
+-    assert(controller->getParameterInfo(34, info) == kResultOk && info.id == programId);
++    assert(controller->getParameterInfo(38, info) == kResultOk && info.id == programId);
+     assert(info.unitId == unit.id && info.stepCount == list.programCount - 1);
+     assert(info.flags == (ParameterInfo::kIsList | ParameterInfo::kIsProgramChange));
+     assert(controller->getParamStringByValue(programId, 1.0, name) == kResultOk && std::u16string(name) == u"Sine");
+@@ -72,7 +72,7 @@ void checkPrograms(IPluginFactory* factory, const TUID cid, int32 precision) {
+     assert(controller->setParamNormalized(programId, std::nan("")) == kInvalidArgument);
+     assert(controller->setParamNormalized(programId, -1) == kInvalidArgument);
+ 
+-    const std::array<double, 34> sine {0,0,0,0,1,0,1,0,1,0,4800,1,0,0,0,0,0,1,0,0,0,0,0,0,0,-std::numeric_limits<double>::infinity(),0,0,-std::numeric_limits<double>::infinity(),0,0,0,0,100};
++    const std::array<double, 38> sine {0,0,0,0,1,0,1,0,1,0,4800,1,0,0,0,0,0,1,0,0,0,0,0,0,0,-std::numeric_limits<double>::infinity(),0,0,-std::numeric_limits<double>::infinity(),0,0,0,0,100,0,-1,100,0};
+     ProgramHandler handler; handler.controller = controller;
+     assert(controller->setComponentHandler(&handler) == kResultOk);
+     // 全設定をSineと異なる値にしてから再選択し、追加済み項目も復元されることを確認する。
+@@ -83,7 +83,7 @@ void checkPrograms(IPluginFactory* factory, const TUID cid, int32 precision) {
+     }
+     assert(controller->setParamNormalized(programId, 0.0) == kResultOk);
+     assert(handler.calls == 1 && handler.refs == 1);
+-    for (int32 i = 0; i < 34; ++i) {
++    for (int32 i = 0; i < 38; ++i) {
+         assert(controller->getParameterInfo(i, info) == kResultOk);
+         const auto plain = controller->normalizedParamToPlain(info.id, controller->getParamNormalized(info.id));
+         assert(plain == sine[i] || std::abs(plain - sine[i]) < 1e-10);
+@@ -96,7 +96,7 @@ void checkPrograms(IPluginFactory* factory, const TUID cid, int32 precision) {
+     StateStream saved;
+     assert(component->getState(&saved) == kResultOk);
+     assert(controller->setComponentState(&saved) == kResultOk);
+-    for (int32 i = 0; i < 34; ++i) {
++    for (int32 i = 0; i < 38; ++i) {
+         assert(controller->getParameterInfo(i, info) == kResultOk);
+         const auto plain = controller->normalizedParamToPlain(info.id, controller->getParamNormalized(info.id));
+         assert(plain == sine[i] || std::abs(plain - sine[i]) < 1e-10);

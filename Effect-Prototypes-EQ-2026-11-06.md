@@ -1,5 +1,7 @@
 [エフェクト試作一覧](Effect-Prototypes-2026-11-06) / EQ
 
+更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-EQ-2026-11-07)を参照。以下は初期試作の記録。
+
 # EQ試作 — 3帯域のTPT SVF
 
 全Voiceの合成音をLow shelf・Peak・High shelfの3帯域で調整する試作です。[EQの方式比較研究](Effects-EQ-2026-11-05)を踏まえ、係数変更時にも台形積分器の状態を保持するTPT SVFを使います。

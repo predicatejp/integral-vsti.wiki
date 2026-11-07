@@ -1,0 +1,1 @@
+音声事前比較33条件は通過したが、独立レビューでthreshold直上・Knee=0/微小値の境界がln補間によって崩れると判明。計時lock待ちで中止（exit130、測定値なし）。全sourceと既存auditを保持する。下端clampを持つ候補はcompressor-table-safeで別に扱う。

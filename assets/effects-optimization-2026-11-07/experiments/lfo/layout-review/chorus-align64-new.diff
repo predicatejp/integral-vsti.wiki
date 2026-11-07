@@ -1,0 +1,170 @@
+--- round1
+
++++ align64
+
+@@ -1,3 +1,8 @@
+
++push   %rbp
++mov    %rsp,%rbp
+ push   %r14
+ push   %rbx
++and    $0xffffffffffffffc0,%rsp
++sub    $0x40,%rsp
++movq   $0x0,(%rsp)
+ mov    %rsp,%r11
+@@ -7,5 +12,5 @@
+
+ cmp    %r11,%rsp
+-jne    ADDR <<standard_chorus::synth::Synthesizer>::new+0xd>
+-sub    $0xae8,%rsp
+-lea    0x1bd00(%rsp),%rbx
++jne    ADDR <<standard_chorus::synth::Synthesizer>::new+0x21>
++sub    $0xb00,%rsp
++lea    0x1bd38(%rsp),%rbx
+ mov    %rbx,%rdi
+@@ -208,10 +213,10 @@
+
+ test   %rax,%rax
+-je     ADDR <<standard_chorus::synth::Synthesizer>::new+0x664>
++je     ADDR <<standard_chorus::synth::Synthesizer>::new+0x676>
+ mov    %rax,%r14
+ call   *OFFSET(%rip)
+-mov    $0x1bfd8,%edi
+-mov    $0x8,%esi
++mov    $0x1c000,%edi
++mov    $0x40,%esi
+ call   *OFFSET(%rip)
+ test   %rax,%rax
+-je     ADDR <<standard_chorus::synth::Synthesizer>::new+0x654>
++je     ADDR <<standard_chorus::synth::Synthesizer>::new+0x666>
+ mov    %rsp,%rsi
+@@ -230,18 +235,18 @@
+
+ xorps  %xmm0,%xmm0
+-movups %xmm0,0x1bd40(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bd50(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bd60(%rbx)
+-movups %xmm0,0x1bd70(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bd80(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bd90(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bda0(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bdb0(%rbx)
+-movaps OFFSET(%rip),%xmm1
+-movups %xmm1,0x1bdc0(%rbx)
++movaps %xmm0,0x1bd40(%rbx)
++movaps OFFSET(%rip),%xmm1
++movaps %xmm1,0x1bd50(%rbx)
++movaps OFFSET(%rip),%xmm1
++movaps %xmm1,0x1bd60(%rbx)
++movaps %xmm0,0x1bd70(%rbx)
++movaps OFFSET(%rip),%xmm1
++movaps %xmm1,0x1bd80(%rbx)
++movaps OFFSET(%rip),%xmm1
++movaps %xmm1,0x1bd90(%rbx)
++movaps OFFSET(%rip),%xmm1
++movaps %xmm1,0x1bda0(%rbx)
++movaps OFFSET(%rip),%xmm1
++movaps %xmm1,0x1bdb0(%rbx)
++movaps OFFSET(%rip),%xmm1
++movaps %xmm1,0x1bdc0(%rbx)
+ movb   $0x0,0x1bdd0(%rbx)
+@@ -251,7 +256,7 @@
+
+ movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1bdf0(%rbx)
+-movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be00(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be10(%rbx)
++movaps %xmm2,0x1bdf0(%rbx)
++movsd  OFFSET(%rip),%xmm2
++movaps %xmm2,0x1be00(%rbx)
++movaps OFFSET(%rip),%xmm2
++movaps %xmm2,0x1be10(%rbx)
+ movabs $0x3fe00a36e71a2cb0,%rax
+@@ -261,14 +266,14 @@
+
+ movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be40(%rbx)
+-movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be50(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be60(%rbx)
++movaps %xmm2,0x1be40(%rbx)
++movsd  OFFSET(%rip),%xmm2
++movaps %xmm2,0x1be50(%rbx)
++movaps OFFSET(%rip),%xmm2
++movaps %xmm2,0x1be60(%rbx)
+ xorps  %xmm2,%xmm2
+ movhps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be70(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be80(%rbx)
+-movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1be90(%rbx)
++movaps %xmm2,0x1be70(%rbx)
++movaps OFFSET(%rip),%xmm2
++movaps %xmm2,0x1be80(%rbx)
++movsd  OFFSET(%rip),%xmm2
++movaps %xmm2,0x1be90(%rbx)
+ movaps OFFSET(%rip),%xmm2
+@@ -276,5 +281,5 @@
+
+ movhps OFFSET(%rip),%xmm3
+-movups %xmm2,0x1bea0(%rbx)
+-movups %xmm3,0x1beb0(%rbx)
+-movups %xmm0,0x1bec0(%rbx)
++movaps %xmm2,0x1bea0(%rbx)
++movaps %xmm3,0x1beb0(%rbx)
++movaps %xmm0,0x1bec0(%rbx)
+ movabs $0x3fe0000000000000,%rax
+@@ -285,15 +290,15 @@
+
+ movsd  OFFSET(%rip),%xmm2
+-movups %xmm2,0x1bf00(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1bf10(%rbx)
+-movaps OFFSET(%rip),%xmm2
+-movups %xmm2,0x1bf20(%rbx)
+-movups %xmm1,0x1bf30(%rbx)
+-movups %xmm1,0x1bf40(%rbx)
+-movups %xmm1,0x1bf50(%rbx)
+-movups %xmm1,0x1bf60(%rbx)
+-movups %xmm1,0x1bf70(%rbx)
+-movups %xmm1,0x1bf80(%rbx)
+-movups %xmm1,0x1bf90(%rbx)
+-movups %xmm1,0x1bfa0(%rbx)
++movaps %xmm2,0x1bf00(%rbx)
++movaps OFFSET(%rip),%xmm2
++movaps %xmm2,0x1bf10(%rbx)
++movaps OFFSET(%rip),%xmm2
++movaps %xmm2,0x1bf20(%rbx)
++movaps %xmm1,0x1bf30(%rbx)
++movaps %xmm1,0x1bf40(%rbx)
++movaps %xmm1,0x1bf50(%rbx)
++movaps %xmm1,0x1bf60(%rbx)
++movaps %xmm1,0x1bf70(%rbx)
++movaps %xmm1,0x1bf80(%rbx)
++movaps %xmm1,0x1bf90(%rbx)
++movaps %xmm1,0x1bfa0(%rbx)
+ movabs $0x3ff0000000000000,%rax
+@@ -304,8 +309,9 @@
+
+ mov    %rbx,%rax
+-add    $0x1cae8,%rsp
++lea    -0x10(%rbp),%rsp
+ pop    %rbx
+ pop    %r14
++pop    %rbp
+ ret
+-mov    $0x8,%edi
+-mov    $0x1bfd8,%esi
++mov    $0x40,%edi
++mov    $0x1c000,%esi
+ call   *OFFSET(%rip)

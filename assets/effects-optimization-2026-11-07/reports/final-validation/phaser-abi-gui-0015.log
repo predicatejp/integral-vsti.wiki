@@ -1,0 +1,14 @@
+   Compiling sample-vsti v0.1.0 (@EXPERIMENT_ROOT@/after/phaser)
+    Finished `release` profile [optimized] target(s) in 1.86s
+abi-smoke: @EXPERIMENT_ROOT@/after/phaser/tests/abi-smoke.cpp:1474: void checkStateReload(Steinberg::IPluginFactory*, const char*): Assertion `component->getState(&restored) == kResultOk && restored.bytes == saved.bytes' failed.
+Version: dev-0daa1236edd4f19273df4d5163b11b521e67367a (dirty=False)
+Bundle: @EXPERIMENT_ROOT@/after/phaser/target/vst3/SampleVsti.vst3
+ZIP: @EXPERIMENT_ROOT@/after/phaser/target/dist/SampleVsti-linux-x86_64-pr76-0daa1236edd4f19273df4d5163b11b521e67367a.zip
+Traceback (most recent call last):
+  File "@EXPERIMENT_ROOT@/after/phaser/scripts/check-abi.py", line 41, in <module>
+    subprocess.run([str(test), str(binary), info["version"], *extra_args], cwd=ROOT, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "@PYTHON_HOME@/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['@EXPERIMENT_ROOT@/after/phaser/target/abi-smoke', '@EXPERIMENT_ROOT@/after/phaser/target/vst3/SampleVsti.vst3/Contents/x86_64-linux/SampleVsti.so', 'dev-0daa1236edd4f19273df4d5163b11b521e67367a', '--gui']' died with <Signals.SIGABRT: 6>.

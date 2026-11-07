@@ -1,5 +1,7 @@
 [エフェクト試作一覧](Effect-Prototypes-2026-11-06) / Compressor
 
+更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-Compressor-2026-11-07)を参照。以下は初期試作の記録。
+
 # Compressor の試作
 
 [方式比較の調査記録](Effects-Compressor-2026-11-05)を基に、左右の sample peak を共有し、減衰 dB を平滑化する方式を実装した。[PR #77](https://github.com/predicatejp/sample-vsti/pull/77)、対象コミットは [`e1d334a82d1c7b6b63742efc56252a121f0580dc`](https://github.com/predicatejp/sample-vsti/commit/e1d334a82d1c7b6b63742efc56252a121f0580dc)。

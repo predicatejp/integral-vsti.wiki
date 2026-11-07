@@ -1,0 +1,9 @@
+# 最終PR本文の差分照合
+
+基準main: d63b2b5f0a66605b8f3906bb0aeed74b5f22da6a。
+
+Compressor 1032100901cc855a327de29f34d7c3e709cb8779、Limiter 1ec5ce2886d53c98da14375e97b3410cd3e5eaa8 の本文をmain差分へ照合した。設定範囲・初期値・保存形式・GUI寸法・Master前の接続が一致する。中間候補の比較・最適化率・撤回経緯は本文へ混在していない。
+
+Compressorの追加遅延は0サンプル、既存Distortionを含むVST申告は1サンプル。無音中もreleaseを更新してからsample * 0を返す。Limiterは240サンプルを追加しVST申告は241サンプル。Off中も純遅延と検出を継続し、処理停止で履歴をresetする。
+
+全8本文はreports/pr-bodies/reviewed-diffs.jsonの対象差分と照合し、最終検証結果と試聴ZIPの箇所は最終コミットの検証後に生成する。

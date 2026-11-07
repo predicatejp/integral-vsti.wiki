@@ -1,0 +1,35 @@
+{
+  "source_sha256": "81cecca41c2eeaa18e79506c146eb343671ac2ff9abad1aa6a74353ab04902df",
+  "checks": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "test",
+      "command": [
+        "cargo",
+        "test",
+        "--lib"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "generator_sha256": "eea77ea006570e9c86c3a2b2363b9e63a3b86735c01bd7accb31f7e6dd8fb14c",
+  "plan_sha256": "ca6f6568e3e2a9bd9b859a552fa155bef38122b65d6c63601fc9fc7fc890e9db",
+  "flags": [
+    "--edition=2024",
+    "-D",
+    "warnings",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-C",
+    "codegen-units=16"
+  ],
+  "sources": [
+    {
+      "variant": "peak-zero",
+      "source_base": "round1/source/compressor/src/compressor.rs",
+      "source_base_sha256": "49cd3a96eebddf2dac5f9dcad82d78d6ca11c1a65da289c8652935ecd8f196f8",
+      "source": "experiments/dynamics/peak-focused/peak-zero/compressor.rs",
+      "source_sha256": "e953f1c2c96a0fd7721c706939a48c8e44b7711958b8f51b153cca8d7de8ebd7",
+      "generated": "experiments/dynamics/peak-focused/peak-zero/standard-compressor.rs",
+      "generated_sha256": "0cf25b291855f68e93e077dd086e0c72c59b073ac7f4198abe6a4e1c75b264b4",
+      "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor"
+    },
+    {
+      "variant": "both",
+      "source_base": "experiments/dynamics/focused/compressor-zero.rs",
+      "source_base_sha256": "bde94f910ade2e62d1e42627038f084585c69ed8bdcc5f31a778fde25e173a60",
+      "source": "experiments/dynamics/peak-focused/both/compressor.rs",
+      "source_sha256": "b5d2f1dc4d33ba98d85a84451fe04ca4599a393f783bc08e0c4ea1eac67e6ae6",
+      "generated": "experiments/dynamics/peak-focused/both/standard-compressor.rs",
+      "generated_sha256": "0a1c45c3dc6efa51304629606408f5b6e4ec24316382c5eb1a32f1705c2b2d54",
+      "binary": "experiments/dynamics/peak-focused/both/standard-compressor"
+    }
+  ],
+  "compiled": true,
+  "binary_sha256": {
+    "round1/standard-after/standard-compressor": "77327e0aa7af4071a2f75c36b2506cce1ed2e373ff73a4e206b1cffd890aa81d",
+    "experiments/dynamics/peak-focused/peak-zero/standard-compressor": "eabfeba0d403cb8e76af4b083327f3ea3ac8cdb6dfe2356e5b052f70aa7d9151",
+    "experiments/dynamics/peak-focused/both/standard-compressor": "d053fad35c6d0a969070e975210438bd28e0d73ba5d5418d9af94602ee554924"
+  }
+}

@@ -1,0 +1,1 @@
+音声事前検証でCompressor automationの最大絶対誤差0.9634687を検出したため、性能測定開始前に中止。Compressor/LimiterのFX設定配送位置が異なり早期returnより後だった。FX更新を先に行う統一配置版で再検証する。

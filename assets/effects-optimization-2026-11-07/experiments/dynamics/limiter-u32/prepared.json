@@ -1,0 +1,32 @@
+{
+  "reference": "round1/source/limiter/src/limiter.rs",
+  "reference_sha256": "1c414a4f19eba051bd8d541db1446f04d9c4730358cfe6779d0e1bd558a4f86a",
+  "candidate_sha256": "b4b3acb699ba640deb31667ce6b56ba0a9f88593f673ca9b586629751dc1310b",
+  "changes": [
+    "indices: u64 to u32",
+    "frame: u64 to u32",
+    "age threshold cast: u64 to u32"
+  ],
+  "window": 241,
+  "queue": 256,
+  "compile_or_audio_executed": false,
+  "wrap_test_rates": [
+    44100,
+    48000,
+    96000,
+    192000
+  ],
+  "wrap_test_starts": [
+    "u32::MAX-500",
+    "u32::MAX-239",
+    "u32::MAX"
+  ],
+  "wrap_test_patterns": [
+    "descending ramp",
+    "ascending ramp",
+    "241-frame impulse",
+    "sine"
+  ],
+  "wrap_test_frames_per_case": 24000,
+  "assertion": "bit-identical audio, including post-wrap parameter changes and reset"
+}

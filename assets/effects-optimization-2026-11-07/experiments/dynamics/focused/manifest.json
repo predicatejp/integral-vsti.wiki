@@ -1,0 +1,44 @@
+{
+  "generator_sha256": "f8425be8f253155e46124a6cb0d5d629ae000be0eaba31610d20b846967c86b6",
+  "plan_sha256": "b915294563ab7ef2663ac71b7829a64a940902ebd248d4c3d4bf22206b703cc5",
+  "flags": [
+    "--edition=2024",
+    "-D",
+    "warnings",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-C",
+    "codegen-units=16"
+  ],
+  "sources": [
+    {
+      "effect": "limiter",
+      "first_source_sha256": "1c414a4f19eba051bd8d541db1446f04d9c4730358cfe6779d0e1bd558a4f86a",
+      "candidate_source": "experiments/dynamics/limiter-u32/limiter.rs",
+      "candidate_source_sha256": "b4b3acb699ba640deb31667ce6b56ba0a9f88593f673ca9b586629751dc1310b",
+      "generated_source": "experiments/dynamics/focused/binaries/standard-limiter.rs",
+      "generated_sha256": "1e4cc646f82bea647da28d96fb93d2a27283912701fe367ff4f974420d4a3e92",
+      "binary": "experiments/dynamics/focused/binaries/standard-limiter"
+    },
+    {
+      "effect": "compressor",
+      "first_source_sha256": "49cd3a96eebddf2dac5f9dcad82d78d6ca11c1a65da289c8652935ecd8f196f8",
+      "candidate_source": "experiments/dynamics/focused/compressor-zero.rs",
+      "candidate_source_sha256": "bde94f910ade2e62d1e42627038f084585c69ed8bdcc5f31a778fde25e173a60",
+      "generated_source": "experiments/dynamics/focused/binaries/standard-compressor.rs",
+      "generated_sha256": "6f28add09597e06b4109ffb582eb580dfba6011b6c9d68501e28b3ff0d50a903",
+      "binary": "experiments/dynamics/focused/binaries/standard-compressor"
+    }
+  ],
+  "compiled": true,
+  "binary_sha256": {
+    "round1/standard-after/standard-limiter": "b48d24d7260bf21ca19fcfb2c2a8d94cb328820e72e408f4f20fec933035e0a6",
+    "experiments/dynamics/focused/binaries/standard-limiter": "e13b2395210327493f790ccc3860056a3b40da5f1d3495a6ddfe7560de805d4a",
+    "round1/standard-before/standard-limiter": "38102aeda95e3e72b7d261f0a44d9aa452a41e4bf4e387c2a0c0ffdb3af93ffb",
+    "round1/standard-after/standard-compressor": "77327e0aa7af4071a2f75c36b2506cce1ed2e373ff73a4e206b1cffd890aa81d",
+    "experiments/dynamics/focused/binaries/standard-compressor": "c59eb2ba217e63950645e626c550d604be9b574aef1ec546d9de55afa1e116df",
+    "round1/standard-before/standard-compressor": "949aca44cfc7e6af100d1071439edabb2ddf95b35a6b64ba16066b3f0333d698"
+  }
+}

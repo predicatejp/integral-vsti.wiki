@@ -1,0 +1,1114 @@
+{
+  "purpose": "Candidate core optimization and optional inlining in full synthesizer",
+  "blocks": 10,
+  "burn_in_ms": 100,
+  "cooldown_seconds": 5,
+  "seed": 2026110708,
+  "cpu": 2,
+  "cases": [
+    {
+      "name": "delay/core/off",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/core/free",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/core/free-changing",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free-changing",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free-changing",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/core/sync-changing",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "sync-changing",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "sync-changing",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/inline-process/off",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/inline-process/free",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/inline-process/free-changing",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free-changing",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free-changing",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/inline-process/sync-changing",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "sync-changing",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "sync-changing",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/inline-params/off",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/inline-params/free",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/inline-params/free-changing",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free-changing",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free-changing",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/inline-params/sync-changing",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "sync-changing",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "sync-changing",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/core/off",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/core/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/core/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/core/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/inline-process/off",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/inline-process/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/inline-process/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/inline-process/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/inline-params/off",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/inline-params/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/inline-params/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/inline-params/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/core/off",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/core/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/core/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/core/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/inline-process/off",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/inline-process/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/inline-process/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/inline-process/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/inline-params/off",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/inline-params/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/inline-params/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/inline-params/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/core/off",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/core/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/core/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/core/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/core/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/inline-process/off",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/inline-process/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/inline-process/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/inline-process/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-process/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/inline-params/off",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/inline-params/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/inline-params/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/inline-params/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/core-inline/inline-params/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    }
+  ]
+}

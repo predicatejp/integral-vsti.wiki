@@ -1,0 +1,478 @@
+{
+  "purpose": "Independent peak-zero shortcut and combination with zero-reduction exp2 shortcut, versus first Compressor.",
+  "blocks": 10,
+  "burn_in_ms": 100,
+  "cooldown_seconds": 5,
+  "seed": 2026110713,
+  "cpu": 6,
+  "cases": [
+    {
+      "name": "peak-zero/off/sine-mono",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "peak-zero/on/sine-mono",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "peak-zero/off/saw-chords",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "peak-zero/on/saw-chords",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "peak-zero/on/slow-pad",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "on/slow-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "peak-zero/on/idle-pad",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "peak-zero/fx/auto-threshold",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "fx/auto-threshold",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-threshold",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-threshold",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "peak-zero/fx/auto-makeup",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "fx/auto-makeup",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-makeup",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-makeup",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "peak-zero/fx/auto-mix",
+      "effect": "compressor",
+      "variant": "peak-zero",
+      "original_case": "fx/auto-mix",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-mix",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/peak-zero/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-mix",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/off/sine-mono",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "off/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/on/sine-mono",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "on/sine-mono",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/sine-mono",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/off/saw-chords",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "off/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "off/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/on/saw-chords",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "on/saw-chords",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/saw-chords",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/on/slow-pad",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "on/slow-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/slow-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/on/idle-pad",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "on/idle-pad",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "on/idle-pad",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/fx/auto-threshold",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "fx/auto-threshold",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-threshold",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-threshold",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/fx/auto-makeup",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "fx/auto-makeup",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-makeup",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-makeup",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "both/fx/auto-mix",
+      "effect": "compressor",
+      "variant": "both",
+      "original_case": "fx/auto-mix",
+      "before": {
+        "binary": "round1/standard-after/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-mix",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/dynamics/peak-focused/both/standard-compressor",
+        "args": [
+          48000,
+          256,
+          4,
+          "fx/auto-mix",
+          "{burn}"
+        ]
+      }
+    }
+  ]
+}

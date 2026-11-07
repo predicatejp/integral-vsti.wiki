@@ -1,0 +1,44 @@
+{
+  "candidates": {
+    "chorus": {
+      "commit": "0e373130c66d638766a28a6b619b614f70dc02c4",
+      "diff_stat": "src/chorus.rs | 19 ++++++++++++-------\n 1 file changed, 12 insertions(+), 7 deletions(-)",
+      "source_sha256": {
+        "src/chorus.rs": "19db4ab44f52b0eea7efc88e2d4b683433595d94b6592eee642aff090b21857b"
+      },
+      "test_count": 118
+    },
+    "flanger": {
+      "commit": "62094b202d44964eaada2500db4f349c91f9ec42",
+      "diff_stat": "src/flanger.rs | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)",
+      "source_sha256": {
+        "src/flanger.rs": "0dee95381852f57ba5fa10ed447a182ab1280510a560d329208e759dc11a402f"
+      },
+      "test_count": 117
+    },
+    "phaser": {
+      "commit": "2c198e4e34e3c0efd90619dd7121fb75ac8bb941",
+      "diff_stat": "src/parameters.rs |  2 +-\n src/phaser.rs     | 21 ++++++++++-----------\n 2 files changed, 11 insertions(+), 12 deletions(-)",
+      "source_sha256": {
+        "src/phaser.rs": "27526fb87648597f8362acb7e452e61b0ef20a775a618890d5156c1ba7e2c14e",
+        "src/parameters.rs": "a8c7c3f3a246aae0fc4ef32525155ced16120a2cfef59d7dc57e748ea5501b96"
+      },
+      "test_count": 117
+    }
+  },
+  "checks": [
+    "cargo fmt --all -- --check",
+    "cargo clippy --all-targets -- -D warnings",
+    "cargo test --lib"
+  ],
+  "accuracy_reports": [
+    "scaled-error.json",
+    "phaser-final-error.json",
+    "long-first-results.json"
+  ],
+  "screening_reports": [
+    "screening-summary.json",
+    "screening-summary.md"
+  ],
+  "formal_whole_synth_owner": "root"
+}

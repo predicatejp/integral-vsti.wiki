@@ -1,0 +1,145 @@
+--- round1
+
++++ hot-order-align64
+
+@@ -16,11 +16,11 @@
+
+ mov    (%r14),%r15
+-cmpb   $0x0,0x1bfd3(%r15)
++cmpb   $0x0,0x1bee1(%r15)
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x43a>
+-movzbl 0x1bfd2(%r15),%eax
++movzbl 0x1bee0(%r15),%eax
+ mov    %al,0x18(%rsp)
+-cmp    0x1bdd0(%r15),%al
++cmp    0x1bf10(%r15),%al
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x43a>
+-cmpb   $0x0,0x1bfd1(%r15)
++cmpb   $0x0,0x1bee3(%r15)
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x7ad>
+-movb   $0x1,0x1bfd0(%r15)
++movb   $0x1,0x1bee2(%r15)
+ mov    %rbp,%rsi
+@@ -72,5 +72,5 @@
+
+ call   *%r14
+-movsd  0x1bdc0(%r15),%xmm0
++movsd  0x1bf00(%r15),%xmm0
+ movsd  %xmm0,0x10(%rsp)
+-movsd  0x1bdc8(%r15),%xmm0
++movsd  0x1bf08(%r15),%xmm0
+ movsd  %xmm0,0x20(%rsp)
+@@ -87,3 +87,3 @@
+
+ call   *%r14
+-mov    0x1bde8(%r15),%rsi
++mov    0x1bd10(%r15),%rsi
+ cmp    $0x21,%rsi
+@@ -104,6 +104,6 @@
+
+ je     ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x300>
+-movsd  0x1bdf0(%r15),%xmm0
++movsd  0x1bd18(%r15),%xmm0
+ mov    %r14,%rdi
+-lea    0x1bf38(%r15),%rsi
+-lea    0x1bfa8(%r15),%rdx
++lea    0x1be60(%r15),%rsi
++lea    0x1bed0(%r15),%rdx
+ lea    0x250(%rsp),%rbp
+@@ -182,3 +182,3 @@
+
+ lea    0x40(%rsp),%rdi
+-lea    0x1bd00(%r15),%rsi
++lea    0x1bf18(%r15),%rsi
+ lea    0x30(%rsp),%rdx
+@@ -198,11 +198,11 @@
+
+ movsd  0x8(%r12,%r13,1),%xmm1
+-movsd  0x1bfb8(%r15),%xmm3
+-movsd  0x1bfc0(%r15),%xmm2
++movsd  0x1bee8(%r15),%xmm3
++movsd  0x1bef0(%r15),%xmm2
+ movups 0x458(%rsp,%r13,1),%xmm4
+-lea    0x1bfb8(%r15),%rax
++lea    0x1bee8(%r15),%rax
+ movups %xmm4,(%rax)
+-movsd  0x1bf30(%r15),%xmm7
+-movsd  0x1bfc8(%r15),%xmm4
+-movsd  %xmm7,0x1bfc8(%r15)
+-cmpb   $0x0,0x1bd38(%r15)
++movsd  0x1be58(%r15),%xmm7
++movsd  0x1bef8(%r15),%xmm4
++movsd  %xmm7,0x1bef8(%r15)
++cmpb   $0x0,0x1bf50(%r15)
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x330>
+@@ -258,3 +258,3 @@
+
+ call   *OFFSET(%rip)
+-mov    0x1bde8(%r15),%rsi
++mov    0x1bd10(%r15),%rsi
+ cmp    $0x21,%rsi
+@@ -279,6 +279,6 @@
+
+ je     ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x4a0>
+-movsd  0x1bdf0(%r15),%xmm0
++movsd  0x1bd18(%r15),%xmm0
+ mov    %rbp,%rdi
+-lea    0x1bf38(%r15),%rsi
+-lea    0x1bfa8(%r15),%rdx
++lea    0x1be60(%r15),%rsi
++lea    0x1bed0(%r15),%rdx
+ lea    0x50(%rsp),%rcx
+@@ -320,6 +320,6 @@
+
+ jmp    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x520>
+-lea    0x1bfb8(%r15),%rbp
+-cmpb   $0x1,0x1bd38(%r15)
++lea    0x1bee8(%r15),%rbp
++cmpb   $0x1,0x1bf50(%r15)
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x6ed>
+-lea    0x1bd00(%r15),%r14
++lea    0x1bf18(%r15),%r14
+ lea    0x50(%rsp),%rbx
+@@ -347,9 +347,9 @@
+
+ je     ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x470>
+-movupd 0x1bfb8(%r15),%xmm0
++movupd 0x1bee8(%r15),%xmm0
+ movupd (%r12),%xmm1
+ movupd %xmm1,0x0(%rbp)
+-movsd  0x1bf30(%r15),%xmm4
+-movsd  0x1bfc8(%r15),%xmm2
+-movsd  %xmm4,0x1bfc8(%r15)
+-cmpb   $0x0,0x1bd38(%r15)
++movsd  0x1be58(%r15),%xmm4
++movsd  0x1bef8(%r15),%xmm2
++movsd  %xmm4,0x1bef8(%r15)
++cmpb   $0x0,0x1bf50(%r15)
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x630>
+@@ -365,3 +365,3 @@
+
+ jmp    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x670>
+-movsd  0x1bf30(%r15),%xmm0
++movsd  0x1be58(%r15),%xmm0
+ xorpd  %xmm2,%xmm2
+@@ -371,5 +371,5 @@
+
+ unpcklpd %xmm1,%xmm1
+-movupd 0x1bfb8(%r15),%xmm2
++movupd 0x1bee8(%r15),%xmm2
+ movupd (%r12),%xmm3
+-movsd  0x1bfc8(%r15),%xmm4
++movsd  0x1bef8(%r15),%xmm4
+ movupd %xmm3,0x0(%rbp)
+@@ -393,3 +393,3 @@
+
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x750>
+-movsd  %xmm0,0x1bfc8(%r15)
++movsd  %xmm0,0x1bef8(%r15)
+ jmp    ADDR <<standard_chorus::synth::Synthesizer>::generate_samples+0x470>
+@@ -405,3 +405,3 @@
+
+ call   ADDR <<standard_chorus::synth::Synthesizer>::update_unused_sample>
+-movzbl 0x1bfd2(%r15),%eax
++movzbl 0x1bee0(%r15),%eax
+ mov    %al,0x18(%rsp)

@@ -1,0 +1,746 @@
+{
+  "purpose": "Force availability of parameter unit conversion for cross-codegen-unit inlining",
+  "blocks": 10,
+  "burn_in_ms": 100,
+  "cooldown_seconds": 5,
+  "seed": 2026110705,
+  "cpu": 2,
+  "cases": [
+    {
+      "name": "delay/off",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/free",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/free-changing",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free-changing",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "free-changing",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "delay/sync-changing",
+      "before": {
+        "binary": "experiments/shared/before/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "sync-changing",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/delay/full-delay",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "sync-changing",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/off",
+      "before": {
+        "binary": "experiments/shared/before/full-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/reverb/full-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/reverb/full-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/reverb/full-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "reverb/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/reverb/full-reverb",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/off",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "eq/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/eq/full-eq",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/off",
+      "before": {
+        "binary": "experiments/shared/before/full-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/chorus/full-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/chorus/full-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/chorus/full-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "chorus/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/chorus/full-chorus",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/off",
+      "before": {
+        "binary": "experiments/shared/before/full-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/flanger/full-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/flanger/full-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/flanger/full-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "flanger/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/flanger/full-flanger",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/off",
+      "before": {
+        "binary": "experiments/shared/before/full-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/phaser/full-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/phaser/full-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/phaser/full-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "phaser/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/phaser/full-phaser",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/off",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "compressor/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/compressor/full-compressor",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/off",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "off",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/fixed",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/fixed-sample",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "fixed-sample",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "limiter/automation",
+      "before": {
+        "binary": "experiments/shared/before/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/inline-plain/limiter/full-limiter",
+        "args": [
+          "48000",
+          "256",
+          "4",
+          "automation",
+          "{burn}"
+        ]
+      }
+    }
+  ]
+}

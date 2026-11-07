@@ -1,0 +1,39 @@
+{
+  "kind": "Scalar formula corroboration of ABI state reload failure, not an audio or CPU measurement",
+  "effect": "Phaser",
+  "parameter_index": 35,
+  "requested_hz": 733.3,
+  "abi_candidate_commit": "0daa1236edd4f19273df4d5163b11b521e67367a",
+  "abi_failure": "tests/abi-smoke.cpp:1474: component->getState(&restored) == kResultOk && restored.bytes == saved.bytes",
+  "abi_log": "final-validation/phaser-abi-gui-0015.log",
+  "method": "Python math libm double evaluation of the Rust scalar formulas; the actual plugin failure is independently recorded by the C++ ABI test.",
+  "inverse": "ln(Hz/100)/ln(40)",
+  "results": [
+    {
+      "formula": "original_pow",
+      "normalized": 0.5401056699995176,
+      "normalized_bits": "0x3fe1488bafa106ef",
+      "saved_hz": 733.2999999999998,
+      "saved_bits": "0x4086ea6666666665",
+      "restored_normalized": 0.5401056699995176,
+      "restored_normalized_bits": "0x3fe1488bafa106ef",
+      "resaved_hz": 733.2999999999998,
+      "resaved_bits": "0x4086ea6666666665",
+      "difference_hz": 0.0,
+      "byte_identical": true
+    },
+    {
+      "formula": "candidate_exp2",
+      "normalized": 0.5401056699995176,
+      "normalized_bits": "0x3fe1488bafa106ef",
+      "saved_hz": 733.3000000000001,
+      "saved_bits": "0x4086ea6666666667",
+      "restored_normalized": 0.5401056699995177,
+      "restored_normalized_bits": "0x3fe1488bafa106f0",
+      "resaved_hz": 733.3000000000002,
+      "resaved_bits": "0x4086ea6666666668",
+      "difference_hz": 1.1368683772161603e-13,
+      "byte_identical": false
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+[
+  {
+    "name": "eq-batch-01-audio",
+    "effect": "eq",
+    "topic": "Gain操作時の指数関数",
+    "caption": "Gainのexp2と範囲限定Padéを、元draftから独立に比較。",
+    "sources": [
+      "screen-eq-gain-exp2-eq-gain-pade.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "50f096aa83deba2365e278716d5e8f18d44928bbfc4b9d649443316b70fe9d25",
+    "source_sha256": {
+      "screen-eq-gain-exp2-eq-gain-pade.json": "14fef237fd1f5aeab038904c5ea83488749b56cc591b4c35e7b85a34b94a7cb2",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "eq-batch-02-audio",
+    "effect": "eq",
+    "topic": "Shelfのsqrt(A)キャッシュ",
+    "caption": "sqrt(A)を保持しAを二乗で得る案。元draftからの値であり、既存キャッシュ案との差は別表の対応を参照。",
+    "sources": [
+      "screen-eq-gain-exp2-root-eq-gain-pade-root.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "e5dd63fc006246bf6f7bc01883635aa05628ed055b61163a0a59a187a25e07b1",
+    "source_sha256": {
+      "screen-eq-gain-exp2-root-eq-gain-pade-root.json": "f6014bfcd36a6661658332c4664fe30adc638c6e4dd0affc35266458c8d5657f",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "eq-batch-03-audio",
+    "effect": "eq",
+    "topic": "積分器の等価式",
+    "caption": "v2=s2+g*v1、さらにv1を集約した等価式。命令数の削減と速度差を分けて評価。",
+    "sources": [
+      "screen-eq-v2-eq-canonical.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "852d2c99490296e061c9bd9ee5b0e3cd7f0d52127747d997fcb26682e3d755ad",
+    "source_sha256": {
+      "screen-eq-v2-eq-canonical.json": "d66ec73b3a4126fcaa8a66d9b535c41f251a3341ee360da66814f9aeaac7b56d",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-04-audio",
+    "effect": "reverb",
+    "topic": "初期候補の規定準拠再測定",
+    "caption": "初期5候補の同じbinaryを、10ブロック・200 ms以上と最低1周のburn-in・5秒クールタイムで再比較。",
+    "sources": [
+      "screen-repeat-reverb-exp-reverb-pade-eq-cache-eq-cache-peak-eq-cache-peak-soa.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "309c50991e62b6c1c4ee6ed0d89b4f7e486b7ee6a9f1bfdde7dedd243ce684b0",
+    "source_sha256": {
+      "screen-repeat-reverb-exp-reverb-pade-eq-cache-eq-cache-peak-eq-cache-peak-soa.json": "174ec3823adfce36543f32702f4a45ab14ba503900b5dcee904b862bd2902707",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "eq-batch-04-audio",
+    "effect": "eq",
+    "topic": "初期候補の規定準拠再測定",
+    "caption": "初期5候補の同じbinaryを、10ブロック・200 ms以上と最低1周のburn-in・5秒クールタイムで再比較。",
+    "sources": [
+      "screen-repeat-reverb-exp-reverb-pade-eq-cache-eq-cache-peak-eq-cache-peak-soa.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "a8d8d952b7ca6be8d8465eef1494dd9bc9dc047be99b026789215a748d009892",
+    "source_sha256": {
+      "screen-repeat-reverb-exp-reverb-pade-eq-cache-eq-cache-peak-eq-cache-peak-soa.json": "174ec3823adfce36543f32702f4a45ab14ba503900b5dcee904b862bd2902707",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-05-audio",
+    "effect": "reverb",
+    "topic": "初期候補の診断記録",
+    "caption": "2秒クールタイムの旧診断。採否の根拠から除外し、後の同一binary再測定と分けて保存。",
+    "sources": [
+      "screen-reverb-exp-reverb-pade-eq-cache-eq-cache-peak-eq-cache-peak-soa.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "6f686a21150274c1c1a4df42b51b49a9dd6b34836ca3f0a38f69e55d342da14d",
+    "source_sha256": {
+      "screen-reverb-exp-reverb-pade-eq-cache-eq-cache-peak-eq-cache-peak-soa.json": "22d9f4303af5f2ef101f405176a6cf24ec4b5e47f69f0971eae122b44215fe80",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "eq-batch-05-audio",
+    "effect": "eq",
+    "topic": "初期候補の診断記録",
+    "caption": "2秒クールタイムの旧診断。採否の根拠から除外し、後の同一binary再測定と分けて保存。",
+    "sources": [
+      "screen-reverb-exp-reverb-pade-eq-cache-eq-cache-peak-eq-cache-peak-soa.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "b40277d80464b8b796c2751e4247688aa166270716ee24671a4852bc211774c1",
+    "source_sha256": {
+      "screen-reverb-exp-reverb-pade-eq-cache-eq-cache-peak-eq-cache-peak-soa.json": "22d9f4303af5f2ef101f405176a6cf24ec4b5e47f69f0971eae122b44215fe80",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-06-audio",
+    "effect": "reverb",
+    "topic": "Dampingの指数計算",
+    "caption": "DampingにもPadéを使った独立候補。f64/f32リングと指数キャッシュの交換条件を比較。",
+    "sources": [
+      "screen-reverb-pade-cache-damping-reverb-ring-f64-damping-reverb-ring-f32-damping.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "22154ba708e55d243779366b04892fc4323f6ca2d6520e01302b75b3411ff314",
+    "source_sha256": {
+      "screen-reverb-pade-cache-damping-reverb-ring-f64-damping-reverb-ring-f32-damping.json": "19584b1681cd476eb72d48514800046b5fa2f46ecb3e175ce3b232300ca7061f",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-07-audio",
+    "effect": "reverb",
+    "topic": "係数保持・精度・対数換算",
+    "caption": "Decay係数の保持、f32化、プリワープ倍率保持、追加パラメータ換算。換算処理はns/updateとして音声とは別図。",
+    "sources": [
+      "screen-reverb-pade-cache-reverb-pade-f32-reverb-pade-split-f32-eq-pade-scale-param-reverb-param-eq.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "0db02ee2949e44e2760904dcfa8d8aa2a3e98dadc6c5c195eb36fa2f47a067f8",
+    "source_sha256": {
+      "screen-reverb-pade-cache-reverb-pade-f32-reverb-pade-split-f32-eq-pade-scale-param-reverb-param-eq.json": "9f385a01fa21bd3f4864165cfb133577a5524049a546fb260cf5838e1789a6fb",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-07-parameters",
+    "effect": "reverb",
+    "topic": "係数保持・精度・対数換算",
+    "caption": "Decay係数の保持、f32化、プリワープ倍率保持、追加パラメータ換算。換算処理はns/updateとして音声とは別図。",
+    "sources": [
+      "screen-reverb-pade-cache-reverb-pade-f32-reverb-pade-split-f32-eq-pade-scale-param-reverb-param-eq.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "94e6d5f88c580c09829e58164ca6fd17ad6e5d4660adaf63d3d0a09a28380ae6",
+    "source_sha256": {
+      "screen-reverb-pade-cache-reverb-pade-f32-reverb-pade-split-f32-eq-pade-scale-param-reverb-param-eq.json": "9f385a01fa21bd3f4864165cfb133577a5524049a546fb260cf5838e1789a6fb",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "eq-batch-07-audio",
+    "effect": "eq",
+    "topic": "係数保持・精度・対数換算",
+    "caption": "Decay係数の保持、f32化、プリワープ倍率保持、追加パラメータ換算。換算処理はns/updateとして音声とは別図。",
+    "sources": [
+      "screen-reverb-pade-cache-reverb-pade-f32-reverb-pade-split-f32-eq-pade-scale-param-reverb-param-eq.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "ddc3cc33a5936e09a220dbd2f1b2fad71b4f7567058f9b8d280e2e70ad83e396",
+    "source_sha256": {
+      "screen-reverb-pade-cache-reverb-pade-f32-reverb-pade-split-f32-eq-pade-scale-param-reverb-param-eq.json": "9f385a01fa21bd3f4864165cfb133577a5524049a546fb260cf5838e1789a6fb",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "eq-batch-07-parameters",
+    "effect": "eq",
+    "topic": "係数保持・精度・対数換算",
+    "caption": "Decay係数の保持、f32化、プリワープ倍率保持、追加パラメータ換算。換算処理はns/updateとして音声とは別図。",
+    "sources": [
+      "screen-reverb-pade-cache-reverb-pade-f32-reverb-pade-split-f32-eq-pade-scale-param-reverb-param-eq.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "fb1bf07ec30ffd1951bdf919b4db46024c949c07d44e4931a9bbdcccdb838380",
+    "source_sha256": {
+      "screen-reverb-pade-cache-reverb-pade-f32-reverb-pade-split-f32-eq-pade-scale-param-reverb-param-eq.json": "9f385a01fa21bd3f4864165cfb133577a5524049a546fb260cf5838e1789a6fb",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-08-audio",
+    "effect": "reverb",
+    "topic": "出力射影と加算順序",
+    "caption": "二組の符号和へまとめる射影と帰還の加算順序。f32候補も独立に比較。",
+    "sources": [
+      "screen-reverb-pade-projection-reverb-pade-balanced-reverb-pade-projection-f32.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "e56004d0be50d8b9f4d27b6c3c3a4874d40265ac5a9110d542a37e76f0bb952d",
+    "source_sha256": {
+      "screen-reverb-pade-projection-reverb-pade-balanced-reverb-pade-projection-f32.json": "ae655cb330436db9e32fd9ac8da4b8468a0d299780fdf66bc87f607f7d4c2322",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-09-audio",
+    "effect": "reverb",
+    "topic": "近似式と並列配置",
+    "caption": "Decay二乗回数、FDNループ分割、EQ tan近似と左右状態配置。元draftからの独立候補。",
+    "sources": [
+      "screen-reverb-pade8-reverb-pade4-reverb-pade-split-reverb-pade-paired-eq-cache-peak-soa-pade-eq-cache-peak-pade.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "baab22d77da2b9ce8ef8c6489fe771dccd00bc7dc2fd4451c7d6c8f0d6bef0e5",
+    "source_sha256": {
+      "screen-reverb-pade8-reverb-pade4-reverb-pade-split-reverb-pade-paired-eq-cache-peak-soa-pade-eq-cache-peak-pade.json": "1a31da6a97670e34ebb88f46f7f609e6e9b704bcaf24ccd22de981b6cefd222d",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "eq-batch-09-audio",
+    "effect": "eq",
+    "topic": "近似式と並列配置",
+    "caption": "Decay二乗回数、FDNループ分割、EQ tan近似と左右状態配置。元draftからの独立候補。",
+    "sources": [
+      "screen-reverb-pade8-reverb-pade4-reverb-pade-split-reverb-pade-paired-eq-cache-peak-soa-pade-eq-cache-peak-pade.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "44bcf088ed263a6155dc13a9b51890c3e52bb48134d4020891f64a5174eaf6d5",
+    "source_sha256": {
+      "screen-reverb-pade8-reverb-pade4-reverb-pade-split-reverb-pade-paired-eq-cache-peak-soa-pade-eq-cache-peak-pade.json": "1a31da6a97670e34ebb88f46f7f609e6e9b704bcaf24ccd22de981b6cefd222d",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-10-audio",
+    "effect": "reverb",
+    "topic": "8本の履歴管理の共有",
+    "caption": "共通の2の冪リングをf64/f32で比較。遅延長と初回到着は同じ。",
+    "sources": [
+      "screen-reverb-ring-f64-reverb-ring-f32.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "87258ecb3b884f6e5ab300c8217a523bf2a00d633053abf01397fd5c730653fb",
+    "source_sha256": {
+      "screen-reverb-ring-f64-reverb-ring-f32.json": "b1a03ae2763ec832f903e41d82ec8e576df3e68b4f5e9708ce3a3ff4e79ab7ca",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-batch-11-audio",
+    "effect": "reverb",
+    "topic": "共通リング上の二乗回数",
+    "caption": "共通リングとDamping Padéを組み合わせ、Decayの縮小率を8/4へ変更した候補。",
+    "sources": [
+      "screen-reverb-ring-pade8-reverb-ring-pade4.json",
+      "comparison-summary.json",
+      "protocol-audit.json"
+    ],
+    "png_sha256": "691a390121e598cad862e5eacbf467447c77bc3459d916acbba65e7fd71eca7d",
+    "source_sha256": {
+      "screen-reverb-ring-pade8-reverb-ring-pade4.json": "5e5634752b4c7c5bd3e793ee910ea2ba3e7271ffd673c79e9752ac3272fd05dc",
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "protocol-audit.json": "4fb8acc012ee8c0069445243799336b3c0a05340abef7688cde8406b58764c50"
+    }
+  },
+  {
+    "name": "reverb-pade-direct",
+    "effect": "reverb",
+    "topic": "Padé[3/3]/4とPadé[2/2]/8の直接選択",
+    "caption": "同じf64共通リングの係数式だけを比較。3比較のHolm補正で追加短縮が明確でなく、精度余裕の大きい3/3を選択。",
+    "sources": [
+      "stage5/comparison-summary.json",
+      "stage5/performance-observations.json"
+    ],
+    "png_sha256": "94916f5ff1ac5514908c147c3af5030b4cd3f78b03b87587203d769e3572b1d3",
+    "source_sha256": {
+      "stage5/comparison-summary.json": "58c2b67701aa7eb736c7ee476aa68dd6be345622994f0ab97cea3f518c5d4a98",
+      "stage5/performance-observations.json": "27e398ec77b384da81fe4f5865ae1a2c8a3f2433539d4b864791038f02c5d867"
+    }
+  },
+  {
+    "name": "reverb-accuracy-all",
+    "effect": "reverb",
+    "topic": "全候補の通常音声・急変・尾部誤差",
+    "caption": "各候補の記録した条件中の最大値。参照は元draft。丸印は全区間、×印は尾部全区間。極小の1秒窓は別図で基準RMSとともに扱う。exactは観測差0。",
+    "sources": [
+      "comparison-summary.json",
+      "stage2/audio-summary.json",
+      "stage3/audio-summary.json",
+      "stage4/audio-summary.json"
+    ],
+    "png_sha256": "f770853a50dc51045d485c382fe22cf8122fb807cc40e0cab9962db8ee03672d",
+    "source_sha256": {
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "stage2/audio-summary.json": "df22cfcfba7b16a3b91cf5143db2808f5c73a6a49da9774d43e5586b85b4eae2",
+      "stage3/audio-summary.json": "bed8be38d21fa842e1568fa482b2ea20f2b6628e8132cbb32ba071e9ff141bc8",
+      "stage4/audio-summary.json": "cf8636a53644c7d7a6e6b43054a44857462bf907a126638c5d1236059de881cc"
+    }
+  },
+  {
+    "name": "eq-accuracy-all",
+    "effect": "eq",
+    "topic": "全候補の通常音声・急変・尾部誤差",
+    "caption": "各候補の記録した条件中の最大値。参照は元draft。丸印は全区間、×印は尾部全区間。極小の1秒窓は別図で基準RMSとともに扱う。exactは観測差0。",
+    "sources": [
+      "comparison-summary.json",
+      "stage2/audio-summary.json",
+      "stage3/audio-summary.json",
+      "stage4/audio-summary.json"
+    ],
+    "png_sha256": "de7ec7cb5a8f8e0da05896b47dc42010172b12b12758da9b14f0540118262917",
+    "source_sha256": {
+      "comparison-summary.json": "a457ae35aadac4031c6e0cce3b6e88af40556f6428179553819c46cd90d76957",
+      "stage2/audio-summary.json": "df22cfcfba7b16a3b91cf5143db2808f5c73a6a49da9774d43e5586b85b4eae2",
+      "stage3/audio-summary.json": "bed8be38d21fa842e1568fa482b2ea20f2b6628e8132cbb32ba071e9ff141bc8",
+      "stage4/audio-summary.json": "cf8636a53644c7d7a6e6b43054a44857462bf907a126638c5d1236059de881cc"
+    }
+  },
+  {
+    "name": "reverb-memory",
+    "effect": "reverb",
+    "topic": "共通リングのメモリ交換条件",
+    "caption": "共通cursor/validによる短縮と引き換えに、全列の容量を揃える。履歴のbytesのみをMiBへ換算し、State全体の大きさとは区別する。",
+    "sources": [
+      "memory.json"
+    ],
+    "png_sha256": "97581d8494e4d9d401db7046d0055228a377c1fe8be09afb0c1818aee589ebca",
+    "source_sha256": {
+      "memory.json": "1185982af3d5c8e6c0c192602198ee3a8d2c7bfe47680afc57b1ef90ac45ec8b"
+    }
+  },
+  {
+    "name": "reverb-f32-long-tail",
+    "effect": "reverb",
+    "topic": "f32の極小尾部と相対誤差",
+    "caption": "全27条件・3240窓を表示。−80 dBを超える304窓で最も大きい参照RMSも−549.07 dBFSだった。通常区間の誤差と極小分母で拡大する比を区別する。",
+    "sources": [
+      "long-tail-windows.csv",
+      "long-tail-window-summary.json"
+    ],
+    "png_sha256": "c5d73afb5f73f0be5ede4ed269b4d74108d50468ec223a441d3e5c36524b9c0e",
+    "source_sha256": {
+      "long-tail-windows.csv": "fca900f15b61c7196bf1a7bda8dcc54a944964d688de9236a0a27efca0d46421",
+      "long-tail-window-summary.json": "5fbc8662edebc0f29f018569c0b9874cff2363bbd754d27a1f59341338a83733"
+    }
+  },
+  {
+    "name": "reverb-assembly",
+    "effect": "reverb",
+    "topic": "命令数削減と処理時間の違い",
+    "caption": "命令数とコードサイズを図示。速度は対応する計時図で判断し、この図だけから高速化を断定しない。",
+    "sources": [
+      "assembly-summary.json"
+    ],
+    "png_sha256": "0701a1bdccf259d032d471653be7553f9b5c0b0e9987d0df526d0ab9c10370a8",
+    "source_sha256": {
+      "assembly-summary.json": "3ee0af1873f0ec32a8bc80c60d477e6ebf1752570eb0d5845ce284ed1c463f4d"
+    }
+  },
+  {
+    "name": "eq-assembly",
+    "effect": "eq",
+    "topic": "命令数削減と処理時間の違い",
+    "caption": "命令数とコードサイズを図示。速度は対応する計時図で判断し、この図だけから高速化を断定しない。",
+    "sources": [
+      "assembly-summary.json"
+    ],
+    "png_sha256": "ee091cf5c1aac175a820a17f9bf9eb6e25fee5794e488f177059f225b089b130",
+    "source_sha256": {
+      "assembly-summary.json": "3ee0af1873f0ec32a8bc80c60d477e6ebf1752570eb0d5845ce284ed1c463f4d"
+    }
+  },
+  {
+    "name": "reverb-coefficient-error",
+    "effect": "reverb",
+    "topic": "強減衰での係数絶対誤差と相対誤差",
+    "caption": "各式の同じ指数域100万区間を走査した保存値。強減衰では係数自体が小さいため、係数の相対誤差だけで音声誤差を判断せず、絶対差と音声比較を併用する。",
+    "sources": [
+      "stage2/coefficient-domain.json",
+      "stage3/coefficient-domain.json"
+    ],
+    "png_sha256": "95b592e7391ac7dcd7d6ca52f9c4c65ba39edca22aa9d750b4ca5f62c2dfda4b",
+    "source_sha256": {
+      "stage2/coefficient-domain.json": "5356597c88a35ee3bc74b72df318fc1614d3a7ae82a4e3a96e19dd7f74826f5a",
+      "stage3/coefficient-domain.json": "c0862e1066f0b10733ea67718e2214f7f4c960f8b7f7b2e5a43d5a1cbc761455"
+    }
+  },
+  {
+    "name": "reverb-grid-accuracy",
+    "effect": "reverb",
+    "topic": "225設定での帰還誤差の拡大",
+    "caption": "各T60で、記録したFs・Damping・Sizeのうち最大となる誤差を表示。図の最大値だけでなく全225条件のCSVを保存している。",
+    "sources": [
+      "grid-f32.csv",
+      "grid-pade16.csv",
+      "stage2/grid-reverb-ring-taylor5.csv",
+      "stage2/grid-reverb-ring-taylor4.csv",
+      "stage2/grid-reverb-ring-decay4.csv",
+      "stage3/grid-reverb-ring-pade22-8.csv",
+      "stage3/grid-reverb-ring-pade22-16.csv"
+    ],
+    "png_sha256": "fb08399064be9d484f15c6aa4c7e3dc778f962d016d33bf58a492a53440a36d1",
+    "source_sha256": {
+      "grid-f32.csv": "1a6bf37149de4a32bffd658d9c242cff4832efc7bf26e908ad7a45660d4547fb",
+      "grid-pade16.csv": "88fab5f2071b91b8f973a8684e9c4fdd3c406145fa87ab389b3956c9ff61a09a",
+      "stage2/grid-reverb-ring-taylor5.csv": "1c55c8c33098eefc656ae7175152353bc4c841d83dbf43ee8796097f67739c55",
+      "stage2/grid-reverb-ring-taylor4.csv": "5ed116a674d97e947165fbd2842615f9156ce15d1922ac7e0d80246c1544a4cb",
+      "stage2/grid-reverb-ring-decay4.csv": "75073cef9fa3086e315ff274828bd1743289c0416277d3e4fd1c897eeb115757",
+      "stage3/grid-reverb-ring-pade22-8.csv": "dacff8661f3dc673e80e2e9f046b04d550162b0c953cd244b28c78f88b835026",
+      "stage3/grid-reverb-ring-pade22-16.csv": "d50d53a7a35d4fe2f8a42c691ca0195574979f4645df64ea48c750b824fd8b63"
+    }
+  },
+  {
+    "name": "parameter-conversion-error",
+    "effect": "both",
+    "topic": "対数軸の等価換算",
+    "caption": "追加パラメータを正規化値100001点で比較した最大相対差。音声RMS誤差や処理時間とは単位を分けて示す。",
+    "sources": [
+      "parameter-error.json"
+    ],
+    "png_sha256": "aa87a9a4aa7c6807b619c17eef16aeaf84c93df34021effc18f4a11e69fb0a07",
+    "source_sha256": {
+      "parameter-error.json": "b80dc3b9f59d046a0662f62664fdd7af05962ede5301215811a46ca63b7060cb"
+    }
+  }
+]

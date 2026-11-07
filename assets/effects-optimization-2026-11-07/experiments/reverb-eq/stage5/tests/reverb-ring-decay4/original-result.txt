@@ -1,0 +1,22 @@
+
+running 5 tests
+test tests::bypass_mix_and_size_changes_keep_the_buffer_allocation ... ok
+test tests::decay_approximation_stays_positive_and_close_to_exponential ... FAILED
+test tests::impulse_has_stereo_tail_and_reset_removes_old_history ... ok
+test tests::longest_delay_can_equal_ring_capacity ... ok
+test tests::preparation_bounds_resources_and_keeps_state_on_failure ... ok
+
+failures:
+
+---- tests::decay_approximation_stays_positive_and_close_to_exponential stdout ----
+
+thread 'tests::decay_approximation_stays_positive_and_close_to_exponential' (51) panicked at @EXPERIMENT_ROOT@/experiments/reverb-eq/stage5/tests/reverb-ring-decay4/original-tests.rs:312:17:
+assertion failed: (gain / reference - 1.).abs() < 1.5e-5
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::decay_approximation_stays_positive_and_close_to_exponential
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

@@ -1,0 +1,1018 @@
+{
+  "purpose": "Independent delay read-position, crossfade and storage candidates; exploratory screening",
+  "blocks": 10,
+  "burn_in_ms": 100,
+  "cooldown_seconds": 5,
+  "seed": 2026110704,
+  "cpu": 2,
+  "cases": [
+    {
+      "name": "tap-cache/off",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/tap-cache/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "tap-cache/fixed",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/tap-cache/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "tap-cache/short",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/tap-cache/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "tap-cache/tempo",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/tap-cache/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "tap-cache/time",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/tap-cache/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "tap-cache/feedback",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/tap-cache/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "tap-cache/toggle",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/tap-cache/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "tap-cache/reset",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/tap-cache/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "fade-scale/off",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/fade-scale/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "fade-scale/fixed",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/fade-scale/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "fade-scale/short",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/fade-scale/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "fade-scale/tempo",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/fade-scale/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "fade-scale/time",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/fade-scale/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "fade-scale/feedback",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/fade-scale/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "fade-scale/toggle",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/fade-scale/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "fade-scale/reset",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/fade-scale/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "combined/off",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/combined/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "combined/fixed",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/combined/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "combined/short",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/combined/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "combined/tempo",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/combined/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "combined/time",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/combined/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "combined/feedback",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/combined/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "combined/toggle",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/combined/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "combined/reset",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/combined/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "time-change-only/off",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/time-change-only/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "time-change-only/fixed",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/time-change-only/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "time-change-only/short",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/time-change-only/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "time-change-only/tempo",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/time-change-only/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "time-change-only/time",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/time-change-only/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "time-change-only/feedback",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/time-change-only/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "time-change-only/toggle",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/time-change-only/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "time-change-only/reset",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/time-change-only/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "float32-buffer/off",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/float32-buffer/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "float32-buffer/fixed",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/float32-buffer/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "float32-buffer/short",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/float32-buffer/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "float32-buffer/tempo",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/float32-buffer/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "float32-buffer/time",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/float32-buffer/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "float32-buffer/feedback",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/float32-buffer/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "float32-buffer/toggle",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/float32-buffer/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "float32-buffer/reset",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/float32-buffer/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "cached-float32-buffer/off",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/cached-float32-buffer/unit",
+        "args": [
+          "off",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "cached-float32-buffer/fixed",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/cached-float32-buffer/unit",
+        "args": [
+          "fixed",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "cached-float32-buffer/short",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/cached-float32-buffer/unit",
+        "args": [
+          "short",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "cached-float32-buffer/tempo",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/cached-float32-buffer/unit",
+        "args": [
+          "tempo",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "cached-float32-buffer/time",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/cached-float32-buffer/unit",
+        "args": [
+          "time",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "cached-float32-buffer/feedback",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/cached-float32-buffer/unit",
+        "args": [
+          "feedback",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "cached-float32-buffer/toggle",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/cached-float32-buffer/unit",
+        "args": [
+          "toggle",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    },
+    {
+      "name": "cached-float32-buffer/reset",
+      "before": {
+        "binary": "experiments/delay/baseline/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      },
+      "after": {
+        "binary": "experiments/delay/cached-float32-buffer/unit",
+        "args": [
+          "reset",
+          "48000",
+          "4",
+          "{burn}"
+        ]
+      }
+    }
+  ]
+}

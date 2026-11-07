@@ -1,0 +1,117 @@
+
+reverb-ring-pade22-16:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000001c150 <_RNvMNtCsfNbmgqfoNUC_7harness9candidateNtB2_6Reverb12update_decay.llvm.14465230581658932213>:
+   1c150:	movsd  0x118(%rdi),%xmm0
+   1c158:	mulsd  0x18(%rdi),%xmm0
+   1c15d:	movsd  -0x1627d(%rip),%xmm1        # 5ee8 <__abi_tag+0x5bec>
+   1c165:	divsd  %xmm0,%xmm1
+   1c169:	movdqu 0x40(%rdi),%xmm11
+   1c16f:	movdqu 0x50(%rdi),%xmm10
+   1c175:	movdqu 0x60(%rdi),%xmm9
+   1c17b:	movdqu 0x70(%rdi),%xmm0
+   1c180:	movdqa -0x15d38(%rip),%xmm2        # 6450 <__abi_tag+0x6154>
+   1c188:	movdqa %xmm11,%xmm6
+   1c18d:	pand   %xmm2,%xmm6
+   1c191:	movdqa -0x15e49(%rip),%xmm3        # 6350 <__abi_tag+0x6054>
+   1c199:	por    %xmm3,%xmm6
+   1c19d:	psrlq  $0x20,%xmm11
+   1c1a3:	movdqa -0x160bb(%rip),%xmm4        # 60f0 <__abi_tag+0x5df4>
+   1c1ab:	por    %xmm4,%xmm11
+   1c1b0:	movapd -0x160b8(%rip),%xmm5        # 6100 <__abi_tag+0x5e04>
+   1c1b8:	subpd  %xmm5,%xmm11
+   1c1bd:	addpd  %xmm6,%xmm11
+   1c1c2:	unpcklpd %xmm1,%xmm1
+   1c1c6:	mulpd  %xmm1,%xmm11
+   1c1cb:	movapd -0x15fe3(%rip),%xmm6        # 61f0 <__abi_tag+0x5ef4>
+   1c1d3:	mulpd  %xmm6,%xmm11
+   1c1d8:	movapd %xmm11,%xmm12
+   1c1dd:	mulpd  %xmm11,%xmm12
+   1c1e2:	movapd -0x15dea(%rip),%xmm7        # 6400 <__abi_tag+0x6104>
+   1c1ea:	addpd  %xmm7,%xmm12
+   1c1ef:	movapd -0x15e68(%rip),%xmm8        # 6390 <__abi_tag+0x6094>
+   1c1f8:	mulpd  %xmm8,%xmm11
+   1c1fd:	movapd %xmm11,%xmm13
+   1c202:	addpd  %xmm12,%xmm13
+   1c207:	subpd  %xmm11,%xmm12
+   1c20c:	divpd  %xmm12,%xmm13
+   1c211:	mulpd  %xmm13,%xmm13
+   1c216:	mulpd  %xmm13,%xmm13
+   1c21b:	mulpd  %xmm13,%xmm13
+   1c220:	mulpd  %xmm13,%xmm13
+   1c225:	movupd %xmm13,0xd0(%rdi)
+   1c22e:	movdqa %xmm10,%xmm11
+   1c233:	pand   %xmm2,%xmm11
+   1c238:	por    %xmm3,%xmm11
+   1c23d:	psrlq  $0x20,%xmm10
+   1c243:	por    %xmm4,%xmm10
+   1c248:	subpd  %xmm5,%xmm10
+   1c24d:	addpd  %xmm11,%xmm10
+   1c252:	mulpd  %xmm1,%xmm10
+   1c257:	mulpd  %xmm6,%xmm10
+   1c25c:	movapd %xmm10,%xmm11
+   1c261:	mulpd  %xmm10,%xmm11
+   1c266:	addpd  %xmm7,%xmm11
+   1c26b:	mulpd  %xmm8,%xmm10
+   1c270:	movapd %xmm10,%xmm12
+   1c275:	addpd  %xmm11,%xmm12
+   1c27a:	subpd  %xmm10,%xmm11
+   1c27f:	divpd  %xmm11,%xmm12
+   1c284:	mulpd  %xmm12,%xmm12
+   1c289:	mulpd  %xmm12,%xmm12
+   1c28e:	mulpd  %xmm12,%xmm12
+   1c293:	mulpd  %xmm12,%xmm12
+   1c298:	movupd %xmm12,0xe0(%rdi)
+   1c2a1:	movdqa %xmm9,%xmm10
+   1c2a6:	pand   %xmm2,%xmm10
+   1c2ab:	por    %xmm3,%xmm10
+   1c2b0:	psrlq  $0x20,%xmm9
+   1c2b6:	por    %xmm4,%xmm9
+   1c2bb:	subpd  %xmm5,%xmm9
+   1c2c0:	addpd  %xmm10,%xmm9
+   1c2c5:	mulpd  %xmm1,%xmm9
+   1c2ca:	mulpd  %xmm6,%xmm9
+   1c2cf:	movapd %xmm9,%xmm10
+   1c2d4:	mulpd  %xmm9,%xmm10
+   1c2d9:	addpd  %xmm7,%xmm10
+   1c2de:	mulpd  %xmm8,%xmm9
+   1c2e3:	movapd %xmm9,%xmm11
+   1c2e8:	addpd  %xmm10,%xmm11
+   1c2ed:	subpd  %xmm9,%xmm10
+   1c2f2:	divpd  %xmm10,%xmm11
+   1c2f7:	mulpd  %xmm11,%xmm11
+   1c2fc:	mulpd  %xmm11,%xmm11
+   1c301:	mulpd  %xmm11,%xmm11
+   1c306:	mulpd  %xmm11,%xmm11
+   1c30b:	movupd %xmm11,0xf0(%rdi)
+   1c314:	pand   %xmm0,%xmm2
+   1c318:	por    %xmm3,%xmm2
+   1c31c:	psrlq  $0x20,%xmm0
+   1c321:	por    %xmm4,%xmm0
+   1c325:	subpd  %xmm5,%xmm0
+   1c329:	addpd  %xmm2,%xmm0
+   1c32d:	mulpd  %xmm1,%xmm0
+   1c331:	mulpd  %xmm6,%xmm0
+   1c335:	movapd %xmm0,%xmm1
+   1c339:	mulpd  %xmm0,%xmm1
+   1c33d:	addpd  %xmm7,%xmm1
+   1c341:	mulpd  %xmm8,%xmm0
+   1c346:	movapd %xmm0,%xmm2
+   1c34a:	addpd  %xmm1,%xmm2
+   1c34e:	subpd  %xmm0,%xmm1
+   1c352:	divpd  %xmm1,%xmm2
+   1c356:	mulpd  %xmm2,%xmm2
+   1c35a:	mulpd  %xmm2,%xmm2
+   1c35e:	mulpd  %xmm2,%xmm2
+   1c362:	mulpd  %xmm2,%xmm2
+   1c366:	movupd %xmm2,0x100(%rdi)
+   1c36e:	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .plt:

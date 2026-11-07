@@ -1,5 +1,7 @@
 [エフェクター試作](Effect-Prototypes-2026-11-06) / Flanger
 
+更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-Flanger-2026-11-07)を参照。以下は初期試作の記録。
+
 # Flanger試作
 
 [PR #75](https://github.com/predicatejp/sample-vsti/pull/75) · コミット [`a4aa3ea`](https://github.com/predicatejp/sample-vsti/commit/a4aa3ead8f1e095fea73a246b6d4e909153adea6) · 基点 `main d63b2b5`

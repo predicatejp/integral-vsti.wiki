@@ -1,5 +1,7 @@
 [試作一覧・性能比較](Effect-Prototypes-2026-11-06) / Delay
 
+更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-Delay-2026-11-07)を参照。以下は初期試作の記録。
+
 # Delay試作
 
 [PR #71](https://github.com/predicatejp/sample-vsti/pull/71) · `de8708e21f2f138f10826a200f1f60a028b159ad`

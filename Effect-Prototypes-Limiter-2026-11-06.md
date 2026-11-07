@@ -1,5 +1,7 @@
 [エフェクト試作一覧](Effect-Prototypes-2026-11-06) / Limiter
 
+更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-Limiter-2026-11-07)を参照。以下は初期試作の記録。
+
 # Limiter の試作
 
 [方式比較の調査記録](Effects-Limiter-2026-11-05)を基に、左右 sample peak の最大値窓と矩形平均を使う固定先読み方式を実装した。[PR #78](https://github.com/predicatejp/sample-vsti/pull/78)、対象コミットは [`a02d90f915f5b49727f3bbea951e4c0aa2376495`](https://github.com/predicatejp/sample-vsti/commit/a02d90f915f5b49727f3bbea951e4c0aa2376495)。

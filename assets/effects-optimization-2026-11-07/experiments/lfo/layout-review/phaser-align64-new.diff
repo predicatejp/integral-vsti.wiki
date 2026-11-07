@@ -1,0 +1,95 @@
+--- round1
+
++++ align64
+
+@@ -1 +1,3 @@
+
++push   %rbp
++mov    %rsp,%rbp
+ push   %r15
+@@ -3,2 +5,5 @@
+
+ push   %rbx
++and    $0xffffffffffffffc0,%rsp
++sub    $0x40,%rsp
++movq   $0x0,(%rsp)
+ mov    %rsp,%r11
+@@ -8,4 +13,4 @@
+
+ cmp    %r11,%rsp
+-jne    ADDR <<standard_phaser::synth::Synthesizer>::new+0xf>
+-sub    $0xa70,%rsp
++jne    ADDR <<standard_phaser::synth::Synthesizer>::new+0x23>
++sub    $0xa80,%rsp
+ lea    0x1bd00(%rsp),%r14
+@@ -206,9 +211,9 @@
+
+ xorps  %xmm0,%xmm0
+-movups %xmm0,0x37a00(%rsp)
+-movups %xmm0,0x37a10(%rsp)
+-movups %xmm0,0x37a20(%rsp)
+-movups %xmm0,0x37a30(%rsp)
+-movups %xmm0,0x37a40(%rsp)
+-movups %xmm0,0x37a50(%rsp)
+-movups %xmm0,0x37a60(%rsp)
++movaps %xmm0,0x37a00(%rsp)
++movaps %xmm0,0x37a10(%rsp)
++movaps %xmm0,0x37a20(%rsp)
++movaps %xmm0,0x37a30(%rsp)
++movaps %xmm0,0x37a40(%rsp)
++movaps %xmm0,0x37a50(%rsp)
++movaps %xmm0,0x37a60(%rsp)
+ lea    0x1bd00(%rsp),%rdi
+@@ -218,7 +223,7 @@
+
+ call   *OFFSET(%rip)
+-mov    $0x1c028,%edi
+-mov    $0x8,%esi
++mov    $0x1c040,%edi
++mov    $0x40,%esi
+ call   *OFFSET(%rip)
+ test   %rax,%rax
+-je     ADDR <<standard_phaser::synth::Synthesizer>::new+0x66f>
++je     ADDR <<standard_phaser::synth::Synthesizer>::new+0x681>
+ lea    0x1bd00(%rsp),%rsi
+@@ -229,6 +234,6 @@
+
+ movaps OFFSET(%rip),%xmm0
+-movups %xmm0,0x1bd70(%rbx)
+-movups %xmm0,0x1bd80(%rbx)
++movaps %xmm0,0x1bd70(%rbx)
++movaps %xmm0,0x1bd80(%rbx)
+ xorps  %xmm2,%xmm2
+-movups %xmm2,0x1bd90(%rbx)
++movaps %xmm2,0x1bd90(%rbx)
+ movq   $0x0,0x1bda0(%rbx)
+@@ -260,3 +265,3 @@
+
+ mov    %rax,0x1be68(%rbx)
+-movups %xmm2,0x1be70(%rbx)
++movaps %xmm2,0x1be70(%rbx)
+ movq   $0x0,0x1be80(%rbx)
+@@ -283,4 +288,4 @@
+
+ mov    %rax,0x1bf18(%rbx)
+-movups %xmm2,0x1bf20(%rbx)
+-movups %xmm2,0x1bf30(%rbx)
++movaps %xmm2,0x1bf20(%rbx)
++movaps %xmm2,0x1bf30(%rbx)
+ movq   $0x0,0x1bf40(%rbx)
+@@ -307,3 +312,3 @@
+
+ mov    %rbx,%rax
+-add    $0x37a70,%rsp
++lea    -0x18(%rbp),%rsp
+ pop    %rbx
+@@ -311,5 +316,6 @@
+
+ pop    %r15
++pop    %rbp
+ ret
+-mov    $0x8,%edi
+-mov    $0x1c028,%esi
++mov    $0x40,%edi
++mov    $0x1c040,%esi
+ call   *OFFSET(%rip)

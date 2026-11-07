@@ -1,0 +1,129 @@
+--- before
+
++++ after
+
+@@ -9,6 +9,6 @@
+
+ mov    (%rsi),%rbx
+-cmpb   $0x0,0x1bfc9(%rbx)
++cmpb   $0x0,0x1bfd1(%rbx)
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x45d>
+-movb   $0x1,0x1bfc8(%rbx)
+-movzbl 0x1bfcb(%rbx),%eax
++movb   $0x1,0x1bfd0(%rbx)
++movzbl 0x1bfd3(%rbx),%eax
+ test   %eax,%eax
+@@ -17,4 +17,4 @@
+
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x454>
+-movzbl 0x1bdc8(%rbx),%edi
+-mov    %dil,0x1bfca(%rbx)
++movzbl 0x1bdd0(%rbx),%edi
++mov    %dil,0x1bfd2(%rbx)
+ xorpd  %xmm0,%xmm0
+@@ -149,3 +149,3 @@
+
+ jmp    ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x492>
+-movzbl 0x1bfca(%rbx),%edi
++movzbl 0x1bfd2(%rbx),%edi
+ jmp    ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x492>
+@@ -153,18 +153,18 @@
+
+ call   ADDR <<standard_chorus::synth::Synthesizer>::update_unused_sample>
+-movb   $0x1,0x1bfc8(%rbx)
+-movzbl 0x1bfcb(%rbx),%eax
++movb   $0x1,0x1bfd0(%rbx)
++movzbl 0x1bfd3(%rbx),%eax
+ test   %eax,%eax
+ jne    ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x37>
+-movzbl 0x1bfca(%rbx),%edi
+-cmp    0x1bdc8(%rbx),%dil
++movzbl 0x1bfd2(%rbx),%edi
++cmp    0x1bdd0(%rbx),%dil
+ je     ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x492>
+-movb   $0x42,0x1bfcb(%rbx)
++movb   $0x42,0x1bfd3(%rbx)
+ test   %dil,%dil
+ je     ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x576>
+-mov    0x1bdc8(%rbx),%rax
++mov    0x1bdd0(%rbx),%rax
+ mov    %rax,0x30(%rsp)
+-movupd 0x1bdb8(%rbx),%xmm0
++movupd 0x1bdc0(%rbx),%xmm0
+ movapd %xmm0,0x20(%rsp)
+ mov    %dil,0x30(%rsp)
+-mov    0x1bde0(%rbx),%rsi
++mov    0x1bde8(%rbx),%rsi
+ cmp    $0x21,%rsi
+@@ -176,3 +176,3 @@
+
+ imul   $0xde8,%rsi,%r15
+-lea    0x1bfa0(%rbx),%r12
++lea    0x1bfa8(%rbx),%r12
+ xorpd  %xmm5,%xmm5
+@@ -185,6 +185,6 @@
+
+ movapd %xmm5,0x60(%rsp)
+-movsd  0x1bde8(%rbx),%xmm0
++movsd  0x1bdf0(%rbx),%xmm0
+ mov    %r13,%rdi
+ mov    %r14,%rsi
+-lea    0x1bf30(%rbx),%rdx
++lea    0x1bf38(%rbx),%rdx
+ mov    %r12,%rcx
+@@ -203,3 +203,3 @@
+
+ jmp    ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x60c>
+-mov    0x1bde0(%rbx),%rsi
++mov    0x1bde8(%rbx),%rsi
+ cmp    $0x21,%rsi
+@@ -211,4 +211,4 @@
+
+ imul   $0xde8,%rsi,%r13
+-lea    0x1bf30(%rbx),%r14
+-lea    0x1bfa0(%rbx),%r15
++lea    0x1bf38(%rbx),%r14
++lea    0x1bfa8(%rbx),%r15
+ xorpd  %xmm3,%xmm3
+@@ -219,3 +219,3 @@
+
+ lea    0xde8(%rsi),%rbp
+-movsd  0x1bde8(%rbx),%xmm0
++movsd  0x1bdf0(%rbx),%xmm0
+ mov    %r12,%rdi
+@@ -235,3 +235,3 @@
+
+ movzbl 0x7(%rsp),%edi
+-movzbl 0x1bfcb(%rbx),%ecx
++movzbl 0x1bfd3(%rbx),%ecx
+ test   %cl,%cl
+@@ -247,3 +247,3 @@
+
+ xor    %eax,%eax
+-movzbl 0x1bfcb(%rbx),%ecx
++movzbl 0x1bfd3(%rbx),%ecx
+ test   %cl,%cl
+@@ -264,14 +264,14 @@
+
+ cmovb  %edx,%ecx
+-mov    %cl,0x1bfcb(%rbx)
++mov    %cl,0x1bfd3(%rbx)
+ test   %dil,%dil
+ je     ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x68c>
+-movsd  0x1bdc0(%rbx),%xmm1
++movsd  0x1bdc8(%rbx),%xmm1
+ jmp    ADDR <<standard_chorus::synth::Synthesizer>::generate_sample+0x690>
+ xorpd  %xmm1,%xmm1
+-movupd 0x1bfb0(%rbx),%xmm2
+-movsd  %xmm3,0x1bfb0(%rbx)
+-mov    %rax,0x1bfb8(%rbx)
+-movsd  0x1bf28(%rbx),%xmm6
+-movsd  0x1bfc0(%rbx),%xmm3
+-movsd  %xmm6,0x1bfc0(%rbx)
++movupd 0x1bfb8(%rbx),%xmm2
++movsd  %xmm3,0x1bfb8(%rbx)
++mov    %rax,0x1bfc0(%rbx)
++movsd  0x1bf30(%rbx),%xmm6
++movsd  0x1bfc8(%rbx),%xmm3
++movsd  %xmm6,0x1bfc8(%rbx)
+ cmpb   $0x0,0x1bd38(%rbx)

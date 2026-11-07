@@ -1,0 +1,1 @@
+最初の候補はReverb/EQ/Chorus/Flanger/Phaser/Compressor/Limiterで共通FX設定適用より前にreturnしたため、FX単独automationが反映されない。機能要件違反で候補棄却。速度値を改善効果として使用しない。修正版と新しい事前計画で独立に測定する。
