@@ -12,7 +12,7 @@ assert (F/'formal/source-verification.json').exists()
 heads=json.loads((args.heads or F/'heads.json').read_text());manifest=json.loads((R/'manifest.json').read_text())
 artifacts=json.loads((R/'final-validation/artifacts.json').read_text());results=json.loads((R/'final-validation/results.json').read_text())
 assert set(artifacts)==set(heads)
-URL='https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/'
+URL='https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/'
 WIKI='https://github.com/predicatejp/sample-vsti/wiki/'
 EFFECTS=['delay','reverb','chorus','flanger','phaser','eq','compressor','limiter']
 OUT=R/'reports';(OUT/'pr-final').mkdir(exist_ok=True)

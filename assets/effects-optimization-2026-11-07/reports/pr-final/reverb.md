@@ -14,6 +14,6 @@ Householder帰還行列と各遅延線の減衰・1極LPFで残響を作り、Mi
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[Windows試聴用ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip)
+[Windows試聴用ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip)
 
 [設計・操作仕様](https://github.com/predicatejp/sample-vsti/wiki/Effect-Prototypes-Reverb-2026-11-06)・[性能と精度の検討資料](https://github.com/predicatejp/sample-vsti/wiki/Effects-Optimization-Reverb-2026-11-07)

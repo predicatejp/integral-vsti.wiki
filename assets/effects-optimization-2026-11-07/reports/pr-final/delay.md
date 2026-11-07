@@ -15,6 +15,6 @@ Time・Beat・Modeは変更点で切り替え、Feedback・Mixはホストの変
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[Windows試聴用ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr71-de8708e21f2f138f10826a200f1f60a028b159ad.zip)
+[Windows試聴用ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr71-de8708e21f2f138f10826a200f1f60a028b159ad.zip)
 
 [設計・操作仕様](https://github.com/predicatejp/sample-vsti/wiki/Effect-Prototypes-Delay-2026-11-06)・[性能と精度の検討資料](https://github.com/predicatejp/sample-vsti/wiki/Effects-Optimization-Delay-2026-11-07)

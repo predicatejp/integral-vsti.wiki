@@ -16,9 +16,9 @@
 
 正式比較の測定区間での最大絶対誤差は `0`。測定区間の相対誤差RMSの最悪値は 測定区間のRMS差0または参照無音。個別の境界・尾部試験は下記の探索記録に分けて示す。
 
-![EQ formal comparison](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/figures/eq-cases.png)
+![EQ formal comparison](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/eq-cases.png)
 
-[全統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
+[全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
 
 調査開始時draftからの変更量は追加0行・削除0行（試験を含む）。
 <!-- GENERATED:final-results:END -->
@@ -68,7 +68,7 @@ Gainの`10^(dB/40)`と追加のFrequency/Q対数軸は、同じ曲線を表すex
 
 等価式の候補では、最初の構成からサンプル関数が110→95→89命令、565→467→421 bytesへ減った。一方、固定処理は約4.87→4.93→5.54 ns/frameとなり、Frequency/Gain/Q操作も遅くなった。`v1→v2`の依存が増えることが一因と考えられる。命令数や式の短さだけでは高速化を判断できない例となった。
 
-全候補は[候補一覧](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/CANDIDATES.md)、数値と対応差は[比較集計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/comparison-summary.json)、命令列の概要は[アセンブリ集計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/assembly-summary.json)に保存した。
+全候補は[候補一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/CANDIDATES.md)、数値と対応差は[比較集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/comparison-summary.json)、命令列の概要は[アセンブリ集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/assembly-summary.json)に保存した。
 
 ## 探索時の処理時間
 
@@ -83,9 +83,9 @@ Gainの`10^(dB/40)`と追加のFrequency/Q対数軸は、同じ曲線を表すex
 |Mid Gainを−18〜+18 dBへ連続変更|28.115|16.054|−42.9%|
 |Mid Qを0.1〜10へ連続変更|28.363|15.480|−45.4%|
 
-![EQの探索速度と対応差の95%信頼区間](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/eq-screen.png)
+![EQの探索速度と対応差の95%信頼区間](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/eq-screen.png)
 
-図の信頼区間はブロック対応差のpointwise 95%区間。各バッチの全観測を残し、外れ値の除去・試行の選別は行わない。候補の探索中には別CPUで正確性検証・コンパイルも行っているため、正式な静穏比較の代用にはしない。初期の18比較だけはクールタイム2秒だったため、採否用の統計表とHolm補正の族から除外して診断表へ分けた。その値は上表に使っていない。同じ初期5候補・binaryを5秒クールタイムで再測定した18比較は、別rawと事前登録へ保存し採否用統計へ加えた。実burn-inは最低17周、ブロック間隔は最低5.000077秒だった。全後続バッチは[プロトコル監査](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/protocol-audit.json)で最低ブロック数・実測間隔・burn-in周回を確認した。
+図の信頼区間はブロック対応差のpointwise 95%区間。各バッチの全観測を残し、外れ値の除去・試行の選別は行わない。候補の探索中には別CPUで正確性検証・コンパイルも行っているため、正式な静穏比較の代用にはしない。初期の18比較だけはクールタイム2秒だったため、採否用の統計表とHolm補正の族から除外して診断表へ分けた。その値は上表に使っていない。同じ初期5候補・binaryを5秒クールタイムで再測定した18比較は、別rawと事前登録へ保存し採否用統計へ加えた。実burn-inは最低17周、ブロック間隔は最低5.000077秒だった。全後続バッチは[プロトコル監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/protocol-audit.json)で最低ブロック数・実測間隔・burn-in周回を確認した。
 
 ## 除算の持越しによる追加候補
 
@@ -93,9 +93,9 @@ Gainの`10^(dB/40)`と追加のFrequency/Q対数軸は、同じ曲線を表すex
 
 追加キャッシュは3個のf64。元の試作との55条件の音声比較は最悪−163.26 dB、最大絶対誤差3.49×10⁻⁸だった。一方、第1候補に対する固定・Frequency・Gain・Q操作の処理時間は平均で+0.42% / +1.85% / +1.44% / +2.43%。いずれも追加改善の根拠が得られず、この案は採用しない。
 
-![EQの正規化方法の追加比較](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/eq-stage2.png)
+![EQの正規化方法の追加比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/eq-stage2.png)
 
-[追加比較の全統計と音声条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/README.md)には、10ブロックの対応値、pointwise信頼区間、19比較のHolm補正を記録した。
+[追加比較の全統計と音声条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/README.md)には、10ブロックの対応値、pointwise信頼区間、19比較のHolm補正を記録した。
 
 ## 精度・状態・操作の確認
 
@@ -109,11 +109,11 @@ Gainの`10^(dB/40)`と追加のFrequency/Q対数軸は、同じ曲線を表すex
 
 ## 再現資料
 
-- [実験手順・全比較表](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/README.md)
-- [候補生成スクリプト](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/make_variants.py) / [Gain候補](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/make_eq_gain.py)
-- [計測プログラム](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/harness.rs) / [対応比較runner](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/screen.py)
-- [音声検査](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/evaluate.py) / [パラメータ換算検査](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/parameter-error.json)
-- [集計スクリプト](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/analyze.py) / [図の生成](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/plot.py)
+- [実験手順・全比較表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/README.md)
+- [候補生成スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/make_variants.py) / [Gain候補](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/make_eq_gain.py)
+- [計測プログラム](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/harness.rs) / [対応比較runner](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/screen.py)
+- [音声検査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/evaluate.py) / [パラメータ換算検査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/parameter-error.json)
+- [集計スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/analyze.py) / [図の生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/plot.py)
 
 各`screen-*.json`が全計時値、対応する`screen-*-plan.json`が事前の順序・seed・binary SHA、`build/<候補>/`がそのbinaryと固定したsourceに対応する。
 
@@ -121,20 +121,20 @@ Gainの`10^(dB/40)`と追加のFrequency/Q対数軸は、同じ曲線を表すex
 
 Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す案を比較した。On正弦波は元draft比−23.090%だったが、Off位相変調は+0.723%で有意に増加した。この増加を別条件の短縮で相殺せず、最終確認には元draftを維持する。
 
-![EQの追加探索](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/integration-final/eq-cpu.png)
+![EQの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/eq-cpu.png)
 
 左は元draft比、右はround2比。全164比較を1つの族とするHolm補正、10対応ブロック。横軸の負値は短縮、灰色は差未検出を表す。
 
-[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
+[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
 
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr73-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d.zip)、バージョンは`dev-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d`。
+[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr73-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d.zip)、バージョンは`dev-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d`。
 
-![EQ GUI](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/gui/eq-gui-panel.png)
+![EQ GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/eq-gui-panel.png)
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[検証ログと各stageのcommit](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
+[検証ログと各stageのcommit](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
 <!-- GENERATED:artifacts:END -->

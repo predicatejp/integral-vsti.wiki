@@ -10,7 +10,7 @@ import argparse
 import json
 import re
 
-PREFIX = 'https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/'
+PREFIX = 'https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/'
 
 
 def future_kind(relative):

@@ -18,9 +18,9 @@
 
 正式比較の測定区間での最大絶対誤差は `4.01082e-13`。測定区間の相対誤差RMSの最悪値は -252.63 dB。個別の境界・尾部試験は下記の探索記録に分けて示す。
 
-![Reverb formal comparison](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/figures/reverb-cases.png)
+![Reverb formal comparison](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/reverb-cases.png)
 
-[全統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
+[全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
 
 測定候補の調査開始時draftからの変更量は追加122行・削除61行（試験を含む）。
 <!-- GENERATED:final-results:END -->
@@ -33,7 +33,7 @@
 
 ## 候補の測定と公開構成
 
-公開するReverbは元draft `9d68a552eb56928dc6533c0db68ff21ca866c54d` を維持する。第4回の変更候補はOffの正弦波・矩形波・Hard leadで有意な増加が残り、他条件の短縮で相殺せず不採用とした。判定の全条件は[独立レビュー](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/round4-independent-review.md)へ記録した。
+公開するReverbは元draft `9d68a552eb56928dc6533c0db68ff21ca866c54d` を維持する。第4回の変更候補はOffの正弦波・矩形波・Hard leadで有意な増加が残り、他条件の短縮で相殺せず不採用とした。判定の全条件は[独立レビュー](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round4-independent-review.md)へ記録した。
 
 第4回で測定した候補は `b9fb5bb590c7f017781e0f83be8aafe9ce371877`。f64の共通リング、二組の符号和による出力射影、DecayのPadé[3/3]/4を組み合わせる。SynthesizerStateの宣言順を固定してReverbを末尾に置き、Clipper=Noneの系列処理ではReverbのOn/Off判定を後段ループの外で行う。Off時もDryの1サンプル遅延とMasterの適用時刻を維持する。
 
@@ -78,7 +78,7 @@ g ≈ q¹⁶
 |Damping操作時の指数関数|縮小率8のPadé|更新時に追加短縮がある。初回は短い既存式を維持し、追加候補として記録|
 |計算式のさらなる削減|共通リング上のPadé8/4|Decay操作は約13.36/12.82 ns/frame。追加比較の候補|
 
-全候補の対応、採否の理由は[候補一覧](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/CANDIDATES.md)、全観測と統計量は[比較集計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/comparison-summary.json)に保存した。
+全候補の対応、採否の理由は[候補一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/CANDIDATES.md)、全観測と統計量は[比較集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/comparison-summary.json)に保存した。
 
 ## 探索時の処理時間
 
@@ -90,9 +90,9 @@ g ≈ q¹⁶
 |Decayを1.2〜3秒へ連続変更|61.927|13.644|−78.0%|
 |Dampingを500〜20,000 Hzへ連続変更|14.037|11.533|−17.8%|
 
-![Reverbの探索速度と対応差の95%信頼区間](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/reverb-screen.png)
+![Reverbの探索速度と対応差の95%信頼区間](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/reverb-screen.png)
 
-図の信頼区間はブロック対応差のpointwise 95%区間。各バッチの全値を残しており、外れ値の除去や試行の選別は行わない。候補の探索中には別CPUで正確性検証・コンパイルも行っているため、正式な静穏比較の代用にはしない。最初の予備18比較だけはクールタイム2秒だったため、採否用の統計表とHolm補正の族から除外して診断表へ分けた。その値は上表に使っていない。同じ初期5候補・binaryを5秒クールタイムで再測定した18比較は、別rawと事前登録へ保存し採否用統計へ加えた。実burn-inは最低17周、ブロック間隔は最低5.000077秒だった。全後続バッチの実測間隔・ブロック数・burn-in周回数は[プロトコル監査](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/protocol-audit.json)で照合した。
+図の信頼区間はブロック対応差のpointwise 95%区間。各バッチの全値を残しており、外れ値の除去や試行の選別は行わない。候補の探索中には別CPUで正確性検証・コンパイルも行っているため、正式な静穏比較の代用にはしない。最初の予備18比較だけはクールタイム2秒だったため、採否用の統計表とHolm補正の族から除外して診断表へ分けた。その値は上表に使っていない。同じ初期5候補・binaryを5秒クールタイムで再測定した18比較は、別rawと事前登録へ保存し採否用統計へ加えた。実burn-inは最低17周、ブロック間隔は最低5.000077秒だった。全後続バッチの実測間隔・ブロック数・burn-in周回数は[プロトコル監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/protocol-audit.json)で照合した。
 
 ## 追加の小変更と高レート比較
 
@@ -102,21 +102,21 @@ Decay操作はPadéの4分割で13.954→12.820 ns/frame（−8.13%、Holm p=0.0
 
 Taylor4/32は225通りの固定設定で最悪RMS比−135.73 dB、Padéの4分割は−114.90 dBだった。帰還倍率の最大絶対誤差はそれぞれ1.91×10⁻⁷、2.05×10⁻⁶。係数が正かつ1以下であることと、丸めを含む音声誤差を別々に検査した。
 
-![Reverbの追加候補](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/reverb-stage2.png)
+![Reverbの追加候補](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/reverb-stage2.png)
 
 高レートの別比較では元の独立8遅延線を対照とした。f64共通リングは48/192/384 kHzでそれぞれ9.975→6.366、10.120→6.687、10.172→7.180 ns/frame（−36.18% / −33.92% / −29.41%）。キャッシュ範囲を超える高レートでも、この測定では短縮を維持した。9比較のHolm補正後も全て有意だった。
 
-![高レートでのリング比較](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/reverb-high-rate.png)
+![高レートでのリング比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/reverb-high-rate.png)
 
-[追加比較の全観測・統計・音声条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/README.md)に各値と対照を保存した。
+[追加比較の全観測・統計・音声条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage2/README.md)に各値と対照を保存した。
 
 さらにPadé[2/2]の8分割と、Padé[3/3]の4分割を同じバッチで直接比較した。Decay操作の差は−0.291 ns/frame、pointwise 95%CIは[−0.740,+0.158]、3比較のHolm p=0.429で、追加短縮の根拠は明確でなかった。事前の選択方針に従い、精度余裕が大きく二乗2回で済む **Padé[3/3]/4** を第2統合候補として選んだ。Reverbコンポーネントの更新commitは `530c40975ff286086bb011c0808ce6aaa329e917`。
 
 この最終係数候補では、通常・急変・切替・尾部の50条件で最悪RMS比−117.86 dB、225通りの固定設定で−114.90 dB、最大絶対音声誤差3.68×10⁻⁷だった。係数検証は強減衰で小さくなる値の相対差と区別し、0〜1の領域と最大絶対係数誤差2.1×10⁻⁶をテストする。全5テストとClippyが成功した。式の変更はStateを増やさず、4回の二乗を2回へ減らす。
 
-[直接比較の全統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage5/README.md)、[領域証明・既存テストとの基準の違い](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage5/domain-and-tests.md)を記録した。
+[直接比較の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage5/README.md)、[領域証明・既存テストとの基準の違い](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage5/domain-and-tests.md)を記録した。
 
-充填済みの場合だけ読出し判定を分離する案はfixedで約59.5%遅くなり、コードも増えるため採用しない。定数逆数を明示して除算を1命令へ減らしたTaylorも追加改善が明確ではなかった。これらの[第3段階](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage3/README.md)・[第4段階](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage4/README.md)も全観測を保存した。
+充填済みの場合だけ読出し判定を分離する案はfixedで約59.5%遅くなり、コードも増えるため採用しない。定数逆数を明示して除算を1命令へ減らしたTaylorも追加改善が明確ではなかった。これらの[第3段階](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage3/README.md)・[第4段階](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/stage4/README.md)も全観測を保存した。
 
 ## 精度・メモリ・境界条件
 
@@ -142,11 +142,11 @@ f32版は225条件の12秒試験で全区間の最悪RMS比−124.17 dBだった
 
 初回候補でReverbの5テストとパラメータの9テストが成功した。追加対数軸は正規化値100001点×全追加パラメータを検査し、換算の最大相対差は約9.1×10⁻¹⁶。
 
-- [実験手順・全比較表](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/README.md)
-- [候補生成スクリプト](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/make_variants.py) / [共通リング生成](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/make_ring.py)
-- [計測プログラム](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/harness.rs) / [対応比較runner](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/screen.py)
-- [音声検査](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/evaluate.py) / [長尾部の全1秒窓](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/long-tail-windows.csv)
-- [リング境界検査](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/ring-boundary.json) / [prepare境界](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/prepare-boundary.csv) / [履歴容量](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/reverb-eq/memory.json)
+- [実験手順・全比較表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/README.md)
+- [候補生成スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/make_variants.py) / [共通リング生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/make_ring.py)
+- [計測プログラム](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/harness.rs) / [対応比較runner](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/screen.py)
+- [音声検査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/evaluate.py) / [長尾部の全1秒窓](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/long-tail-windows.csv)
+- [リング境界検査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/ring-boundary.json) / [prepare境界](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/prepare-boundary.csv) / [履歴容量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/reverb-eq/memory.json)
 
 各`screen-*.json`が全計時値、対応する`screen-*-plan.json`が事前の順序・seed・binary SHA、`build/<候補>/`がそのbinaryと固定したsourceに対応する。
 
@@ -154,20 +154,20 @@ f32版は225条件の12秒試験で全区間の最悪RMS比−124.17 dBだった
 
 Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す案を比較した。元draft比の短縮がある一方、round2比では位相変調の3条件に+0.935〜+1.238%の増加が残った。両方を記録した。第4回ではこのループ分離を維持し、パラメータ換算を元draftへ戻した候補を測定した。最終的には元draft比の悪化が残ったため、公開構成には元draftを用いる。
 
-![Reverbの追加探索](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/integration-final/reverb-cpu.png)
+![Reverbの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/reverb-cpu.png)
 
 左は元draft比、右はround2比。全164比較を1つの族とするHolm補正、10対応ブロック。横軸の負値は短縮、灰色は差未検出を表す。
 
-[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
+[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
 
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip)、バージョンは`dev-9d68a552eb56928dc6533c0db68ff21ca866c54d`。
+[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip)、バージョンは`dev-9d68a552eb56928dc6533c0db68ff21ca866c54d`。
 
-![Reverb GUI](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/gui/reverb-gui-panel.png)
+![Reverb GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/reverb-gui-panel.png)
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[検証ログと各stageのcommit](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
+[検証ログと各stageのcommit](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
 <!-- GENERATED:artifacts:END -->

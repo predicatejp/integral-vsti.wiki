@@ -42,11 +42,11 @@ Reverb・Chorus・Phaserの最終候補は一部条件の有意な悪化によ�
 | [Limiter](Effects-Optimization-Limiter-2026-11-07) | 7.927 → 7.108 (-10.33%) | 196.801 → 195.363 (-0.73%) | -276.11 dB |
 
 Delay・EQ・Flangerは元draftを維持し、同一バイナリを新旧ラベルで実行するA/A対照とした。これらの時間差は実装の改善・悪化として扱わない。採用候補の性能差と対照測定を分けて読む。
-![Final component costs](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/figures/unit-fixed.png)
+![Final component costs](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/unit-fixed.png)
 
-![Final standard On cases](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/figures/standard-on-heatmap.png)
+![Final standard On cases](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/standard-on-heatmap.png)
 
-![Final standard Off cases](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/figures/standard-off-heatmap.png)
+![Final standard Off cases](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/standard-off-heatmap.png)
 
 ### 増加した全条件
 
@@ -59,7 +59,7 @@ Delay・EQ・Flangerは元draftを維持し、同一バイナリを新旧ラベ�
 | `standard/phaser/48000/off/triangle-pluck` | 55.587 | 55.771 | +0.184 | +0.33% | 0.00037 |
 | `standard/phaser/48000/off/phase-mod-bell` | 77.914 | 78.388 | +0.475 | +0.61% | 1.24e-05 |
 
-[最終全統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [実行順序と計画](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/formal/plan.json) · [音声照合](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
+[最終全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [実行順序と計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/plan.json) · [音声照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
 
 <!-- GENERATED:final-results:END -->
 
@@ -92,19 +92,19 @@ Delay・EQ・Flangerは元draftを維持し、同一バイナリを新旧ラベ�
 
 対応t検定と信頼区間は[SciPy公式仕様](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html)、対応を保つ置換検定は[SciPy公式仕様](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html)、Holmの位置付けは[statsmodelsの多重検定資料](https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html)を参照した。検証環境はSciPy 1.17.1、NumPy 2.4.6、Matplotlib 3.10.8。
 
-第2回の正式425条件では、一次の対応t検定＋Holm補正が短縮183・差未検出222・増加20条件、符号反転の感度分析＋Holm補正が短縮191・差未検出212・増加22条件だった。両判定の分類が一致しない条件は20件あり、一次判定を維持して感度分析を併記する。全生値からの独立再計算と判定の対応は[第2回の独立レビュー](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/round2-independent-review.md)に記録した。
+第2回の正式425条件では、一次の対応t検定＋Holm補正が短縮183・差未検出222・増加20条件、符号反転の感度分析＋Holm補正が短縮191・差未検出212・増加22条件だった。両判定の分類が一致しない条件は20件あり、一次判定を維持して感度分析を併記する。全生値からの独立再計算と判定の対応は[第2回の独立レビュー](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round2-independent-review.md)に記録した。
 
-最終比較は16対応ブロック、13,600実行で完了した。一次判定は短縮105・差未検出314・増加6条件。全65,536通りの対応差の符号反転を列挙した感度分析では短縮115・差未検出301・増加9条件だった。一次判定は置き換えず、追加で悪化が検出された3条件も不採用のChorus・Phaserに含まれる。[感度分析の全数値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round4/formal/permutation-sensitivity.json)。[生値からの独立再計算](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/round4-independent-review.md)で、全統計量・実行順序・クールタイム・burn-inを照合した。
+最終比較は16対応ブロック、13,600実行で完了した。一次判定は短縮105・差未検出314・増加6条件。全65,536通りの対応差の符号反転を列挙した感度分析では短縮115・差未検出301・増加9条件だった。一次判定は置き換えず、追加で悪化が検出された3条件も不採用のChorus・Phaserに含まれる。[感度分析の全数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/permutation-sensitivity.json)。[生値からの独立再計算](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round4-independent-review.md)で、全統計量・実行順序・クールタイム・burn-inを照合した。
 
 ## 初回比較で判明した改善と悪化
 
 最初の候補をそのまま最終案にはしなかった。425条件中167条件で短縮、22条件で増加が検出され、236条件は有意差を検出しなかった。特にOffの単音ではReverb +10.40%、Chorus +9.85%、Limiter +7.93%だった。OffではエフェクトDSPを実行しないため、これらをアルゴリズムの処理量だけで説明せず、音源Stateの配置と生成コードを切り分けた。
 
-![初回のOff条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/figures/standard-off-heatmap.png)
+![初回のOff条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/figures/standard-off-heatmap.png)
 
 単体の固定OnではReverb約32%、EQ・Compressor約43%の短縮があった。これらはエフェクト単体の数値であり、音源全体のCPU負荷低減率とは区別する。
 
-![初回の単体固定条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/figures/unit-fixed.png)
+![初回の単体固定条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/figures/unit-fixed.png)
 
 ### 悪化を検出した全条件
 
@@ -139,7 +139,7 @@ Delay・EQ・Flangerは元draftを維持し、同一バイナリを新旧ラベ�
 
 置換検定でも425条件全体にHolm補正を適用すると、短縮176・差を検出せず223・増加26条件となった。一次判定で増加した22条件はすべて増加のままだった。追加4条件も記録し、悪化の確認対象へ含めた。無作為化とクールタイムは温度・順序の偏りを減らすが、CPUの長時間変動を消す保証ではない。配置や式を探索データで選んだ後は、独立した固定計画で元draftと再比較する。
 
-[初回の全統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/formal/comparisons.csv) · [全測定値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/formal/measurements.csv) · [感度分析](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/formal/permutation-sensitivity.json)
+[初回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/measurements.csv) · [感度分析](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/permutation-sensitivity.json)
 
 
 <!-- GENERATED:artifacts:BEGIN -->
@@ -149,16 +149,16 @@ Delay・EQ・Flangerは元draftを維持し、同一バイナリを新旧ラベ�
 
 | 試作 | draft PR（base: main） | Windows x86_64 | commit |
 | --- | --- | --- | --- |
-| [Delay](Effects-Optimization-Delay-2026-11-07) | [#71](https://github.com/predicatejp/sample-vsti/pull/71) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr71-de8708e21f2f138f10826a200f1f60a028b159ad.zip) | `de8708e21f2f` |
-| [Reverb](Effects-Optimization-Reverb-2026-11-07) | [#72](https://github.com/predicatejp/sample-vsti/pull/72) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip) | `9d68a552eb56` |
-| [Chorus](Effects-Optimization-Chorus-2026-11-07) | [#74](https://github.com/predicatejp/sample-vsti/pull/74) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr74-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5.zip) | `4d41f278ac8f` |
-| [Flanger](Effects-Optimization-Flanger-2026-11-07) | [#75](https://github.com/predicatejp/sample-vsti/pull/75) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr75-a4aa3ead8f1e095fea73a246b6d4e909153adea6.zip) | `a4aa3ead8f1e` |
-| [Phaser](Effects-Optimization-Phaser-2026-11-07) | [#76](https://github.com/predicatejp/sample-vsti/pull/76) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr76-840a80525bc63f3fd16a4462b43c2f11601d0a81.zip) | `840a80525bc6` |
-| [EQ](Effects-Optimization-EQ-2026-11-07) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr73-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d.zip) | `5c754c2cc5f7` |
-| [Compressor](Effects-Optimization-Compressor-2026-11-07) | [#77](https://github.com/predicatejp/sample-vsti/pull/77) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr77-195411ef12caccae0d6f8dad9edf652c52ad1e40.zip) | `195411ef12ca` |
-| [Limiter](Effects-Optimization-Limiter-2026-11-07) | [#78](https://github.com/predicatejp/sample-vsti/pull/78) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr78-b38b50366e6b18d84c26bd053df2bfe69b8bd79b.zip) | `b38b50366e6b` |
+| [Delay](Effects-Optimization-Delay-2026-11-07) | [#71](https://github.com/predicatejp/sample-vsti/pull/71) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr71-de8708e21f2f138f10826a200f1f60a028b159ad.zip) | `de8708e21f2f` |
+| [Reverb](Effects-Optimization-Reverb-2026-11-07) | [#72](https://github.com/predicatejp/sample-vsti/pull/72) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip) | `9d68a552eb56` |
+| [Chorus](Effects-Optimization-Chorus-2026-11-07) | [#74](https://github.com/predicatejp/sample-vsti/pull/74) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr74-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5.zip) | `4d41f278ac8f` |
+| [Flanger](Effects-Optimization-Flanger-2026-11-07) | [#75](https://github.com/predicatejp/sample-vsti/pull/75) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr75-a4aa3ead8f1e095fea73a246b6d4e909153adea6.zip) | `a4aa3ead8f1e` |
+| [Phaser](Effects-Optimization-Phaser-2026-11-07) | [#76](https://github.com/predicatejp/sample-vsti/pull/76) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr76-840a80525bc63f3fd16a4462b43c2f11601d0a81.zip) | `840a80525bc6` |
+| [EQ](Effects-Optimization-EQ-2026-11-07) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr73-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d.zip) | `5c754c2cc5f7` |
+| [Compressor](Effects-Optimization-Compressor-2026-11-07) | [#77](https://github.com/predicatejp/sample-vsti/pull/77) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr77-195411ef12caccae0d6f8dad9edf652c52ad1e40.zip) | `195411ef12ca` |
+| [Limiter](Effects-Optimization-Limiter-2026-11-07) | [#78](https://github.com/predicatejp/sample-vsti/pull/78) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr78-b38b50366e6b18d84c26bd053df2bfe69b8bd79b.zip) | `b38b50366e6b` |
 
 8種類すべてでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）の生成が成功した。ZIP内部の`Contents/x86_64-win/SampleVsti.vst3`はPE AMD64で、版・build-info.json・PR先頭commitを揃えた。
 
-[検証結果](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [成果物のSHA-256](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json) · [全実験のソース・生値・図・再現手順](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reproduction.tar.gz)
+[検証結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [成果物のSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json) · [全実験のソース・生値・図・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction.tar.gz)
 <!-- GENERATED:artifacts:END -->

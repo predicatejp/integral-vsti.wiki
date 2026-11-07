@@ -10,11 +10,11 @@ section='''## 初回比較で判明した改善と悪化
 
 最初の候補をそのまま最終案にはしなかった。425条件中167条件で短縮、22条件で増加が検出され、236条件は有意差を検出しなかった。特にOffの単音ではReverb +10.40%、Chorus +9.85%、Limiter +7.93%だった。OffではエフェクトDSPを実行しないため、これらをアルゴリズムの処理量だけで説明せず、音源Stateの配置と生成コードを切り分けた。
 
-![初回のOff条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/figures/standard-off-heatmap.png)
+![初回のOff条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/figures/standard-off-heatmap.png)
 
 単体の固定OnではReverb約32%、EQ・Compressor約43%の短縮があった。これらはエフェクト単体の数値であり、音源全体のCPU負荷低減率とは区別する。
 
-![初回の単体固定条件](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/figures/unit-fixed.png)
+![初回の単体固定条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/figures/unit-fixed.png)
 
 ### 悪化を検出した全条件
 
@@ -29,7 +29,7 @@ section+='''
 
 置換検定でも425条件全体にHolm補正を適用すると、短縮176・差を検出せず223・増加26条件となった。一次判定で増加した22条件はすべて増加のままだった。追加4条件も記録し、悪化の確認対象へ含めた。無作為化とクールタイムは温度・順序の偏りを減らすが、CPUの長時間変動を消す保証ではない。配置や式を探索データで選んだ後は、独立した固定計画で元draftと再比較する。
 
-[初回の全統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/formal/comparisons.csv) · [全測定値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/formal/measurements.csv) · [感度分析](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round1/formal/permutation-sensitivity.json)
+[初回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/measurements.csv) · [感度分析](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/permutation-sensitivity.json)
 '''
 text=text.replace('<!-- ROOT: 統計の感度分析、最終採否、全データリンク -->',section+'\n<!-- ROOT: 最終採否、全データリンク -->')
 p.write_text(text)

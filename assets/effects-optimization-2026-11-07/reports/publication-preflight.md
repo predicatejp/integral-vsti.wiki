@@ -1,6 +1,6 @@
 # 公開アーカイブの事前確認
 
-対象は2,637ファイル、194,264,949 bytes（185.27 MiB）。実行ファイル・object・製品snapshot・build cacheを除いた選別結果。Git fallback patch、追加登録、licenseコピーは最終作成時に加わる。
+対象は2,638ファイル、194,254,152 bytes（185.26 MiB）。実行ファイル・object・製品snapshot・build cacheを除いた選別結果。Git fallback patch、追加登録、licenseコピーは最終作成時に加わる。
 
 |大きい対象ファイル|bytes|
 |---|---:|

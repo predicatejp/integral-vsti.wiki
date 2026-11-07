@@ -14,7 +14,7 @@ by={x['name']:x for x in rows}
 statistics={(x['name'],x['variant']):x for x in json.loads((P/'statistics.json').read_text())}
 audio=json.loads((R/ROUND/'audio-audit.json').read_text());heads=json.loads((R/ROUND/'heads.json').read_text())
 manifest=json.loads((R/'manifest.json').read_text());effects=['delay','reverb','chorus','flanger','phaser','eq','compressor','limiter']
-URL='https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/'
+URL='https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/'
 WIKI='https://github.com/predicatejp/sample-vsti/wiki/'
 
 def title(fx):return 'EQ' if fx=='eq' else fx.title()

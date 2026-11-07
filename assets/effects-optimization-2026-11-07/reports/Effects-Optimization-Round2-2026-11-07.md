@@ -21,11 +21,11 @@
 | [Compressor](Effects-Optimization-Compressor-2026-11-07) | 16.301 → 12.004 (-26.36%) | 205.075 → 199.737 (-2.60%) | -312.92 dB |
 | [Limiter](Effects-Optimization-Limiter-2026-11-07) | 7.956 → 7.140 (-10.25%) | 199.727 → 195.675 (-2.03%) | -276.11 dB |
 
-![Round 2 component costs](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/unit-fixed.png)
+![Round 2 component costs](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/unit-fixed.png)
 
-![Round 2 standard On cases](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/standard-on-heatmap.png)
+![Round 2 standard On cases](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/standard-on-heatmap.png)
 
-![Round 2 standard Off cases](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/standard-off-heatmap.png)
+![Round 2 standard Off cases](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/standard-off-heatmap.png)
 
 ### 増加した全条件
 
@@ -52,13 +52,13 @@
 | `standard/limiter/48000/off/sine-mono` | 19.167 | 20.869 | +1.702 | +8.88% | 5.77e-06 |
 | `standard/limiter/48000/on/sine-mono` | 19.469 | 20.960 | +1.491 | +7.66% | 1.12e-12 |
 
-[第2回の全統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/formal/comparisons.csv) · [全測定値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/formal/measurements.csv) · [実行順序と計画](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/formal/plan.json) · [音声照合](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/audio-audit.json)
+[第2回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/measurements.csv) · [実行順序と計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/plan.json) · [音声照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/audio-audit.json)
 
 ## 感度分析と独立照合
 
 一次の対応t検定＋Holm補正は短縮183・差未検出222・増加20条件、符号反転の感度分析＋Holm補正は短縮191・差未検出212・増加22条件だった。両判定で分類が異なる20条件を残し、一次判定を維持する。有意差を検出しないことは同等性の証明とはしない。
 
-[独立レビュー](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/round2-independent-review.md) · [独立再計算](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/reports/round2-independent-statistics.json) · [感度分析](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/formal/permutation-sensitivity.json)
+[独立レビュー](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round2-independent-review.md) · [独立再計算](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round2-independent-statistics.json) · [感度分析](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/permutation-sensitivity.json)
 
 ## エフェクト別の全条件図
 
@@ -66,11 +66,11 @@
 
 | エフェクト | 第2回の図 |
 | --- | --- |
-| Delay | [全条件の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/delay-cases.png) |
-| Reverb | [全条件の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/reverb-cases.png) |
-| Chorus | [全条件の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/chorus-cases.png) |
-| Flanger | [全条件の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/flanger-cases.png) |
-| Phaser | [全条件の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/phaser-cases.png) |
-| EQ | [全条件の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/eq-cases.png) |
-| Compressor | [全条件の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/compressor-cases.png) |
-| Limiter | [全条件の比較図](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/figures/limiter-cases.png) |
+| Delay | [全条件の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/delay-cases.png) |
+| Reverb | [全条件の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/reverb-cases.png) |
+| Chorus | [全条件の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/chorus-cases.png) |
+| Flanger | [全条件の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/flanger-cases.png) |
+| Phaser | [全条件の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/phaser-cases.png) |
+| EQ | [全条件の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/eq-cases.png) |
+| Compressor | [全条件の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/compressor-cases.png) |
+| Limiter | [全条件の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/figures/limiter-cases.png) |

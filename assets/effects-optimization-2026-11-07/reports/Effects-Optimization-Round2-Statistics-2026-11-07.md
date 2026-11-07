@@ -4,7 +4,7 @@
 
 各値は平均±標本SD、単位はns/stereo frame。対応差は第2回候補−元、95% CIはpointwise、Holm補正は425比較全体。符号が負なら短縮。中央値・最小・最大を含む各実行の統計量と全生値はCSVへ保存した。
 
-[各版の全統計量](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/formal/statistics.csv) · [対応差の全統計量](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/formal/comparisons.csv) · [全生値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effects-optimization-2026-11-07/round2/formal/measurements.csv)
+[各版の全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/statistics.csv) · [対応差の全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/comparisons.csv) · [全生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/measurements.csv)
 
 ## Delay
 
