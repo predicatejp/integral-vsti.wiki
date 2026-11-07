@@ -1,6 +1,6 @@
 # エフェクタの独立試作・試聴ZIP・速度比較
 
-更新した性能比較と試聴ZIPは[最適化調査（2026-11-07）](Effects-Optimization-2026-11-07)を参照。以下は初期試作の記録。
+更新した性能比較とビルド情報は[最適化調査（2026-11-07）](Effects-Optimization-2026-11-07)を参照。以下は初期試作の記録。
 
 8種類を`main`の`d63b2b5f0a66605b8f3906bb0aeed74b5f22da6a`から独立して実装しました。
 各draft PRは直接`main`をマージ先とし、エフェクトを全Voice合成後・Master Volume前に配置します。
@@ -20,7 +20,7 @@
 | [Chorus](Effect-Prototypes-Chorus-2026-11-06) | [#74](https://github.com/predicatejp/sample-vsti/pull/74) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr74-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5.zip) | `4d41f27` |
 | [Flanger](Effect-Prototypes-Flanger-2026-11-06) | [#75](https://github.com/predicatejp/sample-vsti/pull/75) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr75-a4aa3ead8f1e095fea73a246b6d4e909153adea6.zip) | `a4aa3ea` |
 | [Phaser](Effect-Prototypes-Phaser-2026-11-06) | [#76](https://github.com/predicatejp/sample-vsti/pull/76) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr76-840a80525bc63f3fd16a4462b43c2f11601d0a81.zip) | `840a805` |
-| [EQ](Effect-Prototypes-EQ-2026-11-06) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-detents-2026-11-07/SampleVsti-windows-x86_64-pr73-71f2eb5079f2e47916f276203165e8ab17d5bc4b.zip) | `71f2eb5079f2` |
+| [EQ](Effect-Prototypes-EQ-2026-11-06) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | — | `71f2eb5079f2` |
 | [Compressor](Effect-Prototypes-Compressor-2026-11-06) | [#77](https://github.com/predicatejp/sample-vsti/pull/77) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr77-e1d334a82d1c7b6b63742efc56252a121f0580dc.zip) | `e1d334a` |
 | [Limiter](Effect-Prototypes-Limiter-2026-11-06) | [#78](https://github.com/predicatejp/sample-vsti/pull/78) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr78-a02d90f915f5b49727f3bbea951e4c0aa2376495.zip) | `a02d90f` |
 

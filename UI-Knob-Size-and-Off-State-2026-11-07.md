@@ -2,7 +2,7 @@
 
 対象コミットは`8cdb3902fa8de875635aca858e9252d57a18b7f6`、比較元のmainは`4ceaef86b6cfb7c3078ba069df2e60584d5da8f9`です。
 
-[PR #79](https://github.com/predicatejp/sample-vsti/pull/79) · [Windows試聴用ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-off-2026-11-07/SampleVsti-windows-x86_64-pr79-8cdb3902fa8de875635aca858e9252d57a18b7f6.zip)
+[PR #79](https://github.com/predicatejp/sample-vsti/pull/79)
 
 ## 操作と表示
 

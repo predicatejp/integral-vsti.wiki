@@ -130,7 +130,7 @@ Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-detents-2026-11-07/SampleVsti-windows-x86_64-pr73-71f2eb5079f2e47916f276203165e8ab17d5bc4b.zip)、バージョンは`dev-71f2eb5079f2e47916f276203165e8ab17d5bc4b`。
+ビルドのバージョンは`dev-71f2eb5079f2e47916f276203165e8ab17d5bc4b`。
 
 2026-11-07のUI更新を反映し、右上にEQ、右下にMasterを配置した1018×672 pxの操作盤です。
 

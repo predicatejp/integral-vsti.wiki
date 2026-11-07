@@ -1,6 +1,6 @@
 [エフェクト試作一覧](Effect-Prototypes-2026-11-06) / EQ
 
-性能比較は[最適化調査（2026-11-07）](Effects-Optimization-EQ-2026-11-07)を参照。操作画面と試聴ZIPは2026-11-07のUI更新を反映しています。
+性能比較は[最適化調査（2026-11-07）](Effects-Optimization-EQ-2026-11-07)を参照。操作画面とビルド情報は2026-11-07のUI更新を反映しています。
 
 # EQ試作 — 3帯域のTPT SVF
 
@@ -85,7 +85,7 @@ ParamIDは`0x45510000`〜`0x45510007`。追加後は42音色パラメータとPr
 
 ## 試聴と測定
 
-[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-detents-2026-11-07/SampleVsti-windows-x86_64-pr73-71f2eb5079f2e47916f276203165e8ab17d5bc4b.zip) · [PR #73](https://github.com/predicatejp/sample-vsti/pull/73)
+[PR #73](https://github.com/predicatejp/sample-vsti/pull/73)
 
 ビルドは`dev-71f2eb5079f2e47916f276203165e8ab17d5bc4b`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 
