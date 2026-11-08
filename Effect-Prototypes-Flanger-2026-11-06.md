@@ -53,7 +53,7 @@ LFOはf64のmodified coupled form（MCF）。各LFO周波数を`f_LFO`として 
 
 ## 試聴と測定
 
-[Windows x86_64 ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr75-a4aa3ead8f1e095fea73a246b6d4e909153adea6.zip) · [PR #75](https://github.com/predicatejp/sample-vsti/pull/75)
+[PR #75](https://github.com/predicatejp/sample-vsti/pull/75)
 
 ビルドは`dev-a4aa3ead8f1e095fea73a246b6d4e909153adea6`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 

@@ -13,16 +13,16 @@
 右側の追加パネルでOffからOnへ切り替えると有効になります。DelayはFreeまたはSyncを選びます。
 内蔵Sineと初期設定では追加エフェクトがOffです。
 
-| 試作・仕様 | draft PR（base: main） | Windows x86_64 | コミット |
-| --- | --- | --- | --- |
-| [Delay](Effect-Prototypes-Delay-2026-11-06) | [#71](https://github.com/predicatejp/sample-vsti/pull/71) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr71-de8708e21f2f138f10826a200f1f60a028b159ad.zip) | `de8708e` |
-| [Reverb](Effect-Prototypes-Reverb-2026-11-06) | [#72](https://github.com/predicatejp/sample-vsti/pull/72) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip) | `9d68a55` |
-| [Chorus](Effect-Prototypes-Chorus-2026-11-06) | [#74](https://github.com/predicatejp/sample-vsti/pull/74) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr74-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5.zip) | `4d41f27` |
-| [Flanger](Effect-Prototypes-Flanger-2026-11-06) | [#75](https://github.com/predicatejp/sample-vsti/pull/75) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr75-a4aa3ead8f1e095fea73a246b6d4e909153adea6.zip) | `a4aa3ea` |
-| [Phaser](Effect-Prototypes-Phaser-2026-11-06) | [#76](https://github.com/predicatejp/sample-vsti/pull/76) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr76-840a80525bc63f3fd16a4462b43c2f11601d0a81.zip) | `840a805` |
-| [EQ](Effect-Prototypes-EQ-2026-11-06) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | — | `71f2eb5079f2` |
-| [Compressor](Effect-Prototypes-Compressor-2026-11-06) | [#77](https://github.com/predicatejp/sample-vsti/pull/77) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr77-e1d334a82d1c7b6b63742efc56252a121f0580dc.zip) | `e1d334a` |
-| [Limiter](Effect-Prototypes-Limiter-2026-11-06) | [#78](https://github.com/predicatejp/sample-vsti/pull/78) | [ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr78-a02d90f915f5b49727f3bbea951e4c0aa2376495.zip) | `a02d90f` |
+| 試作・仕様 | draft PR（base: main） | コミット |
+| --- | --- | --- |
+| [Delay](Effect-Prototypes-Delay-2026-11-06) | [#71](https://github.com/predicatejp/sample-vsti/pull/71) | `de8708e` |
+| [Reverb](Effect-Prototypes-Reverb-2026-11-06) | [#72](https://github.com/predicatejp/sample-vsti/pull/72) | `9d68a55` |
+| [Chorus](Effect-Prototypes-Chorus-2026-11-06) | [#74](https://github.com/predicatejp/sample-vsti/pull/74) | `4d41f27` |
+| [Flanger](Effect-Prototypes-Flanger-2026-11-06) | [#75](https://github.com/predicatejp/sample-vsti/pull/75) | `a4aa3ea` |
+| [Phaser](Effect-Prototypes-Phaser-2026-11-06) | [#76](https://github.com/predicatejp/sample-vsti/pull/76) | `840a805` |
+| [EQ](Effect-Prototypes-EQ-2026-11-06) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | `71f2eb5079f2` |
+| [Compressor](Effect-Prototypes-Compressor-2026-11-06) | [#77](https://github.com/predicatejp/sample-vsti/pull/77) | `e1d334a` |
+| [Limiter](Effect-Prototypes-Limiter-2026-11-06) | [#78](https://github.com/predicatejp/sample-vsti/pull/78) | `a02d90f` |
 
 バイナリのバージョンは`dev-<完全なコミットID>`です。全ZIPでPE x86_64、
 `SampleVsti.vst3/Contents/x86_64-win/SampleVsti.vst3`、ライセンス通知、build-info.jsonとPR先頭コミットの一致を確認しました。

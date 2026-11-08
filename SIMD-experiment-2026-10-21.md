@@ -70,6 +70,6 @@ python3 benchmarks/run-simd.py --cpu 0
 python3 benchmarks/run-simd.py --cpu 0 --verify-only
 ```
 
-本体のコピーをtarget以下へ生成する実験。元ソースを書き換えず、依存を追加しない。[全ケースのCSV・ビルド条件・数値検証](https://github.com/predicatejp/sample-vsti/wiki/assets/simd-experiment-2026-10-21.zip)。再現コードはリポジトリの`benchmarks/run-simd.py`と`benchmarks/simd/`。
+本体のコピーをtarget以下へ生成する実験。元ソースを書き換えず、依存を追加しない。全ケースのCSV・ビルド条件・数値検証。再現コードはリポジトリの`benchmarks/run-simd.py`と`benchmarks/simd/`。
 
 単一CPU・Linuxでの結果。Windows/MSVC、AMD、別世代CPU、実DAW、オーディオ締め切りの最悪時間は未確認。データ配置やコード生成を含む比較のため、小さな速度差を特定命令だけの効果と見なさない。

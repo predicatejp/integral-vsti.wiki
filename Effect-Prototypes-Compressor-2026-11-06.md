@@ -71,7 +71,7 @@ VST3では Off/On を変更点で切り替え、他の追加パラメーター�
 
 ## 試聴と測定
 
-[Windows x86_64 ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr77-e1d334a82d1c7b6b63742efc56252a121f0580dc.zip) · [PR #77](https://github.com/predicatejp/sample-vsti/pull/77)
+[PR #77](https://github.com/predicatejp/sample-vsti/pull/77)
 
 ビルドは`dev-e1d334a82d1c7b6b63742efc56252a121f0580dc`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 

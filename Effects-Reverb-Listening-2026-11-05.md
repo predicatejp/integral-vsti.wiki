@@ -6,8 +6,8 @@
 
 同じ12秒のステレオ信号を9種類の試作へ通した。単一パルス、倍音を含む減衰音、和音、短い旋律、独立した左右のノイズを順に入力し、6.25秒以降は残響を収録している。48 kHz・24-bit PCM WAV。入力はこの調査で合成したもので、生成条件と乱数seedを保存した。
 
-- [Wetのみ9種類＋Dry参照 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/wet-listening.zip)
-- [Dry + 0.25 Wetの9種類＋Dry参照 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/send25-listening.zip)
+- Wetのみ9種類＋Dry参照 ZIP
+- Dry + 0.25 Wetの9種類＋Dry参照 ZIP
 
 全19ファイルへ共通の最終倍率 `1`（+0.000000 dB）を適用した。ファイルごとの音量正規化は行わず、元の回路出力倍率も比較へ残している。このため、音の大きさの違いと残響の性質を区別して聴く必要がある。
 

@@ -15,6 +15,4 @@
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[Windows試聴用ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr75-a4aa3ead8f1e095fea73a246b6d4e909153adea6.zip)
-
 [設計・操作仕様](https://github.com/predicatejp/sample-vsti/wiki/Effect-Prototypes-Flanger-2026-11-06)・[性能と精度の検討資料](https://github.com/predicatejp/sample-vsti/wiki/Effects-Optimization-Flanger-2026-11-07)

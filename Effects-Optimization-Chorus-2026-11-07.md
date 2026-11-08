@@ -106,7 +106,7 @@ Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr74-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5.zip)、バージョンは`dev-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5`。
+バージョンは`dev-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5`。
 
 ![Chorus GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/chorus-gui-panel.png)
 

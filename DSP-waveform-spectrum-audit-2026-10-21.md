@@ -107,7 +107,7 @@ python3 benchmarks/run-waveform-audit.py --automation
 python3 benchmarks/analyze-waveform-spectrum.py
 ```
 
-- [全条件の波形差CSV・メタデータ・パラメータ列](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/measurements.zip)
+- 全条件の波形差CSV・メタデータ・パラメータ列
 - [スペクトル比較CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/spectrum-summary.csv)
 - [帯域パワーCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/spectrum-bands.csv)
 - 急変BP2の音声：[最適化前](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/cutoff-step-before.wav) / [最適化後](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/cutoff-step-after.wav)

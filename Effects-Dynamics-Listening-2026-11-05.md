@@ -6,8 +6,6 @@
 
 ## 聴取ファイル
 
-[8本まとめてダウンロード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/listening-wav.zip)
-
 | ファイル | 処理 | 校正した値 | 出力側補正 |
 |---|---|---:|---:|
 | [dry](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/00-dry.wav) | 原音 | — | 0dB |

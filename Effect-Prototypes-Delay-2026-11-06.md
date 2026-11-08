@@ -61,7 +61,7 @@ VST3のBPM有効フラグ・Context欠測・再生停止中のライブ発音も
 
 ## 試聴と測定
 
-[Windows x86_64 ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr71-de8708e21f2f138f10826a200f1f60a028b159ad.zip) · [PR #71](https://github.com/predicatejp/sample-vsti/pull/71)
+[PR #71](https://github.com/predicatejp/sample-vsti/pull/71)
 
 ビルドは`dev-de8708e21f2f138f10826a200f1f60a028b159ad`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 

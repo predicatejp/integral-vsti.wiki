@@ -148,7 +148,7 @@ round2のu32状態に対して、SynthesizerStateの宣言をC順としFX状態�
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr78-b38b50366e6b18d84c26bd053df2bfe69b8bd79b.zip)、バージョンは`dev-b38b50366e6b18d84c26bd053df2bfe69b8bd79b`。
+バージョンは`dev-b38b50366e6b18d84c26bd053df2bfe69b8bd79b`。
 
 ![Limiter GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/limiter-gui-panel.png)
 

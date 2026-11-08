@@ -4,10 +4,10 @@
 
 ## 保存資料
 
-- [測定値・条件・検証記録・図](https://github.com/predicatejp/sample-vsti/wiki/assets/experiment-records-2026-11-03/measurements.zip)
-- [聴取用音声 1/3](https://github.com/predicatejp/sample-vsti/wiki/assets/experiment-records-2026-11-03/listening-1.zip)
-- [聴取用音声 2/3](https://github.com/predicatejp/sample-vsti/wiki/assets/experiment-records-2026-11-03/listening-2.zip)
-- [聴取用音声 3/3](https://github.com/predicatejp/sample-vsti/wiki/assets/experiment-records-2026-11-03/listening-3.zip)
+- 測定値・条件・検証記録・図
+- 聴取用音声 1/3
+- 聴取用音声 2/3
+- 聴取用音声 3/3
 - [全ファイルの索引とSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/experiment-records-2026-11-03/manifest.json)
 
 測定資料のZIPは同一内容を一度だけ収録している。索引の`source`は元の`target/`からの相対パス、`archive`と`entry`は保存先を表す。

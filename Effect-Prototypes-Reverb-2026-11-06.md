@@ -71,7 +71,7 @@ ParamIDは`0x52560000`〜`0x52560004`。追加後は39音色パラメータとPr
 
 ## 試聴と測定
 
-[Windows x86_64 ZIP](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip) · [PR #72](https://github.com/predicatejp/sample-vsti/pull/72)
+[PR #72](https://github.com/predicatejp/sample-vsti/pull/72)
 
 ビルドは`dev-9d68a552eb56928dc6533c0db68ff21ca866c54d`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 

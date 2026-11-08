@@ -99,7 +99,7 @@ Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr71-de8708e21f2f138f10826a200f1f60a028b159ad.zip)、バージョンは`dev-de8708e21f2f138f10826a200f1f60a028b159ad`。
+バージョンは`dev-de8708e21f2f138f10826a200f1f60a028b159ad`。
 
 ![Delay GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/delay-gui-panel.png)
 

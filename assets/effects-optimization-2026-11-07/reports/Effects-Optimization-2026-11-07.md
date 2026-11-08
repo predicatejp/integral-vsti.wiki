@@ -143,20 +143,20 @@ Delay・EQ・Flangerは元draftを維持し、同一バイナリを新旧ラベ�
 
 
 <!-- GENERATED:artifacts:BEGIN -->
-## 更新したdraft PRと試聴ZIP
+## 更新したdraft PRとビルド記録
 
 各ZIPは同名のVST3バンドルなので、試作ごとに差し替えて使用する。全Voice合成後・Master前に選んだエフェクトを配置し、右側パネルに全設定を表示する。
 
-| 試作 | draft PR（base: main） | Windows x86_64 | commit |
-| --- | --- | --- | --- |
-| [Delay](Effects-Optimization-Delay-2026-11-07) | [#71](https://github.com/predicatejp/sample-vsti/pull/71) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr71-de8708e21f2f138f10826a200f1f60a028b159ad.zip) | `de8708e21f2f` |
-| [Reverb](Effects-Optimization-Reverb-2026-11-07) | [#72](https://github.com/predicatejp/sample-vsti/pull/72) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr72-9d68a552eb56928dc6533c0db68ff21ca866c54d.zip) | `9d68a552eb56` |
-| [Chorus](Effects-Optimization-Chorus-2026-11-07) | [#74](https://github.com/predicatejp/sample-vsti/pull/74) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr74-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5.zip) | `4d41f278ac8f` |
-| [Flanger](Effects-Optimization-Flanger-2026-11-07) | [#75](https://github.com/predicatejp/sample-vsti/pull/75) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr75-a4aa3ead8f1e095fea73a246b6d4e909153adea6.zip) | `a4aa3ead8f1e` |
-| [Phaser](Effects-Optimization-Phaser-2026-11-07) | [#76](https://github.com/predicatejp/sample-vsti/pull/76) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr76-840a80525bc63f3fd16a4462b43c2f11601d0a81.zip) | `840a80525bc6` |
-| [EQ](Effects-Optimization-EQ-2026-11-07) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr73-5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d.zip) | `5c754c2cc5f7` |
-| [Compressor](Effects-Optimization-Compressor-2026-11-07) | [#77](https://github.com/predicatejp/sample-vsti/pull/77) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr77-195411ef12caccae0d6f8dad9edf652c52ad1e40.zip) | `195411ef12ca` |
-| [Limiter](Effects-Optimization-Limiter-2026-11-07) | [#78](https://github.com/predicatejp/sample-vsti/pull/78) | [ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr78-b38b50366e6b18d84c26bd053df2bfe69b8bd79b.zip) | `b38b50366e6b` |
+| 試作 | draft PR（base: main） | commit |
+| --- | --- | --- |
+| [Delay](Effects-Optimization-Delay-2026-11-07) | [#71](https://github.com/predicatejp/sample-vsti/pull/71) | `de8708e21f2f` |
+| [Reverb](Effects-Optimization-Reverb-2026-11-07) | [#72](https://github.com/predicatejp/sample-vsti/pull/72) | `9d68a552eb56` |
+| [Chorus](Effects-Optimization-Chorus-2026-11-07) | [#74](https://github.com/predicatejp/sample-vsti/pull/74) | `4d41f278ac8f` |
+| [Flanger](Effects-Optimization-Flanger-2026-11-07) | [#75](https://github.com/predicatejp/sample-vsti/pull/75) | `a4aa3ead8f1e` |
+| [Phaser](Effects-Optimization-Phaser-2026-11-07) | [#76](https://github.com/predicatejp/sample-vsti/pull/76) | `840a80525bc6` |
+| [EQ](Effects-Optimization-EQ-2026-11-07) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | `5c754c2cc5f7` |
+| [Compressor](Effects-Optimization-Compressor-2026-11-07) | [#77](https://github.com/predicatejp/sample-vsti/pull/77) | `195411ef12ca` |
+| [Limiter](Effects-Optimization-Limiter-2026-11-07) | [#78](https://github.com/predicatejp/sample-vsti/pull/78) | `b38b50366e6b` |
 
 8種類すべてでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）の生成が成功した。ZIP内部の`Contents/x86_64-win/SampleVsti.vst3`はPE AMD64で、版・build-info.json・PR先頭commitを揃えた。
 

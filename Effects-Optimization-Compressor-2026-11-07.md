@@ -158,7 +158,7 @@ exp(-1000 / (t_ms * Fs)) = exp2(-1000 * log2(e) / (t_ms * Fs))
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
-[Windows x86_64 ZIP](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/windows/SampleVsti-windows-x86_64-pr77-195411ef12caccae0d6f8dad9edf652c52ad1e40.zip)、バージョンは`dev-195411ef12caccae0d6f8dad9edf652c52ad1e40`。
+バージョンは`dev-195411ef12caccae0d6f8dad9edf652c52ad1e40`。
 
 ![Compressor GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/compressor-gui-panel.png)
 
