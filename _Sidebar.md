@@ -20,3 +20,5 @@
 - [追加比較（2026-11-06）](Effects-Extension-2026-11-06)
 
 [ノブの縮小とOff状態の表示](UI-Knob-Size-and-Off-State-2026-11-07)
+
+[Oscillatorセクションの統合とエフェクト列](UI-Oscillator-Effects-Columns-2026-11-08)

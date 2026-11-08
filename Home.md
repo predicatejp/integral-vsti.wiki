@@ -135,3 +135,5 @@ Welcome to the sample-vsti wiki!
 ## 操作画面
 
 - [ノブの縮小とOff状態の表示（2026-11-07）](UI-Knob-Size-and-Off-State-2026-11-07)
+
+- [Oscillatorセクションの統合とエフェクト列（2026-11-08）](UI-Oscillator-Effects-Columns-2026-11-08)
