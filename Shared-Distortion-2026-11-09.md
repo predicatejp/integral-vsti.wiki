@@ -2,9 +2,9 @@
 
 各Voiceのフィルタ出力を加算し、合成音を1個の共有ディストーションへ通す構成に変更した。後段はEQ、Master Volumeの順とする。Voiceごとに繰り返していたクリップ・ADAA処理を、合成後のステレオ信号に対して1回行う。
 
-[Draft PR #82](https://github.com/predicatejp/sample-vsti/pull/82)の最終案`1d57b85`をmainと比較した結果、標準19ケース中11ケースが短縮、5ケースが悪化、3ケースは差を検出しなかった。多声の`auto-drive`は40.29%、`auto-mix`は39.76%短縮した。
+[PR #82](https://github.com/predicatejp/sample-vsti/pull/82)の最終案`1d57b85`をmainと比較した結果、標準19ケース中11ケースが短縮、5ケースが悪化、3ケースは差を検出しなかった。多声の`auto-drive`は40.29%、`auto-mix`は39.76%短縮した。
 
-有意な悪化は`sine-mono` +5.95%、`saw-chords` +0.85%、`three-osc-keys` +2.07%、`auto-resonance` +0.77%、`auto-width` +0.50%に残った。他ケースの短縮によってこれらの悪化を相殺せず、PRはDraftとする。以下では、3回の実験を各回のmain比較として保存する。
+有意な悪化は`sine-mono` +5.95%、`saw-chords` +0.85%、`three-osc-keys` +2.07%、`auto-resonance` +0.77%、`auto-width` +0.50%に残った。他ケースの短縮によってこれらの悪化を相殺しない。以下では、3回の実験を各回のmain比較として保存する。
 
 ## 比較する実装
 
