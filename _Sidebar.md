@@ -2,6 +2,8 @@
 
 **主要エフェクタ比較**
 
+- [3スロットのエフェクタ系列・性能比較](Effect-Slots-2026-11-09)
+
 - [調査索引](Effects-2026-11-05)
 - [方式横断の比較](Effects-Decision-Matrix-2026-11-05)
 - [24群の再測定結果](Effects-Confirmation-2026-11-05)
