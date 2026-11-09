@@ -1,0 +1,9 @@
+{
+  "frames": 10157400,
+  "max_absolute_error": 0,
+  "error_power": 0,
+  "reference_power": 625882.4896581155,
+  "reference_commit": "9d68a552eb56928dc6533c0db68ff21ca866c54d",
+  "candidate_commit": "e4c69799f6bab7f65cd02925f4e037d40c2f6dd0",
+  "harness": "#![allow(dead_code)]\n#[path=\"reference.rs\"] mod reference;\n#[path=\"candidate.rs\"] mod candidate;\nfn main(){\n let mut max=0.0_f64; let mut err=0.0;let mut power=0.0;let mut count=0_u64;\n for rate in [44100.,48000.,96000.] {for decay in [0.1,2.,10.] {for damp in [500.,6000.,20000.] {for size in [0.5,1.,2.] {\n  let mut p=reference::ReverbParameters{enabled:true,decay_seconds:decay,damping_hz:damp,size,mix:0.25};\n  let mut a=reference::Reverb::new(rate,p);\n  let newp=|p:reference::ReverbParameters|candidate::ReverbParameters{decay_seconds:p.decay_seconds,damping_hz:p.damping_hz,size:p.size,mix:p.mix};\n  let mut b=candidate::Reverb::new(newp(p));assert!(b.prepare(rate));\n  for n in 0..(rate as usize*2) {\n   if n==12345 {p.size=1.25;a.set_parameters(p);b.set_parameters(newp(p));}\n   if n%64==0 {p.decay_seconds=(decay*(1.+0.01*(n as f64*0.001).sin())).clamp(0.1,10.0);p.mix=0.25+0.1*(n as f64*0.002).sin();a.set_parameters(p);b.set_parameters(newp(p));}\n   let input=if n<rate as usize{[(n as f64*0.071).sin()*0.5,(n as f64*0.093).cos()*0.4]}else{[0.;2]};\n   let x=a.process_sample(input);let y=b.process_sample(input);\n   for ch in 0..2 {let d=y[ch]-x[ch];max=max.max(d.abs());err+=d*d;power+=x[ch]*x[ch];assert!(y[ch].is_finite());}count+=1;\n  }\n }}}}\n println!(\"{{\\\"frames\\\":{},\\\"max_absolute_error\\\":{},\\\"error_power\\\":{},\\\"reference_power\\\":{},\\\"reference_commit\\\":\\\"9d68a552eb56928dc6533c0db68ff21ca866c54d\\\"}}\",count,max,err,power);\n}\n"
+}

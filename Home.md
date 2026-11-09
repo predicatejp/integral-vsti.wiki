@@ -2,6 +2,7 @@ Welcome to the sample-vsti wiki!
 
 ## 主要エフェクタの実装方式・性能
 
+- [Reverbのスロット追加・性能比較](Reverb-Slots-2026-11-10)
 - [テンポ同期Delayの追加・性能比較](Tempo-Delay-2026-11-09)
 - [3スロットのエフェクタ系列・性能比較](Effect-Slots-2026-11-09)
 
