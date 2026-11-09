@@ -1,12 +1,12 @@
 # テンポ同期Delayのスロット追加（2026-11-09）
 
-[PR #84](https://github.com/predicatejp/sample-vsti/pull/84) / 現行実装：`80a41f0eebc2cdec3bb3a208765c529874bb1e09`。性能測定版：`0f668777b8a332ce2dc555e23c2f33294bf2ab3d`。比較元main：`7efc37058ca7508352914f4e8fb67cffa060ef6c`。
+[PR #84](https://github.com/predicatejp/sample-vsti/pull/84) / 現行実装：`f445bd11a3825e72dd40842d76a01c4955311374`。実験1・2の性能測定版：`0f668777b8a332ce2dc555e23c2f33294bf2ab3d`。比較元main：`7efc37058ca7508352914f4e8fb67cffa060ef6c`。
 
 3つのエフェクタスロットそれぞれでOff／Distortion／Delayを選択する。配置はVoice合成 → Effector 1 → 2 → 3 → EQ → Master。各スロットの設定と左右の遅延履歴は独立し、隣接交換では種類とDistortion・Delayの全設定を移動する。
 
 ![Delayの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/panel.png)
 
-Time・Fdbk・Mixを横一列のノブとして表示する。Timeは0〜13の整数tickを音価へ換算し、32物理pxで1段階変更する。全段階に目盛りを置き、操作中は正式名称と音価名を中央揃えで表示する。
+交換ボタンの右にStereo方式の選択欄、その下にTime・Fdbk・Mixを横一列のノブとして表示する。Timeは0〜13の整数tickを音価へ換算し、32物理pxで1段階変更する。全段階に目盛りを置き、操作中は正式名称と音価名を中央揃えで表示する。
 
 ![Timeノブの音価表示](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/time-knob.png)
 
@@ -17,12 +17,22 @@ Time・Fdbk・Mixを横一列のノブとして表示する。Timeは0〜13の�
 | Time | 1/32、1/16 T、1/16、1/8 T、1/16 D、1/8、1/4 T、1/8 D、1/4、1/2 T、1/4 D、1/2、1/2 D、1/1 | 1/8 |
 | Feedback | 0〜100%、GUIは1%刻み | 35% |
 | Mix | 0〜100%、GUIは1%刻み | 25% |
+| Stereo | Stereo／Cross／PP-L／PP-R | Stereo |
 
-Tは三連、Dは付点。四分音符を1とした音価をbとすると、遅延サンプル数は`clamp(sample_rate × 60 × b / BPM, 1, sample_rate × 8)`。左右別のリングを線形補間し、`buffer = input + Feedback × delayed`、`output = input + Mix × (delayed − input)`とする。Feedback=100%は減衰なしの反復。音価・テンポ変更は旧読出し位置から新位置へ50 msで線形クロスフェードし、切替中の新たな指定は最新値を保持して次に反映する。Timeは変更点で切替、Feedback・Mixは変更点間を線形補間する。
+Tは三連、Dは付点。四分音符を1とした音価をbとすると、遅延サンプル数は`clamp(sample_rate × 60 × b / BPM, 1, sample_rate × 8)`。左右別のリングを線形補間し、`buffer = routed_input + Feedback × routed_delayed`、`output = input + Mix × (delayed − input)`とする。Feedback=100%は減衰なしの反復。音価・テンポ変更は旧読出し位置から新位置へ50 msで線形クロスフェードし、切替中の新たな指定は最新値を保持して次に反映する。Time・Stereoは変更点で切替、Feedback・Mixは変更点間を線形補間する。
 
 VST3の`IProcessContextRequirements::kNeedTempo`を申告し、`ProcessContext::kTempoValid`がある有限・正のBPMを取得する。取得前は120 BPM、欠測・不正値は直前値を保持する。停止中の0サンプル呼出しからもテンポを取り込む。再生位置や再生状態の変化では履歴をリセットせず、処理停止・setup・種類変更でリセットする。
 
 履歴はsetup時に全3スロット分を確保。最大8秒、1リング64 MiBを上限とし、44.1/48 kHzでは合計24 MiB、96 kHzは48 MiB。範囲外レート・確保失敗はsetupで拒否する。音声コールバックでの確保・解放は発生しない。Delayの音楽的な遅延はホストの遅延補償へ加えず、Distortion数に応じた既存の補償を維持し、全体の申告遅延は3サンプル。
+
+| Stereo方式 | Wetへの入力 | 帰還 | 反復の定位 |
+| --- | --- | --- | --- |
+| Stereo | 左右を保持 | 同じ側へ | 左右独立 |
+| Cross | 左右を保持 | 反対側へ | 最初は入力の配置、以後交互 |
+| PP-L | `(L+R)/2`を左だけへ | 反対側へ | 左→右→左… |
+| PP-R | `(L+R)/2`を右だけへ | 反対側へ | 右→左→右… |
+
+Dryはすべて元のステレオを保持する。方式変更は履歴を消さず、その時点以降の入力と帰還先を切り替える。
 
 ## 共通測定条件
 
@@ -89,11 +99,31 @@ MixオートメーションはOff側にも同じ設定変更を渡す。Off側�
 
 seed=`2026110902`。[全実行順・測定値・統計量・CI・ビルドハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/active.json)。両実験とも準備・メモリ確保はburn-inへ含め、本測定はサンプル生成区間だけを測る。
 
+## 実験3：ステレオ方式の追加負荷
+
+課題：入力・帰還の経路選択がDelay単体の処理時間へ与える影響を測る。
+比較元は`80a41f0eebc2cdec3bb3a208765c529874bb1e09`のStereo、追加後は`f445bd11a3825e72dd40842d76a01c4955311374`の各方式。Cross／PP-L／PP-Rの差は、新機能の負荷を既存Stereoと比較した値であり、同じ音声処理の性能回帰ではない。
+
+48 kHz、120 BPM、1/8、Feedback=35%、Mix=25%。左右に異なる正弦波（位相増分0.057／0.071 rad、振幅0.5／0.4）を4秒入力する。CPU 2固定、10ブロック、クールタイム5秒、各実行は最低1周・10ms以上のburn-in。入力配列生成とバッファ確保は計測区間の外。ブロック内の4方式×旧新をシャッフルし、seed=2026110903。Rustのopt-level=3、panic=abort、codegen-units=16でDelay単体をビルドする。単位はステレオ1サンプルあたりのns。
+
+![各ステレオ方式の処理負荷](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/routing.png)
+
+| 方式 | 旧Stereo 平均±SD | 追加後 平均±SD | 差 平均±SD | t (df=9) | p (Holm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stereo | 3.1892±0.0599 | 3.5401±0.0319 | +0.3509±0.0449 | 24.717 | 4.18e-09 |
+| Cross | 3.1950±0.0446 | 3.5510±0.0435 | +0.3560±0.0639 | 17.611 | 5.56e-08 |
+| PP-L | 3.1525±0.0518 | 3.7171±0.0390 | +0.5646±0.0633 | 28.197 | 1.73e-09 |
+| PP-R | 3.1270±0.0776 | 3.5554±0.0259 | +0.4284±0.0805 | 16.827 | 5.56e-08 |
+
+既定Stereoの出力ハッシュ・peak・RMSは旧版と完全一致した。Stereoの経路選択で約0.35ns（約11%）の増加を検出した。PP-Lの対応差はShapiro p=0.0017、lag-1相関0.566であり、正規性・独立性の前提に留意して平均差と信頼区間を評価する。これはDelay単体の測定であり、音源全体のCPU増加率には換算しない。
+
+[全測定値・実行順・統計量・測定コード・ソースハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/routing.json)（約44 KiB）。
+
 ## 機能検証
 
-- Rust 128テスト成功。14音価・3サンプルレートの分数インパルス、左右独立、100% Feedbackのバッファ一巡後の反復、Dry完全一致、50 ms切替・最新テンポへの到達、上限・不正値、単発/系列一致。
-- 公式SDK ABI検証：100インスタンス、float32/64、ProcessContextのサイズ・配置、tempo要求、有効フラグ・欠測・不正値、1〜3段の遅延、処理停止、保存形式v26・全60設定とProgram。
-- 実GUI：全ノブ・種類選択・Timeの全14段階の双方向操作と32px刻み、設定交換、半透明表示、操作中の種類変更による編集終了・カーソル復帰。1200×740の既存配置内にDelayを表示。
+- Rust 131テスト成功。4方式の反復順・減衰・Dryの保持・方式変更中の履歴継続・離散オートメーション、14音価・3サンプルレートの分数インパルス、左右独立、100% Feedbackのバッファ一巡後の反復、Dry完全一致、50 ms切替・最新テンポへの到達、上限・不正値、単発/系列一致。
+- 公式SDK ABI検証：100インスタンス、float32/64、ProcessContextのサイズ・配置、tempo要求、有効フラグ・欠測・不正値、1〜3段の遅延、処理停止、保存形式v27・全63設定とProgram。
+- 実GUI：全ノブ・種類選択・全3スロットの4方式選択（最下段は上向きに開く）・Timeの全14段階の双方向操作と32px刻み、設定交換、半透明表示、操作中の種類変更による編集終了・カーソル復帰。1200×740の既存配置内にDelayを表示。
 - 公式Validator：47テスト成功。Windows x86_64 MSVC向けreleaseビルド成功。
 
 ## 計測の再現
