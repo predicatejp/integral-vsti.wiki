@@ -1,20 +1,24 @@
 # テンポ同期Delayのスロット追加（2026-11-09）
 
-[PR #84](https://github.com/predicatejp/sample-vsti/pull/84) / 実装：`0f668777b8a332ce2dc555e23c2f33294bf2ab3d`。比較元main：`7efc37058ca7508352914f4e8fb67cffa060ef6c`。
+[PR #84](https://github.com/predicatejp/sample-vsti/pull/84) / 現行実装：`80a41f0eebc2cdec3bb3a208765c529874bb1e09`。性能測定版：`0f668777b8a332ce2dc555e23c2f33294bf2ab3d`。比較元main：`7efc37058ca7508352914f4e8fb67cffa060ef6c`。
 
 3つのエフェクタスロットそれぞれでOff／Distortion／Delayを選択する。配置はVoice合成 → Effector 1 → 2 → 3 → EQ → Master。各スロットの設定と左右の遅延履歴は独立し、隣接交換では種類とDistortion・Delayの全設定を移動する。
 
 ![Delayの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/panel.png)
 
+Time・Fdbk・Mixを横一列のノブとして表示する。Timeは0〜13の整数tickを音価へ換算し、32物理pxで1段階変更する。全段階に目盛りを置き、操作中は正式名称と音価名を中央揃えで表示する。
+
+![Timeノブの音価表示](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/time-knob.png)
+
 ## 操作と処理
 
 | 設定 | 範囲 | 初期値 |
 | --- | --- | --- |
-| Beat | 1/32、1/16、1/8 T、1/8、1/4 T、1/8 D、1/4、1/4 D、1/2、1/1 | 1/8 |
+| Time | 1/32、1/16 T、1/16、1/8 T、1/16 D、1/8、1/4 T、1/8 D、1/4、1/2 T、1/4 D、1/2、1/2 D、1/1 | 1/8 |
 | Feedback | 0〜100%、GUIは1%刻み | 35% |
 | Mix | 0〜100%、GUIは1%刻み | 25% |
 
-Tは三連、Dは付点。四分音符を1とした音価をbとすると、遅延サンプル数は`clamp(sample_rate × 60 × b / BPM, 1, sample_rate × 8)`。左右別のリングを線形補間し、`buffer = input + Feedback × delayed`、`output = input + Mix × (delayed − input)`とする。Feedback=100%は減衰なしの反復。音価・テンポ変更は旧読出し位置から新位置へ50 msで線形クロスフェードし、切替中の新たな指定は最新値を保持して次に反映する。Beatは変更点で切替、Feedback・Mixは変更点間を線形補間する。
+Tは三連、Dは付点。四分音符を1とした音価をbとすると、遅延サンプル数は`clamp(sample_rate × 60 × b / BPM, 1, sample_rate × 8)`。左右別のリングを線形補間し、`buffer = input + Feedback × delayed`、`output = input + Mix × (delayed − input)`とする。Feedback=100%は減衰なしの反復。音価・テンポ変更は旧読出し位置から新位置へ50 msで線形クロスフェードし、切替中の新たな指定は最新値を保持して次に反映する。Timeは変更点で切替、Feedback・Mixは変更点間を線形補間する。
 
 VST3の`IProcessContextRequirements::kNeedTempo`を申告し、`ProcessContext::kTempoValid`がある有限・正のBPMを取得する。取得前は120 BPM、欠測・不正値は直前値を保持する。停止中の0サンプル呼出しからもテンポを取り込む。再生位置や再生状態の変化では履歴をリセットせず、処理停止・setup・種類変更でリセットする。
 
@@ -30,7 +34,7 @@ Intel Core i9-14900K、Rust 1.99.1、SciPy 1.17.1。48 kHz、ホスト256サン�
 
 課題：Delayを使わない既存の発音・オートメーションで、追加されたスロット処理と設定値の負荷を測る。
 
-比較元は上記main、比較先は最終実装。標準19ケースの演奏・設定・計時方法を共通にし、比較元のハーネスではDelayモジュール宣言と追加9パラメーターの初期値だけを除く。Distortion使用ケースは先頭スロットでDistortionを選ぶ。その他は全Off。
+比較元は上記main、比較先は性能測定版。標準19ケースの演奏・設定・計時方法を共通にし、比較元のハーネスではDelayモジュール宣言と追加9パラメーターの初期値だけを除く。Distortion使用ケースは先頭スロットでDistortionを選ぶ。その他は全Off。
 
 **全19ケースで音声のハッシュ・ピーク・RMSが一致した。** 時間増加を11ケースで検出、短縮を1ケースで検出、7ケースは差を検出しなかった。発音する定常ケースの増加はsine-mono +0.753 ns、phase-mod-bell +0.892 ns。オートメーション8ケースは+2.09〜+7.35%。idle-padは+0.428 ns（+20.70%）。機能追加による負荷として数値を残す。
 
@@ -62,7 +66,7 @@ seed=`2026110901`。[全実行順・時刻・測定値・統計量・CI・音声
 
 ## 実験2：Delayを有効にした場合の負荷
 
-課題：同一実装でDelayのOff/Onを比較し、定常演奏とパラメーター変化時の追加時間を測る。変更前後とも上記最終実装。1段は初期設定の1/8・Feedback=35%・Mix=25%。3段では音価を1/8、1/4、1/16とし、各段のFeedback/Mixは初期値。
+課題：同一実装でDelayのOff/Onを比較し、定常演奏とパラメーター変化時の追加時間を測る。変更前後とも上記性能測定版。1段は初期設定の1/8・Feedback=35%・Mix=25%。3段では音価を1/8、1/4、1/16とし、各段のFeedback/Mixは初期値。
 
 - mono：標準sine-monoの演奏。
 - pad：標準slow-padの和音と設定。
@@ -87,13 +91,13 @@ seed=`2026110902`。[全実行順・測定値・統計量・CI・ビルドハッ
 
 ## 機能検証
 
-- Rust 127テスト成功。10音価・3サンプルレートの分数インパルス、左右独立、100% Feedbackのバッファ一巡後の反復、Dry完全一致、50 ms切替・最新テンポへの到達、上限・不正値、単発/系列一致。
-- 公式SDK ABI検証：100インスタンス、float32/64、ProcessContextのサイズ・配置、tempo要求、有効フラグ・欠測・不正値、1〜3段の遅延、処理停止、保存形式v25・全60設定とProgram。
-- 実GUI：全ノブ・種類選択・音価の端点と初期値、設定交換、半透明表示、操作中の種類変更による編集終了・カーソル復帰。1200×740の既存配置内にDelayを表示。
+- Rust 128テスト成功。14音価・3サンプルレートの分数インパルス、左右独立、100% Feedbackのバッファ一巡後の反復、Dry完全一致、50 ms切替・最新テンポへの到達、上限・不正値、単発/系列一致。
+- 公式SDK ABI検証：100インスタンス、float32/64、ProcessContextのサイズ・配置、tempo要求、有効フラグ・欠測・不正値、1〜3段の遅延、処理停止、保存形式v26・全60設定とProgram。
+- 実GUI：全ノブ・種類選択・Timeの全14段階の双方向操作と32px刻み、設定交換、半透明表示、操作中の種類変更による編集終了・カーソル復帰。1200×740の既存配置内にDelayを表示。
 - 公式Validator：47テスト成功。Windows x86_64 MSVC向けreleaseビルド成功。
 
 ## 計測の再現
 
-標準比較は最終実装の`benchmarks/standard.rs`と`scripts/bench-standard.py`を使う。比較元に対してのみ、`src/delay.rs`のmodule宣言とBASE末尾の`3,35,25`×3を除く。ケースの音楽的設定は同じまま、各版の`to_normalized`で変換する。
+標準比較は性能測定版の`benchmarks/standard.rs`と`scripts/bench-standard.py`を使う。比較元に対してのみ、`src/delay.rs`のmodule宣言とBASE末尾の`3,35,25`×3を除く。ケースの音楽的設定は同じまま、各版の`to_normalized`で変換する。
 
 実験2は同じハーネスのケースを上記5条件へ置き換える。先頭スロットをClipperの値から強制設定する行を除き、Beforeは全スロットOff、Afterは指定スロットをDelayへ設定する。追加値以外は標準ケースの設定を用いる。サンプル生成ループの各ホストブロック先頭で`set_tempo`を呼ぶ。ビルドごとのハーネスSHA-256、ソースSHA-256、バイナリーSHA-256はJSONへ保存した。
