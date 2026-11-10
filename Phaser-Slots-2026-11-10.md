@@ -2,7 +2,7 @@
 
 # Phaserのスロット追加と性能検証（2026-11-10）
 
-3つのエフェクタスロットでPhaserを選択し、他のエフェクトと並べ替えて使用する。
+[PR #87](https://github.com/predicatejp/sample-vsti/pull/87)。3つのエフェクタスロットでPhaserを選択し、他のエフェクトと並べ替えて使用する。
 全Voice合成 → Effector 1 → 2 → 3 → EQ → Master Volumeの順で処理する。
 
 ## 実装と操作

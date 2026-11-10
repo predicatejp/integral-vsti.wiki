@@ -30,7 +30,7 @@ f64 MCF LFOはRate変更で位相を保持する。allpass係数は64サンプ�
 5ノブを各スロットに横一列で表示する。全15設定をホスト公開・保存・隣接交換へ接続した。
 音色設定108個＋Program、保存形式v30（868 bytes）。
 
-![Phaserの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-initial-2026-11-10/panel.png)
+![Phaserの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-2026-11-10/panel.png)
 
 ## 検証
 
@@ -177,4 +177,4 @@ Phaserはreset時にallpass係数を計算するため、オートメーショ�
 
 [標準回帰の全測定値・統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-initial-2026-11-10/standard.json) ／
 [Off/On比較の全測定値・統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-initial-2026-11-10/active.json) ／
-[共通ハーネスと前後の設定差](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-initial-2026-11-10/harnesses.json)
+[共通ハーネスと前後の設定差](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-2026-11-10/harnesses.json)
