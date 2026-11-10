@@ -61,7 +61,7 @@ VST3では Off/On を変更点で切り替え、他の追加パラメーター�
 
 既存の941×672部分の配置を保ち、右側へ専用パネルを追加した。全体は1354×672ピクセル。
 
-![Compressor の操作画面](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/gui/compressor.png)
+![Compressor の操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/compressor.png)
 
 ローカル検証は Rust 115テスト、fmt、Clippy、2種類の standalone benchmark のコンパイルが成功。公式 SDK を使う ABI 試験では float32/64・100インスタンス・ノート・オートメーション・保存復元・ライフサイクルを検証した。GUI は全42設定の実マウス操作、編集通知、再表示と復元を確認した。
 

@@ -13,7 +13,7 @@
 
 GUIは1239×672 pxとし、既存パネルの右に専用グループを配置する。選択状態・ノブ位置は整数で保持し、VST3へは正規化値を渡す。On/Offは変更点で切り替え、連続パラメーターはホストの変更点間を正規化空間で線形補間する。On/Off・処理停止・サンプルレート変更で履歴を初期化し、ノート終了後は残った尾部を処理する。
 
-![Phaserの操作画面](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/gui/phaser.png)
+![Phaserの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/phaser.png)
 
 ## パラメーター
 

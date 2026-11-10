@@ -42,7 +42,7 @@ Time・Beat・Mode・RouteはVST3の変更点まで値を保持して切り替�
 
 ## 操作画面と資源
 
-![Delay GUI](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/gui/delay.png)
+![Delay GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/delay.png)
 
 GUIは1239×672 pxで、既存パネルの右に6項目を配置します。
 リングはsetup時に2の冪長で確保します。48 kHzでは524,288ステレオフレーム、8 MiBです。
@@ -77,7 +77,7 @@ VST3のBPM有効フラグ・Context欠測・再生停止中のライブ発音も
 
 条件・対応差・検定・全生値は[全体の測定報告](Effect-Prototypes-2026-11-06#速度比較)にまとめています。
 
-![Delay Free/Sync](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/delay-sync-cost.png)
+![Delay Free/Sync](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-sync-cost.png)
 
 Sync − Freeの対応差（ns／ステレオ1フレーム、t検定の自由度9、95%CIは多重比較補正なし）：
 

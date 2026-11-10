@@ -65,9 +65,9 @@ Intel Core i9-14900KのCPU 2に固定し、Linux x86_64・Rust 1.99.1・f64で�
 
 `main`の音源全体は **187.832 ± 0.539 ns／フレーム** でした。
 
-![Component cost](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/component-cost.png)
+![Component cost](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/component-cost.png)
 
-![Synthesizer cost](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/synth-cost.png)
+![Synthesizer cost](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/synth-cost.png)
 
 単体の値は入力の読込み・出力の書込みを含むコンポーネント入口の時間です。
 音源全体の値はパラメータ更新・ノート処理・Synthesizer入口から出力バッファまでの時間です。
@@ -104,7 +104,7 @@ LimiterはOffでも240サンプルの遅延と検出を継続します。
 固定条件はFree=250 ms、Sync=120 BPM・1/8です。
 変更条件は80〜160 BPMの4秒周期の三角変化で、Freeへも同じ遅延時間をブロック先頭で指定します。
 
-![Delay modes](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/delay-sync-cost.png)
+![Delay modes](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-sync-cost.png)
 
 | 条件 | Free平均 ± SD | Sync平均 ± SD | Sync − Free平均 |
 | --- | ---: | ---: | ---: |
@@ -116,7 +116,7 @@ LimiterはOffでも240サンプルの遅延と検出を継続します。
 | 固定 | +0.585 | [+0.138, +1.033] | 2.959 | 0.01597 | 0.1597 |
 | 変更中 | +0.860 | [-1.212, +2.933] | 0.939 | 0.3722 | 1 |
 
-![Delay block differences](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/delay-blocks.png)
+![Delay block differences](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-blocks.png)
 
 同じ遅延時間での最大絶対波形差は固定時3.36×10⁻¹³、変更中5.65×10⁻¹³でした。
 全試作のOff出力は`main`と完全一致しました。Limiterは追加240サンプル分を揃えて比較しています。

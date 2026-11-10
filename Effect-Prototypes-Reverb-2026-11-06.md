@@ -59,7 +59,7 @@ ParamIDは`0x52560000`〜`0x52560004`。追加後は39音色パラメータとPr
 
 既存の941×672 pxの操作盤の右へReverbパネルを追加し、全体を1277×672 pxに拡張しています。タイトル行にOff/On、2行のノブに4つの数値パラメータを配置します。
 
-![Reverb試作の操作画面](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/gui/reverb.png)
+![Reverb試作の操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/reverb.png)
 
 ## 検証
 
