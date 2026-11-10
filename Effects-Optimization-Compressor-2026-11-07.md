@@ -2,6 +2,8 @@
 
 # Compressor: 指数・対数計算と状態精度の比較
 
+現在の試作における[インパルス・矩形パルスの各内部変数と出力応答](Compressor-Impulse-2026-11-10)を追加した。
+
 <!-- GENERATED:final-results:BEGIN -->
 ## 最終候補と元draftの正式比較
 
