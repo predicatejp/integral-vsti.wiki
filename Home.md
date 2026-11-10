@@ -2,6 +2,7 @@ Welcome to the sample-vsti wiki!
 
 ## 主要エフェクタの実装方式・性能
 
+- [Master内Limiter・5 ms先読みと性能](Limiter-Master-2026-11-10)
 - [Compressorのインパルス・矩形パルス応答](Compressor-Impulse-2026-11-10)
 - [Limiterのインパルス応答・各変数の推移](Limiter-Impulse-2026-11-10)
 - [Phaserのスロット追加・性能比較](Phaser-Slots-2026-11-10)
