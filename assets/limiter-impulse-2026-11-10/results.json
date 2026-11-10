@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-10",
+  "source_commit": "b38b50366e6b18d84c26bd053df2bfe69b8bd79b",
+  "source_file": "src/limiter.rs",
+  "source_sha256": "899cbcbc06d0e2abd2993ae8d559eccdb955b0eed093971bc624166d2b56a291",
+  "source_method": "Compile the pinned Rust component and record its private state immediately after each process_sample call; read delayed wet and old envelope immediately before each call.",
+  "sample_rate": 48000,
+  "latency_samples": 240,
+  "window_samples": 241,
+  "enabled": true,
+  "ceiling_dbfs": -1,
+  "ceiling_linear": 0.8912509381337456,
+  "input_gain_db": 0,
+  "input_impulse_l": 1.7825018762674911,
+  "input_impulse_r": 0.8912509381337456,
+  "input_impulse_l_dbfs": 5.020599913279624,
+  "release_ms": [
+    0,
+    100
+  ],
+  "n_first": -480,
+  "n_last": 14400,
+  "initial_state": "Zeroed; 480 silent samples precede impulse n=0.",
+  "time_origin": "Input impulse at n=0; observations after process_sample at n.",
+  "csv_columns": [
+    "n",
+    "time_ms",
+    "input_l",
+    "input_r",
+    "peak",
+    "maximum",
+    "envelope",
+    "old_envelope",
+    "sum",
+    "mean",
+    "gain",
+    "delayed_l",
+    "delayed_r",
+    "output_l",
+    "output_r"
+  ],
+  "environment": {
+    "rustc": "1.99.1 (58cf8f9c3 2026-10-13)",
+    "compile": "rustc --edition=2024 -O",
+    "machine": "x86_64",
+    "system": "Linux",
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2"
+  },
+  "results": {
+    "0": {
+      "alpha": 0.0,
+      "gain_reduction_start_sample": 120,
+      "gain_reduction_start_ms": 2.5,
+      "gain_recovery_sample": 361,
+      "gain_recovery_ms": 7.520833333333333,
+      "output_sample": 240,
+      "output_time_ms": 5.0,
+      "output_l": 0.8912509381337476,
+      "output_r": 0.4456254690668738,
+      "output_l_dbfs": -0.9999999999999802,
+      "minimum_gain": 0.5000000000000011,
+      "minimum_gain_db": -6.020599913279604,
+      "sum_at_output": 429.5829521804645,
+      "mean_at_output": 1.7825018762674874,
+      "analytic_reference_max_absolute_error": {
+        "maximum": 0.0,
+        "envelope": 0.0,
+        "mean": 3.1086244689504383e-15,
+        "gain": 2.4424906541753444e-15,
+        "output_l": 1.9984014443252818e-15
+      },
+      "rows": 14881
+    },
+    "100": {
+      "alpha": 0.9997916883665486,
+      "gain_reduction_start_sample": 120,
+      "gain_reduction_start_ms": 2.5,
+      "gain_recovery_sample": 3688,
+      "gain_recovery_ms": 76.83333333333333,
+      "output_sample": 240,
+      "output_time_ms": 5.0,
+      "output_l": 0.8912509381337476,
+      "output_r": 0.4456254690668738,
+      "output_l_dbfs": -0.9999999999999802,
+      "minimum_gain": 0.5000000000000011,
+      "minimum_gain_db": -6.020599913279604,
+      "sum_at_output": 429.5829521804645,
+      "mean_at_output": 1.7825018762674874,
+      "analytic_reference_max_absolute_error": {
+        "maximum": 0.0,
+        "envelope": 2.886579864025407e-15,
+        "mean": 6.8833827526759706e-15,
+        "gain": 4.884981308350689e-15,
+        "output_l": 1.9984014443252818e-15
+      },
+      "rows": 14881
+    }
+  }
+}

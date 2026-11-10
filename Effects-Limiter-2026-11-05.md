@@ -12,6 +12,7 @@
 
 ## 調査記録
 
+- [Limiterのインパルス応答・各変数の推移](Limiter-Impulse-2026-11-10)
 - [方式と数式](Effects-Limiter-Methods-2026-11-05)
 - [音響実験](Effects-Limiter-Experiments-2026-11-05)
 - [CPU・メモリ・遅延の比較](Effects-Limiter-Comparison-2026-11-05)

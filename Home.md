@@ -2,6 +2,7 @@ Welcome to the sample-vsti wiki!
 
 ## 主要エフェクタの実装方式・性能
 
+- [Limiterのインパルス応答・各変数の推移](Limiter-Impulse-2026-11-10)
 - [Phaserのスロット追加・性能比較](Phaser-Slots-2026-11-10)
 - [Chorus／Flanger共用と性能比較](Chorus-Slots-2026-11-10)
 - [Reverbのスロット追加・性能比較](Reverb-Slots-2026-11-10)

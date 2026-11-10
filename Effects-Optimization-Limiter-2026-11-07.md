@@ -2,6 +2,8 @@
 
 # Limiter: 窓の添字・平均・設定換算の比較
 
+現在の試作における[単発インパルスの各内部変数・出力応答](Limiter-Impulse-2026-11-10)を追加した。
+
 <!-- GENERATED:final-results:BEGIN -->
 ## 最終候補と元draftの正式比較
 
