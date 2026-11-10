@@ -2,6 +2,7 @@
 
 **主要エフェクタ比較**
 
+- [Chorus／Flanger共用と性能比較](Chorus-Slots-2026-11-10)
 - [Reverbのスロット追加・性能比較](Reverb-Slots-2026-11-10)
 - [テンポ同期Delayの追加・性能比較](Tempo-Delay-2026-11-09)
 - [3スロットのエフェクタ系列・性能比較](Effect-Slots-2026-11-09)
