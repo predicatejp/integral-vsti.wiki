@@ -111,3 +111,5 @@ Rust 147テストはdebug／releaseで成功。fmt・Clippy成功。公式SDKの
 - [Limiter単体の全順序・時刻・統計量（圧縮JSON）](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-master-2026-11-10/component.json.gz)
 
 実験の一時プログラム・中間波形は記録保存後に削除し、継続する回帰試験をソース内へ残す。
+
+Windows x86_64 MSVCの試聴ビルド: `SampleVsti-windows-x86_64-pr88-d4779b13a324952d7fe781a040fa3e36628892d5.zip`。PE形式・x86_64・build-infoのコミット・通知ファイル・ZIP整合性を確認。SHA-256: `1d84bcc7cc667ca48bc08449884738fc3af637f76e8e49a268ece31af86e6fb9`。
