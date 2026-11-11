@@ -38,3 +38,5 @@
 - [エフェクタの選択・非表示・交換ボタン（2026-11-11）](UI-Effect-Slots-2026-11-11)
 
 - [Effectsパネルの統合と2段のノブ配置（2026-11-11）](UI-Shared-Effects-Panel-2026-11-11)
+
+- [Amp・Filter Amountのベロシティ感度（2026-11-12）](Velocity-Sensitivity-2026-11-12)
