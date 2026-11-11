@@ -101,3 +101,13 @@ CPUはIntel Core i9-14900K、Linux x86_64、論理CPU 0へ固定。Rust 1.99.1�
 | auto-phase-mod | 191.737±0.296 | 206.672±3.697 | 14.935±3.602 | [12.358, 17.512] | 13.111 | 3.609e-07 | 5.774e-06 |
 
 無差を検出できないことは同等性の証明ではない。5秒の休止もブロック間の独立性を保証しない。差のShapiro–Wilk検定p<0.05となったケースはtriangle-pluck, slow-pad, auto-compressor-threshold, auto-cutoff, auto-resonance, auto-pan, auto-volume, auto-width, auto-phase-modで、N=10での検定結果は効果量・信頼区間と併せて読む。全ケースの差の列・Shapiro p・lag-1相関もJSONへ保存した。
+
+## 試聴用Windowsビルド
+
+Windows x86_64 MSVC向けにビルドし、ZIPのCRC、169ファイルの構成、PE x64、埋め込みバージョンとbuild-info.jsonの一致を確認した。
+
+- ファイル名: `SampleVsti-windows-x86_64-pr89-350c6ec06e597449dcde873cda33a8216e477507.zip`
+- バージョン: `dev-350c6ec06e597449dcde873cda33a8216e477507`
+- サイズ: 27,028,516 bytes
+- SHA-256: `9cc6bf2669973d18d30a263a7ab1b408fcaebe9879637333e063d04ba73ac1ff`
+- プラグイン本体: `SampleVsti.vst3/Contents/x86_64-win/SampleVsti.vst3`
