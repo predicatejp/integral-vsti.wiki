@@ -1,12 +1,12 @@
 # 小さい見出しへの統一とDSPリセット
 
-実装コミット: `fe294b83891c77b5ac08bd525ab900160a144d23`。比較元main: `7e2f82d3e76e22440a173a912a84a1ccb076b7de`。
+実装コミット: `79bd08d4bae1d225a582a3df75526618ab60d058`。比較元main: `7e2f82d3e76e22440a173a912a84a1ccb076b7de`。
 
 [PR #93](https://github.com/predicatejp/sample-vsti/pull/93)（base: main）。
 
 ## UI
 
-Amp・Filter・EQ・MasterはOsc1/2/3・Eff 1/2/3と同じ19.2物理pxの文字と色に揃えた。Oscillator・Effectsの大見出しを削除し、各グループは同じ高さの3区画へ分ける。小見出しは区画の左上へ置く。
+Amp・Filter・EQ・MasterはOsc1/2/3・Eff 1/2/3と同じ19.2物理pxの薄字に揃えた。セクション見出し専用の共通色RGB(108, 123, 113)を使用する。Oscillator・Effectsの大見出しを削除し、各グループは同じ高さの3区画へ分ける。小見出しは区画の左上へ置く。
 
 上部バーを全幅へ広げ、全列をバーの下から配置する。1172×728物理px。ピークメーター左側にResetボタンを置く。
 
@@ -23,6 +23,8 @@ Amp・Filter・EQ・MasterはOsc1/2/3・Eff 1/2/3と同じ19.2物理pxの文字�
 
 ## 検証
 
+見出しの薄字化後（`79bd08d`）にfmt・GUIを含むABI smoke・Windowsビルドを実施。以下のDSP単体テスト・Clippy・Validatorは`fe294b8`での結果。
+
 Linux x86_64、Rust 1.99.1、X11/Xvfb・MesaソフトウェアOpenGLで確認。
 
 | 検証 | 結果 |
@@ -38,4 +40,4 @@ DSPの比較は、3スロットをOff／Chorus／Compressor／Delay／Distortion
 
 KeepはReset直後、Zero／Randomは16,384サンプルの無音区間を挟んで再発音する。全出力が厳密な0となることと、同じ初期乱数状態・設定の音源との再発音後4,096サンプルの最大絶対差が10⁻⁴未満であることを確認した。リセット連打も同じ初期状態となる。VST3の処理中・停止中それぞれの0サンプル呼出しで要求が消費されることも検証した。
 
-Windows配布ZIP: `SampleVsti-windows-x86_64-pr93-fe294b83891c77b5ac08bd525ab900160a144d23.zip`（27,034,847 bytes）。SHA-256: `71775cfeea8659299967a86ba04228e0adb49fd9bb7a43742dde4ac13fe6ae8c`。
+Windows配布ZIP: `SampleVsti-windows-x86_64-pr93-79bd08d4bae1d225a582a3df75526618ab60d058.zip`（27,034,832 bytes）。SHA-256: `07008b16ef0fa0433d6f94698ff789ba2b43b4a5fb9125e62f207877aec8c3a7`。
