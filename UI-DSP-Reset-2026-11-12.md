@@ -1,0 +1,41 @@
+# 小さい見出しへの統一とDSPリセット
+
+実装コミット: `fe294b83891c77b5ac08bd525ab900160a144d23`。比較元main: `7e2f82d3e76e22440a173a912a84a1ccb076b7de`。
+
+[PR #93](https://github.com/predicatejp/sample-vsti/pull/93)（base: main）。
+
+## UI
+
+Amp・Filter・EQ・MasterはOsc1/2/3・Eff 1/2/3と同じ19.2物理pxの文字と色に揃えた。Oscillator・Effectsの大見出しを削除し、各グループは同じ高さの3区画へ分ける。小見出しは区画の左上へ置く。
+
+上部バーを全幅へ広げ、全列をバーの下から配置する。1172×728物理px。ピークメーター左側にResetボタンを置く。
+
+![UI全体](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-dsp-reset-2026-11-12/gui-panel.png)
+
+## Resetの処理
+
+1. GUIがインスタンス所有のatomicフラグへ要求を書き込む。
+2. 次のVST3 processの先頭で、音声側が要求を1回消費する。0サンプルのパラメーターフラッシュも対象とする。
+3. ノート・両AHDSR・Voiceフィルタ・発振器位相・ADAA履歴・乱数列を初期化する。全エフェクト、EQ、Limiterの履歴も初期化し、次のVoice割当を0へ戻す。
+4. 音色設定・サンプルレート・テンポを保ち、同じブロックの後続Note Onから発音を受け付ける。
+
+乱数は作成時の状態語を保持して巻き戻す。ディレイ・リバーブ等は既存の有効長管理によって履歴を無効化する。初期化時にメモリ確保・解放、ロック、ファイルI/O、再シードを行わない。通常ブロックには要求フラグの読出しを1回追加し、要求があるときだけswapで消費する。
+
+## 検証
+
+Linux x86_64、Rust 1.99.1、X11/Xvfb・MesaソフトウェアOpenGLで確認。
+
+| 検証 | 結果 |
+| --- | --- |
+| Rust単体テスト | 156件成功 |
+| fmt / Clippy全ターゲット | 成功 |
+| VST3 ABI smoke | 100インスタンス、float32/64、保存復元・オートメーション・ライフサイクル成功 |
+| GUI操作・描画 | Resetのクリック、消音、保存値の保持、再発音、全コントロール、閉じる・再表示が成功 |
+| Steinberg Validator | 47件成功、失敗0 |
+| Windows x86_64 MSVC | ビルド・バンドルZIP生成、PE形式・バージョン・CRCを確認 |
+
+DSPの比較は、3スロットをOff／Chorus／Compressor／Delay／Distortion／Phaser／Reverbへ切り替え、Keep／Zero／Randomを組み合わせた21条件。44.1／48／96kHz、Polyphony=4、Unison=7、Detune=25 cent、位相変調・Voiceフィルタ・EQ・Limiterを有効にして履歴を充填した。Reset後は現在の設定・レイテンシーが保たれ、発音数と次の割当が0となることを照合した。
+
+KeepはReset直後、Zero／Randomは16,384サンプルの無音区間を挟んで再発音する。全出力が厳密な0となることと、同じ初期乱数状態・設定の音源との再発音後4,096サンプルの最大絶対差が10⁻⁴未満であることを確認した。リセット連打も同じ初期状態となる。VST3の処理中・停止中それぞれの0サンプル呼出しで要求が消費されることも検証した。
+
+Windows配布ZIP: `SampleVsti-windows-x86_64-pr93-fe294b83891c77b5ac08bd525ab900160a144d23.zip`（27,034,847 bytes）。SHA-256: `71775cfeea8659299967a86ba04228e0adb49fd9bb7a43742dde4ac13fe6ae8c`。

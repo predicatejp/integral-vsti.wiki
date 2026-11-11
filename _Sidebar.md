@@ -40,3 +40,5 @@
 - [Effectsパネルの統合と2段のノブ配置（2026-11-11）](UI-Shared-Effects-Panel-2026-11-11)
 
 - [Amp・Filter Amountのベロシティ感度（2026-11-12）](Velocity-Sensitivity-2026-11-12)
+
+- [小さい見出しへの統一とDSPリセット（2026-11-12）](UI-DSP-Reset-2026-11-12)
