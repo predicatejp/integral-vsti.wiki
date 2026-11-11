@@ -12,6 +12,7 @@
 
 ## 調査記録
 
+- [Compressorのスロット追加・性能](Compressor-Slots-2026-11-11)
 - [Compressorのインパルス・矩形パルス応答](Compressor-Impulse-2026-11-10)
 - [方式と数式](Effects-Compressor-Methods-2026-11-05)
 - [音響実験](Effects-Compressor-Experiments-2026-11-05)

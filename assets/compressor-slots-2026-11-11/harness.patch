@@ -1,0 +1,43 @@
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -48,7 +48,7 @@
+ use voice::Note;
+ 
+ // 設定はUIの初期値から独立させ、新パラメーターの追加時には明示的に見直す。
+-const BASE: [f64; parameters::COUNT] = [
++const BASE: [f64; 130] = [
+     0.,
+     10.,
+     0.,
+@@ -302,6 +302,8 @@
+             extra: &[(42, 6.)],
+             automation: Some(Automation { index: 109, low: -30., high: -12., period_seconds: 4. }),
+         },
++        Case { name: "compressor-three-chords", phrase: Phrase::Chord, settings: CHORD,
++            extra: &[(42,6.),(43,6.),(44,6.)], automation: None },
+     ];
+     for (name, index, low, high, seconds) in [
+         ("auto-cutoff", 10, 1200., 4800., 4.),
+@@ -362,9 +364,13 @@
+     if plain[31] != 0.0 {
+         plain[42] = 1.0; // Distortionのケースは先頭スロットを使う。
+     }
++    if parameters::COUNT < 130 {
++        for slot in 42..=44 { if plain[slot] == 6.0 { plain[slot] = 0.0; } }
++    }
+     assert!(
+         plain
+             .iter()
++            .take(parameters::COUNT)
+             .enumerate()
+             .all(|(i, &v)| parameters::valid_plain(i, v))
+     );
+@@ -445,7 +451,7 @@
+         parameters,
+         events,
+         automation,
+-        parameter: case.automation.map(|a| a.index),
++        parameter: case.automation.map(|a| a.index).filter(|&i| i < parameters::COUNT),
+     }
+ }
+ 
