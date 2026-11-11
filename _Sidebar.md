@@ -36,3 +36,5 @@
 [Oscillatorセクションの統合とエフェクト列](UI-Oscillator-Effects-Columns-2026-11-08)
 
 - [エフェクタの選択・非表示・交換ボタン（2026-11-11）](UI-Effect-Slots-2026-11-11)
+
+- [Effectsパネルの統合と2段のノブ配置（2026-11-11）](UI-Shared-Effects-Panel-2026-11-11)
