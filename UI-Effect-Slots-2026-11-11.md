@@ -1,8 +1,8 @@
 # エフェクタの選択・非表示・交換ボタン
 
-対象: [PR #90](https://github.com/predicatejp/sample-vsti/pull/90)、コミット `5f055b0837a1dd81963358494c6c2d44a5f1224c`。比較元mainは `0748dd3a163d523412c9ff78d0d659508b470b0d`。
+対象: [PR #90](https://github.com/predicatejp/sample-vsti/pull/90)、コミット `ef93c34b3972dc51cca6512c8d60096aff05ae65`。比較元mainは `0748dd3a163d523412c9ff78d0d659508b470b0d`。
 
-エフェクタ一覧を **Off / Chorus / Compressor / Delay / Distortion / Phaser / Reverb** に揃えた。GUIとホストに公開するVST3パラメーターで同じ順序を使用する。DistortionのClipperは **Soft / Hard** の2択とし、バイパスはスロットのOffで行う。選択番号の変更に合わせて保存形式はv33とする。
+エフェクタ一覧を **Off / Chorus / Compressor / Delay / Distortion / Phaser / Reverb** に揃えた。GUIとホストに公開するVST3パラメーターで同じ順序を使用する。DistortionのClipperは **Soft / Hard** の2択とし、バイパスはスロットのOffで行う。選択番号の変更に合わせて保存形式はv33とする。 DelayのStereo方式は **Dual / Cross / PP-L / PP-R** と表示する。Dualは左右独立の帰還を示す。
 
 Offのスロットは種類選択と交換ボタンを残し、内部の選択欄・ノブ・ラベルを描画とヒット判定から外す。ホストの種類変更によってドラッグ中のノブが非表示になる場合は、編集を終了してカーソルを復帰する。↑／↓ボタンは各見出し行の右端に揃えた。
 
