@@ -1,6 +1,6 @@
 # AmpとFilter Amountのベロシティ感度
 
-実装コミット: `1f9b3574c05bd066e272510aa6e2b8224e63be73`。比較元main: `2590ddad45f366b7ed0bba7a0cbb002f265dfe18`。
+実装コミット: `4e11e25176a28c5d9906f0a7c6eac623e807a135`。比較元main: `2590ddad45f366b7ed0bba7a0cbb002f265dfe18`。
 
 [PR #92](https://github.com/predicatejp/sample-vsti/pull/92)
 
@@ -20,7 +20,7 @@ Voiceがノートのベロシティをrelease中も保持し、ノート・感�
 
 ## UIと保存
 
-Ampは上段中央にSens、下段にA/H/D/S/Rを横一列で配置する。Filterは上段にF/Res/Amt/Sens、下段にAHDSRを配置し、AmpとFilterの上余白・行間・下余白を揃える。感度ノブは1%刻みの整数tickとし、0/25/50/75/100%に目盛りを置く。ウィンドウは1172×728物理px。
+Ampは右端のSensとタイトルを同じ行に配置し、中心の高さを揃える。その直下にA/H/D/S/Rを横一列で置き、上下・行間の余白は9.6物理px、パネル高は182.4物理pxとする。Filterは上段にF/Res/Amt/Sens、下段にAHDSRを配置する。感度ノブは1%刻みの整数tickとし、0/25/50/75/100%に目盛りを置く。ウィンドウは1172×728物理px。
 
 ![AmpとFilterに追加したSens](https://github.com/predicatejp/sample-vsti/wiki/assets/velocity-sensitivity-2026-11-12/gui-panel.png)
 
