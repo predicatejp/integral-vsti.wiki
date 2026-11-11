@@ -1,12 +1,12 @@
 # エフェクタの選択・非表示・交換ボタン
 
-対象: [PR #90](https://github.com/predicatejp/sample-vsti/pull/90)、コミット `6685bc9c5b8164305b691e75a9e04041d51b7abb`。比較元mainは `0748dd3a163d523412c9ff78d0d659508b470b0d`。
+対象: [PR #90](https://github.com/predicatejp/sample-vsti/pull/90)、コミット `5f055b0837a1dd81963358494c6c2d44a5f1224c`。比較元mainは `0748dd3a163d523412c9ff78d0d659508b470b0d`。
 
 エフェクタ一覧を **Off / Chorus / Compressor / Delay / Distortion / Phaser / Reverb** に揃えた。GUIとホストに公開するVST3パラメーターで同じ順序を使用する。DistortionのClipperは **Soft / Hard** の2択とし、バイパスはスロットのOffで行う。選択番号の変更に合わせて保存形式はv33とする。
 
 Offのスロットは種類選択と交換ボタンを残し、内部の選択欄・ノブ・ラベルを描画とヒット判定から外す。ホストの種類変更によってドラッグ中のノブが非表示になる場合は、編集を終了してカーソルを復帰する。↑／↓ボタンは各見出し行の右端に揃えた。
 
-DistortionのClipper、DelayのStereoは内部ノブと同じ行の左側に置き、直上にタイトルを中央揃えで表示する。選択欄とノブの中心の高さを揃え、右側のノブは均等配置する。
+DistortionのClipper、DelayのStereoは内部ノブと同じ行の左側に置き、直上にタイトルを中央揃えで表示する。選択欄とノブの中心の高さを揃え、右側のノブは均等配置する。 Phase・Limiter・Clipper・Stereoのパラメータータイトルは共通の描画処理を使い、選択欄の直上へ中央揃え、18論理pxの文字、8論理pxの間隔で配置する。
 
 ## 描画結果
 
