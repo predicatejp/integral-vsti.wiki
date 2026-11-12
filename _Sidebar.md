@@ -2,6 +2,8 @@
 
 **主要エフェクタ比較**
 
+- [エフェクタ系列の共有オーバーサンプリング・性能](Effect-Oversampling-2026-11-12)
+
 - [Compressorのスロット追加・性能](Compressor-Slots-2026-11-11)
 - [Master内Limiter・5 ms先読みと性能](Limiter-Master-2026-11-10)
 - [Compressorのインパルス・矩形パルス応答](Compressor-Impulse-2026-11-10)

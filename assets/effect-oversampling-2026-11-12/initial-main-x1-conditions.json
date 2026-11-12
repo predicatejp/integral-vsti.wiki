@@ -1,0 +1,86 @@
+{
+  "conditions": {
+    "cpu": 0,
+    "model": "Intel(R) Core(TM) i9-14900K",
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+    "rate": 48000,
+    "buffer": 256,
+    "audio_seconds": 4,
+    "burn_in_ms": 10,
+    "blocks": 10,
+    "cooldown_seconds": 5,
+    "harness_sha256": "badde58df9eb5fe877ac5dfe7b9fee9015732d2bc8c22572163d6409ac1ad917",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "seed": 11212001,
+    "cases": [
+      "sine-mono",
+      "saw-bass",
+      "triangle-pluck",
+      "square-lead",
+      "saw-chords",
+      "slow-pad",
+      "three-osc-keys",
+      "phase-mod-bell",
+      "soft-bass",
+      "hard-lead",
+      "idle-pad",
+      "compressor-bass",
+      "compressor-chords",
+      "auto-compressor-threshold",
+      "auto-cutoff",
+      "auto-resonance",
+      "auto-drive",
+      "auto-mix",
+      "auto-pan",
+      "auto-volume",
+      "auto-width",
+      "auto-phase-mod"
+    ]
+  },
+  "implementations": {
+    "before": {
+      "commit": "48e6b35ede9d6298da8b4483f1707b89851c20fa",
+      "binary_sha256": "28b0633b279ac150e52c72389f052e026f79b83d69b4fb514f25fad100799f71",
+      "flags": [
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16"
+      ]
+    },
+    "after": {
+      "commit": "e169599ea42a0fa6624b47541121c53cc8d773e7",
+      "binary_sha256": "fd3d6571c5adea117c1349e95827be90bd350882ee0a7ee4c97a3a132f9e89ec",
+      "flags": [
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "--cfg",
+        "effect_rate"
+      ]
+    }
+  },
+  "comparison": {
+    "before": {
+      "implementation": "before",
+      "mode": "x1"
+    },
+    "after": {
+      "implementation": "after",
+      "mode": "x1"
+    }
+  }
+}
