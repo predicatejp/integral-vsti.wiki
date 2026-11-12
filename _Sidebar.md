@@ -2,6 +2,7 @@
 
 **主要エフェクタ比較**
 
+- [Rateの即時切替修正・高音域のスペクトル](Effect-Rate-Live-Switch-2026-11-12)
 - [エフェクタ系列の共有オーバーサンプリング・性能](Effect-Oversampling-2026-11-12)
 
 - [Compressorのスロット追加・性能](Compressor-Slots-2026-11-11)

@@ -1,5 +1,7 @@
 # エフェクタ系列の共有オーバーサンプリング
 
+追補: [Rateの即時切替修正・高音域のスペクトル](Effect-Rate-Live-Switch-2026-11-12)。以下の停止・再有効化を待つ切替方式と倍率別の確保量は、追補の方式へ更新した。
+
 [PR #94](https://github.com/predicatejp/sample-vsti/pull/94)、base: `main`。
 比較元: `48e6b35ede9d6298da8b4483f1707b89851c20fa`。最終実装: `507f9937fa3d50da2b2199ea06114174c9d40c43`。
 
