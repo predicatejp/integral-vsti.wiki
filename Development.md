@@ -2,6 +2,8 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/sample-vsti/blob/main/README.md)
 
+ソース構成・コマンドは[PR #97](https://github.com/predicatejp/sample-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/sample-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/sample-vsti/blob/fdb8254/scripts/ci-versions.sh)、ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/sample-vsti/blob/fdb8254/.github/workflows/rust.yml)を参照してください。
+
 - [ビルド](#ビルド)
 - [バージョン情報](#バージョン情報)
 - [生成物と実験記録の保管](#生成物と実験記録の保管)
@@ -272,17 +274,18 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `src/plugin/programs.rs`: VST3のルートユニットと内蔵プログラム一覧。
 - `src/plugin.rs`: インスタンス、バス、イベント・パラメーター処理、音声出力、Controller。
 - `src/gui.rs`: VST3画面の直接実装とホストへの編集通知。
-- `src/editor.rs`: カテゴリ別ノブ・ドロップダウンの入力とegui/OpenGL描画。`src/editor/edits.rs`は編集通知キュー、`src/editor/pointer.rs`はOS別のカーソル操作。
+- `src/editor.rs`: カテゴリ別ノブ・ドロップダウンの入力とegui/OpenGL描画。`src/editor/edits.rs`は編集通知キュー、`src/editor/pointer.rs`はOS別のカーソル操作、`src/editor/gl_context.rs`はOpenGLコンテキストの保存・復元。
 - `src/host.rs`: UIスレッドに限定したホスト参照管理。
 - `src/parameters.rs`: 全パラメーターの選択肢・単位・値変換、VST3変更キューとIBStreamの読み書き。
 - `src/volume.rs`: 生波形の実効値補正・ユニゾン合成・Vol・定位。
 - `src/oscillator.rs`: 定常入力 `OscillatorInput` と内部状態 `OscillatorState` を分離した5波形オシレータ。
 - `src/envelope.rs`: 音量とカットオフで共用する正規化AHDSR計算と経過時間・再トリガー管理。
 - `src/filter.rs`: TPT SVFの3出力と、フィルタタイプによる出力選択・多段化。
+- `src/chorus.rs`: 左右の可変遅延・独立LFO・帰還を持つChorus／Flanger。
+- `src/reverb.rs`: 8線のHouseholder FDNと帰還LPF。
 - `src/delay.rs`: テンポ同期ステレオディレイと読出し位置のクロスフェード。
 - `src/compressor.rs`: 左右ピーク連動のsoft knee・Attack/ReleaseとWet/Dry混合。
 - `src/phaser.rs`: 6段正規化ラティスallpass、共通LFOと帰還によるPhaser。
-- `src/oversampling.rs`: エフェクタ系列の共有FIR補間・間引きと倍率ごとの遅延。
 - `src/effects.rs`: 3スロットの直列処理、個別のDry/Mix・切り替え、全体の固定遅延。
 - `src/distortion.rs`: プリゲイン・クリップ・2階ADAA。`src/distortion/`はSoft用の原始関数と共有テーブル。
 - `src/eq.rs`: TPT SVFによるLow shelf・Peak・High shelfの3帯域EQ。
@@ -292,6 +295,7 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `src/float_mode.rs`: 音声処理中の非正規化数処理モードの保存・切り替え・復元。
 - `src/random.rs`: 位相とNoiseで共用するxoshiro256+乱数生成器。
 - `src/oscillator_tables.rs`: Detune倍率と四半周期正弦波の固定テーブル。
+- `src/oscillator/adaa.rs`: 位相変調の2階ADAA。`adaa_data.rs`と`f2.bin`は共有の原始関数データ。
 - `src/oscillator/wavetable.rs`: 周期波の帯域選択と補間。`wavetable.bin`・`wavetable_data.rs`は生成済みの係数と帯域情報、`reference.rs`は回帰試験用のFourier級数。
 - `src/tests.rs`: Rust側のABIレイアウトと参照管理のテスト。各コンポーネントの回帰テストは各モジュール内に配置。
 - `benchmarks/`: 継続利用するDSPの速度測定。

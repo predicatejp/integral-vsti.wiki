@@ -2,12 +2,14 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/sample-vsti/blob/main/README.md)
 
+記載内容は、[PR #97](https://github.com/predicatejp/sample-vsti/pull/97)のオーバーサンプリング削除版[ソース `fdb8254`](https://github.com/predicatejp/sample-vsti/tree/fdb8254)を基準とします。音色設定132個とProgramの計133パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
+
 - [発音と位相](#発音と位相)
 - [ホワイトノイズ](#ホワイトノイズ)
 - [Voiceごとのフィルタ](#voiceごとのフィルタ)
 - [カットオフエンベロープ](#カットオフエンベロープ)
 - [リミッタ](#リミッタ)
-- [エフェクタのオーバーサンプリング](#エフェクタのオーバーサンプリング)
+- [信号経路と遅延](#信号経路と遅延)
 - [マスターボリューム](#マスターボリューム)
 - [3つのオシレータ](#3つのオシレータ)
 - [位相変調](#位相変調)
@@ -24,7 +26,7 @@
 
 ## 発音と位相
 
-- 有効なNote Onを次のオシレータへ循環順に割り当て、周波数と目標振幅を更新します。枠の再使用時には古いノートを置き換え、古いノートには戻りません。
+- 有効なNote Onを次のVoiceへ循環順に割り当て、周波数と目標振幅を更新します。枠の再使用時には古いノートを置き換え、古いノートには戻りません。
 - 音程は12平均律（ノート番号69 = 440 Hz）とイベントのtuning（セント）で決めます。
   基準実効値を `BASE_RMS_AMPLITUDE = 0.5` と定義し、全波形で目標実効値を
   `BASE_RMS_AMPLITUDE × (1 − Amp Sensitivity / 100 × (1 − velocity))` とします。velocityが0のNote Onも受理し、感度に応じた目標振幅へattack時間をかけて移行します。
@@ -125,7 +127,7 @@ Voiceはノートの音程とtuningを含む周波数に `2^(cent/1200)` を乗�
 カットオフはユニゾンのデチューン前のノート周波数に追従し、Note Off後も最後のノート周波数を使用します。
 
 - `FilterParameters`はそのサンプルのHzとQを持ち、既定値はUI／VST3設定側で定義します。
-- `SvfState`はTPT SVF1段の状態を保持し、`Svf::process_sample`が`low / band / high`を同時に返します。外側の`Filter::process_sample`が`FilterState`を更新しながら出力選択・直列接続を行います。
+- `SvfState`はTPT SVF1段の状態を保持します。単体入口の`Svf::process_sample`は`low / band / high`を返し、音源用の`Filter::process_sample`は準備済み係数と左右独立の積分器を使って出力選択・直列接続を行います。同じHz・Q・サンプルレートの係数を左右・両段で共用します。
 - LPF・HPFは1段で12 dB/oct、2段で24 dB/oct。BPFの両側はそれぞれ6／12 dB/oct、中心利得はQ／Q²です。
 - 周波数は有限値を受け取り、内部の係数計算時だけ20〜20,000 Hzにクランプします。対応サンプルレートは44.1 kHz以上なので、この範囲は常にNyquist未満です。
 - 設定変更やVoiceの再使用でも有効な段の履歴を保持します。未使用の2段目とOff時の両段は消去します。Offでは入力値を検証せずそのまま返します。
@@ -154,7 +156,7 @@ Voiceはカットオフ用エンベロープを毎サンプル計算し、変調
 `変調後のcent = Cutoff + Cutoff Amount × (1 − Filter Amount Sensitivity / 100 × (1 − velocity)) × エンベロープ値` とし、
 `カットオフHz = ノート周波数 × 2^(変調後のcent / 1200)` をフィルタへ渡します。
 Amountはattackの目標値1に対応する変化量で、負なら下方向へ変化します。
-sustainではAmount×Sustainの変化量を保ち、releaseで基本のCutoffへ戻ります。
+sustainではAmount×感度による倍率×Sustainの変化量を保ち、releaseで基本のCutoffへ戻ります。
 再ノートオンでは現在のエンベロープ値を開始点として、attack時間全体を使って1へ移行します。
 音量のreleaseが先に終わっても、カットオフ用のreleaseはフィルタの残響に適用されます。
 
@@ -170,46 +172,41 @@ Master VolumeはLimiterの後に作用するため、正のMaster設定では最
 
 先読み窓の最大振幅へ即時追従し、下降時には指数減衰させます。その包絡を先読み長の矩形窓で平均し、1を超える場合にその逆数をゲインとします。
 Releaseはミリ秒から係数を計算し、サンプル区間内の指数減衰を積分して平均することで、サンプルレートによるゲイン推移の差を抑えます。
-音声の遅延長は内部レートで `ceil(内部サンプルレート × 0.005)` です。x1・44.1 kHzでは221サンプル（約5.011 ms）、48／96／192 kHzでは240／480／960サンプル（5 ms）になります。
+音声の遅延長は `ceil(ホストサンプルレート × 0.005)` です。44.1 kHzでは221サンプル（約5.011 ms）、48／96／192 kHzでは240／480／960サンプル（5 ms）になります。
 
 Offでも同じ純遅延と検出履歴を維持します。切替時刻に音量制御だけを切り替え、ホスト申告遅延は変わりません。
-エフェクタ系列とリサンプリングを含む総遅延は、下記のRateごとの式でまとめて算出します。
+エフェクタ系列の3サンプルを加えた総遅延をホストへ申告します。
 VST3 ParamIDは`0x4c490000`、正規化値0がOff、1がOnです。オートメーションは変更点で切り替え、保存・復元にも対応します。
 
-## エフェクタのオーバーサンプリング
+## 信号経路と遅延
 
-Masterの **Rate** でx1／x2／x4を選択します。初期値はx1です。
+全段をホストのサンプルレートで処理します。
 
 ```text
-Voice合成（ホストレート）
- → 補間 → Eff 1 → Eff 2 → Eff 3 → EQ → Limiter → 間引き → Master Volume
-           └────────── 内部レート：ホストレート × Rate ──────────┘
+Voiceごと: Osc3 → Osc2 → Osc1（位相変調）
+           各Oscの生波形 → 音量・定位 → 加算 → Amp AHDSR → Filter
+全体:      全Voiceを加算 → Eff 1 → Eff 2 → Eff 3
+           → エフェクタ系列の遅延補償 → EQ → Limiter → Master Volume
 ```
 
-x2は129タップの対称FIR、x4はさらに17タップのハーフバンドFIRを使います。
-補間・間引きを系列全体で共有し、エフェクトごとの変換は行いません。
-Delayの音価、Reverbの残響時間、Chorus／PhaserのLFO、Compressorの時間設定、Limiterの先読みは内部レートに合わせて計算します。
+DistortionのADAA2が持つ1サンプル遅延を含め、3スロットの系列を常に3サンプルへ揃えます。
+LimiterはOffでも5 ms分の純遅延を維持します。ホスト申告遅延は
+`3 + ceil(ホストサンプルレート × 0.005)` サンプルです。
+エフェクト種類・LimiterのOn/Offによってこの値は変わりません。
 
-エフェクト種類やLimiterの切替では遅延を固定します。
-内部の3サンプルと5 ms先読みを先に合算し、間引き位相を剰余に合わせることで、端数を埋める追加遅延を省きます。
-ホストへ申告する遅延は `FIR遅延 + floor((3 + ceil(ホストレート × 倍率 × 0.005)) / 倍率)` です。
-FIR遅延はx1／x2／x4で0／64／68ホストサンプルです。
-
-| ホストレート | x1 | x2 | x4 |
+| ホストレート | エフェクタ系列 | Limiter | 合計 |
 | --- | ---: | ---: | ---: |
-| 44.1 kHz | 224 | 286 | 289 |
-| 48 kHz | 243 | 305 | 308 |
-| 96 kHz | 483 | 545 | 548 |
-| 192 kHz | 963 | 1025 | 1028 |
+| 44.1 kHz | 3 | 221 | 224 |
+| 48 kHz | 3 | 240 | 243 |
+| 96 kHz | 3 | 480 | 483 |
+| 192 kHz | 3 | 960 | 963 |
 
-RateはVST3 ParamID `0x46585254`、選択番号0／1／2、正規化値0／0.5／1です。
-保存・復元できる非オートメーション設定として公開します。
-変更時はUIスレッドから`restartComponent(kLatencyChanged)`を通知し、ホストが停止・再有効化した際に内部レートと履歴を準備します。
-音声コールバック内ではバッファを確保せず、切替時には発音と残響の履歴を初期化します。
+Delayの音価で指定する反復間隔やReverbの残響時間は、上記の処理遅延には加算しません。
+残響を維持するため、VST3のテール長は`kInfiniteTail`です。
 
 ## マスターボリューム
 
-Volumeは全Voiceのフィルタ出力を加算し、エフェクタ系列とEQを通した後の音量です（ParamID `0x4d564f4c`）。
+Volumeは全Voiceのフィルタ出力を加算し、エフェクタ系列・EQ・Limiterを通した後の音量です（ParamID `0x4d564f4c`）。
 全Volumeの範囲は−60〜＋12 dBで、下限の−60 dB位置を−∞（完全消音）として扱います。MasterとOsc1の初期値は0 dB、Osc2/3は−∞です。
 整数ノブのtick=0は−∞、1〜720は`dB = tick / 10 − 60`で換算し、0.1 dB刻みで設定します。
 振幅倍率は`10^(dB / 20)`（−∞では0）で、値の変更時だけ計算して保持します。
@@ -271,7 +268,7 @@ Note Offと不正なNote OnではIDを進めません。処理停止でも次の
 各枠に独立した入力・位相・エンベロープ状態・ノートの対応を持ち、各枠で既存のユニゾンを生成します。
 波形、AHDSR、Unison、Detune、フィルタ設定は全枠共通です。フィルタ状態と実際のカットオフ周波数はVoiceごとに独立しています。
 出力は使用する全枠の単純加算で、音数による音量補正やクリッピングは行いません。
-最大ベロシティ・エンベロープ最大時の各枠の基準実効値は0.5のままで、合成ピークは1を超える場合があります。
+最大ベロシティ・エンベロープ最大、Vol=0 dB、定位中央では、各オシレータの帯域制限前の理想実効値を0.5とします。3発振器と複数Voiceを加算するため、合成ピークは1を超える場合があります。
 
 Polyphonyを減らすと、IDが新しい枠数以上のノートを即時停止し、次のIDを新しい枠数の剰余へ変更します。
 増やしても停止したノートは復活しません。未使用枠の位相は停止して保持します。
@@ -279,7 +276,7 @@ Polyphonyを減らすと、IDが新しい枠数以上のノートを即時停止
 
 ## ユニゾン
 
-各オシレータ内で、同じノート・波形・音量エンベロープを1〜7ボイスで生成します。
+各VoiceのOsc1内で、同じノート・波形を1〜7声で生成します。音量エンベロープはVoiceで共有し、Osc2/3は各1声です。
 
 | パラメーター | 範囲 | 初期値 | ParamID |
 | --- | --- | --- | --- |
@@ -321,7 +318,7 @@ Width=0・Pan=0では従来と同じ左右出力になります。
 
 GUIでは整数tickで1%刻みに操作し、VST3では連続値として公開します。
 オートメーションはAHDSRと同様に正規化空間で線形補間します。
-定位の倍率はSynthesizerStateがOsc1用`PanningGains`とOsc2/3用の共通Pan倍率を保持し、各Voice・Oscillatorへ定常入力として参照で渡します。実発音数・有効なWidth・Panが変わった場合だけ再計算し、1ボイス時のWidth変更や正のDetune間の変更では再計算しません。波形生成・位相更新は各ユニゾン音につき1回です。
+定位の倍率はSynthesizerStateがOsc1用`PanningGains`とOsc2/3用の共通Pan倍率を保持し、各Voiceの音量処理へ参照で渡します。有効ユニゾン数・有効なWidth・Panが変わった場合だけ再計算し、1ボイス時のWidth変更や正のDetune間の変更では再計算しません。波形生成・位相更新は各ユニゾン音につき1回です。
 
 ## ベロシティ感度
 
@@ -394,8 +391,8 @@ Sustainも整数tick（0〜100）を保持し、`音量 = tick / 100` に換算�
 
 | パラメーター | 変更点の間の処理 |
 | --- | --- |
-| Osc1/2/3 Waveform・Unison・Polyphony・Filter・Cutoff・Phase・Clipper type・Effect種類・Delay Time・Stereo・Reverb Size・Limiter | 直前の値を保持し、変更点で切り替える |
-| 音量／カットオフ用AHDSR・Amount・Detune・Resonance・全Volume・Osc2/3 Tune・Mod・Width・Pan・Gain・Mix・Reverb Decay/Damping・Compressor全7設定・Amp Sensitivity・Filter Amount Sensitivity | 前ブロック末尾（offset=-1）から各点まで正規化空間で線形補間する |
+| Osc1/2/3 Waveform・Unison・Polyphony・Filter・Cutoff・Phase・Clipper type・Effect種類・Delay Time・Stereo・Reverb Size・EQ Enable・Limiter | 直前の値を保持し、変更点で切り替える |
+| 音量／カットオフ用AHDSR・Amount・Detune・Resonance・全Volume・Osc2/3 Tune・Mod・Width・Pan・Gain・Mix・EQのFrequency/Gain/Mid Q・Reverb Decay/Damping・Chorus全6設定・Phaser全5設定・Compressor全7設定・Amp Sensitivity・Filter Amount Sensitivity | 前ブロック末尾（offset=-1）から各点まで正規化空間で線形補間する |
 
 最後の点以降は値を保持します。同位置ではパラメーターをキュー順に適用した後、ノートをイベントリスト順に処理します。
 
@@ -404,9 +401,9 @@ Sustainも整数tick（0〜100）を保持し、`音量 = tick / 100` に換算�
 Controllerの `setParamNormalized` は表示値を更新し、DSPの更新はホストが渡す変更キューを通じて行います。
 
 保存・復元には標準の `IComponent::getState/setState` と `IBStream` を使用します。
-保存形式v35は1068バイト（`SVST`、バージョンu32、波形番号u32、実単位のAttack/Hold/Decay/Sustain/Release/Unison/Detune/Polyphony/Filter/Cutoff/Resonance/Phase/Volume/Cutoff Attack/Cutoff Hold/Cutoff Decay/Cutoff Sustain/Cutoff Release/Cutoff Amount/Width/Pan/Osc1 Volume/Osc2 Waveform/Osc2 Tune/Osc2 Volume/Osc3 Waveform/Osc3 Tune/Osc3 Volume/Osc2 Mod/Osc3 Mod/Clipper type/Gain/Mix/EQ Enable/Low Frequency/Low Gain/Mid Frequency/Mid Gain/Mid Q/High Frequency/High Gain/Effect 1/Effect 2/Effect 3/Effect 2 Clipper/Gain/Mix/Effect 3 Clipper/Gain/Mix、および各スロットのDelay Time/Feedback/Mixと3スロットのStereo、Reverb Decay/Damping/Size/MixとChorus Time/Depth/Rate/Detune/Feedback/Mix、Phaser Center/Depth/Rate/Feedback/Mix、Limiter、および各スロットのCompressor Threshold/Ratio/Attack/Release/Knee/Makeup/Mix、Amp Sensitivity・Filter Amount Sensitivity・Effect Rate（0／1／2）を各f64。little endian）です。
-読み込みは現行形式v35のみです。異なるバージョン・空データ・不正値・途中切れは拒否し、現在の設定を保持します。
-`setState` はProcessorと同一インスタンスのControllerの値を復元し、DSPには次の音声処理ブロックから適用します。Rateはホストによる停止・再有効化で適用します。
+保存形式v36は1060バイトです。すべてlittle endianで、先頭4バイトが`SVST`、次のu32がバージョン36、次のu32がOsc1の波形番号です。残る131設定を、`src/parameters.rs`の`IDS`と同じ順序で実単位のf64として保持します。Program番号は保存せず、編集済みの実際の132設定を保存します。
+読み込みは現行形式v36のみです。異なるバージョン・空データ・不正値・途中切れは拒否し、現在の設定を保持します。
+`setState` はProcessorと同一インスタンスのControllerの値を復元し、DSPには次の音声処理ブロックから適用します。
 標準の `setComponentState` によるControllerの同期にも対応します。
 位相・乱数状態・発音中のノートは保存・復元の対象にせず、Controller固有の保存状態は空です。
 状態の受け渡しはatomicで行い、音声スレッドをロックしません。
@@ -414,7 +411,7 @@ Controllerの `setParamNormalized` は表示値を更新し、DSPの更新はホ
 ## 内蔵プリセット
 
 DAWのVST3プログラム一覧で「Factory → Sine」を選択できます。`IUnitInfo`でルートユニット0、
-プログラム一覧0、音色番号0の「Sine」を公開します。音色設定133個に加え、
+プログラム一覧0、音色番号0の「Sine」を公開します。音色設定132個に加え、
 `Program`（ParamID `0x50524f47`、`kIsList | kIsProgramChange`）をホストへ公開します。
 一覧は1音色なので選択番号・正規化値は0です。表示方法はDAWのプログラム選択画面に従います。
 
@@ -427,7 +424,7 @@ DAWのVST3プログラム一覧で「Factory → Sine」を選択できます。
 | カットオフAHDSR / Amount | A/H/D/R=0 ms、S=1 / 0 cent |
 | Amp Sensitivity / Filter Amount Sensitivity | 100% / 0% |
 | Width / Pan / Master Volume / Osc1 Volume | 0% / 中央 / 0 dB / 0 dB |
-| Limiter / Rate | Off / x1 |
+| Effect 1/2/3 / EQ / Limiter | すべてOff |
 | Osc2/3 Waveform / Tune / Volume / Mod | Sine / 0 cent / −∞ dB / 0% |
 | Clipper / Gain / Mix | Soft / 0 dB / 100% |
 
@@ -436,7 +433,7 @@ DAWのVST3プログラム一覧で「Factory → Sine」を選択できます。
 ControllerはGUI表示を更新し、`kParamValuesChanged`でホストへ値の再取得を通知します。
 音声側はProgramの変更キューの時刻で切り替えます。同位置ではProgram、個別パラメーター、ノートの順に適用します。
 連続パラメーターに後続の変更点がある場合、切替時のプリセット値からその点まで補間します。
-編集内容は実際の133設定として保存し、復元時にも編集後の値を保持します。
+編集内容は実際の132設定として保存し、復元時にも編集後の値を保持します。
 
 仕様: [VST3 Presets & Program Lists](https://steinbergmedia.github.io/vst3_dev_portal/pages/Technical%2BDocumentation/Presets%2BProgram%2BLists/Index.html)
 
@@ -483,8 +480,8 @@ ControllerはGUI表示を更新し、`kParamValuesChanged`でホストへ値の�
 | Compressor Makeup | `0x43500105` | `0x43500205` | `0x43500305` |
 | Compressor Mix | `0x43500106` | `0x43500206` | `0x43500306` |
 
-Distortionは1段につき内部レートの1サンプル遅延します。系列の末尾で不足分の純遅延を補い、エフェクタ系列の遅延を内部レートの3サンプルに揃えます。ホストへはLimiterの先読み・リサンプリングと統合した遅延を申告します。
-全スロットがOffの場合も、エフェクタ系列自体は内部レートの3サンプルの純遅延になります。
+Distortionは1段につきホストレートの1サンプル遅延します。系列の末尾で不足分の純遅延を補い、エフェクタ系列の遅延をホストレートの3サンプルに揃えます。ホストへはLimiterの先読みを加えた遅延を申告します。
+全スロットがOffの場合も、エフェクタ系列自体はホストレートの3サンプルの純遅延になります。
 
 ### テンポ同期ディレイ
 
@@ -509,9 +506,10 @@ Dualは左右独立に帰還します。Crossは左右を交差して帰還し�
 PP-L／PP-RはWetへの入力を`(L + R) / 2`でモノラル化し、指定側だけへ入れて交差帰還します。PP-Lの反復は左→右→左、PP-Rは右→左→右です。
 どの方式もDryの左右配置を保持します。Stereo方式の変更では履歴を保持し、変更点以降の入力と帰還先を切り替えます。
 
-リングバッファは停止中の`setupProcessing`／`setActive`で内部レートに応じて3スロット分を準備し、音声処理中には確保しません。
-各スロットの上限は256 MiBで、8秒分を確保できない内部レートや確保失敗は再構成時に拒否します。
-ホスト44.1/48 kHzでは合計x1=24 MiB、x2=48 MiB、x4=96 MiBです。
+リングバッファは停止中の`setupProcessing`でホストレートに応じて3スロット分を準備し、音声処理中には確保しません。
+各スロットの上限は64 MiBで、8秒分を確保できないレートや確保失敗は設定時に拒否します。
+1スロットのフレーム数は`next_power_of_two(ceil(Fs × 8) + 2)`、各フレームは左右のf64（16バイト）です。
+44.1／48 kHzでは524,288フレーム×16バイト＝8 MiB、全3スロットで24 MiBです。96 kHzでは合計48 MiB、192 kHzでは合計96 MiBになります。
 再生停止・シーク・ループで履歴を消さず、処理停止・再設定・スロット種類変更で初期化します。
 音価による遅延はエフェクトの動作であり、固定の処理遅延に加算しません。
 
@@ -600,15 +598,15 @@ Decayは低域の設計残響時間（T60）、Dampingは帰還LPFの設計周�
 Decay・Damping・Mixは変更点間を線形補間し、Sizeは変更点で切り替えて残響をリセットします。
 Mix=0%は原音、100%は残響です。操作ノブは各スロットにSize・Dec・Dampを等間隔で横一列に並べ、縦ディバイダの右側にMixを配置します。
 
-8本の履歴は最大Sizeを収める領域を停止中の`setupProcessing`／`setActive`で全3スロット分確保し、処理中に確保・解放しません。
-上限は1スロット合計16 MiBです。資源上限を超える内部レートや確保失敗は再構成時に拒否します。
+8本の履歴は最大Sizeを収める領域を停止中の`setupProcessing`で全3スロット分確保し、処理中に確保・解放しません。
+上限は1スロット合計16 MiBです。資源上限を超えるサンプルレートや確保失敗は再構成時に拒否します。
 再生停止・シークでは残響を継続し、処理停止・再設定・スロット種類変更でリセットします。
-追加の処理遅延は0サンプルで、エフェクタ系列は内部レートの固定3サンプルです。
+追加の処理遅延は0サンプルで、エフェクタ系列はホストレートの固定3サンプルです。
 
 ### ディストーション
 
 ClipperはSoft／Hard（初期値Soft）、Gainは0〜+48 dB・0.1 dB刻み（初期値0 dB）、Mixは0〜100%・1%刻み（初期値100%）です。
-Softは`tanh(x × gain)`、Hardは`clamp(x × gain, −1, 1)`を内部レートの2階ADAAで左右独立に処理します。
+Softは`tanh(x × gain)`、Hardは`clamp(x × gain, −1, 1)`をホストレートの2階ADAAで左右独立に処理します。
 Gainの線形倍率は`10^(dB/20)`です。Dryはそのスロットへの入力を1サンプルだけ遅延し、Gainや平均化を掛けません。
 Mixは0%でDry、100%でWetになり、その間を線形混合して次の段へ渡します。Mixは各スロットの出力時点の値を使います。
 バイパスはスロットの種類でOffを選択します。Gain・Mixはオートメーションの変更点間を線形補間し、種類・Clipperは変更点で切り替えます。
@@ -630,15 +628,15 @@ Amp・Filter・EQ・Masterの見出しは、Osc1/2/3・Eff 1/2/3と同じ小さ�
 ピークメーター左側の**Reset**ボタンは、音色パラメーター・サンプルレート・テンポを保ったまま、発音中ノート・エンベロープ・発振器位相・位相変調履歴・乱数列・全エフェクト／EQ／Limiterの履歴を初期化します。次のVoice割当は0へ戻ります。GUIはatomicで要求を渡し、次のVST3 `process`（0サンプルのフラッシュを含む）で初期化します。初期化時にメモリ確保や乱数のシード取得は行いません。
 
 ホストのプラグイン画面に、ライトテーマの操作盤を表示します。全幅の上部にタイトルバーを配置し、Integralと、発音数を示す32枠の点灯インジケーターを表示します。
-左のOscillatorセクションにOsc1/2/3を縦にまとめ、その右にAmpとカットオフAHDSRを統合したFilter、エフェクト列に3スロットをまとめたEffectsパネル、右端列全体に縦長のMasterを配置します。EQは左2列の下に横長で配置します。Ampのタイトルは他のパネルと同じ左上位置に固定し、Sensを右上に置き、その直下にAHDSRを横一列で並べます。上下・行間は標準の9.6pxに揃えます。FilterはF・Res・Amt・Sensを同じ行に並べます。Waveformは各Oscの行見出し、Filterはタイトルの右にドロップダウンを置きます。各エフェクタスロットはタイトル・種類の選択欄・↑／↓の交換ボタンを同じ行に置き、交換ボタンは右端に配置しX座標を3スロットで揃えます。DistortionはClipper選択欄とGain・Mixを同じ行に配置します。Delayは左にStereo方式の選択欄、中央にTime・Fdbkの縦列、右端に共通位置のMixを配置します。内部選択欄は縦方向の中央に置きます。選択欄の直上にタイトルを中央揃えで表示します。Timeは32物理pxの移動で音価を1段階変更します。Timeの各段階に目盛りを表示し、操作中のオーバーレイに音価名を表示します。EQはLow・Mid・Highの順に7ノブを横一列で均等配置します。Osc1/2/3の間は水平線、EQのLow/Mid/Highの間は垂直線で区切り、色と太さはパネルの枠線に揃えます。Masterは153.6px幅とし、Phase・Rate・Limiter・Clipper・Stereoのタイトルは共通の描画処理で、選択欄の直上に中央揃え・同じ文字サイズ・同じ間隔で表示します。MasterのPhase・Rate・Limiterは縦に並べ、その下にVol・Pan・Polyを縦一列に配置します。淡いグリーンと白を基調とし、文字・指針・目盛りを濃い色で表示します。
+左のOscillatorセクションにOsc1/2/3を縦にまとめ、その右にAmpとカットオフAHDSRを統合したFilter、エフェクト列に3スロットをまとめたEffectsパネル、右端列全体に縦長のMasterを配置します。EQは左2列の下に横長で配置します。Ampのタイトルは他のパネルと同じ左上位置に固定し、Sensを右上に置き、その直下にAHDSRを横一列で並べます。上下・行間は標準の9.6pxに揃えます。FilterはF・Res・Amt・Sensを同じ行に並べます。Waveformは各Oscの行見出し、Filterはタイトルの右にドロップダウンを置きます。各エフェクタスロットはタイトル・種類の選択欄・↑／↓の交換ボタンを同じ行に置き、交換ボタンは右端に配置しX座標を3スロットで揃えます。DistortionはClipper選択欄とGain・Mixを同じ行に配置します。Delayは左にStereo方式の選択欄、中央にTime・Fdbkの縦列、右端に共通位置のMixを配置します。内部選択欄は縦方向の中央に置きます。選択欄の直上にタイトルを中央揃えで表示します。Timeは32物理pxの移動で音価を1段階変更します。Timeの各段階に目盛りを表示し、操作中のオーバーレイに音価名を表示します。EQはLow・Mid・Highの順に7ノブを横一列で均等配置します。Osc1/2/3の間は水平線、EQのLow/Mid/Highの間は垂直線で区切り、色と太さはパネルの枠線に揃えます。Masterは153.6px幅とし、Phase・Limiter・Clipper・Stereoのタイトルは共通の描画処理で、選択欄の直上に中央揃え・同じ文字サイズ・同じ間隔で表示します。MasterのPhase・Limiterは縦に並べ、その下にVol・Pan・Polyを縦一列に配置します。淡いグリーンと白を基調とし、文字・指針・目盛りを濃い色で表示します。
 発音数は音量AHDSRのリリース中を含むVoice数です。ユニゾンやOsc1〜3の個数は加算しません。音声ブロック末尾にatomic値を更新し、GUIの既存タイマーで表示へ反映します。処理停止時は0に戻ります。
 タイトルバーの発音数インジケータの上に、同じ幅の出力ピークメータを表示します。Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFSで表示します。0 dBFSまでの部分は明るい緑、0 dBFSを超えた部分は明るい赤とし、0 dBFSの境界線を示します。描画間のピークを保持し、未点灯部分は白に近い色にします。表示は48 dB/秒で減衰します。
 
-Osc1にはWaveform・Unison・Detune・Width・Vol、Osc2/3にはWaveform・Tune・Vol・Mod、Masterには共通Phase・Polyphony・Volume・Panを配置します。
-ノブは行内を均等割りします。ノブ行は76.8px高、外周・グループ間・枠内の左右余白は9.6pxで統一します。全列をタイトルバーの下へ配置し、OscillatorとAmp/Filter列の下端を揃え、その下にEQを配置します。EffectsとMasterは画面上端から配置します。見出しの下に残る高さは上余白・行間・下余白へ均等配分します。EffectsはOscillatorと共通の枠・見出しで描画し、同じ高さの3スロットを水平の区切り線で分けます。Effectsでは全種類のMixを右端中央の同じ位置へ固定し、他のコントロールとの間をパネル枠と同じ色・太さの縦線で区切ります。縦線の両側に9.6物理pxずつの余白を確保し、左側のコントロールは残りの領域を均等割りします。その他のノブは左側の最大3列・2段へ配置し、行ごとのノブ数に応じて均等割りします。Chorusは遅延設定とLFO設定、Compressorは圧縮特性と時間・補正ゲインを同じ行にまとめます。Reverbは左側のSize・Dec・Dampを等間隔に並べます。Masterは列全体を使用し、EQと下端を揃えます。見出し行とドロップダウンは33.6px高です。
+Osc1にはWaveform・Unison・Detune・Width・Vol、Osc2/3にはWaveform・Tune・Vol・Mod、Masterには共通Phase・Limiter・Volume・Pan・Polyphonyを配置します。
+ノブは行内を均等割りします。ノブ行は76.8px高、外周・グループ間・枠内の左右余白は9.6pxで統一します。全列をタイトルバーの下へ配置し、OscillatorとAmp/Filter列の下端を揃え、その下にEQを配置します。EffectsとMasterもタイトルバーの下から配置します。見出しの下に残る高さは上余白・行間・下余白へ均等配分します。EffectsはOscillatorと共通の枠・見出しで描画し、同じ高さの3スロットを水平の区切り線で分けます。Effectsでは全種類のMixを右端中央の同じ位置へ固定し、他のコントロールとの間をパネル枠と同じ色・太さの縦線で区切ります。縦線の両側に9.6物理pxずつの余白を確保し、左側のコントロールは残りの領域を均等割りします。その他のノブは左側の最大3列・2段へ配置し、行ごとのノブ数に応じて均等割りします。Chorusは遅延設定とLFO設定、Compressorは圧縮特性と時間・補正ゲインを同じ行にまとめます。Reverbは左側のSize・Dec・Dampを等間隔に並べます。Masterは列全体を使用し、EQと下端を揃えます。見出し行とドロップダウンは33.6px高です。
 ノブは直径約43.3pxとし、下に省略名A/H/D/S/R・Uni・Det・Poly・Vol・F・Res・Amtを表示します。
-Waveform・Filter・Phaseはドロップダウンで選択します。リストは全選択肢が収まる高さとし、スクロールバーを表示しません。その他のパラメーターはノブです。機能を無効にする選択肢は「Off」に統一します。エフェクタ一覧はOffを先頭とし、各エフェクト名をアルファベット順に並べます。スロットがOffのときは種類選択と右端の交換ボタンだけを表示し、内部の選択欄・ノブ・ラベルを表示しません。Filter・EQ・エフェクトスロットがOffのときは種類の選択リストと交換ボタンを通常表示とし、枠・見出し・ノブとそのラベルを描画した後、グループ全体を画面背景と50%で合成します。Off中もノブは編集でき、操作中の値は通常のオーバーレイで表示します。ノブの円弧と目盛りが設定位置を示し、Tune・Pan・Cutoff Amountの円弧は中央のゼロを基準に伸びます。
-ノブを左ボタンで押し、上へ動かすと増加、下へ動かすと減少します。1tickに必要な移動量は、Cutoff・Resonance・Cutoff Amount・各Volが2物理px、時間（A/H/D/R）・Tune・Distortion Gainが3物理px、その他が4物理pxです。Uniは32物理px、Polyは8物理pxです。全範囲の移動量が約1200pxに近づくよう、段階数の多いノブほど少ない移動量を割り当てています。1tick未満の移動量は次の操作へ持ち越します。吸着中は0〜80物理pxの内部位置を保持します。小さい値側から進入したら0、大きい値側から進入したら80、吸着点からドラッグを開始したら40に初期化します。増加方向で80へ到達すると大きい側、減少方向で0へ到達すると小さい側へ抜けます。進入直後に方向を戻すと、その側へすぐ抜けます。最大・最小値は通常動作です。吸着対象はCutoff・Tune・Cutoff Amountの1200 cent刻み、Master・Osc1/2/3のVolの6 dB刻み、Panの中央、およびEQ Low/Mid/High Gainの6 dB刻みです。上下どちらにも適用し、大きな移動でも途中の吸着値で必要な距離を消費します。
+Waveform・Filter・Phase・EQ On/Off・Limiter・エフェクト種類・Clipper・DelayのStereo方式はドロップダウンで選択します。リストは全選択肢が収まる高さとし、スクロールバーを表示しません。数値とDelayの音価はノブで操作します。機能を無効にする選択肢は「Off」に統一します。エフェクタ一覧はOffを先頭とし、各エフェクト名をアルファベット順に並べます。スロットがOffのときは種類選択と右端の交換ボタンだけを表示し、内部の選択欄・ノブ・ラベルを表示しません。Filter・EQ・エフェクトスロットがOffのときは種類の選択リストと交換ボタンを通常表示とし、枠・見出し・ノブとそのラベルを描画した後、グループ全体を画面背景と50%で合成します。Off中もノブは編集でき、操作中の値は通常のオーバーレイで表示します。ノブの円弧と目盛りが設定位置を示し、Tune・Pan・Cutoff Amountの円弧は中央のゼロを基準に伸びます。
+ノブを左ボタンで押し、上へ動かすと増加、下へ動かすと減少します。1tickに必要な移動量は、Cutoff・Resonance・Cutoff Amount・各Volが2物理px、時間（A/H/D/R）・Tune・Distortion Gainが3物理px、その他が4物理pxです。Uniは32物理px、Polyは8物理pxです。各エフェクトのノブは専用の感度を持ち、`KNOB_PIXELS_PER_TICK`で定義します。1tick未満の移動量は次の操作へ持ち越します。吸着中は0〜80物理pxの内部位置を保持します。小さい値側から進入したら0、大きい値側から進入したら80、吸着点からドラッグを開始したら40に初期化します。増加方向で80へ到達すると大きい側、減少方向で0へ到達すると小さい側へ抜けます。進入直後に方向を戻すと、その側へすぐ抜けます。最大・最小値は通常動作です。吸着対象はCutoff・Tune・Cutoff Amountの1200 cent刻み、Master・Osc1/2/3のVolの6 dB刻み、Panの中央、EQ Low/Mid/High GainとCompressor Makeupの6 dB刻みです。上下どちらにも適用し、大きな移動でも途中の吸着値で必要な距離を消費します。
 目盛り位置は`src/editor.rs`の`knob_marks`でノブごとに整数tickとして定義します。目盛りは円弧ガイドから直接伸ばし、基準点と両端はガイドと同じ色・太さの長い線で示します。
 
 | ノブ | 目盛りの値 | 強調する基準点 |
@@ -688,4 +686,12 @@ Windowsはbaseviewの子ウィンドウのタイマー、LinuxはVST3のIRunLoop
 
 3帯域EQをエフェクタ系列後・Limiter前で処理します。Low shelf → Peak → High shelfをTPT SVFで処理します。各帯域のFrequencyは20〜20,000 Hz、Gainは−18〜+18 dB、Mid Qは0.1〜10です。棚型の傾斜は固定。既定はOff、250/1,000/4,000 Hz、全Gain=0 dB、Q=1です。Off/On切替では履歴をリセットします。
 
-追加設定はVST3の変更キューと状態保存へ接続し、内蔵SineではOffに戻ります。Enableは変更点で切り替え、他の追加値はVST3の正規化空間で線形補間します。GUIはFrequencyを300tickの対数軸、Gainを0.1 dB、Qを200tickの対数軸で操作します。Gainは−12・−6・0・+6・+12 dBで、共通の80物理pxの吸着区間を使います。端点の±18 dBは通常操作です。Mid帯域のQは「Mid Q」と表示します。ParamIDは`0x45510000`〜`0x45510007`です。
+EQの8設定はVST3の変更キューと状態保存へ接続し、内蔵SineではOffに戻ります。Enableは変更点で切り替え、他の7設定はVST3の正規化空間で線形補間します。GUIはFrequencyを300tickの対数軸、Gainを0.1 dB、Qを200tickの対数軸で操作します。Gainは−12・−6・0・+6・+12 dBで、共通の80物理pxの吸着区間を使います。端点の±18 dBは通常操作です。Mid帯域のQは「Mid Q」と表示します。ParamIDは`0x45510000`〜`0x45510007`です。
+
+## 実装の参照先
+
+- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/parameters.rs)
+- [Voice合成後の処理順・遅延](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/effects.rs)
+- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/voice.rs)
+- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/plugin.rs)
+- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/editor.rs)

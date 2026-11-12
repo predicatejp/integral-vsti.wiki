@@ -1,5 +1,7 @@
 # エフェクタ系列の共有オーバーサンプリング
 
+> このページはPR #94の実装と測定の記録です。オーバーサンプリングの削除は[PR #97](https://github.com/predicatejp/sample-vsti/pull/97)で行います。削除版の信号経路・パラメーター・遅延は[音源仕様](Instrument-Reference#信号経路と遅延)を参照してください。
+
 追補: [Rateの即時切替修正・高音域のスペクトル](Effect-Rate-Live-Switch-2026-11-12)。追補の即時切替案（PR #95）は、全倍率で確保するディレイ履歴のメモリ使用量を理由に不採用としてクローズした。
 
 [PR #94](https://github.com/predicatejp/sample-vsti/pull/94)、base: `main`。
@@ -154,3 +156,21 @@ Windows x86_64 MSVCのビルドとZIP生成が成功。169ファイル、PE mach
 
 配布名: `SampleVsti-windows-x86_64-pr94-507f9937fa3d50da2b2199ea06114174c9d40c43.zip`、27,033,979 bytes。
 SHA-256: `e3fbd4c132a13b98b05ad568fa67fff8183e065f5cb9f5ef0e37e9a7af4f3887`。
+
+## 機能削除版の検証
+
+対象: `fdb8254071bc3df9b398feb78a4d0eebf0b1dd77`。比較基点は`main`の`5b954fcbf50ea2db1f4240716ff6046c9afff303`。
+FIRと倍率処理、MasterのRate、VST3のEffect Rate、再有効化による倍率変更を削除し、全体をホストレートで処理します。
+申告遅延は`3 + ceil(Fs × 0.005)`、保存形式はv36・1060バイト、音色132設定とProgramの計133パラメーターです。
+Delayの上限は各64 MiB、44.1／48 kHzで3スロット合計24 MiBです。
+
+Linux x86_64、Rust 1.99.1、公式VST3 SDK 3.8.1、Xvfb／Mesaで以下を確認しました。
+
+| 検証 | 結果 |
+| --- | --- |
+| `cargo test --locked` | 156件成功 |
+| `cargo fmt --check` / `cargo clippy --locked --all-targets -- -D warnings` | 成功 |
+| `scripts/check-abi.py --gui` | 100インスタンス、float32/64、保存復元、イベント、遅延、全コントロールの操作・再表示が成功 |
+| Steinberg Validator | 47件成功 |
+
+![Rate削除後の操作盤](https://github.com/predicatejp/sample-vsti/wiki/assets/integral/gui-panel.png)

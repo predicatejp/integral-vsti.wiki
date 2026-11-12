@@ -8,7 +8,7 @@ Integralの操作・音源仕様、開発手順、技術調査をまとめてい
 ## 主要エフェクタの実装方式・性能
 
 - [Rate即時切替案の不採用・スペクトル・性能測定](Effect-Rate-Live-Switch-2026-11-12)
-- [エフェクタ系列の共有オーバーサンプリング・性能](Effect-Oversampling-2026-11-12)
+- [共有オーバーサンプリング：過去の測定と機能削除](Effect-Oversampling-2026-11-12)
 
 - [Compressorのスロット追加・性能](Compressor-Slots-2026-11-11)
 - [Master内Limiter・5 ms先読みと性能](Limiter-Master-2026-11-10)
