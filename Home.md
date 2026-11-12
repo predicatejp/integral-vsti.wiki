@@ -1,4 +1,9 @@
-Welcome to the sample-vsti wiki!
+# Integral
+
+Integralの操作・音源仕様、開発手順、技術調査をまとめています。
+
+- [音源仕様・操作](Instrument-Reference)
+- [ビルド・検証・開発](Development)
 
 ## 主要エフェクタの実装方式・性能
 

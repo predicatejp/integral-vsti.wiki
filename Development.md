@@ -1,0 +1,307 @@
+# Integralのビルド・検証・開発
+
+[Integral Wiki](Home) · [README](https://github.com/predicatejp/sample-vsti/blob/main/README.md)
+
+- [ビルド](#ビルド)
+- [バージョン情報](#バージョン情報)
+- [生成物と実験記録の保管](#生成物と実験記録の保管)
+- [検証](#検証)
+- [PRのテスト用ZIP](#prのテスト用zip)
+- [開発フロー](#開発フロー)
+- [Rust CI](#rust-ci)
+- [構成](#構成)
+
+## ビルド
+
+Rust 1.95以上が必要です。LinuxではCリンカー、WindowsではVisual Studio Build Toolsの
+「C++によるデスクトップ開発」とWindows SDKを導入してください。
+GUIの依存クレートはCargoがcrates.ioから取得し、バージョンはCargo.lockで固定します。
+LinuxでのGUI実行にはX11、libxkbcommon-x11、OpenGL/EGLのランタイムが必要です。
+プラグイン本体のビルドにVST3 SDKは不要です。バンドル・ZIP生成にはPython 3とGitも使用します。
+
+Linux:
+
+```sh
+sh scripts/build-vst3.sh
+```
+
+Windows（PowerShell）:
+
+```powershell
+rustup target add x86_64-pc-windows-msvc
+python scripts/build-vst3.py
+```
+
+LinuxからWindows版を生成する場合:
+
+LLVMの`clang-cl`と`lld-link`をPATHへ追加し、[cargo-xwin](https://github.com/rust-cross/cargo-xwin)を導入します。
+確認した構成はcargo-xwin 0.23.1、LLVM 19.1.7、Windows SDK 10.0.26100、MSVC CRT 14.44.35220です。
+cargo-xwinはMIT、LLVMはApache-2.0 WITH LLVM-exceptionで提供されています。
+SDK・CRTはcargo-xwinがMicrosoftの配布元から取得・キャッシュし、[Microsoftのライセンス](https://go.microsoft.com/fwlink/?LinkId=2086102)が適用されます。
+
+```sh
+cargo install --locked cargo-xwin --version 0.23.1
+rustup target add x86_64-pc-windows-msvc
+python3 scripts/build-vst3.py --target x86_64-pc-windows-msvc
+```
+
+LinuxからWindowsターゲットを指定した場合、スクリプトは`cargo xwin build`でビルドし、
+通常のWindowsビルドと同じ配置・バージョン情報・ライセンス通知を持つZIPを生成します。
+`--target`を省略すると実行環境向けにビルドします。
+
+生成物（Linux）:
+
+```text
+target/vst3/Integral.vst3/
+└── Contents/
+    ├── x86_64-linux/
+    │   └── Integral.so
+    └── Resources/
+        ├── build-info.json
+        └── Licenses/
+            ├── LICENSE
+            ├── COPYRIGHT
+            ├── THIRD_PARTY_NOTICES.txt
+            └── dependencies/  # 依存ライブラリ・付属フォントの通知とindex.json
+```
+
+Windowsではバイナリの位置が `Contents/x86_64-win/Integral.vst3` になります。
+`target/dist/` にもバンドル全体を含むZIPを生成します。Windows版はCRTを静的リンクします。
+
+ビルドスクリプトは最適化ビルドを行い、ホストが読み込めるバンドルを作成します。
+開発用の共有ライブラリだけが必要な場合は `cargo build --locked` を使用します。
+
+## バージョン情報
+
+ホストへ返す `PClassInfo2.version` は次の形式です。
+
+- 開発版: `dev-<40桁のコミットID>`。GitのHEADを使用します。
+- 正式リリース版: `Cargo.toml` の `version` に指定したSemantic Versioning（例: `0.1.0`）。
+
+`cargo build --release` の最適化指定だけでは正式リリース版になりません。
+正式版は `INTEGRAL_RELEASE_VERSION=0.1.0` を明示してビルドします。
+値がCargo.tomlと異なる場合、またはGitの作業ツリーに変更がある場合は失敗します。
+CIでは `v0.1.0` のようなタグを指定して手動起動すると正式版を生成し、タグとCargo.tomlの一致を検証します。
+
+`Contents/Resources/build-info.json` にバージョン、完全なコミットID、変更の有無、ターゲットを記録します。
+ローカルの未コミット変更は `dirty: true` で識別し、CIでは変更のないチェックアウトだけを配布します。
+Git情報のないソースからビルドする場合は、出典の完全なIDを `INTEGRAL_COMMIT` に指定してください。
+Gitチェックアウトでこの値を指定した場合、HEADとの不一致は拒否します。
+
+## 生成物と実験記録の保管
+
+実験の条件・比較コミット・測定環境・測定値・統計量・軽量な図はWikiへ保存します。配布ZIP・実行バイナリ・大容量の音声や生測定データはWikiへ追加しません。
+Wikiへのpushと保存内容の確認後、一時プログラム、比較用コピー、中間波形、ログ、PPM、梱包作業ファイルを削除します。
+リポジトリ外に作成した一時ディレクトリも、作業完了時に片付けます。
+
+`target/`は作業中の生成先です。作業完了時には、ユーザーへ渡す最新の配布ZIP（`target/dist/`）と最新のGUI描画PNGだけを残します。
+旧版ZIP、展開済みバンドル、実験データ、ビルド・検証の中間生成物とキャッシュは削除します。次回の検証では必要なものを再生成します。
+削除前に残す成果物を特定し、他の進行中作業のファイルを保護します。
+
+## 検証
+
+Rust側のレイアウト・識別子・参照管理のテストと静的解析:
+
+```sh
+rustup component add rustfmt clippy
+cargo fmt --check
+cargo test --locked
+cargo clippy --locked --all-targets -- -D warnings
+```
+
+ABIを変更した場合は、公式VST3 SDKのヘッダを用いる検証も実施します。
+[公式VST3開発ドキュメント](https://steinbergmedia.github.io/vst3_dev_portal/) からSDKの取得方法を確認し、
+`pluginterfaces` を含む展開先を指定してください。C++17対応コンパイラーも必要です。
+
+```sh
+export VST3_SDK_DIR=/path/to/vst3-sdk
+sh scripts/check-abi.sh
+```
+
+Windowsでは「x64 Native Tools Command Prompt for VS」から次を実行します。
+
+```bat
+set VST3_SDK_DIR=C:\path\to\vst3-sdk
+python scripts/check-abi.py
+```
+
+LinuxのGUI検証には入力注入用の`libXtst.so.6`とカーソル検証用の`libXfixes.so.3`も必要です。
+GUIの表示・クリックも検証する場合は `python scripts/check-abi.py --gui` を使用します。
+LinuxではABIテストのコンパイルに `libx11-dev` が必要です。画面のない環境では次のように実行できます。
+
+```sh
+sudo apt-get install libx11-dev libxtst6 libxfixes3 libxkbcommon-x11-0 libgl1-mesa-dri libegl1 xvfb xauth
+LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a python3 scripts/check-abi.py --gui
+```
+
+WindowsのGUI検証にはOpenGL対応ドライバーが必要です。CIでは固定版のMesaをABIテスト実行ファイルの隣にだけ配置し、
+ソフトウェア描画で検証します。このDLLは配布ZIPへ含めません。
+GUIテストは表示・クリック・ノブの上下ドラッグ・カーソルの非表示と復帰・UIスレッドでの標準編集通知・保存復元・フォーカス喪失・操作中の終了と再表示を確認します。
+
+この検証はSDKのインターフェースで共有ライブラリをロードし、バージョン・ID・戻り値、100回のインスタンス生成・解放、
+複数のブロック長、32/64ビットの発音・消音、音程変更・再発音での位相継承、
+イベントのサンプル位置とノート照合、バッファ境界、同一バッファを指す出力、停止・再開とフラッシュを確認します。
+パラメーターの列挙・表示・値変換、変更時刻と位相を含む実際の出力サンプル、
+停止中のパラメーターフラッシュ、IBStreamの部分読み書き・保存復元・不正データの拒否も検査します。
+音声テストは44.1 / 48 / 96 kHzとリアルタイム・プリフェッチ・オフラインモードを含みます。
+検証用C++コードはプラグインにリンクされません。
+
+公式Validatorのビルド・実行には、完全なVST3 SDKとCMake 3.25以上が必要です。
+
+```sh
+cmake -S "$VST3_SDK_DIR" -B target/vst3-sdk \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF \
+    -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF \
+    -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF \
+    -DSMTG_CREATE_PLUGIN_LINK=OFF
+cmake --build target/vst3-sdk --config Release --target validator --parallel 4
+sh scripts/build-vst3.sh
+target/vst3-sdk/bin/Release/validator target/vst3/Integral.vst3
+```
+
+Linuxでの確認済み環境: Linux x86_64、Rust 1.95.0 / 1.99.1、GCC 12.2、VST3 SDK 3.8.1
+（インターフェース定義も3.8.1）。Rustテスト、ABI検証、Validatorが成功しています。
+参照した公式SDKヘッダのライセンスはMITです。出典とライセンス全文は [THIRD_PARTY_NOTICES.txt](https://github.com/predicatejp/sample-vsti/blob/main/THIRD_PARTY_NOTICES.txt) を参照してください。
+FL Studioで発音とGUI操作の動作報告があります。
+GUIの自動検証にはLinuxのXvfbとMesaを使用します。
+通常演奏22ケースの標準性能回帰スイートは、検証用Python環境を準備し、`scripts/bench-standard.py --before <変更前worktree> --after <変更後worktree>`で実行します。無作為化ブロックによる対応比較・統計検定とDSP単体の測定手順は[benchmarks/README.md](https://github.com/predicatejp/sample-vsti/blob/main/benchmarks/README.md)、比較実験の結果は[Wiki](https://github.com/predicatejp/sample-vsti/wiki)にまとめています。
+
+## PRのテスト用ZIP
+
+PRの先頭ブランチを指定してRust CIを手動起動すると、Linux版とWindows版をビルドし、ABI検証と公式Validatorに成功した
+バンドルをGitHub ActionsのArtifactsへ保存します。PRのChecksから実行結果を開き、
+サマリーのダウンロードリンクまたはArtifactsからZIPを取得してください。保持期間は14日です。
+
+例: `Integral-windows-x86_64-pr2-<40桁のコミットID>.zip`
+
+PRでは先頭コミットを明示的にチェックアウトします。ZIP名・プラグインの開発版バージョン・
+`build-info.json` は同じコミットを指します。ZIPを展開すると `Integral.vst3` が得られます。
+ダウンロードにはGitHubへのログインとリポジトリの読み取り権限が必要です。
+
+## 開発フロー
+
+trunk-based developmentを採用し、`main`を唯一のトランク・統合先とします。
+最新の`origin/main`から目的ごとに短命な作業ブランチを作り、単独で検証・マージできる小さなPRを
+必ず`main`へ送ります。作業中は`main`の変更をこまめに取り込みます。
+依存する後続作業は先行PRのマージ後に最新の`origin/main`から開始し、マージ済みブランチは再利用しません。
+
+```sh
+git fetch origin
+git switch -c feat/change-name origin/main
+# 変更・検証・コミット
+git push -u origin HEAD
+gh pr create --base main
+```
+
+PRのマージ先は`Pull request policy`を手動起動して`PR target`で検査します。宛先を変更した場合も手動で再検査します。
+`main`へ統合する前に、`PR target`と`CI result`の成功、および最新の`main`を取り込んでいることを確認します。
+マージ方法はsquashとし、マージ後は作業ブランチを削除します。
+
+## Rust CI
+
+GitHub ActionsのCIは、`workflow_dispatch`による明示的な手動起動だけで実行します。
+Actions画面の「Run workflow」で対象ブランチを選択するか、次のコマンドを実行してください。
+PRでは先頭ブランチとPR番号を指定します。番号はバンドルの成果物名にも使われます。
+
+```sh
+gh workflow run rust.yml --ref feat/change-name -f pr_number=123
+gh workflow run pull-request-policy.yml --ref feat/change-name -f pr_number=123
+# 正式版はタグを指定して起動する。
+gh workflow run rust.yml --ref v0.1.0
+```
+
+`.github/workflows/rust.yml`では以下を検証します。
+Linux x86_64とWindows x86_64のランナーを使用します。
+
+| ジョブ | 内容 |
+| --- | --- |
+| Format, Clippy, docs | rustfmt、警告をエラーにするClippyとドキュメント生成 |
+| Build and test | Linux/WindowsそれぞれでMSRV（Rust 1.95.0）と最新stableのdebug/releaseテスト・releaseビルド（全target・全feature） |
+| Miri | 固定したnightlyでRustテストの未定義動作を検査 |
+| Coverage | RustテストのLCOVレポートを生成・保存 |
+| Dependency audit | cargo-denyで脆弱性・ライセンス・依存元・依存バージョンを監査 |
+| VST3 ABI and Validator | Linux/Windowsそれぞれで公式SDKの固定版を使ったABI・GUI検証・Validatorを実行し、バンドルZIPとログを保存 |
+| CI result | 上記すべてのジョブの成功を確認 |
+
+CIは読み取り専用のリポジトリ権限で動作します。成果物は14日間保持します。
+Miriとカバレッジの対象はRustテストです。外部ホストとのABI互換性は別のVST3ジョブで検証します。
+現時点ではカバレッジ率の最低値は設けていません。
+
+Build and testとVST3検証では、Cargoの取得済み依存とビルド結果を
+GitHub公式の`actions/cache` v4.3.0（MIT、コミット固定）で再利用します。
+キャッシュはOS・ジョブ・Rustコンパイラー・Cargo.lock・ビルド設定ごとに分けます。
+依存変更時も同じコンパイラーのキャッシュから再利用できる分を復元し、Cargoが変更分を再ビルドします。
+初回やコンパイラー更新時にはキャッシュ生成が必要です。CIではincrementalを無効にしてキャッシュ容量を抑え、
+対象コミットを`INTEGRAL_COMMIT`でも明示して古いバージョン情報の再利用を防ぎます。
+独立した`cargo check`はテスト・ビルドと重複するため実行しません。
+
+CIと同じRust用ツールをローカルへ一括インストールするには、rustup導入済みの環境で次を実行します。
+stableの更新、MSRV・nightlyの追加、rustfmt・Clippy・LLVMツール・Miri・cargo-deny・cargo-llvm-covの導入を行います。
+
+```sh
+sh scripts/install-ci-tools.sh
+```
+
+追加ツールとnightlyのバージョン、検証用SDKのリビジョンは `scripts/ci-versions.sh` で管理します。
+更新時はCI全体を再検証してください。SDK・CMake・C++コンパイラーは上記のVST3検証手順で別途準備します。
+
+検証のローカル実行例:
+
+```sh
+. scripts/ci-versions.sh
+MIRIFLAGS=-Zmiri-no-extra-rounding-error cargo +"$CI_NIGHTLY" miri test --locked --lib
+cargo +stable deny --locked check
+mkdir -p target/coverage
+cargo +stable llvm-cov --locked --workspace --all-features --lcov --output-path target/coverage/lcov.info
+```
+
+Miriでは数学関数へのランダムな追加丸めを無効にし、独立した音源の出力を厳密に比較します。
+メモリ安全性の検査は有効です。
+音声の全組合せ・実効値の照合は通常テストで行い、Miriでは各コンポーネントの境界、
+不正入力、状態遷移、ABIと最大設定の系列処理を検証します。
+
+GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.toml` で監査します。
+依存を追加する際は、利用条件と通知ファイルを確認して許可リストも更新してください。本体の配布ライセンスはこの設定では決定しません。
+
+## 構成
+
+- `build.rs`: Gitコミットと正式版指定からバージョン・ビルド情報を生成。
+- `src/abi.rs`: 必要なABI型、OS別のID表現・戻り値、vtable定義。
+- `src/lib.rs`: モジュールの公開関数とファクトリー。
+- `src/plugin/programs.rs`: VST3のルートユニットと内蔵プログラム一覧。
+- `src/plugin.rs`: インスタンス、バス、イベント・パラメーター処理、音声出力、Controller。
+- `src/gui.rs`: VST3画面の直接実装とホストへの編集通知。
+- `src/editor.rs`: カテゴリ別ノブ・ドロップダウンの入力とegui/OpenGL描画。`src/editor/edits.rs`は編集通知キュー、`src/editor/pointer.rs`はOS別のカーソル操作。
+- `src/host.rs`: UIスレッドに限定したホスト参照管理。
+- `src/parameters.rs`: 全パラメーターの選択肢・単位・値変換、VST3変更キューとIBStreamの読み書き。
+- `src/volume.rs`: 生波形の実効値補正・ユニゾン合成・Vol・定位。
+- `src/oscillator.rs`: 定常入力 `OscillatorInput` と内部状態 `OscillatorState` を分離した5波形オシレータ。
+- `src/envelope.rs`: 音量とカットオフで共用する正規化AHDSR計算と経過時間・再トリガー管理。
+- `src/filter.rs`: TPT SVFの3出力と、フィルタタイプによる出力選択・多段化。
+- `src/delay.rs`: テンポ同期ステレオディレイと読出し位置のクロスフェード。
+- `src/compressor.rs`: 左右ピーク連動のsoft knee・Attack/ReleaseとWet/Dry混合。
+- `src/phaser.rs`: 6段正規化ラティスallpass、共通LFOと帰還によるPhaser。
+- `src/oversampling.rs`: エフェクタ系列の共有FIR補間・間引きと倍率ごとの遅延。
+- `src/effects.rs`: 3スロットの直列処理、個別のDry/Mix・切り替え、全体の固定遅延。
+- `src/distortion.rs`: プリゲイン・クリップ・2階ADAA。`src/distortion/`はSoft用の原始関数と共有テーブル。
+- `src/eq.rs`: TPT SVFによるLow shelf・Peak・High shelfの3帯域EQ。
+- `src/limiter.rs`: 5 ms先読み・100 ms Release・左右連動の固定シーリングと純遅延。
+- `src/synth.rs`: Voiceの循環割り当て・共通の定位係数と、全Voice加算 → Effector 1 → 2 → 3 → EQ → Limiter → Master Volumeの処理パイプライン。
+- `src/voice.rs`: Voiceごとのノート照合と3発振器加算 → 共通音量AHDSR → ステレオFilterの処理パイプライン。
+- `src/float_mode.rs`: 音声処理中の非正規化数処理モードの保存・切り替え・復元。
+- `src/random.rs`: 位相とNoiseで共用するxoshiro256+乱数生成器。
+- `src/oscillator_tables.rs`: Detune倍率と四半周期正弦波の固定テーブル。
+- `src/oscillator/wavetable.rs`: 周期波の帯域選択と補間。`wavetable.bin`・`wavetable_data.rs`は生成済みの係数と帯域情報、`reference.rs`は回帰試験用のFourier級数。
+- `src/tests.rs`: Rust側のABIレイアウトと参照管理のテスト。各コンポーネントの回帰テストは各モジュール内に配置。
+- `benchmarks/`: 継続利用するDSPの速度測定。
+- `tests/gui-smoke.h`: 埋め込み画面とマウス操作の検証専用コード。
+- `tests/gui-reentry.h`: Windowsの描画・タイマー再入を再現する回帰試験。
+- `scripts/bundle-licenses.py`: 対象OSの依存ライブラリと付属フォントの通知収集。
+- `tests/abi-smoke.cpp`: 公式SDKの型を使う独立したABI検証。
+- `scripts/build-vst3.py` / `scripts/check-abi.py`: Linux/Windows共通のバンドル・ZIP生成とABI検証。
+- `tests/build-metadata.py`: コミット変更時の再ビルド、開発版・正式版の切り替え、出典検証。
+- `.github/workflows/rust.yml`: RustとVST3のCI。
+- `scripts/install-ci-tools.sh`: CI用Rustツールの一括インストーラー。
+- `scripts/ci-versions.sh`: CI用ツールと検証SDKの固定バージョン。
+- `deny.toml`: 依存関係の監査ポリシー。
