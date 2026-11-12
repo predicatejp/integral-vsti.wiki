@@ -1,6 +1,6 @@
 # O41: 残る発振器コストと次の課題
 
-現行4aa7f97で次に調べる中心は、発音中の位相変調ADAAである。各ユニゾンでF2セルの選択・補間、位相折返し、三位相の差商と履歴更新が残る。近接した位相がセル境界を跨ぐ場合は7点評価へ進む。先行8c9754dのCallgrindではPMベルのBank評価が動的命令の36.29%、floorが7.71%だった。これは当時の模擬命令内訳であり、現行版のCPU時間割合ではない。[残存処理の計数](https://github.com/predicatejp/sample-vsti/wiki/Optimization-12h-P3-residual-profile-2026-11-04)、[ADAAの演算数](Optimization-12h-O39-final-carrier-moments-2026-11-04)
+現行4aa7f97で次に調べる中心は、発音中の位相変調ADAAである。各ユニゾンでF2セルの選択・補間、位相折返し、三位相の差商と履歴更新が残る。近接した位相がセル境界を跨ぐ場合は7点評価へ進む。先行8c9754dのCallgrindではPMベルのBank評価が動的命令の36.29%、floorが7.71%だった。これは当時の模擬命令内訳であり、現行版のCPU時間割合ではない。[残存処理の計数](https://github.com/predicatejp/integral-vsti/wiki/Optimization-12h-P3-residual-profile-2026-11-04)、[ADAAの演算数](Optimization-12h-O39-final-carrier-moments-2026-11-04)
 
 大きい改善は、入力の準備を定常区間へ移し、サンプル系列の生成順序を整理して得た。O22採用案はC5比で固定音色を11.78〜39.71%短縮した。通常の単発呼出し境界を保つ採用版では、自動化の有意悪化を検出しなかった。O25の簡略化案では8123d26比でPMベルを19.14%短縮した。これらは個別段階の比較であり、率を加算して最終版の改善率にはしない。[準備と系列化](Optimization-12h-O22-prepared-series-2026-11-04)、[Osc3→2→1の系列生成](Optimization-12h-O25-voice-pipeline-2026-11-04)
 

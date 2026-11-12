@@ -6,8 +6,8 @@ Modified coupled form（MCF）の係数・状態をf32またはf64で保存し�
 
 [数式・座標変換・登録条件](Effects-Modulation-LFO-MCF-Precision-Methods-2026-11-06)
 
-![MCFの半径誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/radius-errors.png)
-![直接回転との全条件比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/comparison.png)
+![MCFの半径誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/radius-errors.png)
+![直接回転との全条件比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/comparison.png)
 
 | rate Hz | 基準Hz | 操作 | 精度 | 最終物理半径 | 最大半径誤差 | 最大位相差 cycle | 最大出力差 |
 | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: |
@@ -52,4 +52,4 @@ Modified coupled form（MCF）の係数・状態をf32またはf64で保存し�
 
 18条件・両精度のframe 0〜4097（4097更新・4098状態）を、NumPyによる独立な状態更新とbit照合した。Rate変更の座標変換も照合する。f32は固定中の積・和・状態がf32、係数設計とRate変更時の座標計算はf64で行い、保存時にf32へ丸める。
 
-[全checkpoint gzip](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/checkpoints.jsonl.gz) · [集計と全比較参照](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/metrics.json) · [source/binary指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/manifest.json) · [再現archive](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/reproduction.tar.gz) · [独立再現監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/archive-audit.json)
+[全checkpoint gzip](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/checkpoints.jsonl.gz) · [集計と全比較参照](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/metrics.json) · [source/binary指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/manifest.json) · [再現archive](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/reproduction.tar.gz) · [独立再現監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-mcf-precision/archive-audit.json)

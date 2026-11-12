@@ -51,4 +51,4 @@ Voiceは親が範囲検証した定常設定を受け取り、ノート周波数
 
 採用候補。数式を変えず、呼出し元が既に保証した条件の重複検証を取り除ける。
 
-[全統計量・実行順序](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O7-validated-input/validated.json)・[stress精度測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O7-validated-input/validated-stress/audio.json)・[内部入口差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O7-validated-input/validated-api.patch)・[Voice接続差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O7-validated-input/validated-voice.patch)
+[全統計量・実行順序](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O7-validated-input/validated.json)・[stress精度測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O7-validated-input/validated-stress/audio.json)・[内部入口差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O7-validated-input/validated-api.patch)・[Voice接続差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O7-validated-input/validated-voice.patch)

@@ -2,7 +2,7 @@
 
 各Voiceのフィルタ出力を加算し、合成音を1個の共有ディストーションへ通す構成に変更した。後段はEQ、Master Volumeの順とする。Voiceごとに繰り返していたクリップ・ADAA処理を、合成後のステレオ信号に対して1回行う。
 
-[PR #82](https://github.com/predicatejp/sample-vsti/pull/82)の最終案`1d57b85`をmainと比較した結果、標準19ケース中11ケースが短縮、5ケースが悪化、3ケースは差を検出しなかった。多声の`auto-drive`は40.29%、`auto-mix`は39.76%短縮した。
+[PR #82](https://github.com/predicatejp/integral-vsti/pull/82)の最終案`1d57b85`をmainと比較した結果、標準19ケース中11ケースが短縮、5ケースが悪化、3ケースは差を検出しなかった。多声の`auto-drive`は40.29%、`auto-mix`は39.76%短縮した。
 
 有意な悪化は`sine-mono` +5.95%、`saw-chords` +0.85%、`three-osc-keys` +2.07%、`auto-resonance` +0.77%、`auto-width` +0.50%に残った。他ケースの短縮によってこれらの悪化を相殺しない。以下では、3回の実験を各回のmain比較として保存する。
 
@@ -10,10 +10,10 @@
 
 | 役割 | コミット |
 | --- | --- |
-| 基準のmain | [`f503006e033ca41a4988ca1ecd6976fd34bcb454`](https://github.com/predicatejp/sample-vsti/tree/f503006e033ca41a4988ca1ecd6976fd34bcb454) |
-| 第1回の共有ディストーション | [`b474f518f6877619f5ec2cc91d91c5167f99b1a5`](https://github.com/predicatejp/sample-vsti/tree/b474f518f6877619f5ec2cc91d91c5167f99b1a5) |
-| 第2回：Off経路を分離 | [`3ca670a568dadbafb249cbebefa004e374684414`](https://github.com/predicatejp/sample-vsti/tree/3ca670a568dadbafb249cbebefa004e374684414) |
-| 最終案／第3回：先頭Voiceを出力へ直接生成 | [`1d57b85a06e0f00c21db247cab55e28463b3018c`](https://github.com/predicatejp/sample-vsti/tree/1d57b85a06e0f00c21db247cab55e28463b3018c) |
+| 基準のmain | [`f503006e033ca41a4988ca1ecd6976fd34bcb454`](https://github.com/predicatejp/integral-vsti/tree/f503006e033ca41a4988ca1ecd6976fd34bcb454) |
+| 第1回の共有ディストーション | [`b474f518f6877619f5ec2cc91d91c5167f99b1a5`](https://github.com/predicatejp/integral-vsti/tree/b474f518f6877619f5ec2cc91d91c5167f99b1a5) |
+| 第2回：Off経路を分離 | [`3ca670a568dadbafb249cbebefa004e374684414`](https://github.com/predicatejp/integral-vsti/tree/3ca670a568dadbafb249cbebefa004e374684414) |
+| 最終案／第3回：先頭Voiceを出力へ直接生成 | [`1d57b85a06e0f00c21db247cab55e28463b3018c`](https://github.com/predicatejp/integral-vsti/tree/1d57b85a06e0f00c21db247cab55e28463b3018c) |
 
 ## 処理順と所有関係
 
@@ -68,7 +68,7 @@ burn-inはケースごとに独立したプロセスで行う。4秒分は生成
 
 各ケースについて、同じブロックの対応差`d_i = after_i - before_i`を求める。変更前・変更後・差の統計量、対応のある両側t検定、平均差の95%信頼区間、19ケースを比較族としたHolm補正p値を確認する。単位はステレオ1サンプル当たりのnsとし、負の差は短縮を表す。
 
-測定ケースと統計規約は[標準性能スイート](https://github.com/predicatejp/sample-vsti/blob/b474f518f6877619f5ec2cc91d91c5167f99b1a5/benchmarks/README.md)を参照する。
+測定ケースと統計規約は[標準性能スイート](https://github.com/predicatejp/integral-vsti/blob/b474f518f6877619f5ec2cc91d91c5167f99b1a5/benchmarks/README.md)を参照する。
 
 ## 第1回の測定結果（`b474f51`）
 
@@ -76,7 +76,7 @@ burn-inはケースごとに独立したプロセスで行う。4秒分は生成
 
 `auto-drive`は459.511から275.296 ns/sampleへ40.09%、`auto-mix`は457.639から276.941 ns/sampleへ39.48%短縮した。一方、残る17ケース中15ケースにHolm補正後も有意な悪化があり、共有化の効果だけで採用を判断できない。`idle-pad`を除く悪化は0.41〜3.49%。`idle-pad`は0.771から1.214 ns/sampleへ変わり、比率では57.57%増だが、絶対差は0.444 ns/sampleである。次の修正対象は、Offの通常発音と無音処理へ追加された負担の削減とする。
 
-![第1回の各ケースの時間差と95%信頼区間](https://github.com/predicatejp/sample-vsti/wiki/assets/shared-distortion-2026-11-09/round1-performance.png)
+![第1回の各ケースの時間差と95%信頼区間](https://github.com/predicatejp/integral-vsti/wiki/assets/shared-distortion-2026-11-09/round1-performance.png)
 
 左図は対応のある平均差をns/sampleで、右図は同じ差と信頼区間を変更前の平均で割った百分率で表す。負が短縮、正が悪化。信頼区間は各ケースの平均差に対する95%区間であり、多重比較を補正した同時信頼区間ではない。色の判定には19ケースのHolm補正p値を用いる。
 
@@ -104,7 +104,7 @@ burn-inはケースごとに独立したプロセスで行う。4秒分は生成
 | `auto-width` | 241.961 ± 0.988 | 246.677 ± 2.118 | 4.716 ± 2.549 | [2.893, 6.540] | +1.95% | 5.852 | 0.00131 | 悪化 |
 | `auto-phase-mod` | 158.540 ± 0.209 | 164.075 ± 0.457 | 5.535 ± 0.506 | [5.174, 5.897] | +3.49% | 34.626 | 1.1e-09 | 悪化 |
 
-差のShapiro–Wilk検定では5ケースがp<0.05となり、正規性に注意が必要だった。10ブロックの検定値は個別の差を確定するものとして扱わず、通常発音に広く同方向の負担増が現れたことを修正の根拠とする。各ブロックの元データ、中央値・最小最大、未補正p値、正規性と系列相関の診断値は[第1回の測定JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/shared-distortion-2026-11-09/round1.json)に保存した。
+差のShapiro–Wilk検定では5ケースがp<0.05となり、正規性に注意が必要だった。10ブロックの検定値は個別の差を確定するものとして扱わず、通常発音に広く同方向の負担増が現れたことを修正の根拠とする。各ブロックの元データ、中央値・最小最大、未補正p値、正規性と系列相関の診断値は[第1回の測定JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/shared-distortion-2026-11-09/round1.json)に保存した。
 
 出力fingerprintは17ケースで一致した。共有化により多声のクリップ動作が変わる`auto-drive`と`auto-mix`は異なった。
 
@@ -116,7 +116,7 @@ burn-inはケースごとに独立したプロセスで行う。4秒分は生成
 
 一方、`sine-mono`は10.34%、`saw-chords`は2.16%、`slow-pad`は0.95%、`three-osc-keys`は2.69%悪化した。Off経路の機械語を小さくするだけでは残る通常発音の負担を解消できず、次の調査対象をこれらのサンプル系列の経路とする。
 
-![第2回の各ケースの時間差と95%信頼区間](https://github.com/predicatejp/sample-vsti/wiki/assets/shared-distortion-2026-11-09/round2-performance.png)
+![第2回の各ケースの時間差と95%信頼区間](https://github.com/predicatejp/integral-vsti/wiki/assets/shared-distortion-2026-11-09/round2-performance.png)
 
 図の尺度と検定方式は第1回と同じ。灰色はHolm補正後に差を検出しなかったケースであり、性能の同等性を示すものではない。第1回と第2回の測定値を対応付けず、各回のmain対候補版のペアだけを検定に使う。
 
@@ -142,7 +142,7 @@ burn-inはケースごとに独立したプロセスで行う。4秒分は生成
 | `auto-width` | 242.388 ± 0.944 | 246.370 ± 9.845 | 3.982 ± 9.646 | [-2.919, 10.882] | +1.64% | 1.305 | 1 | 差を検出せず |
 | `auto-phase-mod` | 158.742 ± 1.020 | 157.639 ± 0.289 | -1.103 ± 0.938 | [-1.774, -0.432] | -0.69% | -3.720 | 0.0525 | 差を検出せず |
 
-各ブロックの元データと統計量は[第2回の測定JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/shared-distortion-2026-11-09/round2.json)に保存した。この回は差のShapiro–Wilk検定で6ケースがp<0.05となった。大きな負担増が残った`sine-mono`と、複数回にわたり同方向だった通常発音のケースを次の調査へ引き継ぐ。
+各ブロックの元データと統計量は[第2回の測定JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/shared-distortion-2026-11-09/round2.json)に保存した。この回は差のShapiro–Wilk検定で6ケースがp<0.05となった。大きな負担増が残った`sine-mono`と、複数回にわたり同方向だった通常発音のケースを次の調査へ引き継ぐ。
 
 ## 第3回：先頭Voiceのサンプルを直接出力（`1d57b85`）
 
@@ -152,7 +152,7 @@ burn-inはケースごとに独立したプロセスで行う。4秒分は生成
 
 通常発音では`saw-bass`、`triangle-pluck`、`square-lead`、`slow-pad`、`phase-mod-bell`などが短縮した。一方、`sine-mono`は5.95%（0.775 ns/sample）、`saw-chords`は0.85%、`three-osc-keys`は2.07%、`auto-resonance`は0.77%、`auto-width`は0.50%悪化した。不要な初回加算を除いても一部の負担が残った。第2回でOff経路の命令列が減ったことは機械語で確認したが、残るケースの悪化原因は特定できていない。追加のメモリ配置変更は、高頻度アクセスやキャッシュへの影響を裏付ける根拠を得てから検討する。
 
-![第3回の各ケースの時間差と95%信頼区間](https://github.com/predicatejp/sample-vsti/wiki/assets/shared-distortion-2026-11-09/round3-performance.png)
+![第3回の各ケースの時間差と95%信頼区間](https://github.com/predicatejp/integral-vsti/wiki/assets/shared-distortion-2026-11-09/round3-performance.png)
 
 | ケース | main | 第3回 | 対応差 | 平均差の95%区間 | 変化率 | t | Holm p | 判定 |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- |
@@ -176,7 +176,7 @@ burn-inはケースごとに独立したプロセスで行う。4秒分は生成
 | `auto-width` | 242.233 ± 1.286 | 243.453 ± 0.942 | 1.220 ± 1.069 | [0.455, 1.985] | +0.50% | 3.609 | 0.034 | 悪化 |
 | `auto-phase-mod` | 158.886 ± 1.234 | 156.734 ± 0.332 | -2.152 ± 1.082 | [-2.926, -1.378] | -1.35% | -6.289 | 0.001 | 短縮 |
 
-各ブロックの元データと統計量は[第3回の測定JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/shared-distortion-2026-11-09/round3.json)に保存した。この回は差のShapiro–Wilk検定で7ケースがp<0.05となった。出力fingerprintは第1回と同じ17ケースでmainと一致し、共有クリップの対象となる`auto-drive`と`auto-mix`が異なった。
+各ブロックの元データと統計量は[第3回の測定JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/shared-distortion-2026-11-09/round3.json)に保存した。この回は差のShapiro–Wilk検定で7ケースがp<0.05となった。出力fingerprintは第1回と同じ17ケースでmainと一致し、共有クリップの対象となる`auto-drive`と`auto-mix`が異なった。
 
 ## 実装と動作の検証
 

@@ -9,7 +9,7 @@
 
 変更はtests/abi-smoke.cppとtests/gui-smoke.hの+3/-3行。X11のカーソル画像取得は別接続を使い、ホストへの編集開始通知とカーソル非表示の反映完了は同時とは限らない。待機は既存の期限付きpollを使い、非表示の検証条件自体を維持した。
 
-[元CI](https://github.com/predicatejp/sample-vsti/actions/runs/41784885042)と修正後のCI結果を、最終検証一覧へ記録する。
+[元CI](https://github.com/predicatejp/integral-vsti/actions/runs/41784885042)と修正後のCI結果を、最終検証一覧へ記録する。
 
 ## Windowsでの終了側観測
 
@@ -21,9 +21,9 @@ Windowsのカーソル形状は[`WM_SETCURSOR`](https://learn.microsoft.com/en-u
 
 追加修正は`f275c9d`に記録した。終了側3箇所の条件待ちと、タイムアウト時のみの診断で+14/−4行。Linuxの厳格C++コンパイル、Xvfb GUI全操作とABI100インスタンス・float32/float64、Windows分岐のclang-clクロスコンパイルが成功した。
 
-Miriは[`0ff42a7`のCI](https://github.com/predicatejp/sample-vsti/actions/runs/41788153762)で94件成功・15件ignore。製品Rustコードを維持したまま、丸め摂動が前提と合わない数値試験の設定と、Miriが担う検証範囲を整理した。ネイティブの112件は維持している。
+Miriは[`0ff42a7`のCI](https://github.com/predicatejp/integral-vsti/actions/runs/41788153762)で94件成功・15件ignore。製品Rustコードを維持したまま、丸め摂動が前提と合わない数値試験の設定と、Miriが担う検証範囲を整理した。ネイティブの112件は維持している。
 
-最終コミットの[CI](https://github.com/predicatejp/sample-vsti/actions/runs/41791102678)と[PR target](https://github.com/predicatejp/sample-vsti/actions/runs/41791147204)を明示起動した。
+最終コミットの[CI](https://github.com/predicatejp/integral-vsti/actions/runs/41791102678)と[PR target](https://github.com/predicatejp/integral-vsti/actions/runs/41791147204)を明示起動した。
 
 ### 追加診断で確認できた原因
 
@@ -35,7 +35,7 @@ Miriは[`0ff42a7`のCI](https://github.com/predicatejp/sample-vsti/actions/runs/
 
 ### 修正後の結果
 
-`4f5df638c64e63d05e01129f7aa13f573cca38cb`の[Windows/Linux ABI・GUI・Validator](https://github.com/predicatejp/sample-vsti/actions/runs/41792616440)は両方成功した。Windowsの移動入力への置換は+12/−1行で、clang-clの警告エラー指定と座標換算1,935,124条件も成功した。GUIの表示必須条件を保ったまま、マウス入力として実行することで検証を通過した。
+`4f5df638c64e63d05e01129f7aa13f573cca38cb`の[Windows/Linux ABI・GUI・Validator](https://github.com/predicatejp/integral-vsti/actions/runs/41792616440)は両方成功した。Windowsの移動入力への置換は+12/−1行で、clang-clの警告エラー指定と座標換算1,935,124条件も成功した。GUIの表示必須条件を保ったまま、マウス入力として実行することで検証を通過した。
 
 診断用の待機・記録は失敗を成功扱いにするためではなく、カーソルハンドルの復帰とOSの描画抑制を区別するために使用した。
 
@@ -49,6 +49,6 @@ Miriは[`0ff42a7`のCI](https://github.com/predicatejp/sample-vsti/actions/runs/
 
 ## 最終配布版の結果
 
-`4aa7f97eb39324644ef9dd13d0eba16ff00f8f51` の [Rust CI](https://github.com/predicatejp/sample-vsti/actions/runs/41801707905) と [PR target](https://github.com/predicatejp/sample-vsti/actions/runs/41801712108) は成功した。Linux/Windows・stable/MSRVのRustテストは各112件、Miriは94件成功・15件ignore、ABI/GUIと公式Validatorは両OSで成功した。最終コミットに付いた`CI result`と`PR target`を [Check Run一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-ci-fixtures/checks/final-check-runs.json) で照合した。
+`4aa7f97eb39324644ef9dd13d0eba16ff00f8f51` の [Rust CI](https://github.com/predicatejp/integral-vsti/actions/runs/41801707905) と [PR target](https://github.com/predicatejp/integral-vsti/actions/runs/41801712108) は成功した。Linux/Windows・stable/MSRVのRustテストは各112件、Miriは94件成功・15件ignore、ABI/GUIと公式Validatorは両OSで成功した。最終コミットに付いた`CI result`と`PR target`を [Check Run一覧](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-ci-fixtures/checks/final-check-runs.json) で照合した。
 
-[最終CIメタデータ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-ci-fixtures/checks/final-ci.json) / [Miriの実行ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-ci-fixtures/checks/ci-miri-final.log)
+[最終CIメタデータ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-ci-fixtures/checks/final-ci.json) / [Miriの実行ログ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-ci-fixtures/checks/ci-miri-final.log)

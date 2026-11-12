@@ -37,7 +37,7 @@
 
 Normalizedの局所恒等式の最大残差は2.78×10⁻¹⁶だった。整数read側の増減は、その後のallpassを直交化しても残る。これを含めた全体のenergyが常に1になるとは主張できない。
 
-![小数範囲を変えた対照](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/allpass-state/fraction-range-comparison.png)
+![小数範囲を変えた対照](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/allpass-state/fraction-range-comparison.png)
 
 δ∈[0,1)のDirectでは、18 kHzの整数跨ぎでsection energyが約9.10%増加し、入力peak 0.5に対して1.389となった。Normalizedではsection energyを保ったがpeakは0.524となる。energy保存とsample peak制限も異なる性質である。ここではpeakをクランプしない。
 
@@ -47,7 +47,7 @@ Normalizedの局所恒等式の最大残差は2.78×10⁻¹⁶だった。整数
 
 したがってallpassをChorus/Flangerへ使う場合、固定利得だけでなく、分割範囲・状態更新・整数readの移動を一組として選ぶ必要がある。固定整数部の係数変化は[Phaserの実験](Effects-Phaser-Experiments-2026-11-05)と対応する。
 
-再現：`analysis/allpass_probe.rs`と`analysis/allpass_state.py`。[全数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/allpass-state/metrics.json)、[境界の固定応答](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/allpass-state/boundary-transfer.npz)。NoiseはNumPy PCG64、seed 2026110502、左右独立の一様分布[−0.5,0.5)。
+再現：`analysis/allpass_probe.rs`と`analysis/allpass_state.py`。[全数値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/allpass-state/metrics.json)、[境界の固定応答](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/allpass-state/boundary-transfer.npz)。NoiseはNumPy PCG64、seed 2026110502、左右独立の一様分布[−0.5,0.5)。
 
 [補間の方式](Effects-Delay-Interpolation-Methods-2026-11-05) · [時間変化の波形誤差](Effects-Delay-Interpolation-Varying-2026-11-05)
 

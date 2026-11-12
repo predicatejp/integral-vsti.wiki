@@ -58,8 +58,8 @@ O31で採用した3基別の準備済みビットを350f5b4へ統合し、0faf60
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/after.patch)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/audio/audio.json)
-- [batch/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/batch/audio.json)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/before.patch)
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/paired.json)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/after.patch)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/audio/audio.json)
+- [batch/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/batch/audio.json)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/before.patch)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R53-prepared-mask/paired.json)

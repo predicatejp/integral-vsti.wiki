@@ -18,6 +18,6 @@ Envelopeやフィルタの微小な数値差は、多数の同位相Voice・高�
 
 [共通の再現手順](Optimization-12h-Reproduction-2026-11-04)のaudio_compare.pyへcoherent-attack-series-main.rsを--main-sourceで指定し、--seconds 12、--rates 44100 48000 96000を渡す。比較元は固定main、候補はcandidate.patchを適用する。
 
-- [audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/C14-coherent-attack/audio.json)
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/C14-coherent-attack/candidate.patch)
-- [coherent-attack-series-main.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/C14-coherent-attack/coherent-attack-series-main.rs)
+- [audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/C14-coherent-attack/audio.json)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/C14-coherent-attack/candidate.patch)
+- [coherent-attack-series-main.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/C14-coherent-attack/coherent-attack-series-main.rs)

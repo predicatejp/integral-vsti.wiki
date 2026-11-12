@@ -19,7 +19,7 @@
 合計56,248 bytes（約54.9KiB）の読み取り専用データ。全Voiceで共用する。
 
 - 本体基準: `8d8b4a2ef9fbc390d780a62ba1c8f5cebe148024`。
-- [実験ソース](https://github.com/predicatejp/sample-vsti/tree/bb82dd32f6ecddbeeba8b55211b9ad6d04441739/benchmarks): `bb82dd32f6ecddbeeba8b55211b9ad6d04441739`。
+- [実験ソース](https://github.com/predicatejp/integral-vsti/tree/bb82dd32f6ecddbeeba8b55211b9ad6d04441739/benchmarks): `bb82dd32f6ecddbeeba8b55211b9ad6d04441739`。
 - Linux x86_64、Intel Core i9-14900K、CPU 0固定、governor=powersave、周波数固定なし。
 - Rust 1.99.1、LLVM 23.1.1。opt-level=3、panic=abort、codegen-units=16。LTO/target-cpu=nativeの追加なし。
 - 元の本体をtarget内へコピーし、各候補の数式だけを置換する。各構成は同じコンパイラオプションで個別ビルドする。テーブル生成はRustで行い、全構成に同じ定数を与える。

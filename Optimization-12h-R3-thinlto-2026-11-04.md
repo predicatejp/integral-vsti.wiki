@@ -42,5 +42,5 @@ ns/frame単位の前後平均・対応差・差の標準偏差・t値・補正p�
 
 ## 再現資料
 
-- [各ブロック・統計・ビルド条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R3-thinlto/paired.json)
+- [各ブロック・統計・ビルド条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R3-thinlto/paired.json)
 - 既存の`benchmarks/standard.rs`を同一ソースで2回コンパイルし、候補側へ`-C codegen-units=1 -C lto=thin`を追加した。

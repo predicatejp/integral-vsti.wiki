@@ -60,6 +60,6 @@ NEDは窓内RMSを超えるサンプル割合を `erfc(1/√2)` で割った振�
 
 ## 再現資料
 
-- [条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/conditions.json)、[全帯域・帯域別T20とR²](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/decay-duration-metrics.json)、[10 ms間隔のEDC](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/decay-curves.npz)
-- [全窓/閾値の通過時刻](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/density-window-metrics.json)、[全NED経過](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/density-window-curves.npz)
-- [ソース・図生成・環境・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/reproduction.tar.gz)
+- [条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/conditions.json)、[全帯域・帯域別T20とR²](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/decay-duration-metrics.json)、[10 ms間隔のEDC](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/decay-curves.npz)
+- [全窓/閾値の通過時刻](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/density-window-metrics.json)、[全NED経過](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/density-window-curves.npz)
+- [ソース・図生成・環境・再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv14/reproduction.tar.gz)

@@ -25,4 +25,4 @@ ADAAテーブルで位相を周期内へ戻す`floor`は、標準x86_64向けア
 
 採用しない。外部関数呼出しをなくしても、浮動小数点→整数→浮動小数点の依存列と負数補正を増やすため、少なくともこのCPUとビルド条件では速くならなかった。次は整数変換を使用しない周期除去と、原始関数の読出し回数を削減する方式を比較する。
 
-測定値: [floor.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O3-floor/floor.json)。音声誤差: [audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O3-floor/floor-audio/audio.json)。候補差分: [floor.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O3-floor/floor.patch)。
+測定値: [floor.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O3-floor/floor.json)。音声誤差: [audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O3-floor/floor-audio/audio.json)。候補差分: [floor.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O3-floor/floor.patch)。

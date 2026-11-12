@@ -21,4 +21,4 @@ PMベルは6.85%、Mod連続変更は5.25%有意に遅くなった。現在の�
 
 Oscillatorの31テストが成功。stress 4ケース×3レート×6秒の最終音声差は最大1.172×10⁻⁵だった。
 
-[統計量・全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O21-sine-fold/sine-fold.json)・[実測ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O21-sine-fold/sine-fold.patch)・[音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O21-sine-fold/sine-fold-stress/audio.json)
+[統計量・全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O21-sine-fold/sine-fold.json)・[実測ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O21-sine-fold/sine-fold.patch)・[音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O21-sine-fold/sine-fold-stress/audio.json)

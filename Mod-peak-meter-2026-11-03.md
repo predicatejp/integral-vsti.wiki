@@ -20,25 +20,25 @@ UIは941×672物理ピクセル。784×560の論理配置を1.2倍で描画し�
 
 ## 記録
 
-- [archive.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/archive.log)
-- [clippy.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/clippy.log)
-- [gui-choices.png](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui-choices.png)
-- [gui-overlay.png](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui-overlay.png)
-- [gui-panel.png](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui-panel.png)
-- [gui-voices.png](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui-voices.png)
-- [gui.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui.log)
-- [linux.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/linux.log)
-- [miri.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/miri.log)
-- [tests.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/tests.log)
-- [validator.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/validator.log)
-- [windows.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/windows.log)
+- [archive.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/archive.log)
+- [clippy.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/clippy.log)
+- [gui-choices.png](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui-choices.png)
+- [gui-overlay.png](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui-overlay.png)
+- [gui-panel.png](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui-panel.png)
+- [gui-voices.png](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui-voices.png)
+- [gui.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/gui.log)
+- [linux.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/linux.log)
+- [miri.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/miri.log)
+- [tests.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/tests.log)
+- [validator.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/validator.log)
+- [windows.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/windows.log)
 
-- [減衰変更後のGUI検証](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/decay-only-gui.log)
+- [減衰変更後のGUI検証](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/decay-only-gui.log)
 
-- [scale-gui.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-gui.log)
+- [scale-gui.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-gui.log)
 
-- [scale-clippy.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-clippy.log)
+- [scale-clippy.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-clippy.log)
 
-- [scale-windows.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-windows.log)
+- [scale-windows.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-windows.log)
 
-- [scale-archive.log](https://github.com/predicatejp/sample-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-archive.log)
+- [scale-archive.log](https://github.com/predicatejp/integral-vsti/wiki/assets/mod-peak-meter-2026-11-03/scale-archive.log)

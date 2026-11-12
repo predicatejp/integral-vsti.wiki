@@ -38,4 +38,4 @@ Intel Core i9-14900K CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=16�
 
 100テストが成功。stress 4ケース×3レート×6秒は全サンプルの数値が一致。
 
-[統計量・全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O13-mono/mono.json)・[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O13-mono/mono.patch)・[stress結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O13-mono/mono-stress/audio.json)
+[統計量・全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O13-mono/mono.json)・[差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O13-mono/mono.patch)・[stress結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O13-mono/mono-stress/audio.json)

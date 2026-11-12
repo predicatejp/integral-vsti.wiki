@@ -34,7 +34,7 @@ LFOは0.5 Hz、80〜4000 Hz、左右90度差、各段を2octへ分散、Mix0.5�
 
 全形式とも試作では最大12段分を予約し、stereo処理器の所有メモリは928 B。これは形式ごとの理論最小量ではない。追加アルゴリズム遅延は0サンプルで、帰還ループの1サンプルとオールパスの周波数依存群遅延を別に評価する。bypass平均3.117 ns/frameは差し引いていない。
 
-[全条件の統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-statistics.md) · [生値・実行順・環境JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH01-plan.json)
+[全条件の統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-statistics.md) · [生値・実行順・環境JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-performance.json) · [事前登録plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH01-plan.json)
 
 ## EQPH01-C3S: 3秒burn-inによる独立確認
 
@@ -54,7 +54,7 @@ Phaserの全事前比較で、初回と同じ短縮/増加/差未検出の分類
 
 横軸は各実験の対応時間差/reference平均。±10%以内は線形、それより外は対数とする。塗りつぶしは各族内のHolm補正後p<0.05、区間は対応差の95%CIを同じreference平均で割った値である。
 
-[今回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-comparison.json)
+[今回の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-comparison.json)
 
 ## EQPH02: 制御補間・帰還・二次Schur
 
@@ -77,7 +77,7 @@ RMS差は[PH04](Effects-Phaser-Experiments-2026-11-05#ph04-係数の保持と補
 
 [[assets/effects-2026-11-05/eq_phaser/figures/phaser-feedback-performance.png|alt=帰還構造の処理時間]]
 
-[全33条件・23検定の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-statistics.md) · [全生値・実行順JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH02-plan.json)
+[全33条件・23検定の統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-statistics.md) · [全生値・実行順JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-performance.json) · [事前登録plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH02-plan.json)
 
 ## EQPH02-C3S: 制御補間・帰還・二次Schurの独立確認
 
@@ -98,7 +98,7 @@ RMS差は[PH04](Effects-Phaser-Experiments-2026-11-05#ph04-係数の保持と補
 
 各点は、その実験の対応時間差/reference平均。区間は対応差の95%CIを同じreference平均で割った値で、塗りつぶしは各族内Holm補正後p<0.05を表す。
 
-[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-comparison.json)
+[確認の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-performance.json) · [確認plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH02-C3S-comparison.json)
 
 ## EQPH05: 状態精度と小さい出力作業領域
 
@@ -116,7 +116,7 @@ RMS差は[PH04](Effects-Phaser-Experiments-2026-11-05#ph04-係数の保持と補
 
 同じf64補間Lattice・256frame呼出しで、全4秒出力配列13.786 nsから256frame再利用11.092 nsへ短縮した（差−2.694 ns、p Holm=0.0146）。外部出力領域3,072,000 Bと4,096 Bの対照であり、DSP状態を初期化する比較ではない。再利用版のchecksum・peak・RMSは最後のblockだけを診断し、全4秒の指標とは区別する。音響精度は[PH08](Effects-Phaser-Experiments-2026-11-05#ph08-係数設計f64状態と演算f32)の全出力比較で別に確認した。
 
-[全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-statistics.md) · [生値と診断範囲](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH05-plan.json)
+[全統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-statistics.md) · [生値と診断範囲](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-performance.json) · [事前登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH05-plan.json)
 
 ## EQPH05-C3S: 精度と出力領域の独立確認
 
@@ -134,4 +134,4 @@ RMS差は[PH04](Effects-Phaser-Experiments-2026-11-05#ph04-係数の保持と補
 
 [[assets/effects-2026-11-05/eq_phaser/figures/EQPH05-C3S-confirmation.png|alt=EQPH05の初回と独立確認]]
 
-[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-comparison.json)
+[確認の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-performance.json) · [確認plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-comparison.json)

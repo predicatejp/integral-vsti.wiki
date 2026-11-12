@@ -60,8 +60,8 @@
 
 ## 再現資料
 
-- [全実測・順序・時刻・統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/performance.json)
-- [固定した計測plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/performance-plan.json)
-- [音響条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/conditions.json)、[音響指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/metrics.json)
-- [再現ソース・環境・ビルド情報](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/reproduction.tar.gz)
-- [全インパルス応答（f64、lossless NPZ）](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/impulses.npz)
+- [全実測・順序・時刻・統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/performance.json)
+- [固定した計測plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/performance-plan.json)
+- [音響条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/conditions.json)、[音響指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/metrics.json)
+- [再現ソース・環境・ビルド情報](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/reproduction.tar.gz)
+- [全インパルス応答（f64、lossless NPZ）](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv01/impulses.npz)

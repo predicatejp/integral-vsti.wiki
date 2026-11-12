@@ -16,14 +16,14 @@
 
 正式比較の測定区間での最大絶対誤差は `0`。測定区間の相対誤差RMSの最悪値は 測定区間のRMS差0または参照無音。個別の境界・尾部試験は下記の探索記録に分けて示す。
 
-![Delay formal comparison](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/delay-cases.png)
+![Delay formal comparison](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/delay-cases.png)
 
-[全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
+[全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
 
 調査開始時draftからの変更量は追加0行・削除0行（試験を含む）。
 <!-- GENERATED:final-results:END -->
 
-[全体の比較・試聴ZIP](Effects-Optimization-2026-11-07) / [試作の仕様](Effect-Prototypes-Delay-2026-11-06) / [draft PR #71](https://github.com/predicatejp/sample-vsti/pull/71)
+[全体の比較・試聴ZIP](Effects-Optimization-2026-11-07) / [試作の仕様](Effect-Prototypes-Delay-2026-11-06) / [draft PR #71](https://github.com/predicatejp/integral-vsti/pull/71)
 
 ## 課題
 
@@ -63,47 +63,47 @@ f32の2候補は132比較すべて合格し、最大絶対差7.83×10⁻⁸、�
 
 初回候補を基準に、リング非空の確認を共通化、fadeカウンタのu32化、要求時間のStateからの除去、Mixの加重和化、読出し補間の加重和化を独立に比較した。396件の音声比較は全て許容範囲だったが、単純なソース量削減が速度改善には結びつかなかった。
 
-![Delay追加候補](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage2/delay-stage2-cpu.png)
+![Delay追加候補](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage2/delay-stage2-cpu.png)
 
 fadeのu32化は時間変更時に約32〜36%増加し、要求時間のローカル化は約76〜86%増加した。補間係数の補数を追加保存して加重和を作る案も遅くなった。非空確認はテンポ変更だけ約4%短縮したが、通常固定時には明確な利益がなかった。この段階の候補は採用しない。
 
-[全40条件の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage2/result/comparisons.csv)と[音声照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage2/audio-audit.json)を保存した。第3段階では追加Stateを持たない補間式と、小さい補助関数だけへのinline指定を分離して調べる。
+[全40条件の統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage2/result/comparisons.csv)と[音声照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage2/audio-audit.json)を保存した。第3段階では追加Stateを持たない補間式と、小さい補助関数だけへのinline指定を分離して調べる。
 
 ## 第3段階: 補助関数と補間式
 
 小さい読出し・時間換算関数へのinline指定、追加Stateを持たない加重和補間、その組合せを32比較・10対応ブロックで評価した。330条件の音声比較は通過した。inline単独には補正後の明確な利点がなく、加重和はテンポ・時間変更で約2%悪化した。いずれも採用しない。
 
-![Delay第3段階](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage3/result-cpu.png)
+![Delay第3段階](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage3/result-cpu.png)
 
-[全32比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage3/result/comparisons.csv)。
+[全32比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay-stage3/result/comparisons.csv)。
 
 ## 実験記録
 
-- [全対応差・t検定・Holm補正](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/result/comparisons.csv)
-- [各測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/result/measurements.csv)
-- [f64波形比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/audio-audit.json)
-- [f32波形比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/audio-audit-f32.json)
-- [アセンブリ比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/assembly.json)
-- [全ソースと再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction-final.tar.gz)
+- [全対応差・t検定・Holm補正](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/result/comparisons.csv)
+- [各測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/result/measurements.csv)
+- [f64波形比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/audio-audit.json)
+- [f32波形比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/audio-audit-f32.json)
+- [アセンブリ比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/delay/assembly.json)
+- [全ソースと再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction-final.tar.gz)
 
 ## 統合時の追加探索
 
 Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す案を比較した。Mix操作は元draft比+0.914%で有意に増加したため、最終確認には元draftを維持する。別の条件の短縮でこの増加を相殺しない。
 
-![Delayの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/delay-cpu.png)
+![Delayの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/delay-cpu.png)
 
 左は元draft比、右はround2比。全164比較を1つの族とするHolm補正、10対応ブロック。横軸の負値は短縮、灰色は差未検出を表す。
 
-[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
+[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
 
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
 バージョンは`dev-de8708e21f2f138f10826a200f1f60a028b159ad`。
 
-![Delay GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/delay-gui-panel.png)
+![Delay GUI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/gui/delay-gui-panel.png)
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[検証ログと各stageのcommit](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
+[検証ログと各stageのcommit](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
 <!-- GENERATED:artifacts:END -->

@@ -28,7 +28,7 @@ auto-driveは0.68%短縮した。auto-mixは10ペアすべてで短縮したが�
 
 ## 再現資料
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R6-conversions/paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R6-conversions/statistics.md)
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R6-conversions/candidate.patch)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R6-conversions/audio/audio.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R6-conversions/paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R6-conversions/statistics.md)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R6-conversions/candidate.patch)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R6-conversions/audio/audio.json)

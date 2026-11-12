@@ -2,11 +2,11 @@
 
 [EQ試作](Effect-Prototypes-EQ-2026-11-06) · [方式比較](Effects-EQ-2026-11-05)
 
-現行の[EQ実装](https://github.com/predicatejp/sample-vsti/blob/5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d/src/eq.rs)について、**EQ入力に対するEQ出力の位相**を示す。サンプルレート48 kHz、各パラメータを固定した応答。横軸は周波数、縦軸は度数で、正は位相の進み、負は遅れ。
+現行の[EQ実装](https://github.com/predicatejp/integral-vsti/blob/5c754c2cc5f7cd92f368cb7aa4f2e5b14032e60d/src/eq.rs)について、**EQ入力に対するEQ出力の位相**を示す。サンプルレート48 kHz、各パラメータを固定した応答。横軸は周波数、縦軸は度数で、正は位相の進み、負は遅れ。
 
-![EQ単独の位相周波数特性](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/eq-phase.png)
+![EQ単独の位相周波数特性](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/eq-phase.png)
 
-[PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/eq-phase.png) · [SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/eq-phase.svg) · [曲線のCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/phase.csv)
+[PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/eq-phase.png) · [SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/eq-phase.svg) · [曲線のCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/phase.csv)
 
 ## 各帯域の読み方
 
@@ -38,4 +38,4 @@ $$
 
 現行Rustソースを直接コンパイルし、6つの単帯域設定・3段合成・全Gain=0 dB・Offの計9条件で131,072サンプルのインパルス応答を生成した。矩形窓のFFTで20 Hz〜20 kHzの複素応答を照合し、解析式との差は最大8.30×10⁻¹⁵、位相差は最大1.27×10⁻¹³度だった。左右は一致し、全Gain=0 dBとOffは単位インパルスそのものに一致した。
 
-[照合結果と条件](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/validation.json) · [再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/README.md) · [生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/analyze.py) · [Rust検査プログラム](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/probe.rs) · [インパルスの数値データ](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/impulses.npz) · [ファイルのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/eq-phase-2026-11-07/manifest.json)
+[照合結果と条件](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/validation.json) · [再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/README.md) · [生成コード](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/analyze.py) · [Rust検査プログラム](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/probe.rs) · [インパルスの数値データ](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/impulses.npz) · [ファイルのSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/eq-phase-2026-11-07/manifest.json)

@@ -2,7 +2,7 @@
 
 Softの単体処理は1次ADAAで59.4%、2次で41.4%短縮した。音源全体ではSoft x2/1stが19.5%、x4/2ndが26.5%、Gain・Mixオートメーションが28〜29%短縮した。標準21ケースを20ブロックで比較し、Holm補正後に有意な低速化は検出しなかった。
 
-実装: [PR #58](https://github.com/predicatejp/sample-vsti/pull/58)、コミット `ac9dff89eca27851092fbdde7dccf35eee27d1b2`。測定データの`after.source_sha256`と、このコミットの`src/`の一致を確認した。
+実装: [PR #58](https://github.com/predicatejp/integral-vsti/pull/58)、コミット `ac9dff89eca27851092fbdde7dccf35eee27d1b2`。測定データの`after.source_sha256`と、このコミットの`src/`の一致を確認した。
 
 ## 実装
 
@@ -133,12 +133,12 @@ Rust 1.99.1とMSRV 1.95で各88テスト成功。fmt・Clippy成功。LinuxとWi
 
 ## データ
 
-- [標準21ケース：最終案](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/standard-final.json)
-- [コンポーネント単体](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/components.json)
-- [全171条件の波形差](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/audio.json)
-- [初期案](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/standard-initial.json)
-- [第2案](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/standard-outlined.json)
-- [第3案](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/standard-fast-paths.json)
-- [第4案](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/standard-isolated.json)
-- [第5案](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/standard-boundary.json)
-- [最終案のx1診断](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-performance-2026-11-02/x1-probe.json)
+- [標準21ケース：最終案](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/standard-final.json)
+- [コンポーネント単体](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/components.json)
+- [全171条件の波形差](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/audio.json)
+- [初期案](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/standard-initial.json)
+- [第2案](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/standard-outlined.json)
+- [第3案](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/standard-fast-paths.json)
+- [第4案](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/standard-isolated.json)
+- [第5案](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/standard-boundary.json)
+- [最終案のx1診断](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-performance-2026-11-02/x1-probe.json)

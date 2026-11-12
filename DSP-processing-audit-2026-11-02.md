@@ -1,6 +1,6 @@
 # 音源全体の不要処理調査（2026-11-02）
 
-基準は[mainの9895dce](https://github.com/predicatejp/sample-vsti/tree/9895dce474df487e893402c112fc65a39e7cbdca)。VST3のイベント・パラメーター入力から最終ステレオ出力までを読み、疑わしい演算を独立した一時比較版で検証した。
+基準は[mainの9895dce](https://github.com/predicatejp/integral-vsti/tree/9895dce474df487e893402c112fc65a39e7cbdca)。VST3のイベント・パラメーター入力から最終ステレオ出力までを読み、疑わしい演算を独立した一時比較版で検証した。
 
 ## 結論
 
@@ -10,7 +10,7 @@
 
 ## 採用実装と波形の誤差基準
 
-[PR #61](https://github.com/predicatejp/sample-vsti/pull/61)、コミット `394f7f629790bee5341ffa762a21cc363edafea1` にSVFの逆数保持を実装した。一般の波形比較は、参照波形のRMSに対する誤差RMSが−80 dB以下（比率10⁻⁴以下）であれば許容する方針をAGENTS.mdへ追加した。無音・バイパス・イベント時刻・状態遷移の契約、ADAAの差商など精密な内部計算は別に必要な精度を検証する。
+[PR #61](https://github.com/predicatejp/integral-vsti/pull/61)、コミット `394f7f629790bee5341ffa762a21cc363edafea1` にSVFの逆数保持を実装した。一般の波形比較は、参照波形のRMSに対する誤差RMSが−80 dB以下（比率10⁻⁴以下）であれば許容する方針をAGENTS.mdへ追加した。無音・バイパス・イベント時刻・状態遷移の契約、ADAAの差商など精密な内部計算は別に必要な精度を検証する。
 
 SVFの回帰試験は直接除算の参照式を保ち、各応答の256サンプルで相対誤差RMSを判定する。標準21ケースの音声比較では最悪の相対誤差RMSは4.22107e-13（約−247.49 dB、soft-x4-second）だった。基準mainの音声RMSを分母とし、無音ケースはゼロの一致を確認した。
 
@@ -34,7 +34,7 @@ VST3キュー → Synthesizerの設定配送・ノート割当 → Voice → Osc
 | VST3パラメーター／出力 | 連続値をGUIの整数tickへ量子化してDSPへ戻す経路はない。変更点の時刻と補間方式を保持。出力精度の変換はバッファ書込み時。 |
 | FloatMode | FTZ/DAZはブロック単位で有効化しホスト状態を復元する。通常数の残響を任意のしきい値で打ち切らない。 |
 
-実装の根拠: [Voiceの処理順](https://github.com/predicatejp/sample-vsti/blob/9895dce474df487e893402c112fc65a39e7cbdca/src/voice.rs#L263)、[SVFの係数とサンプル処理](https://github.com/predicatejp/sample-vsti/blob/9895dce474df487e893402c112fc65a39e7cbdca/src/filter.rs#L106)、[AHDSR更新](https://github.com/predicatejp/sample-vsti/blob/9895dce474df487e893402c112fc65a39e7cbdca/src/envelope.rs#L190)、[最終出力と遅延・Mix](https://github.com/predicatejp/sample-vsti/blob/9895dce474df487e893402c112fc65a39e7cbdca/src/synth.rs#L284)。
+実装の根拠: [Voiceの処理順](https://github.com/predicatejp/integral-vsti/blob/9895dce474df487e893402c112fc65a39e7cbdca/src/voice.rs#L263)、[SVFの係数とサンプル処理](https://github.com/predicatejp/integral-vsti/blob/9895dce474df487e893402c112fc65a39e7cbdca/src/filter.rs#L106)、[AHDSR更新](https://github.com/predicatejp/integral-vsti/blob/9895dce474df487e893402c112fc65a39e7cbdca/src/envelope.rs#L190)、[最終出力と遅延・Mix](https://github.com/predicatejp/integral-vsti/blob/9895dce474df487e893402c112fc65a39e7cbdca/src/synth.rs#L284)。
 
 ## 個別の省略案
 

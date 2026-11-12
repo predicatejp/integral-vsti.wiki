@@ -1,6 +1,6 @@
 # エフェクタの選択・非表示・交換ボタン
 
-対象: [PR #90](https://github.com/predicatejp/sample-vsti/pull/90)、コミット `ef93c34b3972dc51cca6512c8d60096aff05ae65`。比較元mainは `0748dd3a163d523412c9ff78d0d659508b470b0d`。
+対象: [PR #90](https://github.com/predicatejp/integral-vsti/pull/90)、コミット `ef93c34b3972dc51cca6512c8d60096aff05ae65`。比較元mainは `0748dd3a163d523412c9ff78d0d659508b470b0d`。
 
 エフェクタ一覧を **Off / Chorus / Compressor / Delay / Distortion / Phaser / Reverb** に揃えた。GUIとホストに公開するVST3パラメーターで同じ順序を使用する。DistortionのClipperは **Soft / Hard** の2択とし、バイパスはスロットのOffで行う。選択番号の変更に合わせて保存形式はv33とする。 DelayのStereo方式は **Dual / Cross / PP-L / PP-R** と表示する。Dualは左右独立の帰還を示す。
 
@@ -12,13 +12,13 @@ DistortionのClipper、DelayのStereoは内部ノブと同じ行の左側に置�
 
 1430×740、Linux X11・MesaソフトウェアOpenGLで実ウィンドウを描画した操作試験の画像。
 
-![エフェクタの選択順と右端の交換ボタン](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-effect-slots-2026-11-11/gui-effects-menu.png)
+![エフェクタの選択順と右端の交換ボタン](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-effect-slots-2026-11-11/gui-effects-menu.png)
 
-![ClipperとGain・Mixを同じ行に配置](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-effect-slots-2026-11-11/gui-distortion.png)
+![ClipperとGain・Mixを同じ行に配置](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-effect-slots-2026-11-11/gui-distortion.png)
 
-![StereoとTime・Feedback・Mixを同じ行に配置](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-effect-slots-2026-11-11/gui-delay.png)
+![StereoとTime・Feedback・Mixを同じ行に配置](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-effect-slots-2026-11-11/gui-delay.png)
 
-![全スロットOffで内部コントロールを非表示](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-effect-slots-2026-11-11/gui-effects-off.png)
+![全スロットOffで内部コントロールを非表示](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-effect-slots-2026-11-11/gui-effects-off.png)
 
 ## ローカル検証
 

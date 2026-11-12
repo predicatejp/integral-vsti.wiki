@@ -57,12 +57,12 @@ Softのベース演奏は6.14%、Hardのリード演奏は6.90%、Gain／Mixの�
 
 ## 記録
 
-- [performance.json](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/performance.json)
-- [performance.log](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/performance.log)
-- [harness.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/harness.rs)
-- [tests.log](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/tests.log)
-- [clippy.log](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/clippy.log)
-- [gui.log](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/gui.log)
-- [validator.log](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/validator.log)
-- [windows.log](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/windows.log)
-- [bench-tests.log](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/bench-tests.log)
+- [performance.json](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/performance.json)
+- [performance.log](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/performance.log)
+- [harness.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/harness.rs)
+- [tests.log](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/tests.log)
+- [clippy.log](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/clippy.log)
+- [gui.log](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/gui.log)
+- [validator.log](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/validator.log)
+- [windows.log](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/windows.log)
+- [bench-tests.log](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-adaa2-only-2026-11-03/bench-tests.log)

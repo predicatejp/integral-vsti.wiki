@@ -26,17 +26,17 @@ python tools/bench_plugin.py --before baseline.so --after candidate.so --binary 
 
 ## ダウンロード
 
-- [checksums.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/checksums.json)
-- [final-execution-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-execution-plan.json)
-- [final-frozen-source-before-r61.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-frozen-source-before-r61.json)
-- [final-frozen-source.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-frozen-source.json)
-- [final-validation-manifest.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-validation-manifest.json)
-- [final-validation-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-validation-plan.json)
-- [final2-execution-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final2-execution-plan.json)
-- [measured-sources-manifest.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/measured-sources-manifest.json)
-- [measured-sources.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/measured-sources.tar.gz)
-- [reproduction-bases.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/reproduction-bases.tar.gz)
-- [reproduction-tools.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/reproduction-tools.tar.gz)
+- [checksums.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/checksums.json)
+- [final-execution-plan.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-execution-plan.json)
+- [final-frozen-source-before-r61.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-frozen-source-before-r61.json)
+- [final-frozen-source.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-frozen-source.json)
+- [final-validation-manifest.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-validation-manifest.json)
+- [final-validation-plan.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final-validation-plan.json)
+- [final2-execution-plan.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/final2-execution-plan.json)
+- [measured-sources-manifest.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/measured-sources-manifest.json)
+- [measured-sources.tar.gz](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/measured-sources.tar.gz)
+- [reproduction-bases.tar.gz](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/reproduction-bases.tar.gz)
+- [reproduction-tools.tar.gz](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/reproduction/reproduction-tools.tar.gz)
 
 ## 測定と最終検証の区別
 

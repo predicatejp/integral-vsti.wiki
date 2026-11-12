@@ -30,7 +30,7 @@
 
 ## 元データ
 
-[固定特性JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-static.json) · [固定インパルスNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-static.npz) · [時変JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-ltv.json) · [時変波形・スペクトルNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-ltv.npz)
+[固定特性JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-static.json) · [固定インパルスNPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-static.npz) · [時変JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-ltv.json) · [時変波形・スペクトルNPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-ltv.npz)
 
 ## PH04: 係数の保持と補間
 
@@ -46,7 +46,7 @@ a,bの線形補間は単位円の内側を通るため微小な減衰を持つ�
 
 [[assets/effects-2026-11-05/eq_phaser/figures/phaser-control-rate.png|alt=係数更新間隔と補間]]
 
-[制御間隔JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-control-rate.json) · [差スペクトルNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-control-rate.npz)
+[制御間隔JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-control-rate.json) · [差スペクトルNPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-control-rate.npz)
 
 ## PH05: 帰還内の1サンプルと代数解
 
@@ -69,7 +69,7 @@ a,bの線形補間は単位円の内側を通るため微小な減衰を持つ�
 
 [[assets/effects-2026-11-05/eq_phaser/figures/phaser-second-energy.png|alt=二次APのエネルギー]]
 
-[帰還・二次APの測定JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-second.json) · [応答・エネルギーNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-second.npz)
+[帰還・二次APの測定JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-second.json) · [応答・エネルギーNPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-second.npz)
 
 ## PH07: Dryを帰還前・帰還後から取る違い
 
@@ -79,7 +79,7 @@ a,bの線形補間は単位円の内側を通るため微小な減衰を持つ�
 
 帰還後の信号をDryに使うと、APの位相が奇数πの位置でMix0.5の分子が0になり、深いノッチを保つ。帰還前のDryでは、帰還によるWetの増幅も混合に入るので同じ打消し条件にならない。1サンプル帰還と代数解の差も別々に示した。プロットの有限なノッチ深さは200000点の周波数グリッドによるもので、解析的な零点の下限ではない。
 
-[解析条件JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-dry-tap.json) · [複素応答NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-dry-tap.npz)
+[解析条件JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-dry-tap.json) · [複素応答NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-dry-tap.npz)
 
 ## PH08: 係数設計f64・状態と演算f32
 
@@ -97,7 +97,7 @@ f64入力を基準とし、f32側では処理前の入力量子化も差に含�
 
 出力領域の再利用は別に検証した。32/256frameに加えて1/127/511frameで、全サンプルと後続128frameの出力が各精度内でto_bits一致した。DSP状態を保持しながら出力バッファだけを上書きする条件である。
 
-[混合精度45条件のJSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json) · [混合精度の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-error.png)
+[混合精度45条件のJSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json) · [混合精度の比較図](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-error.png)
 
 ## PH09: 左右のLFO位相とモノ合成
 
@@ -116,13 +116,13 @@ Side比はE(S)/(E(M)+E(S))。左右差を増やすと相関が下がり、モノ
 
 [[assets/effects-2026-11-05/eq_phaser/figures/phaser-stereo-mono.png|alt=ステレオとモノ合成]]
 
-[条件・相関・RMS JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-stereo-mono.json) · [PSD NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-stereo-mono.npz)
+[条件・相関・RMS JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-stereo-mono.json) · [PSD NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-stereo-mono.npz)
 
 ## PH10: 帰還を含む状態エネルギーの照合
 
 [方式の保存式](Effects-Phaser-Methods-2026-11-05#正規化状態と帰還の無入力安定性)を、44.1/48/96 kHz、1/6/12段、各2000組の係数・内部状態・帰還量で照合した。Latticeの1サンプル帰還と代数解、Schurの1サンプル帰還について、恒等式の最大絶対残差は7.44e−15だった。帰還量は各時点で絶対値0.95以下とした。これは局所状態式の数値検証で、CPU測定や任意信号の瞬間ピーク上限ではない。
 
-[検証コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/check_feedback_energy.rs) · [全条件の残差JSONL](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-energy.jsonl)
+[検証コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/check_feedback_energy.rs) · [全条件の残差JSONL](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/phaser-feedback-energy.jsonl)
 
 ## PH11: 補間差の入力依存性
 
@@ -134,7 +134,7 @@ PH04のLattice6段・帰還0.7・Mix0.5・80〜4000 Hz・左右LFO90度を維持
 
 96 kHzでは同じ64sampleが半分の時間になり、1 kHz正弦波の差は−72.32 dB、雑音−82.25 dB、クリック−85.86 dBとなった。制御間隔をsample数と実時間の両方で指定し、LFO速度・入力帯域・帰還量と合わせて選ぶ必要がある。
 
-[全条件のJSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-dependence.json) · [固定条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-plan.json) · [雑音・クリックの図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/figures/control-input-transients.png) · [再現コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/analyze_control_inputs.py)
+[全条件のJSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-dependence.json) · [固定条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-plan.json) · [雑音・クリックの図](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/figures/control-input-transients.png) · [再現コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/analyze_control_inputs.py)
 
 ## PH12: プラックと持続コードの聴取例
 
@@ -144,19 +144,19 @@ PH04のLattice6段・帰還0.7・Mix0.5・80〜4000 Hz・左右LFO90度を維持
 
 | 方式・段数・帰還 | プラック | 持続コード | 帰還0の場合のノッチ数 |
 |---|---|---|---:|
-| Dry | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-dry.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-dry.wav) | — |
-| 1次4段 / 0 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap1-4-fb0.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap1-4-fb0.wav) | 2 |
-| 1次8段 / 0 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap1-8-fb0.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap1-8-fb0.wav) | 4 |
-| 2次2段 / 0 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-2-fb0.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-2-fb0.wav) | 2 |
-| 2次4段 / 0 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-4-fb0.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-4-fb0.wav) | 4 |
-| 2次8段 / 0 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-8-fb0.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-8-fb0.wav) | 8 |
-| 1次8段 / +0.7 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap1-8-fbp07.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap1-8-fbp07.wav) | — |
-| 1次8段 / −0.7 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap1-8-fbm07.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap1-8-fbm07.wav) | — |
-| 2次4段 / +0.7 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-4-fbp07.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-4-fbp07.wav) | — |
-| 2次4段 / −0.7 | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-4-fbm07.wav) | [WAV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-4-fbm07.wav) | — |
+| Dry | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-dry.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-dry.wav) | — |
+| 1次4段 / 0 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap1-4-fb0.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap1-4-fb0.wav) | 2 |
+| 1次8段 / 0 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap1-8-fb0.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap1-8-fb0.wav) | 4 |
+| 2次2段 / 0 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-2-fb0.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-2-fb0.wav) | 2 |
+| 2次4段 / 0 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-4-fb0.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-4-fb0.wav) | 4 |
+| 2次8段 / 0 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-8-fb0.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-8-fb0.wav) | 8 |
+| 1次8段 / +0.7 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap1-8-fbp07.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap1-8-fbp07.wav) | — |
+| 1次8段 / −0.7 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap1-8-fbm07.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap1-8-fbm07.wav) | — |
+| 2次4段 / +0.7 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-4-fbp07.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-4-fbp07.wav) | — |
+| 2次4段 / −0.7 | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-pluck-ap2-4-fbm07.wav) | [WAV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/phaser-chord-ap2-4-fbm07.wav) | — |
 
 EQ例を含む全25ファイルへ共通+1.69337 dBを掛け、丸め前の全体最大ピークを−1 dBFSに揃えた。個別RMS/peak正規化は行わず、帰還や混合による実際の音量差を残す。すべて入力と同じ出力時刻で保存し、オールパスの周波数依存位相は補正しない。1次4段対2次2段、1次8段対2次4段は帰還なしで同じノッチ数を持つが、Qと位相の形は異なる。
 
-[各WAVの設定・実際のRMS・peak・SHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-examples.json) · [レベルと波形の図](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/figures/listening-examples.png) · [再現コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/create_listening_examples.py)
+[各WAVの設定・実際のRMS・peak・SHA256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-examples.json) · [レベルと波形の図](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/figures/listening-examples.png) · [再現コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/create_listening_examples.py)
 
-[WAVヘッダー・全hash・24-bit復号後のレベル検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-validation.json)
+[WAVヘッダー・全hash・24-bit復号後のレベル検証](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-validation.json)

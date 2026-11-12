@@ -70,12 +70,12 @@ ff680ffの32サンプル区間と、0365d80の64サンプル区間をWindows x86
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/after.patch)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/before.patch)
-- [chunk32-windows-assembly.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/chunk32-windows-assembly.json)
-- [chunk32-windows-assembly.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/chunk32-windows-assembly.txt)
-- [chunk64-windows-assembly.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/chunk64-windows-assembly.json)
-- [chunk64-windows-assembly.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/chunk64-windows-assembly.txt)
-- [confirmation.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/confirmation.json)
-- [metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/metadata.json)
-- [performance.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/performance.json)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/after.patch)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/before.patch)
+- [chunk32-windows-assembly.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/chunk32-windows-assembly.json)
+- [chunk32-windows-assembly.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/chunk32-windows-assembly.txt)
+- [chunk64-windows-assembly.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/chunk64-windows-assembly.json)
+- [chunk64-windows-assembly.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/chunk64-windows-assembly.txt)
+- [confirmation.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/confirmation.json)
+- [metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/metadata.json)
+- [performance.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W4-chunk64/performance.json)

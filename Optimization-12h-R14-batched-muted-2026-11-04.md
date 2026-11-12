@@ -54,9 +54,9 @@ stress: 9条件、最大絶対誤差 0。時間・位相・振幅の位置合わ
 
 ## 再現資料
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/statistics.md)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/before.patch)
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/after.patch)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/audio/audio.json)
-- [stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/stress/audio.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/statistics.md)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/before.patch)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/after.patch)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/audio/audio.json)
+- [stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R14-batched-muted/stress/audio.json)

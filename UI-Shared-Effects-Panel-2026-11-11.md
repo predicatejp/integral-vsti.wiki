@@ -2,7 +2,7 @@
 
 実装コミット: `2c3f9545dd3db4284b9ccefb43123accc4624853`。比較元main: `3882794473072159072dd927d4a1a8f98e3de98b`。
 
-[PR #91](https://github.com/predicatejp/sample-vsti/pull/91)
+[PR #91](https://github.com/predicatejp/integral-vsti/pull/91)
 
 3スロットを1つのEffectsパネルへまとめ、Oscillatorと同じ描画関数で外枠と見出しを描く。スロットは同じ高さで並べ、水平の区切り線を引く。各スロットの種類選択と交換ボタンは見出し行に置く。Offのスロットでは内部コントロールを表示せず、スロット名を薄く表示する。
 
@@ -38,17 +38,17 @@ Chorusは遅延回路の設定とLFO設定、Compressorは圧縮カーブと時�
 
 Linux X11・MesaソフトウェアOpenGLで1172×728pxの実ウィンドウを描画した。
 
-![Compressorの3列×2段と共通Mix](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-compressor.png)
+![Compressorの3列×2段と共通Mix](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-compressor.png)
 
-![Chorusの遅延設定・LFO設定と共通Mix](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-chorus.png)
+![Chorusの遅延設定・LFO設定と共通Mix](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-chorus.png)
 
-![Phaserの2×2配置と共通Mix](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-phaser.png)
+![Phaserの2×2配置と共通Mix](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-phaser.png)
 
-![Delayの選択欄とTime・Fdbkの縦列](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-delay.png)
+![Delayの選択欄とTime・Fdbkの縦列](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-delay.png)
 
-![Distortionの選択欄とGain・Mix](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-distortion.png)
+![Distortionの選択欄とGain・Mix](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-distortion.png)
 
-![ReverbのSize・Dec・Dampと共通Mix](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-reverb.png)
+![ReverbのSize・Dec・Dampと共通Mix](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-shared-effects-2026-11-11/gui-reverb.png)
 
 ## ローカル検証
 

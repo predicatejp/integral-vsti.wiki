@@ -139,11 +139,11 @@ Detune −100〜100 centを1 cent間隔201値、正弦波1/4周期1024区間/102
 
 | PR | 本体追加/削除（コメント含む、テストと生成データ除く） | テスト追加/削除 |
 |---|---:|---:|
-| [#16](https://github.com/predicatejp/sample-vsti/pull/16) | +61 / −0 | +34 / −0 |
-| [#17](https://github.com/predicatejp/sample-vsti/pull/17) | +9 / −0 | +57 / −0 |
-| [#18](https://github.com/predicatejp/sample-vsti/pull/18) | +65 / −28 | +30 / −0 |
-| [#19](https://github.com/predicatejp/sample-vsti/pull/19) | +68 / −9 | +52 / −0 |
-| [#20](https://github.com/predicatejp/sample-vsti/pull/20) | +30 / −2 | +43 / −4 |
+| [#16](https://github.com/predicatejp/integral-vsti/pull/16) | +61 / −0 | +34 / −0 |
+| [#17](https://github.com/predicatejp/integral-vsti/pull/17) | +9 / −0 | +57 / −0 |
+| [#18](https://github.com/predicatejp/integral-vsti/pull/18) | +65 / −28 | +30 / −0 |
+| [#19](https://github.com/predicatejp/integral-vsti/pull/19) | +68 / −9 | +52 / −0 |
+| [#20](https://github.com/predicatejp/integral-vsti/pull/20) | +30 / −2 | +43 / −4 |
 
 全改善前からの本体ロジック・コメントの差分は+231/−37行。別途テーブル319行、生成器41行、計測・手順を追加。依存関係・VST3 ABI・パラメーター・保存形式・GUIの変更なし。共有テーブルは9808 bytes。キャッシュは固定長のStateに保持し、音声処理中の確保はない。Windows/DAWでの速度・聴感は未測定。
 

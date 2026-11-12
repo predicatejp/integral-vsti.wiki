@@ -4,7 +4,7 @@
 
 # Limiter の試作
 
-[方式比較の調査記録](Effects-Limiter-2026-11-05)を基に、左右 sample peak の最大値窓と矩形平均を使う固定先読み方式を実装した。[PR #78](https://github.com/predicatejp/sample-vsti/pull/78)、対象コミットは [`a02d90f915f5b49727f3bbea951e4c0aa2376495`](https://github.com/predicatejp/sample-vsti/commit/a02d90f915f5b49727f3bbea951e4c0aa2376495)。
+[方式比較の調査記録](Effects-Limiter-2026-11-05)を基に、左右 sample peak の最大値窓と矩形平均を使う固定先読み方式を実装した。[PR #78](https://github.com/predicatejp/integral-vsti/pull/78)、対象コミットは [`a02d90f915f5b49727f3bbea951e4c0aa2376495`](https://github.com/predicatejp/integral-vsti/commit/a02d90f915f5b49727f3bbea951e4c0aa2376495)。
 
 ## 処理配置と方式
 
@@ -52,17 +52,17 @@ VST3では Off/On を変更点で切り替え、他の追加パラメーター�
 
 既存の941×672部分の配置を保ち、右側へ専用パネルを追加した。全体は1238×672ピクセル。
 
-![Limiter の操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/limiter.png)
+![Limiter の操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/limiter.png)
 
 ローカル検証は Rust 115テスト、fmt、Clippy、2種類の standalone benchmark のコンパイルが成功。公式 SDK を使う ABI 試験では float32/64・100インスタンス・ノート・オートメーション・保存復元・ライフサイクルを検証し、既存音声の参照にも申告遅延を反映した。GUI は全38設定の実マウス操作、編集通知、再表示と復元を確認した。
 
 追加 DSP 試験は44.1/48/96 kHzでの起動直後・急なCeiling/Input Gain/Release変更時の sample peak 上限、左右連動、Offの純遅延、切替時の信号継続、停止時の履歴消去、サンプル単位と可変ブロックの一致を検証する。保存試験は追加4設定の境界外・非有限値と非現行バージョンの拒否を確認する。
 
-実装: [Limiter](https://github.com/predicatejp/sample-vsti/blob/a02d90f915f5b49727f3bbea951e4c0aa2376495/src/limiter.rs)、[パラメーター](https://github.com/predicatejp/sample-vsti/blob/a02d90f915f5b49727f3bbea951e4c0aa2376495/src/parameters.rs)。追加依存は0。mainとの差分は17ファイル、580行追加・118行削除。
+実装: [Limiter](https://github.com/predicatejp/integral-vsti/blob/a02d90f915f5b49727f3bbea951e4c0aa2376495/src/limiter.rs)、[パラメーター](https://github.com/predicatejp/integral-vsti/blob/a02d90f915f5b49727f3bbea951e4c0aa2376495/src/parameters.rs)。追加依存は0。mainとの差分は17ファイル、580行追加・118行削除。
 
 ## 試聴と測定
 
-[PR #78](https://github.com/predicatejp/sample-vsti/pull/78)
+[PR #78](https://github.com/predicatejp/integral-vsti/pull/78)
 
 ビルドは`dev-a02d90f915f5b49727f3bbea951e4c0aa2376495`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 

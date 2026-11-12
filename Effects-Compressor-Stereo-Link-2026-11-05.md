@@ -17,7 +17,7 @@
 
 [[assets/effects-2026-11-05/dynamics/results/flow-diagrams/compressor-stereo-link-flow.png|alt=左右検出とgainの共有範囲]]
 
-[図の生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/draw_dynamics_flows.py)。
+[図の生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/draw_dynamics_flows.py)。
 
 ## 固定位相差
 
@@ -48,13 +48,13 @@
 
 ## 再現資料
 
-[全56音響条件と54条件の既存経路一致](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/audio-metrics.json)、[離散powerの解析式との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/analytic-checks.json)、[解析照合コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/check_stereo_link_analytic.py)、[入力生成・評価](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_stereo_link.py)、[事前計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/PLAN.md)、[Rust処理器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/dynamics.rs)、[CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/main.rs)、[単体テスト結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link-tests.log)。
+[全56音響条件と54条件の既存経路一致](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/audio-metrics.json)、[離散powerの解析式との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/analytic-checks.json)、[解析照合コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/check_stereo_link_analytic.py)、[入力生成・評価](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_stereo_link.py)、[事前計画](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/PLAN.md)、[Rust処理器](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/dynamics.rs)、[CLI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/main.rs)、[単体テスト結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link-tests.log)。
 
-全波形は [0°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-0.npz), [45°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-45.npz), [90°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-90.npz), [135°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-135.npz), [180°](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-180.npz), [位相ドリフト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-drift.npz)、[片側バースト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/unilateral.npz)へ保存した。
+全波形は [0°](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-0.npz), [45°](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-45.npz), [90°](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-90.npz), [135°](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-135.npz), [180°](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-180.npz), [位相ドリフト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/phase-drift.npz)、[片側バースト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/stereo-link/unilateral.npz)へ保存した。
 
 ## CPU費用（初回10ms以上のburn-in）
 
-同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 RMS2方式×4link×3入力とbypass3を同じbinaryで比較した。10ブロック、5秒cooldown、各ブロック内27条件を無作為化、seed2026110504。全18比較をHolm補正した。
 
@@ -83,4 +83,4 @@ RMS IIRのmax-afterはmax-beforeに対し、Bassで+0.115ns/frame（Holm p=0.025
 | comp.rmswindow.max.drums → comp.rmswindow.energy.drums | -0.3618 | [-0.4452, -0.2785] | 2.08e-05 |
 | comp.rmswindow.max.drums → comp.rmswindow.independent.drums | +8.8045 | [+8.6520, +8.9571] | 6e-15 |
 
-差はcandidate−reference、正は処理時間の増加。共有bypassは差し引かない。[全試行・統計・環境](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX04-performance.json)、[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-stereo-link-plan.json)、[図表生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_followup_performance.py)。
+差はcandidate−reference、正は処理時間の増加。共有bypassは差し引かない。[全試行・統計・環境](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX04-performance.json)、[固定plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-stereo-link-plan.json)、[図表生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_followup_performance.py)。

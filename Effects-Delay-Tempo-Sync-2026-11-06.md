@@ -126,15 +126,15 @@ Contextには専用のseekフラグがない。再生中の前回位置と実際
 
 ## 検証結果と次の実装時の確認項目
 
-今回の解析モデルでは、2条件×6,001時刻を計算した。累積拍方式の経過拍数と目標1拍の最大差は`2.22×10⁻¹⁶`。2つの入力目印の読出し時刻は独立な解析解と一致した。6音価×3修飾×6BPMの換算も照合した。[計算結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/results.json)
+今回の解析モデルでは、2条件×6,001時刻を計算した。累積拍方式の経過拍数と目標1拍の最大差は`2.22×10⁻¹⁶`。2つの入力目印の読出し時刻は独立な解析解と一致した。6音価×3修飾×6BPMの換算も照合した。[計算結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/results.json)
 
 実装時は、一定テンポ・段差・ランプ、付点／三連と拍子変更、block先頭／途中の更新、可変長・0サンプル、Context欠損／復帰、停止中ライブ演奏、seek／loop、履歴上限を確認する。音符長換算と曲位相同期をそれぞれ評価し、テンポ変更時の波形は既存のTime変更方式と同じ条件で比較する。
 
 ## 再現資料・一次資料
 
-- [再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/reproduction.tar.gz)、[収録内容のSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/manifest.json)
-- [図と数式の再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/README.md)
-- [解析コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/analyze.py)、[全時刻CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/read-positions.csv)、[環境](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/environment.json)、[基準コミット](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/context.json)
+- [再現一式](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/reproduction.tar.gz)、[収録内容のSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/manifest.json)
+- [図と数式の再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/README.md)
+- [解析コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/analyze.py)、[全時刻CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/read-positions.csv)、[環境](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/environment.json)、[基準コミット](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/tempo-sync/context.json)
 - [Steinberg ProcessContext](https://steinbergmedia.github.io/vst3_doc/vstinterfaces/structSteinberg_1_1Vst_1_1ProcessContext.html)
 - [Steinberg IProcessContextRequirements](https://steinbergmedia.github.io/vst3_doc/vstinterfaces/classSteinberg_1_1Vst_1_1IProcessContextRequirements.html)
 - [参照した3.8.1のContext定義](https://github.com/steinbergmedia/vst3_pluginterfaces/blob/4f547e8e102b47de4a8b8aaf343c73b700786372/vst/ivstprocesscontext.h)、[要求API定義](https://github.com/steinbergmedia/vst3_pluginterfaces/blob/4f547e8e102b47de4a8b8aaf343c73b700786372/vst/ivstaudioprocessor.h)

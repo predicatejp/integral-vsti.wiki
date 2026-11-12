@@ -42,9 +42,9 @@
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/after.patch)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/before.patch)
-- [multiqueue/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/multiqueue/audio.json)
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/paired.json)
-- [sample32/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/sample32/audio.json)
-- [source-metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/source-metadata.json)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/after.patch)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/before.patch)
+- [multiqueue/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/multiqueue/audio.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/paired.json)
+- [sample32/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/sample32/audio.json)
+- [source-metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R37-constant-automation/source-metadata.json)

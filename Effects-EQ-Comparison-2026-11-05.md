@@ -32,7 +32,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 固定3段のTDF2対DF1は−1.7677 ns、対応差95%CI [−1.9482,−1.5872]、p Holm=5.52e−8。SVF対DF1は+0.5407 ns、p Holm=0.00410。毎sample更新のTDF2では1つの大きい観測値も保持され、中央値24.431 nsに対し平均25.576 nsとなった。DF1との差のp Holm=0.765であり、同等性を示す結果ではない。
 
-[全条件の統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-statistics.md) · [生値・実行順・環境JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH01-plan.json)
+[全条件の統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-statistics.md) · [生値・実行順・環境JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-performance.json) · [事前登録plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH01-plan.json)
 
 ## EQPH01-C3S: 3秒burn-inによる独立確認
 
@@ -52,7 +52,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 図は各実験の対応差と95%CIを、その実験のreference平均で割った値。±10%以内は線形、それより外は対数の横軸とし、FIRの大きい差と小さい実装差を同時に示す。塗りつぶしは各族内のHolm補正後p<0.05、白抜きは差未検出を表す。
 
-[今回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-comparison.json)
+[今回の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH01-C3S-comparison.json)
 
 ## EQPH03: 同一IRの直接和とFFT分割
 
@@ -74,7 +74,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 すべて同じ係数を使うので振幅特性やFIRの近似誤差は変わらない。実装の照合ではblock1/127/256/511で直接和との差が最大9.01e−14未満。分割方式は本試作の整数遅延を整合して比較した。
 
-[全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH03-plan.json) · [直接和との照合ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-fir-convolution-tests.log)
+[全統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-performance.json) · [事前登録plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH03-plan.json) · [直接和との照合ログ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-fir-convolution-tests.log)
 
 ### EQPH03-C3S: 3秒burn-inの独立確認
 
@@ -92,7 +92,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 [[assets/effects-2026-11-05/eq_phaser/figures/EQPH03-C3S-confirmation.png|alt=FIR計算法の初回と3秒burn-in確認]]
 
-[今回の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-comparison.json)
+[今回の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-performance.json) · [事前登録plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-plan.json) · [初回との照合JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH03-C3S-comparison.json)
 
 ## EQPH04: 既知LFOの係数補間
 
@@ -108,7 +108,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 [[assets/effects-2026-11-05/eq_phaser/figures/eq-interpolation-performance.png|alt=EQ係数の保持と補間の負荷]]
 
-[全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-statistics.md) · [生値と実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH04-plan.json)
+[全統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-statistics.md) · [生値と実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-performance.json) · [事前登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH04-plan.json)
 
 ## EQPH04-C3S: 既知LFOの係数補間の独立確認
 
@@ -126,7 +126,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 各点と95%CIは各実験内の対応差であり、初回と今回の平均差に対する検定ではない。音響差と、未来の端点が既知であるLFOの前提はEQ10の条件を維持する。
 
-[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-comparison.json)
+[確認の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-performance.json) · [確認plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH04-C3S-comparison.json)
 
 ## EQPH05: 演算精度と出力領域の再利用
 
@@ -137,7 +137,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 | TDF2 | 3.848 ns | 3.920 ns | 3.603 ns | 3.785 ns |
 | SVF | 5.358 ns | 10.568 ns | 5.222 ns | 10.272 ns |
 
-256frameでのf32−f64差はTDF2で+0.183 ns（p Holm=2.81e−5）、SVFで+5.050 ns（p Holm=6.27e−12）。このSVF配列配置をLLVMがf32で複雑な4lane命令へまとめ、shuffleとstack退避が増えた。対応するhot loopの静的命令数はf32=177/f64=86、shuffle数64/4、stackメモリー参照31/17だった。静的個数は実行サイクル数ではなく、f32一般の性能を表す結論でもない。[生成命令の集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-svf-assembly-summary.json)と[監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/inspect_svf_assembly.py)で対象binaryのhash・範囲を記録した。
+256frameでのf32−f64差はTDF2で+0.183 ns（p Holm=2.81e−5）、SVFで+5.050 ns（p Holm=6.27e−12）。このSVF配列配置をLLVMがf32で複雑な4lane命令へまとめ、shuffleとstack退避が増えた。対応するhot loopの静的命令数はf32=177/f64=86、shuffle数64/4、stackメモリー参照31/17だった。静的個数は実行サイクル数ではなく、f32一般の性能を表す結論でもない。[生成命令の集計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-svf-assembly-summary.json)と[監査コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/inspect_svf_assembly.py)で対象binaryのhash・範囲を記録した。
 
 [[assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-performance.png|alt=精度と出力領域の負荷]]
 
@@ -145,7 +145,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 [[assets/effects-2026-11-05/eq_phaser/figures/output-workspace-performance.png|alt=出力領域だけを変えた対照]]
 
-[全26条件の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-statistics.md) · [全生値・診断範囲](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH05-plan.json) · [音響差45条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json)
+[全26条件の統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-statistics.md) · [全生値・診断範囲](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-performance.json) · [事前登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH05-plan.json) · [音響差45条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json)
 
 ## EQPH05-C3S: 精度と出力領域の独立確認
 
@@ -160,7 +160,7 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、generic x86-64、`opt-level=3`・`pa
 
 [[assets/effects-2026-11-05/eq_phaser/figures/EQPH05-C3S-confirmation.png|alt=EQPH05の初回と独立確認]]
 
-[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-comparison.json)
+[確認の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-performance.json) · [確認plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH05-C3S-comparison.json)
 
 ## EQPH06: 同じソースでSLPだけを切り替える対照
 
@@ -181,7 +181,7 @@ f32 SVFのhot loopはSLP無効でshuffle64→0、scalar浮動小数点演算15�
 
 3rate×3入力×2EQ形式×6秒を各精度で比較し、全出力サンプルと最終12状態・36係数はbyte一致した。
 
-[全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-statistics.md) · [生値と実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-performance.json) · [事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH06-plan.json) · [精度・最終状態照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-slp-validation.json) · [生成命令の集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-slp-assembly-summary.json)
+[全統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-statistics.md) · [生値と実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-performance.json) · [事前登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/EQPH06-plan.json) · [精度・最終状態照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-slp-validation.json) · [生成命令の集計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-slp-assembly-summary.json)
 
 ## EQPH06-C3S: SLPの独立確認
 
@@ -198,4 +198,4 @@ f32 SVFの短縮、f64 SVFの増加は再確認できた。f32 TDF2と両bypass�
 
 [[assets/effects-2026-11-05/eq_phaser/figures/EQPH06-C3S-confirmation.png|alt=EQPH06の初回と独立確認]]
 
-[確認の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-comparison.json)
+[確認の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-statistics.md) · [全生値・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-performance.json) · [確認plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-plan.json) · [初回との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/EQPH06-C3S-comparison.json)

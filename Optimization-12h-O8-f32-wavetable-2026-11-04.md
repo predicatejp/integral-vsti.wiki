@@ -18,4 +18,4 @@
 
 採用しない。発振器単体の小さい丸め誤差でも、後段の位相変調や高Qフィルタ・Gainを組み合わせた最終出力で大きくなる。通常波形の補間はf64を維持する。
 
-[精度測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O8-f32-wavetable/f32-wavetable-stress/audio.json)・[候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O8-f32-wavetable/f32-wavetable.patch)
+[精度測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O8-f32-wavetable/f32-wavetable-stress/audio.json)・[候補差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O8-f32-wavetable/f32-wavetable.patch)

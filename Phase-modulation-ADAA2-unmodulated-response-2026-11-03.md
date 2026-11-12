@@ -72,10 +72,10 @@ H(f) = exp(−j 2π f/fs) × {sin(π f/fs) / (π f/fs)}²
 
 ## 測定記録
 
-- [358条件の測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/response.csv)
-- [倍音ごとの測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/harmonics.csv)
-- [条件と数値集計](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/summary.json)
-- [周波数特性図 SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/response.svg)
-- [倍音比較図 SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/harmonics.svg)
+- [358条件の測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/response.csv)
+- [倍音ごとの測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/harmonics.csv)
+- [条件と数値集計](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/summary.json)
+- [周波数特性図 SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/response.svg)
+- [倍音比較図 SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-unmodulated-2026-11-03/harmonics.svg)
 
 背景資料：[Gabrielli et al., Antiderivative Antialiasing for Arbitrary Waveform Generation (2022)](https://dangelo.audio/taslp-antialias-waveform)。上記伝達関数と数値は、本実装の分割差分からの導出・測定結果。

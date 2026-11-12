@@ -1,6 +1,6 @@
 # 最終実装の音声精度検証
 
-このページは採用中心版 `4b310e3` の比較記録である。最終配布版 `4aa7f97` で追加した停止済みVoiceの省略は、[R61の独立差分比較](https://github.com/predicatejp/sample-vsti/wiki/Optimization-12h-R61-post-release-cold-2026-11-04)に出力・全状態の一致検証を記録した。比較対象のコミットと測定データは各試験ごとに保持する。
+このページは採用中心版 `4b310e3` の比較記録である。最終配布版 `4aa7f97` で追加した停止済みVoiceの省略は、[R61の独立差分比較](https://github.com/predicatejp/integral-vsti/wiki/Optimization-12h-R61-post-release-cold-2026-11-04)に出力・全状態の一致検証を記録した。比較対象のコミットと測定データは各試験ごとに保持する。
 
 変更前`27ecc45`と採用中心版`4b310e3`を比較した。105条件・90,288,000チャンネルサンプルの最大絶対誤差はfloat64で2.13×10⁻¹⁴、float32変換後で1.42×10⁻¹⁴となり、全条件で目標0.001（−60 dBFS）未満だった。時間合わせ・振幅合わせ・ピーク正規化は行わず、同じ時刻のサンプルを直接比較した。
 
@@ -31,6 +31,6 @@
 
 ## 再現資料
 
-[再現ソースと手順](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/final-audio-reproduction.tar.gz)に固定fixture、追加harness、最終src差分、集計コードを収録した。通常・急変・可変長・高ゲインの各ディレクトリに全条件のaudio.jsonと誤差図を、Envelopeの各ディレクトリに全行CSVとJSONを保存している。入力は既存VST3パラメーターの範囲に沿い、Envelope境界の独立試験ではUI量子化を経ず有限の実単位を設定した。
+[再現ソースと手順](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/final-audio-reproduction.tar.gz)に固定fixture、追加harness、最終src差分、集計コードを収録した。通常・急変・可変長・高ゲインの各ディレクトリに全条件のaudio.jsonと誤差図を、Envelopeの各ディレクトリに全行CSVとJSONを保存している。入力は既存VST3パラメーターの範囲に沿い、Envelope境界の独立試験ではUI量子化を経ず有限の実単位を設定した。
 
-[集約JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-precision-summary.json) / [通常](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-standard/audio.json) / [急変](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-stress/audio.json) / [可変長](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-variable-block/audio.json) / [高ゲイン](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-coherent-attack/audio.json) / [Envelope境界](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-envelope-boundary/boundary.json) / [Envelopeイベント](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-envelope-events/boundary.json)
+[集約JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-precision-summary.json) / [通常](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-standard/audio.json) / [急変](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-stress/audio.json) / [可変長](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-variable-block/audio.json) / [高ゲイン](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-coherent-attack/audio.json) / [Envelope境界](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-envelope-boundary/boundary.json) / [Envelopeイベント](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-audio/audio-envelope-events/boundary.json)

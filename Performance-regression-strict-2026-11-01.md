@@ -82,8 +82,8 @@ Intel Core i9-14900K、Linux x86_64、Rust 1.99.1、CPU 0固定、48 kHz・256�
 
 ## 測定データ
 
-- [standard-before-control.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/performance-regression-strict-2026-11-01/standard-before-control.json)
-- [standard-before.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/performance-regression-strict-2026-11-01/standard-before.json)
-- [standard-after.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/performance-regression-strict-2026-11-01/standard-after.json)
-- [extra-before.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/performance-regression-strict-2026-11-01/extra-before.json)
-- [extra-after.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/performance-regression-strict-2026-11-01/extra-after.json)
+- [standard-before-control.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/performance-regression-strict-2026-11-01/standard-before-control.json)
+- [standard-before.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/performance-regression-strict-2026-11-01/standard-before.json)
+- [standard-after.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/performance-regression-strict-2026-11-01/standard-after.json)
+- [extra-before.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/performance-regression-strict-2026-11-01/extra-before.json)
+- [extra-after.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/performance-regression-strict-2026-11-01/extra-after.json)

@@ -47,6 +47,6 @@ RV03のhalf-spectrum版、96000点IR、48kHz/f64/stereo。32/128/256frame、準�
 
 1/31/32/127/128/256/511frameの49条件でRV03と音声checksum/peak/RMS/latency/状態量が一致し、時間配列の和と測定値も一致した。
 
-- [全コールバック時間・平均時間検定・順序](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/performance-plan.json)
-- [全分位点・最大値・超過件数](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/callback-statistics.json)、[図の時系列](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/callback-traces.npz)
-- [分割照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/validation.json)、[実験ソースと手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/reproduction.tar.gz)
+- [全コールバック時間・平均時間検定・順序](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/performance-plan.json)
+- [全分位点・最大値・超過件数](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/callback-statistics.json)、[図の時系列](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/callback-traces.npz)
+- [分割照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/validation.json)、[実験ソースと手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv06/reproduction.tar.gz)

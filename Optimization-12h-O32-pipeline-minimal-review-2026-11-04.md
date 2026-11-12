@@ -16,7 +16,7 @@ Filter=Noneは先行する分岐で処理を完了して次の区間へ進むた
 
 同じハーネスによる.textは370,960→370,896 bytesへ変わった。pipeline関数の静的命令数は2,333→2,349であり、単純な行数や命令数の差から速度を判断せず、23ケースの対応比較を行う。
 
-[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup.patch) / [独立境界試験](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup-review.json) / [命令集計](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup-assembly.json)
+[差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup.patch) / [独立境界試験](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup-review.json) / [命令集計](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup-assembly.json)
 
 
 ## 性能と最終候補
@@ -55,7 +55,7 @@ Filter=Noneは先行する分岐で処理を完了して次の区間へ進むた
 
 最終候補は `7aaaf35c614ae48751df664e2d7e1ab88ff1112e`。110テストとClippyが成功し、69標準/control音声条件も両精度の全サンプルの数値が一致した。
 
-[全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup.json) / [69音声条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup-standard/audio.json)
+[全測定と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup.json) / [69音声条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/pipeline-cleanup-standard/audio.json)
 
 
 ## 残る小さい検討点
@@ -64,4 +64,4 @@ OUTPUT=falseのADAA helperは、位相・ADAA履歴だけを更新した後に�
 
 生成入口で出力なしを空の配列型として表す案が候補になる。ここでは命令列上の不要な書込みとして記録する。
 
-[該当するADAA命令列](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/adaa-muted-return.asm)
+[該当するADAA命令列](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O32-pipeline-minimal-review/adaa-muted-return.asm)

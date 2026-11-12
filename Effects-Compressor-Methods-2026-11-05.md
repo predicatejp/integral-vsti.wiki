@@ -31,7 +31,7 @@ RMSは平均パワーへ `10 log10` を適用するため、平方根を計算�
 
 一次平滑化は `z[n]=a z[n−1]+(1−a) target[n]`、`a=exp(−1/(τ fs))`。`τ` は変化量の63.2%へ到達する時定数であり、10–90%時間は `τ ln(9)` となる。attack=10msと指定しても、観測対象を振幅、パワー、ゲインdBのどれにするかで応答が異なる。比較では入力条件と観測する量を併記する。
 
-C6は目標減衰量を`r`、release係数を`aR`、attack係数を`aA`として、`h[n]=max(r[n], aR*h[n−1]+(1−aR)*r[n])`、`z[n]=aA*z[n−1]+(1−aA)*h[n]`とする。release後にもattack段を通るため、全体の回復時間はreleaseのノブ値だけでは決まらない。[定常減衰を揃えた6方式の比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Calibrated-2026-11-05)で時間応答とCPU費用を確認した。
+C6は目標減衰量を`r`、release係数を`aR`、attack係数を`aA`として、`h[n]=max(r[n], aR*h[n−1]+(1−aR)*r[n])`、`z[n]=aA*z[n−1]+(1−aA)*h[n]`とする。release後にもattack段を通るため、全体の回復時間はreleaseのノブ値だけでは決まらない。[定常減衰を揃えた6方式の比較](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-Calibrated-2026-11-05)で時間応答とCPU費用を確認した。
 
 ## 左右の連動
 
@@ -39,6 +39,6 @@ C6は目標減衰量を`r`、release係数を`aR`、attack係数を`aA`として
 
 RMSで「瞬時powerのmax→平均」と「左右別に平均→max」を入れ替えると結果は変わる。例えば同振幅・90°位相差の正弦波では、連続時間の平均powerは前者が `A²(1/2+1/π)`、後者が `A²/2` となる。この差を、左右へ同じゲインを掛けるという意味のlinkと区別する。
 
-方式の選択は[実験](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Experiments-2026-11-05)と[比較表](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Comparison-2026-11-05)を参照する。
+方式の選択は[実験](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-Experiments-2026-11-05)と[比較表](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-Comparison-2026-11-05)を参照する。
 
-[Threshold・Ratio・Makeupの段差と連続変更](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Automation-2026-11-05)では、平滑化の位置が設定変更へ与える影響を54条件で確認した。
+[Threshold・Ratio・Makeupの段差と連続変更](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-Automation-2026-11-05)では、平滑化の位置が設定変更へ与える影響を54条件で確認した。

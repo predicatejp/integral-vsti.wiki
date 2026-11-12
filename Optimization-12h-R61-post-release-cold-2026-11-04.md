@@ -32,7 +32,7 @@ R60は発音終了後の定常負荷を66.56〜86.23%削減したが、標準3�
 
 発音終了後の6条件はSine/1Voice、Saw/1Voice、Saw/8Voice、Noise/8Voice、Noise/32Voice、Sine/32Voice。Unison=1、Detune=0、Filter=None、Clipper=None、Osc1のみ0dB、Master=-6dB、両release=100ms。全Voiceを準備区間で発音させ、0.1秒にNote Offする。測定区間の出力はゼロであり、発音履歴を持つ停止済みVoiceの処理時間を測る。
 
-固定した候補・測定条件は [pre-registration.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/pre-registration.json)、精度結果は [precision-summary.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/precision-summary.json)、測定用source/binary hashは [prepared-benchmarks.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/prepared-benchmarks.json) に保存した。
+固定した候補・測定条件は [pre-registration.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/pre-registration.json)、精度結果は [precision-summary.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/precision-summary.json)、測定用source/binary hashは [prepared-benchmarks.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/prepared-benchmarks.json) に保存した。
 
 ## 性能結果と判断
 
@@ -60,11 +60,11 @@ Saw Bassの対応差95%区間は+0.021127〜+0.076520 ns/frame、Holm補正p=0.0
 
 R60で有意悪化したSine Mono・Saw Chords・Hard Leadは、R61では有意差を検出しなかった。これは同等性の証明ではなく、異なる試験間の差そのものに有意性を主張するものでもない。R61と固定比較元の測定を基に、発音中の微小な増加を受け入れて大きい停止後の削減を得る判断とした。停止後の削減率を発音中の通常負荷の改善率として扱わない。
 
-全29条件の統計量は [統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/statistics.md)、ブロックごとの全値・実行順・コンパイラ・source/binary hashは [standard-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/standard-paired.json) と [post-release-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/post-release-paired.json) に保存した。
+全29条件の統計量は [統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/statistics.md)、ブロックごとの全値・実行順・コンパイラ・source/binary hashは [standard-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/standard-paired.json) と [post-release-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/post-release-paired.json) に保存した。
 
 ## 採用コミットとの対応
 
-採用コミットは `4aa7f97eb39324644ef9dd13d0eba16ff00f8f51`。測定候補と採用コミットの `src/voice.rs` はバイト単位で一致し、追加されたSynthesizerの差分はテストモジュール内だけである。測定ソースとコミットの対応、差分のhash、回帰確認は [採用記録](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/adoption.json) に記録した。
+採用コミットは `4aa7f97eb39324644ef9dd13d0eba16ff00f8f51`。測定候補と採用コミットの `src/voice.rs` はバイト単位で一致し、追加されたSynthesizerの差分はテストモジュール内だけである。測定ソースとコミットの対応、差分のhash、回帰確認は [採用記録](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/adoption.json) に記録した。
 
 ## 持続する回帰試験
 
@@ -72,11 +72,11 @@ R60で有意悪化したSine Mono・Saw Chords・Hard Leadは、R61では有意�
 
 ## 添付資料
 
-- [再現スクリプト・測定時ソース・固定条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/reproduction.tar.gz)
-- [製品の差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/candidate.patch)
-- [持続回帰テストの差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/regression-test.patch)
-- [Voice全状態の比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/state-precision.json)
-- [Synthesizer全状態の比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/synth-state-precision.json)
-- [標準69条件の全精度結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/audio-standard/audio.json)
-- [急変12条件の全精度結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/audio-stress/audio.json)
-- [可変長9条件の全精度結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/audio-batch/audio.json)
+- [再現スクリプト・測定時ソース・固定条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/reproduction.tar.gz)
+- [製品の差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/candidate.patch)
+- [持続回帰テストの差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/regression-test.patch)
+- [Voice全状態の比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/state-precision.json)
+- [Synthesizer全状態の比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/synth-state-precision.json)
+- [標準69条件の全精度結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/audio-standard/audio.json)
+- [急変12条件の全精度結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/audio-stress/audio.json)
+- [可変長9条件の全精度結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R61-post-release-cold/audio-batch/audio.json)

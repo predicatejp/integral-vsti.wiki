@@ -58,9 +58,9 @@ stress: 12条件、最大絶対誤差 0。時間・位相・振幅の位置合�
 
 ## 再現資料
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/statistics.md)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/before.patch)
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/after.patch)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/audio/audio.json)
-- [stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/stress/audio.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/statistics.md)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/before.patch)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/after.patch)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/audio/audio.json)
+- [stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R12-enabled-settings/stress/audio.json)

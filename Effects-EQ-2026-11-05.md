@@ -17,11 +17,11 @@ EQの選択は、処理の軽さ、操作中の挙動、低域の数値精度、
 
 追加実験では、固定時に安定なDF1/TDF2でも急な係数切替で発散する条件を確認した。SVFは無入力時に同じ状態座標でノルム非増加（非拡大）の性質を持ち、既知LFOの係数補間とも組み合わせられる。FIRはFFT分割で処理負荷を減らせる。本試作の逐次FFT入口はPサンプルの信号遅延を持ち、完成した入力blockを処理する入口のスケジュールと区別する。最小位相化は振幅をほぼ保ちながら前鳴りを減らす別の選択となる。f32化はメモリを減らしたが、速度は構造と生成命令に依存した。
 
-[再現手順と独立試作ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/REPRODUCE.md) · [再現アーカイブ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.tar.gz)
+[再現手順と独立試作ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/REPRODUCE.md) · [再現アーカイブ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.tar.gz)
 
-[アーカイブSHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.sha256) · [各ファイルのhash一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/reproduction-manifest.json)
+[アーカイブSHA256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.sha256) · [各ファイルのhash一覧](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/reproduction-manifest.json)
 
-[独立展開からの再現監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.json) · [ビルド・機能検証ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.log)
+[独立展開からの再現監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.json) · [ビルド・機能検証ログ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.log)
 
 ## 目的から比較資料を選ぶ
 

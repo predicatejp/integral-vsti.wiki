@@ -40,7 +40,7 @@ PMは24.25%、Squareは8.83%、Hardは7.49%短縮した。一方、Triangleは14
 
 標準57条件、可変長・Random・Noise・再発音・Clipper切替を含む9条件の出力はf64/f32とも数値として全サンプル一致した。107テストとClippyも成功した。さらに系列入口の無効レートでは無音・状態保持とする境界検証を加えた。
 
-[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline.patch) / [入口検証を含む差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-safe.patch) / [標準音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-standard/audio.json) / [9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-stress/audio.json)
+[全ブロックと統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline.json) / [測定ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline.patch) / [入口検証を含む差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-safe.patch) / [標準音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-standard/audio.json) / [9境界条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-pipeline-stress/audio.json)
 
 ## 位相変調がある区間だけへの限定
 
@@ -76,7 +76,7 @@ PMは30.34%短縮し、Sineは3.70%、3発振器keysは1.10%短縮した。コ�
 
 57標準条件と9可変長条件はf64/f32とも数値として全サンプル一致した。統合途中のcbdd7d2へ移植しても、同じ66条件で全サンプルの数値が一致した。移植版は110テストとClippyが成功し、Windows MSVC向けDSPオブジェクトも生成できた。追加の固定長配列を持つ関数のstack領域は1,432 bytesである。
 
-[20ブロック全結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline.json) / [測定差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline.patch) / [cbdd7d2への移植差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd.patch) / [移植後57標準条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd-standard/audio.json) / [移植後9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd-stress/audio.json) / [Windows命令列](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-windows.asm)
+[20ブロック全結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline.json) / [測定差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline.patch) / [cbdd7d2への移植差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd.patch) / [移植後57標準条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd-standard/audio.json) / [移植後9境界条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-cbdd-stress/audio.json) / [Windows命令列](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-windows.asm)
 
 ## 命令数と模擬cacheの確認
 
@@ -88,7 +88,7 @@ PMの動的命令数は10.83%、書込みは15.37%、条件分岐数は10.67%減
 
 chordsの命令数は0.0446%、条件分岐数は0.1403%増え、模擬L1D読出しmissは0.0787%減った。これだけで実CPU時間の0.408%増加の原因を断定できない。
 
-[全計数](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/mod-pipeline-profiles/summary.json)
+[全計数](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/mod-pipeline-profiles/summary.json)
 
 ## 絶対時刻エンベロープ統合版での比較
 
@@ -126,7 +126,7 @@ PMは19.51%、Drive自動化は1.28%、Mix自動化は0.90%、Mod自動化は1.1
 
 標準/controlの69条件と可変長9条件は、f64/f32とも最終波形の全サンプルの数値が一致した。110テストとClippyも成功した。
 
-[全測定・統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8.json) / [測定ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8.patch) / [69条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8-standard/audio.json) / [9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8-stress/audio.json)
+[全測定・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8.json) / [測定ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8.patch) / [69条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8-standard/audio.json) / [9境界条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-e8-stress/audio.json)
 
 ## 先頭の通常生成とMod判定を共有する
 
@@ -164,8 +164,8 @@ PMは19.51%、Drive自動化は1.28%、Mix自動化は0.90%、Mod自動化は1.1
 
 PMは19.14%、Sineは9.27%、Drive自動化は1.36%短縮し、他20ケースでは有意差を検出しなかった。有意な悪化はなかった。
 
-[全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first.json) / [測定差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first.patch) / [9可変長条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-current-stress/audio.json)
+[全測定と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first.json) / [測定差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first.patch) / [9可変長条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-current-stress/audio.json)
 
 最終候補はコミット`9f620a49fdee4704faa4bca97bc9a2c81360084c`（基点8123d26）へ固定した。Voiceの本体100行・境界テスト29行を追加する。110テスト・Clippyが成功し、69標準/control条件と9可変長条件の最終波形はf64/f32とも数値として全サンプル一致した。固定seedで3 Phase×40区間の全DSP Stateフィールドを比較した場合も一致した。
 
-[69条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-current-standard/audio.json) / [全State比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-state.json)
+[69条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-current-standard/audio.json) / [全State比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O25-voice-pipeline/voice-mod-pipeline-common-first-state.json)

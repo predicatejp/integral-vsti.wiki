@@ -13,7 +13,7 @@
 ## 対象・環境
 
 - 対象本体: `8d8b4a2ef9fbc390d780a62ba1c8f5cebe148024`（PR #14マージ後）。
-- [実験コード・手順](https://github.com/predicatejp/sample-vsti/tree/8716f92dbc460b0aba26c3503bb02f11db16cafc/benchmarks): `8716f92dbc460b0aba26c3503bb02f11db16cafc`。
+- [実験コード・手順](https://github.com/predicatejp/integral-vsti/tree/8716f92dbc460b0aba26c3503bb02f11db16cafc/benchmarks): `8716f92dbc460b0aba26c3503bb02f11db16cafc`。
 - Linux x86_64、Intel Core i9-14900K、CPU 0へtasksetで固定。governor=powersave、周波数固定なし。
 - Rust 1.99.1、LLVM 23.1.1、opt-level=3、panic=abort、codegen-units=16。LTO/target-cpu=nativeの追加なし。
 - f64テーブル。初期化を測定外で行う。音源への差し替え実験では同じRust実行環境で生成した定数配列を使用する。テーブルは全Voice共通の読み取り専用データ。

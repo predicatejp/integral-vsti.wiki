@@ -46,6 +46,6 @@
 
 従って、共通feedbackへ返すtap合成と、外へ出す音声のcrossfadeを区別して設計する必要がある。外側だけにequal-powerを置く場合、今回の帰還式とは別の系になる。既存[DM04](Effects-Delay-Time-Changes-2026-11-05)の試作は、帰還内・出力ともlinear重みを使用している。
 
-再現：[独立Rust probe](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/crossfade_probe.rs)、[入力・軌跡・独立ブロック漸化式による照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/crossfade_feedback.py)、[36条件の数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/crossfade-feedback/metrics.json)、[ピークの系列](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/crossfade-feedback/peak-curves.npz)。
+再現：[独立Rust probe](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/crossfade_probe.rs)、[入力・軌跡・独立ブロック漸化式による照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/crossfade_feedback.py)、[36条件の数値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/crossfade-feedback/metrics.json)、[ピークの系列](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/crossfade-feedback/peak-curves.npz)。
 
 [Delay](Effects-Delay-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)

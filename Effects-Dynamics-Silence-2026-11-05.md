@@ -1,6 +1,6 @@
 # Dynamics: 無入力の状態と丸め
 
-[調査索引](https://github.com/predicatejp/sample-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-2026-11-05)
+[調査索引](https://github.com/predicatejp/integral-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-2026-11-05)
 
 完全な無入力へ移行すると、Compressorの小さい内部値がsubnormalに停滞する場合がある。一方、linear gainやLimiter包絡が1付近の通常値に収束する際の丸め停滞は別の現象で、FTZを有効にしても残った。
 
@@ -41,11 +41,11 @@ Compressorはthreshold−18dB、ratio4、knee6dB、attack10ms、release100ms、m
 
 これはsubnormalの残留ではない。`a*old + (1−a)*target`の更新量が通常値の丸め幅より小さくなると、目標へ到達する前に同じ値が繰り返される。FTZ+DAZの有無で同じ値となった。今回の振幅差は約0.001〜0.002dBと小さいが、完全なgain=1へ戻ることと数学上の漸近性を同一視できない。
 
-Limiterの移動和だけをf64にしたmixed構成は、10分の大きいドリフトを抑える一方、包絡そのものはf32なのでこの小差が残る。[数値型・長時間比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)と併せて型の選択材料とする。
+Limiterの移動和だけをf64にしたmixed構成は、10分の大きいドリフトを抑える一方、包絡そのものはf32なのでこの小差が残る。[数値型・長時間比較](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)と併せて型の選択材料とする。
 
 ## 再現
 
-[固定方針](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/PLAN.md)、[試験CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/main.rs)、[読み取り専用の状態抽出を加える生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/prepare_sources.py)、[元source hash](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/sources.json)、[全32条件・全121時刻](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/silence-state.json)、[項目名・source/binary hash](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/silence/metadata.json)、[図表生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/summarize.py)。
+[固定方針](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/PLAN.md)、[試験CLI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/main.rs)、[読み取り専用の状態抽出を加える生成コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/prepare_sources.py)、[元source hash](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/sources.json)、[全32条件・全121時刻](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/silence-state.json)、[項目名・source/binary hash](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/silence/metadata.json)、[図表生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/silence/summarize.py)。
 
 ```sh
 python3 silence/prepare_sources.py
@@ -54,7 +54,7 @@ silence/state-check > results/silence-state.json
 python3 silence/summarize.py
 ```
 
-固定元は[Comp f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f64.rs)、[Comp f32](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f32.rs)、[Limiter f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_f64.rs)、[Limiter mixed](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_mixed.rs)。処理式は同じで、状態抽出だけを追加した。
+固定元は[Comp f64](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f64.rs)、[Comp f32](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f32.rs)、[Limiter f64](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_f64.rs)、[Limiter mixed](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_mixed.rs)。処理式は同じで、状態抽出だけを追加した。
 
 ## 無音尾部のCPU比較
 

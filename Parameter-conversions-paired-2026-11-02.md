@@ -152,10 +152,10 @@ Osc2/3のVol・Tuneケースは両発振器をSine・Tune=0、Vol=−12／−18 
 
 最新mainを取り込んだ状態でRustテスト88件、Clippy（全target、警告をエラー扱い）、rustfmt、差分検査が成功した。
 
-- [全1040実行の順序・時刻・音声指紋・統計量・ソースと環境情報](https://github.com/predicatejp/sample-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/paired-26.json)
-- [全ケースの平均・標準偏差・中央値・最小最大・検定出力](https://github.com/predicatejp/sample-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/report.txt)
-- [事前に固定した測定条件](https://github.com/predicatejp/sample-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/plan.json)
+- [全1040実行の順序・時刻・音声指紋・統計量・ソースと環境情報](https://github.com/predicatejp/integral-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/paired-26.json)
+- [全ケースの平均・標準偏差・中央値・最小最大・検定出力](https://github.com/predicatejp/integral-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/report.txt)
+- [事前に固定した測定条件](https://github.com/predicatejp/integral-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/plan.json)
 
-- [標準21ケースの全840実行・統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/standard-21.json)
-- [標準21ケースの平均・SD・中央値・最小最大・検定出力](https://github.com/predicatejp/sample-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/standard-report.txt)
-- [確認実験の事前条件](https://github.com/predicatejp/sample-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/standard-plan.json)
+- [標準21ケースの全840実行・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/standard-21.json)
+- [標準21ケースの平均・SD・中央値・最小最大・検定出力](https://github.com/predicatejp/integral-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/standard-report.txt)
+- [確認実験の事前条件](https://github.com/predicatejp/integral-vsti/wiki/assets/parameter-conversions-paired-2026-11-02/standard-plan.json)

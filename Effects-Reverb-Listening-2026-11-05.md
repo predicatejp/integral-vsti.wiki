@@ -33,18 +33,18 @@ Comb/FDNの低域残響時間設定は2秒、Plateのdecayは0.6。ダンピン�
 
 全19 WAVを読み戻し、サンプル数・チャンネル数・量子化後の全整数値が書込み値と一致することを確認した。浮動小数点の生成結果に対するPCM量子化の最大絶対誤差は `5.9604644e-08`。
 
-- [全生成条件・共通倍率](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/conditions.json)、[Wet指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/metrics.json)、[WAVのSHA-256と検証値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/wav-manifest.json)
-- [入力の浮動小数点配列](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/input.npz)
-- [ソース・環境・全音声と図の再生成手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/reproduction.tar.gz)
+- [全生成条件・共通倍率](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/conditions.json)、[Wet指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/metrics.json)、[WAVのSHA-256と検証値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/wav-manifest.json)
+- [入力の浮動小数点配列](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/input.npz)
+- [ソース・環境・全音声と図の再生成手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/reproduction.tar.gz)
 
 量子化前のWet配列:
 
-- [comb4](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/comb4.npz)
-- [comb8](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/comb8.npz)
-- [fdn8_house_original_ap0](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn8_house_original_ap0.npz)
-- [fdn8_house_dct_ap4](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn8_house_dct_ap4.npz)
-- [fdn8_hadamard_dct_ap0](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn8_hadamard_dct_ap0.npz)
-- [fdn8_hadamard_dct_ap4](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn8_hadamard_dct_ap4.npz)
-- [fdn16_hadamard_dct_ap4](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn16_hadamard_dct_ap4.npz)
-- [plate_fixed](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/plate_fixed.npz)
-- [plate_mod](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/listening/plate_mod.npz)
+- [comb4](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/comb4.npz)
+- [comb8](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/comb8.npz)
+- [fdn8_house_original_ap0](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn8_house_original_ap0.npz)
+- [fdn8_house_dct_ap4](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn8_house_dct_ap4.npz)
+- [fdn8_hadamard_dct_ap0](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn8_hadamard_dct_ap0.npz)
+- [fdn8_hadamard_dct_ap4](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn8_hadamard_dct_ap4.npz)
+- [fdn16_hadamard_dct_ap4](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/fdn16_hadamard_dct_ap4.npz)
+- [plate_fixed](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/plate_fixed.npz)
+- [plate_mod](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/listening/plate_mod.npz)

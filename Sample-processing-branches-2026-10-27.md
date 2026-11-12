@@ -1,6 +1,6 @@
 # サンプル処理の条件分岐と重複計算の削減（2026-10-27）
 
-[PR #32](https://github.com/predicatejp/sample-vsti/pull/32)。比較元は`238764f6745ee6757632a1f4b2f431ac2b708304`、変更後は`8244d3ac012abbf9faf99ff3896ade88d9b99b86`。
+[PR #32](https://github.com/predicatejp/integral-vsti/pull/32)。比較元は`238764f6745ee6757632a1f4b2f431ac2b708304`、変更後は`8244d3ac012abbf9faf99ff3896ade88d9b99b86`。
 
 ## 変更内容
 

@@ -8,7 +8,7 @@
 
 48kHz、MIDI36〜96を3半音ごとに選び、65536点FFTの最も近いbinへ丸めた。周波数は約65〜2093Hz。2秒の準備後に65536サンプルを観測し、FFT窓を掛けない。bin番号が512の倍数でないことを事前確認したため、正弦波の2倍周波数に現れるpower変動は20ms=960sample窓の零点へ一致しない。周波数は測定結果を使わず、固定した音階から選んだ。
 
-入力peak−6dBFS、ratio4、knee6dB、attack10ms、release100ms。RMS IIRは10ms、窓RMSは20ms。thresholdは[1kHz基準音の減衰を6dBへ揃えた値](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Calibrated-2026-11-05)を維持した。
+入力peak−6dBFS、ratio4、knee6dB、attack10ms、release100ms。RMS IIRは10ms、窓RMSは20ms。thresholdは[1kHz基準音の減衰を6dBへ揃えた値](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-Calibrated-2026-11-05)を維持した。
 
 ## 結果
 
@@ -50,28 +50,28 @@ THDのWindow−IIR差は−14.234〜＋0.110dBとなった。負はWindowの高�
 
 ## 再現資料
 
-[事前条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/plan.json)、[全42条件と対比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/metrics.json)、[入力生成・分析コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_rms_grid.py)、[共通Rust処理器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/compressor-followup/dynamics.rs)、[CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/compressor-followup/main.rs)。
+[事前条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/plan.json)、[全42条件と対比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/metrics.json)、[入力生成・分析コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_rms_grid.py)、[共通Rust処理器](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/compressor-followup/dynamics.rs)、[CLI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/compressor-followup/main.rs)。
 
 全観測波形とgain:
 
-- [note-36](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-36.npz)
-- [note-39](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-39.npz)
-- [note-42](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-42.npz)
-- [note-45](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-45.npz)
-- [note-48](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-48.npz)
-- [note-51](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-51.npz)
-- [note-54](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-54.npz)
-- [note-57](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-57.npz)
-- [note-60](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-60.npz)
-- [note-63](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-63.npz)
-- [note-66](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-66.npz)
-- [note-69](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-69.npz)
-- [note-72](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-72.npz)
-- [note-75](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-75.npz)
-- [note-78](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-78.npz)
-- [note-81](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-81.npz)
-- [note-84](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-84.npz)
-- [note-87](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-87.npz)
-- [note-90](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-90.npz)
-- [note-93](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-93.npz)
-- [note-96](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-96.npz)
+- [note-36](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-36.npz)
+- [note-39](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-39.npz)
+- [note-42](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-42.npz)
+- [note-45](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-45.npz)
+- [note-48](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-48.npz)
+- [note-51](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-51.npz)
+- [note-54](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-54.npz)
+- [note-57](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-57.npz)
+- [note-60](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-60.npz)
+- [note-63](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-63.npz)
+- [note-66](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-66.npz)
+- [note-69](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-69.npz)
+- [note-72](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-72.npz)
+- [note-75](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-75.npz)
+- [note-78](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-78.npz)
+- [note-81](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-81.npz)
+- [note-84](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-84.npz)
+- [note-87](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-87.npz)
+- [note-90](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-90.npz)
+- [note-93](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-93.npz)
+- [note-96](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/rms-frequency-grid/note-96.npz)

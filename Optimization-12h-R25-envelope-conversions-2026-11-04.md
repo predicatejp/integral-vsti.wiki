@@ -54,8 +54,8 @@ audio: 69条件、最大絶対誤差 0。時間・位相・振幅の位置合わ
 
 比較パッチはそれぞれ固定基準27ecc45へ適用する。
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/statistics.md)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/before.patch)
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/after.patch)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/audio/audio.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/statistics.md)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/before.patch)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/after.patch)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R25-envelope-conversions/audio/audio.json)

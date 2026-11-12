@@ -54,8 +54,8 @@ stress: 12条件、最大絶対誤差 0。時間・位相・振幅の位置合�
 
 比較パッチはそれぞれ固定基準27ecc45へ適用する。
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/statistics.md)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/before.patch)
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/after.patch)
-- [stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/stress/audio.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/statistics.md)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/before.patch)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/after.patch)
+- [stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R24-lazy-bands/stress/audio.json)

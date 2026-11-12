@@ -48,7 +48,7 @@ DC入力で1 kHz/Q8/+12→0 dBを瞬時変更した場合、入力からの最�
 
 ## 元データ
 
-[固定特性JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-static.json) · [インパルス/係数NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-static.npz) · [操作時JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-transient.json) · [操作時波形NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-transient.npz) · [f32 JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-f32-precision.json) · [f32複素応答NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-f32-precision.npz)
+[固定特性JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-static.json) · [インパルス/係数NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-static.npz) · [操作時JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-transient.json) · [操作時波形NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-transient.npz) · [f32 JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-f32-precision.json) · [f32複素応答NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-f32-precision.npz)
 
 ## EQ05: 高域Bellの形状選択
 
@@ -58,7 +58,7 @@ DC入力で1 kHz/Q8/+12→0 dBを瞬時変更した場合、入力からの最�
 
 16 kHz/+12 dB/帯域幅8 kHzでは、アナログ原型のNyquistゲインは3.486 dB。Nyquist指定法はこの値を満たし、双一次変換法は0 dBへ戻る。20 Hz〜20 kHzでのアナログ原型との差の最大は、帯域幅を合わせた双一次変換=1.766 dB、Nyquist指定=0.837 dB。同じ数値のQを直接指定する比較では5.524 dBだった。近似誤差の数値だけで好ましい音色は決まらず、何を目標形状にするかの選択になる。
 
-[高域設計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist.json) · [複素応答NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist.npz)
+[高域設計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist.json) · [複素応答NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist.npz)
 
 ## EQ06: 更新間隔と音響差
 
@@ -66,7 +66,7 @@ DC入力で1 kHz/Q8/+12→0 dBを瞬時変更した場合、入力からの最�
 
 [[assets/effects-2026-11-05/eq_phaser/figures/eq-control-rate.png|alt=EQの更新間隔]]
 
-[更新間隔JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-control-rate.json)
+[更新間隔JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-control-rate.json)
 
 ## EQ07: FTZ/DAZと低域の精度
 
@@ -76,7 +76,7 @@ on/offの最大サンプル差は1.60e−35。20 Hz/+12 dB/Q8の最大振幅誤�
 
 [[assets/effects-2026-11-05/eq_phaser/figures/eq-ftz-daz.png|alt=FTZとDAZ]]
 
-[浮動小数点環境と比較JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-ftz-daz.json) · [512sampleごとのtail最大値NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-ftz-daz.npz)
+[浮動小数点環境と比較JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-ftz-daz.json) · [512sampleごとのtail最大値NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-ftz-daz.npz)
 
 ## EQ08: 固定時は安定でも、係数切替で発散する診断条件
 
@@ -88,7 +88,7 @@ on/offの最大サンプル差は1.60e−35。20 Hz/+12 dB/Q8の最大振幅誤�
 
 [[assets/effects-2026-11-05/eq_phaser/figures/eq-time-varying-impulse.png|alt=単発入力後の切替]]
 
-[全行列走査・Rust結果JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-time-varying-stability.json) · [1秒の出力NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-time-varying-stability.npz)
+[全行列走査・Rust結果JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-time-varying-stability.json) · [1秒の出力NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-time-varying-stability.npz)
 
 ## EQ09: 振幅を保つ最小位相FIR
 
@@ -104,7 +104,7 @@ Toneの線形位相FIRは群遅延42.667 msで一定、エネルギー重心2048
 
 後図は主ピークの時刻を表示上だけ揃え、縦軸を±0.03へ拡大して側波形を見せた。主ピークの値は各図中に明記した。最小位相化は振幅を保ちつつ時間方向の分布を変えるため、線形位相が必要か、前側のリンギングや遅延を減らしたいかによって選択が変わる。
 
-[設計条件・誤差・遅延JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-minimum-phase.json) · [両位相の係数NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-minimum-phase.npz)
+[設計条件・誤差・遅延JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-minimum-phase.json) · [両位相の係数NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-minimum-phase.npz)
 
 ## EQ10: 係数の線形補間と保持
 
@@ -124,7 +124,7 @@ DC=0.25の対照も調べた。SVFは期待するLow shelf後のDC値から7.78e
 
 1sample区間の補間器は直接係数設計と一致することを3レート・3EQ種類・3形式で検証した。端点を次の区間へ引き継ぐ処理も同じ経路で確認している。
 
-[全54条件の誤差JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-interpolation.json) · [差スペクトルNPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-interpolation.npz)
+[全54条件の誤差JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-interpolation.json) · [差スペクトルNPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-interpolation.npz)
 
 ## EQ11: 通常設定での混合精度
 
@@ -136,7 +136,7 @@ f64入力を基準とし、f32側では処理前の入力量子化も差に含�
 
 [[assets/effects-2026-11-05/eq_phaser/figures/mixed-precision-error.png|alt=混合精度の音響差]]
 
-[45条件とf64実装照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json) · [48kHzインパルス複素応答NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.npz)
+[45条件とf64実装照合JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.json) · [48kHzインパルス複素応答NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/mixed-precision.npz)
 
 ## EQ12: 入力周波数・帯域雑音・クリックによる補間差
 
@@ -154,7 +154,7 @@ f64入力を基準とし、f32側では処理前の入力量子化も差に含�
 
 [[assets/effects-2026-11-05/eq_phaser/figures/control-input-transients.png|alt=雑音と短いクリック]]
 
-[全192条件のJSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-dependence.json) · [固定条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-plan.json) · [雑音の1024sample窓](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-windows.npz) · [再現コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/analyze_control_inputs.py)
+[全192条件のJSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-dependence.json) · [固定条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-plan.json) · [雑音の1024sample窓](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/control-input-windows.npz) · [再現コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/analyze_control_inputs.py)
 
 ## EQ13: 打撃音の聴取例
 
@@ -164,17 +164,17 @@ EQ01のTone3（120 Hz Low shelf +6 dB/Q0.7071、1200 Hz Bell −8 dB/Q1.2、7000
 
 | 聴取ファイル | 時刻の扱い |
 |---|---|
-| [Dry](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-dry.wav) | 合成した元の打撃 |
-| [IIR](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-iir.wav) | 元の出力時刻 |
-| [最小位相FIR](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-minimum.wav) | 元の因果的な出力時刻 |
-| [線形位相FIR・整合版](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-linear-aligned.wav) | 2048sample=42.667 msをオフラインで前へ移動し、主な打撃時刻を整合 |
-| [線形位相FIR・因果版](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-linear-causal.wav) | 2048sampleの群遅延を保った出力 |
+| [Dry](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-dry.wav) | 合成した元の打撃 |
+| [IIR](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-iir.wav) | 元の出力時刻 |
+| [最小位相FIR](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-minimum.wav) | 元の因果的な出力時刻 |
+| [線形位相FIR・整合版](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-linear-aligned.wav) | 2048sample=42.667 msをオフラインで前へ移動し、主な打撃時刻を整合 |
+| [線形位相FIR・因果版](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/audio/eq-percussion-linear-causal.wav) | 2048sampleの群遅延を保った出力 |
 
 整合版も前リンギングを残しており、実時間処理で遅延を消せるという意味ではない。最初の打撃まで十分な無音を置き、移動によって聴取対象の前リンギングを切らない構成とした。
 
 [[assets/effects-2026-11-05/eq_phaser/figures/listening-examples.png|alt=聴取例の波形と共通レベル]]
 
-[全ファイルの設定・RMS・peak・SHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-examples.json) · [合成・処理・WAV生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/create_listening_examples.py)
+[全ファイルの設定・RMS・peak・SHA256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-examples.json) · [合成・処理・WAV生成コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/create_listening_examples.py)
 
 ## EQ14: 高域Bellの0 dB近傍と帯域端の数値条件
 
@@ -197,6 +197,6 @@ EQ01のTone3（120 Hz Low shelf +6 dB/Q0.7071、1200 Hz Bell −8 dB/Q1.2、7000
 
 これは聴感上の大きいGain誤差ではなく、ほぼunityの要求値を連続パラメーターとして受けた際の係数評価の問題である。この方式を実装へ選ぶ場合は、unity近傍を安定な式または精度に応じたidentity領域で扱う方針を合わせて決める必要がある。
 
-[固定した数値範囲](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist-domain-plan.json) · [全設定の係数・極・制約誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist-domain.json) · [監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/audit_nyquist_domain.py)
+[固定した数値範囲](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist-domain-plan.json) · [全設定の係数・極・制約誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/eq-nyquist-domain.json) · [監査コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/code/audit_nyquist_domain.py)
 
-[WAVヘッダー・全hash・24-bit復号後のレベル検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-validation.json)
+[WAVヘッダー・全hash・24-bit復号後のレベル検証](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/listening-validation.json)

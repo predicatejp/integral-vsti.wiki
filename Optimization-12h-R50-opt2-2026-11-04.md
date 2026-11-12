@@ -46,11 +46,11 @@
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/before.patch)
-- [build.py.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/build.py.txt)
-- [metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/metadata.json)
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/paired.json)
-- [source.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/source.patch)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/before.patch)
+- [build.py.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/build.py.txt)
+- [metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/metadata.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/paired.json)
+- [source.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R50-opt2/source.patch)
 
 ## 公式資料
 

@@ -67,8 +67,8 @@ Intel Core i9-14900K、Linux x86_64、CPU 0固定、Rust 1.99.1、Python 3.11.2�
 
 ## 記録データ・根拠
 
-- [実測の全順序・生データ・解析値・ソースと環境情報](https://github.com/predicatejp/sample-vsti/wiki/assets/paired-performance-2026-11-02/paired-validation.json)
-- [模擬実験の設定と集計値](https://github.com/predicatejp/sample-vsti/wiki/assets/paired-performance-2026-11-02/simulation.json)
+- [実測の全順序・生データ・解析値・ソースと環境情報](https://github.com/predicatejp/integral-vsti/wiki/assets/paired-performance-2026-11-02/paired-validation.json)
+- [模擬実験の設定と集計値](https://github.com/predicatejp/integral-vsti/wiki/assets/paired-performance-2026-11-02/simulation.json)
 - [NIST: 対応t検定](https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm)
 - [NIST: 無作為化ブロック](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm)
 - [SciPy: ttest_relと信頼区間](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.stats.ttest_rel.html)

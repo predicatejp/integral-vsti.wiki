@@ -41,6 +41,6 @@ L1は長さ `D+1` の矩形平均。L2は長さ `floor(D/2)+1` と `D−floor(D/
 
 ## 検出と平滑化を別々に選ぶ
 
-振幅を平滑化して最後に逆数を取るL1/L2に対し、先に逆振幅を求めて正のFIRで平滑化する[逆振幅方式](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-Inverse-Domain-2026-11-05)も比較した。同じrelease値でも線形gainの回復曲線が異なる。
+振幅を平滑化して最後に逆数を取るL1/L2に対し、先に逆振幅を求めて正のFIRで平滑化する[逆振幅方式](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-Inverse-Domain-2026-11-05)も比較した。同じrelease値でも線形gainの回復曲線が異なる。
 
-サンプル最大値を4倍FIRによるpeak推定へ置き換える[True-peak sidechain](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)は検出方式の比較であり、BoxかTriangleかという制御側の選択とは独立している。有限FIRの誤差と時変gainによるpeakの増加を、別の高倍率再構成で検証した。
+サンプル最大値を4倍FIRによるpeak推定へ置き換える[True-peak sidechain](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)は検出方式の比較であり、BoxかTriangleかという制御側の選択とは独立している。有限FIRの誤差と時変gainによるpeakの増加を、別の高倍率再構成で検証した。

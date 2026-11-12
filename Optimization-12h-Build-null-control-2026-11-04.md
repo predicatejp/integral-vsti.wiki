@@ -15,4 +15,4 @@
 
 両バイナリのSHA-256は`26b7561565d982ff5365f5fce0aa6f1e3c976b4c3fa2392bb94386faf21e4b4a`。この環境では、作業ディレクトリの違いによる比較の交絡は認めなかった。同一バイナリなので速度の再測定は行わない。小変更で生じる性能差は、実際に生成されたコードと実測の両方で引き続き評価する。
 
-[生データ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Build-null-control/metadata.json)
+[生データ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Build-null-control/metadata.json)

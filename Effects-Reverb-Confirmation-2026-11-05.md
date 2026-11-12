@@ -23,7 +23,7 @@
 | fdn8_house → fdn8_hadamard | 8.539 ± 0.050 | 9.208 ± 0.098 | +0.669 ± 0.116 | [+0.586, +0.752] | 18.243 | 2.04e-08 | 6.121e-08 |
 | fdn16_house → fdn16_hadamard | 29.014 ± 0.746 | 31.580 ± 0.407 | +2.566 ± 0.904 | [+1.919, +3.212] | 8.978 | 8.71e-06 | 8.71e-06 |
 
-[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV01-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV01-plan.json)
+[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV01-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV01-plan.json)
 
 ## RV02
 
@@ -49,7 +49,7 @@
 | fft_64_96000 → hybrid_256_96000 | 4845.519 ± 16.390 | 1267.434 ± 6.149 | -3578.085 ± 17.799 | [-3590.818, -3565.353] | -635.713 | 3.003e-22 | 1.201e-21 |
 | fft_64_96000 → hybrid2_64_96000 | 4845.519 ± 16.390 | 668.988 ± 1.745 | -4176.531 ± 16.146 | [-4188.081, -4164.981] | -818.010 | 3.105e-23 | 2.173e-22 |
 
-[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV02-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV02-plan.json)
+[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV02-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV02-plan.json)
 
 ## RV03
 
@@ -76,7 +76,7 @@
 | full_hybrid_256_96000 → half_hybrid_256_96000 | 1262.427 ± 5.316 | 709.995 ± 1.638 | -552.433 ± 6.253 | [-556.906, -547.959] | -279.377 | 4.909e-19 | 7.363e-18 |
 | full_hybrid2_64_96000 → half_hybrid2_64_96000 | 669.732 ± 2.483 | 405.293 ± 2.767 | -264.439 ± 4.050 | [-267.336, -261.541] | -206.466 | 7.462e-18 | 8.208e-17 |
 
-[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV03-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV03-plan.json)
+[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV03-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV03-plan.json)
 
 ## RV04
 
@@ -88,7 +88,7 @@
 | generic_mod → integer_mod | 23.188 ± 0.136 | 16.598 ± 0.151 | -6.589 ± 0.218 | [-6.745, -6.433] | -95.506 | 7.671e-15 | 1.534e-14 |
 | integer_fixed → integer_mod | 13.501 ± 0.139 | 16.598 ± 0.151 | +3.097 ± 0.249 | [+2.919, +3.275] | 39.294 | 2.227e-11 | 2.227e-11 |
 
-[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV04-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV04-plan.json)
+[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV04-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV04-plan.json)
 
 ## RV05
 
@@ -118,7 +118,7 @@
 | 16_house_original_2 → 16_hadamard_original_2 | 27.620 ± 0.656 | 31.698 ± 0.511 | +4.077 ± 0.964 | [+3.387, +4.767] | 13.368 | 3.054e-07 | 2.443e-06 |
 | 16_house_original_4 → 16_hadamard_original_4 | 33.676 ± 0.336 | 36.558 ± 0.310 | +2.882 ± 0.512 | [+2.515, +3.248] | 17.793 | 2.54e-08 | 2.54e-07 |
 
-[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV05-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV05-plan.json)
+[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV05-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV05-plan.json)
 
 ## RV06
 
@@ -142,7 +142,7 @@
 | fft_64_96000_buffer256 → hybrid_256_96000_buffer256 | 2481.311 ± 14.136 | 713.371 ± 1.373 | -1767.940 ± 14.251 | [-1778.135, -1757.745] | -392.300 | 2.313e-20 | 1.851e-19 |
 | fft_64_96000_buffer256 → hybrid2_64_96000_buffer256 | 2481.311 ± 14.136 | 405.387 ± 2.060 | -2075.925 ± 14.634 | [-2086.393, -2065.456] | -448.588 | 6.921e-21 | 7.613e-20 |
 
-[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV06-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV06-plan.json)
+[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV06-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV06-plan.json)
 
 ### コールバックごとの時間分布
 
@@ -160,7 +160,7 @@
 | hybrid_256_96000 | 713.002 | 163.414 | 207.516 |
 | hybrid2_64_96000 | 406.868 | 170.674 | 208.936 |
 
-[全バッファ長・実行別p99・観測最大](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV06-callback-summary.json)。観測最大は実時間実行の上限保証ではない。
+[全バッファ長・実行別p99・観測最大](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV06-callback-summary.json)。観測最大は実時間実行の上限保証ではない。
 
 ## RV07
 
@@ -187,7 +187,7 @@
 | half_hybrid_256_96000 → packed_hybrid_256_96000 | 712.302 ± 2.132 | 664.433 ± 1.073 | -47.869 ± 2.164 | [-49.417, -46.321] | -69.958 | 1.259e-13 | 1.007e-12 |
 | half_hybrid2_64_96000 → packed_hybrid2_64_96000 | 404.075 ± 1.882 | 346.417 ± 1.119 | -57.659 ± 1.686 | [-58.865, -56.453] | -108.137 | 2.51e-15 | 3.263e-14 |
 
-[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV07-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV07-plan.json)
+[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV07-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV07-plan.json)
 
 ## RV08
 
@@ -202,14 +202,14 @@
 | 16_house_scalar → 16_house_array | 27.594 ± 0.695 | 28.372 ± 0.308 | +0.778 ± 0.839 | [+0.178, +1.378] | 2.932 | 0.01671 | 0.05013 |
 | 16_hadamard_scalar → 16_hadamard_array | 31.783 ± 0.521 | 31.650 ± 0.378 | -0.133 ± 0.761 | [-0.678, +0.411] | -0.555 | 0.5924 | 0.5924 |
 
-[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV08-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV08-plan.json)
+[全生値・中央値・範囲・順序・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV08-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV08-plan.json)
 
 ## 再現資料
 
-- [初回と確認の集計・音声照合結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/summary.json)
-- [登録内容](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/registration.json)
-- [図・表生成スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/report_confirmation.py)
+- [初回と確認の集計・音声照合結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/summary.json)
+- [登録内容](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/registration.json)
+- [図・表生成スクリプト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/report_confirmation.py)
 - 初回の実験ソースと音響データは各RVページの再現資料へ収録している。
 
-- [RV06コールバックの独立監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV06-callback-audit.json)
-- [独立監査スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/audit_rv06_callbacks.py)
+- [RV06コールバックの独立監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/RV06-callback-audit.json)
+- [独立監査スクリプト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/confirmation/audit_rv06_callbacks.py)

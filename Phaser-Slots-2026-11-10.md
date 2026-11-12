@@ -2,7 +2,7 @@
 
 # Phaserのスロット追加と性能検証（2026-11-10）
 
-[PR #87](https://github.com/predicatejp/sample-vsti/pull/87)。3つのエフェクタスロットでPhaserを選択し、他のエフェクトと並べ替えて使用する。
+[PR #87](https://github.com/predicatejp/integral-vsti/pull/87)。3つのエフェクタスロットでPhaserを選択し、他のエフェクトと並べ替えて使用する。
 全Voice合成 → Effector 1 → 2 → 3 → EQ → Master Volumeの順で処理する。
 
 ## 実装と操作
@@ -32,7 +32,7 @@ Off中の設定更新は値だけを保持し、全エフェクトの履歴とPh
 5ノブを各スロットに横一列で表示する。全15設定をホスト公開・保存・隣接交換へ接続した。
 音色設定108個＋Program、保存形式v30（868 bytes）。
 
-![Phaserの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-2026-11-10/panel.png)
+![Phaserの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/phaser-slots-2026-11-10/panel.png)
 
 ## 検証
 
@@ -73,7 +73,7 @@ Holm補正後は増加2件、減少2件、差を検出せず15件。
 増加したケースと平均比: auto-volume +2.33%, auto-phase-mod +14.93%。
 追加設定の比較・コピーとコード配置の影響を含む。原因を単一の処理へ断定する測定ではない。
 
-![標準回帰の対応差](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-2026-11-10/standard.png)
+![標準回帰の対応差](https://github.com/predicatejp/integral-vsti/wiki/assets/phaser-slots-2026-11-10/standard.png)
 
 | ケース | 変更前：平均 ± SD; 中央値; [最小, 最大] | 変更後 | 対応差 |
 | --- | --- | --- | --- |
@@ -143,7 +143,7 @@ Holm補正後は増加2件、減少2件、差を検出せず15件。
 3段で30.946 ns／ステレオサンプル。
 各ケースで音声結果が変わることと、同一条件の10反復が再現することを確認した。
 
-![Phaserの有効化による追加負荷](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-2026-11-10/active.png)
+![Phaserの有効化による追加負荷](https://github.com/predicatejp/integral-vsti/wiki/assets/phaser-slots-2026-11-10/active.png)
 
 | ケース | 変更前：平均 ± SD; 中央値; [最小, 最大] | 変更後 | 対応差 |
 | --- | --- | --- | --- |
@@ -177,6 +177,6 @@ Phaserのallpass係数を毎サンプル再計算する費用が発生した。
 
 ## 記録
 
-[標準回帰の全測定値・統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-2026-11-10/standard.json) ／
-[Off/On比較の全測定値・統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-2026-11-10/active.json) ／
-[共通ハーネスと前後の設定差](https://github.com/predicatejp/sample-vsti/wiki/assets/phaser-slots-2026-11-10/harnesses.json)
+[標準回帰の全測定値・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/phaser-slots-2026-11-10/standard.json) ／
+[Off/On比較の全測定値・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/phaser-slots-2026-11-10/active.json) ／
+[共通ハーネスと前後の設定差](https://github.com/predicatejp/integral-vsti/wiki/assets/phaser-slots-2026-11-10/harnesses.json)

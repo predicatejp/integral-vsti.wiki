@@ -36,7 +36,7 @@
 
 出力を16倍、過渡音については64倍でも再構成した。再構成FIRは `firwin(128×倍率+1, 1/倍率, Kaiser β=12)`。定常正弦波は周期パディングを使い、切出し端点を0につなぐことによる人工的なピークを除いた。有限FIR・有限倍率の最大値はtrue peakの推定値として扱う。
 
-sample ceilingが守られていても、サンプル間の波形が上限を超える場合がある。この区別を明確にするため、[定常正弦波による検出器実験](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-2026-11-05)では、EBU Tech 3341のTest15〜19にある周波数・振幅・位相を用いた無窓sin波を合成し、冒頭64sampleを除いた値を既知の振幅と照合した。
+sample ceilingが守られていても、サンプル間の波形が上限を超える場合がある。この区別を明確にするため、[定常正弦波による検出器実験](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-TruePeak-2026-11-05)では、EBU Tech 3341のTest15〜19にある周波数・振幅・位相を用いた無窓sin波を合成し、冒頭64sampleを除いた値を既知の振幅と照合した。
 
 ## パラメーター急変
 
@@ -46,7 +46,7 @@ sample ceilingが守られていても、サンプル間の波形が上限を超
 
 ## 再現資料
 
-[全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/metrics.json)、[評価コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_initial.py)、[Rust処理器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/dynamics.rs)、[CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/main.rs)。全サンプルは[過渡音](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-transients.npz)、[40 Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-40.npz)、[80 Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-80.npz)、[1 kHz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-1000.npz)、[19 kHz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-19000.npz)、[急変](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/parameter-steps.npz)へ保存した。3レートのsample ceilingを含む[テスト結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/prototype-tests.log)と、[処理中の確保0回の検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/allocations.json)も保存した。
+[全測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/metrics.json)、[評価コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_initial.py)、[Rust処理器](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/dynamics.rs)、[CLI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/main.rs)。全サンプルは[過渡音](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-transients.npz)、[40 Hz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-40.npz)、[80 Hz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-80.npz)、[1 kHz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-1000.npz)、[19 kHz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/limiter-tone-19000.npz)、[急変](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/parameter-steps.npz)へ保存した。3レートのsample ceilingを含む[テスト結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/prototype-tests.log)と、[処理中の確保0回の検証](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/allocations.json)も保存した。
 
 ## 高音の非基本波残差
 
@@ -54,4 +54,4 @@ sample ceilingが守られていても、サンプル間の波形が上限を超
 
 [[assets/effects-2026-11-05/dynamics/results/initial-audio/high-tone-residual.png|alt=19kHzの全帯域残差]]
 
-[全数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/high-tone-residual.json)、[図の再生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/refresh_initial_figures.py)。THD図・残差図は−130dB以下を下向きマーカーで示し、下限より小さい数値もJSONへ保持した。
+[全数値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/initial-audio/high-tone-residual.json)、[図の再生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/refresh_initial_figures.py)。THD図・残差図は−130dB以下を下向きマーカーで示し、下限より小さい数値もJSONへ保持した。

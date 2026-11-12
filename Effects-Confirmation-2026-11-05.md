@@ -90,8 +90,8 @@ Holm補正後の分類が変わった比較は33/484。平均差の符号が変�
 ## 詳細と再現資料
 
 - [リバーブ](Effects-Reverb-Confirmation-2026-11-05)、[Delay/Chorus/Flanger](Effects-Delay-Performance-2026-11-05)、[EQ/Phaser](Effects-EQ-Comparison-2026-11-05)、[Compressor/Limiter](Effects-Dynamics-Confirmation-2026-11-05)
-- [全比較集計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/replication-summary.json)、[全比較CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/replication-pairs.csv)、[登録内容](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/registration.json)
-- [全条件の平均・SD・中央値・範囲 CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/all-case-statistics.csv)、[全対応差・t値・df・p値・CI・補助診断 CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/all-paired-statistics.csv)
-- [実行記録の監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/audit.json)、[統計再計算の監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/statistics-recalculation.json)
-- [初回・確認の全記録、監査・図生成スクリプト、再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/reproduction.tar.gz)
-- [アーカイブの独立展開・統計と図の再生成照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/package-audit.json)
+- [全比較集計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/replication-summary.json)、[全比較CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/replication-pairs.csv)、[登録内容](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/registration.json)
+- [全条件の平均・SD・中央値・範囲 CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/all-case-statistics.csv)、[全対応差・t値・df・p値・CI・補助診断 CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/all-paired-statistics.csv)
+- [実行記録の監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/audit.json)、[統計再計算の監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/statistics-recalculation.json)
+- [初回・確認の全記録、監査・図生成スクリプト、再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/reproduction.tar.gz)
+- [アーカイブの独立展開・統計と図の再生成照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/package-audit.json)

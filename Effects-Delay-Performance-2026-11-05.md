@@ -24,7 +24,7 @@ Flangerのallpassは10回中1回が19.243 ns/frame、残る9回は7.676〜7.847 
 
 [[assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01/topology-cost.png|alt=構成・操作の確認結果]]
 
-[確認の全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01/statistics.md) · [全440 runと検定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01-performance.json) · [事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01-plan.json)
+[確認の全統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01/statistics.md) · [全440 runと検定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01-performance.json) · [事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM01-plan.json)
 
 ## 初回10ms以上の測定
 
@@ -36,7 +36,7 @@ Flangerのallpassは10回中1回が19.243 ns/frame、残る9回は7.676〜7.847 
 
 Intel Core i9-14900Kの同じcoreへ固定し、44条件を各ブロック内で無作為順に実行した。10ブロック、ブロック間cooldown 5秒、固定seed 2026110501。各runは2秒分の準備区間と4秒分の測定区間を持ち、少なくとも10 msかつ全区間1周のburn-in後に状態をresetして実行した。入力とstereo出力は事前確保し、全出力を保存する。checksum・peak・RMSは計時後に求めた。
 
-Rust 1.99.1、`opt-level=3`、`codegen-units=16`、`panic=abort`、追加CPU命令セット指定なし。f64、48 kHz、256 frames/block。全440 runで各caseの音声checksumは一定だった。図は平均と平均の95%信頼区間。事前登録した46比較は対応のある両側t検定とHolm補正を用い、[統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/performance/statistics.md)へ全結果を記録した。
+Rust 1.99.1、`opt-level=3`、`codegen-units=16`、`panic=abort`、追加CPU命令セット指定なし。f64、48 kHz、256 frames/block。全440 runで各caseの音声checksumは一定だった。図は平均と平均の95%信頼区間。事前登録した46比較は対応のある両側t検定とHolm補正を用い、[統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/performance/statistics.md)へ全結果を記録した。
 
 | 補間 | 固定Delay | 2-tap Chorus | Flanger |
 |---|---:|---:|---:|
@@ -56,6 +56,6 @@ Rust 1.99.1、`opt-level=3`、`codegen-units=16`、`panic=abort`、追加CPU命�
 
 通常Delay/Chorus/FlangerのDryは0追加samples。through-zeroだけDryを5 ms（48 kHzでは240 samples）遅らせる。Wetの意図的なDelay時間をhost latencyと混同しない。
 
-再現用[plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/performance-plan.json)、[全runと検定結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM01-performance.json)、[source manifest](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM01-source-manifest.json)。固定snapshotは` snapshots/DM01/`。
+再現用[plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/performance-plan.json)、[全runと検定結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM01-performance.json)、[source manifest](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM01-source-manifest.json)。固定snapshotは` snapshots/DM01/`。
 
 [Delay](Effects-Delay-2026-11-05) · [Chorus](Effects-Chorus-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05) · [補間の音響差](Effects-Delay-Interpolation-Static-2026-11-05)

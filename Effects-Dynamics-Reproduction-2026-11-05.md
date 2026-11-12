@@ -1,23 +1,23 @@
 # Compressor / Limiter: 再現資料と監査
 
-[調査索引](https://github.com/predicatejp/sample-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-2026-11-05)
+[調査索引](https://github.com/predicatejp/integral-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-2026-11-05)
 
 独立したディレクトリへ展開した資料から、7つのRust binaryをビルドした。6組・計27単体テスト、90条件の全音声と最終State照合、19条件の元binaryとの音声/gain byte比較が成功した。保存済みJSONから9つの図表・解析スクリプトも実行できた。
 
 ## 資料
 
-- [再現archive](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/dynamics-reproduction.tar.gz)
-- [展開後の手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/README.md)
-- [ファイルごとの容量・SHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/manifest.json)
-- [archive容量・SHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/package-result.json)
-- [全音声NPZの取得先・容量・SHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/audio-data-index.json)
-- [ビルド・テスト・音声照合の結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/extraction-validation.json)
-- [図表スクリプト9本の結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/extraction-plots.json)
-- [3秒確認結果の独立展開・監査・図表再生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/confirmation-extraction.json)
-- [6族の確認結果を独立展開して監査するコード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/audit_confirmation_package.py)
-- [定常波の評価範囲・CPU説明の整理と数値不変の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/documentation-refresh-validation.json)
-- [展開後の検証コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/build_and_verify.py)
-- [梱包コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/package.py)
+- [再現archive](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/dynamics-reproduction.tar.gz)
+- [展開後の手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/README.md)
+- [ファイルごとの容量・SHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/manifest.json)
+- [archive容量・SHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/package-result.json)
+- [全音声NPZの取得先・容量・SHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/audio-data-index.json)
+- [ビルド・テスト・音声照合の結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/extraction-validation.json)
+- [図表スクリプト9本の結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/extraction-plots.json)
+- [3秒確認結果の独立展開・監査・図表再生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/confirmation-extraction.json)
+- [6族の確認結果を独立展開して監査するコード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/audit_confirmation_package.py)
+- [定常波の評価範囲・CPU説明の整理と数値不変の照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/documentation-refresh-validation.json)
+- [展開後の検証コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/build_and_verify.py)
+- [梱包コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/package.py)
 
 archiveはsource・固定条件・集約数値・図・共通統計runnerを保持する。音声NPZは各比較ページおよび一覧から取得でき、入力生成コードから再生成できる。公開一次文献は書誌とURLを記録した。
 

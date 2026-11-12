@@ -4,7 +4,7 @@
 
 # Delay試作
 
-[PR #71](https://github.com/predicatejp/sample-vsti/pull/71) · `de8708e21f2f138f10826a200f1f60a028b159ad`
+[PR #71](https://github.com/predicatejp/integral-vsti/pull/71) · `de8708e21f2f138f10826a200f1f60a028b159ad`
 
 全Voiceの出力を加算した後、Master Volumeの前に共通ステレオDelayを置きます。
 方式の比較資料は[Delay調査](Effects-Delay-2026-11-05)、[VST3のテンポ同期調査](Effects-Delay-Tempo-Sync-2026-11-06)を参照してください。
@@ -42,7 +42,7 @@ Time・Beat・Mode・RouteはVST3の変更点まで値を保持して切り替�
 
 ## 操作画面と資源
 
-![Delay GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/delay.png)
+![Delay GUI](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/delay.png)
 
 GUIは1239×672 pxで、既存パネルの右に6項目を配置します。
 リングはsetup時に2の冪長で確保します。48 kHzでは524,288ステレオフレーム、8 MiBです。
@@ -57,11 +57,11 @@ GUIでは新規ノブを含む実入力、編集通知、保存、再表示を�
 Delayのインパルス位置、分数遅延、フィードバック、左右交換、急速な時間変更、履歴破棄を検証し、
 VST3のBPM有効フラグ・Context欠測・再生停止中のライブ発音も確認しました。
 
-実装: [delay.rs](https://github.com/predicatejp/sample-vsti/blob/de8708e21f2f138f10826a200f1f60a028b159ad/src/delay.rs)
+実装: [delay.rs](https://github.com/predicatejp/integral-vsti/blob/de8708e21f2f138f10826a200f1f60a028b159ad/src/delay.rs)
 
 ## 試聴と測定
 
-[PR #71](https://github.com/predicatejp/sample-vsti/pull/71)
+[PR #71](https://github.com/predicatejp/integral-vsti/pull/71)
 
 ビルドは`dev-de8708e21f2f138f10826a200f1f60a028b159ad`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 
@@ -77,7 +77,7 @@ VST3のBPM有効フラグ・Context欠測・再生停止中のライブ発音も
 
 条件・対応差・検定・全生値は[全体の測定報告](Effect-Prototypes-2026-11-06#速度比較)にまとめています。
 
-![Delay Free/Sync](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-sync-cost.png)
+![Delay Free/Sync](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-sync-cost.png)
 
 Sync − Freeの対応差（ns／ステレオ1フレーム、t検定の自由度9、95%CIは多重比較補正なし）：
 

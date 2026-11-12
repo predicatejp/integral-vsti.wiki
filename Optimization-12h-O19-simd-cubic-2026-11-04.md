@@ -38,7 +38,7 @@ Intel Core i9-14900K CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=16�
 
 100個のテストが成功。標準57条件の最終音声差は最大1.049×10⁻¹⁰、stress 12条件では最大3.352×10⁻⁵だった。テーブル端点を含むMiri試験が成功した。Windows x86_64のコード生成でも`cvtps2pd`・`mulpd`などSSE2だけで対象計算を行うことを確認した。
 
-[20ブロック全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-full.json)・[予備10ブロック](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic.json)・[実測ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic.patch)・[標準音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-standard/audio.json)・[stress音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-stress/audio.json)・[Windows命令一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-windows-instructions.json)
+[20ブロック全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-full.json)・[予備10ブロック](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic.json)・[実測ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic.patch)・[標準音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-standard/audio.json)・[stress音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-stress/audio.json)・[Windows命令一覧](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-windows-instructions.json)
 
 ## 低音の3段変調で目標を超過
 
@@ -48,7 +48,7 @@ MIDI0/12/24、3発振器を同じTriangle/Square/Saw、Osc1のMod=200%、Osc2 Tu
 
 [[assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-steep/absolute-error.png|alt=低音3段変調の誤差]]
 
-[追加72条件の全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-steep/audio.json)
+[追加72条件の全比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-steep/audio.json)
 
 ## 統合候補21db175での20ブロック比較
 
@@ -78,18 +78,18 @@ MIDI0/12/24、3発振器を同じTriangle/Square/Saw、Osc1のMod=200%、Osc2 Tu
 
 15ケースで0.43〜4.12%有意に短縮し、PMの悪化は検出しなかった。ただし、低音3段変調の絶対誤差超過があるため、この再結合版は採用しない。
 
-[統合版比較の全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-combined.json)
+[統合版比較の全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-combined.json)
 
 ## 元のHorner演算順を維持する変換版
 
 係数のf32→f64変換だけをSSE2で2個ずつ行い、補間式は元の`c0 + t*(c1 + t*(c2 + t*c3))`へ戻した。31個のOscillatorテストが成功し、再結合版で差が増幅した72条件はf64/float32とも全サンプルの数値が一致した。
 
-[演算順を保つ差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact.patch)・[72条件の音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-steep/audio.json)
+[演算順を保つ差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact.patch)・[72条件の音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-steep/audio.json)
 
 
 Horner順を保持した版は、全帯域の始端・中間・終端を読むMiriテストにも成功した。x86_64-pc-windows-msvc向けのベンチマークobjectをコンパイルし、SSE2の`cvtps2pd`を確認した。実Linuxベンチの帯域波形生成では`cvtss2sd` 16個が`cvtps2pd` 8個へ減り、`mulsd`と`addsd`は各20個のままである。乗算・加算の順序を保ち、型変換だけを2要素ずつ処理している。
 
-[Linux命令情報](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-instructions.json) / [Windows objectの命令情報](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-windows-instructions.json)
+[Linux命令情報](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-instructions.json) / [Windows objectの命令情報](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-windows-instructions.json)
 
 
 ## Horner順保持版の統合候補上での性能
@@ -122,4 +122,4 @@ Horner順を保持した版は、全帯域の始端・中間・終端を読むMi
 
 Padは1.47%、Cutoff/Resonance/Drive/Panの連続変更は0.43〜0.61%短縮した。一方、Saw/Triangle/Square/Softは0.86〜1.49%遅くなったため、この版も採用しない。命令数だけではなく、c3を取り出すshuffleがHorner評価の依存列へ加わる点が速度へ影響する可能性がある。
 
-[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-combined.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact.patch)
+[全ブロックと統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact-combined.json) / [測定ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O19-simd-cubic/simd-cubic-exact.patch)

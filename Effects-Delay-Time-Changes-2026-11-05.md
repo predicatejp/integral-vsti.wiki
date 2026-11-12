@@ -22,11 +22,11 @@ read-headのrampは連続した時刻を読むが、変更量が大きいと極�
 
 すべて同じ0.75倍の書出しgain、48 kHz・16-bit stereo、操作点の前後0.5秒。個別のpeak正規化は行わない。
 
-- [即時切替](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/step0.0208333-sinc32-feedback0.wav)
-- [20 ms ramp](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/ramp20-sinc32-feedback0.wav)、[50 ms ramp](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/ramp50-sinc32-feedback0.wav)
-- [20 ms crossfade](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/fade20-sinc32-feedback0.wav)、[50 ms crossfade](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/fade50-sinc32-feedback0.wav)
+- [即時切替](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/step0.0208333-sinc32-feedback0.wav)
+- [20 ms ramp](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/ramp20-sinc32-feedback0.wav)、[50 ms ramp](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/ramp50-sinc32-feedback0.wav)
+- [20 ms crossfade](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/fade20-sinc32-feedback0.wav)、[50 ms crossfade](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/fade50-sinc32-feedback0.wav)
 
-再現：`analysis/transition_probe.rs`、`analysis/time_changes.py`。[全条件の数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/metrics.json)、[波形配列](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/windows.npz)。
+再現：`analysis/transition_probe.rs`、`analysis/time_changes.py`。[全条件の数値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/metrics.json)、[波形配列](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-time-change/windows.npz)。
 
 [方式と再指定時の方針](Effects-Delay-Methods-2026-11-05) · [CPU](Effects-Delay-Performance-2026-11-05) · [Delay](Effects-Delay-2026-11-05)
 

@@ -6,9 +6,9 @@
 
 全Voiceの出力へ共通のステレオ残響を加える試作です。[Reverbの方式比較研究](Effects-Reverb-2026-11-05)にあるFDNを、8本の遅延線とHouseholder行列で構成しています。
 
-- Draft PR: [#72](https://github.com/predicatejp/sample-vsti/pull/72)
-- 実装: [`9d68a552eb56928dc6533c0db68ff21ca866c54d`](https://github.com/predicatejp/sample-vsti/commit/9d68a552eb56928dc6533c0db68ff21ca866c54d)
-- DSP: [`src/reverb.rs`](https://github.com/predicatejp/sample-vsti/blob/9d68a552eb56928dc6533c0db68ff21ca866c54d/src/reverb.rs)
+- Draft PR: [#72](https://github.com/predicatejp/integral-vsti/pull/72)
+- 実装: [`9d68a552eb56928dc6533c0db68ff21ca866c54d`](https://github.com/predicatejp/integral-vsti/commit/9d68a552eb56928dc6533c0db68ff21ca866c54d)
+- DSP: [`src/reverb.rs`](https://github.com/predicatejp/integral-vsti/blob/9d68a552eb56928dc6533c0db68ff21ca866c54d/src/reverb.rs)
 
 ## 処理配置と方式
 
@@ -59,7 +59,7 @@ ParamIDは`0x52560000`〜`0x52560004`。追加後は39音色パラメータとPr
 
 既存の941×672 pxの操作盤の右へReverbパネルを追加し、全体を1277×672 pxに拡張しています。タイトル行にOff/On、2行のノブに4つの数値パラメータを配置します。
 
-![Reverb試作の操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/reverb.png)
+![Reverb試作の操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/reverb.png)
 
 ## 検証
 
@@ -71,7 +71,7 @@ ParamIDは`0x52560000`〜`0x52560004`。追加後は39音色パラメータとPr
 
 ## 試聴と測定
 
-[PR #72](https://github.com/predicatejp/sample-vsti/pull/72)
+[PR #72](https://github.com/predicatejp/integral-vsti/pull/72)
 
 ビルドは`dev-9d68a552eb56928dc6533c0db68ff21ca866c54d`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 

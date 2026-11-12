@@ -1,8 +1,8 @@
 # Integralの音源仕様・操作
 
-[Integral Wiki](Home) · [README](https://github.com/predicatejp/sample-vsti/blob/main/README.md)
+[Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-記載内容は、[PR #97](https://github.com/predicatejp/sample-vsti/pull/97)のオーバーサンプリング削除版[ソース `fdb8254`](https://github.com/predicatejp/sample-vsti/tree/fdb8254)を基準とします。音色設定132個とProgramの計133パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
+記載内容は、[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)のオーバーサンプリング削除版[ソース `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。音色設定132個とProgramの計133パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
 
 - [発音と位相](#発音と位相)
 - [ホワイトノイズ](#ホワイトノイズ)
@@ -88,7 +88,7 @@ Triangle・Square・Sawtoothは帯域別テーブルで生成します。Detune�
 テーブルは最大16,384倍音・27帯域で共有し、Sawは半周期、Square・Triangleは四半周期だけを保存します。
 1周期あたり最低4,096区間、最高倍音あたり8区間以上とし、4点Lagrange補間の係数も事前計算します。
 データはlittle-endian float32で8,051,600バイト。音声処理中の生成・メモリ確保は行いません。
-生成し直す場合は[性能検証用Python環境](https://github.com/predicatejp/sample-vsti/blob/main/benchmarks/README.md#準備実行)のNumPyを使い、
+生成し直す場合は[性能検証用Python環境](https://github.com/predicatejp/integral-vsti/blob/main/benchmarks/README.md#準備実行)のNumPyを使い、
 `python scripts/generate-wavetables.py`を実行します。通常のビルドは格納済みデータを読み込みます。
 
 帯域選択の基準は発振周波数です。位相変調で生じる側波帯は別に発生するため、強い変調では折り返しが残ります。
@@ -621,7 +621,7 @@ Gain・Mixはホストから届いた変更点間をホストレートで補間�
 
 ## GUI
 
-![Integralの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/integral/gui-panel.png)
+![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-panel.png)
 
 Amp・Filter・EQ・Masterの見出しは、Osc1/2/3・Eff 1/2/3と同じ小さい薄字のスタイルです。Oscillator・Effectsの大見出しは置かず、全列を上部バーの下に配置します。
 
@@ -690,8 +690,8 @@ EQの8設定はVST3の変更キューと状態保存へ接続し、内蔵Sineで
 
 ## 実装の参照先
 
-- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/parameters.rs)
-- [Voice合成後の処理順・遅延](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/effects.rs)
-- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/voice.rs)
-- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/plugin.rs)
-- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/sample-vsti/blob/fdb8254/src/editor.rs)
+- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/parameters.rs)
+- [Voice合成後の処理順・遅延](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/effects.rs)
+- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/voice.rs)
+- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/plugin.rs)
+- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/editor.rs)

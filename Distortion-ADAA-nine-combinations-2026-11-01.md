@@ -34,7 +34,7 @@ Mixはホストレートの最後段で `(1−Mix)*Dry+Mix*Wet`。DryはGain、�
 
 [[assets/adaa-nine-2026-11-01/alias-nine.png|alt=9通りのエイリアス]]
 
-[拡大用SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/alias-nine.svg)
+[拡大用SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-nine-2026-11-01/alias-nine.svg)
 
 約10,000.488 Hz・x4の代表値：
 
@@ -63,7 +63,7 @@ Wetは非線形処理なので、この周波数応答は線形域について�
 
 [[assets/adaa-nine-2026-11-01/wet-response.png|alt=Wetの平均化と全経路の応答]]
 
-[拡大用SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/wet-response.svg)
+[拡大用SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-nine-2026-11-01/wet-response.svg)
 
 約20 kHzのWet全経路の測定値：
 
@@ -81,10 +81,10 @@ Mix 50%出力も、別途生成したDryとWetを0.5ずつ加算した値と完�
 
 ## データ
 
-- [alias.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/alias.csv)
-- [averaging.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/averaging.csv)
-- [linear.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/linear.csv)
-- [dry-validation.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/dry-validation.csv)
+- [alias.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-nine-2026-11-01/alias.csv)
+- [averaging.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-nine-2026-11-01/averaging.csv)
+- [linear.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-nine-2026-11-01/linear.csv)
+- [dry-validation.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-nine-2026-11-01/dry-validation.csv)
 
 ## 実装版の検証と速度
 
@@ -114,5 +114,5 @@ CSVは1／32 Voice、None／Soft／Hard、9方式、定常／オートメーシ�
 
 Rust 1.95／1.99の88テスト、SDK ABIの100インスタンスとGUI実入力、SDK Validatorの47項目が成功。9方式でDryのサンプル単位の一致、可変Mix、共有処理とVoice別処理の一致、切替時のDry連続性を検証した。VST3経由でfloat32／64・44.1／48／96 kHz・実時間／オフライン・可変ブロックの出力一致を確認した。
 
-- [実装版の速度CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/production-performance.csv)
-- [実装版の精度JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-nine-2026-11-01/production-validation.json)
+- [実装版の速度CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-nine-2026-11-01/production-performance.csv)
+- [実装版の精度JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-nine-2026-11-01/production-validation.json)

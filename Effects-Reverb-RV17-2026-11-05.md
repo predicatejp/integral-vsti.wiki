@@ -31,7 +31,7 @@
 
 ## 再現資料
 
-- [全生値・統計・順序](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/plan.json)、[登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/registration.json)
-- [実行条件・指紋・統計の独立監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/performance-audit.json)
-- [全検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/validation.json)、[代表音声配列](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/selected-waveforms.npz)
-- [固定source/binary](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/manifest.json)、[再現archive](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/reproduction.tar.gz)
+- [全生値・統計・順序](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/plan.json)、[登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/registration.json)
+- [実行条件・指紋・統計の独立監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/performance-audit.json)
+- [全検証](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/validation.json)、[代表音声配列](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/selected-waveforms.npz)
+- [固定source/binary](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/manifest.json)、[再現archive](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv17/reproduction.tar.gz)

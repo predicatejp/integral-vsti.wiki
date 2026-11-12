@@ -60,7 +60,7 @@ Intel Core i9-14900K、Linux x86_64、CPU 0固定、Rust 1.99.1。`opt-level=3`�
 
 ## 最終実装と全21ケースの検証
 
-測定ハーネス：[d37f36b](https://github.com/predicatejp/sample-vsti/blob/d37f36b/benchmarks/standard.rs)。
+測定ハーネス：[d37f36b](https://github.com/predicatejp/integral-vsti/blob/d37f36b/benchmarks/standard.rs)。
 
 処理順は次のとおり。
 
@@ -83,11 +83,11 @@ CLIは実時間を `--burn-in-ms`、生成音声の長さを `--audio-seconds` �
 
 ## 記録
 
-- [探索の全測定値・順序](https://github.com/predicatejp/sample-vsti/wiki/assets/performance-duration-2026-11-02/burn-study.json)
-- [探索の統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/performance-duration-2026-11-02/burn-summary.json)
-- [21ケースの実時間内訳](https://github.com/predicatejp/sample-vsti/wiki/assets/performance-duration-2026-11-02/all-case-budget.json)
-- [確認実験の全測定値・順序](https://github.com/predicatejp/sample-vsti/wiki/assets/performance-duration-2026-11-02/confirmation.json)
-- [確認実験の検定・信頼区間](https://github.com/predicatejp/sample-vsti/wiki/assets/performance-duration-2026-11-02/confirmation-summary.json)
-- [最終スイートの全測定値・環境情報](https://github.com/predicatejp/sample-vsti/wiki/assets/performance-duration-2026-11-02/full-suite.json)
+- [探索の全測定値・順序](https://github.com/predicatejp/integral-vsti/wiki/assets/performance-duration-2026-11-02/burn-study.json)
+- [探索の統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/performance-duration-2026-11-02/burn-summary.json)
+- [21ケースの実時間内訳](https://github.com/predicatejp/integral-vsti/wiki/assets/performance-duration-2026-11-02/all-case-budget.json)
+- [確認実験の全測定値・順序](https://github.com/predicatejp/integral-vsti/wiki/assets/performance-duration-2026-11-02/confirmation.json)
+- [確認実験の検定・信頼区間](https://github.com/predicatejp/integral-vsti/wiki/assets/performance-duration-2026-11-02/confirmation-summary.json)
+- [最終スイートの全測定値・環境情報](https://github.com/predicatejp/integral-vsti/wiki/assets/performance-duration-2026-11-02/full-suite.json)
 
 統計上の前提と判定方法は[無作為化ブロックによる性能比較](Paired-performance-statistics-2026-11-02)を参照。

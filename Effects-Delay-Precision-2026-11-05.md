@@ -18,7 +18,7 @@ mixed32は音声・履歴・補間がf32、位置・LFOはf64。FTZ/DAZ on。出
 | chorus2-lagrange3 | 18.572047 | 19.162164 | 18.495088 | 19.194226 | 18.630619 | 19.218236 |
 | bypass | 0.467364 | 0.228088 | 0.255798 | 0.102191 | 0.217236 | 0.123384 |
 
-単位はns/stereo frame。図は10試行の平均と個別95%CIを示す。全35比較の対応差・SD・個別95%CI・t値・両側p・Holm補正pは[統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM11/statistics.md)へ保存した。初回との分類変更は4/35件。
+単位はns/stereo frame。図は10試行の平均と個別95%CIを示す。全35比較の対応差・SD・個別95%CI・t値・両側p・Holm補正pは[統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM11/statistics.md)へ保存した。初回との分類変更は4/35件。
 
 - delay-fixed-lagrange3-mixed32-reuse256 → delay-fixed-lagrange3-mixed32-reuse32: 増加 → 差未検出、Holm p 0.0201629 → 0.96176。
 - chorus2-lagrange3-f64-reuse256 → chorus2-lagrange3-f64-reuse32: 増加 → 差未検出、Holm p 0.0226775 → 0.0973843。
@@ -31,7 +31,7 @@ f64固定LinearのFull256→Reuse256は-16.17%（短縮）。32frameへの変更
 
 初回と確認は別の無作為化ブロックであり、結果の変化をburn-in長だけの因果効果とは解釈しない。全試行を保持し、外れ値を除去していない。有意差なしは同等性を意味しない。
 
-[全run](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM11-performance.json) · [事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM11-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM11-integrity.json)
+[全run](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM11-performance.json) · [事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM11-plan.json) · [初回との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM11-integrity.json)
 
 ## 初回10ms以上の測定と音響条件
 
@@ -77,12 +77,12 @@ Reuse256→Reuse32では固定Delayが約2.59〜17.17%増加した。Chorusの�
 
 固定Lagrange3の内側ループを測定に使ったバイナリから取り出した。f64は左右2sampleを`mulpd/addpd/divpd`で並列計算し、ループの静的命令数は65だった。混合精度版は主に`mulss/addss`で左右を計算し、64bit単位の出力を組み立てる整数shift/orも残り、同じ範囲の静的命令数は114だった。両版の読出し位置はブロックで固定され、このループにf64→f32変換は残っていない。
 
-したがって固定Cubicの差を「型変換が遅いから」だけで説明することはできない。左右のベクトル化と値の配置の違いを実際に観測した結果である。静的命令数をそのまま実行時間の倍率とはしない。[命令数・バイナリSHA](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/assembly-observations.json)、[f64ループ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/f64-fixed-cubic-loop.asm)、[混合精度ループ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/mixed32-fixed-cubic-loop.asm)。
+したがって固定Cubicの差を「型変換が遅いから」だけで説明することはできない。左右のベクトル化と値の配置の違いを実際に観測した結果である。静的命令数をそのまま実行時間の倍率とはしない。[命令数・バイナリSHA](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/assembly-observations.json)、[f64ループ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/f64-fixed-cubic-loop.asm)、[混合精度ループ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/mixed32-fixed-cubic-loop.asm)。
 
 ## メモリと実装判断
 
 Delayの確保リングはf64で2 MiB、混合精度で1 MiB。2秒までの最大遅延用に確保しており、現在の375 ms＋0.37 sampleとは別の値である。Chorusは音声リングが64→32 KiBとなる一方、4097点のf64 LFO表は約32 KiBのまま。精度とメモリの利点は確認できるが、今回の命令生成でのCPU改善には結び付かなかった。
 
-再現：[固定ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/snapshots/DM11/main.rs)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM11-plan.json)、[全測定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM11-performance.json)、[統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/statistics.md)、[精度・分割試験](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/validation.json)、[source manifest](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM11-source-manifest.json)。
+再現：[固定ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/snapshots/DM11/main.rs)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM11-plan.json)、[全測定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM11-performance.json)、[統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/statistics.md)、[精度・分割試験](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/precision/validation.json)、[source manifest](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM11-source-manifest.json)。
 
 [Delay](Effects-Delay-2026-11-05) · [Chorus](Effects-Chorus-2026-11-05)

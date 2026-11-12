@@ -2,7 +2,7 @@
 
 対象コミットは`98f1f8b5094696c69a8a3e806f871dd201e4dbdf`、比較元のmainは`4ceaef86b6cfb7c3078ba069df2e60584d5da8f9`です。
 
-[PR #79](https://github.com/predicatejp/sample-vsti/pull/79)
+[PR #79](https://github.com/predicatejp/integral-vsti/pull/79)
 
 ## 操作と表示
 
@@ -10,9 +10,9 @@
 
 機能を無効にする選択肢はGUIとVST3の表示を「Off」に統一しました。対象はFilter・Distortion・EQです。Off時は選択リストを通常表示とし、グループの枠・見出し・ノブ・ラベルを通常描画してから、一様な画面背景色を50%で重ねて合成します。Offのままノブを編集でき、操作中の数値オーバーレイは通常表示です。有効な選択肢へ切り替えると元の不透明度へ戻ります。
 
-![通常画面](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-alpha-2026-11-08/gui-panel.png)
+![通常画面](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-alpha-2026-11-08/gui-panel.png)
 
-[選択状態](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-alpha-2026-11-08/gui-choices.png) · [操作中](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-alpha-2026-11-08/gui-overlay.png) · [メーター](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-alpha-2026-11-08/gui-voices.png)
+[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-alpha-2026-11-08/gui-choices.png) · [操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-alpha-2026-11-08/gui-overlay.png) · [メーター](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-alpha-2026-11-08/gui-voices.png)
 
 ## 検証
 
@@ -20,7 +20,7 @@
 
 GUIでは3グループのOff→有効→Offを操作し、ヘッダとノブの各RGB成分が通常表示と画面背景の中間値から±2以内になること、選択リストの色は通常状態を保つこと、Offへ戻すと元の表示に戻ることを画素で確認しました。Off状態のグループを含む全42設定の操作、編集通知、オーバーレイ、フォーカス復帰、保存・復元、再表示を確認しました。
 
-[検証結果と成果物のSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-alpha-2026-11-08/validation.json)
+[検証結果と成果物のSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-alpha-2026-11-08/validation.json)
 
 mainからの変更は6ファイル、99行追加・43行削除です。
 

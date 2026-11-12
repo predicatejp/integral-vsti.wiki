@@ -48,8 +48,8 @@
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/after.patch)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/audio/audio.json)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/before.patch)
-- [metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/metadata.json)
-- [performance.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/performance.json)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/after.patch)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/audio/audio.json)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/before.patch)
+- [metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/metadata.json)
+- [performance.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W3-current-windows/performance.json)

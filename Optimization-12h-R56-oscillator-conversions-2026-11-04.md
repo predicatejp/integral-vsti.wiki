@@ -52,8 +52,8 @@ Waveform・Tune・Volumeをまとめて更新する箇所で、変更されて�
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/after.patch)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/audio/audio.json)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/before.patch)
-- [performance.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/performance.json)
-- [stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/stress/audio.json)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/after.patch)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/audio/audio.json)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/before.patch)
+- [performance.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/performance.json)
+- [stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R56-oscillator-conversions/stress/audio.json)

@@ -126,9 +126,9 @@ Intel Core i9-14900K、Linux x86_64、rustc 1.99.1。CPU 0へ固定、governor=p
 
 ## データ
 
-- [全864結果のスペクトルCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/spectral.csv)
-- [スペクトル・参照収束のJSON](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/spectral-final.json)
-- [全60比較の統計CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/timing-statistics.csv)
-- [900実行の時間・順序・burn-in・音声ハッシュ・統計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/timing.json)
-- [全波形の微小差分検証](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/validation-all.json) / [正弦波の解析式比較](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/validation.json) / [音源と解析用処理の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/oscillator-validation.json)
-- [元波形の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/raw-validation.json) / [原始関数テーブル容量](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/table-info.json) / [条件・ソースハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa-2026-11-03/manifest.json)
+- [全864結果のスペクトルCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/spectral.csv)
+- [スペクトル・参照収束のJSON](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/spectral-final.json)
+- [全60比較の統計CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/timing-statistics.csv)
+- [900実行の時間・順序・burn-in・音声ハッシュ・統計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/timing.json)
+- [全波形の微小差分検証](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/validation-all.json) / [正弦波の解析式比較](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/validation.json) / [音源と解析用処理の照合](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/oscillator-validation.json)
+- [元波形の照合](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/raw-validation.json) / [原始関数テーブル容量](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/table-info.json) / [条件・ソースハッシュ](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa-2026-11-03/manifest.json)

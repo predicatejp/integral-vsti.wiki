@@ -12,7 +12,7 @@
 
 120区間のシンセサイザー全Stateの既存フィールドも一致した。69標準/control条件と12急変・高負荷条件の最終音声は、f64／f32とも全サンプルの数値が一致した。110テストとClippyが成功した。
 
-[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache.patch) / [50万回のFilter履歴比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-history.json) / [全DSP State](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-state.json) / [Stateサイズ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-size.json) / [69標準条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-standard/audio.json) / [12急変条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-stress/audio.json)
+[差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache.patch) / [50万回のFilter履歴比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-history.json) / [全DSP State](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-state.json) / [Stateサイズ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-size.json) / [69標準条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-standard/audio.json) / [12急変条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache-stress/audio.json)
 
 
 ## 性能
@@ -49,4 +49,4 @@ Intel Core i9-14900K、CPU0固定、Rust 1.99.1、48 kHz・256 frames・4秒分�
 
 chordsは0.37%有意に短縮した。一方、Mix自動化は0.32%、Mod自動化は0.85%有意に悪化した。残る20ケースでは差を検出しなかった。既存の書込みを条件付きに変えても全体の改善にはならず、追加Stateを必要とするこの構成は採用しない。
 
-[全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache.json)
+[全測定と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O33-filter-stage-count-cache/filter-stage-cache.json)

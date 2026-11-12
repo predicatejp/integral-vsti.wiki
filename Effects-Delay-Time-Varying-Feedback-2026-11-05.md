@@ -41,7 +41,7 @@ g=0.7では全軌跡、g=0.95ではfixed・通常Flanger・stepの全方式で�
 
 ## 入力停止後の増加
 
-![減衰せず増加した帰還](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/feedback-growth.png)
+![減衰せず増加した帰還](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/feedback-growth.png)
 
 18 kHz入力に対する代表例：
 
@@ -58,7 +58,7 @@ g=0.7では全軌跡、g=0.95ではfixed・通常Flanger・stepの全方式で�
 
 Rustのring実装とは独立に、過去の全書込みを時刻順の配列へ保持するPythonの漸化式を実装した。表の6条件・各20秒の全サンプルが数値一致した。ringの添字や読み書き順の不具合による増幅ではなく、この係数更新と帰還式で再現する挙動である。
 
-![高feedbackで減衰した構成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/high-feedback-tails.png)
+![高feedbackで減衰した構成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/high-feedback-tails.png)
 
 ## 保証できる範囲を分ける
 
@@ -69,6 +69,6 @@ Rustのring実装とは独立に、過去の全書込みを時刻順の配列へ
 
 Normalized・Cubic・Sinc32の今回の減衰結果は、指定した140条件の有限時間観測であり、任意のDelay変化・feedback範囲を保証するものではない。特に固定応答、分割範囲、状態更新、帰還gainを別々に評価する必要がある。[DM05の局所保存則とread移動](Effects-Delay-Allpass-State-2026-11-05)、[Phaserの時変allpass](Effects-Phaser-Methods-2026-11-05)。
 
-再現：[条件生成と全観測](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/time_varying_feedback.py)、[140条件の指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/metrics.json)、[powerとpeak系列](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/tail-curves.npz)、[独立漸化式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/feedback_reference.py)、[6条件の全サンプル照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/independent-reference.json)。
+再現：[条件生成と全観測](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/time_varying_feedback.py)、[140条件の指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/metrics.json)、[powerとpeak系列](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/tail-curves.npz)、[独立漸化式](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/feedback_reference.py)、[6条件の全サンプル照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/time-varying-feedback/independent-reference.json)。
 
 [Delay](Effects-Delay-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)

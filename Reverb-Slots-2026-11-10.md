@@ -1,6 +1,6 @@
 # エフェクタスロットへのReverb追加（2026-11-10）
 
-[PR #85](https://github.com/predicatejp/sample-vsti/pull/85) / 実装：`e4c69799f6bab7f65cd02925f4e037d40c2f6dd0`。比較元main：`90422cbf7f5c39a9bd79b987a920e404977b0aaf`。
+[PR #85](https://github.com/predicatejp/integral-vsti/pull/85) / 実装：`e4c69799f6bab7f65cd02925f4e037d40c2f6dd0`。比較元main：`90422cbf7f5c39a9bd79b987a920e404977b0aaf`。
 
 ## 構成と操作
 
@@ -13,13 +13,13 @@ Voice合成 → Effector 1 → 2 → 3 → EQ → Masterの各スロットで、
 | Size | 50〜200% | 100% | 1%刻み |
 | Mix | 0〜100% | 25% | 1%刻み |
 
-![Reverb操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/reverb-slots-2026-11-10/panel.png)
+![Reverb操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/reverb-slots-2026-11-10/panel.png)
 
 4ノブの間隔をOsc1の4ノブ行と揃えるため、エフェクト列を広げ、ウィンドウを1277×740pxとした。主要グループの並びは維持する。整数tickを実単位へ換算し、操作中は正式名称と現在値を表示する。
 
 ## 実装方式
 
-[試作PR #72](https://github.com/predicatejp/sample-vsti/pull/72)の`9d68a552eb56928dc6533c0db68ff21ca866c54d`を基に、On/Offはスロットの種類選択へ統合した。試作と同じ8本の遅延線、Householder帰還、遅延長別のT60利得、1極LPFと左右の符号付き射影を使用する。式と方式比較は[Reverb試作](Effect-Prototypes-Reverb-2026-11-06)、比較検討の経緯は[最適化調査](Effects-Optimization-Reverb-2026-11-07)を参照。
+[試作PR #72](https://github.com/predicatejp/integral-vsti/pull/72)の`9d68a552eb56928dc6533c0db68ff21ca866c54d`を基に、On/Offはスロットの種類選択へ統合した。試作と同じ8本の遅延線、Householder帰還、遅延長別のT60利得、1極LPFと左右の符号付き射影を使用する。式と方式比較は[Reverb試作](Effect-Prototypes-Reverb-2026-11-06)、比較検討の経緯は[最適化調査](Effects-Optimization-Reverb-2026-11-07)を参照。
 
 Decay・Damping・MixはVST3の変更点間を正規化空間で線形補間する。Sizeは変更点で切り替え、尾部を消す。再生停止・シークでは残響を維持し、音声処理停止・setup・スロット種類変更で履歴をリセットする。
 
@@ -31,7 +31,7 @@ Decay・Damping・MixはVST3の変更点間を正規化空間で線形補間す�
 
 旧試作との比較は44.1／48／96 kHz、Decay=0.1／2／10秒、Damping=500／6,000／20,000Hz、Size=50／100／200%の81条件。各2秒、後半は無音入力とし、途中のSize変更と64サンプルごとのDecay・Mix更新を加えた。10,157,400ステレオサンプルの最大絶対誤差と誤差二乗和はともに0だった。
 
-[波形比較結果](https://github.com/predicatejp/sample-vsti/wiki/assets/reverb-slots-2026-11-10/accuracy.json)
+[波形比較結果](https://github.com/predicatejp/integral-vsti/wiki/assets/reverb-slots-2026-11-10/accuracy.json)
 
 Rust 135テスト、fmt、Clippyに成功。ステレオ尾部、Mix=0、Size変更後の旧尾部消去、確保領域の維持、準備前の設定、不正レート・確保上限と失敗時の状態保持を検証した。
 
@@ -47,7 +47,7 @@ Intel Core i9-14900K、Rust 1.99.1。48 kHz、256サンプルのホストブロ�
 
 課題：Reverbを使わない既存の発音とオートメーションへの影響を測る。mainと追加後を共通の標準ハーネスで比較した。全19ケースの音声ハッシュ・peak・RMSは一致。6ケースで有意な増加（0.81〜3.25%）、1ケースで短縮、12ケースで差を検出しなかった。検出した増加を他ケースの短縮で相殺しない。
 
-![標準19ケース](https://github.com/predicatejp/sample-vsti/wiki/assets/reverb-slots-2026-11-10/standard.png)
+![標準19ケース](https://github.com/predicatejp/integral-vsti/wiki/assets/reverb-slots-2026-11-10/standard.png)
 
 | ケース | Before 平均±SD (ns) | After 平均±SD (ns) | 対応差 平均±SD (ns) | 差の95% CI | t (df=9) | p (Holm) | 判定 |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | --- |
@@ -71,7 +71,7 @@ Intel Core i9-14900K、Rust 1.99.1。48 kHz、256サンプルのホストブロ�
 | auto-width | 256.669±2.026 | 265.008±1.977 | 8.339±2.819 | [6.322, 10.356] | 9.354 | 9.95e-05 | 増加 |
 | auto-phase-mod | 173.441±2.934 | 175.001±0.637 | 1.561±2.836 | [-0.468, 3.589] | 1.740 | 1 | 差を検出せず |
 
-seed=`2026111001`。[全実行順・時刻・生測定値・統計量・ソース/バイナリーハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/reverb-slots-2026-11-10/standard.json)。
+seed=`2026111001`。[全実行順・時刻・生測定値・統計量・ソース/バイナリーハッシュ](https://github.com/predicatejp/integral-vsti/wiki/assets/reverb-slots-2026-11-10/standard.json)。
 
 対応差の正規性に留意するケース：slow-pad（Shapiro p=1.22e-07、lag-1 r=-0.12）、soft-bass（Shapiro p=0.0394、lag-1 r=-0.0776）、auto-resonance（Shapiro p=2.39e-06、lag-1 r=-0.119）、auto-drive（Shapiro p=0.000157、lag-1 r=-0.154）、auto-mix（Shapiro p=0.0228、lag-1 r=0.345）、auto-pan（Shapiro p=0.0168、lag-1 r=-0.061）、auto-phase-mod（Shapiro p=6.85e-05、lag-1 r=-0.00783）。クールタイムだけで独立性を保証したとは扱わない。
 
@@ -79,7 +79,7 @@ seed=`2026111001`。[全実行順・時刻・生測定値・統計量・ソー�
 
 課題：Reverbの追加演算が音源全体に占める負荷を測る。追加後の同じ実装で、全スロットOffと、指定スロットだけReverbにした場合を比較する。Reverbの初期設定はDecay=2秒、Damping=6kHz、Size=100%、Mix=25%。monoは標準Sine、chordは標準Sawコード。mixは10〜40%・2秒周期、decayは1〜4秒・4秒周期の変化。Off側も同じパラメーター変更を渡すので、この差は有効化に伴う追加処理時間を表す。全Voice合成後へ1段または3段を適用する。
 
-![Reverb有効時](https://github.com/predicatejp/sample-vsti/wiki/assets/reverb-slots-2026-11-10/active.png)
+![Reverb有効時](https://github.com/predicatejp/integral-vsti/wiki/assets/reverb-slots-2026-11-10/active.png)
 
 | ケース | Before 平均±SD (ns) | After 平均±SD (ns) | 対応差 平均±SD (ns) | 差の95% CI | t (df=9) | p (Holm) | 判定 |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | --- |
@@ -89,7 +89,7 @@ seed=`2026111001`。[全実行順・時刻・生測定値・統計量・ソー�
 | reverb-mix | 305.504±3.476 | 313.311±2.350 | 7.807±4.563 | [4.542, 11.071] | 5.410 | 0.000428 | 増加 |
 | reverb-decay | 360.520±2.627 | 365.694±0.877 | 5.174±2.721 | [3.228, 7.121] | 6.013 | 0.000399 | 増加 |
 
-seed=`2026111002`。[全実行順・時刻・生測定値・統計量・ソース/バイナリーハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/reverb-slots-2026-11-10/active.json)。
+seed=`2026111002`。[全実行順・時刻・生測定値・統計量・ソース/バイナリーハッシュ](https://github.com/predicatejp/integral-vsti/wiki/assets/reverb-slots-2026-11-10/active.json)。
 
 対応差の正規性に留意するケース：reverb-mix（Shapiro p=0.0129、lag-1 r=-0.746）、reverb-decay（Shapiro p=0.0148、lag-1 r=-0.211）。クールタイムだけで独立性を保証したとは扱わない。
 
@@ -100,4 +100,4 @@ seed=`2026111002`。[全実行順・時刻・生測定値・統計量・ソー�
 Reverbを使わないオートメーションでの増加が残る。パラメーター配列の拡大による設定のコピー・比較、追加されたスロット状態が今後の調査候補となる。今回の測定だけで寄与を断定しない。有効時は定常の1段で約10ns、3段で約29nsの追加だった。Mix・Decayの操作時はOffでも値変換と設定反映が走るため、表の差をReverbの設定更新全体のコストと解釈しない。
 
 
-[比較に使用した共通ハーネス](https://github.com/predicatejp/sample-vsti/wiki/assets/reverb-slots-2026-11-10/harnesses.json)
+[比較に使用した共通ハーネス](https://github.com/predicatejp/integral-vsti/wiki/assets/reverb-slots-2026-11-10/harnesses.json)

@@ -1,6 +1,6 @@
 # Compressor: パラメータ変更と平滑化の位置
 
-[調査索引](https://github.com/predicatejp/sample-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-2026-11-05)
+[調査索引](https://github.com/predicatejp/integral-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-2026-11-05)
 
 attack/releaseがあることだけでは、全パラメータ変更が滑らかになるとは限らない。検出器の後ろに圧縮曲線を置くC2では、Threshold/Ratioの段差がそのままgainへ現れた。Makeupは全方式で音声出力の後段倍率なので、滑らかに変更するには独立したパラメータ補間が必要になる。
 
@@ -63,9 +63,9 @@ Makeupの0→+6dB段差は全方式で約0.210348の隣接gain差となった。
 
 ## 再現資料
 
-[固定計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/automation/PLAN.md)、[入力・変更点・render・図生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/automation/analyze.py)、[全54条件の数値とbinary hash](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/automation/metrics.json)、[本文生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/automation/summarize.py)。全1.5秒の実効gainは[Threshold](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/automation/threshold.npz)、[Ratio](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/automation/ratio.npz)、[Makeup](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/automation/makeup.npz)へ保存した。左右同じDC1なので1列の保存値から両出力を復元できる。
+[固定計画](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/automation/PLAN.md)、[入力・変更点・render・図生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/automation/analyze.py)、[全54条件の数値とbinary hash](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/automation/metrics.json)、[本文生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/automation/summarize.py)。全1.5秒の実効gainは[Threshold](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/automation/threshold.npz)、[Ratio](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/automation/ratio.npz)、[Makeup](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/automation/makeup.npz)へ保存した。左右同じDC1なので1列の保存値から両出力を復元できる。
 
-使用したRust [core](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/dynamics.rs)・[CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/main.rs)は既存の設定更新経路を使用する。今回の解析はパラメータ更新時の波形を対象にし、静的設定のCPU測定とは比較条件を分ける。
+使用したRust [core](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/dynamics.rs)・[CLI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/main.rs)は既存の設定更新経路を使用する。今回の解析はパラメータ更新時の波形を対象にし、静的設定のCPU測定とは比較条件を分ける。
 
 ```sh
 rustc --edition=2024 -C opt-level=3 -C panic=abort -C codegen-units=16 stereo-link/main.rs -o stereo-link/dynamics-bench

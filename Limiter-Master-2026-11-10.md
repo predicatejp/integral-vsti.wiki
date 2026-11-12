@@ -1,13 +1,13 @@
 # Master内Limiter: 5 ms先読み・応答・性能
 
-対象: [PR #88](https://github.com/predicatejp/sample-vsti/pull/88)、実装`d4779b13a324952d7fe781a040fa3e36628892d5`。比較元mainは`3cdebce64c2f2a8a8d6c9f9bd9ce388b3ee8bb23`。
+対象: [PR #88](https://github.com/predicatejp/integral-vsti/pull/88)、実装`d4779b13a324952d7fe781a040fa3e36628892d5`。比較元mainは`3cdebce64c2f2a8a8d6c9f9bd9ce388b3ee8bb23`。
 
 ## 仕様と確認する課題
 
 EQ後・Master Volume前に左右連動のLimiterを1個配置する。GUIはMaster内のOff／Onのみで、既定はOff。プリゲイン0 dB、シーリング0 dBFS、Release時定数100 ms、先読み5 msを固定する。
 確認する課題は、サンプルレート変更時の時間軸、突発ピークの上限、切替・処理停止・保存復元、常時先読みのCPU負荷である。
 
-![Master内のLimiter](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-master-2026-11-10/panel.png)
+![Master内のLimiter](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-master-2026-11-10/panel.png)
 
 ## 計算と処理順
 
@@ -36,14 +36,14 @@ Offでも検出履歴を維持し、指定時刻に制限だけを切り替え�
 
 48 kHz、振幅2、時刻10 msに入力。左が1サンプルのインパルス、右が10 msの矩形パルス。下段は制御ゲインで、入力が無音になった後の回復も示す。
 
-![入力・包絡・平均・出力・ゲイン](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-master-2026-11-10/response.png)
+![入力・包絡・平均・出力・ゲイン](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-master-2026-11-10/response.png)
 
 ## サンプルレートと実時間
 
 各レートのサンプル位置で、連続時間の指数包絡を積分した解析式と比較した。実際のD/Fsを窓長とした解析式に対する包絡平均の誤差は、全レートで`2×10⁻¹¹`未満。
 下図は10 msの矩形パルスと、丸めのない厳密な5 ms窓の解析式との差。異なるレートの波形を補間して比較するのではなく、各サンプル時刻で解析式を評価する。
 
-![各レートのゲインと解析式との差](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-master-2026-11-10/rates.png)
+![各レートのゲインと解析式との差](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-master-2026-11-10/rates.png)
 
 | Fs | Limiter遅延 | 総申告遅延 | 厳密な5 msとの最大ゲイン差 |
 |---:|---:|---:|---:|
@@ -62,7 +62,7 @@ Intel Core i9-14900K、Linux x86_64、Rust 1.99.1／LLVM 23.1.1、opt-level=3、
 
 同じハーネスを両方で使用し、初期値配列の長さだけ各版のパラメーター数に合わせた。mainの比較用ソースには、共通ハーネスのモジュール宣言を解決するため未使用のlimiter.rsを置いた。main側のSynthesizerはそれを呼ばない。測定時のソースhash・バイナリhashを記録した。測定はコミット前で、最終コミットとの実行コードの差はない。
 
-![通常19ケースと対応差](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-master-2026-11-10/performance.png)
+![通常19ケースと対応差](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-master-2026-11-10/performance.png)
 
 単位はns／ステレオフレーム。±は標本標準偏差、差は変更後−main。全ケースn=10、自由度9、両側の対応t検定、全19ケースをHolm補正。図と表の95%信頼区間はケースごとの区間である。
 
@@ -107,8 +107,8 @@ Intel Core i9-14900K、Linux x86_64、Rust 1.99.1／LLVM 23.1.1、opt-level=3、
 
 Rust 147テストはdebug／releaseで成功。fmt・Clippy成功。公式SDKのABI・GUI操作検証（100インスタンス、float32／64）とValidator 47テストも成功。上限・左右連動・sampleOffsetでの切替・分割ブロック・停止消去・カウンタ周回・純遅延・5レート・保存復元を検証した。
 
-- [音源19ケースの全順序・時刻・統計量（圧縮JSON）](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-master-2026-11-10/paired.json.gz)
-- [Limiter単体の全順序・時刻・統計量（圧縮JSON）](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-master-2026-11-10/component.json.gz)
+- [音源19ケースの全順序・時刻・統計量（圧縮JSON）](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-master-2026-11-10/paired.json.gz)
+- [Limiter単体の全順序・時刻・統計量（圧縮JSON）](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-master-2026-11-10/component.json.gz)
 
 実験の一時プログラム・中間波形は記録保存後に削除し、継続する回帰試験をソース内へ残す。
 

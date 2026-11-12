@@ -34,6 +34,6 @@
 
 allpass1の通常Chorus・18 kHzでは入力peak 0.5に対し出力peakが約0.810となった。固定allpassの振幅平坦性と、時間変化する状態・整数読出しの連続性を分けて評価する必要がある。[allpass構造の補足実験](Effects-Delay-Allpass-State-2026-11-05)で原因を分離する。
 
-再現：`analysis/time_varying.py`、固定ソース` snapshots/DM01/`。[全252条件の数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/interpolation-varying/metrics.json)、[スペクトル配列](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/interpolation-varying/spectra.npz)。
+再現：`analysis/time_varying.py`、固定ソース` snapshots/DM01/`。[全252条件の数値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/interpolation-varying/metrics.json)、[スペクトル配列](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/interpolation-varying/spectra.npz)。
 
 [補間式](Effects-Delay-Interpolation-Methods-2026-11-05) · [固定応答](Effects-Delay-Interpolation-Static-2026-11-05) · [CPU比較](Effects-Delay-Performance-2026-11-05)

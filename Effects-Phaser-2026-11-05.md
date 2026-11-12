@@ -15,11 +15,11 @@ Phaserはオールパスの位相と原音の干渉でノッチを動かす。�
 
 既知LFOの64sample係数補間は、単なる保持より小さい音響差で係数計算を削減した。二次SchurはQと正規化状態を両立する。帰還遅延・Dryの取り出し位置・左右LFO位相は、それぞれノッチやモノ合成を変える独立した設計軸として比較した。
 
-[再現手順と独立試作ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/REPRODUCE.md) · [再現アーカイブ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.tar.gz)
+[再現手順と独立試作ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/REPRODUCE.md) · [再現アーカイブ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.tar.gz)
 
-[アーカイブSHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.sha256) · [各ファイルのhash一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/reproduction-manifest.json)
+[アーカイブSHA256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/eq-phaser-reproduction.sha256) · [各ファイルのhash一覧](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/reproduction-manifest.json)
 
-[独立展開からの再現監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.json) · [ビルド・機能検証ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.log)
+[独立展開からの再現監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.json) · [ビルド・機能検証ログ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/eq_phaser/data/reproduction-audit.log)
 
 ## 目的から比較資料を選ぶ
 

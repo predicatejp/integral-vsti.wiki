@@ -21,4 +21,4 @@ Intel Core i9-14900K、CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=1
 
 PMベルは0.575%有意に遅くなり、他5ケースは有意差を検出しなかった。全測定ケースの音声fingerprintは一致した。配置の改善だけで速度は改善しなかったため、この変更は採用しない。
 
-[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O24-table-alignment/aligned-tables.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O24-table-alignment/aligned-tables.patch)
+[全ブロックと統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O24-table-alignment/aligned-tables.json) / [測定ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O24-table-alignment/aligned-tables.patch)

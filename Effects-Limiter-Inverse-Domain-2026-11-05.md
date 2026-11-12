@@ -8,7 +8,7 @@
 
 [[assets/effects-2026-11-05/dynamics/results/flow-diagrams/limiter-domains-flow.png|alt=振幅領域と逆振幅領域]]
 
-[図生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/draw_dynamics_flows.py)。入力側Gainを適用した左右最大振幅をpとし、Dを先読みサンプル数とする。振幅方式はD+1点の最大値、上昇即時・下降時定数Rの包絡、正のFIR平均を経て、最後にceiling/包絡を求める。
+[図生成コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/draw_dynamics_flows.py)。入力側Gainを適用した左右最大振幅をpとし、Dを先読みサンプル数とする。振幅方式はD+1点の最大値、上昇即時・下降時定数Rの包絡、正のFIR平均を経て、最後にceiling/包絡を求める。
 
 追加方式は次の逆振幅を使う。Cは**現在の出力時刻のceiling**を表す。
 
@@ -58,7 +58,7 @@ DC4から0.1へ下げ、遅延後の変化時刻から、線形gainが最終値1
 
 [[assets/effects-2026-11-05/dynamics/results/inverse-limiter/transient-comparison.png|alt=孤立peakと短いburst]]
 
-低い背景音へ孤立peakと80Hz burstを重ね、先読みのpre-duckと回復を観測した。急なpeakの手前でもgainが変わるため、先読み量と音の立ち上がりの保存は別の設計軸になる。64倍FIR再構成で、この信号の上限超過は最大約0.000078dBだった。他の高域信号ではsample limiterがより大きいtrue-peak超過を生むことを[別試験](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-2026-11-05)で確認している。
+低い背景音へ孤立peakと80Hz burstを重ね、先読みのpre-duckと回復を観測した。急なpeakの手前でもgainが変わるため、先読み量と音の立ち上がりの保存は別の設計軸になる。64倍FIR再構成で、この信号の上限超過は最大約0.000078dBだった。他の高域信号ではsample limiterがより大きいtrue-peak超過を生むことを[別試験](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-TruePeak-2026-11-05)で確認している。
 
 ## パラメーター変更
 
@@ -70,13 +70,13 @@ ceiling−1→−12→−1dB、Input Gain0→12→0dB、release100→0→300ms�
 
 ## 再現資料
 
-[全56音響条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/audio-metrics.json)、[入力生成と評価](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_inverse_limiter.py)、[事前計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/PLAN.md)、[Rust処理器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/dynamics.rs)、[CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/main.rs)、[旧経路117条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/validation.json)、[比較コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/validate_inverse_limiter.py)、[単体テスト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter-tests.log)、[確保検査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/allocation_check.rs)、[確保検査結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/allocations.json)、[性能条件の固定時metadata](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/premeasurement.json)。
+[全56音響条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/audio-metrics.json)、[入力生成と評価](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_inverse_limiter.py)、[事前計画](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/PLAN.md)、[Rust処理器](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/dynamics.rs)、[CLI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/main.rs)、[旧経路117条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/validation.json)、[比較コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/validate_inverse_limiter.py)、[単体テスト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter-tests.log)、[確保検査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/allocation_check.rs)、[確保検査結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/allocations.json)、[性能条件の固定時metadata](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/premeasurement.json)。
 
-全波形は[40Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-40.npz)、[80Hz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-80.npz)、[1kHz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-1000.npz)、[19kHz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-19000.npz)、[過渡音](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/transient.npz)、[release段差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/release.npz)、[設定変更](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/automation.npz)へ保存した。
+全波形は[40Hz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-40.npz)、[80Hz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-80.npz)、[1kHz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-1000.npz)、[19kHz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/tone-19000.npz)、[過渡音](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/transient.npz)、[release段差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/release.npz)、[設定変更](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/inverse-limiter/automation.npz)へ保存した。
 
 ## CPU費用（初回10ms以上のburn-in）
 
-同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 3信号×4方式×2先読み長とbypass3の27条件を10ブロックで測った。48kHz/256frames、準備2秒、測定4秒分、10ms以上のburn-in、ブロック間5秒、seed2026110505。Input Gainは両方式とも+6dB、ceiling−1dB、release100ms。18比較をHolm補正した。
 
@@ -109,4 +109,4 @@ Bass/1ms/Inverse Triangleは10試行のうち1試行が24.183ns/frameとなり�
 | limit.triangle.max.5.drums → limit.invtriangle.max.5.drums | +0.2165 | [-0.0961, +0.5290] | 0.455 |
 | limit.invbox.max.5.drums → limit.invtriangle.max.5.drums | +0.7049 | [+0.4717, +0.9381] | 0.000909 |
 
-差はcandidate−reference。共有bypassは差し引かない。[全試行・順序・統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX05-performance.json)、[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-inverse-limiter-plan.json)、[図表生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_inverse_performance.py)。
+差はcandidate−reference。共有bypassは差し引かない。[全試行・順序・統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX05-performance.json)、[固定plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-inverse-limiter-plan.json)、[図表生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_inverse_performance.py)。

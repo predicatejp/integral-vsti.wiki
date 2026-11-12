@@ -12,7 +12,7 @@
 
 [[assets/adaa-2026-11-01/adaa-six-configurations.png|alt=6条件の比較]]
 
-[拡大用SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/adaa-six-configurations.svg)・[6条件の全測定CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/six-configurations.csv)
+[拡大用SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-2026-11-01/adaa-six-configurations.svg)・[6条件の全測定CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-2026-11-01/six-configurations.csv)
 
 約10,000.488 Hz、x4の代表値：
 
@@ -90,11 +90,11 @@ x4の増加率は固定設定でSoft約2.9%、Hard約2.0%。20 ms周期でDetune
 
 ## データ
 
-- [遅延整合案を含む全条件（method=0:従来、1:1次ADAA、2:1次ADAA＋整合）](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/alias.csv)
-- [CPU測定](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/performance.csv)
-- [線形応答・Dry/Wet整合](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/linear-response.csv)
-- [数値検算](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/validation.json)
-- [Gain／Mix変化の検算](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/dynamic-validation.json)
+- [遅延整合案を含む全条件（method=0:従来、1:1次ADAA、2:1次ADAA＋整合）](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-2026-11-01/alias.csv)
+- [CPU測定](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-2026-11-01/performance.csv)
+- [線形応答・Dry/Wet整合](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-2026-11-01/linear-response.csv)
+- [数値検算](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-2026-11-01/validation.json)
+- [Gain／Mix変化の検算](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-2026-11-01/dynamic-validation.json)
 
 ## Dryを変化させない接続案
 
@@ -112,4 +112,4 @@ Dryをディストーション直前のホストレートで分岐し、補間FI
 
 x4・約20 kHzでは、Dry単独は0.000 dB、Mix=50%は−0.461 dB、Wet単独は−0.949 dB。線形域の69サンプル純遅延からの残留位相差は数値丸めの範囲だった。
 
-[独立Dry分岐の測定CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-2026-11-01/independent-dry.csv)
+[独立Dry分岐の測定CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-2026-11-01/independent-dry.csv)

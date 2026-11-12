@@ -20,16 +20,16 @@
 
 正式比較の測定区間での最大絶対誤差は `4.03844e-14`。測定区間の相対誤差RMSの最悪値は -272.48 dB。個別の境界・尾部試験は下記の探索記録に分けて示す。
 
-![Chorus formal comparison](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/chorus-cases.png)
+![Chorus formal comparison](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/chorus-cases.png)
 
-[全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
+[全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
 
 測定候補の調査開始時draftからの変更量は追加29行・削除11行（試験を含む）。
 <!-- GENERATED:final-results:END -->
 
 ## PRで追加する動作
 
-[PR #74](https://github.com/predicatejp/sample-vsti/pull/74)は左右1tapずつの変調遅延を全Voiceの合成後・Master前に加える。Time・Depth・Rate・Mixを操作し、線形補間とf64 MCF LFOで生成する。Offでは既存の出力を保ち、初期設定とSineプリセットはOffにする。操作範囲と処理図は[Chorus試作仕様](Effect-Prototypes-Chorus-2026-11-06)を参照する。
+[PR #74](https://github.com/predicatejp/integral-vsti/pull/74)は左右1tapずつの変調遅延を全Voiceの合成後・Master前に加える。Time・Depth・Rate・Mixを操作し、線形補間とf64 MCF LFOで生成する。Offでは既存の出力を保ち、初期設定とSineプリセットはOffにする。操作範囲と処理図は[Chorus試作仕様](Effect-Prototypes-Chorus-2026-11-06)を参照する。
 
 ## 最適化比較の基準
 
@@ -43,7 +43,7 @@
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `on/sine-mono` | 18.6882 → 19.4728 | +0.7846 [+0.6125, +0.9567] | +4.1983% | 9.7157 | 2.5744e-05 |
 
-[測定候補のHEAD](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)・[全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.json)。以下の探索図と数値は、測定した候補の検討記録として残す。
+[測定候補のHEAD](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)・[全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.json)。以下の探索図と数値は、測定した候補の検討記録として残す。
 
 ## round2の正式比較計画
 
@@ -65,21 +65,21 @@ round2の比較計画は8エフェクト合計425条件・20対応ブロック�
 |sin/sqrt/逆sqrtの小角近似|音声と1時間の精度は許容内。組合せごとの速度差が大きい|追加候補として記録|
 |初期充填判定の統合・inline指定|同値性を保つが、明確で一貫した短縮には至らない|第1案では採用しない|
 
-第1案は`0e37313`。本体は12行追加・7行削除。f64 LFOと線形補間を保ち、追加状態は準備時に計算するπ/Fsだけ。組合せの単体比較は固定6.537→5.787ns（−11.5%）、Depth操作11.017→6.976ns（−36.7%）、Rate操作13.517→11.407ns（−15.6%）だった。[生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/scaled-bench.json)
+第1案は`0e37313`。本体は12行追加・7行削除。f64 LFOと線形補間を保ち、追加状態は準備時に計算するπ/Fsだけ。組合せの単体比較は固定6.537→5.787ns（−11.5%）、Depth操作11.017→6.976ns（−36.7%）、Rate操作13.517→11.407ns（−15.6%）だった。[生値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/scaled-bench.json)
 
 ## 初回の全音源比較で残った課題
 
-初回正式比較の単体固定処理は−6.38%だった一方、音源全体ではOffのSine単音が13.085→14.374ns/stereo frame（＋9.85%）、Onの同条件が＋1.55%、OffのSaw和音が＋0.29%となり、いずれも425比較のHolm補正後に悪化を検出した。 [初回全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/comparisons.json)。
+初回正式比較の単体固定処理は−6.38%だった一方、音源全体ではOffのSine単音が13.085→14.374ns/stereo frame（＋9.85%）、Onの同条件が＋1.55%、OffのSaw和音が＋0.29%となり、いずれも425比較のHolm補正後に悪化を検出した。 [初回全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/comparisons.json)。
 
-Off経路の生成コードを照合し、命令列が同じでも状態の配置やバイナリ内の配置が変わる点を調べた。計時差だけから原因を断定せず、状態配置を独立に比較した。[生成コードと配置のレビュー](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/review.md)・[共通処理の比較](Effects-Optimization-Shared-2026-11-07)。
+Off経路の生成コードを照合し、命令列が同じでも状態の配置やバイナリ内の配置が変わる点を調べた。計時差だけから原因を断定せず、状態配置を独立に比較した。[生成コードと配置のレビュー](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/review.md)・[共通処理の比較](Effects-Optimization-Shared-2026-11-07)。
 
 ## 第1候補の精度と状態
 
-44.1/48/96/192kHz、通常設定、Depth/Rate連続変更、端点切替、最大設定、Depth=0、Bypass、On/Off、reset、impulse、無音の44条件で比較した。最大絶対差3.27×10⁻¹²、最悪の相対RMS誤差−236.71dB。左右LFOのまとめと整数換算だけならビット一致し、π/Fsの演算順序変更が丸め差を生む。[音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/scaled-error.json)
+44.1/48/96/192kHz、通常設定、Depth/Rate連続変更、端点切替、最大設定、Depth=0、Bypass、On/Off、reset、impulse、無音の44条件で比較した。最大絶対差3.27×10⁻¹²、最悪の相対RMS誤差−236.71dB。左右LFOのまとめと整数換算だけならビット一致し、π/Fsの演算順序変更が丸め差を生む。[音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/scaled-error.json)
 
-1時間の精度は4レート×固定Rate 0.05/0.7/5Hzと64sampleごとの連続Rate変更を毎秒診断した。Chorusの最大状態差は2.43×10⁻¹¹、理想位相からの最大差は3.03×10⁻¹¹rad。2本のLFOは左右それぞれのf64状態を保持し、Rate操作時の位相を引き継ぐ。[長期結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/long-first-results.json)
+1時間の精度は4レート×固定Rate 0.05/0.7/5Hzと64sampleごとの連続Rate変更を毎秒診断した。Chorusの最大状態差は2.43×10⁻¹¹、理想位相からの最大差は3.03×10⁻¹¹rad。2本のLFOは左右それぞれのf64状態を保持し、Rate操作時の位相を引き継ぐ。[長期結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/long-first-results.json)
 
-![LFO長期精度](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/first-lfo-precision.png)
+![LFO長期精度](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/first-lfo-precision.png)
 
 履歴は準備時に確保し、resetは有効数を0へ戻す。Bypassと再有効化、レート変更の契約を保つ。第1候補のfmt、all-targets clippy、Rust118テストが成功した。
 
@@ -87,30 +87,30 @@ Off経路の生成コードを照合し、命令列が同じでも状態の配�
 
 単体スクリーニングは48kHz、10ブロック。ブロック内で変更前と候補を無作為順に実行し、ブロック間を3秒空け、各jobで50ms以上のburn-in後に4秒相当のステレオ音声を生成した。単位はns/stereo frame。これは候補選別の結果であり、音源全体の正式比較と分けて読む。
 
-![コンポーネント比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/first-component-cpu.png)
+![コンポーネント比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/first-component-cpu.png)
 
-エラーバーは各平均値の95%信頼区間。個々の平均・SD・中央値・範囲、ブロック内の対応差・95%信頼区間・t値・自由度・p値は[全候補の統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/screening-summary.json)に保存した。探索表のp値は多重比較補正前である。
+エラーバーは各平均値の95%信頼区間。個々の平均・SD・中央値・範囲、ブロック内の対応差・95%信頼区間・t値・自由度・p値は[全候補の統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/screening-summary.json)に保存した。探索表のp値は多重比較補正前である。
 
-[再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/REPRODUCE.md)・[全候補表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/screening-summary.md)・[ソースと結果の指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/reproduction-files.json)・[測定時ソースとの照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/source-audit.json)。
+[再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/REPRODUCE.md)・[全候補表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/screening-summary.md)・[ソースと結果の指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/reproduction-files.json)・[測定時ソースとの照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/source-audit.json)。
 
 ## 統合時の追加探索
 
 Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す案を比較した。On正弦波は元draft比−6.630%、Off正弦波はround2比−10.188%だった。一方、Off位相変調はround2比+0.796%で有意に増加した。この段階では候補を最終確認へ進めた。採用判断は上記round4の全体比較による。
 
-![Chorusの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/chorus-cpu.png)
+![Chorusの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/chorus-cpu.png)
 
 左は元draft比、右はround2比。全164比較を1つの族とするHolm補正、10対応ブロック。横軸の負値は短縮、灰色は差未検出を表す。
 
-[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
+[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
 
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
 バージョンは`dev-4d41f278ac8f74e954b87c836ba86e47e8cc7ed5`。
 
-![Chorus GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/chorus-gui-panel.png)
+![Chorus GUI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/gui/chorus-gui-panel.png)
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[検証ログと各stageのcommit](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
+[検証ログと各stageのcommit](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
 <!-- GENERATED:artifacts:END -->

@@ -1,6 +1,6 @@
 # Oscillatorセクションの統合とエフェクト列
 
-[PR #81](https://github.com/predicatejp/sample-vsti/pull/81)。対象コミットは`1469bb579d5bd4126442221673f38751d4d1b359`、比較元のmainは`633b3a39ee8a72621acf45b38022ff24633a550e`です。
+[PR #81](https://github.com/predicatejp/integral-vsti/pull/81)。対象コミットは`1469bb579d5bd4126442221673f38751d4d1b359`、比較元のmainは`633b3a39ee8a72621acf45b38022ff24633a550e`です。
 
 ## 配置
 
@@ -20,9 +20,9 @@ Osc1/2/3の間には行間中央の水平線を、EQのLow/Mid/Highの間には�
 
 ## 実ウィンドウの参照画像
 
-![通常画面](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-dividers-2026-11-09/gui-panel.png)
+![通常画面](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-dividers-2026-11-09/gui-panel.png)
 
-[選択状態](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-dividers-2026-11-09/gui-choices.png) · [操作中](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-dividers-2026-11-09/gui-overlay.png) · [発音中](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-dividers-2026-11-09/gui-voices.png)
+[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-dividers-2026-11-09/gui-choices.png) · [操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-dividers-2026-11-09/gui-overlay.png) · [発音中](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-dividers-2026-11-09/gui-voices.png)
 
 ## 検証
 
@@ -30,6 +30,6 @@ Osc1/2/3の間には行間中央の水平線を、EQのLow/Mid/Highの間には�
 
 Windows x86_64 MSVCのZIPを生成し、PE形式、169ファイルのバンドル構成、ライセンス通知、コミット・バージョン情報とアーカイブのCRCを照合しました。
 
-[検証結果・画像とローカル配布ZIPのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-dividers-2026-11-09/validation.json)
+[検証結果・画像とローカル配布ZIPのSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-dividers-2026-11-09/validation.json)
 
 mainからの変更は6ファイル、158行追加・106行削除です。

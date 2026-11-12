@@ -93,6 +93,6 @@ Linux x86_64、Intel Core i9-14900K、CPU 0へ固定、rustc 1.99.1、edition 20
 
 原始関数のLUT近似をADAAへ適用する手法は [Gabrielli/Squartini, DAFx25](https://www.dafx.de/paper-archive/2025/DAFx25_paper_30.pdf) でも検証されている。論文は非線形関数のLUTを数値積分して原始関数を得る方式。今回の実験は既知のlog(cosh)を直接サンプリングし、微分値を使うHermite補間を採用した。
 
-- [数値検証](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-lut-2026-11-01/validation.json)
-- [3,060条件の出力比較](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-lut-2026-11-01/alias.csv)
-- [速度計測の全ラウンド](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-lut-2026-11-01/performance.csv)
+- [数値検証](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-lut-2026-11-01/validation.json)
+- [3,060条件の出力比較](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-lut-2026-11-01/alias.csv)
+- [速度計測の全ラウンド](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-lut-2026-11-01/performance.csv)

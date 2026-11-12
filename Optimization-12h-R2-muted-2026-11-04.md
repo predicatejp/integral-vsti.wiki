@@ -46,7 +46,7 @@ Osc2/3が消音でModも0の場合、従来は毎サンプル波形を読み出�
 
 ## 再現資料
 
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R2-muted/candidate.patch)
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R2-muted/paired.json)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R2-muted/audio/audio.json)
-- [stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R2-muted/stress/audio.json)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R2-muted/candidate.patch)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R2-muted/paired.json)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R2-muted/audio/audio.json)
+- [stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R2-muted/stress/audio.json)

@@ -31,7 +31,7 @@ CPU時間半減は条件ごとに判定する。以下は平均時間の比で�
 - [R61の追加差分](Optimization-12h-R61-post-release-cold-2026-11-04)：90音声条件とVoice・Synthesizerの全状態を比較し、出力bit・状態が一致した。
 - 非整数レートを含むEnvelope576境界と900万sampleのイベント走査は、出力bit・発音状態が一致した。実VST3のSAMPLE32/64も別に比較した。
 - [実装規模](Optimization-12h-O37-implementation-size-audit-2026-11-04)：製品コードは+1,075/−316行（差引+759）。SynthesizerStateは141,536→114,408 bytes（19.17%減）。
-- [PR #70](https://github.com/predicatejp/sample-vsti/pull/70) / [配布物の版情報・ビルド由来](Optimization-12h-O38-build-artifact-provenance-2026-11-04)。
+- [PR #70](https://github.com/predicatejp/integral-vsti/pull/70) / [配布物の版情報・ビルド由来](Optimization-12h-O38-build-artifact-provenance-2026-11-04)。
 
 ## 残る改善課題
 
@@ -51,13 +51,13 @@ Intel Core i9-14900K。通常はCPU 0、E-core確認はCPU 16へ固定した。S
 
 対応のある両側t検定と各ケース族内のHolm補正（α=0.05）を主判定に用いる。95%信頼区間はケース単位。対応差の符号入替検定を補助判定とし、Shapiro–Wilkとlag-1相関も掲載する。5秒の休止だけで独立性が保証されたとは扱わず、差未検出を同等性とは解釈しない。
 
-[全175条件の独立再集計](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance-final2/final2-statistics-audit.json)では、全raw blockから平均・標準偏差・t値・p値・Holm補正・半減の補助検定を再計算し、各表と一致することを確認した。
+[全175条件の独立再集計](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance-final2/final2-statistics-audit.json)では、全raw blockから平均・標準偏差・t値・p値・Holm補正・半減の補助検定を再計算し、各表と一致することを確認した。
 
 探索中の候補比較と固定基準に対する最終比較を分けた。途中の短縮率を足し合わせて最終性能とは扱わない。最後に停止済みVoiceの系列を省略するR61を採用し、製品版を再固定した。R61前後の音声・全State一致を確認したうえで、9系列を新しい乱数順序で測り直した。
 
 ## 実験と再現資料
 
-各ページに改善対象、変更内容、条件、結果、図、生データ、採否を記録した。[全掲載ファイルの指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/published-files.json)も保存した。
+各ページに改善対象、変更内容、条件、結果、図、生データ、採否を記録した。[全掲載ファイルの指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/published-files.json)も保存した。
 
 ### 最終検証・再現
 

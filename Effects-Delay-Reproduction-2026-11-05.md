@@ -6,17 +6,17 @@
 
 ## 資料
 
-- [再現ソース・数値記録・図のarchive](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/delay-modulation-reproduction.tar.gz)
-- [実行手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/REPRODUCE.md)
-- [archiveの指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/archive.json)
-- [収録ファイルの指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/archive-members.json)
-- [大きいNPZ/WAV原データの指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/raw-data-manifest.json)
-- [リンク・固定source・正式測定の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/audit.json)
-- [参考資料9種類の著者・年・題名の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/references/bibliography-audit.json)
-- [独立展開後のビルド・回帰試験](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/extracted-build.json)
-- [文面修正時の数値コード・測定値の同一性監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/document-update-audit.json)
-- [文面修正監査のコード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_dm_document_update.py)
-- [最終確認資料の独立展開・再生成監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/confirmation-package-audit.json)
+- [再現ソース・数値記録・図のarchive](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/delay-modulation-reproduction.tar.gz)
+- [実行手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/REPRODUCE.md)
+- [archiveの指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/archive.json)
+- [収録ファイルの指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/archive-members.json)
+- [大きいNPZ/WAV原データの指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/reproduction/raw-data-manifest.json)
+- [リンク・固定source・正式測定の照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/audit.json)
+- [参考資料9種類の著者・年・題名の照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/references/bibliography-audit.json)
+- [独立展開後のビルド・回帰試験](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/extracted-build.json)
+- [文面修正時の数値コード・測定値の同一性監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/document-update-audit.json)
+- [文面修正監査のコード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/audit_dm_document_update.py)
+- [最終確認資料の独立展開・再生成監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/reproduction/confirmation-package-audit.json)
 
 archiveから独立したディレクトリへ展開し、固定4ソースの6バイナリ、4つの音響probe、2つのunit-testバイナリをビルドした。unit test計8件と、DM11の全出力・最終状態を比較する分割条件計144件が成功した。大きい音響NPZ/WAVは各実験ページのassetとして保持し、archiveのコードから全入力とともに再生成できる。
 

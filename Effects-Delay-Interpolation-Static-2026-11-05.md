@@ -28,6 +28,6 @@ nearestの0 dBは時間精度の良さを意味しない。この条件では要
 
 feedback delayではこの振幅差が周回ごとに累積する。Chorus/Flangerでは時刻が動くため、この固定応答に加えて[時間変化の試験](Effects-Delay-Interpolation-Varying-2026-11-05)を参照する。
 
-再現：`analysis/fractional_response.py`、固定ソース` snapshots/DM01/`。全数値は[metrics.json](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/interpolation-static/metrics.json)、応答配列は[response.npz](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/interpolation-static/response.npz)。
+再現：`analysis/fractional_response.py`、固定ソース` snapshots/DM01/`。全数値は[metrics.json](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/interpolation-static/metrics.json)、応答配列は[response.npz](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/interpolation-static/response.npz)。
 
 [補間式](Effects-Delay-Interpolation-Methods-2026-11-05) · [CPU比較](Effects-Delay-Performance-2026-11-05) · [Delay](Effects-Delay-2026-11-05)

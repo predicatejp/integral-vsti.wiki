@@ -62,11 +62,11 @@ Intel Core i9-14900K、Linux x86_64、Rust 1.99.1、CPU 0固定。48 kHz・256�
 
 ## 測定データ
 
-- [after-components.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/filter-clamp-reuse-2026-11-01/after-components.csv)
-- [after-pad-0.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/filter-clamp-reuse-2026-11-01/after-pad-0.csv)
-- [after-pad-1.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/filter-clamp-reuse-2026-11-01/after-pad-1.csv)
-- [before-components.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/filter-clamp-reuse-2026-11-01/before-components.csv)
-- [before-pad-0.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/filter-clamp-reuse-2026-11-01/before-pad-0.csv)
-- [before-pad-1.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/filter-clamp-reuse-2026-11-01/before-pad-1.csv)
-- [standard-after.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/filter-clamp-reuse-2026-11-01/standard-after.json)
-- [standard-before.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/filter-clamp-reuse-2026-11-01/standard-before.json)
+- [after-components.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/filter-clamp-reuse-2026-11-01/after-components.csv)
+- [after-pad-0.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/filter-clamp-reuse-2026-11-01/after-pad-0.csv)
+- [after-pad-1.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/filter-clamp-reuse-2026-11-01/after-pad-1.csv)
+- [before-components.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/filter-clamp-reuse-2026-11-01/before-components.csv)
+- [before-pad-0.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/filter-clamp-reuse-2026-11-01/before-pad-0.csv)
+- [before-pad-1.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/filter-clamp-reuse-2026-11-01/before-pad-1.csv)
+- [standard-after.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/filter-clamp-reuse-2026-11-01/standard-after.json)
+- [standard-before.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/filter-clamp-reuse-2026-11-01/standard-before.json)

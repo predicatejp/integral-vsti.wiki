@@ -38,4 +38,4 @@ slow-padは3.22%、3発振器の鍵盤は2.21%、saw-bassは2.41%短縮した。
 
 2,012,900個の係数すべてが、旧f32値の正確なf64拡張と一致した。31テストが成功し、stress 4ケース×3レート×6秒の全サンプルの数値も一致した。
 
-[統計量・全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O10-f64-wavetable/f64-wavetable-full.json)・[stress精度](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O10-f64-wavetable/f64-wavetable-stress/audio.json)・[生成スクリプト・データ・読出し処理の差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O10-f64-wavetable/f64-wavetable.patch)
+[統計量・全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O10-f64-wavetable/f64-wavetable-full.json)・[stress精度](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O10-f64-wavetable/f64-wavetable-stress/audio.json)・[生成スクリプト・データ・読出し処理の差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O10-f64-wavetable/f64-wavetable.patch)

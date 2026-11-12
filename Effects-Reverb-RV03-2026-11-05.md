@@ -49,6 +49,6 @@
 
 ## 再現資料
 
-- [全実測値・順序・検定・統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/performance-plan.json)
-- [音声照合値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/validation.json)、[入力・IR・出力データ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/validation-waveforms.npz)
-- [実験ソース・環境・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/reproduction.tar.gz)
+- [全実測値・順序・検定・統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/performance-plan.json)
+- [音声照合値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/validation.json)、[入力・IR・出力データ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/validation-waveforms.npz)
+- [実験ソース・環境・再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv03/reproduction.tar.gz)

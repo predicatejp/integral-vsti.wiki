@@ -1,6 +1,6 @@
 # Rate変更を次の音声処理へ反映する
 
-[PR #95](https://github.com/predicatejp/sample-vsti/pull/95)、base: `main`。
+[PR #95](https://github.com/predicatejp/integral-vsti/pull/95)、base: `main`。
 
 比較元main: `139ea8efdeb3758d3144cde750a4b4625b30885b`。試作実装: `296b45468b354616b987ee1b37fa271c21419fed`。
 
@@ -16,7 +16,7 @@
 
 Saw、Soft、Gain +48 dB、Limiter Off、Master 0 dB、ノート108〜120で、Rateを変更しても音が変わらないという報告を調査した。再現試験ではMixを100%とし、Sineプリセットを基にOsc1だけを発音、Unison 1、Phase Zero、音量AHDSRはA/H/D/R=0・S=1、Voiceフィルタ・EQをOffにした。
 
-旧実装 `5f0841b34c6f8b9cf5ca5258525fb6276ac0547a`（[PR #53](https://github.com/predicatejp/sample-vsti/pull/53)）は、`Synthesizer::set_parameters`で希望倍率を保存し、音声生成中の切替処理で適用していた。固定遅延と確保済み履歴を用い、ホストによる再有効化を切替の条件としていなかった。
+旧実装 `5f0841b34c6f8b9cf5ca5258525fb6276ac0547a`（[PR #53](https://github.com/predicatejp/integral-vsti/pull/53)）は、`Synthesizer::set_parameters`で希望倍率を保存し、音声生成中の切替処理で適用していた。固定遅延と確保済み履歴を用い、ホストによる再有効化を切替の条件としていなかった。
 
 [共有オーバーサンプリング](Effect-Oversampling-2026-11-12)を追加した比較元mainでは、UIから`restartComponent(kLatencyChanged)`を通知し、`setActive(true)`で倍率を適用する設計になった。このため、通知後もホストが再有効化せず処理を続けると、表示・保存値だけが変わり、DSPは元の倍率を維持する。
 
@@ -47,11 +47,11 @@ UIスレッドからの`restartComponent(kLatencyChanged)`は継続し、`getLat
 
 44.1/48 kHz、ノート108〜120、x1/x2/x4の78条件。各倍率の遅延を差し引き、安定区間の65,536サンプルを比較した。倍率が適用された状態のmain対修正後は最大絶対誤差0で、切替経路の修正が定常波形を変えていないことを確認した。
 
-![倍率ごとのスペクトル](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/spectra.png)
+![倍率ごとのスペクトル](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/spectra.png)
 
 図はHann窓、振幅補正ありの片側FFT。縦点線は基本周波数の整数倍を示す。非倍音成分の集計にはFFTの周波数ビンを使わず、DCとNyquist未満の各倍音のsin/cosを最小二乗で当てはめ、その残差RMSを出力RMSで割った。主に折返し成分を表すが、テーブル補間等の非倍音誤差も含む指標である。
 
-![非倍音成分の合計](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/residual.png)
+![非倍音成分の合計](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/residual.png)
 
 | Fs | ノート | x1 | x2 | x4 |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,7 +64,7 @@ UIスレッドからの`restartComponent(kLatencyChanged)`は継続し、`getLat
 
 この条件ではx4にも残留成分があるが、x1との差は明瞭。Master 0 dB・Limiter Offでのx2/x4のサンプルピークは最大約1.275となる。後段で±1にクリップされる場合には折返しが再発し得る。例として48 kHz・ノート120・x4を外部で±1へクリップしたシミュレーションでは、非倍音成分が−45.53 dBから−20.59 dBへ増えた。これは後段クリップを仮定した計算であり、報告されたDAWの実際の出力処理を特定したものではない。
 
-[78条件の数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/audio.csv)
+[78条件の数値](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/audio.csv)
 
 ## 性能・検証
 
@@ -76,7 +76,7 @@ Intel Core i9-14900K、Linux x86_64、CPU 0固定。Rust 1.99.1/LLVM 23.1.1、op
 
 差を検出しないことは同等性の証明ではない。平均の変化は−1.74〜+2.63%。auto-pan等は信頼区間が広く、10ブロックで小差を確定できない。差の分布・ラグ1相関も記録し、クールタイムだけで独立性を保証したとは扱わない。
 
-![定常処理の所要時間差](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/performance.png)
+![定常処理の所要時間差](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/performance.png)
 
 下表の時間はns/ステレオサンプル、全ケースN=10・自由度9。
 
@@ -105,7 +105,7 @@ Intel Core i9-14900K、Linux x86_64、CPU 0固定。Rust 1.99.1/LLVM 23.1.1、op
 | auto-width | 293.41 ± 3.48 | 296.22 ± 0.58 | 2.81 ± 3.61 | [0.22, 5.39] | 2.457 | 0.6178 |
 | auto-phase-mod | 202.93 ± 1.83 | 201.65 ± 1.65 | -1.28 ± 2.59 | [-3.13, 0.57] | -1.567 | 1 |
 
-全統計量（中央値・最小・最大・未補正p・Shapiro p・ラグ1相関を含む）は[CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/performance.csv)、全実行順・時刻・測定値・ソース識別値は[最終比較JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/performance.json)と[初回比較JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/performance-initial.json)に保存した。
+全統計量（中央値・最小・最大・未補正p・Shapiro p・ラグ1相関を含む）は[CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/performance.csv)、全実行順・時刻・測定値・ソース識別値は[最終比較JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/performance.json)と[初回比較JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-rate-live-switch-2026-11-12/performance-initial.json)に保存した。
 
 ローカル検証はRust 160テスト、fmt、Clippy、SDK ABI試験100インスタンス（float32/64）、GUIのRate操作・保存復元・再表示。GUI試験でも遅延通知を受けて停止・再有効化する動作を取り除き、その場での反映を検証した。
 

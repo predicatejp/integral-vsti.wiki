@@ -17,17 +17,17 @@ Intel Core i9-14900KのCPU0、Rust 1.99.1、48kHz、10無作為化対応ブロ�
 | Soft差商再利用・単体 | 直前区間の差商を保持し、幅0.001以上で再利用。近接時は既存経路 | 低い周波数のmono/stereoは29.62〜29.93%、高周波数・高Gainは1.74%短縮 | 音源全体ではDriveに有意悪化があり単独採用を見送った。入力の分布で効果が変わる |
 | 左右共有初期版・4条件 | 前記のprivate helper版を関連する4音色へ絞って確認 | Soft 11.12%、Drive 7.62%、Mix 7.66%短縮、Hardは差未検出 | 同じ候補の探索記録。最終の左右共有版の評価には後続のステレオ試験を使う |
 
-Hard初期式とmax/min版の後続検証・修正は[積分式の整理](https://github.com/predicatejp/sample-vsti/wiki/Optimization-12h-D5-hard-integral-2026-11-04)、左右共有の最終構成は[左右再利用](https://github.com/predicatejp/sample-vsti/wiki/Optimization-12h-D3-distortion-mono-2026-11-04)、Softの全音源比較は[差商の再利用](https://github.com/predicatejp/sample-vsti/wiki/Optimization-12h-D2-distortion-cache-2026-11-04)に対応する。
+Hard初期式とmax/min版の後続検証・修正は[積分式の整理](https://github.com/predicatejp/integral-vsti/wiki/Optimization-12h-D5-hard-integral-2026-11-04)、左右共有の最終構成は[左右再利用](https://github.com/predicatejp/integral-vsti/wiki/Optimization-12h-D3-distortion-mono-2026-11-04)、Softの全音源比較は[差商の再利用](https://github.com/predicatejp/integral-vsti/wiki/Optimization-12h-D2-distortion-cache-2026-11-04)に対応する。
 
 ## ソースと再現
 
-[対応表](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/source-mapping.json)に測定時のソースSHA256、再現パッチ、fixtureのSHA256を記録した。3個のfixtureはすべて測定時のSHA256と一致する。Hard初期式・Hard max/min版・Soft差商版の4比較は、復元した全srcのSHA256も測定時と一致した。
+[対応表](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/source-mapping.json)に測定時のソースSHA256、再現パッチ、fixtureのSHA256を記録した。3個のfixtureはすべて測定時のSHA256と一致する。Hard初期式・Hard max/min版・Soft差商版の4比較は、復元した全srcのSHA256も測定時と一致した。
 
 左右共有初期版の2比較には、同じ処理方式を保存した`c3baa3d`のパッチを付ける。この版は後にテスト・整形等を加えたスナップショットであり、測定時と全srcのSHA256は異なる。対応表では測定時と再現版のSHA256を分け、完全一致の復元とは扱わない。これらの時間値は初期の観測記録として保存する。
 
-- [Hard初期式](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-initial.patch)、[Hard max/min版](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-mid-maxmin.patch)、[Soft差商](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/soft-recurrence-wide.patch)、[左右共有c3baa3d](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/mono-c3baa3d.patch)
-- [標準音源fixture](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/standard.rs)、[高入力fixture](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/high-drive.rs)、[単体fixture](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/component.rs)
-- [描画コード](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/plot.py)、[ソース照合コード](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/verify_sources.py)、[照合結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/source-verification.json)
+- [Hard初期式](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-initial.patch)、[Hard max/min版](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-mid-maxmin.patch)、[Soft差商](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/soft-recurrence-wide.patch)、[左右共有c3baa3d](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/mono-c3baa3d.patch)
+- [標準音源fixture](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/standard.rs)、[高入力fixture](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/high-drive.rs)、[単体fixture](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/component.rs)
+- [描画コード](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/plot.py)、[ソース照合コード](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/verify_sources.py)、[照合結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/source-verification.json)
 
 パッチを比較元の別checkoutへ適用し、共通のportable benchmark runnerへ対応するfixture、ケース、seedを渡す。実行条件は各JSONの`conditions`に記録している。
 
@@ -37,7 +37,7 @@ Hard初期式とmax/min版の後続検証・修正は[積分式の整理](https:
 
 ### Hard初期式・高入力4条件
 
-Seed 120405。[全ブロック・統計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-rational-stress-paired.json)
+Seed 120405。[全ブロック・統計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-rational-stress-paired.json)
 
 | ケース | 前 | 後 | 対応差 | 時間変化 | t | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -48,7 +48,7 @@ Seed 120405。[全ブロック・統計JSON](https://github.com/predicatejp/samp
 
 ### Hard初期式・単体3条件
 
-Seed 120411。[全ブロック・統計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-rational-component-paired.json)
+Seed 120411。[全ブロック・統計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-rational-component-paired.json)
 
 | ケース | 前 | 後 | 対応差 | 時間変化 | t | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -58,7 +58,7 @@ Seed 120411。[全ブロック・統計JSON](https://github.com/predicatejp/samp
 
 ### 左右共有初期版・標準19条件
 
-Seed 120410。[全ブロック・統計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/mono-full-paired.json)
+Seed 120410。[全ブロック・統計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/mono-full-paired.json)
 
 | ケース | 前 | 後 | 対応差 | 時間変化 | t | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -84,7 +84,7 @@ Seed 120410。[全ブロック・統計JSON](https://github.com/predicatejp/samp
 
 ### Hard max/min版・単体3条件
 
-Seed 120418。[全ブロック・統計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-final-component-paired.json)
+Seed 120418。[全ブロック・統計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/hard-final-component-paired.json)
 
 | ケース | 前 | 後 | 対応差 | 時間変化 | t | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -94,7 +94,7 @@ Seed 120418。[全ブロック・統計JSON](https://github.com/predicatejp/samp
 
 ### Soft差商再利用・単体3条件
 
-Seed 120412。[全ブロック・統計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/soft-recurrence-wide-component-paired.json)
+Seed 120412。[全ブロック・統計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/soft-recurrence-wide-component-paired.json)
 
 | ケース | 前 | 後 | 対応差 | 時間変化 | t | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -104,7 +104,7 @@ Seed 120412。[全ブロック・統計JSON](https://github.com/predicatejp/samp
 
 ### 左右共有初期版・関連4条件
 
-Seed 120406。[全ブロック・統計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/mono-paired.json)
+Seed 120406。[全ブロック・統計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/assets/early-measurements/mono-paired.json)
 
 | ケース | 前 | 後 | 対応差 | 時間変化 | t | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -115,6 +115,6 @@ Seed 120406。[全ブロック・統計JSON](https://github.com/predicatejp/samp
 
 ## 補足資料一式
 
-担当実験の全482ファイルを、相対パス・サイズ・SHA256のmanifestとともに[補足archive](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/distortion-reproduction-supplement.tar.gz)へ保存した。本文の図・統計に加え、命令列、ソース差分、測定ログと補助検証の記録を含む。実行手順は同梱READMEを参照する。
+担当実験の全482ファイルを、相対パス・サイズ・SHA256のmanifestとともに[補足archive](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D18-early-measurements/distortion-reproduction-supplement.tar.gz)へ保存した。本文の図・統計に加え、命令列、ソース差分、測定ログと補助検証の記録を含む。実行手順は同梱READMEを参照する。
 
 Archive SHA256: `265de99c0899b5fdd903cd89afea65d653c4c8b7debebb6e7222013fac9bb33d`。

@@ -8,7 +8,7 @@
 
 オートメーションはCutoff、Resonance、Gain、Mix、Pan、Master Volume、Width、位相変調量を1ケース1パラメーターずつ4秒周期で往復させる。各ブロック末尾に変更点が届く条件をモデル化し、本体の保持／補間方式に従う。
 
-[全ケースの設定・演奏・比較手順](https://github.com/predicatejp/sample-vsti/blob/42d6983b145e899320686e1e7dcdf0e1650bfab2/benchmarks/README.md#標準性能回帰スイート)
+[全ケースの設定・演奏・比較手順](https://github.com/predicatejp/integral-vsti/blob/42d6983b145e899320686e1e7dcdf0e1650bfab2/benchmarks/README.md#標準性能回帰スイート)
 
 ## 測定条件
 
@@ -45,7 +45,7 @@
 | `auto-width` | 329.0 | 328.8 | 331.5 |
 | `auto-phase-mod` | 166.6 | 166.5 | 169.1 |
 
-[基準値JSON（コミット・条件・音声ハッシュ・ピーク・RMS）](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/standard-performance-2026-11-01/baseline.json)
+[基準値JSON（コミット・条件・音声ハッシュ・ピーク・RMS）](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/standard-performance-2026-11-01/baseline.json)
 
 ## 回帰試験の使い方
 

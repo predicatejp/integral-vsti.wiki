@@ -21,4 +21,4 @@ O3の整数変換が遅かったため、整数へ変換せずにADAAの`floor`�
 
 採用しない。このビルド条件では、整数変換を除いても既存の`floor`より速くならなかった。周期除去の式を複雑にする効果は得られない。
 
-[全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O5-magic-floor/magic-floor.json)・[候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O5-magic-floor/magic-floor.patch)
+[全測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O5-magic-floor/magic-floor.json)・[候補差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O5-magic-floor/magic-floor.patch)

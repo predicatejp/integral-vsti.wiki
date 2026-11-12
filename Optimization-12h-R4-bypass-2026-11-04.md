@@ -38,6 +38,6 @@ Saw-bass（0.45%）とphase-mod-bell（0.44%）で小さい有意な短縮を検
 
 ## 資料
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R4-bypass/paired.json)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R4-bypass/audio/audio.json)
-- [候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R4-bypass/candidate.patch)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R4-bypass/paired.json)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R4-bypass/audio/audio.json)
+- [候補差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R4-bypass/candidate.patch)

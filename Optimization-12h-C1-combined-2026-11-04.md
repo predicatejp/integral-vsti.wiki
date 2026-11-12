@@ -42,8 +42,8 @@ R1（未使用Voiceを巡回しない）、R2（消音かつ変調先もない�
 
 ## 再現資料
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/statistics.md)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/audio/audio.json)
-- [stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/stress/audio.json)
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/candidate.patch)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/statistics.md)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/audio/audio.json)
+- [stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/stress/audio.json)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/C1-combined/candidate.patch)

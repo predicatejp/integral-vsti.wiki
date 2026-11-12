@@ -25,4 +25,4 @@
 
 採用しない。コンパイラーによる展開後は構造体コピーの削減が大きな性能差へ結び付かなかった。次は毎サンプルの演算とテーブル読出し回数自体を減らす。
 
-数値全体: [borrow.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O1-borrow/borrow.json)。候補差分: [borrow.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O1-borrow/borrow.patch)。
+数値全体: [borrow.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O1-borrow/borrow.json)。候補差分: [borrow.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O1-borrow/borrow.patch)。

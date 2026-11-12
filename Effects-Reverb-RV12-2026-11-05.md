@@ -44,7 +44,7 @@ Holm補正後の短縮は1組、増加は0組、差未検出は5組、検定未�
 
 ## 再現資料
 
-- [全run・対応検定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/performance.json) / [全統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/statistics.md)
-- [事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/performance-plan.json) / [90条件の検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/validation.json)
-- [測定source/binary指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/build-manifest.json) / [凍結source由来](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/source-origins.json)
-- [source・図生成・元データ・手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/reproduction.tar.gz) / [掲載前の指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/publication-manifest.json)
+- [全run・対応検定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/performance.json) / [全統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/statistics.md)
+- [事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/performance-plan.json) / [90条件の検証](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/validation.json)
+- [測定source/binary指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/build-manifest.json) / [凍結source由来](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/source-origins.json)
+- [source・図生成・元データ・手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/reproduction.tar.gz) / [掲載前の指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv12/publication-manifest.json)

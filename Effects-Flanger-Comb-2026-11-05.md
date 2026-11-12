@@ -25,8 +25,8 @@ through-zeroはWetを17〜463 samplesで動かす。Dryより早い側も遅い�
 
 図はfeedback 0、Mix 50%、Lagrange3。負のWetでは相対遅延0で強く打ち消し、正なら同じ入力へ戻る。2秒の交点そのもののsampleは全4補間で絶対値1.39×10⁻¹⁰以下となった。有限の2 ms RMS窓には交点前後も含まれるので、図の谷は必ずしも0まで下がらない。feedbackありでは遅延線へ戻った過去の音も混じるため、同じ完全相殺を期待しない。
 
-聴取：[通常Flanger・負Wet](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/flanger-comb/regular_s-1_g0_lagrange3.wav)、[through-zero・負Wet](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/flanger-comb/through-zero_s-1_g0_lagrange3.wav)。共通0.8倍、48 kHz・16-bit stereo、4秒。入力はmono noise、feedback 0。
+聴取：[通常Flanger・負Wet](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/flanger-comb/regular_s-1_g0_lagrange3.wav)、[through-zero・負Wet](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/flanger-comb/through-zero_s-1_g0_lagrange3.wav)。共通0.8倍、48 kHz・16-bit stereo、4秒。入力はmono noise、feedback 0。
 
-再現：`analysis/flanger_comb.py`、`analysis/modulation_probe.rs`。[全104条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/flanger-comb/metrics.json)、[固定応答](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/flanger-comb/fixed-responses.npz)。
+再現：`analysis/flanger_comb.py`、`analysis/modulation_probe.rs`。[全104条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/flanger-comb/metrics.json)、[固定応答](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/flanger-comb/fixed-responses.npz)。
 
 [方式の式](Effects-Flanger-Methods-2026-11-05) · [CPUとlatency](Effects-Delay-Performance-2026-11-05) · [Flangerの一覧](Effects-Flanger-2026-11-05)

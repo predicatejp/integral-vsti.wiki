@@ -28,4 +28,4 @@ Intel Core i9-14900K CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=16�
 
 31個のOscillatorテストが成功した。Sineの100,100組の入力で2要素出力がスカラー計算とbit単位で一致し、そのうち1,124組はMiriでも確認した。7測定ケースの音声指紋も完全一致した。
 
-[全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O17-simd-sine/simd-sine.json)・[実装差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O17-simd-sine/simd-sine.patch)・[追加測定ケース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O17-simd-sine/sine-unison-suite.patch)
+[全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O17-simd-sine/simd-sine.json)・[実装差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O17-simd-sine/simd-sine.patch)・[追加測定ケース](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O17-simd-sine/sine-unison-suite.patch)

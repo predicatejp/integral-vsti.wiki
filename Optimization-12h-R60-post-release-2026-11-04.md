@@ -4,7 +4,7 @@
 
 Filter=NoneでAmpとCutoffの両エンベロープが停止したVoiceについて、系列先頭の通常処理を維持し、残りをゼロで埋める候補を評価した。現在のVoiceは使用済み枠を保持するため、release後も入力・エンベロープ・バイパス処理を反復する。この反復の省略が課題である。
 
-比較元は `0ff42a745a5ca7d50d4e41b2525bf13f17aca6a8`。候補は [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/candidate.patch) の10行追加だけで、新しい状態・依存・公開APIはない。性能比較はこの候補の追加効果を測る。
+比較元は `0ff42a745a5ca7d50d4e41b2525bf13f17aca6a8`。候補は [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/candidate.patch) の10行追加だけで、新しい状態・依存・公開APIはない。性能比較はこの候補の追加効果を測る。
 
 ## 状態と音声の条件
 
@@ -26,7 +26,7 @@ Filter=NoneでAmpとCutoffの両エンベロープが停止したVoiceについ�
 
 さらに44.1/44.1005/48/96 kHz、3位相モード、5波形、4種類の独立release設定を組み合わせた240設定について、122,880区間・10,068,720frameを比較した。Voice以下の全フィールドを再帰的に読み、f64は`to_bits()`、共有テーブルは参照先の数値metadataを比較した。paddingは読んでいない。Envelopeの時計・pending・3発振器の位相と乱数・FilterとDistortion履歴を含め、区間末尾の全状態が一致した。停止後の再発音、同時刻のStop→On→Off、片方のEnvelopeだけの終了、無効レート・無効設定からの復帰を含む。
 
-Polyphonyの32→1→32への変更も独立に確認した。4レート×3位相モード、12,288区間・1,011,492frameについて、未使用枠も含む全32VoiceとSynthesizer全体の状態・出力がビット一致した。停止・Polyphony再拡大後の遅延RESET、後続の同時刻Note On→Off、空系列と奇数長を含む。結果は [synth-state-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/synth-state-precision.json) に保存した。
+Polyphonyの32→1→32への変更も独立に確認した。4レート×3位相モード、12,288区間・1,011,492frameについて、未使用枠も含む全32VoiceとSynthesizer全体の状態・出力がビット一致した。停止・Polyphony再拡大後の遅延RESET、後続の同時刻Note On→Off、空系列と奇数長を含む。結果は [synth-state-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/synth-state-precision.json) に保存した。
 
 ## 性能の事前固定条件
 
@@ -58,16 +58,16 @@ Polyphonyの32→1→32への変更も独立に確認した。4レート×3位�
 
 停止済みVoiceの反復を省く効果は大きいが、発音中にも区間単位の条件確認が加わる。この追加費用を通常演奏へ波及させないことが残る課題である。観測した差だけから、分岐命令・コード配置など個別の原因は確定できない。
 
-平均・標準偏差・対応差の95%区間・t値・Holm p値は [統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/statistics.md)、各ブロックの実行順と全測定値・source/binary hashは [standard-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/standard-paired.json)、[post-release-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/post-release-paired.json) に保存した。
+平均・標準偏差・対応差の95%区間・t値・Holm p値は [統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/statistics.md)、各ブロックの実行順と全測定値・source/binary hashは [standard-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/standard-paired.json)、[post-release-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/post-release-paired.json) に保存した。
 
-再現条件とパッチは [pre-registration.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/pre-registration.json)、[candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/candidate.patch)、全数値結果は [precision-summary.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/precision-summary.json) と各比較の `audio.json` に保存した。
+再現条件とパッチは [pre-registration.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/pre-registration.json)、[candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/candidate.patch)、全数値結果は [precision-summary.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/precision-summary.json) と各比較の `audio.json` に保存した。
 
 ## 添付資料
 
-- [再現スクリプト・測定時ソース・固定条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/reproduction.tar.gz)
-- [製品の差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/candidate.patch)
-- [Voice全状態の比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/state-precision.json)
-- [Synthesizer全状態の比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/synth-state-precision.json)
-- [標準69条件の全精度結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/audio-standard/audio.json)
-- [急変12条件の全精度結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/audio-stress/audio.json)
-- [可変長9条件の全精度結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/audio-batch/audio.json)
+- [再現スクリプト・測定時ソース・固定条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/reproduction.tar.gz)
+- [製品の差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/candidate.patch)
+- [Voice全状態の比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/state-precision.json)
+- [Synthesizer全状態の比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/synth-state-precision.json)
+- [標準69条件の全精度結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/audio-standard/audio.json)
+- [急変12条件の全精度結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/audio-stress/audio.json)
+- [可変長9条件の全精度結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R60-post-release/audio-batch/audio.json)

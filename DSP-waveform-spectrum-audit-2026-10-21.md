@@ -108,10 +108,10 @@ python3 benchmarks/analyze-waveform-spectrum.py
 ```
 
 - 全条件の波形差CSV・メタデータ・パラメータ列
-- [スペクトル比較CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/spectrum-summary.csv)
-- [帯域パワーCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/spectrum-bands.csv)
-- 急変BP2の音声：[最適化前](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/cutoff-step-before.wav) / [最適化後](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/cutoff-step-after.wav)
-- 固定HP2の音声：[最適化前](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/fixed-highpass-before.wav) / [最適化後](https://github.com/predicatejp/sample-vsti/wiki/assets/waveform-audit-2026-10-21/fixed-highpass-after.wav)
+- [スペクトル比較CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/waveform-audit-2026-10-21/spectrum-summary.csv)
+- [帯域パワーCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/waveform-audit-2026-10-21/spectrum-bands.csv)
+- 急変BP2の音声：[最適化前](https://github.com/predicatejp/integral-vsti/wiki/assets/waveform-audit-2026-10-21/cutoff-step-before.wav) / [最適化後](https://github.com/predicatejp/integral-vsti/wiki/assets/waveform-audit-2026-10-21/cutoff-step-after.wav)
+- 固定HP2の音声：[最適化前](https://github.com/predicatejp/integral-vsti/wiki/assets/waveform-audit-2026-10-21/fixed-highpass-before.wav) / [最適化後](https://github.com/predicatejp/integral-vsti/wiki/assets/waveform-audit-2026-10-21/fixed-highpass-after.wav)
 
 音声ファイルのみ、前後の共通ピークに対して同じゲインを掛け、32-bit float mono WAVにした。個別の音量合わせはしていない。CSV・グラフは元の未正規化出力。
 

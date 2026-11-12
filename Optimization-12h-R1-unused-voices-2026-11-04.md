@@ -46,8 +46,8 @@ SynthesizerStateに、停止後にNote Onを割り当てた範囲の上端を1�
 
 ## 生データと再現資料
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/paired.json)
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/candidate.patch)
-- [tests.log](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/tests.log)
-- [performance.log](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/performance.log)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/audio/audio.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/paired.json)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/candidate.patch)
+- [tests.log](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/tests.log)
+- [performance.log](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/performance.log)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/r1-unused-voices/audio/audio.json)

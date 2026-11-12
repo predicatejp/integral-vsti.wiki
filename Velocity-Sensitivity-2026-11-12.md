@@ -2,7 +2,7 @@
 
 実装コミット: `866e96ce4a574e96bf29e1f85cfa6a99a2562501`。比較元main: `2590ddad45f366b7ed0bba7a0cbb002f265dfe18`。
 
-[PR #92](https://github.com/predicatejp/sample-vsti/pull/92)
+[PR #92](https://github.com/predicatejp/integral-vsti/pull/92)
 
 ## 動作
 
@@ -22,7 +22,7 @@ Voiceがノートのベロシティをrelease中も保持し、ノート・感�
 
 Ampのタイトルは他のパネルと同じ左上位置に固定し、Sensはタイトル行の右上に置く。その直下にA/H/D/S/Rを横一列で置き、上下・行間の余白は9.6物理px、パネル高は182.4物理pxとする。Filterは上段にF/Res/Amt/Sens、下段にAHDSRを配置する。感度ノブは1%刻みの整数tickとし、0/25/50/75/100%に目盛りを置く。ウィンドウは1172×728物理px。
 
-![AmpとFilterに追加したSens](https://github.com/predicatejp/sample-vsti/wiki/assets/velocity-sensitivity-2026-11-12/gui-panel.png)
+![AmpとFilterに追加したSens](https://github.com/predicatejp/integral-vsti/wiki/assets/velocity-sensitivity-2026-11-12/gui-panel.png)
 
 VST3のParamIDはAmp=`0x4153454e`、Filter Amount=`0x4653454e`。ホストには連続値として公開し、変更点の間を正規化空間で線形補間する。保存形式v34は1060バイトで、132設定を保存する。Program選択を加えたホスト公開数は133。
 

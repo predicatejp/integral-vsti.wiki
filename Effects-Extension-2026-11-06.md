@@ -2,7 +2,7 @@
 
 [調査索引](Effects-2026-11-05) / [測定規約](Effects-Protocol-2026-11-05)
 
-追加枠は2026-11-06 10:35:21〜13:35:21 JST（[実行記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-session.json)）。次の4群を結果取得前に登録し、全108条件・92比較を測定した。
+追加枠は2026-11-06 10:35:21〜13:35:21 JST（[実行記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-session.json)）。次の4群を結果取得前に登録し、全108条件・92比較を測定した。
 
 | 群 | 改善すべき課題・比較 | 条件数 | 比較数 |
 | --- | --- | ---: | ---: |
@@ -31,19 +31,19 @@ CPUの範囲は、各行に示した条件群における、事前登録済み�
 
 ## COMMON02の固定条件
 
-各エフェクタ1方式を選び、既存実験と同じ実行ファイルを使用する。ReverbはFDN8 Householder、Delayは固定線形補間、Chorusは2tap線形補間、Flangerは線形補間、Phaserは固定6段正規化格子、EQはTDF2の3band、CompressorはPeakLog/Max、Limiterは5ms Max/Box。設定値・実行ファイルの出典は[条件一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/origins.json)、[48条件・56比較の登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/plan.json)へ保存した。
+各エフェクタ1方式を選び、既存実験と同じ実行ファイルを使用する。ReverbはFDN8 Householder、Delayは固定線形補間、Chorusは2tap線形補間、Flangerは線形補間、Phaserは固定6段正規化格子、EQはTDF2の3band、CompressorはPeakLog/Max、Limiterは5ms Max/Box。設定値・実行ファイルの出典は[条件一覧](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/origins.json)、[48条件・56比較の登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/plan.json)へ保存した。
 
 各ブロック長で48 kHz→44.1 kHz／96 kHz、各サンプルレートで256→32 frameを比較する。サンプルレート変更時は、そのレートで入力・係数・時間に応じたバッファを生成する。異なるレート間の波形一致を前提にしない。同じレートでのブロック長変更は音声指紋の一致も照合する。ns/stereo frameと実時間1秒当たりの推定処理割合を区別して表示する。
 
 ## 登録と再現資料
 
-- [全4群の事前登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-registration.json)
-- [追加枠の実行環境](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-environment.json)
-- [実行スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/run_extension.py)、[独立監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_extension.py)
-- [変更していないブロック計測コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/run_blocks.py)、[統計計算コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/standard_statistics.py)
-- [COMMON02のソース一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/source.tar.gz)、[ソース指紋とビルド指定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/source-manifest.json)
-- [保存済み結果の再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/REPRODUCE-EXTENSION.md)、[解析依存のバージョン](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-analysis-requirements.txt)
-- [使用した解析環境](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-analysis-environment.json)
+- [全4群の事前登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-registration.json)
+- [追加枠の実行環境](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-environment.json)
+- [実行スクリプト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/run_extension.py)、[独立監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/audit_extension.py)
+- [変更していないブロック計測コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/run_blocks.py)、[統計計算コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/standard_statistics.py)
+- [COMMON02のソース一式](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/source.tar.gz)、[ソース指紋とビルド指定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/source-manifest.json)
+- [保存済み結果の再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/REPRODUCE-EXTENSION.md)、[解析依存のバージョン](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-analysis-requirements.txt)
+- [使用した解析環境](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-analysis-environment.json)
 
 既存の計測コードが結果へ埋め込む環境欄は初回調査時点の記録であり、この追加枠では上記の追加環境記録と対応付ける。全実行ファイル・計測コード・登録内容は測定前後にSHA-256で照合する。
 
@@ -53,7 +53,7 @@ CPUの範囲は、各行に示した条件群における、事前登録済み�
 
 DM18は同じ実装・入力・24条件・18比較で、新しいseedのDM18-R1として全10ブロックを再実行した。中断した実行は新しい検定へ混ぜず、DX08とCOMMON02は登録条件のまま完了した。
 
-[再登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-recovery-registration.json)、[DM18-R1のplan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_methods/recovery-plan.json)、[中断時の全生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance-interrupted-20261106.json)、[中断ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-interrupted-timing.log)、[登録の対応付け](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension_registration.py)、[再開スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/run_extension_recovery.py)を保存した。
+[再登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-recovery-registration.json)、[DM18-R1のplan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_methods/recovery-plan.json)、[中断時の全生値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance-interrupted-20261106.json)、[中断ログ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-interrupted-timing.log)、[登録の対応付け](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension_registration.py)、[再開スクリプト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/run_extension_recovery.py)を保存した。
 
 ## 測定結果と照合
 
@@ -74,7 +74,7 @@ DM18は同じ実装・入力・24条件・18比較で、新しいseedのDM18-R1�
 
 各点は全実行を保持したまま、自分と同じcaseの中央値からの時間差を百分率で示した。縦線はブロック境界。個々の入力条件の速さを差し引き、実行時刻に伴う変動を見る図であり、ここで正規化した値をt検定へ入れ直していない。
 
-[実行条件・出力指紋・全92比較の独立再計算](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-audit.json)、[時系列補助診断](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-diagnostics.json)、[登録・生値・監査コードの再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-reproduction.tar.gz)、[一式の独立展開監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-package-audit.json)を保存した。
+[実行条件・出力指紋・全92比較の独立再計算](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-audit.json)、[時系列補助診断](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-diagnostics.json)、[登録・生値・監査コードの再現一式](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-reproduction.tar.gz)、[一式の独立展開監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-package-audit.json)を保存した。
 
 再現一式を展開し、NumPy/SciPyがあるPython環境で `python3 common/audit_extension.py --metadata-only` を実行すると、測定時刻・全条件・対応差・統計量を照合できる。実測時間の再生成と、保存済み値からの再計算は区別する。各実装の音響・図表の再現手順は個別ページに置く。
 
@@ -82,7 +82,7 @@ DM18は同じ実装・入力・24条件・18比較で、新しいseedのDM18-R1�
 
 単純な2D rotationのf32長期誤差を受け、[modified coupled formの音響・処理時間](Effects-Modulation-MCF-2026-11-06)と[MCFのf32/f64長期精度](Effects-Modulation-LFO-MCF-Precision-2026-11-06)を追加で比較した。速度実験DM20は、同じChorus2/4・Flangerの固定Rate／Rate操作に対して12条件・6比較を別途事前登録し、全120試行を完了した。長期精度は3レート・3周波数・固定／操作の18条件を両精度で1時間進める。
 
-[DM20の共通実行環境・runner登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/dm20-registration.json)、[独立統計監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_dm20.py)。MCFではsとcが直交座標ではないため、診断とRate変更に同じ座標変換を使う。
+[DM20の共通実行環境・runner登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/dm20-registration.json)、[独立統計監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/audit_dm20.py)。MCFではsとcが直交座標ではないため、診断とRate変更に同じ座標変換を使う。
 
 DM20は2026-11-06T03:29:29.455894+00:00〜2026-11-06T03:36:25.228656+00:00 UTCに実行した。MCFは2D rotationに対して全6条件で平均処理時間が2.13〜3.61%短縮し、6比較のHolm補正後も有意だった。個々の平均値・対応差・信頼区間は個別ページに示す。DM18の直接sin比較とDM20は別に取得した対応実験であり、改善率を掛け合わせて新しい検定結果とは扱わない。
 
@@ -98,6 +98,6 @@ DC1を1秒、無入力を120秒処理して自然到達した状態を準備し�
 
 subnormalが残ったPeakLog／RMS IIRの4対は、FTZ+DAZで平均処理時間が91.44〜95.85%短縮し、6比較のHolm補正後も有意だった。通常値の丸め停滞を持つGainLinearの2対は有意差を検出しなかった。全条件で出力は厳密にゼロだった。無音尾部の費用と内部値の扱いを比較する結果として読む。
 
-[共通実行環境・runner登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/dx09-registration.json)、[独立統計・状態監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/silence_performance/results/parent-audit.json)、[監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_dx09.py)。
+[共通実行環境・runner登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/dx09-registration.json)、[独立統計・状態監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/silence_performance/results/parent-audit.json)、[監査コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/audit_dx09.py)。
 
 追加枠のCPU実験は最終的に計132条件・104対応比較・1,320試行。すべて事前に定めた10ブロックを完了し、各登録群内の対応比較を保存した。途中で中断した192試行は別記録として保持した。

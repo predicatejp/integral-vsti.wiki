@@ -56,10 +56,10 @@ Saw、Unison=3、Detune=9cent、Width=60%、LP2、Q=0.8、Mix=100%を用い、Po
 
 ## 再現資料
 
-- [最終ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono.patch)
-- [単体6ケースハーネス](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/six-cases.rs)
-- [実シンセ用ハーネス差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/stereo-harness.patch)
-- [最終単体測定](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-closure-component-paired.json)
-- [実シンセ測定](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-stereo-paired.json)
-- [inline構成測定](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-inline-component-paired.json)
-- [標準音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-final-audio.json)、[stress音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-final-stress-audio.json)
+- [最終ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono.patch)
+- [単体6ケースハーネス](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/six-cases.rs)
+- [実シンセ用ハーネス差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/stereo-harness.patch)
+- [最終単体測定](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-closure-component-paired.json)
+- [実シンセ測定](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-stereo-paired.json)
+- [inline構成測定](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-inline-component-paired.json)
+- [標準音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-final-audio.json)、[stress音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/D3-distortion-mono/assets/distortion-mono/mono-final-stress-audio.json)

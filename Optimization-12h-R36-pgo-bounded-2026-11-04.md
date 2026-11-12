@@ -60,9 +60,9 @@ R28ではPGOによりVoiceへ過剰に展開されたコードが位相変調を
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/before.patch)
-- [bounded-metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/bounded-metadata.json)
-- [bounded.profdata](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/bounded.profdata)
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/paired.json)
-- [prepare_pgo.py.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/prepare_pgo.py.txt)
-- [prepare_pgo_bounded.py.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/prepare_pgo_bounded.py.txt)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/before.patch)
+- [bounded-metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/bounded-metadata.json)
+- [bounded.profdata](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/bounded.profdata)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/paired.json)
+- [prepare_pgo.py.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/prepare_pgo.py.txt)
+- [prepare_pgo_bounded.py.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R36-pgo-bounded/prepare_pgo_bounded.py.txt)

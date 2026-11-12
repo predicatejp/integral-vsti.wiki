@@ -22,6 +22,6 @@ CARGO_TARGET_DIR=target/miri-review cargo +nightly-2026-10-18 miri test --locked
 MIRIFLAGS=-Zmiri-no-extra-rounding-error CARGO_TARGET_DIR=target/miri-review cargo +nightly-2026-10-18 miri test --locked --lib synth::distortion_tests -- --nocapture --skip live_switch
 ```
 
-生ログと assertion の数値は `final-default.log`、`baseline-default.log`、`final-no-extra-rounding-correct.log`、[assertion-diagnostics.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Miri-distortion/assertion-diagnostics.json) に保存した。追加丸めの probe は `rounding-probe/` と `rounding-probe.log` に保存した。
+生ログと assertion の数値は `final-default.log`、`baseline-default.log`、`final-no-extra-rounding-correct.log`、[assertion-diagnostics.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Miri-distortion/assertion-diagnostics.json) に保存した。追加丸めの probe は `rounding-probe/` と `rounding-probe.log` に保存した。
 
-[再現ソース・全ログ・SHA256](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Miri-distortion/miri-review-reproduction.tar.gz)
+[再現ソース・全ログ・SHA256](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Miri-distortion/miri-review-reproduction.tar.gz)

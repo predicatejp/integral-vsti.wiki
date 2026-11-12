@@ -3,7 +3,7 @@
 帯域IDの最終実装は、浮動小数点の指数部を索引に使う15バイトの表とする。選択単体は比較した方式で最速だった。
 通常の標準21ケースでは有意な高速化がなく、4ケースで約0.26〜1.23%の悪化を検出した。選択単体と音源全体の測定を分けて以下に記録する。
 
-実装: [e0b2f4c](https://github.com/predicatejp/sample-vsti/commit/e0b2f4cfa271f6a0287a8edf3e453260c93fa2ec)、[PR #59](https://github.com/predicatejp/sample-vsti/pull/59)。測定時のソースSHA-256と一致する。
+実装: [e0b2f4c](https://github.com/predicatejp/integral-vsti/commit/e0b2f4cfa271f6a0287a8edf3e453260c93fa2ec)、[PR #59](https://github.com/predicatejp/integral-vsti/pull/59)。測定時のソースSHA-256と一致する。
 
 ## 比較した方式
 

@@ -23,4 +23,4 @@ Sine単音は3.91%、Saw和音は2.14%、パッドは1.72%、PMベルは1.17%有
 
 31個のOscillatorテストが成功し、4測定ケースの音声指紋は完全一致した。
 
-[全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O16-simd-phase/simd-phase.json)・[実装差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O16-simd-phase/simd-phase.patch)
+[全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O16-simd-phase/simd-phase.json)・[実装差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O16-simd-phase/simd-phase.patch)

@@ -40,6 +40,6 @@ monoは`M=(L+R)/2`、比較するstereo電力は`(P_L+P_R)/2`とする。周波�
 
 この構成ではエフェクトが新しく左右差を作らず、各チャンネルのDry/Wet combはそのまま残る。through-zeroでDryとWetが打ち消す現象は[DM08](Effects-Flanger-Comb-2026-11-05)の効果であり、ステレオからmonoへの変換が追加したキャンセルではない。左右でLFOを変える構成なら、この結論の前提も変わる。
 
-再現：[分析コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/mono_compatibility.py)、[指標・条件・impulse照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/mono-compatibility/metrics.json)、[帯域電力](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/mono-compatibility/band-powers.npz)、[固定tap応答](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/mono-compatibility/frozen-fold.npz)。
+再現：[分析コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/analysis/mono_compatibility.py)、[指標・条件・impulse照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/mono-compatibility/metrics.json)、[帯域電力](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/mono-compatibility/band-powers.npz)、[固定tap応答](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/mono-compatibility/frozen-fold.npz)。
 
 [Chorus](Effects-Chorus-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)

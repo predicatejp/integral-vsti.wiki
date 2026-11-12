@@ -25,10 +25,10 @@ python3 build_long_compare.py --before before --after after --output comparison 
 comparison/compare 48000 1800 output
 ```
 
-- [build_long_compare.py](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/build_long_compare.py)
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/candidate.patch)
-- [error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/error.csv)
-- [long-differential-series.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/long-differential-series.rs)
-- [metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/metadata.json)
-- [result.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/result.json)
-- [worst.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/worst.txt)
+- [build_long_compare.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/build_long_compare.py)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/candidate.patch)
+- [error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/error.csv)
+- [long-differential-series.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/long-differential-series.rs)
+- [metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/metadata.json)
+- [result.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/result.json)
+- [worst.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L2-long-series/worst.txt)

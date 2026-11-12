@@ -36,6 +36,6 @@
 
 この参照は比較のための理想帯域制限である。実時間の対策としてoversamplingを選ぶ場合は、入力側の補間・出力側LPF・追加latency・CPUも一組で設計する必要がある。単に補間tap数を増やす選択と、変調後の帯域外成分を落とす選択は区別する。
 
-再現：`analysis/modulation_alias.py`。[全数値・参照収束](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/modulation-alias/metrics.json)、[スペクトル配列](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/modulation-alias/spectra.npz)。
+再現：`analysis/modulation_alias.py`。[全数値・参照収束](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/modulation-alias/metrics.json)、[スペクトル配列](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/modulation-alias/spectra.npz)。
 
 [小数補間](Effects-Delay-Interpolation-Methods-2026-11-05) · [Chorus](Effects-Chorus-2026-11-05) · [Flanger](Effects-Flanger-2026-11-05)

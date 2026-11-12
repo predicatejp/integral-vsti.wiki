@@ -67,14 +67,14 @@
 
 ## 保存と再現
 
-[全試行・実行順・環境・対応t検定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX01-performance.json)、[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-methods-plan.json)、[共通測定規約](Effects-Protocol-2026-11-05)、[共通runner](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/run_blocks.py)、[Rust CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/main.rs)、[処理器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/dynamics.rs)、[図・表生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_performance.py)。バイナリSHA-256は `a3811f93e6cedbfb14e98ce28e68672f709fb637146af6903c4a6e53e73d12f0`。
+[全試行・実行順・環境・対応t検定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX01-performance.json)、[固定plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-methods-plan.json)、[共通測定規約](Effects-Protocol-2026-11-05)、[共通runner](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/run_blocks.py)、[Rust CLI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/main.rs)、[処理器](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/dynamics.rs)、[図・表生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_performance.py)。バイナリSHA-256は `a3811f93e6cedbfb14e98ce28e68672f709fb637146af6903c4a6e53e73d12f0`。
 
 ## 追加比較
 
-[入力Gainを統一したTrue-peak sidechain](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)、[逆振幅領域の平滑化](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-Inverse-Domain-2026-11-05)、[数値型・出力再利用と10分の精度](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)へ、検出精度・回復曲線・数値安定性の比較をまとめた。全f32の移動和をそのまま使う場合と、和だけf64にする場合を区別する。
+[入力Gainを統一したTrue-peak sidechain](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)、[逆振幅領域の平滑化](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-Inverse-Domain-2026-11-05)、[数値型・出力再利用と10分の精度](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)へ、検出精度・回復曲線・数値安定性の比較をまとめた。全f32の移動和をそのまま使う場合と、和だけf64にする場合を区別する。
 
-[独立展開での再現確認と資料一覧](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Reproduction-2026-11-05)。
+[独立展開での再現確認と資料一覧](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Reproduction-2026-11-05)。
 
-[平均減衰量を揃えた聴取8例](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Listening-2026-11-05)、[無入力120秒と丸めの確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Silence-2026-11-05)。
+[平均減衰量を揃えた聴取8例](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Listening-2026-11-05)、[無入力120秒と丸めの確認](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Silence-2026-11-05)。
 
-[3秒burn-inによる別の確認測定](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)では、初回の固定方式・条件・実行ファイルを用い、各族の効果量と検定を独立に保存する。
+[3秒burn-inによる別の確認測定](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)では、初回の固定方式・条件・実行ファイルを用い、各族の効果量と検定を独立に保存する。

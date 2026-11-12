@@ -18,8 +18,8 @@ f32で1直下の間隔は2^-24であり、cos係数が1となる境界は次の�
 
 係数だけの半径予測と実測の差は、状態の乗加算の丸めによる影響を含む。半径予測は初期状態の丸めも反映する。f32のsin/cos係数を無限精度で繰り返した場合と、実際のf32状態更新を区別する。
 
-![半径と係数量子化予測](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/radius-trajectories.png)
-![全条件の最大誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/checkpoint-errors.png)
+![半径と係数量子化予測](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/radius-trajectories.png)
+![全条件の最大誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/checkpoint-errors.png)
 
 ## 全18条件・2精度
 
@@ -69,6 +69,6 @@ f32で1直下の間隔は2^-24であり、cos係数が1となる境界は次の�
 
 ## 再現資料
 
-[全チェックポイント](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/checkpoints.jsonl.gz) · [条件・集計・短期独立照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/metrics.json) · [ソースとビルド指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/manifest.json) · [再現archive](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/reproduction.tar.gz)
+[全チェックポイント](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/checkpoints.jsonl.gz) · [条件・集計・短期独立照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/metrics.json) · [ソースとビルド指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/manifest.json) · [再現archive](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/reproduction.tar.gz)
 
-全チェックポイントはgzip圧縮したJSON Linesとして保存する。再現archiveには圧縮前データも収録している。[独立展開・再生成監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/archive-audit.json)。
+全チェックポイントはgzip圧縮したJSON Linesとして保存する。再現archiveには圧縮前データも収録している。[独立展開・再生成監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-precision/archive-audit.json)。

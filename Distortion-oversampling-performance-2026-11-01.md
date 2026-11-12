@@ -87,9 +87,9 @@
 
 ## データ
 
-- [比較グラフ](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-oversampling-2026-11-01/distortion-oversampling-performance.png)
-- [270測定のCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-oversampling-2026-11-01/distortion-oversampling-performance.csv)
-- [集計CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-oversampling-2026-11-01/distortion-oversampling-summary.csv)
+- [比較グラフ](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-oversampling-2026-11-01/distortion-oversampling-performance.png)
+- [270測定のCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-oversampling-2026-11-01/distortion-oversampling-performance.csv)
+- [集計CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-oversampling-2026-11-01/distortion-oversampling-summary.csv)
 
 ## UI接続後の試作実装
 
@@ -135,4 +135,4 @@
 
 None時の全選択倍率でx1と出力が完全一致し、処理時間も同等となった。None↔Soft／Hardの切替、選択倍率の保持、ノート継続、停止後の消音を回帰テストで検証した。
 
-[修正前CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-oversampling-2026-11-01/none-before.csv)・[修正後CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-oversampling-2026-11-01/none-after.csv)にはUnison 1も収録。
+[修正前CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-oversampling-2026-11-01/none-before.csv)・[修正後CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-oversampling-2026-11-01/none-after.csv)にはUnison 1も収録。

@@ -45,7 +45,7 @@
 
 ## 生データと再現
 
-- [全ブロック・統計量・条件・バイナリ識別子](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance/standard-control/performance.json)
-- [符号入替検定と診断量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance/standard-control/sensitivity.json)
+- [全ブロック・統計量・条件・バイナリ識別子](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance/standard-control/performance.json)
+- [符号入替検定と診断量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance/standard-control/sensitivity.json)
 - [共通の再現資料](Optimization-12h-Reproduction-2026-11-04)
 - [最終波形比較](Optimization-12h-Final-audio-2026-11-04)

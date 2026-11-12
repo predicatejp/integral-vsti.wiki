@@ -17,7 +17,7 @@ Optionで有効性を表し、出力値と更新履歴を配列で返す。
 
 [[assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache.png|alt=速度差]]
 
-[全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache.json)・[実装差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v1.patch)
+[全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache.json)・[実装差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v1.patch)
 
 ## V2: 参照で履歴を更新
 
@@ -30,7 +30,7 @@ Optionで有効性を表し、出力値と更新履歴を配列で返す。
 
 [[assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v2.png|alt=速度差]]
 
-[全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v2.json)・[実装差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v2.patch)
+[全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v2.json)・[実装差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v2.patch)
 
 ## V3: 時間順の差商
 
@@ -43,10 +43,10 @@ Optionで有効性を表し、出力値と更新履歴を配列で返す。
 
 [[assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v3.png|alt=速度差]]
 
-[全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v3.json)・[実装差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v3.patch)
+[全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v3.json)・[実装差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v3.patch)
 
 ## 精度と結論
 
 V1のstress最大差は1.05×10⁻⁶、V3は1.99×10⁻⁵で目標を満たした。V2/V3では32テストが成功した。各案ともPMベルとauto-PMが有意に悪化し、V1は約6〜9%、V2は3〜5%、V3は3〜4%遅くなった。F2読出し削減分より履歴メモリ・再配置・有効性管理の負荷が大きく、この方式は採用しない。
 
-[初版stress精度](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-audio/audio.json)・[V3 stress精度](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v3-stress/audio.json)
+[初版stress精度](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-audio/audio.json)・[V3 stress精度](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O6-primitive-cache/primitive-cache-v3-stress/audio.json)

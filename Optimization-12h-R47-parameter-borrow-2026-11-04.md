@@ -52,10 +52,10 @@
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [after-assembly.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/after-assembly.txt)
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/after.patch)
-- [assembly.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/assembly.json)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/audio/audio.json)
-- [before-assembly.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/before-assembly.txt)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/before.patch)
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/paired.json)
+- [after-assembly.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/after-assembly.txt)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/after.patch)
+- [assembly.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/assembly.json)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/audio/audio.json)
+- [before-assembly.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/before-assembly.txt)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/before.patch)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R47-parameter-borrow/paired.json)

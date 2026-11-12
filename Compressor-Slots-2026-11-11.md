@@ -2,7 +2,7 @@
 
 [コンプレッサー調査](Effects-Compressor-2026-11-05) / [インパルス・矩形パルス応答](Compressor-Impulse-2026-11-10)
 
-[PR #89](https://github.com/predicatejp/sample-vsti/pull/89)。実装: `350c6ec06e597449dcde873cda33a8216e477507`。比較元main: `d175469e62e27a40a7d86aa179d7c98aefff87dd`。
+[PR #89](https://github.com/predicatejp/integral-vsti/pull/89)。実装: `350c6ec06e597449dcde873cda33a8216e477507`。比較元main: `d175469e62e27a40a7d86aa179d7c98aefff87dd`。
 
 ## 実装と確認する課題
 
@@ -10,7 +10,7 @@
 各スロットは独立した減衰履歴を持ち、左右最大ピークから求めた同じゲインを両チャンネルに掛ける。
 確認する課題は、時間応答・静特性・スロット間の独立性、オートメーションと保存復元、既存演奏の負荷、およびCompressorを使う場合の増分である。
 
-![3スロットでCompressorを選択した描画](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-slots-2026-11-11/panel.png)
+![3スロットでCompressorを選択した描画](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-slots-2026-11-11/panel.png)
 
 | パラメーター | 範囲 | 初期値 | GUI |
 |---|---|---|---|
@@ -56,17 +56,17 @@ y = x × ((1−Mix/100) + Mix/100 × wet_gain)
 
 CPUはIntel Core i9-14900K、Linux x86_64、論理CPU 0へ固定。Rust 1.99.1、`opt-level=3 / panic=abort / codegen-units=16`。
 48 kHz・256 frames・4秒分の音声を測定。各実行前に音源準備と演奏1周以上、実時間10 ms以上のburn-inを行った。
-23ケース×変更前後をブロック内で無作為化し、10ブロック・ブロック間5秒・seed=20261111で実施。順序・全測定値・時刻・ハッシュは[測定JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-slots-2026-11-11/paired.json)に保存した。
+23ケース×変更前後をブロック内で無作為化し、10ブロック・ブロック間5秒・seed=20261111で実施。順序・全測定値・時刻・ハッシュは[測定JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-slots-2026-11-11/paired.json)に保存した。
 
 19ケースは従来の回帰ケース。追加4条件はベース、和音、Threshold連続変更、3段の和音で、main側のスロットはOffとした。Threshold条件のmainには当該オートメーションがないため、比較は**コンプレッサ本体と設定配送を合わせた全体費用**である。
-同じ計測ハーネスを使うため、main側には未使用のCompressorモジュールを配置し、新パラメーターを処理対象から除外した。mainの既存DSP呼出しは同じ。[ハーネス差分](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-slots-2026-11-11/harness.patch)を最終版の`benchmarks/standard.rs`へ適用して再現できる。
+同じ計測ハーネスを使うため、main側には未使用のCompressorモジュールを配置し、新パラメーターを処理対象から除外した。mainの既存DSP呼出しは同じ。[ハーネス差分](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-slots-2026-11-11/harness.patch)を最終版の`benchmarks/standard.rs`へ適用して再現できる。
 
-![従来ケースの時間差](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-slots-2026-11-11/regression.png)
+![従来ケースの時間差](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-slots-2026-11-11/regression.png)
 
 固定設定11ケースではHolm補正後の有意差を検出しなかった。既存オートメーション8ケースでは1.9〜7.8%の増加があり、絶対量は約5〜15 ns/sample、48 kHzの1論理CPUに対して約0.026〜0.072ポイントである。全19ケースで出力fingerprint・peak・RMSが一致した。
 設定配列は109から130要素へ増え、オートメーション中の設定比較・コピーの対象も増える。この測定はSynthesizerを直接呼び、VST3のキュー走査やGUI描画は計時しない。
 
-![Compressorを使用した場合の負荷](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-slots-2026-11-11/cost.png)
+![Compressorを使用した場合の負荷](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-slots-2026-11-11/cost.png)
 
 ベースでは約9.0 ns/sample、和音では約11.4 ns/sample、3段の和音では約29.7 ns/sampleの増加。Thresholdを毎sample変える条件の全体時間は約409.5 ns/sample。48 kHzの1論理CPU相当では、それぞれの全体負荷は約0.238%、0.983%、1.070%、1.966%となる。これらの数値はDSPの計時で、DAW全体のCPU表示とは異なる。
 

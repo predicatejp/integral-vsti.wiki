@@ -2,7 +2,7 @@
 
 Chorusを左右1本ずつの可変遅延と帰還で実装し、短い遅延のFlanger設定も同じモデルで扱う。
 Time／Depthの範囲を広げ、Feedbackと左右LFOのDetuneを追加した。
-[PR #86](https://github.com/predicatejp/sample-vsti/pull/86)。対象実装は `0a44eea642e12f66321d7e938f39e009bc381c61`、比較するmainは `175112e901b8f2cd543e15a661cf13f4af7adea2`。
+[PR #86](https://github.com/predicatejp/integral-vsti/pull/86)。対象実装は `0a44eea642e12f66321d7e938f39e009bc381c61`、比較するmainは `175112e901b8f2cd543e15a661cf13f4af7adea2`。
 
 ## 動作と操作
 
@@ -27,7 +27,7 @@ RateとDetuneの変更時は保持位相を継続する。2点線形補間、f64
 種類変更・処理停止・再設定で音声履歴とLFOをリセットする。再生停止やシークでは継続する。
 ウィンドウは1430×740px。6ノブを均等配置し、3スロットの交換ボタンはタイトル横の共通X座標を保つ。
 
-![Chorusの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/chorus-slots-2026-11-10/panel.png)
+![Chorusの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/chorus-slots-2026-11-10/panel.png)
 
 ## 検証
 
@@ -56,7 +56,7 @@ CPU: Intel(R) Core(TM) i9-14900K。rustc 1.99.1 (58cf8f9c3 2026-10-13)、Linux x
 増加はsaw-bass、auto-cutoff、auto-drive、auto-mix、auto-volume、auto-width、auto-phase-mod。
 追加18設定に伴う配列のコピー・比較とエフェクト設定更新は、今後の調査対象になる。原因を単一の処理へ確定した結果ではない。
 
-![標準回帰の対応差](https://github.com/predicatejp/sample-vsti/wiki/assets/chorus-slots-2026-11-10/standard.png)
+![標準回帰の対応差](https://github.com/predicatejp/integral-vsti/wiki/assets/chorus-slots-2026-11-10/standard.png)
 
 各ケース10ブロック。単位はns／ステレオサンプル。
 | ケース | 変更前：平均 ± SD; 中央値; [最小, 最大] | 変更後 | 対応差 |
@@ -115,7 +115,7 @@ Off側にも同じ設定更新を与えるため、差分は主に音声処理�
 Chorus-padは約8.47 ns、Flanger-leadは約7.21 ns、3段Chorusは約20.79 ns／ステレオサンプルの増加。
 オートメーション6ケースでは有意差を検出しなかったが、同等性や無償動作を示すものではない。
 
-![Chorus有効化の追加負荷](https://github.com/predicatejp/sample-vsti/wiki/assets/chorus-slots-2026-11-10/active.png)
+![Chorus有効化の追加負荷](https://github.com/predicatejp/integral-vsti/wiki/assets/chorus-slots-2026-11-10/active.png)
 
 | ケース | 変更前：平均 ± SD; 中央値; [最小, 最大] | 変更後 | 対応差 |
 | --- | --- | --- | --- |
@@ -143,9 +143,9 @@ Chorus-padは約8.47 ns、Flanger-leadは約7.21 ns、3段Chorusは約20.79 ns�
 
 ## 再現資料
 
-- [標準比較の全測定値・順序・統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/chorus-slots-2026-11-10/standard.json)
-- [Off／On比較の全測定値・順序・統計](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/chorus-slots-2026-11-10/active.json)
-- [使用ハーネス](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/chorus-slots-2026-11-10/harnesses.json)
+- [標準比較の全測定値・順序・統計](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/chorus-slots-2026-11-10/standard.json)
+- [Off／On比較の全測定値・順序・統計](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/chorus-slots-2026-11-10/active.json)
+- [使用ハーネス](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/chorus-slots-2026-11-10/harnesses.json)
 
 標準比較では共通BASEの先頭を各版のCOUNTまで採用し、変更前には共通ハーネスの参照を満たす空のchorus.rsだけを置く。
 このため変更前metadataはdirty=trueだが、既存DSPの処理は変更していない。

@@ -61,12 +61,12 @@ ADAA2の処理追加により、位相変調の2ケースは約30〜35%増加し
 
 この測定はADAA2採用時の追加コストを示す。性能改善の合格判定として扱わない。休止と無作為化はドリフトを抑えるが、ブロック間の独立性を保証するものではない。差の正規性・自己相関の診断、中央値・最小最大・全測定値・実行順は以下のJSONに保存した。
 
-- [performance.json](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/performance.json)
-- [performance.log](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/performance.log)
-- [tests.log](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/tests.log)
-- [clippy.log](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/clippy.log)
-- [gui.log](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/gui.log)
-- [validator.log](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/validator.log)
-- [windows.log](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/windows.log)
-- [miri.log](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/miri.log)
-- [miri-history.log](https://github.com/predicatejp/sample-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/miri-history.log)
+- [performance.json](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/performance.json)
+- [performance.log](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/performance.log)
+- [tests.log](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/tests.log)
+- [clippy.log](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/clippy.log)
+- [gui.log](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/gui.log)
+- [validator.log](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/validator.log)
+- [windows.log](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/windows.log)
+- [miri.log](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/miri.log)
+- [miri-history.log](https://github.com/predicatejp/integral-vsti/wiki/assets/pm-adaa2-adoption-2026-11-03/miri-history.log)

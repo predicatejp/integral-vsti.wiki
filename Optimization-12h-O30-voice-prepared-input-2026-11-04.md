@@ -50,7 +50,7 @@ Voiceに準備済みフラグを1個持ち、入力が変わった時だけ発�
 
 12ケースで有意短縮した。Cutoff／Resonance／Pan／Volume／Width／Oscillator Volume自動化は約9〜10%、Drive／Mixは約6%、Mod／Sustainは約4〜5%短縮した。一方、Oscillator Tune自動化は1.00%有意に悪化した。Tuneは毎サンプル周波数が変わるため準備済み経路を使えず、この構成をそのまま採用しない。
 
-[全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache.json) / [測定ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache.patch) / [全State比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache-state.json) / [Stateサイズ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache-size.json) / [69条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache-standard/audio.json) / [9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache-stress/audio.json)
+[全測定と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache.json) / [測定ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache.patch) / [全State比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache-state.json) / [Stateサイズ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache-size.json) / [69条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache-standard/audio.json) / [9境界条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepared-cache-stress/audio.json)
 
 ## 改訂版: 準備と生成を分離する
 
@@ -58,7 +58,7 @@ Voiceに準備済みフラグを1個持ち、入力が変わった時だけ発�
 
 本体差分は2ファイルで+45／−32行。追加状態は同じbool1個で、追加のconst経路や配列は持たない。最終ソースで109テストとClippyが成功した。69標準/control条件と9可変長条件は両精度とも全サンプルの数値が一致し、追加setter境界を含む120区間でも既存全Stateフィールドが一致した。
 
-[測定ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared.patch) / [命令数](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared-assembly.json) / [全State比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared-state.json) / [69条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared-standard/audio.json) / [9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared-stress/audio.json)
+[測定ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared.patch) / [命令数](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared-assembly.json) / [全State比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared-state.json) / [69条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared-standard/audio.json) / [9境界条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared-stress/audio.json)
 
 
 ### 改訂版の性能
@@ -97,4 +97,4 @@ Voiceに準備済みフラグを1個持ち、入力が変わった時だけ発�
 
 発振器の設定が変わらない自動化では準備を省く効果があるが、Detune／Tuneは毎サンプル準備が必要であり、この版でも悪化を解消できなかった。命令の共有だけでは全条件の改善にならないため、改訂版も採用しない。初版と改訂版の結果を分けて保持し、良いケースだけを採用判断へ抜き出さない。
 
-[改訂版の全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared.json)
+[改訂版の全測定と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O30-voice-prepared-input/voice-prepare-shared.json)

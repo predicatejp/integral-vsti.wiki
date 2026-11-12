@@ -10,7 +10,7 @@ Callgrindの命令・参照・分岐カウンターを収集した。下表の�
 - Valgrind3.19.0、`--tool=callgrind --cache-sim=yes --branch-sim=yes`。
 - 48kHz、256frame、測定用音声4秒。プロセス全体のカウントには初期化、2秒の準備2回、4秒のburn-in1回も入り、生成量は各回12秒＝576,000ステレオframe。
 - 各実装・各ケースを1回ずつ取得。実時間の統計的判定には別の無作為化ブロック測定を使用する。
-- 同一harness SHA256 `ef80fbe63acc1900e24d90db57965cfae13b0e5c84a5ee7423281350a9e2e888`。ソース・バイナリーのSHA256は[counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/counts.json)へ記録。
+- 同一harness SHA256 `ef80fbe63acc1900e24d90db57965cfae13b0e5c84a5ee7423281350a9e2e888`。ソース・バイナリーのSHA256は[counts.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/counts.json)へ記録。
 
 [[assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/instructions.png|alt=命令と関数内訳]]
 
@@ -60,14 +60,14 @@ I1は32KiB/8way、D1は48KiB/12way、LLは37,748,736byte/18way、line64byteと�
 3. **PMテーブル評価の命令と戻り値を削る。** Bank評価36.29%とADAA発振器18.10%が残る。音声・変調に使わない発振器の配列戻り値省略を別候補で検証する。floorの整数化やmagic-number版は既実験でPMが1.31%／0.93%悪化しており、同じ案を繰り返さない。
 4. **SoftとSVFの精度を保った局所整理を継続する。** Softでは`second`7.11%、ADAA系列11.45%、cutoff用tan4.99%、exp2 4.17%。近似多項式・強制inline・Stateコピーは既実験の精度または性能条件で保留／見送り。3点の並べ替え処理を別の厳密同値候補として検証する。
 
-5. **通常音程で投機実行される剰余の分離を検討する。** Detuneケースでは`prepare_sample`からfmodが7,257,632回呼ばれ、子関数込みで全命令の4.72%を占める。ソースの`hz < rate`判定に対し、帯域波の機械語はfmodを先に実行してから結果をマスク選択する。Sine側は分岐で省略されている。高周波側の剰余だけを小さいcold helperへ分離する方法が考えられる。R24再評価版にも通常帯域波の同じ形が残る。根拠は[準備関数の機械語](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/oscillator-prepare-assembly.txt)と[Detuneの呼出し元内訳](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/detune-callers.txt)。
+5. **通常音程で投機実行される剰余の分離を検討する。** Detuneケースでは`prepare_sample`からfmodが7,257,632回呼ばれ、子関数込みで全命令の4.72%を占める。ソースの`hz < rate`判定に対し、帯域波の機械語はfmodを先に実行してから結果をマスク選択する。Sine側は分岐で省略されている。高周波側の剰余だけを小さいcold helperへ分離する方法が考えられる。R24再評価版にも通常帯域波の同じ形が残る。根拠は[準備関数の機械語](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/oscillator-prepare-assembly.txt)と[Detuneの呼出し元内訳](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/detune-callers.txt)。
 
-libmの`0x71ac0`は現在の共有ライブラリーで解決されたtan、libcの`0x152a80`はmemcpy/memmove共通実装である。`dladdr`で得たoffsetとライブラリーSHAを[library-symbols.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/library-symbols.json)へ保存した。Auto Resonanceではこのコピー関数が2.71%、Auto Sustainでは1.87%を占める。
+libmの`0x71ac0`は現在の共有ライブラリーで解決されたtan、libcの`0x152a80`はmemcpy/memmove共通実装である。`dladdr`で得たoffsetとライブラリーSHAを[library-symbols.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/library-symbols.json)へ保存した。Auto Resonanceではこのコピー関数が2.71%、Auto Sustainでは1.87%を占める。
 
 ## 生データと再現
 
-- [全イベントCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/events.csv)、[全関数・条件JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/counts.json)。
+- [全イベントCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/events.csv)、[全関数・条件JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-assets/counts.json)。
 - `profile-latest-assets/*-*.callgrind.gz`は12回の生データ、同名`.txt`はexclusive集計、`.log`は実行記録。公開ファイル中の一時checkout絶対パスだけをプレースホルダーへ置換した。
-- [再現コード・完全なソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-reproduction.tar.gz)。比較元のsrcへ各パッチを独立適用し、同梱fixtureで再ビルドする。
+- [再現コード・完全なソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/P3-residual-profile/profile-latest-reproduction.tar.gz)。比較元のsrcへ各パッチを独立適用し、同梱fixtureで再ビルドする。
 
 本プロファイルは以降の候補選定に使い、最終版の実時間・波形誤差は最終ソースを固定して別に確認する。

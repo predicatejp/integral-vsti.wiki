@@ -12,7 +12,7 @@
 
 - DSP対象: `b293b59eacbc06a4a4d0c379414b7a355ec79857`（PR #13のマージ先）。フィルタ接続・State所有構造を含む。
 - 調査時のmainは `26d9c92`（#11まで）。#12・#13は作業ブランチへマージされていたため、全変更を含む上記コミットを選んだ。
-- [計測ソースと手順](https://github.com/predicatejp/sample-vsti/tree/5fbc4b7/benchmarks): `5fbc4b7`。本体ソース・Cargo依存関係・CIには変更なし。
+- [計測ソースと手順](https://github.com/predicatejp/integral-vsti/tree/5fbc4b7/benchmarks): `5fbc4b7`。本体ソース・Cargo依存関係・CIには変更なし。
 - 日付: 2026-10-21 JST。
 - Linux x86_64、kernel 6.1.0-41-amd64、Intel Core i9-14900K。`taskset -c 0`でCPU 0へ固定（SMT相方はCPU 1）。CPU周波数は固定せず、governorはpowersave。
 - rustc 1.99.1、LLVM 23.1.1。`opt-level=3`、`panic=abort`、`codegen-units=16`、LTO/target-cpu=nativeの追加なし。

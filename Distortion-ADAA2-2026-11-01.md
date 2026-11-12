@@ -47,7 +47,7 @@ F2はabs(x)<=1でx³/6、外側で `sign(x)*(abs(x)²/2-abs(x)/2+1/6)`。試作�
 
 [[assets/adaa2-2026-11-01/alias.png|alt=1次と2次の比較]]
 
-[拡大用SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/alias.svg)
+[拡大用SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa2-2026-11-01/alias.svg)
 
 約10,000.488 Hz・x4での代表値：
 
@@ -140,8 +140,8 @@ Hardは区分的な式で安定化でき、今回の構成では2次化の追加
 - [Bilbao et al., Antiderivative antialiasing for memoryless nonlinearities（2017）](https://www.research.ed.ac.uk/en/publications/antiderivative-antialiasing-for-memoryless-nonlinearities/): 高階原始関数を使う方式。
 - [Werner, An Equivalent Circuit Interpretation of Antiderivative Antialiasing（2021）](https://dafx2020.mdw.ac.at/proceedings/papers/DAFx20in21_paper_42.pdf): 線形域での1次／2次ADAAのFIR応答。
 
-- [alias.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/alias.csv)
-- [linear.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/linear.csv)
-- [performance.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/performance.csv)
-- [validation.json](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/validation.json)
-- [stress.json](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa2-2026-11-01/stress.json)
+- [alias.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa2-2026-11-01/alias.csv)
+- [linear.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa2-2026-11-01/linear.csv)
+- [performance.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa2-2026-11-01/performance.csv)
+- [validation.json](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa2-2026-11-01/validation.json)
+- [stress.json](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa2-2026-11-01/stress.json)

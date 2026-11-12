@@ -1,6 +1,6 @@
 # DSP追加改善の適用と再測定（2026-10-29）
 
-[PR #34](https://github.com/predicatejp/sample-vsti/pull/34)。基準は`f492db9de23355839a924e0331a5dac3857b5d7c`、適用版は`40eb9f09100d145b796e69d2c0a8837b1bf5e9bf`。基準のDSPソースは[候補比較](DSP-followup-performance-2026-10-28)時の`bb93a4a`と同一であることを確認し、同じ基準ベンチマークを再実行した。
+[PR #34](https://github.com/predicatejp/integral-vsti/pull/34)。基準は`f492db9de23355839a924e0331a5dac3857b5d7c`、適用版は`40eb9f09100d145b796e69d2c0a8837b1bf5e9bf`。基準のDSPソースは[候補比較](DSP-followup-performance-2026-10-28)時の`bb93a4a`と同一であることを確認し、同じ基準ベンチマークを再実行した。
 
 位相の折り返しを比較・減算へ置換し、変更した設定グループだけを全Voiceへ配送する。Qだけが変わるときはプリワープ係数を再利用し、Filter=None時はカットオフ倍率の指数計算を省く。カットオフ用Envelopeはバイパス中も進め、再有効化したサンプルで現在値を使用する。
 

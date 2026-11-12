@@ -38,4 +38,4 @@ Intel Core i9-14900K CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=16�
 
 31個のOscillatorテストが成功。標準19ケースの音声指紋は完全一致した。
 
-[統計量・全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O11-sine-cast/sine-cast-full.json)・[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O11-sine-cast/sine-cast.patch)
+[統計量・全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O11-sine-cast/sine-cast-full.json)・[差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O11-sine-cast/sine-cast.patch)

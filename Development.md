@@ -1,8 +1,8 @@
 # Integralのビルド・検証・開発
 
-[Integral Wiki](Home) · [README](https://github.com/predicatejp/sample-vsti/blob/main/README.md)
+[Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-ソース構成・コマンドは[PR #97](https://github.com/predicatejp/sample-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/sample-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/sample-vsti/blob/fdb8254/scripts/ci-versions.sh)、ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/sample-vsti/blob/fdb8254/.github/workflows/rust.yml)を参照してください。
+ソース構成・コマンドは[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/scripts/ci-versions.sh)、ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/.github/workflows/rust.yml)を参照してください。
 
 - [ビルド](#ビルド)
 - [バージョン情報](#バージョン情報)
@@ -164,10 +164,10 @@ target/vst3-sdk/bin/Release/validator target/vst3/Integral.vst3
 
 Linuxでの確認済み環境: Linux x86_64、Rust 1.95.0 / 1.99.1、GCC 12.2、VST3 SDK 3.8.1
 （インターフェース定義も3.8.1）。Rustテスト、ABI検証、Validatorが成功しています。
-参照した公式SDKヘッダのライセンスはMITです。出典とライセンス全文は [THIRD_PARTY_NOTICES.txt](https://github.com/predicatejp/sample-vsti/blob/main/THIRD_PARTY_NOTICES.txt) を参照してください。
+参照した公式SDKヘッダのライセンスはMITです。出典とライセンス全文は [THIRD_PARTY_NOTICES.txt](https://github.com/predicatejp/integral-vsti/blob/main/THIRD_PARTY_NOTICES.txt) を参照してください。
 FL Studioで発音とGUI操作の動作報告があります。
 GUIの自動検証にはLinuxのXvfbとMesaを使用します。
-通常演奏22ケースの標準性能回帰スイートは、検証用Python環境を準備し、`scripts/bench-standard.py --before <変更前worktree> --after <変更後worktree>`で実行します。無作為化ブロックによる対応比較・統計検定とDSP単体の測定手順は[benchmarks/README.md](https://github.com/predicatejp/sample-vsti/blob/main/benchmarks/README.md)、比較実験の結果は[Wiki](https://github.com/predicatejp/sample-vsti/wiki)にまとめています。
+通常演奏22ケースの標準性能回帰スイートは、検証用Python環境を準備し、`scripts/bench-standard.py --before <変更前worktree> --after <変更後worktree>`で実行します。無作為化ブロックによる対応比較・統計検定とDSP単体の測定手順は[benchmarks/README.md](https://github.com/predicatejp/integral-vsti/blob/main/benchmarks/README.md)、比較実験の結果は[Wiki](https://github.com/predicatejp/integral-vsti/wiki)にまとめています。
 
 ## PRのテスト用ZIP
 

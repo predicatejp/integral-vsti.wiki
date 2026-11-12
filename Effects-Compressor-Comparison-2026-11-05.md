@@ -45,16 +45,16 @@
 
 ## 保存と再現
 
-[全試行・実行順・環境・対応t検定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX01-performance.json)、[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-methods-plan.json)、[共通測定規約](Effects-Protocol-2026-11-05)、[共通runner](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/run_blocks.py)、[Rust CLI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/main.rs)、[処理器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/dynamics.rs)、[図・表生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_performance.py)。バイナリSHA-256は `a3811f93e6cedbfb14e98ce28e68672f709fb637146af6903c4a6e53e73d12f0`。
+[全試行・実行順・環境・対応t検定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX01-performance.json)、[固定plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-methods-plan.json)、[共通測定規約](Effects-Protocol-2026-11-05)、[共通runner](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/run_blocks.py)、[Rust CLI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/main.rs)、[処理器](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/snapshots/initial/dynamics.rs)、[図・表生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_performance.py)。バイナリSHA-256は `a3811f93e6cedbfb14e98ce28e68672f709fb637146af6903c4a6e53e73d12f0`。
 
 ## 追加比較
 
-[1kHzで定常減衰を揃えた6方式とC6](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Calibrated-2026-11-05)、[RMS前後のstereo link](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Stereo-Link-2026-11-05)、[窓の零点に同期しない21周波数](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-RMS-Frequency-Grid-2026-11-05)、[数値型と出力バッファ](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)をそれぞれ独立した条件で比較した。f32の短時間誤差とCPU費用を、長時間の状態蓄積とは分けて判断する。
+[1kHzで定常減衰を揃えた6方式とC6](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-Calibrated-2026-11-05)、[RMS前後のstereo link](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-Stereo-Link-2026-11-05)、[窓の零点に同期しない21周波数](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-RMS-Frequency-Grid-2026-11-05)、[数値型と出力バッファ](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)をそれぞれ独立した条件で比較した。f32の短時間誤差とCPU費用を、長時間の状態蓄積とは分けて判断する。
 
-[独立展開での再現確認と資料一覧](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Reproduction-2026-11-05)。
+[独立展開での再現確認と資料一覧](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Reproduction-2026-11-05)。
 
-[平均減衰量を揃えた聴取8例](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Listening-2026-11-05)、[無入力120秒と丸めの確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Silence-2026-11-05)。
+[平均減衰量を揃えた聴取8例](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Listening-2026-11-05)、[無入力120秒と丸めの確認](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Silence-2026-11-05)。
 
-[設定変更54条件](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-Automation-2026-11-05)で、音声検出のattack/releaseとパラメータ補間の責務を分けて比較した。
+[設定変更54条件](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-Automation-2026-11-05)で、音声検出のattack/releaseとパラメータ補間の責務を分けて比較した。
 
-[3秒burn-inによる別の確認測定](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)では、初回の固定方式・条件・実行ファイルを用い、各族の効果量と検定を独立に保存する。
+[3秒burn-inによる別の確認測定](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)では、初回の固定方式・条件・実行ファイルを用い、各族の効果量と検定を独立に保存する。

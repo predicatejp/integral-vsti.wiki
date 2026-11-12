@@ -84,9 +84,9 @@
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/after.patch)
-- [assembly.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/assembly.json)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/audio/audio.json)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/before.patch)
-- [confirmation.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/confirmation.json)
-- [performance.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/performance.json)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/after.patch)
+- [assembly.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/assembly.json)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/audio/audio.json)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/before.patch)
+- [confirmation.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/confirmation.json)
+- [performance.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R58-parameter-bits/performance.json)

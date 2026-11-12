@@ -61,7 +61,7 @@ Core i9-14900K・Linux x86_64・Rust 1.99.1。CPU 0固定、`opt-level=3`、`pan
 
 フィルタの初期試作では毎回クランプした値を最初に比較したところ、定常係数のケースで約2.8%遅くなった。そのため掲載版では従来の要求値一致経路を先に維持し、要求値が変わったときだけクランプ後の一致を確認している。
 
-[測定CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/rationalization-audit-2026-11-01/timing.csv)
+[測定CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/rationalization-audit-2026-11-01/timing.csv)
 
 ## コード量の読み方
 

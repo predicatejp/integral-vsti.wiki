@@ -4,7 +4,7 @@
 
 # Flanger試作
 
-[PR #75](https://github.com/predicatejp/sample-vsti/pull/75) · コミット [`a4aa3ea`](https://github.com/predicatejp/sample-vsti/commit/a4aa3ead8f1e095fea73a246b6d4e909153adea6) · 基点 `main d63b2b5`
+[PR #75](https://github.com/predicatejp/integral-vsti/pull/75) · コミット [`a4aa3ea`](https://github.com/predicatejp/integral-vsti/commit/a4aa3ead8f1e095fea73a246b6d4e909153adea6) · 基点 `main d63b2b5`
 比較資料: [Flangerの方式調査](Effects-Flanger-2026-11-05)
 
 短い可変遅延と、遅延出力を入力へ戻すフィードバックを追加した。左右は独立した音声履歴と共通のLFOを持つ。
@@ -13,7 +13,7 @@
 
 GUIは1239×672 pxとし、既存パネルの右に専用グループを配置する。選択状態・ノブ位置は整数で保持し、VST3へは正規化値を渡す。On/Offは変更点で切り替え、連続パラメーターはホストの変更点間を正規化空間で線形補間する。On/Off・処理停止・サンプルレート変更で履歴を初期化し、ノート終了後は残った尾部を処理する。
 
-![Flangerの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/flanger.png)
+![Flangerの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/flanger.png)
 
 ## パラメーター
 
@@ -53,7 +53,7 @@ LFOはf64のmodified coupled form（MCF）。各LFO周波数を`f_LFO`として 
 
 ## 試聴と測定
 
-[PR #75](https://github.com/predicatejp/sample-vsti/pull/75)
+[PR #75](https://github.com/predicatejp/integral-vsti/pull/75)
 
 ビルドは`dev-a4aa3ead8f1e095fea73a246b6d4e909153adea6`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 

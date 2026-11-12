@@ -8,7 +8,7 @@
 - 聴取用音声 1/3
 - 聴取用音声 2/3
 - 聴取用音声 3/3
-- [全ファイルの索引とSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/experiment-records-2026-11-03/manifest.json)
+- [全ファイルの索引とSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/experiment-records-2026-11-03/manifest.json)
 
 測定資料のZIPは同一内容を一度だけ収録している。索引の`source`は元の`target/`からの相対パス、`archive`と`entry`は保存先を表す。
 `source_sha256`は保存前、`stored_sha256`は保存後の内容を検証する値。テキスト中の個人用絶対パスは`<repository>`・`<home>`・`<temporary>`へ置換した。

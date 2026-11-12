@@ -1,12 +1,12 @@
 # Compressor：単発インパルス・矩形パルスへの各変数の応答
 
-[コンプレッサー調査](Effects-Compressor-2026-11-05) / [試作 PR #77](https://github.com/predicatejp/sample-vsti/pull/77) / [Limiterのインパルス応答](Limiter-Impulse-2026-11-10)
+[コンプレッサー調査](Effects-Compressor-2026-11-05) / [試作 PR #77](https://github.com/predicatejp/integral-vsti/pull/77) / [Limiterのインパルス応答](Limiter-Impulse-2026-11-10)
 
 ## 確認する問い
 
 現在のコンプレッサーに、同じ振幅の単発インパルスと10 ms幅の矩形パルスを入力し、検出ピーク・目標減衰量・平滑化した減衰量・ゲイン・出力の応答を比較する。Attackは初期値10 msと即時応答の0 ms、Releaseは両条件とも初期値100 msとする。
 
-対象は [`195411ef12caccae0d6f8dad9edf652c52ad1e40`](https://github.com/predicatejp/sample-vsti/commit/195411ef12caccae0d6f8dad9edf652c52ad1e40) の [`src/compressor.rs`](https://github.com/predicatejp/sample-vsti/blob/195411ef12caccae0d6f8dad9edf652c52ad1e40/src/compressor.rs)。実装に一時的な観測用代入を挿入して既存の局所変数と状態を記録し、同じ入力を通した観測処理なしの原本と全出力のビット一致を確認した。
+対象は [`195411ef12caccae0d6f8dad9edf652c52ad1e40`](https://github.com/predicatejp/integral-vsti/commit/195411ef12caccae0d6f8dad9edf652c52ad1e40) の [`src/compressor.rs`](https://github.com/predicatejp/integral-vsti/blob/195411ef12caccae0d6f8dad9edf652c52ad1e40/src/compressor.rs)。実装に一時的な観測用代入を挿入して既存の局所変数と状態を記録し、同じ入力を通した観測処理なしの原本と全出力のビット一致を確認した。
 
 ## 条件
 
@@ -35,7 +35,7 @@
 
 ## 単発インパルス
 
-![単発インパルスの内部変数と出力](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/impulse-detail.png)
+![単発インパルスの内部変数と出力](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/impulse-detail.png)
 
 入力がある1 sampleだけ目標減衰量 `target=17.265449935 dB` となる。Attack=10 msでは、その1回の更新で減衰量が0から0.035932245 dBへ移動する。続くsampleは無音なので `target=0` となり、Releaseによる回復へ移る。インパルス入力後も10 msかけて圧縮量を増やし続ける動作ではない。
 
@@ -43,7 +43,7 @@ Attack=0 msでは最初のsampleで目標減衰量へ到達し、その値から
 
 ## 10 msの単発矩形パルス
 
-![10 ms矩形パルスの内部変数と出力](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/rectangle-detail.png)
+![10 ms矩形パルスの内部変数と出力](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/rectangle-detail.png)
 
 Attack=10 msでは、入力のある480 sampleにわたって目標減衰量17.265449935 dBへ近づく。最後の入力sampleで10.913845861 dB、すなわち目標の `1−exp(−1)=63.2121%` に達する。入力自体は一定振幅だが、出力は最初の1.775143160から最後の0.507385092へ下降する。
 
@@ -62,7 +62,7 @@ Attack=10 msの出力Lは、最初のsampleで+4.984667668 dBFS、10 ms矩形の
 
 ## 入力終了後の回復
 
-![300 msまでの減衰量とゲイン](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/recovery.png)
+![300 msまでの減衰量とゲイン](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/recovery.png)
 
 入力終了後、減衰量はdB値のまま指数関数的に0へ近づく。入力の最後のsampleから100 ms後には、その減衰量の `1/e ≈ 36.7879%` が残る。
 
@@ -133,13 +133,13 @@ e[n] = r × (1 − alpha_attack^N) × alpha_release^(n−N+1) (n >= N)
 
 環境はLinux x86_64、Rust 1.99.1、`rustc --edition=2024 -O`。数式との照合・作図はPython 3.11.2、NumPy 2.4.6、Matplotlib 3.11.2。記録用代入以外の数値処理は変更せず、原本のモジュールを独立コンパイルするため文書コメントを通常コメントへ変換した。
 
-- [条件・対象ソースSHA-256・全数値結果 JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/results.json)
-- [インパルス・Attack 10 ms：全sample CSV gzip](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/impulse-attack-10.csv.gz)
-- [インパルス・Attack 0 ms：全sample CSV gzip](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/impulse-attack-0.csv.gz)
-- [矩形・Attack 10 ms：全sample CSV gzip](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/rectangle-attack-10.csv.gz)
-- [矩形・Attack 0 ms：全sample CSV gzip](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/rectangle-attack-0.csv.gz)
-- [インパルス応答 PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/impulse-detail.png)
-- [矩形パルス応答 PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/rectangle-detail.png)
-- [回復応答 PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/compressor-impulse-2026-11-10/recovery.png)
+- [条件・対象ソースSHA-256・全数値結果 JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/results.json)
+- [インパルス・Attack 10 ms：全sample CSV gzip](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/impulse-attack-10.csv.gz)
+- [インパルス・Attack 0 ms：全sample CSV gzip](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/impulse-attack-0.csv.gz)
+- [矩形・Attack 10 ms：全sample CSV gzip](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/rectangle-attack-10.csv.gz)
+- [矩形・Attack 0 ms：全sample CSV gzip](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/rectangle-attack-0.csv.gz)
+- [インパルス応答 PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/impulse-detail.png)
+- [矩形パルス応答 PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/rectangle-detail.png)
+- [回復応答 PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/compressor-impulse-2026-11-10/recovery.png)
 
 CSVは各約472〜503 KiB。列は `n,time_ms,input_l,input_r,peak,level_dbfs,over_db,curve_db,target_db,previous_reduction_db,coefficient,reduction_db,gain_evaluated,gain,mixed_gain,equivalent_gain,equivalent_mixed_gain,output_l,output_r`。無音の `level_dbfs` は−∞、分岐で計算を省いた `over_db/curve_db/gain/mixed_gain` はNaNとし、`gain_evaluated` に計算の有無を0/1で記録した。等価ゲインの列は観測状態から描画用に換算した値である。

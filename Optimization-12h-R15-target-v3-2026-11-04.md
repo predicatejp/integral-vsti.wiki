@@ -44,4 +44,4 @@ Triangleは3.36%、Padは1.83%、PMベルは4.40%、Modオートメーション�
 
 ## 再現資料
 
-[全測定値と実装別コンパイルフラグ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R15-target-v3/paired.json)
+[全測定値と実装別コンパイルフラグ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R15-target-v3/paired.json)

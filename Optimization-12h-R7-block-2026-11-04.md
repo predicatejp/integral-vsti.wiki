@@ -42,10 +42,10 @@
 
 ## 再現資料
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/statistics.md)
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/candidate.patch)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/audio/audio.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/statistics.md)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/candidate.patch)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/audio/audio.json)
 
 ## VST3 processでの追加比較
 
@@ -75,4 +75,4 @@
 | auto-width | 10 | 440.540 ± 1.319 | 435.092 ± 2.340 | -5.448 ± 2.829 | -7.472 … -3.424 | -6.09 (9) | 0.0001815 | 0.001089 | True |
 | auto-phase-mod | 10 | 245.906 ± 0.430 | 236.585 ± 0.586 | -9.321 ± 0.711 | -9.830 … -8.813 | -41.46 (9) | 1.376e-11 | 2.201e-10 | True |
 
-[全試行JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/plugin/paired.json)
+[全試行JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R7-block/plugin/paired.json)

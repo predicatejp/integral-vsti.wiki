@@ -38,6 +38,6 @@ nearestはここで利得を保つが、指定時間を整数sampleへ丸める�
 
 左だけのimpulse、375 ms＋0.37 sample、feedback 0.6、Mix 50%で確認した。最初のWetは左、次は右、その後も交互に現れ、echo窓の積分値は`0.5×0.6^(k−1)`となった。linear/Lagrange3の12 echoずつ、期待値との差は1×10⁻¹³未満。stereoをmono化せずに左右交換する構造の動作を確認できる。
 
-再現：`analysis/delay_feedback.py`、固定ソース` snapshots/DM01/`。[全126条件・24 echo・走査利得](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-feedback/metrics.json)。
+再現：`analysis/delay_feedback.py`、固定ソース` snapshots/DM01/`。[全126条件・24 echo・走査利得](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/delay-feedback/metrics.json)。
 
 [Delayの方式](Effects-Delay-Methods-2026-11-05) · [CPU](Effects-Delay-Performance-2026-11-05) · [Delayの一覧](Effects-Delay-2026-11-05)

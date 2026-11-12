@@ -68,9 +68,9 @@ LPF単体は入力生成・履歴書き込み・遅延を含む。音源全体�
 
 ## データ
 
-- [周波数特性・処理時間の比較図](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced.png)
-- [係数応答のCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced-response.csv)
-- [全324測定のCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced-performance.csv)
+- [周波数特性・処理時間の比較図](https://github.com/predicatejp/integral-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced.png)
+- [係数応答のCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced-response.csv)
+- [全324測定のCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/oversampling-reduced-2026-11-01/oversampling-reduced-performance.csv)
 
 ## 処理範囲を限定した追試
 

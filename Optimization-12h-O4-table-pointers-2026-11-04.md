@@ -42,4 +42,4 @@
 
 採用候補。処理式を変えず、既に判明している参照先を再検索する処理を省ける。
 
-[全統計量・実行順序](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O4-table-pointers/table-pointers-full.json)・[stress精度測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O4-table-pointers/table-pointers-stress/audio.json)・[候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O4-table-pointers/table-pointers.patch)
+[全統計量・実行順序](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O4-table-pointers/table-pointers-full.json)・[stress精度測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O4-table-pointers/table-pointers-stress/audio.json)・[候補差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O4-table-pointers/table-pointers.patch)

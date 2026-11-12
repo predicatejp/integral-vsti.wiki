@@ -66,10 +66,10 @@ Rust公式の[PGO手順](https://doc.rust-lang.org/rustc/profile-guided-optimiza
 
 source.patchを27ecc45へ適用する。standard.rsはbenchmarks以下へ置く。保存したprofile.profdataは当該ソース・Rust/LLVM版での再現用であり、別の版にはそのまま流用しない。計測版と通常版のRustフラグ、学習用ケースと出力はmetadata.jsonに記録した。
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/statistics.md)
-- [metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/metadata.json)
-- [assembly-calls.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/assembly-calls.json)
-- [source.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/source.patch)
-- [standard.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/standard.rs)
-- [profile.profdata](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/profile.profdata)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/statistics.md)
+- [metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/metadata.json)
+- [assembly-calls.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/assembly-calls.json)
+- [source.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/source.patch)
+- [standard.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/standard.rs)
+- [profile.profdata](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R28-pgo/profile.profdata)

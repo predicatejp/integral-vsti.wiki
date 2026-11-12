@@ -100,11 +100,11 @@ Noneの線形対照では、選択した約1／6／18／20 kHz・全倍率で基
 
 ## データ
 
-- [全4,896条件](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/alias-sweep.csv)
-- [原因分離2,176条件](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/stage-isolation.csv)
-- [代表条件](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/selected-results.csv)
-- [64倍／128倍参照の残留](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/reference-audit.json)
-- [連続時間参照の検算](https://github.com/predicatejp/sample-vsti/wiki/assets/distortion-alias-2026-11-01/ideal-reference-audit.json)
+- [全4,896条件](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-alias-2026-11-01/alias-sweep.csv)
+- [原因分離2,176条件](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-alias-2026-11-01/stage-isolation.csv)
+- [代表条件](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-alias-2026-11-01/selected-results.csv)
+- [64倍／128倍参照の残留](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-alias-2026-11-01/reference-audit.json)
+- [連続時間参照の検算](https://github.com/predicatejp/integral-vsti/wiki/assets/distortion-alias-2026-11-01/ideal-reference-audit.json)
 
 ## 技術資料
 

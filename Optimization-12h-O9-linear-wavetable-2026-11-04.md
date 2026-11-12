@@ -18,4 +18,4 @@
 
 既存の表密度のまま2点補間へ変更する案は採用しない。少ない演算回数へ置換するには、表の高密度化などで最終出力の誤差を抑える設計が必要になる。
 
-[精度測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O9-linear-wavetable/linear-wavetable-stress/audio.json)・[候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O9-linear-wavetable/linear-wavetable.patch)
+[精度測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O9-linear-wavetable/linear-wavetable-stress/audio.json)・[候補差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O9-linear-wavetable/linear-wavetable.patch)

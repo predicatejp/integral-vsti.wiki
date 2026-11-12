@@ -51,10 +51,10 @@ E2はsine-monoで18.49%、saw-bassで11.31%短縮し、17ケースで有意短�
 
 ## 生データと再現資料
 
-- [reciprocal-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/reciprocal-paired.json)、[recurrence-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-paired.json)：条件、全10ブロック、各ケースの前後・差の平均/標準偏差/中央値/範囲、t値、自由度、両側p値、Holm補正p値、95%区間、差の正規性・自己相関の診断。
-- [reciprocal-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/reciprocal-error.csv)、[recurrence-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-error.csv)：Envelope単体の全精度条件。
-- [recurrence-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-audio/audio.json)：全57条件の最大誤差・RMS誤差。
-- [envelope-reproduction.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz)：比較用コード、候補差分、図生成コード。測定はリポジトリの `scripts/bench-standard.py` を使用。
+- [reciprocal-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/reciprocal-paired.json)、[recurrence-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-paired.json)：条件、全10ブロック、各ケースの前後・差の平均/標準偏差/中央値/範囲、t値、自由度、両側p値、Holm補正p値、95%区間、差の正規性・自己相関の診断。
+- [reciprocal-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/reciprocal-error.csv)、[recurrence-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-error.csv)：Envelope単体の全精度条件。
+- [recurrence-audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-audio/audio.json)：全57条件の最大誤差・RMS誤差。
+- [envelope-reproduction.tar.gz](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz)：比較用コード、候補差分、図生成コード。測定はリポジトリの `scripts/bench-standard.py` を使用。
 
 ## Filter：プリワープの有理式化（F1）
 
@@ -71,7 +71,7 @@ g = x × (2027025 − 270270z + 6930z² − 36z³)
 
 E2とF1を併用した全音源比較は、標準57条件で最大1.94×10⁻¹⁰、ストレス12条件で最大2.78×10⁻⁶。全条件で0.001未満を満たした。最終の101単体テストに成功した。
 
-E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、slow-padが8.27%、auto-cutoffが6.63%、auto-resonanceが6.31%短縮した。soft-bassには0.44%の有意悪化が残った。この数値はE2とF1の併用効果であり、F1単独の短縮率ではない。全値は [recurrence-rational-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-paired.json) に記録した。
+E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、slow-padが8.27%、auto-cutoffが6.63%、auto-resonanceが6.31%短縮した。soft-bassには0.44%の有意悪化が残った。この数値はE2とF1の併用効果であり、F1単独の短縮率ではない。全値は [recurrence-rational-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-paired.json) に記録した。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/absolute-error.png|alt=F1 stress error]]
 
@@ -87,7 +87,7 @@ E2+F1を比較元から測った標準10ブロックではsine-monoが17.32%、s
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/worst-error.png|alt=F2 worst error]]
 
-生データは [rational-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/rational-filter-error.csv)、[f32-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-filter-error.csv)、[recurrence-rational-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-audio/audio.json)、[recurrence-rational-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/audio.json)、[f32-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/audio.json)。候補パッチと単体比較コードを [envelope-reproduction.tar.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz) へ同梱した。
+生データは [rational-filter-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/rational-filter-error.csv)、[f32-filter-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-filter-error.csv)、[recurrence-rational-audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-audio/audio.json)、[recurrence-rational-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-rational-stress/audio.json)、[f32-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/f32-stress/audio.json)。候補パッチと単体比較コードを [envelope-reproduction.tar.gz](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-reproduction.tar.gz) へ同梱した。
 
 ## 詳細統計
 
@@ -103,7 +103,7 @@ Filter単体384条件で比較元とビット単位に一致した。全10件の
 
 E2+F3の最初の標準10ブロック測定は18ケースで有意短縮し、有意悪化はなかった。saw-bass 13.91%、square-lead 13.23%、saw-chords 12.89%、auto-cutoff 11.69%、auto-resonance 9.92%、soft-bass 3.58%、hard-lead 6.89%、auto-drive 5.20%短縮した。auto-mixの2.40%短縮は有意差未検出だった。
 
-生データは [recurrence-sse2-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-sse2-paired.json)、[sse2-filter-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-filter-error.csv)、[recurrence-sse2-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-sse2-stress/audio.json)。
+生データは [recurrence-sse2-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-sse2-paired.json)、[sse2-filter-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-filter-error.csv)、[recurrence-sse2-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/recurrence-sse2-stress/audio.json)。
 
 ## Cutoff AHDSR：指数換算の区間内乗算（E3）
 
@@ -121,13 +121,13 @@ E2でEnvelopeの増分が一定になる区間では、cent→周波数倍率の
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long-clip/worst-error.png|alt=Worst long AHDSR error with clipping]]
 
-生データは [cutoff-recurrence-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-paired.json)、[cutoff-final-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-final-audio/audio.json)、[cutoff-recurrence-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-stress/audio.json)、[cutoff-recurrence-long/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long/audio.json)、[cutoff-recurrence-long-clip/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long-clip/audio.json)。長時間比較の入力定義は再現archive内の `long-main.rs` と `long-clip-main.rs`。
+生データは [cutoff-recurrence-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-paired.json)、[cutoff-final-audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-final-audio/audio.json)、[cutoff-recurrence-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-stress/audio.json)、[cutoff-recurrence-long/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long/audio.json)、[cutoff-recurrence-long-clip/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-recurrence-long-clip/audio.json)。長時間比較の入力定義は再現archive内の `long-main.rs` と `long-clip-main.rs`。
 
 ## Filter：履歴消去の段数キャッシュ（F5）
 
 None時の全履歴消去と1段時の未使用2段消去を毎サンプル繰り返さず、段数が変わるときだけ行う候補を試した。FilterStateへ直前段数8バイトを追加する。101単体テストに成功し、E2+F1併用のストレス12条件は最大差2.78×10⁻⁶だった。
 
-標準10ブロックで有意悪化はなかったが、E2+F1の測定に比べ大幅な上積みは現れなかった。候補全体の短縮率はsine-mono 15.73%、saw-bass 7.38%、slow-pad 8.53%、auto-cutoff 6.33%。状態と分岐の追加に対して採用を優先する改善幅ではなく、保留とする。生データは [filter-stage-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stage-cache-paired.json)、[filter-stage-cache-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stage-cache-stress/audio.json)。
+標準10ブロックで有意悪化はなかったが、E2+F1の測定に比べ大幅な上積みは現れなかった。候補全体の短縮率はsine-mono 15.73%、saw-bass 7.38%、slow-pad 8.53%、auto-cutoff 6.33%。状態と分岐の追加に対して採用を優先する改善幅ではなく、保留とする。生データは [filter-stage-cache-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stage-cache-paired.json)、[filter-stage-cache-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stage-cache-stress/audio.json)。
 
 
 ## E2の境界値：極小Decayの丸め落ち
@@ -138,7 +138,7 @@ Sustainの定常値へ到達していない境界では、次の1サンプルだ
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/tiny-decay-boundary.png|alt=Tiny positive decay boundary]]
 
-生データは [tiny-decay-summary.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/tiny-decay-summary.json) と [tiny-decay.csv.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/tiny-decay.csv.gz)。修正差分と再現プログラムはarchive内の `E2-boundary-fix.patch`、`tiny-decay.py`。修正コミットは12876f2。
+生データは [tiny-decay-summary.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/tiny-decay-summary.json) と [tiny-decay.csv.gz](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/tiny-decay.csv.gz)。修正差分と再現プログラムはarchive内の `E2-boundary-fix.patch`、`tiny-decay.py`。修正コミットは12876f2。
 
 ## F1の次数削減：分母13までの連分数
 
@@ -149,7 +149,7 @@ g = x × (135135 − 17325z + 378z² − z³)
       / (135135 − 62370z + 3150z² − 28z³), z=x²
 ```
 
-全音源ストレス12条件では最大差3.43×10⁻⁴で0.001未満に収まった。分母15までのF1より誤差余裕は小さくなるため、現段階の採用優先度は低い。生データは [rational7-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/rational7-stress/audio.json)。
+全音源ストレス12条件では最大差3.43×10⁻⁴で0.001未満に収まった。分母15までのF1より誤差余裕は小さくなるため、現段階の採用優先度は低い。生データは [rational7-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/rational7-stress/audio.json)。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/rational7-stress/absolute-error.png|alt=Lower-order prewarp error]]
 
@@ -159,7 +159,7 @@ Svf自身のメソッドが状態を更新して3出力を返し、Filterが出�
 
 アセンブリでは、1段目の選択出力を中間領域へ格納し、2段目で読み直す処理が増えていた。Svfの責務を保ちながらFilter側の出力選択を定数化し、不要な出力の格納と中間値の再読込みを消せるか、追加候補を測定する。
 
-生データは [sse2-refined-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-refined-paired.json)。最終採否は責務分離を保った実装と他の改善を統合した測定で判断する。
+生データは [sse2-refined-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-refined-paired.json)。最終採否は責務分離を保った実装と他の改善を統合した測定で判断する。
 
 
 ## Envelopeの設定反映を変更時へ移す（E4）
@@ -168,7 +168,7 @@ E2で段内の数値計算を加算にした後も、各サンプルで5パラ�
 
 比較元をE2＋境界修正12876f2に固定した直接比較では、14ケースで0.79〜5.47%有意短縮した。three-osc-keys 4.03%、auto-cutoff 5.00%、auto-resonance 4.24%、auto-drive 4.38%、auto-mix 4.76%、auto-pan 4.62%、auto-volume 5.01%、auto-width 5.47%だった。idle-padは2.28%有意悪化し、4ケースは差未検出だった。無音Voiceを休止する別候補と統合した場合の追加効果を再測定する。
 
-標準57条件で最大差3.25×10⁻¹⁰、ストレス12条件で1.03×10⁻⁷。101単体テスト・clippyに成功した。候補コミットは9c59eb4。生データは [envelope-config-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-paired.json)、[envelope-config-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-audio/audio.json)、[envelope-config-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-stress/audio.json)。
+標準57条件で最大差3.25×10⁻¹⁰、ストレス12条件で1.03×10⁻⁷。101単体テスト・clippyに成功した。候補コミットは9c59eb4。生データは [envelope-config-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-paired.json)、[envelope-config-audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-audio/audio.json)、[envelope-config-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-stress/audio.json)。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-config-performance.png|alt=Envelope configuration performance]]
 
@@ -181,7 +181,7 @@ Filter側に出力番号を定数引数とする内部メソッドを置き、Sv
 
 責務分離SSE2版からの直接10ブロック比較では14ケースで1.52〜5.79%有意短縮、有意悪化はなかった。saw-bass 4.93%、square-lead 5.42%、saw-chords 5.68%、slow-pad 4.56%、soft-bass 3.62%、hard-lead 5.79%、auto-resonance 5.62%、auto-drive 4.12%、auto-pan 5.06%、auto-volume 4.59%、auto-width 5.48%短縮。5ケースは差未検出だった。
 
-Filter単体384条件は比較元とビット単位に一致し、最終差分で102単体テスト・clippy・fmtに成功した。候補コミットはf6c2db4。生データは [sse2-constant-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-paired.json) と [sse2-constant-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-error.csv)。
+Filter単体384条件は比較元とビット単位に一致し、最終差分で102単体テスト・clippy・fmtに成功した。候補コミットはf6c2db4。生データは [sse2-constant-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-paired.json) と [sse2-constant-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-error.csv)。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/sse2-constant-performance.png|alt=Constant response selection]]
 
@@ -194,7 +194,7 @@ Filter単体384条件は比較元とビット単位に一致し、最終差分�
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-performance.png|alt=Cached validation performance]]
 
-生データは [filter-validation-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-paired.json)、[filter-validation-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-error.csv)、[filter-validation-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-stress/audio.json)。
+生データは [filter-validation-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-paired.json)、[filter-validation-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-error.csv)、[filter-validation-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-validation-stress/audio.json)。
 
 ## F7：Qの逆数キャッシュ（棄却）
 
@@ -204,7 +204,7 @@ Cutoffだけが変わる際の1/Qの除算を省くため、計算済み係数�
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-performance.png|alt=Cached reciprocal Q performance]]
 
-生データは [filter-q-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-paired.json)、[filter-q-cache-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-error.csv)、[filter-q-cache-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-stress/audio.json)。
+生データは [filter-q-cache-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-paired.json)、[filter-q-cache-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-error.csv)、[filter-q-cache-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-q-cache-stress/audio.json)。
 
 
 ## F8：有理式からSVF係数へ直接換算
@@ -226,7 +226,7 @@ Qだけを変更した場合の再計算を抑えるためN/Dの2値を保持し
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-stress/absolute-error.png|alt=Rational coefficient stress precision]]
 
-生データは [filter-rational-direct-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-paired.json)、[filter-rational-direct-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-error.csv)、`filter-rational-direct-{audio,stress}/audio.json`、`filter-rational-direct-extreme.txt`。
+生データは [filter-rational-direct-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-paired.json)、[filter-rational-direct-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-direct-error.csv)、`filter-rational-direct-{audio,stress}/audio.json`、`filter-rational-direct-extreme.txt`。
 
 
 ## F9：Svfをステレオ状態へ統合
@@ -241,7 +241,7 @@ E2＋F3 const版からの直接10ブロックでは有意短縮はなく、trian
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-performance.png|alt=Stereo component performance]]
 
-生データは [filter-stereo-component-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-paired.json)、[filter-component-sizes.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-component-sizes.csv)、[filter-stereo-instruction-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-instruction-counts.json)、[filter-stereo-component-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-error.csv)、[filter-stereo-component-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-stress/audio.json)。
+生データは [filter-stereo-component-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-paired.json)、[filter-component-sizes.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-component-sizes.csv)、[filter-stereo-instruction-counts.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-instruction-counts.json)、[filter-stereo-component-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-error.csv)、[filter-stereo-component-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-component-stress/audio.json)。
 
 ## F10：レートから角周波数への倍率キャッシュ（棄却候補）
 
@@ -251,7 +251,7 @@ F3 const版からの直接10ブロックではsaw-bassのみ1.56%有意短縮し
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-performance.png|alt=Rate factor performance]]
 
-生データは [filter-rate-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-paired.json)、[filter-rate-cache-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-error.csv)、[filter-rate-cache-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-stress/audio.json)。
+生データは [filter-rate-cache-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-paired.json)、[filter-rate-cache-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-error.csv)、[filter-rate-cache-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-cache-stress/audio.json)。
 
 ## 巨大な同位相共振出力とfloat32丸め
 
@@ -270,7 +270,7 @@ F8のf64は全12条件で0.001未満だが、f32では丸め境界で1 ULP＝0.0
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-coherent-formats/absolute-error-f32.png|alt=Coherent resonance float32 error]]
 
-生データは [filter-rational-coherent-formats/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-coherent-formats/audio.json)、[filter-bounded-coherent/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-coherent/audio.json)、[filter-stereo-coherent/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-coherent/audio.json)、[filter-rate-coherent/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-coherent/audio.json)。再現入力はarchiveの `coherent-main.rs`。
+生データは [filter-rational-coherent-formats/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-coherent-formats/audio.json)、[filter-bounded-coherent/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-coherent/audio.json)、[filter-stereo-coherent/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-stereo-coherent/audio.json)、[filter-rate-coherent/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rate-coherent/audio.json)。再現入力はarchiveの `coherent-main.rs`。
 
 ## F8：有限性検証を追加した係数式の再測定
 
@@ -284,7 +284,7 @@ highを再構成する式では、積分器が有限でもhighだけがオーバ
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-audio/absolute-error-f32.png|alt=F8 safe float32 error]]
 
-測定の全統計量は [filter-rational-safe-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-paired.json)、標準音声の全値は [filter-rational-safe-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-audio/audio.json)。原始係数式だけを変えた案についても、数式変形の効果とtan近似の効果を分けて測定する。
+測定の全統計量は [filter-rational-safe-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-paired.json)、標準音声の全値は [filter-rational-safe-audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-rational-safe-audio/audio.json)。原始係数式だけを変えた案についても、数式変形の効果とtan近似の効果を分けて測定する。
 
 ## E3：構成変更後のカットオフ倍率漸化式
 
@@ -310,7 +310,7 @@ Rustで1,000,001点を走査した相対誤差の最大値は、逆数乗算4.44
 
 急速パラメーター変化を含む12条件では、10次多項式がfloat64最大1.08×10⁻⁷・float32 0.000122、Hermite表が4.15×10⁻⁷・0.000244で目標内だった。一方、前節と同じ32 Voiceの巨大共振条件では、多項式のfloat64最大1.45×10⁻⁵、表は3.77×10⁻⁵だが、float32はいずれも最大0.0078125となった。float32出力の0.001以上の差は12条件合計で多項式2326サンプル、表6160サンプルだった。出力振幅によってはごく小さい近似誤差でもfloat32丸めの1 ULPが絶対差目標を超えるため、通常設定の精度と分けて扱う。
 
-係数生成・Rust走査・描画を再現する `exp2_precision.py`、全域の誤差集約 [exp2-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-precision.json)、描画用の10,001点 [exp2-precision.csv.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-precision.csv.gz)、多項式次数7〜10の比較 [exp2-polynomial-fit.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-polynomial-fit.json) を保存した。性能測定により、exp2呼び出しを除く効果と近似の算術・テーブル参照の費用を比較する。
+係数生成・Rust走査・描画を再現する `exp2_precision.py`、全域の誤差集約 [exp2-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-precision.json)、描画用の10,001点 [exp2-precision.csv.gz](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-precision.csv.gz)、多項式次数7〜10の比較 [exp2-polynomial-fit.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/exp2-polynomial-fit.json) を保存した。性能測定により、exp2呼び出しを除く効果と近似の算術・テーブル参照の費用を比較する。
 
 ## F8：標準tanを維持する係数事前計算
 
@@ -326,7 +326,7 @@ tanの近似を加えず、同じ `g=tan(πf/fs)` から `a1=1/(1+g(g+k))`、`a2
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-root-performance.png|alt=F8 added to combined candidate]]
 
-生データは [filter-bounded-root-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-root-paired.json)。
+生データは [filter-bounded-root-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-bounded-root-paired.json)。
 
 ## F6：設定検証を係数準備へ統合した案（棄却）
 
@@ -346,7 +346,7 @@ Envelopeは144→128バイト。Voiceからも停止世代8バイトを除き、
 
 `21db175` との標準57条件・ストレス12条件はfloat64/float32とも数値として全サンプル一致した。同サンプルに1〜5件の無作為なNote On/Off/stopを配送する800万サンプルの比較でも、値の全ビットとactive状態が一致した。4レート×4シナリオで、パラメーター更新、0ms段階、極小Decay、不正パラメーター・不正レートの復帰を含む。107テスト・fmt・clippyに成功した。独立コミットは `bf990cc`。性能は追加効果を別測定する。
 
-生データは [envelope-events-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-precision.json)、再現コードは `envelope_events_precision.py`。全音源比較は [envelope-events-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-audio/audio.json)、[envelope-events-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-stress/audio.json) に保存した。
+生データは [envelope-events-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-precision.json)、再現コードは `envelope_events_precision.py`。全音源比較は [envelope-events-audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-audio/audio.json)、[envelope-events-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-events-stress/audio.json) に保存した。
 
 ### E3を統合候補へ加えた性能結果
 
@@ -362,11 +362,11 @@ E4と同じ考え方で、Filterの設定更新をサンプル処理から分離
 
 `21db175` との標準57条件・ストレス12条件、およびFilter単体384条件はすべてfloat64の出力が数値として全サンプル一致した。全音源のfloat32も一致した。107テスト・fmt・clippy、DSP単体ベンチのコンパイルに成功した。productionの増分はfilter.rsが21行、voice.rsが10行。Filterが生成用係数のコピーを保持するため、40バイト/Voice増える。独立コミットは `c150094`。
 
-生データは [filter-config-error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-error.csv)、[filter-config-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-audio/audio.json)、[filter-config-stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-stress/audio.json)、[filter-config-sizes.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-sizes.json)。23ケース・10ブロック（seed=61065）では14条件が有意短縮した一方、saw-bass +32.29%、soft-bass +21.27%、slow-pad +7.02%、auto-resonance +31.53%が有意悪化した。triangle-pluck −6.02%、saw-chords −4.11%、three-osc-keys −3.94%などの短縮もあるが、広い条件で大きな悪化が残るため採用しない。
+生データは [filter-config-error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-error.csv)、[filter-config-audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-audio/audio.json)、[filter-config-stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-stress/audio.json)、[filter-config-sizes.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-sizes.json)。23ケース・10ブロック（seed=61065）では14条件が有意短縮した一方、saw-bass +32.29%、soft-bass +21.27%、slow-pad +7.02%、auto-resonance +31.53%が有意悪化した。triangle-pluck −6.02%、saw-chords −4.11%、three-osc-keys −3.94%などの短縮もあるが、広い条件で大きな悪化が残るため採用しない。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-performance.png|alt=E7 setting delivery]]
 
-追加の計数用ビルドで、2秒の準備＋4秒生成の係数更新回数を確認した。saw-bassとsoft-bassでは変更前後ともprepare/tan/係数更新が各192000回で、増えていない。slow-padはtanが460800→460804回、auto-resonanceは両側4回だった。したがって「無音時にもtanを再計算するため」という説明だけでは、上記の大きな悪化を説明できない。setterは既にインライン展開され、Voiceの静的命令は2287→2316、moveは710→727、分岐は220→227、状態は40バイト増えていた。これらの配置・読み書き費用は候補要因であり、原因を単独に特定した結果ではない。計数用ビルドの時間は性能値へ混ぜない。[filter-config-prepare-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-prepare-counts.json) と [filter-config-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-assembly-counts.json) に保存した。
+追加の計数用ビルドで、2秒の準備＋4秒生成の係数更新回数を確認した。saw-bassとsoft-bassでは変更前後ともprepare/tan/係数更新が各192000回で、増えていない。slow-padはtanが460800→460804回、auto-resonanceは両側4回だった。したがって「無音時にもtanを再計算するため」という説明だけでは、上記の大きな悪化を説明できない。setterは既にインライン展開され、Voiceの静的命令は2287→2316、moveは710→727、分岐は220→227、状態は40バイト増えていた。これらの配置・読み書き費用は候補要因であり、原因を単独に特定した結果ではない。計数用ビルドの時間は性能値へ混ぜない。[filter-config-prepare-counts.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-prepare-counts.json) と [filter-config-assembly-counts.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-config-assembly-counts.json) に保存した。
 
 ## E5：指数倍率の代替計算の性能結果
 
@@ -410,7 +410,7 @@ E4の設定時準備を維持してE2の加算漸化式だけを元の絶対時�
 
 段境界の直前1サンプルから元式で再評価する最小修正ce2e20fをE2から独立させた。修正後E2の最大差は1.95×10⁻¹⁴、E8の段別絶対時刻版は576条件すべてビット一致となった。代表する非整数レート・0ms Decayの回帰テストを追加した。E8旧版の性能測定はロック待機中に中止し、境界修正後の762a59fだけを正式測定する。
 
-生データは [combined5-coherent-attack/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/combined5-coherent-attack/audio.json)、[envelope-absolute-coherent-attack/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-absolute-coherent-attack/audio.json)、`envelope-boundary-{original,fixed,segment}.csv`。再現入力は `coherent-attack-main.rs` と `envelope-absolute-compare.rs.in`。
+生データは [combined5-coherent-attack/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/combined5-coherent-attack/audio.json)、[envelope-absolute-coherent-attack/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-absolute-coherent-attack/audio.json)、`envelope-boundary-{original,fixed,segment}.csv`。再現入力は `coherent-attack-main.rs` と `envelope-absolute-compare.rs.in`。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-boundary.png|alt=Fractional-rate stage boundary]]
 
@@ -418,7 +418,7 @@ E8最終候補762a59fの標準57条件ではfloat64最大5.55×10⁻¹⁷、floa
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-coherent-attack/absolute-error-f32.png|alt=E8 long attack float32 error]]
 
-さらに、完全な元式を使う対照版と、5レート×4シナリオ×50万サンプル＝1000万サンプルを比較した。同時刻の複数ノートイベント・不正入力からの復帰・パラメーター変更・0ms段階・極小Decayを含み、値の全ビットとactive状態が完全一致した。[envelope-segment-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-precision.json) に全条件を記録する。速度は境界修正を両側へ適用した368a2a4→762a59fの23ケース・10ブロック（seed=61064）で測定した。有意短縮0、有意悪化14、差未検出9だった。sine-mono +4.83%、saw-bass +3.56%、triangle-pluck +3.86%、phase-mod-bell +3.28%。これは精度回復の費用として明示し、速度改善として扱わない。
+さらに、完全な元式を使う対照版と、5レート×4シナリオ×50万サンプル＝1000万サンプルを比較した。同時刻の複数ノートイベント・不正入力からの復帰・パラメーター変更・0ms段階・極小Decayを含み、値の全ビットとactive状態が完全一致した。[envelope-segment-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-precision.json) に全条件を記録する。速度は境界修正を両側へ適用した368a2a4→762a59fの23ケース・10ブロック（seed=61064）で測定した。有意短縮0、有意悪化14、差未検出9だった。sine-mono +4.83%、saw-bass +3.56%、triangle-pluck +3.86%、phase-mod-bell +3.28%。これは精度回復の費用として明示し、速度改善として扱わない。
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-segment-performance.png|alt=E8 absolute stage performance]]
 
@@ -444,7 +444,7 @@ cast版の測定バイナリを改めて逆アセンブルすると、想定し�
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/prepared-code-size.png|alt=Generated instructions for prepared candidates]]
 
-アセンブリ図はrustc 1.99.1・opt-level=3・codegen-units=1での静的命令数であり、retは変換部分の集計から除いた。性能計測は共通条件のcodegen-units=16を使用する。生データは [envelope-cast-sticky-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-cast-sticky-precision.json)、`envelope-cast-update-assembly.txt`、[envelope-inline-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-inline-assembly-counts.json)。
+アセンブリ図はrustc 1.99.1・opt-level=3・codegen-units=1での静的命令数であり、retは変換部分の集計から除いた。性能計測は共通条件のcodegen-units=16を使用する。生データは [envelope-cast-sticky-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-cast-sticky-precision.json)、`envelope-cast-update-assembly.txt`、[envelope-inline-assembly-counts.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-inline-assembly-counts.json)。
 
 ## F11：履歴の反復消去を変更点だけへ移す
 
@@ -470,7 +470,7 @@ E5のHermite表を小さな独立関数へ分け、インデックスをu32に�
 
 F8で有効なFilter処理だけを独立関数へ分けたd3a5031は、Noneの入口をVoice側に残したまま、Voiceの静的命令数2363→1928となった。追加は11行、F8元版44abdc7とのストレス12条件は数値として全サンプル一致、107単体テスト成功。図の命令数は前節と同じアセンブリ条件で確認した。呼出し費用とコード量の両方が変わるため、実行時間は別の比較で判断する。
 
-生データは [cutoff-outlined-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-outlined-assembly-counts.json)、[filter-outlined-assembly-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-outlined-assembly-counts.json) と各候補の `*-stress/audio.json`。
+生データは [cutoff-outlined-assembly-counts.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/cutoff-outlined-assembly-counts.json)、[filter-outlined-assembly-counts.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-outlined-assembly-counts.json) と各候補の `*-stress/audio.json`。
 
 
 ## IIR残響の小振幅上界（数学・数値調査）
@@ -501,7 +501,7 @@ F8で有効なFilter処理だけを独立関数へ分けたd3a5031は、Noneの�
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-tail-bound.png|alt=Filter tail energy and output bound]]
 
-全条件は `filter-tail-bound.json/csv`、時系列は [filter-tail-bound-trace.csv.gz](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-tail-bound-trace.csv.gz)、再現は `filter_tail_bound.py` に保存する。
+全条件は `filter-tail-bound.json/csv`、時系列は [filter-tail-bound-trace.csv.gz](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/filter-tail-bound-trace.csv.gz)、再現は `filter_tail_bound.py` に保存する。
 
 
 ## E9：出力へ影響しないCutoff Envelopeの系列更新
@@ -658,7 +658,7 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 |extra-auto-osc-volume|+0.221%|差未検出|
 |extra-auto-osc-tune|-1.679%|差未検出|
 
-生データは[lazy-bands-latest-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/lazy-bands-latest-paired.json)、精度は[lazy-bands-latest-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/lazy-bands-latest-precision.json)と`lazy-bands-latest-{audio,stress}/audio.json`。全統計量は統計ページR24節。完全src差分・単独差分・精度コードは再現archiveへ保存した。
+生データは[lazy-bands-latest-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/lazy-bands-latest-paired.json)、精度は[lazy-bands-latest-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/lazy-bands-latest-precision.json)と`lazy-bands-latest-{audio,stress}/audio.json`。全統計量は統計ページR24節。完全src差分・単独差分・精度コードは再現archiveへ保存した。
 
 ## 通常音程での投機的な剰余呼出しの省略
 
@@ -696,7 +696,7 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 |extra-auto-osc-volume|-0.232%|差未検出|
 |extra-auto-osc-tune|-0.120%|差未検出|
 
-生データは[frequency-remainder-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-paired.json)、命令カウンターは[frequency-remainder-counters.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-counters.json)と圧縮Callgrind、機械語は`frequency-remainder-prepare-assembly.txt`。精度結果は[frequency-remainder-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-precision.json)と`frequency-remainder-{audio,stress}/audio.json`。完全src差分と再現コードをarchiveへ保存した。
+生データは[frequency-remainder-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-paired.json)、命令カウンターは[frequency-remainder-counters.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-counters.json)と圧縮Callgrind、機械語は`frequency-remainder-prepare-assembly.txt`。精度結果は[frequency-remainder-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/frequency-remainder-precision.json)と`frequency-remainder-{audio,stress}/audio.json`。完全src差分と再現コードをarchiveへ保存した。
 
 ## Sustainだけの変更で境界再計算を省く候補
 
@@ -740,7 +740,7 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 
 [[assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-profile.png|alt=Sustain候補の命令カウンター]]
 
-生データは[envelope-sustain-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-paired.json)、全統計量は統計ページ。同条件の命令・関数内訳は[envelope-sustain-profile.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-profile.json)と前後の圧縮Callgrind。精度は`envelope-sustain-{precision,zero-precision}.json`と通常/stressのaudio.json。再現archiveへ完全src差分、最小差分、精度・図生成コードを保存した。
+生データは[envelope-sustain-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-paired.json)、全統計量は統計ページ。同条件の命令・関数内訳は[envelope-sustain-profile.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/envelope-sustain-profile.json)と前後の圧縮Callgrind。精度は`envelope-sustain-{precision,zero-precision}.json`と通常/stressのaudio.json。再現archiveへ完全src差分、最小差分、精度・図生成コードを保存した。
 
 ## Voiceの定常系列を同じ段別処理へ統一する対照
 
@@ -778,7 +778,7 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 |extra-auto-osc-volume|-0.029%|差未検出|
 |extra-auto-osc-tune|+0.048%|差未検出|
 
-生データは[pipeline-all-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-paired.json)、全統計量は統計ページ。精度は[pipeline-all-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-precision.json)、[pipeline-all-live-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-live-precision.json)、`pipeline-all-{audio,stress}/audio.json`。src差分、固定fixtureと追加State比較コードを再現archiveへ保存した。
+生データは[pipeline-all-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-paired.json)、全統計量は統計ページ。精度は[pipeline-all-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-precision.json)、[pipeline-all-live-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-all-live-precision.json)、`pipeline-all-{audio,stress}/audio.json`。src差分、固定fixtureと追加State比較コードを再現archiveへ保存した。
 
 ## PMまたは実Unison数を条件とする系列選択
 
@@ -877,7 +877,7 @@ scalar update_sampleへ加えたinline(never)がインライン選択を変え�
 |unison-saw-u7-p4-none|+2.084%|有意悪化|
 |unison-saw-u7-p4-lp2|+1.153%|有意悪化|
 
-生データは[pipeline-unison-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-paired.json)と[pipeline-unison-matrix-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-matrix-paired.json)、全統計量は統計ページ。事前条件は[unison-workload-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/unison-workload-plan.json)、固定fixtureは`unison-workload-standard.rs`。精度は[pipeline-unison-live-precision.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-live-precision.json)と3種類の音声比較JSON。最小差分・完全src差分・fixture・図生成コードを再現archiveへ保存した。
+生データは[pipeline-unison-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-paired.json)と[pipeline-unison-matrix-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-matrix-paired.json)、全統計量は統計ページ。事前条件は[unison-workload-plan.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/unison-workload-plan.json)、固定fixtureは`unison-workload-standard.rs`。精度は[pipeline-unison-live-precision.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/pipeline-unison-live-precision.json)と3種類の音声比較JSON。最小差分・完全src差分・fixture・図生成コードを再現archiveへ保存した。
 
 ## 外側の処理区間を16・64sampleに変更する対照
 
@@ -922,7 +922,7 @@ Windowsの実VST3 DLLでは19条件×10blockでPad0.49%が有意短縮したが�
 
 WindowsではVST側の作業配列が`plugin::generate_samples`へインライン展開され、automationの1sample経路を使う場合にも関数入口のstack予約量が808→1320byteになる。stack/spill配置や命令配置の変化が悪化へ寄与する可能性はあるが、原因を分離した実測ではなく静的な所見に基づく推測である。
 
-生データは[chunk16-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk16-paired.json)、[chunk64-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk64-paired.json)、[chunk64-confirmation-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk64-confirmation-paired.json)。全統計量は統計ページ、事前条件は[chunk-size-plan.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-size-plan.json)。[chunk-prepare-counts.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-prepare-counts.json)に全23条件の呼出し数、[chunk-size-validation.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-size-validation.json)と各音声JSONに精度、`chunk{16,32,64}-windows-assembly.{json,txt}`にDLLハッシュ/stack/命令列を保存した。最小差分、完全src差分、追加境界fixture、抽出・計数・図生成コードは再現archiveに含める。
+生データは[chunk16-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk16-paired.json)、[chunk64-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk64-paired.json)、[chunk64-confirmation-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk64-confirmation-paired.json)。全統計量は統計ページ、事前条件は[chunk-size-plan.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-size-plan.json)。[chunk-prepare-counts.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-prepare-counts.json)に全23条件の呼出し数、[chunk-size-validation.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/E1-E2-envelope/chunk-size-validation.json)と各音声JSONに精度、`chunk{16,32,64}-windows-assembly.{json,txt}`にDLLハッシュ/stack/命令列を保存した。最小差分、完全src差分、追加境界fixture、抽出・計数・図生成コードは再現archiveに含める。
 
 ### 16sample・10block
 

@@ -104,9 +104,9 @@ PM条件はOsc2/3=Sine、Tune=0、Vol=-6 dB、各PM=50%（0.5回転）。Noise�
 
 ## 測定データ
 
-- [全336測定のCSV](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance.csv)
-- [112条件の集計CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance-summary.csv)
-- [比較グラフ](https://github.com/predicatejp/sample-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance.png)
+- [全336測定のCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance.csv)
+- [112条件の集計CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance-summary.csv)
+- [比較グラフ](https://github.com/predicatejp/integral-vsti/wiki/assets/oversampling-performance-2026-11-01/oversampling-performance.png)
 
 ## タップ数削減の追試
 

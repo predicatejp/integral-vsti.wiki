@@ -45,7 +45,7 @@ FDNの帰還利得を遅延長に応じて設定するだけでは、高域の�
 
 ## 再現資料
 
-- [条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/conditions.json)、[係数](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/coefficients.json)、[全音響指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/metrics.json)
-- [孤立ループの周波数別T60](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/loop-decay-curves.npz)、[代表インパルス応答](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/selected-impulses.npz)
-- [全生値・統計・実行順序](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/performance-plan.json)、[分割・サンプルレート照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/validation.json)
-- [実験ソース・環境・手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/reproduction.tar.gz)
+- [条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/conditions.json)、[係数](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/coefficients.json)、[全音響指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/metrics.json)
+- [孤立ループの周波数別T60](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/loop-decay-curves.npz)、[代表インパルス応答](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/selected-impulses.npz)
+- [全生値・統計・実行順序](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/performance-plan.json)、[分割・サンプルレート照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/validation.json)
+- [実験ソース・環境・手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv08/reproduction.tar.gz)

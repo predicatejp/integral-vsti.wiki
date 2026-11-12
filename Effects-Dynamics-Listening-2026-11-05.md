@@ -1,6 +1,6 @@
 # Compressor / Limiter: 同じ平均減衰量で聴く
 
-[調査索引](https://github.com/predicatejp/sample-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-2026-11-05)
+[調査索引](https://github.com/predicatejp/integral-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-2026-11-05)
 
 同じ合成プラック・持続コード・低音を、Dryと7つの処理へ通した。音のある区間の平均gain reductionを6dBへ校正し、検出・回復曲線による違いを聴けるようにした。全WAVは48kHz・stereo・32bit float、16.75秒。
 
@@ -8,14 +8,14 @@
 
 | ファイル | 処理 | 校正した値 | 出力側補正 |
 |---|---|---:|---:|
-| [dry](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/00-dry.wav) | 原音 | — | 0dB |
-| [peaklog](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/01-peaklog.wav) | Peak / dB gain reduction AR | Threshold -21.862972dB | +6.000000dB |
-| [peaklinear](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/02-peaklinear.wav) | Peak / linear detector AR | Threshold -21.411088dB | +6.000000dB |
-| [rmsiir](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/03-rmsiir.wav) | RMS IIR / max-after | Threshold -23.024061dB | +6.000000dB |
-| [rmswindow](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/04-rmswindow.wav) | RMS 20ms窓 / max-after | Threshold -23.111451dB | +6.000000dB |
-| [decoupled](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/05-decoupled.wav) | Peak / dB decoupled | Threshold -19.491656dB | +6.000000dB |
-| [box](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/06-box.wav) | Limiter / amplitude Box | Input Gain 14.211829dB | -8.211829dB |
-| [invbox](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/07-invbox.wav) | Limiter / inverse-amplitude Box | Input Gain 14.894064dB | -8.894064dB |
+| [dry](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/00-dry.wav) | 原音 | — | 0dB |
+| [peaklog](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/01-peaklog.wav) | Peak / dB gain reduction AR | Threshold -21.862972dB | +6.000000dB |
+| [peaklinear](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/02-peaklinear.wav) | Peak / linear detector AR | Threshold -21.411088dB | +6.000000dB |
+| [rmsiir](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/03-rmsiir.wav) | RMS IIR / max-after | Threshold -23.024061dB | +6.000000dB |
+| [rmswindow](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/04-rmswindow.wav) | RMS 20ms窓 / max-after | Threshold -23.111451dB | +6.000000dB |
+| [decoupled](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/05-decoupled.wav) | Peak / dB decoupled | Threshold -19.491656dB | +6.000000dB |
+| [box](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/06-box.wav) | Limiter / amplitude Box | Input Gain 14.211829dB | -8.211829dB |
+| [invbox](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/07-invbox.wav) | Limiter / inverse-amplitude Box | Input Gain 14.894064dB | -8.894064dB |
 
 全8本の最後に共通で-4.297047dBのtrimを掛け、最大sample peakを0.8へ置いた。各ファイルを個別のRMSやpeakで正規化していない。
 
@@ -45,8 +45,8 @@ Wetには共通+6dBを補い、Limiterでは先に加えたInput Gainを出力�
 
 ## 再現資料
 
-[全設定・校正過程・区間別RMS/peak・WAV hash](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/listening.json)、[事前方針](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/PLAN.md)、[音源生成・校正・WAV作成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/render_listening.py)、[手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/README.md)、[本文と配布ZIPの生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/publish_summary.py)、[圧縮したf64資料から全WAVを復元照合するコード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/check_reconstruction.py)、[全8本のbit一致結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/reconstruction-check.json)。
+[全設定・校正過程・区間別RMS/peak・WAV hash](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/listening.json)、[事前方針](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/PLAN.md)、[音源生成・校正・WAV作成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/render_listening.py)、[手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/README.md)、[本文と配布ZIPの生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/publish_summary.py)、[圧縮したf64資料から全WAVを復元照合するコード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/listening/check_reconstruction.py)、[全8本のbit一致結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/reconstruction-check.json)。
 
-Rust coreは[Compressor](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/dynamics.rs)と[Limiter](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/dynamics.rs)。既存CLIを使用し、入力生成と校正は処理外で実施した。
+Rust coreは[Compressor](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/dynamics.rs)と[Limiter](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/dynamics.rs)。既存CLIを使用し、入力生成と校正は処理外で実施した。
 
-共通入力: [input](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/input.npz)。各処理後波形: [peaklog](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/peaklog.npz)、[peaklinear](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/peaklinear.npz)、[rmsiir](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/rmsiir.npz)、[rmswindow](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/rmswindow.npz)、[decoupled](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/decoupled.npz)、[box](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/box.npz)、[invbox](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/invbox.npz)。
+共通入力: [input](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/input.npz)。各処理後波形: [peaklog](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/peaklog.npz)、[peaklinear](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/peaklinear.npz)、[rmsiir](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/rmsiir.npz)、[rmswindow](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/rmswindow.npz)、[decoupled](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/decoupled.npz)、[box](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/box.npz)、[invbox](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/listening/invbox.npz)。

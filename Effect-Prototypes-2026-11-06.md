@@ -15,18 +15,18 @@
 
 | 試作・仕様 | draft PR（base: main） | コミット |
 | --- | --- | --- |
-| [Delay](Effect-Prototypes-Delay-2026-11-06) | [#71](https://github.com/predicatejp/sample-vsti/pull/71) | `de8708e` |
-| [Reverb](Effect-Prototypes-Reverb-2026-11-06) | [#72](https://github.com/predicatejp/sample-vsti/pull/72) | `9d68a55` |
-| [Chorus](Effect-Prototypes-Chorus-2026-11-06) | [#74](https://github.com/predicatejp/sample-vsti/pull/74) | `4d41f27` |
-| [Flanger](Effect-Prototypes-Flanger-2026-11-06) | [#75](https://github.com/predicatejp/sample-vsti/pull/75) | `a4aa3ea` |
-| [Phaser](Effect-Prototypes-Phaser-2026-11-06) | [#76](https://github.com/predicatejp/sample-vsti/pull/76) | `840a805` |
-| [EQ](Effect-Prototypes-EQ-2026-11-06) | [#73](https://github.com/predicatejp/sample-vsti/pull/73) | `71f2eb5079f2` |
-| [Compressor](Effect-Prototypes-Compressor-2026-11-06) | [#77](https://github.com/predicatejp/sample-vsti/pull/77) | `e1d334a` |
-| [Limiter](Effect-Prototypes-Limiter-2026-11-06) | [#78](https://github.com/predicatejp/sample-vsti/pull/78) | `a02d90f` |
+| [Delay](Effect-Prototypes-Delay-2026-11-06) | [#71](https://github.com/predicatejp/integral-vsti/pull/71) | `de8708e` |
+| [Reverb](Effect-Prototypes-Reverb-2026-11-06) | [#72](https://github.com/predicatejp/integral-vsti/pull/72) | `9d68a55` |
+| [Chorus](Effect-Prototypes-Chorus-2026-11-06) | [#74](https://github.com/predicatejp/integral-vsti/pull/74) | `4d41f27` |
+| [Flanger](Effect-Prototypes-Flanger-2026-11-06) | [#75](https://github.com/predicatejp/integral-vsti/pull/75) | `a4aa3ea` |
+| [Phaser](Effect-Prototypes-Phaser-2026-11-06) | [#76](https://github.com/predicatejp/integral-vsti/pull/76) | `840a805` |
+| [EQ](Effect-Prototypes-EQ-2026-11-06) | [#73](https://github.com/predicatejp/integral-vsti/pull/73) | `71f2eb5079f2` |
+| [Compressor](Effect-Prototypes-Compressor-2026-11-06) | [#77](https://github.com/predicatejp/integral-vsti/pull/77) | `e1d334a` |
+| [Limiter](Effect-Prototypes-Limiter-2026-11-06) | [#78](https://github.com/predicatejp/integral-vsti/pull/78) | `a02d90f` |
 
 バイナリのバージョンは`dev-<完全なコミットID>`です。全ZIPでPE x86_64、
 `SampleVsti.vst3/Contents/x86_64-win/SampleVsti.vst3`、ライセンス通知、build-info.jsonとPR先頭コミットの一致を確認しました。
-ZIPのSHA-256・サイズ・全ビルド情報は[一覧JSON](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/bundles.json)に保存しています。
+ZIPのSHA-256・サイズ・全ビルド情報は[一覧JSON](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/bundles.json)に保存しています。
 
 ## 速度比較
 
@@ -65,9 +65,9 @@ Intel Core i9-14900KのCPU 2に固定し、Linux x86_64・Rust 1.99.1・f64で�
 
 `main`の音源全体は **187.832 ± 0.539 ns／フレーム** でした。
 
-![Component cost](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/component-cost.png)
+![Component cost](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/component-cost.png)
 
-![Synthesizer cost](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/synth-cost.png)
+![Synthesizer cost](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/synth-cost.png)
 
 単体の値は入力の読込み・出力の書込みを含むコンポーネント入口の時間です。
 音源全体の値はパラメータ更新・ノート処理・Synthesizer入口から出力バッファまでの時間です。
@@ -104,7 +104,7 @@ LimiterはOffでも240サンプルの遅延と検出を継続します。
 固定条件はFree=250 ms、Sync=120 BPM・1/8です。
 変更条件は80〜160 BPMの4秒周期の三角変化で、Freeへも同じ遅延時間をブロック先頭で指定します。
 
-![Delay modes](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-sync-cost.png)
+![Delay modes](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-sync-cost.png)
 
 | 条件 | Free平均 ± SD | Sync平均 ± SD | Sync − Free平均 |
 | --- | ---: | ---: | ---: |
@@ -116,11 +116,11 @@ LimiterはOffでも240サンプルの遅延と検出を継続します。
 | 固定 | +0.585 | [+0.138, +1.033] | 2.959 | 0.01597 | 0.1597 |
 | 変更中 | +0.860 | [-1.212, +2.933] | 0.939 | 0.3722 | 1 |
 
-![Delay block differences](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-blocks.png)
+![Delay block differences](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/performance/delay-blocks.png)
 
 同じ遅延時間での最大絶対波形差は固定時3.36×10⁻¹³、変更中5.65×10⁻¹³でした。
 全試作のOff出力は`main`と完全一致しました。Limiterは追加240サンプル分を揃えて比較しています。
-[波形照合の生値](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/audio-audit.json)を保存しています。
+[波形照合の生値](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/performance/audio-audit.json)を保存しています。
 
 ### 統計と再現資料
 
@@ -136,12 +136,12 @@ Holm補正pを求めています。差のShapiro–Wilk pとラグ1相関も記�
 43比較の補正後に5%有意水準へ達する分解能がないため、補助検定を有意差の判定根拠には使いません。
 計算は[SciPyの公式実装](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html)を使用しています。
 
-- [条件ごとの全統計量CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/statistics.csv)
-- [対応差・t検定・信頼区間・Holm補正CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/comparisons.csv)
-- [全510測定CSV](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/measurements.csv) / [逐次保存JSONL](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/raw.jsonl)
-- [事前の条件・乱数seed・全実行順](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/plan.json)
-- [CPU・コンパイラー・全コミット・測定実行ファイルのSHA](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/performance/environment.json)
-- [実験ソース・元ソースsnapshot・差分・全データ・再現手順](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/effect-prototypes-2026-11-06/reproduction.tar.gz)
+- [条件ごとの全統計量CSV](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/performance/statistics.csv)
+- [対応差・t検定・信頼区間・Holm補正CSV](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/performance/comparisons.csv)
+- [全510測定CSV](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/performance/measurements.csv) / [逐次保存JSONL](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/performance/raw.jsonl)
+- [事前の条件・乱数seed・全実行順](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/performance/plan.json)
+- [CPU・コンパイラー・全コミット・測定実行ファイルのSHA](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/performance/environment.json)
+- [実験ソース・元ソースsnapshot・差分・全データ・再現手順](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/effect-prototypes-2026-11-06/reproduction.tar.gz)
 
 ## 実装量と検証
 

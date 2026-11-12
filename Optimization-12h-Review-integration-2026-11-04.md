@@ -6,7 +6,7 @@
 
 ## 課題と比較方法
 
-同一候補内の系列化とVST3配送の整合性を比較した。元実装との停止・未使用枠の境界比較は[O36](https://github.com/predicatejp/sample-vsti/wiki/Optimization-12h-O36-unused-voice-reset-2026-11-04)を参照する。
+同一候補内の系列化とVST3配送の整合性を比較した。元実装との停止・未使用枠の境界比較は[O36](https://github.com/predicatejp/integral-vsti/wiki/Optimization-12h-O36-unused-voice-reset-2026-11-04)を参照する。
 
 系列処理は、設定の照合や関数呼出しを複数サンプルで共有する。この区間内に発音終了やClipper切替が入ると、単発処理と状態の進み方が変わる危険がある。統合候補内の`generate_sample`と`generate_samples`を直接比較し、続いてVST3のイベント・パラメーター配送と出力バッファを独立に検証した。
 
@@ -57,9 +57,9 @@
 
 ## 再現資料
 
-[集計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/results.json)、[再現実行のメタデータ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/reproduction-metadata.json)、[DSP実行ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/dsp.log)、[実VST3実行ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/abi.log)を保存した。
+[集計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/results.json)、[再現実行のメタデータ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/reproduction-metadata.json)、[DSP実行ログ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/dsp.log)、[実VST3実行ログ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/abi.log)を保存した。
 
-[run-review.py](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/run-review.py)、[dsp-main.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/dsp-main.rs)、[abi-main.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/abi-main.rs)、[vst-playback.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/vst-playback.rs)を同じディレクトリへ置く。対象コミットをREADMEの手順でビルドし、次を実行する。
+[run-review.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/run-review.py)、[dsp-main.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/dsp-main.rs)、[abi-main.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/abi-main.rs)、[vst-playback.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Review-integration/assets/integration-review/vst-playback.rs)を同じディレクトリへ置く。対象コミットをREADMEの手順でビルドし、次を実行する。
 
 ```sh
 python3 run-review.py --source /path/to/checkout --library /path/to/libsample_vsti.so --output review-results

@@ -39,11 +39,11 @@ CompressorのAttack/Release、LimiterのReleaseについて、整数tickの往�
 
 4案・264比較を10対応ブロックで評価し、70条件で短縮、29条件で増加、165条件で差を検出しなかった。各案はFX操作の一部を速くしたが、通常のCutoff・位相変調の操作やOffのコード演奏で悪化が残った。全8種へ一律に適用しない。
 
-![FX設定配送](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/stage2/effect-comparison.png)
+![FX設定配送](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/stage2/effect-comparison.png)
 
-![Voice設定配送](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/stage2/voice-comparison.png)
+![Voice設定配送](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/stage2/voice-comparison.png)
 
-[全264比較の表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/stage2/RESULTS.md)。音声検証は328条件で通過した。FX不変時にも34値を比較する費用を避けるため、次の`guarded`案では追加比較をFX変更の分岐内へ移動した。
+[全264比較の表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/stage2/RESULTS.md)。音声検証は328条件で通過した。FX不変時にも34値を比較する費用を避けるため、次の`guarded`案では追加比較をFX変更の分岐内へ移動した。
 
 ### 条件付きの追加比較
 
@@ -51,11 +51,11 @@ CompressorのAttack/Release、LimiterのReleaseについて、整数tickの往�
 
 Reverbの位相変調操作は0.53%、PhaserのOffコード演奏は4.08%・位相変調操作は1.97%、Compressorの位相変調操作は3.12%増加した。他の種類では明確な利益がなかったため、正式候補に加えるのはDelayだけとした。82条件の音声比較はすべて一致した。
 
-![条件付き配送・音源設定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/guarded-study/voice-cpu.png)
+![条件付き配送・音源設定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/guarded-study/voice-cpu.png)
 
-![条件付き配送・FX設定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/guarded-study/effect-cpu.png)
+![条件付き配送・FX設定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/guarded-study/effect-cpu.png)
 
-[全66比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/guarded-study/RESULTS.md)。この表の基準は初回候補であり、元draftとの最終比較は別途行う。
+[全66比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/guarded-study/RESULTS.md)。この表の基準は初回候補であり、元draftとの最終比較は別途行う。
 
 ## 無効時の差と状態の配置
 
@@ -63,42 +63,42 @@ Reverbの位相変調操作は0.53%、PhaserのOffコード演奏は4.08%・位�
 
 共通状態をFXより前に固定する`repr(C)`、64 bytes整列、両者の組合せを独立に比較する。変更は属性1行、または属性とFX宣言の末尾移動だけで、Box所有・音声処理・状態保存は同じ。222条件の開始〜計測区間は全てビット一致した。一部では整列されたロードへ生成コードが変わった。
 
-対応検定は測定したバイナリ・環境での時間差を評価し、アドレス配置やキャッシュが原因であることまでは決定しない。配置案も再コンパイルでコード位置が変わるため、探索表の最速候補だけで採用せず、独立した全体比較で判断する。[配置・所有権・生成コードのレビュー](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/review.md)。
+対応検定は測定したバイナリ・環境での時間差を評価し、アドレス配置やキャッシュが原因であることまでは決定しない。配置案も再コンパイルでコード位置が変わるため、探索表の最速候補だけで採用せず、独立した全体比較で判断する。[配置・所有権・生成コードのレビュー](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/review.md)。
 
 ### 配置案の探索結果
 
 222条件・10対応ブロックでは、`hot-order`（宣言順をC順としFXを末尾へ）がReverb・Chorus・Compressor・Limiterの単音を約8〜11%短縮した。これは初回候補に対する差で、元draftからの改善率ではない。Delayには逆に約8〜9%の悪化があり、全コンポーネントへ一律に適用しない。64 bytes整列だけの案もChorus・Flanger・EQで悪化条件があった。
 
-![State配置の探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/layout-cpu.png)
+![State配置の探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/layout-cpu.png)
 
-[配置案の全222条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/result/comparisons.csv)。統計的な差は候補バイナリ間の比較であり、特定のcache missやCPU命令が原因だと断定する資料ではない。
+[配置案の全222条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/result/comparisons.csv)。統計的な差は候補バイナリ間の比較であり、特定のcache missやCPU命令が原因だと断定する資料ではない。
 
 ### 共通情報をVoice配列より前へ置く案
 
 FXだけでなく共通情報をVoice配列の先頭へ集める案も、通常配置と64 bytes整列の2通りを148比較・10ブロックで測った。Phaserの単音が約14%、EQが約6%増加するなど、改善は一貫しなかった。追加の整列制約と合わせても優位な案ではなく採用しない。
 
-![先頭配置の比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout-front/front-layout-cpu.png)
+![先頭配置の比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout-front/front-layout-cpu.png)
 
 ## 記録
 
-- [早期returnの正しい候補・全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/result-v3/comparisons.csv)
-- [比較結果の共用・全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/result-v4/comparisons.csv)
-- [換算inline・全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/inline-plain/result/comparisons.csv)
-- [DSP inline・全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/core-inline/result/comparisons.csv)
-- [時間換算・全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/time-conversion/result/comparisons.csv)
-- [全ソース・原データ・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction-final.tar.gz)
+- [早期returnの正しい候補・全比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/result-v3/comparisons.csv)
+- [比較結果の共用・全比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/result-v4/comparisons.csv)
+- [換算inline・全比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/inline-plain/result/comparisons.csv)
+- [DSP inline・全比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/core-inline/result/comparisons.csv)
+- [時間換算・全比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/time-conversion/result/comparisons.csv)
+- [全ソース・原データ・再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reproduction-final.tar.gz)
 
 ## 初回探索の全比較図
 
-![早期returnの第1案](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/result-v3-cpu.png)
+![早期returnの第1案](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/result-v3-cpu.png)
 
-![比較結果共用の案](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/result-v4-cpu.png)
+![比較結果共用の案](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/shared/result-v4-cpu.png)
 
-![値換算inline](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/inline-plain/result-cpu.png)
+![値換算inline](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/inline-plain/result-cpu.png)
 
-![DSPとinlineの独立比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/core-inline/result-cpu.png)
+![DSPとinlineの独立比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/core-inline/result-cpu.png)
 
-![FX時間換算](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/time-conversion/result-cpu.png)
+![FX時間換算](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/time-conversion/result-cpu.png)
 
 ## 追加探索
 
@@ -151,21 +151,21 @@ Limiterでは無効時も先読み遅延と履歴が必要なため、round2のu
 
 この表は追加探索の直後に選んだDSP構成を示す。保存ABIの確認後にパラメーター換算を元draftへ戻し、最終確認には下記round4のソースを使用する。製品版の性能結論は最終比較の結果で判断する。
 
-![Delayの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/delay-cpu.png)
+![Delayの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/delay-cpu.png)
 
-![Reverbの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/reverb-cpu.png)
+![Reverbの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/reverb-cpu.png)
 
-![Chorusの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/chorus-cpu.png)
+![Chorusの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/chorus-cpu.png)
 
-![Flangerの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/flanger-cpu.png)
+![Flangerの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/flanger-cpu.png)
 
-![Phaserの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/phaser-cpu.png)
+![Phaserの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/phaser-cpu.png)
 
-![EQの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/eq-cpu.png)
+![EQの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/eq-cpu.png)
 
-![Limiterの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/limiter-cpu.png)
+![Limiterの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/limiter-cpu.png)
 
-[全164比較・検定統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)・[全統計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/result/comparisons.json)・[測定計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/plan.json)・[音声照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/audio-audit.json)・[終了時の指紋照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/verification.json)・[追加探索直後の選定記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round3-selection.json)。
+[全164比較・検定統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)・[全統計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/result/comparisons.json)・[測定計画](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/plan.json)・[音声照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/audio-audit.json)・[終了時の指紋照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/verification.json)・[追加探索直後の選定記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round3-selection.json)。
 
 ## 保存ABIの照合に基づくパラメーター換算の選択
 
@@ -182,7 +182,7 @@ Center=733.3 Hzの換算式を倍精度libmで単独照合した。元式は`100
 
 最終構成では追加の丸め補正や保存値の二重保持を作らず、**`parameters.rs`の換算最適化をすべて除き、各元draftの換算式へ戻す**。Compressor/Limiterの時間換算も同じ判断とする。DSP本体の指数計算やPadé式は測定候補に残し、パラメーター換算を戻したsourceから実行物を固定し直して最終比較を行った。最終的にはCompressorとLimiterのみを採用し、Padé式を含むReverb候補は有意な悪化のため採用しなかった。
 
-[式と判断の記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/parameter-state-roundtrip/README.md)・[値とbitの照合JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/parameter-state-roundtrip/diagnostic.json)・[式の照合スクリプト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/parameter-state-roundtrip/reproduce.py)。
+[式と判断の記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/parameter-state-roundtrip/README.md)・[値とbitの照合JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/parameter-state-roundtrip/diagnostic.json)・[式の照合スクリプト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/parameter-state-roundtrip/reproduce.py)。
 
 ## round4で測定したソース
 
@@ -199,7 +199,7 @@ Center=733.3 Hzの換算式を倍精度libmで単独照合した。元式は`100
 | Compressor | `195411ef12caccae0d6f8dad9edf652c52ad1e40` | DSP最適化を維持、時間を含むパラメーター換算は元draft |
 | Limiter | `b38b50366e6b18d84c26bd053df2bfe69b8bd79b` | u32状態＋C順・FX末尾、時間を含むパラメーター換算は元draft |
 
-[round4で固定した全HEAD](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)。
+[round4で固定した全HEAD](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)。
 
 ## Chorus・Phaserの最終採用判断
 
@@ -211,7 +211,7 @@ round4は全425比較を16対応ブロックで完了した。元draftに対し�
 | Phaser | `b0f027a36ecff13028a90b53da1a0ac2beae4e8f` | `840a80525bc63f3fd16a4462b43c2f11601d0a81` |
 | Flanger | `a4aa3ead8f1e095fea73a246b6d4e909153adea6` | `a4aa3ead8f1e095fea73a246b6d4e909153adea6` |
 
-[Chorusの全差と検定](Effects-Optimization-Chorus-2026-11-07#採用判断と公開するソース)・[Phaserの全差と検定](Effects-Optimization-Phaser-2026-11-07#採用判断と公開するソース)・[round4の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.json)。
+[Chorusの全差と検定](Effects-Optimization-Chorus-2026-11-07#採用判断と公開するソース)・[Phaserの全差と検定](Effects-Optimization-Phaser-2026-11-07#採用判断と公開するソース)・[round4の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.json)。
 
 ## 最終公開の構成
 
@@ -228,4 +228,4 @@ round4は全425比較を16対応ブロックで完了した。元draftに対し�
 | Compressor | 最適化を採用 | `195411ef12caccae0d6f8dad9edf652c52ad1e40` |
 | Limiter | 最適化を採用 | `b38b50366e6b18d84c26bd053df2bfe69b8bd79b` |
 
-[公開する全HEAD](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/published-heads.json)と[測定した全HEAD](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)を個別に保存した。
+[公開する全HEAD](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/published-heads.json)と[測定した全HEAD](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)を個別に保存した。

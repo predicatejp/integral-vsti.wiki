@@ -41,8 +41,8 @@
 
 ## 生データと再現
 
-- [全ブロック・統計量・条件・バイナリ識別子](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance-final2/windows-sample64/performance.json)
-- [符号入替検定と診断量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance-final2/windows-sample64/sensitivity.json)
-- [半減目標の補助評価](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance-final2/windows-sample64/half-target.json)：対応差after−0.5×beforeの片側t検定と族内Holm補正で、3条件が50%未満を支持した。主判定は通常の前後比較とし、目標との差の検定は補助評価として扱う。
+- [全ブロック・統計量・条件・バイナリ識別子](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance-final2/windows-sample64/performance.json)
+- [符号入替検定と診断量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance-final2/windows-sample64/sensitivity.json)
+- [半減目標の補助評価](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-performance-final2/windows-sample64/half-target.json)：対応差after−0.5×beforeの片側t検定と族内Holm補正で、3条件が50%未満を支持した。主判定は通常の前後比較とし、目標との差の検定は補助評価として扱う。
 - [共通の再現資料](Optimization-12h-Reproduction-2026-11-04)
 - [最終波形比較](Optimization-12h-Final-delivery-audio-2026-11-04)

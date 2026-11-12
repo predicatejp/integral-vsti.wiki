@@ -80,11 +80,11 @@ Cutoff Amountは約7.0%、Osc2 Tuneは約1.8%の短縮が再現した。Detune�
 
 ## 測定データ
 
-- [after-0.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/parameter-conversions-2026-11-01/after-0.csv)
-- [after-1.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/parameter-conversions-2026-11-01/after-1.csv)
-- [before-0.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/parameter-conversions-2026-11-01/before-0.csv)
-- [before-1.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/parameter-conversions-2026-11-01/before-1.csv)
-- [standard-after-repeat.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/parameter-conversions-2026-11-01/standard-after-repeat.csv)
-- [standard-after.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/parameter-conversions-2026-11-01/standard-after.json)
-- [standard-before-repeat.csv](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/parameter-conversions-2026-11-01/standard-before-repeat.csv)
-- [standard-before.json](https://raw.githubusercontent.com/wiki/predicatejp/sample-vsti/assets/parameter-conversions-2026-11-01/standard-before.json)
+- [after-0.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/parameter-conversions-2026-11-01/after-0.csv)
+- [after-1.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/parameter-conversions-2026-11-01/after-1.csv)
+- [before-0.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/parameter-conversions-2026-11-01/before-0.csv)
+- [before-1.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/parameter-conversions-2026-11-01/before-1.csv)
+- [standard-after-repeat.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/parameter-conversions-2026-11-01/standard-after-repeat.csv)
+- [standard-after.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/parameter-conversions-2026-11-01/standard-after.json)
+- [standard-before-repeat.csv](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/parameter-conversions-2026-11-01/standard-before-repeat.csv)
+- [standard-before.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/parameter-conversions-2026-11-01/standard-before.json)

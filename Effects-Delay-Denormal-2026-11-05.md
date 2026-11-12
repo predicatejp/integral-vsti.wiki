@@ -19,7 +19,7 @@
 | mixed32 | subnormal | 91.436928 | 1.556715 |
 | mixed32 | zero | 1.545905 | 1.543679 |
 
-単位はns/stereo frame。図は10試行の平均と個別95%CIを示す。全10比較の対応差・SD・個別95%CI・t値・両側p・Holm補正pは[統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12/statistics.md)へ保存した。初回との分類変更は0/10件。
+単位はns/stereo frame。図は10試行の平均と個別95%CIを示す。全10比較の対応差・SD・個別95%CI・t値・両側p・Holm補正pは[統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12/statistics.md)へ保存した。初回との分類変更は0/10件。
 
 
 - f64のsubnormal履歴 off→on: 46.421738→1.032717 ns/frame、-97.775%（短縮）。
@@ -29,7 +29,7 @@
 
 初回と確認は別の無作為化ブロックであり、結果の変化をburn-in長だけの因果効果とは解釈しない。全試行を保持し、外れ値を除去していない。有意差なしは同等性を意味しない。
 
-[全run](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-performance.json) · [事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-plan.json) · [初回との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-integrity.json)
+[全run](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-performance.json) · [事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-plan.json) · [初回との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM12-integrity.json)
 
 ## 初回10ms以上の測定と音響条件
 
@@ -77,6 +77,6 @@ FTZは演算結果のsubnormalを、DAZは入力operandのsubnormalをゼロと�
 
 offのSubnormal条件では最後の256フレーム・左右512sampleが全てsubnormal、onでは全てゼロだった。これは同じtailを通常音量で維持した比較ではなく、浮動小数点環境を有効に使うことで極小残留値を打ち切った結果である。現行音源のaudio callbackはFTZ/DAZを有効にするため、offの値はその設定を失ったときの実装条件の対照として読む。
 
-再現：[固定Rustソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/snapshots/DM12/main.rs)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM12-plan.json)、[全CPU測定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM12-performance.json)、[統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/tail/statistics.md)、[減衰の指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/tail/audio-metrics.json)、[全サンプルのon/off比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/tail/ftz-difference.json)、[source manifest](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM12-source-manifest.json)。
+再現：[固定Rustソース](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/snapshots/DM12/main.rs)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM12-plan.json)、[全CPU測定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM12-performance.json)、[統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/tail/statistics.md)、[減衰の指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/tail/audio-metrics.json)、[全サンプルのon/off比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/tail/ftz-difference.json)、[source manifest](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM12-source-manifest.json)。
 
 [Delay](Effects-Delay-2026-11-05) · [混合精度と出力格納](Effects-Delay-Precision-2026-11-05)

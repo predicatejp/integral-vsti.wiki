@@ -1,14 +1,14 @@
 # テンポ同期Delayのスロット追加（2026-11-09）
 
-[PR #84](https://github.com/predicatejp/sample-vsti/pull/84) / 現行実装：`f445bd11a3825e72dd40842d76a01c4955311374`。実験1・2の性能測定版：`0f668777b8a332ce2dc555e23c2f33294bf2ab3d`。比較元main：`7efc37058ca7508352914f4e8fb67cffa060ef6c`。
+[PR #84](https://github.com/predicatejp/integral-vsti/pull/84) / 現行実装：`f445bd11a3825e72dd40842d76a01c4955311374`。実験1・2の性能測定版：`0f668777b8a332ce2dc555e23c2f33294bf2ab3d`。比較元main：`7efc37058ca7508352914f4e8fb67cffa060ef6c`。
 
 3つのエフェクタスロットそれぞれでOff／Distortion／Delayを選択する。配置はVoice合成 → Effector 1 → 2 → 3 → EQ → Master。各スロットの設定と左右の遅延履歴は独立し、隣接交換では種類とDistortion・Delayの全設定を移動する。
 
-![Delayの操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/panel.png)
+![Delayの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/tempo-delay-2026-11-09/panel.png)
 
 交換ボタンの右にStereo方式の選択欄、その下にTime・Fdbk・Mixを横一列のノブとして表示する。Timeは0〜13の整数tickを音価へ換算し、32物理pxで1段階変更する。全段階に目盛りを置き、操作中は正式名称と音価名を中央揃えで表示する。
 
-![Timeノブの音価表示](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/time-knob.png)
+![Timeノブの音価表示](https://github.com/predicatejp/integral-vsti/wiki/assets/tempo-delay-2026-11-09/time-knob.png)
 
 ## 操作と処理
 
@@ -48,7 +48,7 @@ Intel Core i9-14900K、Rust 1.99.1、SciPy 1.17.1。48 kHz、ホスト256サン�
 
 **全19ケースで音声のハッシュ・ピーク・RMSが一致した。** 時間増加を11ケースで検出、短縮を1ケースで検出、7ケースは差を検出しなかった。発音する定常ケースの増加はsine-mono +0.753 ns、phase-mod-bell +0.892 ns。オートメーション8ケースは+2.09〜+7.35%。idle-padは+0.428 ns（+20.70%）。機能追加による負荷として数値を残す。
 
-![既存ケースの比較](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/regression.png)
+![既存ケースの比較](https://github.com/predicatejp/integral-vsti/wiki/assets/tempo-delay-2026-11-09/regression.png)
 
 | ケース | Before 平均±SD (ns) | After 平均±SD (ns) | 差 平均±SD (ns) | 比率 | t (df=9) | p (Holm) | 判定 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -72,7 +72,7 @@ Intel Core i9-14900K、Rust 1.99.1、SciPy 1.17.1。48 kHz、ホスト256サン�
 | auto-width | 247.713±1.016 | 255.843±0.851 | +8.131±1.503 | +3.28% | 17.103 | 5.03e-07 | 増加 |
 | auto-phase-mod | 160.990±0.411 | 172.821±0.393 | +11.831±0.598 | +7.35% | 62.514 | 6.57e-12 | 増加 |
 
-seed=`2026110901`。[全実行順・時刻・測定値・統計量・CI・音声指標・ハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/regression.json)。
+seed=`2026110901`。[全実行順・時刻・測定値・統計量・CI・音声指標・ハッシュ](https://github.com/predicatejp/integral-vsti/wiki/assets/tempo-delay-2026-11-09/regression.json)。
 
 ## 実験2：Delayを有効にした場合の負荷
 
@@ -87,7 +87,7 @@ seed=`2026110901`。[全実行順・時刻・測定値・統計量・CI・音声
 
 MixオートメーションはOff側にも同じ設定変更を渡す。Off側は未処理状態の設定更新で履歴を初期化し、処理中のDelay側は設定更新だけとなるため、合計時間差にはこの制御処理の違いも含まれる。Delay有効時の総時間は76.145 ns/サンプルだった。
 
-![Delayの追加負荷](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/active.png)
+![Delayの追加負荷](https://github.com/predicatejp/integral-vsti/wiki/assets/tempo-delay-2026-11-09/active.png)
 
 | ケース | Before 平均±SD (ns) | After 平均±SD (ns) | 差 平均±SD (ns) | 比率 | t (df=9) | p (Holm) | 判定 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -97,7 +97,7 @@ MixオートメーションはOff側にも同じ設定変更を渡す。Off側�
 | delay-mix-automation | 78.353±0.358 | 76.145±0.359 | -2.208±0.543 | -2.82% | -12.857 | 8.54e-07 | 短縮 |
 | delay-tempo-automation | 13.687±0.230 | 18.913±0.226 | +5.227±0.411 | +38.19% | 40.173 | 7.31e-11 | 増加 |
 
-seed=`2026110902`。[全実行順・測定値・統計量・CI・ビルドハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/active.json)。両実験とも準備・メモリ確保はburn-inへ含め、本測定はサンプル生成区間だけを測る。
+seed=`2026110902`。[全実行順・測定値・統計量・CI・ビルドハッシュ](https://github.com/predicatejp/integral-vsti/wiki/assets/tempo-delay-2026-11-09/active.json)。両実験とも準備・メモリ確保はburn-inへ含め、本測定はサンプル生成区間だけを測る。
 
 ## 実験3：ステレオ方式の追加負荷
 
@@ -106,7 +106,7 @@ seed=`2026110902`。[全実行順・測定値・統計量・CI・ビルドハッ
 
 48 kHz、120 BPM、1/8、Feedback=35%、Mix=25%。左右に異なる正弦波（位相増分0.057／0.071 rad、振幅0.5／0.4）を4秒入力する。CPU 2固定、10ブロック、クールタイム5秒、各実行は最低1周・10ms以上のburn-in。入力配列生成とバッファ確保は計測区間の外。ブロック内の4方式×旧新をシャッフルし、seed=2026110903。Rustのopt-level=3、panic=abort、codegen-units=16でDelay単体をビルドする。単位はステレオ1サンプルあたりのns。
 
-![各ステレオ方式の処理負荷](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/routing.png)
+![各ステレオ方式の処理負荷](https://github.com/predicatejp/integral-vsti/wiki/assets/tempo-delay-2026-11-09/routing.png)
 
 | 方式 | 旧Stereo 平均±SD | 追加後 平均±SD | 差 平均±SD | t (df=9) | p (Holm) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -117,7 +117,7 @@ seed=`2026110902`。[全実行順・測定値・統計量・CI・ビルドハッ
 
 既定Stereoの出力ハッシュ・peak・RMSは旧版と完全一致した。Stereoの経路選択で約0.35ns（約11%）の増加を検出した。PP-Lの対応差はShapiro p=0.0017、lag-1相関0.566であり、正規性・独立性の前提に留意して平均差と信頼区間を評価する。これはDelay単体の測定であり、音源全体のCPU増加率には換算しない。
 
-[全測定値・実行順・統計量・測定コード・ソースハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/tempo-delay-2026-11-09/routing.json)（約44 KiB）。
+[全測定値・実行順・統計量・測定コード・ソースハッシュ](https://github.com/predicatejp/integral-vsti/wiki/assets/tempo-delay-2026-11-09/routing.json)（約44 KiB）。
 
 ## 機能検証
 

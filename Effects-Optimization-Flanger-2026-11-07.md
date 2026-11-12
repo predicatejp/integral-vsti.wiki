@@ -18,16 +18,16 @@
 
 正式比較の測定区間での最大絶対誤差は `0`。測定区間の相対誤差RMSの最悪値は 測定区間のRMS差0または参照無音。個別の境界・尾部試験は下記の探索記録に分けて示す。
 
-![Flanger formal comparison](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/flanger-cases.png)
+![Flanger formal comparison](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/flanger-cases.png)
 
-[全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
+[全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
 
 調査開始時draftからの変更量は追加0行・削除0行（試験を含む）。
 <!-- GENERATED:final-results:END -->
 
 ## PRで追加する動作
 
-[PR #75](https://github.com/predicatejp/sample-vsti/pull/75)は左右独立の短い遅延帰還を全Voiceの合成後・Master前に加える。Time・Depth・Rate・Feedback・Mixを操作し、線形補間と共通のf64 MCF LFOを使う。Offでは既存の出力を保ち、初期設定とSineプリセットはOffにする。操作範囲と処理図は[Flanger試作仕様](Effect-Prototypes-Flanger-2026-11-06)を参照する。
+[PR #75](https://github.com/predicatejp/integral-vsti/pull/75)は左右独立の短い遅延帰還を全Voiceの合成後・Master前に加える。Time・Depth・Rate・Feedback・Mixを操作し、線形補間と共通のf64 MCF LFOを使う。Offでは既存の出力を保ち、初期設定とSineプリセットはOffにする。操作範囲と処理図は[Flanger試作仕様](Effect-Prototypes-Flanger-2026-11-06)を参照する。
 
 ## 最適化比較の基準
 
@@ -35,7 +35,7 @@
 
 ## 採用判断と公開するソース
 
-**最適化候補は不採用とし、公開するPRとround4の測定には元draft `a4aa3ead8f1e095fea73a246b6d4e909153adea6` を維持する。**探索候補の単体短縮だけを理由に採用せず、全体比較で残った悪化を踏まえて元draftのソースを維持する。 [固定した全HEAD](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)と[保存換算の判断](Effects-Optimization-Shared-2026-11-07#保存abiの照合に基づくパラメーター換算の選択)に対応する。
+**最適化候補は不採用とし、公開するPRとround4の測定には元draft `a4aa3ead8f1e095fea73a246b6d4e909153adea6` を維持する。**探索候補の単体短縮だけを理由に採用せず、全体比較で残った悪化を踏まえて元draftのソースを維持する。 [固定した全HEAD](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)と[保存換算の判断](Effects-Optimization-Shared-2026-11-07#保存abiの照合に基づくパラメーター換算の選択)に対応する。
 
 ## round2の正式比較計画
 
@@ -57,7 +57,7 @@ round2の比較計画は8エフェクト合計425条件・20対応ブロック�
 |sin/sqrt/逆sqrtの小角近似|1時間の精度は許容内。Rate操作で大きく短縮する一方、固定処理の悪化がある構成も生じた|追加候補として記録|
 |隣接読出しの判定統合・inline指定|一貫した大きな改善には至らない|第1案では採用しない|
 
-第1案は`62094b2`。本体は5行追加・1行削除。遅延と帰還の処理は同じ計算を使い、準備時のπ/FsをRate操作で再利用する。単体比較は固定3.799→3.812ns（+0.3%）、Feedback操作6.900→6.892ns（−0.1%）、Rate操作18.135→9.265ns（−48.9%）。Rate経路の短縮を固定時の短縮率として扱わない。[生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/scaled-bench.json)
+第1案は`62094b2`。本体は5行追加・1行削除。遅延と帰還の処理は同じ計算を使い、準備時のπ/FsをRate操作で再利用する。単体比較は固定3.799→3.812ns（+0.3%）、Feedback操作6.900→6.892ns（−0.1%）、Rate操作18.135→9.265ns（−48.9%）。Rate経路の短縮を固定時の短縮率として扱わない。[生値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/scaled-bench.json)
 
 ## 探索2：二重書込みの削除
 
@@ -67,23 +67,23 @@ round2の比較計画は8エフェクト合計425条件・20対応ブロック�
 
 第1案からの単体固定処理は3.8027→3.7342ns/stereo frame（−1.80%）。新たな15対のHolm補正では、第1案側の固定・最長遅延・最短遅延と負Feedbackで短縮を検出し、悪化判定はなかった。元版側の毎sample Rate急変には＋1.31%の悪化が残り（Holm p=.0286）、通常の連続操作と区別して記録する。
 
-![先行store削除の比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/flanger-store/store-cpu.png)
+![先行store削除の比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/flanger-store/store-cpu.png)
 
-[根拠・境界・比較条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/flanger-store/report.md)・[15対の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/flanger-store/summary.json)。Bypassにも時間差があるため、単体の改善率をstore数だけの因果効果とはみなさず、全音源比較で判断する。
+[根拠・境界・比較条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/flanger-store/report.md)・[15対の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/flanger-store/summary.json)。Bypassにも時間差があるため、単体の改善率をstore数だけの因果効果とはみなさず、全音源比較で判断する。
 
 ## 初回の全音源比較で残った課題
 
-初回正式比較の単体固定処理は−0.26%で差を検出しなかった。音源全体では48kHzのOff・位相変調音が＋0.70%、Off・位相変調操作が＋0.77%、44.1kHzのOn・位相変調音が＋0.88%となり、425比較のHolm補正後に悪化を検出した。 [初回全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/comparisons.json)。
+初回正式比較の単体固定処理は−0.26%で差を検出しなかった。音源全体では48kHzのOff・位相変調音が＋0.70%、Off・位相変調操作が＋0.77%、44.1kHzのOn・位相変調音が＋0.88%となり、425比較のHolm補正後に悪化を検出した。 [初回全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round1/formal/comparisons.json)。
 
-Off経路の生成コードを照合し、命令列が同じでも状態の配置やバイナリ内の配置が変わる点を調べた。計時差だけから原因を断定せず、状態配置を独立に比較した。[生成コードと配置のレビュー](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/review.md)・[共通処理の比較](Effects-Optimization-Shared-2026-11-07)。
+Off経路の生成コードを照合し、命令列が同じでも状態の配置やバイナリ内の配置が変わる点を調べた。計時差だけから原因を断定せず、状態配置を独立に比較した。[生成コードと配置のレビュー](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/review.md)・[共通処理の比較](Effects-Optimization-Shared-2026-11-07)。
 
 ## 第1候補の精度と状態
 
-44.1/48/96/192kHz、通常設定、Feedback/Rate連続変更、端点切替、最大設定、Depth=0、Bypass、On/Off、reset、impulse、無音の44条件で比較した。最大絶対差2.58×10⁻¹³、最悪の相対RMS誤差−259.25dB。[音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/scaled-error.json)
+44.1/48/96/192kHz、通常設定、Feedback/Rate連続変更、端点切替、最大設定、Depth=0、Bypass、On/Off、reset、impulse、無音の44条件で比較した。最大絶対差2.58×10⁻¹³、最悪の相対RMS誤差−259.25dB。[音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/scaled-error.json)
 
-1時間の精度は4レート×固定Rate 0.05/0.7/5Hzと64sampleごとの連続Rate変更を毎秒診断した。最大状態差1.15×10⁻¹¹。Rate変更時の物理的な位相を引き継ぐ座標変換とf64状態を維持した。[長期結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/long-first-results.json)
+1時間の精度は4レート×固定Rate 0.05/0.7/5Hzと64sampleごとの連続Rate変更を毎秒診断した。最大状態差1.15×10⁻¹¹。Rate変更時の物理的な位相を引き継ぐ座標変換とf64状態を維持した。[長期結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/long-first-results.json)
 
-![LFO長期精度](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/first-lfo-precision.png)
+![LFO長期精度](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/first-lfo-precision.png)
 
 準備時にリングと換算係数を更新し、resetは履歴の有効数を0へ戻す。処理中の確保を要さず、On/Offとレート変更の扱いを保つ。第1候補のfmt、all-targets clippy、Rust117テストが成功した。
 
@@ -91,30 +91,30 @@ Off経路の生成コードを照合し、命令列が同じでも状態の配�
 
 単体スクリーニングは48kHz、10ブロック。ブロック内で変更前と候補を無作為順に実行し、ブロック間を3秒空け、各jobで50ms以上のburn-in後に4秒相当のステレオ音声を生成した。単位はns/stereo frame。これは候補選別の結果であり、音源全体の正式比較と分けて読む。
 
-![コンポーネント比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/first-component-cpu.png)
+![コンポーネント比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/first-component-cpu.png)
 
-エラーバーは各平均値の95%信頼区間。個々の平均・SD・中央値・範囲、ブロック内の対応差・95%信頼区間・t値・自由度・p値は[全候補の統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/screening-summary.json)に保存した。探索表のp値は多重比較補正前である。
+エラーバーは各平均値の95%信頼区間。個々の平均・SD・中央値・範囲、ブロック内の対応差・95%信頼区間・t値・自由度・p値は[全候補の統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/screening-summary.json)に保存した。探索表のp値は多重比較補正前である。
 
-[再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/REPRODUCE.md)・[全候補表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/screening-summary.md)・[ソースと結果の指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/reproduction-files.json)・[測定時ソースとの照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/source-audit.json)。
+[再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/REPRODUCE.md)・[全候補表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/screening-summary.md)・[ソースと結果の指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/reproduction-files.json)・[測定時ソースとの照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/lfo/source-audit.json)。
 
 ## 統合時の追加探索
 
 Clipper=Noneの後段ループで追加FXのOn/Off判定をループ外へ移す案を比較した。この探索では元draftに対する有意な短縮を検出せず、最終確認には元draftを維持する。前段で検出した悪化を、今回の差未検出だけで解消したとは扱わない。
 
-![Flangerの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/flanger-cpu.png)
+![Flangerの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/flanger-cpu.png)
 
 左は元draft比、右はround2比。全164比較を1つの族とするHolm補正、10対応ブロック。横軸の負値は短縮、灰色は差未検出を表す。
 
-[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
+[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
 
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
 バージョンは`dev-a4aa3ead8f1e095fea73a246b6d4e909153adea6`。
 
-![Flanger GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/flanger-gui-panel.png)
+![Flanger GUI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/gui/flanger-gui-panel.png)
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[検証ログと各stageのcommit](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
+[検証ログと各stageのcommit](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
 <!-- GENERATED:artifacts:END -->

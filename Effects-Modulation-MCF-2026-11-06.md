@@ -40,7 +40,7 @@ Rust実装・解析コードはYusuke Oda名義のAGPL-3.0-only。元DM18の指�
 
 [[assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/audio-error.png|alt=全36条件の音声誤差]]
 
-[全音声指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/audio.json)、[波形窓](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/waveforms.npz)、[境界・位相検証記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/validation.jsonl)。
+[全音声指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/audio.json)、[波形窓](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/waveforms.npz)、[境界・位相検証記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/validation.jsonl)。
 
 ## CPU比較
 
@@ -55,7 +55,7 @@ Rust実装・解析コードはYusuke Oda名義のAGPL-3.0-only。元DM18の指�
 
 [[assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/performance.png|alt=平均CPUと対応差]]
 
-[全120試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/performance.json)、[全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/statistics.md)。区間は個別比較の95%信頼区間であり、Holm補正した同時区間ではない。MCFのRate変更時には座標変換を含む。表の差は同じ音響設定の実装比較であり、異なる更新頻度同士の差を改善率とは扱わない。
+[全120試行](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/performance.json)、[全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/statistics.md)。区間は個別比較の95%信頼区間であり、Holm補正した同時区間ではない。MCFのRate変更時には座標変換を含む。表の差は同じ音響設定の実装比較であり、異なる更新頻度同士の差を改善率とは扱わない。
 
 今回の6条件ではMCFが2.13〜3.61%短縮し、全6比較でHolm補正後p<0.05だった。両方式のLFO状態は1slotあたり32B、4slotで128B。LFO更新の乗算が4回から2回へ減っても、エフェクト全体の時間には遅延読み出し・補間・帰還が含まれる。
 
@@ -65,5 +65,5 @@ Rust実装・解析コードはYusuke Oda名義のAGPL-3.0-only。元DM18の指�
 
 ## 保存資料
 
-[固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/plan.json)、[凍結ソース指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/frozen-manifest.json)、[測定前の再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/source-reproduction.tar.gz)、[完成版の再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/reproduction.tar.gz)、[独立展開監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/reproduction-audit.json)。
-[実行・統計の独立監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/parent-audit.json)、[親登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/dm20-registration.json)、[監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/audit_dm20.py)。
+[固定plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/plan.json)、[凍結ソース指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/frozen-manifest.json)、[測定前の再現一式](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/source-reproduction.tar.gz)、[完成版の再現一式](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/reproduction.tar.gz)、[独立展開監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/reproduction-audit.json)。
+[実行・統計の独立監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/parent-audit.json)、[親登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/dm20-registration.json)、[監査コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/lfo_mcf/results/audit_dm20.py)。

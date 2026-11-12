@@ -1,6 +1,6 @@
 # 最終実装の96 kHz・60分連続差分検証
 
-このページは採用中心版 `4b310e3` の比較記録である。最終配布版 `4aa7f97` で追加した停止済みVoiceの省略は、[R61の独立差分比較](https://github.com/predicatejp/sample-vsti/wiki/Optimization-12h-R61-post-release-cold-2026-11-04)に出力・全状態の一致検証を記録した。比較対象のコミットと測定データは各試験ごとに保持する。
+このページは採用中心版 `4b310e3` の比較記録である。最終配布版 `4aa7f97` で追加した停止済みVoiceの省略は、[R61の独立差分比較](https://github.com/predicatejp/integral-vsti/wiki/Optimization-12h-R61-post-release-cold-2026-11-04)に出力・全状態の一致検証を記録した。比較対象のコミットと測定データは各試験ごとに保持する。
 
 変更前`27ecc45`と採用中心版`4b310e3`を96 kHzで60分相当、345,600,000ステレオframe（691,200,000チャンネルサンプル）にわたって全点比較した。最大絶対差はfloat64で7.11×10⁻¹⁵、float32変換後で1.82×10⁻¹²、誤差RMSは8.22×10⁻¹⁷だった。両精度とも目標0.001（−60 dBFS）未満で、非有限出力も発生しなかった。
 
@@ -24,4 +24,4 @@
 
 ## 再現資料
 
-[結果JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/audio-long-96k/result.json)・[毎秒の誤差CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/audio-long-96k/error.csv)・[最大差の設定とサンプル](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/audio-long-96k/worst.txt)・[ソース/コンパイラー情報](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/audio-long-96k/metadata.json)を保存した。[再現コード](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/final-long-audio-reproduction.tar.gz)には最終src差分、比較プログラム、ビルド手順、図生成コードを収録した。
+[結果JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/audio-long-96k/result.json)・[毎秒の誤差CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/audio-long-96k/error.csv)・[最大差の設定とサンプル](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/audio-long-96k/worst.txt)・[ソース/コンパイラー情報](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/audio-long-96k/metadata.json)を保存した。[再現コード](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Final-long-audio/final-long-audio-reproduction.tar.gz)には最終src差分、比較プログラム、ビルド手順、図生成コードを収録した。

@@ -1,6 +1,6 @@
 # Oscillatorの条件分岐を計算式へ置き換える（2026-10-27）
 
-[PR #30](https://github.com/predicatejp/sample-vsti/pull/30)。比較元は`f63c9195167514eb8a74decefee7020fec5b2c48`、変更後は`ff183ea5f3002a71c81133aa1b3f66ed0f0bea42`。
+[PR #30](https://github.com/predicatejp/integral-vsti/pull/30)。比較元は`f63c9195167514eb8a74decefee7020fec5b2c48`、変更後は`ff183ea5f3002a71c81133aa1b3f66ed0f0bea42`。
 
 ## 変更
 

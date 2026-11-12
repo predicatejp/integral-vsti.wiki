@@ -17,7 +17,7 @@
 | AP Direct [0,1) | 1.787016 | 16.665105 | 7.599032 |
 | AP Normalized [0,1) | 1.797670 | 18.455671 | 9.677665 |
 
-単位はns/stereo frame。対応差・個別95%CI・全15比較のHolm補正は[確認統計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06/statistics.md)へ保存した。初回との分類変更は3/15件。
+単位はns/stereo frame。対応差・個別95%CI・全15比較のHolm補正は[確認統計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06/statistics.md)へ保存した。初回との分類変更は3/15件。
 
 - delay-fixed-allpass1-zero → delay-fixed-allpass1-normalized-zero: slower → not_detected、Holm p 0.0363959 → 1。
 - chorus2-allpass1 → chorus2-allpass1-zero: faster → not_detected、Holm p 0.00173154 → 1。
@@ -29,7 +29,7 @@ ChorusのDirect AP [0,1)は、10回中1回が31.303563 ns/frame、残る9回は1
 
 初回と確認は別の無作為化ブロックであり、変化をburn-in長だけの因果効果と解釈しない。外れ値を除去せず全値を残した。
 
-[確認の全run](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-performance.json) · [確認plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-plan.json) · [照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-integrity.json)
+[確認の全run](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-performance.json) · [確認plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-plan.json) · [照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/confirmation/DM06-integrity.json)
 
 ## 初回10ms以上の測定
 
@@ -66,6 +66,6 @@ ChorusのDirect AP [0,1)は、10回中1回が31.303563 ns/frame、残る9回は1
 
 固定係数のDirect/Normalized同士は最大絶対差1.56×10⁻¹⁵以下。時変条件の出力は異なる方式として扱い、同一波形とはしない。11方式×15構成×3レート×5ブロック長の分割試験はf64のto_bits比較で一致した。
 
-再現：`snapshots/DM06/`、`analysis/plan_realizations.py`、`analysis/realizations_validate.py`、`analysis/plot_realizations.py`。[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM06-plan.json)、[測定生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM06-performance.json)、[全15比較の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/realizations/statistics.md)、[音声の対照](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/realizations/validation.json)、[source manifest](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM06-source-manifest.json)。
+再現：`snapshots/DM06/`、`analysis/plan_realizations.py`、`analysis/realizations_validate.py`、`analysis/plot_realizations.py`。[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM06-plan.json)、[測定生値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM06-performance.json)、[全15比較の統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/realizations/statistics.md)、[音声の対照](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/realizations/validation.json)、[source manifest](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/DM06-source-manifest.json)。
 
 [補間式](Effects-Delay-Interpolation-Methods-2026-11-05) · [allpassの音響差](Effects-Delay-Allpass-State-2026-11-05) · [Delay](Effects-Delay-2026-11-05)

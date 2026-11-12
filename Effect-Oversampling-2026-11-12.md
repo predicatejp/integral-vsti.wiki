@@ -1,19 +1,19 @@
 # エフェクタ系列の共有オーバーサンプリング
 
-> このページはPR #94の実装と測定の記録です。オーバーサンプリングの削除は[PR #97](https://github.com/predicatejp/sample-vsti/pull/97)で行います。削除版の信号経路・パラメーター・遅延は[音源仕様](Instrument-Reference#信号経路と遅延)を参照してください。
+> このページはPR #94の実装と測定の記録です。オーバーサンプリングの削除は[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)で行います。削除版の信号経路・パラメーター・遅延は[音源仕様](Instrument-Reference#信号経路と遅延)を参照してください。
 
 追補: [Rateの即時切替修正・高音域のスペクトル](Effect-Rate-Live-Switch-2026-11-12)。追補の即時切替案（PR #95）は、全倍率で確保するディレイ履歴のメモリ使用量を理由に不採用としてクローズした。
 
-[PR #94](https://github.com/predicatejp/sample-vsti/pull/94)、base: `main`。
+[PR #94](https://github.com/predicatejp/integral-vsti/pull/94)、base: `main`。
 比較元: `48e6b35ede9d6298da8b4483f1707b89851c20fa`。最終実装: `507f9937fa3d50da2b2199ea06114174c9d40c43`。
 
 ## 処理区間とUI
 
 全Voiceのフィルタ出力をホストレートで合成し、その後を共有補間 → Eff 1 → Eff 2 → Eff 3 → EQ → Limiter → 共有間引き → Master Volumeの順に処理する。MasterのRateはx1／x2／x4、初期値x1。発振器・Voiceフィルタのレートはホストレートで維持する。
 
-![処理区間](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/flow.png)
+![処理区間](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/flow.png)
 
-![Masterに追加したRate](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/gui-panel.png)
+![Masterに追加したRate](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/gui-panel.png)
 
 Rateは選択番号0／1／2（ParamID `0x46585254`、正規化値0／0.5／1）。UIの選択状態は整数で保持する。IBStreamはv35・1068バイト、音色133設定＋Programの134パラメーターをホストへ公開する。SineのRateはx1。
 
@@ -47,7 +47,7 @@ VST3が規定する停止・再有効化と遅延照会の順序は、[IComponen
 
 [タップ数比較で選んだ係数](Oversampling-reduced-taps-2026-11-01)を使用する。x2は129タップ・Kaiser β=4.6、x4はさらに17タップ・β=5.65のハーフバンド段を使う。対称性と補間の2相分解でゼロ入力への乗算を省く。補間・間引きを系列全体で共有する。
 
-![間引きLPFと往復特性](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/fir-response.png)
+![間引きLPFと往復特性](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/fir-response.png)
 
 ソースの係数からSciPyのfreqzで評価。44.1 kHz出力、間引き側131072点、往復65536点。往復は補間係数と間引き係数の畳み込みをRサンプルごとに抽出した正確な線形系として評価した。係数は固定で、周波数境界はホストレートに比例する。
 
@@ -72,7 +72,7 @@ Intel Core i9-14900K、Linux x86_64、CPU 0固定。Rust 1.99.1、LLVM 23.1.1、
 
 22ケースの出力fingerprint・ピーク・RMSがすべて一致した。対応比較では3ケースで増加、3ケースで減少を検出した。増加を他ケースの減少で相殺して扱わない。
 
-![x1性能回帰と対応差の信頼区間](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/x1-regression.png)
+![x1性能回帰と対応差の信頼区間](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/x1-regression.png)
 
 | ケース | main平均 ns | x1平均 ns | 差 ns | 変化率 | 差の95% CI ns | Holm p |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
@@ -105,7 +105,7 @@ Sine単音は17.83→18.83 ns（+5.61%、+1.00 ns）、slow-padは+0.21%、compr
 
 fx-*は標準saw-chordsの演奏・設定を共通に用いる。各単体ケースは先頭スロットに対応エフェクトを選び、残りはOff。DistortionはSoft、Gain=9 dB、Mix=40%。他は既定値。chainはSoft Distortion → Delay → Reverb、EQ On・High Gain=3 dB、Limiter On。auto-driveは標準ケースのGain連続変更。
 
-![倍率別の処理時間](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/rate-cost.png)
+![倍率別の処理時間](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/rate-cost.png)
 
 単位はステレオのホストサンプル1点あたりns。x1はx1対x2比較の平均値。x4の比率は別に対応測定したx1を分母にする。
 
@@ -135,12 +135,12 @@ fx-*は標準saw-chordsの演奏・設定を共通に用いる。各単体ケー
 
 | 版・比較 | 条件・識別値 | 全実行 | 統計 |
 | --- | --- | --- | --- |
-| initial-main-x1 | [JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-main-x1-conditions.json) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-main-x1-runs.csv) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-main-x1-statistics.csv) |
-| initial-x1-x2 | [JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x2-conditions.json) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x2-runs.csv) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x2-statistics.csv) |
-| initial-x1-x4 | [JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x4-conditions.json) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x4-runs.csv) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x4-statistics.csv) |
-| final-main-x1 | [JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-main-x1-conditions.json) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-main-x1-runs.csv) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-main-x1-statistics.csv) |
-| final-x1-x2 | [JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x2-conditions.json) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x2-runs.csv) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x2-statistics.csv) |
-| final-x1-x4 | [JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x4-conditions.json) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x4-runs.csv) | [CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x4-statistics.csv) |
+| initial-main-x1 | [JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-main-x1-conditions.json) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-main-x1-runs.csv) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-main-x1-statistics.csv) |
+| initial-x1-x2 | [JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x2-conditions.json) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x2-runs.csv) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x2-statistics.csv) |
+| initial-x1-x4 | [JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x4-conditions.json) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x4-runs.csv) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/initial-x1-x4-statistics.csv) |
+| final-main-x1 | [JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-main-x1-conditions.json) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-main-x1-runs.csv) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-main-x1-statistics.csv) |
+| final-x1-x2 | [JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x2-conditions.json) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x2-runs.csv) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x2-statistics.csv) |
+| final-x1-x4 | [JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x4-conditions.json) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x4-runs.csv) | [CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/final-x1-x4-statistics.csv) |
 
 ## 最終実装の検証・配布
 
@@ -150,7 +150,7 @@ FIRはゼロ挿入と直接畳み込みの参照波形を全間引き位相で�
 
 GUIはX11/Xvfb・Mesaで全コントロール、Rate切替によるUIスレッドでの停止・再有効化、再表示を確認した。画面の選択欄は他のドロップダウンと同じタイトル位置・整数選択を使用する。
 
-![Rateをx4に設定](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-oversampling-2026-11-12/gui-rate.png)
+![Rateをx4に設定](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-oversampling-2026-11-12/gui-rate.png)
 
 Windows x86_64 MSVCのビルドとZIP生成が成功。169ファイル、PE machine=0x8664、ZIP CRC、埋め込みバージョンとbuild-info.jsonのコミット一致を確認した。
 
@@ -173,4 +173,4 @@ Linux x86_64、Rust 1.99.1、公式VST3 SDK 3.8.1、Xvfb／Mesaで以下を確�
 | `scripts/check-abi.py --gui` | 100インスタンス、float32/64、保存復元、イベント、遅延、全コントロールの操作・再表示が成功 |
 | Steinberg Validator | 47件成功 |
 
-![Rate削除後の操作盤](https://github.com/predicatejp/sample-vsti/wiki/assets/integral/gui-panel.png)
+![Rate削除後の操作盤](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-panel.png)

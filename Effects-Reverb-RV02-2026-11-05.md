@@ -85,9 +85,9 @@ IRはseedを固定したノイズに指数減衰と先頭成分を与え、L2 en
 
 ## 再現資料
 
-- [全実測値・順序・時刻・統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/performance-b.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/performance-plan-b.json)
-- [独立照合値・IR hash](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/validation.json)
-- [入力・全出力・IRの数値データ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/validation-waveforms.npz)
-- [実験ソース・環境・再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/reproduction.tar.gz)
+- [全実測値・順序・時刻・統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/performance-b.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/performance-plan-b.json)
+- [独立照合値・IR hash](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/validation.json)
+- [入力・全出力・IRの数値データ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/validation-waveforms.npz)
+- [実験ソース・環境・再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/reproduction.tar.gz)
 
-初回RV02はsnapshotの実行属性が欠けて最初の起動で終了した。実測ブロック0件の[起動記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/performance.json)を保存し、実行属性だけを復元した同一バイナリ・同一ケース・同一seedをRV02bとして登録して測定した。
+初回RV02はsnapshotの実行属性が欠けて最初の起動で終了した。実測ブロック0件の[起動記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv02/performance.json)を保存し、実行属性だけを復元した同一バイナリ・同一ケース・同一seedをRV02bとして登録して測定した。

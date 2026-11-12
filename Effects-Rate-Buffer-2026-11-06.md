@@ -24,7 +24,7 @@
 
 同case中央値からの最大偏差はblock 2のFlanger_48000_256で+39.40%だった。この値も削除せず、平均・SD・対応差・信頼区間へ含めた。
 
-全48条件の[平均・SD・中央値・範囲・メモリ・遅延CSV](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/summary.csv)、全56比較の[t値・p値・対応差・区間・補助診断](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/statistics.md)、全480実行の[生測定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/performance.json)から個々の値を確認できる。
+全48条件の[平均・SD・中央値・範囲・メモリ・遅延CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/summary.csv)、全56比較の[t値・p値・対応差・区間・補助診断](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/statistics.md)、全480実行の[生測定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/performance.json)から個々の値を確認できる。
 
 ## 状態量と追加遅延
 
@@ -41,7 +41,7 @@
 
 state bytesは処理器が所有する領域であり、入力と観測用出力の配列を含まない。元試作の集計範囲には、外側enumを含むDelay系列と、選択中の内部componentを返すReverb/Dynamicsという差があるため、厳密なプロセス常駐メモリではない。FDNの素数遅延長、Delay系列の2の冪の確保容量により、メモリはレートに単純比例せず段差を生じる。
 
-ブロック長だけを変えた全24組で、出力checksum・peak・RMS・状態量・追加遅延が一致した（[照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/buffer-equivalence.json)）。ディレイの375msなど意図された効果の遅延と、上表の追加処理遅延は区別する。EQ/Phaserの追加遅延0は群遅延0を意味しない。Limiterは5msを整数へ丸めるため44.1kHzでは221sample、約5.011msになる。
+ブロック長だけを変えた全24組で、出力checksum・peak・RMS・状態量・追加遅延が一致した（[照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/buffer-equivalence.json)）。ディレイの375msなど意図された効果の遅延と、上表の追加処理遅延は区別する。EQ/Phaserの追加遅延0は群遅延0を意味しない。Limiterは5msを整数へ丸めるため44.1kHzでは221sample、約5.011msになる。
 
 入力・準備・出力配列は音声秒数に比例して大きくなる。全区間へ出力を書き込む測定なので、レートによるキャッシュ／メモリ書込みの変化も含む。[出力バッファを再利用する比較](Effects-Reverb-RV12-2026-11-05)と併せて読む。
 
@@ -59,6 +59,6 @@ Compressorはthreshold−18dB、ratio4:1、knee6dB、attack10ms、release100ms�
 
 ## 再現
 
-- [条件登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/plan.json)、[元実験と実行ファイルの対応](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/origins.json)、[凍結ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/source.tar.gz)
-- [図表生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/report_rate_buffer.py)、[独立展開・ビルド・出力検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/reproduce_rate_buffer.py)
-- [再現一式](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/reproduction.tar.gz)、[独立再現結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/reproduction-audit.json)
+- [条件登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/plan.json)、[元実験と実行ファイルの対応](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/origins.json)、[凍結ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/source.tar.gz)
+- [図表生成コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/report_rate_buffer.py)、[独立展開・ビルド・出力検証](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/reproduce_rate_buffer.py)
+- [再現一式](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/reproduction.tar.gz)、[独立再現結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/rate-buffer/reproduction-audit.json)

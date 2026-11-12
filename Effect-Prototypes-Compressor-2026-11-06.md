@@ -4,7 +4,7 @@
 
 # Compressor の試作
 
-[方式比較の調査記録](Effects-Compressor-2026-11-05)を基に、左右の sample peak を共有し、減衰 dB を平滑化する方式を実装した。[PR #77](https://github.com/predicatejp/sample-vsti/pull/77)、対象コミットは [`e1d334a82d1c7b6b63742efc56252a121f0580dc`](https://github.com/predicatejp/sample-vsti/commit/e1d334a82d1c7b6b63742efc56252a121f0580dc)。
+[方式比較の調査記録](Effects-Compressor-2026-11-05)を基に、左右の sample peak を共有し、減衰 dB を平滑化する方式を実装した。[PR #77](https://github.com/predicatejp/integral-vsti/pull/77)、対象コミットは [`e1d334a82d1c7b6b63742efc56252a121f0580dc`](https://github.com/predicatejp/integral-vsti/commit/e1d334a82d1c7b6b63742efc56252a121f0580dc)。
 
 ## 処理配置と方式
 
@@ -61,17 +61,17 @@ VST3では Off/On を変更点で切り替え、他の追加パラメーター�
 
 既存の941×672部分の配置を保ち、右側へ専用パネルを追加した。全体は1354×672ピクセル。
 
-![Compressor の操作画面](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/compressor.png)
+![Compressor の操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-prototypes-2026-11-06/gui/compressor.png)
 
 ローカル検証は Rust 115テスト、fmt、Clippy、2種類の standalone benchmark のコンパイルが成功。公式 SDK を使う ABI 試験では float32/64・100インスタンス・ノート・オートメーション・保存復元・ライフサイクルを検証した。GUI は全42設定の実マウス操作、編集通知、再表示と復元を確認した。
 
 追加 DSP 試験は静特性、soft knee、時間定数、左右連動、Mix、リセット、全 Voice 加算後・Master 前への接続、および44.1/48/96 kHzでのサンプル単位と可変ブロックの一致を検証する。保存試験は追加8設定の境界外・非有限値と非現行バージョンの拒否を確認する。
 
-実装: [Compressor](https://github.com/predicatejp/sample-vsti/blob/e1d334a82d1c7b6b63742efc56252a121f0580dc/src/compressor.rs)、[パラメーター](https://github.com/predicatejp/sample-vsti/blob/e1d334a82d1c7b6b63742efc56252a121f0580dc/src/parameters.rs)。追加依存は0。mainとの差分は14ファイル、525行追加・75行削除。
+実装: [Compressor](https://github.com/predicatejp/integral-vsti/blob/e1d334a82d1c7b6b63742efc56252a121f0580dc/src/compressor.rs)、[パラメーター](https://github.com/predicatejp/integral-vsti/blob/e1d334a82d1c7b6b63742efc56252a121f0580dc/src/parameters.rs)。追加依存は0。mainとの差分は14ファイル、525行追加・75行削除。
 
 ## 試聴と測定
 
-[PR #77](https://github.com/predicatejp/sample-vsti/pull/77)
+[PR #77](https://github.com/predicatejp/integral-vsti/pull/77)
 
 ビルドは`dev-e1d334a82d1c7b6b63742efc56252a121f0580dc`。ZIP内のPE x86_64、VST3バンドル配置、ライセンス、build-info.jsonとの一致を検証しました。
 

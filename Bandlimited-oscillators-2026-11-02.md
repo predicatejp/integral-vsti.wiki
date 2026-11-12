@@ -79,7 +79,7 @@ Intel Core i9-14900K、Linux x86_64、CPU 0固定、Rust 1.99.1。
 通常運用の標準21ケースを48 kHz・256サンプルで比較する。
 各ブロックの42実行を無作為化し、変更前後をケース・ブロック番号で対応付ける。
 burn-inは同じ演奏の完全な1周以上・実時間10 ms以上、測定は4秒分の音声生成、ブロック間は5秒。
-採用版は20ブロック・seed=412589128。変更前は`412bfe1bf81595579563ecc70305a3c3ff1e2be0`、実装は[d3fab98](https://github.com/predicatejp/sample-vsti/commit/d3fab984d6ad68751d98a139555c98676cdb5ab6)。
+採用版は20ブロック・seed=412589128。変更前は`412bfe1bf81595579563ecc70305a3c3ff1e2be0`、実装は[d3fab98](https://github.com/predicatejp/integral-vsti/commit/d3fab984d6ad68751d98a139555c98676cdb5ab6)。
 測定後のテスト名・Miri用注釈の整理を含む最終コードでも、同じ条件で再ビルドした測定バイナリのSHA-256が測定時と一致することを確認した。
 対応t検定とpointwise 95%信頼区間、21ケース全体のHolm補正を使用する。
 
@@ -159,7 +159,7 @@ burn-inは同じ演奏の完全な1周以上・実時間10 ms以上、測定は4
 
 ## 反復処理の省略による高速化
 
-実装: [4487976](https://github.com/predicatejp/sample-vsti/commit/448797639c2cbcf19131202def3f2ad5c912869c)。
+実装: [4487976](https://github.com/predicatejp/integral-vsti/commit/448797639c2cbcf19131202def3f2ad5c912869c)。
 20ケースで有意に高速化し、1ケースは有意差なし。有意な悪化は検出しなかった。
 測定時のソースSHA-256とコミット後のソースの一致を確認した。
 

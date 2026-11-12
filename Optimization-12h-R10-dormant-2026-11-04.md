@@ -97,15 +97,15 @@ Noneは90.67%、LP/HP/BPは39.41〜40.77%、Softは39.84%、Hardは37.88%有意�
 | tail-soft | 10 | 302.228 ± 2.597 | 181.824 ± 1.096 | -120.404 ± 2.330 | -122.071 … -118.737 | -163.4 (9) | 6.127e-17 | 3.064e-16 | True |
 | tail-hard | 10 | 220.616 ± 3.283 | 137.037 ± 0.997 | -83.579 ± 2.982 | -85.713 … -81.446 | -88.63 (9) | 1.502e-14 | 2.993e-14 | True |
 
-[全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/tail-paired.json)
+[全測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/tail-paired.json)
 
 ## 再現資料
 
-- [initial.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/initial.patch)
-- [refined.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/refined.patch)
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/paired.json)
-- [refined-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/refined-paired.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/statistics.md)
-- [refined/statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/refined/statistics.md)
-- [final-audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/final-audio/audio.json)
-- [stress/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/stress/audio.json)
+- [initial.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/initial.patch)
+- [refined.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/refined.patch)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/paired.json)
+- [refined-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/refined-paired.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/statistics.md)
+- [refined/statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/refined/statistics.md)
+- [final-audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/final-audio/audio.json)
+- [stress/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R10-dormant/stress/audio.json)

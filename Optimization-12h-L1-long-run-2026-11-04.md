@@ -27,10 +27,10 @@ comparison/compare 48000 1800 output
 
 実験記録・検証コード:
 
-- [build_long_compare.py](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/build_long_compare.py)
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/candidate.patch)
-- [error.csv](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/error.csv)
-- [long-differential.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/long-differential.rs)
-- [metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/metadata.json)
-- [result.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/result.json)
-- [worst.txt](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/worst.txt)
+- [build_long_compare.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/build_long_compare.py)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/candidate.patch)
+- [error.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/error.csv)
+- [long-differential.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/long-differential.rs)
+- [metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/metadata.json)
+- [result.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/result.json)
+- [worst.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/L1-long-run/worst.txt)

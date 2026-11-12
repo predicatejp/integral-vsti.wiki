@@ -9,6 +9,6 @@
 - **EBU Tech3341 (2023)**: [Loudness Metering: EBU Mode metering to supplement EBU R128 loudness normalisation](https://tech.ebu.ch/docs/tech/tech3341.pdf)。定義済み合成信号の振幅・周波数・位相とtrue-peak許容差を検出器検証に使う。
 - **Lemire (2006)**: [Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element](https://arxiv.org/abs/cs/0610046)。移動極値を求める計算量の関連文献。本試作の単方向queueと論文の同時min/max法を区別する。
 
-[機械可読の書誌一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/references/references.json)に用途とURLを保存した。
+[機械可読の書誌一覧](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/references/references.json)に用途とURLを保存した。
 
-[著者名・年・題名を一次資料と照合した記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/references/bibliography-audit.json)。Lemireの2006年は誌面の刊行年であり、リンク先arXiv最新版の改訂年2007年とは区別する。
+[著者名・年・題名を一次資料と照合した記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/references/bibliography-audit.json)。Lemireの2006年は誌面の刊行年であり、リンク先arXiv最新版の改訂年2007年とは区別する。

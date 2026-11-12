@@ -14,7 +14,7 @@ musicは固定seedの打撃ノイズ・55Hz低音・3つの持続音を混ぜた
 
 ## 音声・状態・操作数
 
-3レート44.1/48/96kHz、5/10ms、music/stress、急なceiling/Gain/release変更、reset、0を含む可変chunkを検証した。元MaxBox参照、deque、treeの音声とgainはto_bitsで一致し、deque/treeの共通Stateも一致した。最大値は素朴な全走査とも照合し、計数あり/なし経路の結果・Stateを一致させた。処理・設定変更・resetの動的確保/解放は0。既存参照5件を含む8テストが成功した。[テスト記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/tests.log)、[音声JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/audio-validation.json)、[共通波形NPZ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/audio.npz)。
+3レート44.1/48/96kHz、5/10ms、music/stress、急なceiling/Gain/release変更、reset、0を含む可変chunkを検証した。元MaxBox参照、deque、treeの音声とgainはto_bitsで一致し、deque/treeの共通Stateも一致した。最大値は素朴な全走査とも照合し、計数あり/なし経路の結果・Stateを一致させた。処理・設定変更・resetの動的確保/解放は0。既存参照5件を含む8テストが成功した。[テスト記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/tests.log)、[音声JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/audio-validation.json)、[共通波形NPZ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/audio.npz)。
 
 [[assets/effects-2026-11-05/dynamics/results/maximum-methods/identical-audio.png|alt=同一音声]]
 
@@ -29,7 +29,7 @@ musicは固定seedの打撃ノイズ・55Hz低音・3つの持続音を混ぜた
 
 [[assets/effects-2026-11-05/dynamics/results/maximum-methods/operation-counts.png|alt=平均と瞬間操作数]]
 
-全レートの[操作数JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/operations.json)も保存した。stressの5/10msで1更新に241/481個をpopしたうち、1個は期限切れ先頭、240/480個は新入力による末尾削除である。
+全レートの[操作数JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/operations.json)も保存した。stressの5/10msで1更新に241/481個をpopしたうち、1個は期限切れ先頭、240/480個は新入力による末尾削除である。
 
 ## 主DSP平均: 事前登録した12比較
 
@@ -54,7 +54,7 @@ musicは固定seedの打撃ノイズ・55Hz低音・3つの持続音を混ぜた
 
 [[assets/effects-2026-11-05/dynamics/results/maximum-methods/primary-performance.png|alt=主DSP平均]]
 
-全12比較の[平均・SD・中央値・最小/最大・対応差・t値・df・p値・95%区間](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/statistics.md)も表形式で保存した。Shapiro pとlag-1は小標本の補助診断であり、正規性や独立性の証明には使わない。
+全12比較の[平均・SD・中央値・最小/最大・対応差・t値・df・p値・95%区間](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/statistics.md)も表形式で保存した。Shapiro pとlag-1は小標本の補助診断であり、正規性や独立性の証明には使わない。
 
 ## 別passのcallback診断
 
@@ -109,16 +109,16 @@ state_bytesはコンポーネント本体と保持bufferの容量であり、共
 | 5 | 9,792 | 10,032 | 240 |
 | 10 | 19,392 | 19,888 | 480 |
 
-今回のtreeは主DSP平均が49.3〜94.1%長くなった。一方、B16の4条件では、各試行p99の中央値がdequeより6.1〜31.0%短かった。[丸め前の中央値と割合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/comparison-summary.json)から計算した値である。これは別passの記述統計であり、主DSP平均に対する対応t検定の結論とは区別する。B64/256では同じp99上の利点は見られず、入力依存の集中処理がブロックへどう収まるかによって判断が変わる。
+今回のtreeは主DSP平均が49.3〜94.1%長くなった。一方、B16の4条件では、各試行p99の中央値がdequeより6.1〜31.0%短かった。[丸め前の中央値と割合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/comparison-summary.json)から計算した値である。これは別passの記述統計であり、主DSP平均に対する対応t検定の結論とは区別する。B64/256では同じp99上の利点は見られず、入力依存の集中処理がブロックへどう収まるかによって判断が変わる。
 
 平均の軽さ、瞬間の操作数、実測callback分布は別の判断材料である。treeは根までの固定段数を持つ一方で、毎sampleの比較・書込みを増やす。dequeは平均費用が小さくても、入力列によって削除処理が集中する。この試験のmusic/stress・buffer・CPUで観測した差を、全入力・全環境の優劣へ広げない。
 
 ## 再現資料と一次資料
 
-[全性能生値・全callback duration（gzip圧縮JSON）](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX08-performance.json.gz)、[callback試行集約](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/callback-summary.json)、[240実行・全durationの監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/performance-audit.json)、[事前計画](Effects-Limiter-Maximum-Methods-Plan-2026-11-06)、[固定条件JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/performance-plan.json)、[source/binary登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/registration.json)、[追加調査時の環境](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/extension-environment.json)、[集計・図・本文の生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/report.py)、[音声・操作数の生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/analyze_audio.py)、[再現アーカイブ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/maximum-methods-reproduction.tar.gz)。圧縮JSONを展開すると全240実行・全callback時間を取得できる。再現アーカイブには展開済みの元JSONを収録する。
+[全性能生値・全callback duration（gzip圧縮JSON）](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX08-performance.json.gz)、[callback試行集約](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/callback-summary.json)、[240実行・全durationの監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/maximum-methods/performance-audit.json)、[事前計画](Effects-Limiter-Maximum-Methods-Plan-2026-11-06)、[固定条件JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/performance-plan.json)、[source/binary登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/registration.json)、[追加調査時の環境](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/extension-environment.json)、[集計・図・本文の生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/report.py)、[音声・操作数の生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/analyze_audio.py)、[再現アーカイブ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/maximum-methods-reproduction.tar.gz)。圧縮JSONを展開すると全240実行・全callback時間を取得できる。再現アーカイブには展開済みの元JSONを収録する。
 
-[独立展開からのビルド・8テスト・音声・全統計・図表の再現照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/maximum-methods-extraction.json)と、[gzip展開後の元JSON一致](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/maximum-methods-gzip.json)を記録した。[独立監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/audit_package.py)から同じ手順を実行できる。
+[独立展開からのビルド・8テスト・音声・全統計・図表の再現照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/maximum-methods-extraction.json)と、[gzip展開後の元JSON一致](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/reproduction/maximum-methods-gzip.json)を記録した。[独立監査コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/maximum_methods/audit_package.py)から同じ手順を実行できる。
 
 Daniel Lemire, *Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element*, Nordic Journal of Computing 13(4), 328–339, 2006。[著者公開版](https://arxiv.org/abs/cs/0610046)。Proposition 2の比較数上限はn要素全体で3n以下という意味で、各1更新が3回以下という主張ではない。今回のmax-only dequeは同論文の同時min/max方式そのものではなく、独立した構造として操作数を記録した。
 
-[Limiter方式比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-Comparison-2026-11-05)へ戻る。
+[Limiter方式比較](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-Comparison-2026-11-05)へ戻る。

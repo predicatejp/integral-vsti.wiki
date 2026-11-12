@@ -106,9 +106,9 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 
 最新統合候補へ移した版でも、標準57条件と追加9条件がf64/float32とも数値として全サンプル一致した。106テストとClippyが成功し、系列と単発生成をノートオフ・停止・Clipper遷移・可変長の境界で比較する回帰テストも成功した。
 
-[系列測定harness差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/block-standard.patch)・[比較元R14差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-before.patch)・[V1差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-v1.patch)・[V2差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline.patch)・[V3差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion.patch)
+[系列測定harness差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/block-standard.patch)・[比較元R14差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-before.patch)・[V1差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-v1.patch)・[V2差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline.patch)・[V3差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion.patch)
 
-[V1全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-vs-muted.json)・[V2全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline.json)・[V3全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion.json)・[V3標準音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion-standard/audio.json)・[V3境界音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion-batch-stress/audio.json)・[最新統合版への差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined-final.patch)・[最新統合版標準音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined-standard/audio.json)・[最新統合版境界音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined-batch-stress/audio.json)
+[V1全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-vs-muted.json)・[V2全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline.json)・[V3全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion.json)・[V3標準音声](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion-standard/audio.json)・[V3境界音声](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-distortion-batch-stress/audio.json)・[最新統合版への差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined-final.patch)・[最新統合版標準音声](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined-standard/audio.json)・[最新統合版境界音声](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined-batch-stress/audio.json)
 
 ## 配列の受け渡しに残ったコピー
 
@@ -121,7 +121,7 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 
 境界を含む9条件の音声はf64/float32とも数値として全サンプル一致し、系列と単発生成の回帰テストも成功した。
 
-[参照zipの2行差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow-only.patch)・[参照zip版の全差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow.patch)・[音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow-stress/audio.json)
+[参照zipの2行差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow-only.patch)・[参照zip版の全差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow.patch)・[音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-borrow-stress/audio.json)
 
 ## 統合候補21db175に対する20ブロック比較
 
@@ -153,7 +153,7 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 
 逆アセンブルでは、元のVoice生成関数へ展開されていた波形生成とFilterが、共通化後には別関数呼出しになっていた。元の単発生成関数は11,200バイト、共通化後の単発経路は5,760バイトであり、コード生成の差がある。2関数のinline属性を明示し、参照zipと合わせて再比較する。
 
-[20ブロック全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined.json)・[測定版の差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined.patch)
+[20ブロック全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined.json)・[測定版の差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-combined.patch)
 
 
 ## 波形生成とフィルタのinline指定、stack配列の参照走査
@@ -188,7 +188,7 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 
 追加の命令解析では、C5のSynthesizer 1サンプル本体は435行でVoiceを呼び出すのに対し、この版はVoice本体が展開され3183行になっていた。大きいVoice本体の展開範囲を固定する必要がある。
 
-[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.patch) / [音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all-stress/audio.json)
+[全ブロックと統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.json) / [測定ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all.patch) / [音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-inline-all-stress/audio.json)
 
 
 ## 採用候補: 通常のVoice呼出し境界を保つ
@@ -221,4 +221,4 @@ V3の標準19ケース×3レート×6秒、およびKeep/Zero/Random・Noise・�
 
 全固定音色を11.8〜39.7%短縮し、オートメーションで有意な悪化を検出しなかった。この構成を採用候補とする。最終コミットは`28c681c`。107テストとClippyに成功し、系列と1サンプル経路を同じ乱数初期状態で比較する回帰テストを1つにまとめた。全Phase・Mono/Noise/Mod・両AHDSR・同時刻Note On/Off両順序・停止/再発音・Clipper切替・0/1/2/7/31/32/33/127分割を含む。
 
-[20ブロック全統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier.json) / [実測ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier.patch) / [回帰テストを含む最終差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier-final.patch) / [9境界条件の音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier-stress/audio.json)
+[20ブロック全統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier.json) / [実測ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier.patch) / [回帰テストを含む最終差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier-final.patch) / [9境界条件の音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O22-prepared-series/prepared-barrier-stress/audio.json)

@@ -1,12 +1,12 @@
 # Limiter：制限値を超える単発インパルスへの応答
 
-[リミッター調査](Effects-Limiter-2026-11-05) / [試作 PR #78](https://github.com/predicatejp/sample-vsti/pull/78)
+[リミッター調査](Effects-Limiter-2026-11-05) / [試作 PR #78](https://github.com/predicatejp/integral-vsti/pull/78)
 
 ## 確認する問い
 
 制限値の2倍の単発インパルスに対して、検出最大値・包絡・移動平均・ゲインがどう変化し、先読み遅延後の出力がどう制限されるかを確認する。Releaseの初期値100 msと0 msを比較する。
 
-対象はコミット [`b38b50366e6b18d84c26bd053df2bfe69b8bd79b`](https://github.com/predicatejp/sample-vsti/commit/b38b50366e6b18d84c26bd053df2bfe69b8bd79b) の [`src/limiter.rs`](https://github.com/predicatejp/sample-vsti/blob/b38b50366e6b18d84c26bd053df2bfe69b8bd79b/src/limiter.rs)。このRustコンポーネントを直接コンパイルし、各 `process_sample` の実際の内部状態と戻り値を記録した。
+対象はコミット [`b38b50366e6b18d84c26bd053df2bfe69b8bd79b`](https://github.com/predicatejp/integral-vsti/commit/b38b50366e6b18d84c26bd053df2bfe69b8bd79b) の [`src/limiter.rs`](https://github.com/predicatejp/integral-vsti/blob/b38b50366e6b18d84c26bd053df2bfe69b8bd79b/src/limiter.rs)。このRustコンポーネントを直接コンパイルし、各 `process_sample` の実際の内部状態と戻り値を記録した。
 
 ## 条件
 
@@ -30,7 +30,7 @@
 
 ## 初期12 msの各変数
 
-![入力から出力までの各変数](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-impulse-2026-11-10/impulse-detail.png)
+![入力から出力までの各変数](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-impulse-2026-11-10/impulse-detail.png)
 
 図の紫の縦線は遅延後のインパルスが出る5 msを示す。単発インパルスは点と縦線で表示し、実際の幅は1 sampleである。
 
@@ -43,7 +43,7 @@
 
 ## Releaseによる回復の違い
 
-![包絡・平均・ゲインの回復](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-impulse-2026-11-10/impulse-recovery.png)
+![包絡・平均・ゲインの回復](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-impulse-2026-11-10/impulse-recovery.png)
 
 | 事象 | Release 0 ms | Release 100 ms |
 | --- | ---: | ---: |
@@ -100,10 +100,10 @@ Rustの実測値を上の厳密式から計算した独立の参照と全sample�
 
 環境はLinux x86_64、Rust 1.99.1、`rustc --edition=2024 -O`。描画・式の照合はPython 3.11.2、NumPy 2.4.6、Matplotlib 3.11.2を使用した。原本のモジュールを独立実行するため文書コメントの形式だけを変更し、処理本体はそのまま使用した。
 
-- [条件・対象ソースのSHA-256・数値結果 JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-impulse-2026-11-10/results.json)
-- [Release 0 ms：全sampleのCSV（gzip、約99 KiB）](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-impulse-2026-11-10/release-0.csv.gz)
-- [Release 100 ms：全sampleのCSV（gzip、約711 KiB）](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-impulse-2026-11-10/release-100.csv.gz)
-- [初期応答 PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-impulse-2026-11-10/impulse-detail.png)
-- [回復応答 PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/limiter-impulse-2026-11-10/impulse-recovery.png)
+- [条件・対象ソースのSHA-256・数値結果 JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-impulse-2026-11-10/results.json)
+- [Release 0 ms：全sampleのCSV（gzip、約99 KiB）](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-impulse-2026-11-10/release-0.csv.gz)
+- [Release 100 ms：全sampleのCSV（gzip、約711 KiB）](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-impulse-2026-11-10/release-100.csv.gz)
+- [初期応答 PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-impulse-2026-11-10/impulse-detail.png)
+- [回復応答 PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/limiter-impulse-2026-11-10/impulse-recovery.png)
 
 CSVは `n,time_ms,input_l,input_r,peak,maximum,envelope,old_envelope,sum,mean,gain,delayed_l,delayed_r,output_l,output_r` の順。各行は同じ `n` の処理を表す。`delayed_*` と `old_envelope` はその呼出しでバッファから読み出した旧値、状態値はそのsampleの更新後の値である。CSVは浮動小数点値を復元できる桁数で保存した。

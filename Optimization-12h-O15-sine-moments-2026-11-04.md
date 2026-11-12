@@ -71,19 +71,19 @@ Sine専用入口へ分離した同じ演算式について、MIDI0/12/24・補�
 
 101テストとClippyが成功した。共振条件を含めた全出力形式で目標を達成したとは扱わず、性能と精度の条件を分けて記録する。
 
-[最終20ブロック統計](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final.json)・[最終差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final.patch)・[PM追加ケース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/pm-wave-suite.patch)・[標準音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-standard/audio.json)・[stress音声](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-stress/audio.json)・[持続音](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-sustain/audio.json)・[位相走査](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short-grid/grid.json)・[共振96条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coherent/audio.json)
+[最終20ブロック統計](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final.json)・[最終差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final.patch)・[PM追加ケース](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/pm-wave-suite.patch)・[標準音声](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-standard/audio.json)・[stress音声](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-stress/audio.json)・[持続音](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-final-sustain/audio.json)・[位相走査](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short-grid/grid.json)・[共振96条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coherent/audio.json)
 
-初期3案: [h=1・幅0.05](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments.json)／[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-fundamental.patch)、[Sine・幅0.2](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-wide.json)／[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-wide.patch)、[7次・幅0.15・除算](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short.json)／[差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short.patch)。
+初期3案: [h=1・幅0.05](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments.json)／[差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-fundamental.patch)、[Sine・幅0.2](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-wide.json)／[差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-wide.patch)、[7次・幅0.15・除算](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short.json)／[差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-short.patch)。
 
-[低音・共振108条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-low-coherent/audio.json)
+[低音・共振108条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-low-coherent/audio.json)
 
 低いSquare/Saw/Triangleの急峻な変化へ変調源の微小差が伝わる条件も調べた。MIDI0/12/24、Osc1のMod=200%、SineのOsc2 Tune−500/0cent、Osc3 Tune+2400cent・Mod10/200%、32同位相・各Osc/Master+12dB・44.1/96kHz・3秒の72条件では、f64最大差0.00039345、float32最大差0.00036621で、全条件が0.001未満だった。
 
-[急峻な低音キャリア72条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-steep-carrier/audio.json)
+[急峻な低音キャリア72条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-steep-carrier/audio.json)
 
 上記の最悪Square設定へLP2/HP2/BP2・Q10とCutoff0/1200/3600/7200centを加えた24条件では、f64最大差0.000394836、float32最大差0.0009765625で全条件が0.001未満だった。
 
-[フィルタ追加24条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-filtered-steep/audio.json)
+[フィルタ追加24条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-filtered-steep/audio.json)
 
 ## Unisonを含む追加条件での目標超過
 
@@ -93,7 +93,7 @@ Sine専用入口へ分離した同じ演算式について、MIDI0/12/24・補�
 
 [[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coincident-unison/absolute-error.png|alt=同一周波数へ丸まる正Detuneの比較]]
 
-[Unison48条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-unison-steep/audio.json)・[同一周波数になる8条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coincident-unison/audio.json)
+[Unison48条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-unison-steep/audio.json)・[同一周波数になる8条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-coincident-unison/audio.json)
 
 
 ## Sineのconst分離による非Sine経路への影響削減
@@ -131,7 +131,7 @@ Intel Core i9-14900K、CPU 0固定、Rust 1.99.1、opt-level=3、codegen-units=1
 
 PMベルは11.57%、Modオートメーションは9.07%短縮し、他20ケースは有意差を検出しなかった。全段への近似は前述の最大絶対誤差超過があるため、この速度結果だけで採用しない。
 
-[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected.patch) / [分離前後の音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected-stress/audio.json)
+[全ブロックと統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected.json) / [測定ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected.patch) / [分離前後の音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-moments-selected-stress/audio.json)
 
 
 ## 最終キャリアOsc1だけを近似する案の精度
@@ -144,7 +144,7 @@ PMベルは11.57%、Modオートメーションは9.07%短縮し、他20ケー�
 
 [[assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coherent/absolute-error-f32.png|alt=キャリア限定の高共振f32誤差]]
 
-[標準57条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-standard/audio.json) / [12ストレス条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-stress/audio.json) / [非Sine反例8条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coincident/audio.json) / [高共振96条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coherent/audio.json) / [候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.patch)
+[標準57条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-standard/audio.json) / [12ストレス条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-stress/audio.json) / [非Sine反例8条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coincident/audio.json) / [高共振96条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier-coherent/audio.json) / [候補差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.patch)
 
 
 ## キャリア限定版の速度と結論
@@ -180,4 +180,4 @@ PMベルは11.57%、Modオートメーションは9.07%短縮し、他20ケー�
 
 PMベルは3.22%、Modオートメーションは2.13%短縮したが、通常Sineは12.0%、残る18ケースは1.34〜4.89%有意に遅くなった。Osc1と変調源で入口を分ける変更が通常経路のコード生成にも影響している。f32高共振条件での絶対誤差超過も残るため、この方式は採用しない。
 
-[全ブロックと統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.json) / [測定ソース差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.patch)
+[全ブロックと統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.json) / [測定ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O15-sine-moments/sine-carrier.patch)

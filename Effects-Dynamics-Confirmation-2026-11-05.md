@@ -1,12 +1,12 @@
 # Dynamics: 3秒burn-inによる確認測定
 
-[調査索引](https://github.com/predicatejp/sample-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-2026-11-05)
+[調査索引](https://github.com/predicatejp/integral-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-2026-11-05)
 
 初回探索の10ms以上のburn-inを、実時間3秒以上へ延ばした別の確認実験で比較した。方式・入力・設定・比較組・実行ファイルを固定し、順序だけ新しいseedで無作為化した。初回と確認を混ぜて平均せず、各実験の対応差と検定を別々に保存する。実施時刻も異なるため、両実験の平均値の変化をburn-in時間だけの因果効果とは扱わない。
 
 ## 事前登録
 
-DynamicsではDX01/03/04/05/06/07の6族を、結果を見て追加・除外しない方針で登録した。DX02のInput Gainの異なる条件は、設定を揃えたDX07へ置き換えている。全体の[固定登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/registration.json)と[共通規約](Effects-Protocol-2026-11-05)に条件を保存した。
+DynamicsではDX01/03/04/05/06/07の6族を、結果を見て追加・除外しない方針で登録した。DX02のInput Gainの異なる条件は、設定を揃えたDX07へ置き換えている。全体の[固定登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/registration.json)と[共通規約](Effects-Protocol-2026-11-05)に条件を保存した。
 
 各族10block、block間5秒、CPU0、準備2秒＋測定4秒分、caseごとのburn-in3秒以上かつ1周以上。全caseをblock内でshuffleし、block対応の両側t検定と、登録比較族内のHolm補正を使う。
 
@@ -58,19 +58,19 @@ DX04ではIIR RMSのDrumsで、検出後Maxの追加費用が確認実験で有�
 
 DX05で判定が変化した9比較は、初回・確認の平均差がいずれも正である。約0.15〜0.22 ns/frameの小さい追加費用では、ばらつきと多重比較補正により検出の有無が変わった。初回のInverse Triangle・1ms・Bassにあった大きい1試行も含め、各実験で固定した全10試行を保持する。平均差が小さくなり有意になった比較もあり、p値の変化を効果量の増大や速度の逆転とは読み替えない。
 
-DX06ではCompressorのf32化が22.76〜25.81%、Limiterの移動和だけf64にするmixedがf64比7.67〜12.08%短縮し、該当する全比較でHolm補正後も差を検出した。全f32 Limiterの速度差と、10分の音声試験で生じた移動和の累積誤差は別の判断材料とし、[精度・出力バッファ比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)へ記録している。
+DX06ではCompressorのf32化が22.76〜25.81%、Limiterの移動和だけf64にするmixedがf64比7.67〜12.08%短縮し、該当する全比較でHolm補正後も差を検出した。全f32 Limiterの速度差と、10分の音声試験で生じた移動和の累積誤差は別の判断材料とし、[精度・出力バッファ比較](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Precision-Buffer-2026-11-05)へ記録している。
 
 DX06の分類変化9件は出力領域再利用とブロック長の比較に集中した。f64のInverse Boxでfull→reuse256の平均差が初回+0.027 ns/frame（Holm p=0.618）から確認−0.143 ns/frame（p=0.0340）へ変わったが、初回には差を検出していないため、確立した速度順位が逆転したとは扱わない。他の分類変化は平均差の符号を維持した小差であり、出力再利用が全方式で一律に高速になる結果でもない。
 
-DX07は両方式のInput Gainを+6 dBへ揃えた比較で、6比較すべて初回と同方向かつHolm有意だった。ITUの4倍補間検出を使うLimiterはsample peak方式の2.463〜2.637倍のCPU時間となった。これはこの入力群・設定・実装の比較であり、検出精度と追加6サンプル遅延の音響上の違いを[同条件比較](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)と併せて判断する。
+DX07は両方式のInput Gainを+6 dBへ揃えた比較で、6比較すべて初回と同方向かつHolm有意だった。ITUの4倍補間検出を使うLimiterはsample peak方式の2.463〜2.637倍のCPU時間となった。これはこの入力群・設定・実装の比較であり、検出精度と追加6サンプル遅延の音響上の違いを[同条件比較](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-TruePeak-Matched-2026-11-05)と併せて判断する。
 
 ## 再現資料
 
-[初回・確認の全統計を対応付けたJSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/confirmation/comparison-summary.json)、[図と本文の生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/confirmation_summary.py)、[完了後監査コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_confirmations.py)。
+[初回・確認の全統計を対応付けたJSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/confirmation/comparison-summary.json)、[図と本文の生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/confirmation_summary.py)、[完了後監査コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/audit_confirmations.py)。
 
-- DX01: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX01-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX01-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX01-performance.json)
-- DX03: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX03-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX03-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX03-performance.json)
-- DX04: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX04-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX04-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX04-performance.json)
-- DX05: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX05-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX05-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX05-performance.json)
-- DX06: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX06-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX06-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX06-performance.json)
-- DX07: [3秒確認の全試行](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX07-performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX07-plan.json)、[初回結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX07-performance.json)
+- DX01: [3秒確認の全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX01-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX01-plan.json)、[初回結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX01-performance.json)
+- DX03: [3秒確認の全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX03-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX03-plan.json)、[初回結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX03-performance.json)
+- DX04: [3秒確認の全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX04-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX04-plan.json)、[初回結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX04-performance.json)
+- DX05: [3秒確認の全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX05-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX05-plan.json)、[初回結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX05-performance.json)
+- DX06: [3秒確認の全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX06-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX06-plan.json)、[初回結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX06-performance.json)
+- DX07: [3秒確認の全試行](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX07-performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/confirmation/DX07-plan.json)、[初回結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX07-performance.json)

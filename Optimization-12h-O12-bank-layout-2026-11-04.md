@@ -22,4 +22,4 @@
 
 速度改善としては採用しない。メモリ使用量は減るが、今回の通常運用ケースでは処理時間の短縮へ結び付かなかった。
 
-[全統計量・実行順序](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O12-bank-layout/bank-layout.json)・[候補差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O12-bank-layout/bank-layout.patch)
+[全統計量・実行順序](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O12-bank-layout/bank-layout.json)・[候補差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O12-bank-layout/bank-layout.patch)

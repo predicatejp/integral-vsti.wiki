@@ -64,7 +64,7 @@ f32＋FTZ/DAZ offでは、末尾の出力peakは4.20e−45〜2.24e−44（約−
 | 8（両行列） | 172,632 | 86,528 |
 | 16（両行列） | 341,976 | 171,328 |
 
-[全性能実行と検定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/performance.json) / [統計量の一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/performance-statistics.md)
+[全性能実行と検定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/performance.json) / [統計量の一覧](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/performance-statistics.md)
 
 メモリは所有構造体・係数・遅延線を合計し、観測用入力・出力配列を除く。音声型の幅だけから速度を推測せず、同じ試作・同じ入力の対応比較で判断する。
 
@@ -72,6 +72,6 @@ f32＋FTZ/DAZ offでは、末尾の出力peakは4.20e−45〜2.24e−44（約−
 
 f64版は凍結RV05との36設定・各1.5秒の全左右サンプルでbit一致した。両精度72設定では1/3/32/127/256/511frameに分割して全出力と全音声状態がbit一致した。全音声状態は各遅延線を次回readから並べ、LPFとAPも含む。subnormal最小値の観測とFTZ/DAZ復帰は両精度で直接照合した。
 
-- [固定性能plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/performance-plan.json)、[音響plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/audio-plan.json)、[全72音響指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/audio.json)、[減衰曲線](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/decay-curves.npz)
-- [長tail指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/tail-summary.json)、[固定点判定と各CSV名](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/tail.json)、[照合結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/validation.log)、[ソース・binary SHA](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/metadata.json)
-- [再現用ソースと手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/reproduction.tar.gz)、[独立展開・再ビルド監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/portable-reproduction-audit.json)
+- [固定性能plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/performance-plan.json)、[音響plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/audio-plan.json)、[全72音響指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/audio.json)、[減衰曲線](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/decay-curves.npz)
+- [長tail指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/tail-summary.json)、[固定点判定と各CSV名](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/tail.json)、[照合結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/validation.log)、[ソース・binary SHA](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/metadata.json)
+- [再現用ソースと手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/reproduction.tar.gz)、[独立展開・再ビルド監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv13/portable-reproduction-audit.json)

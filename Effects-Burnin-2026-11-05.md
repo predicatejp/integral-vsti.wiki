@@ -26,5 +26,5 @@
 
 正常完了した初回24比較族は、別登録した3秒burn-inの確認測定でも評価した。[全比較の確認結果](Effects-Confirmation-2026-11-05)から、生値・差・信頼区間・分類の変化を参照できる。探索と確認の結果は混ぜて平均していない。
 
-- [全生値・検定・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/burnin-audit/performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/burnin-audit/plan.json)、[固定バイナリ指紋](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/burnin-audit/binary-sha256.json)
-- [図生成コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/burnin-audit/report_burnin.py)
+- [全生値・検定・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/burnin-audit/performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/burnin-audit/plan.json)、[固定バイナリ指紋](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/burnin-audit/binary-sha256.json)
+- [図生成コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/burnin-audit/report_burnin.py)

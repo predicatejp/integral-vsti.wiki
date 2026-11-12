@@ -60,6 +60,6 @@ SciPyの経路別畳み込みと比較した最大絶対誤差は1.21e-15。先�
 
 ## 再現資料
 
-- [全生値・統計・順序](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/performance-plan.json)
-- [独立参照との照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/validation.json)、[単体/境界検証](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/validation-tests.json)、[代表入力・IR・出力](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/selected-waveforms.npz)
-- [ソース・環境・手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/reproduction.tar.gz)
+- [全生値・統計・順序](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/performance-plan.json)
+- [独立参照との照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/validation.json)、[単体/境界検証](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/validation-tests.json)、[代表入力・IR・出力](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/selected-waveforms.npz)
+- [ソース・環境・手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv09/reproduction.tar.gz)

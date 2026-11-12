@@ -33,7 +33,7 @@ Stateのサイズは変更前後ともVoiceState／Voice各3560 bytes。本体�
 
 EnvelopeのactiveはNote Onで有効になり、release完了時に無効へ遷移する。完了後にAHDSRを変更してもactiveは復活しない。このため再発音で必要な再準備はNote Onの全bit失効が受け持つ。
 
-[測定ソース](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask.patch) / [準備回数](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-invocations.json) / [命令数](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-assembly.json) / [Stateサイズ](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-size.json) / [全State比較](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-state.json) / [69音声条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-standard/audio.json) / [9境界条件](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-stress/audio.json)
+[測定ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask.patch) / [準備回数](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-invocations.json) / [命令数](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-assembly.json) / [Stateサイズ](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-size.json) / [全State比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-state.json) / [69音声条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-standard/audio.json) / [9境界条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-stress/audio.json)
 
 
 ## 性能
@@ -72,7 +72,7 @@ EnvelopeのactiveはNote Onで有効になり、release完了時に無効へ遷�
 
 この構成を採用候補とする。最終コミットは `0b7e1dd04758aa1738a41a7d0684e67e099e9ef9`。測定後に既存の境界テストへ単独setter変更とレート変更を17行追加し、準備・生成の責務を表すコメントを整理した。最終差分は本体+51／−36行、テスト+17行で、109テストとClippyが成功した。
 
-[全測定と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask.json) / [最終候補の差分](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-final.patch)
+[全測定と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask.json) / [最終候補の差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/voice-prepare-mask-final.patch)
 
 
 ## 統合後の独立境界検証
@@ -81,4 +81,4 @@ PM系列化と統合した `0faf609` を対象に、キャッシュを利用す�
 
 最終波形はf64の `to_bits` まで一致し、f64／f32の最大絶対差は0だった。全Stateフィールドの比較では、22,274区間でinactiveの `OscillatorInput.phase_modulated` だけが異なった。scalarは発音していない間この入力boolを保持し、pipelineは現在の設定へ揃える。次のNote Onは全準備bitを失効させるため、この差は発音時の履歴や音声へ持ち越されない。この入力boolと新しい準備maskを除けば、位相・乱数・ADAA履歴・フィルタ・両Envelopeを含む全フィールドが一致した。
 
-[独立検証結果](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/integrated-mask-review.json)
+[独立検証結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/O31-per-oscillator-preparation/integrated-mask-review.json)

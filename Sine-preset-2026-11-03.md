@@ -8,4 +8,4 @@ Sineは34項目を定義し、Osc1の正弦波のみを発音する。Osc2/3は�
 
 全34項目をSineと異なる値に編集後、Program選択による全項目の復元を確認した。Linux x86_64、公式SDKヘッダによるABI検証100インスタンス成功。float32/64でプログラム選択・発音・保存復元を検証した。Formatも成功。
 
-[検証ログ](https://github.com/predicatejp/sample-vsti/wiki/assets/sine-preset-2026-11-03/abi.log)
+[検証ログ](https://github.com/predicatejp/integral-vsti/wiki/assets/sine-preset-2026-11-03/abi.log)

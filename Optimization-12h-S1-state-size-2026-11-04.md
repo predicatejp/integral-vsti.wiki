@@ -27,6 +27,6 @@
 python3 measure_state_sizes.py --before before --after after --output sizes
 ```
 
-- [candidate.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/S1-state-size/candidate.patch)
-- [measure_state_sizes.py](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/S1-state-size/measure_state_sizes.py)
-- [state-sizes.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/S1-state-size/state-sizes.json)
+- [candidate.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/S1-state-size/candidate.patch)
+- [measure_state_sizes.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/S1-state-size/measure_state_sizes.py)
+- [state-sizes.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/S1-state-size/state-sizes.json)

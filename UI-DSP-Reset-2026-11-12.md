@@ -2,7 +2,7 @@
 
 実装コミット: `6a4c797b9e06555b44a983387692304a8ef7dae5`。比較元main: `7e2f82d3e76e22440a173a912a84a1ccb076b7de`。
 
-[PR #93](https://github.com/predicatejp/sample-vsti/pull/93)（base: main）。
+[PR #93](https://github.com/predicatejp/integral-vsti/pull/93)（base: main）。
 
 ## UI
 
@@ -12,7 +12,7 @@ Offのエフェクトスロットは、枠・区切り線・見出し・背景�
 
 上部バーを全幅へ広げ、全列をバーの下から配置する。1172×728物理px。ピークメーター左側にResetボタンを置く。
 
-![UI全体](https://github.com/predicatejp/sample-vsti/wiki/assets/ui-dsp-reset-2026-11-12/gui-panel.png)
+![UI全体](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-dsp-reset-2026-11-12/gui-panel.png)
 
 ## Resetの処理
 

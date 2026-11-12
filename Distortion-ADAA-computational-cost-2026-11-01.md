@@ -70,10 +70,10 @@ Clipper=Noneは32 Voiceの全固定設定で2.001〜2.004 µs。Sample／ADAAの
 
 ## 図と測定データ
 
-- 単体: [PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/components.png) / [SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/components.svg)
-- 固定Gain +12 dB: [PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/synth-gain12.png) / [SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/synth-gain12.svg)
-- 固定Gain +48 dB: [PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/synth-gain48.png) / [SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/synth-gain48.svg)
-- 連続変更: [PNG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/automation.png) / [SVG](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/automation.svg)
-- [単体の結果](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/components.csv)
-- [全216条件の集計](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/synth-summary.csv)
-- [7周・1512バッチの生データ](https://github.com/predicatejp/sample-vsti/wiki/assets/adaa-cost-2026-11-01/synth-raw.csv)
+- 単体: [PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/components.png) / [SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/components.svg)
+- 固定Gain +12 dB: [PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/synth-gain12.png) / [SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/synth-gain12.svg)
+- 固定Gain +48 dB: [PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/synth-gain48.png) / [SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/synth-gain48.svg)
+- 連続変更: [PNG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/automation.png) / [SVG](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/automation.svg)
+- [単体の結果](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/components.csv)
+- [全216条件の集計](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/synth-summary.csv)
+- [7周・1512バッチの生データ](https://github.com/predicatejp/integral-vsti/wiki/assets/adaa-cost-2026-11-01/synth-raw.csv)

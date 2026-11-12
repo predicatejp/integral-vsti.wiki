@@ -14,8 +14,8 @@
 
 Quarterと元Fullの36条件の最大絶対差は6.90281166e-14。同じ位相と同じ角度間隔を持ち、対称性による表の縮小と評価丸めだけを変える対照である。Quarter単体の1,000,001位相点走査ではsinとの差最大2.94136395e-07。これはLFO値の誤差であり、帰還・音声補間を通した出力差とは別の量である。
 
-![エフェクト出力誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/audio-error.png)
-![スペクトルと差分](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/spectral-error.png)
+![エフェクト出力誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/audio-error.png)
+![スペクトルと差分](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/spectral-error.png)
 
 スペクトルは48 kHzの最終262144sample、Hann窓、左chの片側振幅。差分は候補−Directであり、変調による全aliasを測る参照ではない。固定／操作間の差は別の意図した変調として扱う。
 
@@ -32,18 +32,18 @@ Quarterと元Fullの36条件の最大絶対差は6.90281166e-14。同じ位相�
 | 5 | False | 4.11125645e-09 | 1.42064138e-12 | 1.89597837e-09 |
 | 5 | True | 1.59560587e-10 | 2.51532128e-12 | 8.43947134e-11 |
 
-![長時間ドリフト](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/long-drift.png)
+![長時間ドリフト](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/long-drift.png)
 
 2D rotationは正確な実数演算では半径を保つが、有限精度ではsin/cos係数と反復計算の丸めを累積する。今回の版は再正規化を行わない。Directもf64位相の反復加算を行うため、数学的な理想位相に完全一致する基準ではない。長時間検証の補償和と、短時間音声比較のDirect基準を区別する。
 
 ## 再実行の記録
 
-サーバ再起動で最初のDM18は8ブロック・192実行で中断した。途中の数値を採否判断へ使わず、同じ24条件・18比較を新seed20261106180で10ブロック実行し直した（DM18-R1）。中断した試行は新実行へ混ぜていない。[新登録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/recovery-plan.json)と[中断記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance-interrupted-20261106.json)を保持した。
+サーバ再起動で最初のDM18は8ブロック・192実行で中断した。途中の数値を採否判断へ使わず、同じ24条件・18比較を新seed20261106180で10ブロック実行し直した（DM18-R1）。中断した試行は新実行へ混ぜていない。[新登録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/recovery-plan.json)と[中断記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance-interrupted-20261106.json)を保持した。
 
 ## エフェクト全体のCPU
 
 同じ新binaryの24条件を各ブロック内shuffle。3秒wall burn-in、2秒準備、4秒分の音声、5秒cooldown、10ブロック。固定Rateの初期化は計時外、Rate操作のsin/cos係数再計算は計時内。Direct基準とFull→Quarterの18比較を1族としてHolm補正した。差未検出は同等性の証明ではない。
-![CPU対応差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance.png)
+![CPU対応差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance.png)
 
 | 条件 | 参照→候補 | 平均ns/frame 参照 / 候補 | 差% | 対応差95%CI ns/frame | t(9) | Holm p |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
@@ -79,6 +79,6 @@ Quarterと元Fullの36条件の最大絶対差は6.90281166e-14。同じ位相�
 
 ## 再現資料
 
-[全音響・条件・validation](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/metrics.json) · [長時間checkpoints](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/drift.jsonl) · [スペクトル](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/spectra.npz) · [波形窓](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/waveform-windows.npz) · [固定plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/plan.json) · [source/binary](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/manifest.json) · [全性能記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance.json) · [再現archive](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/reproduction.tar.gz)
+[全音響・条件・validation](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/metrics.json) · [長時間checkpoints](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/drift.jsonl) · [スペクトル](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/spectra.npz) · [波形窓](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/waveform-windows.npz) · [固定plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/plan.json) · [source/binary](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/manifest.json) · [全性能記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/performance.json) · [再現archive](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/reproduction.tar.gz)
 
-[全18比較の平均・SD・中央値・範囲・対応差・検定統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/statistics.md) · [独立展開・再生成監査](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/full-archive-audit.json)。
+[全18比較の平均・SD・中央値・範囲・対応差・検定統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/statistics.md) · [独立展開・再生成監査](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/lfo-methods/full-archive-audit.json)。

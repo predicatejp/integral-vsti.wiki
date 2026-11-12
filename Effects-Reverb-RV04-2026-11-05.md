@@ -53,6 +53,6 @@
 
 ## 再現資料
 
-- [条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/conditions.json)、[全音響指標](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/metrics.json)、IR: [固定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/impulses-fixed.npz)・[変調](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/impulses-mod.npz)
-- [性能の全生値・統計・実行順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/performance.json)、[事前plan](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/performance-plan.json)
-- [整数read化の出力一致](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/integer-delay-validation.json)、[実験ソースと手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/reproduction.tar.gz)
+- [条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/conditions.json)、[全音響指標](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/metrics.json)、IR: [固定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/impulses-fixed.npz)・[変調](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/impulses-mod.npz)
+- [性能の全生値・統計・実行順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/performance.json)、[事前plan](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/performance-plan.json)
+- [整数read化の出力一致](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/integer-delay-validation.json)、[実験ソースと手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/reverb/rv04/reproduction.tar.gz)

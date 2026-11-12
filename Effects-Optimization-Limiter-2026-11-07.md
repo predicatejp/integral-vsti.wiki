@@ -20,14 +20,14 @@
 
 正式比較の測定区間での最大絶対誤差は `2.24265e-14`。測定区間の相対誤差RMSの最悪値は -276.11 dB。個別の境界・尾部試験は下記の探索記録に分けて示す。
 
-![Limiter formal comparison](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/limiter-cases.png)
+![Limiter formal comparison](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/figures/limiter-cases.png)
 
-[全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
+[全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.csv) · [全測定値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/measurements.csv) · [波形誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/audio-audit.json)
 
 調査開始時draftからの変更量は追加69行・削除24行（試験を含む）。
 <!-- GENERATED:final-results:END -->
 
-[Limiter試作 PR #78](https://github.com/predicatejp/sample-vsti/pull/78) は、240サンプルの先読み、241サンプル窓の左右sample peak最大値、Release包絡と矩形平均からゲインを求める。Offでも同じ遅延と内部検出履歴を進める。今回はこの動作を維持し、循環添字、平均計算、設定変更時の指数計算を比較した。方式の背景は[Limiter調査](Effects-Limiter-2026-11-05)、操作値と接続位置は[試作仕様](Effect-Prototypes-Limiter-2026-11-06)を参照。
+[Limiter試作 PR #78](https://github.com/predicatejp/integral-vsti/pull/78) は、240サンプルの先読み、241サンプル窓の左右sample peak最大値、Release包絡と矩形平均からゲインを求める。Offでも同じ遅延と内部検出履歴を進める。今回はこの動作を維持し、循環添字、平均計算、設定変更時の指数計算を比較した。方式の背景は[Limiter調査](Effects-Limiter-2026-11-05)、操作値と接続位置は[試作仕様](Effect-Prototypes-Limiter-2026-11-06)を参照。
 
 ## 採用した最終構成
 
@@ -35,7 +35,7 @@ round4の `b38b50366e6b18d84c26bd053df2bfe69b8bd79b` を採用する。16対応�
 
 元draftからの変更は`limiter.rs`と`synth.rs`の追加69行・削除24行（回帰試験を含む）。最終commitで116 Rust tests、fmt、clippy、100インスタンスのC++ ABI試験とGUI操作・復元・再表示、VST3 Validatorの47試験に合格し、Windows MSVCバンドルZIPを生成した。パラメーター換算は元draftと同じで、u32の窓番号・queue添字・総和単位のgain計算・DSP指数換算と、共通状態を先に置く配置を採用した。固定240サンプルの先読みとOff時の検出継続を保つ。
 
-[最終sourceの変更量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-source-size.json)・[commitに対応する検証記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json)・[全425比較の統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.json)。
+[最終sourceの変更量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-source-size.json)・[commitに対応する検証記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json)・[全425比較の統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/formal/comparisons.json)。
 
 ## 比較の範囲
 
@@ -43,7 +43,7 @@ round4の `b38b50366e6b18d84c26bd053df2bfe69b8bd79b` を採用する。16対応�
 
 「独立候補と絞り込み」節の単体時間は **初期診断値** で、単位は **ns/stereo frame**。screen01は3ブロック、screen02〜07は5ブロックであり、現行の最低10ブロックを満たさない。screen04〜07の保存metadataは150 ms burn-in・400 ms測定・2秒休止で、休止時間も現行の最低3秒に達しない。screen01〜03は同一binaryと独立metadataを保持していないため、当時の全条件を同じ実行物で再現できるとは扱わない。数値は探索履歴に限定し、最終の採否・有意差・確定改善率は要件を満たす後続比較で判断する。「連続変更」は全設定を動かす計算負荷の切り分けを表す。
 
-[記録区分の詳細](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/INITIAL-DIAGNOSTIC-NOTICE.md)、[初期診断一覧](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/REPORT.md)、[初期集計JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/summary.json)。
+[記録区分の詳細](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/INITIAL-DIAGNOSTIC-NOTICE.md)、[初期診断一覧](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/REPORT.md)、[初期集計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/summary.json)。
 
 ## 最終候補の単体比較
 
@@ -59,13 +59,13 @@ round4の `b38b50366e6b18d84c26bd053df2bfe69b8bd79b` を採用する。16対応�
 
 第1案からu32へ変えた単体比較では固定/全設定変更の差を検出せず、Offは2.08%短縮した。全体SynthのSine条件では状態サイズ・コード配置も含めた差が現れたため、単体命令の高速化と同一視しない。通常の最大相対RMS差4.34×10⁻¹⁴、最大絶対差5.17×10⁻¹⁴、Ceiling超過の最大は丸め誤差1.36×10⁻¹³で検証許容10⁻⁹以内。Off/無音はbit一致、116 Rust tests、fmt、clippyに合格した。
 
-![Limiter全単体候補](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/limiter-candidates.png)
+![Limiter全単体候補](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/limiter-candidates.png)
 
-図の†は精度条件を満たさない候補を示す。主3条件の123対をCompressor/Limiterの2図に表示し、低入力・無音と別基準による34対を次図に表示する。全157対の対応は[図の一覧JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/figure-coverage.json)に保存した。
+図の†は精度条件を満たさない候補を示す。主3条件の123対をCompressor/Limiterの2図に表示し、低入力・無音と別基準による34対を次図に表示する。全157対の対応は[図の一覧JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/figure-coverage.json)に保存した。
 
-![追加34比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/additional-comparisons.png)
+![追加34比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/additional-comparisons.png)
 
-[全結果・精度判定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/RESULTS.md)、[全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/comparisons.json)、[測定生値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/raw.jsonl)、[条件と再現手順](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/README.md)。
+[全結果・精度判定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/RESULTS.md)、[全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/comparisons.json)、[測定生値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/raw.jsonl)、[条件と再現手順](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/common-screen/README.md)。
 
 ## 独立候補と絞り込み
 
@@ -82,7 +82,7 @@ round4の `b38b50366e6b18d84c26bd053df2bfe69b8bd79b` を採用する。16対応�
 | 包絡・移動平均・総和をf32に縮小する | screen05で通常音声のRMS差−69.07 dB、最大絶対差1.418×10⁻³、Ceiling超過2.966×10⁻⁴。精度と上限の両条件を満たさず棄却した |
 | gain計算をenabled分岐内へ移動する | 既存のLLVM出力で既にenabled判定が比較・除算より先にある。panic位置定数名以外の命令列が一致し、追加の変更を必要としなかった |
 
-小さな中央値差を統計的な優劣の確定とは扱わない。表は候補を絞るための比較であり、元PR全体の性能改善率ではない。全候補の各試行は[集計表](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/REPORT.md)と[JSON](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/summary.json)へ残した。
+小さな中央値差を統計的な優劣の確定とは扱わない。表は候補を絞るための比較であり、元PR全体の性能改善率ではない。全候補の各試行は[集計表](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/REPORT.md)と[JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/summary.json)へ残した。
 
 ## 最初の統合候補の計算式と資源量
 
@@ -113,9 +113,9 @@ round4の `b38b50366e6b18d84c26bd053df2bfe69b8bd79b` を採用する。16対応�
 
 第1案との8演奏条件は全6秒bit一致。u32の折り返し直前から4種類の連続入力・設定変更・resetを通す検証に加え、製品には増加・減少・単発入力の短い折り返し回帰試験を置いた。116 Rust tests、fmt、clippyに合格した。
 
-[34対の全結果・条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/focused/RESULTS.md)、[比較統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/focused/results/comparisons.json)、[音声比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/focused/audio-audit.json)、[wrap検証源](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/limiter-u32/wrap-test.rs)。
+[34対の全結果・条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/focused/RESULTS.md)、[比較統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/focused/results/comparisons.json)、[音声比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/focused/audio-audit.json)、[wrap検証源](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/limiter-u32/wrap-test.rs)。
 
-![Limiter focused comparison](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/focused/limiter-focused.png)
+![Limiter focused comparison](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/focused/limiter-focused.png)
 
 ## 統合時の状態配置を分離して検証
 
@@ -127,34 +127,34 @@ u32単独案を再ビルドして行ったRound2の20ブロック比較では、
 
 最終確認は、パラメーター換算を元draftへ戻したround4の `b38b50366e6b18d84c26bd053df2bfe69b8bd79b` に対して行った。Limiter本体のu32状態・総和単位の計算・指数換算と、共通状態のC順・FX末尾配置を維持する。保存換算を戻す前の追加探索と、戻した後の正式比較を分けて記録する。
 
-[round4の最終確認commit](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)、[Round2の全比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/comparisons.csv)、[追加探索の計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/plan.json)、[追加探索の全統計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/result/comparisons.json)、[配置追加時の選択記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round3-selection.json)、[配置候補の独立レビュー](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/review.md)。
+[round4の最終確認commit](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round4/heads.json)、[Round2の全比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/round2/formal/comparisons.csv)、[追加探索の計画](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/plan.json)、[追加探索の全統計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/result/comparisons.json)、[配置追加時の選択記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/round3-selection.json)、[配置候補の独立レビュー](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/layout/review.md)。
 
 
 ## 再現資料
 
-- [方法・ケース](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/README.md)、[初期候補の集計](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/summary.json)、[初回候補の状態サイズ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/component-sizes.json)、[u32採用後の状態サイズ](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/limiter-u32/component-sizes.json)。
-- [screen02の全性能値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/performance-screen02.json)、[screen03の全性能値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/performance-screen03.json)、[screen04の全性能値](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/performance-screen04.json)。
-- [通常・ストレス入力の誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/errors-screen04.json)、[120秒の誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/errors-limiter-soak.jsonl)、[f32候補を含む誤差](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/errors-screen05.json)。
-- [enabled分岐のassembly比較結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/enabled-assembly/result.json)、[比較用生成器](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/compare-enabled.py)。
+- [方法・ケース](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/README.md)、[初期候補の集計](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/summary.json)、[初回候補の状態サイズ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/component-sizes.json)、[u32採用後の状態サイズ](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/limiter-u32/component-sizes.json)。
+- [screen02の全性能値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/performance-screen02.json)、[screen03の全性能値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/performance-screen03.json)、[screen04の全性能値](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/performance-screen04.json)。
+- [通常・ストレス入力の誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/errors-screen04.json)、[120秒の誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/errors-limiter-soak.jsonl)、[f32候補を含む誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/errors-screen05.json)。
+- [enabled分岐のassembly比較結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/enabled-assembly/result.json)、[比較用生成器](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/dynamics/compare-enabled.py)。
 
 ## 統合時の追加探索
 
 round2のu32状態に対して、SynthesizerStateの宣言をC順としFX状態を末尾へ置く案を比較した。先読み遅延と履歴を維持する。正弦波はround2比でOff−8.238%、On−7.976%だった。これは元draft比の短縮率とは区別する。最終確認は、この構成からパラメーター換算を元draftへ戻したround4版で行った。
 
-![Limiterの追加探索](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/limiter-cpu.png)
+![Limiterの追加探索](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/limiter-cpu.png)
 
 左は元draft比、右はround2比。全164比較を1つの族とするHolm補正、10対応ブロック。横軸の負値は短縮、灰色は差未検出を表す。
 
-[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
+[共通の比較条件・有意な悪化全6件・最終確認の方針](Effects-Optimization-Shared-2026-11-07#追加探索)・[全比較と統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/experiments/integration-final/RESULTS.md)。
 
 <!-- GENERATED:artifacts:BEGIN -->
 ## 試聴用バイナリと操作盤
 
 バージョンは`dev-b38b50366e6b18d84c26bd053df2bfe69b8bd79b`。
 
-![Limiter GUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/gui/limiter-gui-panel.png)
+![Limiter GUI](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/gui/limiter-gui-panel.png)
 
 ローカルでRust fmt・all-targets test・Clippy、Linux上のVST3 ABI/GUIホスト試験、Steinberg Validator、Windows x86_64（MSVC）バンドル生成が成功しました。ZIPのPE形式・ライセンス通知・コミット情報を照合しました。
 
-[検証ログと各stageのcommit](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
+[検証ログと各stageのcommit](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/results.json) · [ZIP・GUIのSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-optimization-2026-11-07/reports/final-validation/artifacts.json)
 <!-- GENERATED:artifacts:END -->

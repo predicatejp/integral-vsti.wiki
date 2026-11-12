@@ -4,7 +4,7 @@
 
 ## E1: reciprocal
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61041。生データ: [reciprocal-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/reciprocal-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61041。生データ: [reciprocal-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/reciprocal-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -30,7 +30,7 @@
 
 ## E2: linear envelope
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61042。生データ: [recurrence-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/recurrence-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61042。生データ: [recurrence-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/recurrence-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -56,7 +56,7 @@
 
 ## E2 + F1: rational tan
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61043。生データ: [recurrence-rational-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/recurrence-rational-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61043。生データ: [recurrence-rational-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/recurrence-rational-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -82,7 +82,7 @@
 
 ## E2 + F3: stereo SSE2
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61044。生データ: [recurrence-sse2-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/recurrence-sse2-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61044。生データ: [recurrence-sse2-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/recurrence-sse2-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -108,7 +108,7 @@
 
 ## E2 + E3: cutoff recurrence
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61045。生データ: [cutoff-recurrence-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-recurrence-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61045。生データ: [cutoff-recurrence-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-recurrence-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -134,7 +134,7 @@
 
 ## E2 + F1 + F5: stage cache vs baseline
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61046。生データ: [filter-stage-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-stage-cache-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61046。生データ: [filter-stage-cache-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-stage-cache-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -160,7 +160,7 @@
 
 ## F3 refined vs F3 initial
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61047。生データ: [sse2-refined-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/sse2-refined-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61047。生データ: [sse2-refined-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/sse2-refined-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -186,7 +186,7 @@
 
 ## E4: configure envelope vs corrected E2
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61048。生データ: [envelope-config-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-config-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61048。生データ: [envelope-config-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-config-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -212,7 +212,7 @@
 
 ## F3 constant selection vs F3 refined
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61049。生データ: [sse2-constant-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/sse2-constant-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61049。生データ: [sse2-constant-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/sse2-constant-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -238,7 +238,7 @@
 
 ## F6: cached validation vs refined F3
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61050。生データ: [filter-validation-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-validation-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61050。生データ: [filter-validation-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-validation-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -264,7 +264,7 @@
 
 ## F7: cached 1/Q vs refined F3
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61051。生データ: [filter-q-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-q-cache-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61051。生データ: [filter-q-cache-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-q-cache-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -290,7 +290,7 @@
 
 ## F8 initial: rational coefficients vs constant-selection F3
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61052。生データ: [filter-rational-direct-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-rational-direct-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61052。生データ: [filter-rational-direct-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-rational-direct-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -316,7 +316,7 @@
 
 ## F9: stereo component vs constant-selection F3
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61053。生データ: [filter-stereo-component-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-stereo-component-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61053。生データ: [filter-stereo-component-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-stereo-component-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -342,7 +342,7 @@
 
 ## F10: rate factor vs constant-selection F3
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61054。生データ: [filter-rate-cache-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-rate-cache-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61054。生データ: [filter-rate-cache-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-rate-cache-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -368,7 +368,7 @@
 
 ## F8 safe: rational coefficients vs constant-selection F3
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61056。生データ: [filter-rational-safe-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-rational-safe-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61056。生データ: [filter-rational-safe-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-rational-safe-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -394,7 +394,7 @@
 
 ## F8 bounded: exact tan vs constant-selection F3
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61057。生データ: [filter-bounded-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-bounded-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61057。生データ: [filter-bounded-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-bounded-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -420,7 +420,7 @@
 
 ## F6 unified: validation vs F9
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61055。生データ: [filter-validation-unified-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-validation-unified-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61055。生データ: [filter-validation-unified-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-validation-unified-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -446,7 +446,7 @@
 
 ## E3: cutoff recurrence vs combined 21db175
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61058。生データ: [cutoff-root-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-root-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61058。生データ: [cutoff-root-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-root-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -472,7 +472,7 @@
 
 ## E5: reciprocal scaling vs combined 21db175
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61059。生データ: [cutoff-scale-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-scale-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61059。生データ: [cutoff-scale-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-scale-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -498,7 +498,7 @@
 
 ## E5: degree-10 polynomial vs combined 21db175
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61060。生データ: [cutoff-poly-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-poly-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61060。生データ: [cutoff-poly-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-poly-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -524,7 +524,7 @@
 
 ## E5 initial: Hermite table vs combined 21db175
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61061。生データ: [cutoff-table-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-table-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61061。生データ: [cutoff-table-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-table-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -550,7 +550,7 @@
 
 ## E6 initial: deferred events vs combined 21db175
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61062。生データ: [envelope-events-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-events-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61062。生データ: [envelope-events-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-events-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -576,7 +576,7 @@
 
 ## E8: absolute stage vs boundary-corrected 368a2a4
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61064。生データ: [envelope-segment-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-segment-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61064。生データ: [envelope-segment-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-segment-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -606,7 +606,7 @@
 
 ## F8 bounded: exact tan added to combined 21db175
 
-20ブロック、自由度19、Holm補正23ケース。Seed: 61063。生データ: [filter-bounded-root-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-bounded-root-paired.json)。
+20ブロック、自由度19、Holm補正23ケース。Seed: 61063。生データ: [filter-bounded-root-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-bounded-root-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -636,7 +636,7 @@
 
 ## E7: setting delivery vs combined 21db175
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61065。生データ: [filter-config-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-config-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61065。生データ: [filter-config-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-config-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -666,7 +666,7 @@
 
 ## E8: signed cast vs absolute-stage 762a59f
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61066。生データ: [envelope-cast-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-cast-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61066。生データ: [envelope-cast-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-cast-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -696,7 +696,7 @@
 
 ## E8: inline update vs absolute-stage 762a59f
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61067。生データ: [envelope-inline-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-inline-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61067。生データ: [envelope-inline-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-inline-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -726,7 +726,7 @@
 
 ## F11: bypass reset vs combined 21db175
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61068。生データ: [filter-bypass-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-bypass-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61068。生データ: [filter-bypass-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-bypass-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -752,7 +752,7 @@
 
 ## E9: scalar path control vs E8 c11dcc2
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61069。生データ: [cutoff-envelope-bulk-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-envelope-bulk-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61069。生データ: [cutoff-envelope-bulk-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-envelope-bulk-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -782,7 +782,7 @@
 
 ## E9: series advance vs E8 c11dcc2
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61071。生データ: [cutoff-envelope-bulk-series-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-envelope-bulk-series-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61071。生データ: [cutoff-envelope-bulk-series-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/cutoff-envelope-bulk-series-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -812,7 +812,7 @@
 
 ## F11: bypass reset vs root 0f73c89
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 61070。生データ: [filter-bypass-root-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-bypass-root-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 61070。生データ: [filter-bypass-root-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-bypass-root-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -838,7 +838,7 @@
 
 ## F12: fixed-filter series vs 0699d82
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61072。生データ: [filter-series-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-series-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61072。生データ: [filter-series-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-series-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -868,7 +868,7 @@
 
 ## F13: skip bypassed filter vs ba2b8f2
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61073。生データ: [filter-none-series-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-none-series-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61073。生データ: [filter-none-series-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-none-series-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -898,7 +898,7 @@
 
 ## F13: PM-only bypass vs ba2b8f2
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61074。生データ: [filter-none-pm-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-none-pm-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61074。生データ: [filter-none-pm-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-none-pm-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -928,7 +928,7 @@
 
 ## F14: finite frequencies vs ba2b8f2
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61075。生データ: [filter-finite-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-finite-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61075。生データ: [filter-finite-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/filter-finite-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -958,7 +958,7 @@
 
 ## E10: envelope series vs ba2b8f2
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61076。生データ: [envelope-series-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-series-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61076。生データ: [envelope-series-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-series-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -988,7 +988,7 @@
 
 ## R29: envelope reuse vs 0faf609
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61077。生データ: [envelope-reuse-latest-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-reuse-latest-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61077。生データ: [envelope-reuse-latest-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-reuse-latest-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1018,7 +1018,7 @@
 
 ## R24: used-table preparation vs 8c9754d
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61078。生データ: [lazy-bands-latest-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/lazy-bands-latest-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61078。生データ: [lazy-bands-latest-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/lazy-bands-latest-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1048,7 +1048,7 @@
 
 ## Cold frequency remainder helper vs 8c9754d
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61079。生データ: [frequency-remainder-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/frequency-remainder-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61079。生データ: [frequency-remainder-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/frequency-remainder-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1078,7 +1078,7 @@
 
 ## Sustain-only deferred refresh vs 8c9754d
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61080。生データ: [envelope-sustain-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-sustain-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61080。生データ: [envelope-sustain-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/envelope-sustain-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1108,7 +1108,7 @@
 
 ## Unify all Voice sample series vs 8c9754d
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61081。生データ: [pipeline-all-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/pipeline-all-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61081。生データ: [pipeline-all-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/pipeline-all-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1138,7 +1138,7 @@
 
 ## PM or effective Unison > 1 pipeline vs 693ab23
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61082。生データ: [pipeline-unison-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/pipeline-unison-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61082。生データ: [pipeline-unison-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/pipeline-unison-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1168,7 +1168,7 @@
 
 ## Unison factorial: PM or effective Unison > 1 pipeline vs 693ab23
 
-10ブロック、自由度9、Holm補正48ケース。Seed: 61083。生データ: [pipeline-unison-matrix-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/pipeline-unison-matrix-paired.json)。
+10ブロック、自由度9、Holm補正48ケース。Seed: 61083。生データ: [pipeline-unison-matrix-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/pipeline-unison-matrix-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1223,7 +1223,7 @@
 
 ## 16-frame outer chunks vs ff680ff
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61084。生データ: [chunk16-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk16-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61084。生データ: [chunk16-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk16-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1253,7 +1253,7 @@
 
 ## 64-frame outer chunks vs ff680ff
 
-10ブロック、自由度9、Holm補正23ケース。Seed: 61085。生データ: [chunk64-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk64-paired.json)。
+10ブロック、自由度9、Holm補正23ケース。Seed: 61085。生データ: [chunk64-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk64-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1283,7 +1283,7 @@
 
 ## 64-frame outer chunks: independent 20-block confirmation vs ff680ff
 
-20ブロック、自由度19、Holm補正23ケース。Seed: 61086。生データ: [chunk64-confirmation-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk64-confirmation-paired.json)。
+20ブロック、自由度19、Holm補正23ケース。Seed: 61086。生データ: [chunk64-confirmation-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk64-confirmation-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1313,7 +1313,7 @@
 
 ## 64-frame chunks: Windows VST3 initial 10 blocks
 
-10ブロック、自由度9、Holm補正19ケース。Seed: 120479。生データ: [chunk64-windows-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk64-windows-paired.json)。
+10ブロック、自由度9、Holm補正19ケース。Seed: 120479。生データ: [chunk64-windows-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk64-windows-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -1339,7 +1339,7 @@
 
 ## 64-frame chunks: Windows VST3 quiet 20 blocks
 
-20ブロック、自由度19、Holm補正19ケース。Seed: 120480。生データ: [chunk64-windows-confirmation-paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk64-windows-confirmation-paired.json)。
+20ブロック、自由度19、Holm補正19ケース。Seed: 120480。生データ: [chunk64-windows-confirmation-paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/Envelope-filter-statistics/chunk64-windows-confirmation-paired.json)。
 
 | ケース | 前 平均±SD | 後 平均±SD | 差 平均±SD | 差95%CI | t | p 両側 | p Holm |
 |---|---:|---:|---:|---|---:|---:|---:|

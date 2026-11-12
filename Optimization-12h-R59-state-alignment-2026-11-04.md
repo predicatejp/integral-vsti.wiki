@@ -46,7 +46,7 @@ SynthesizerStateへrepr(align(64))だけを指定し、32 Voiceを含む確保�
 
 ソースパッチは固定基準27ecc45との差分。ビルド・測定条件はmetadataとJSONに記録する。
 
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R59-state-alignment/after.patch)
-- [before.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R59-state-alignment/before.patch)
-- [performance.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R59-state-alignment/performance.json)
-- [state-sizes.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/R59-state-alignment/state-sizes.json)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R59-state-alignment/after.patch)
+- [before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R59-state-alignment/before.patch)
+- [performance.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R59-state-alignment/performance.json)
+- [state-sizes.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/R59-state-alignment/state-sizes.json)

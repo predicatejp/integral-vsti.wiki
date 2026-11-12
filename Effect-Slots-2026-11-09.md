@@ -1,10 +1,10 @@
 # 3スロットのエフェクタ系列（2026-11-09）
 
-[PR #83](https://github.com/predicatejp/sample-vsti/pull/83) / 最終実装 `413c5cf25fac6b4af6d478ff3adc3b39d9f06846`
+[PR #83](https://github.com/predicatejp/integral-vsti/pull/83) / 最終実装 `413c5cf25fac6b4af6d478ff3adc3b39d9f06846`
 
 全VoiceのSVF出力を合成し、Effector 1 → 2 → 3 → EQ → Master Volumeへ通す。各スロットはOff／Distortionを選択でき、種類・Clipper・Gain・Mixと処理履歴を独立に持つ。上／下のボタンで、隣接スロットの種類と設定を交換する。パラメーターIDとホストのオートメーションはスロット位置に対応する。
 
-![3スロットのGUI](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-slots-2026-11-09/panel.png)
+![3スロットのGUI](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-slots-2026-11-09/panel.png)
 
 ## 処理と遅延
 
@@ -39,7 +39,7 @@ idle-padは0.676→2.074 nsで+206.92%となった。48 kHz換算の増分は1�
 
 課題：3つの独立した履歴、Off分岐、固定遅延補償を加えることによる処理時間の増加を測る。
 
-![mainからの処理時間差](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-slots-2026-11-09/initial.png)
+![mainからの処理時間差](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-slots-2026-11-09/initial.png)
 
 正値は時間増加。赤はHolm補正後に有意な増加、緑は有意な短縮、灰色は差を検出しなかったケース。誤差棒は個別ケースの95%信頼区間で、多重比較を補正した区間ではない。
 
@@ -65,7 +65,7 @@ idle-padは0.676→2.074 nsで+206.92%となった。48 kHz換算の増分は1�
 | auto-width | 242.601±1.152 | 253.311±1.152 | +10.710±1.394 | +4.41% | 24.303 | 1.78e-08 | 増加 |
 | auto-phase-mod | 157.439±1.673 | 169.156±0.326 | +11.717±1.524 | +7.44% | 24.310 | 1.78e-08 | 増加 |
 
-seed=`202611091`。[実行順・全測定値・中央値・範囲・t/p/CI・診断値・ビルドハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-slots-2026-11-09/effect-slots-paired.json)。
+seed=`202611091`。[実行順・全測定値・中央値・範囲・t/p/CI・診断値・ビルドハッシュ](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-slots-2026-11-09/effect-slots-paired.json)。
 
 ## 実験2：Offの単発呼び出しを省いた最終構成
 
@@ -73,7 +73,7 @@ seed=`202611091`。[実行順・全測定値・中央値・範囲・t/p/CI・診
 
 課題：Offスロットで単発処理メソッドを呼ぶ無駄を省く。系列側で有効性を判定して、有効なスロットだけを呼ぶ。比較対象はこの実験でもmainとする。
 
-![mainからの処理時間差](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-slots-2026-11-09/final.png)
+![mainからの処理時間差](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-slots-2026-11-09/final.png)
 
 正値は時間増加。赤はHolm補正後に有意な増加、緑は有意な短縮、灰色は差を検出しなかったケース。誤差棒は個別ケースの95%信頼区間で、多重比較を補正した区間ではない。
 
@@ -99,7 +99,7 @@ seed=`202611091`。[実行順・全測定値・中央値・範囲・t/p/CI・診
 | auto-width | 243.073±2.058 | 247.214±1.211 | +4.141±1.556 | +1.70% | 8.415 | 8.85e-05 | 増加 |
 | auto-phase-mod | 156.570±0.316 | 160.945±0.579 | +4.375±0.524 | +2.79% | 26.395 | 9.32e-09 | 増加 |
 
-seed=`202611092`。[実行順・全測定値・中央値・範囲・t/p/CI・診断値・ビルドハッシュ](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-slots-2026-11-09/effect-slots-paired-final.json)。
+seed=`202611092`。[実行順・全測定値・中央値・範囲・t/p/CI・診断値・ビルドハッシュ](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-slots-2026-11-09/effect-slots-paired-final.json)。
 
 ## 音声の比較
 
@@ -127,7 +127,7 @@ seed=`202611092`。[実行順・全測定値・中央値・範囲・t/p/CI・診
 | auto-width | 完全一致 | 0 |
 | auto-phase-mod | 完全一致 | 0 |
 
-[誤差の数値](https://github.com/predicatejp/sample-vsti/wiki/assets/effect-slots-2026-11-09/audio.json)。
+[誤差の数値](https://github.com/predicatejp/integral-vsti/wiki/assets/effect-slots-2026-11-09/audio.json)。
 
 ## 機能検証
 

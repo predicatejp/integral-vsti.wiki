@@ -49,11 +49,11 @@ sineは往復周期、randomは新targetへ移る区間の頻度である。今�
 
 48 kHz・16-bit stereo、同じ0.8倍の書出しgain、4秒。補間はLagrange3、Mix 50%、mono chord入力。
 
-- [Dry](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/dry-mono-chord.wav)
-- [1-tap sine](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-1-sine.wav)、[2-tap sine](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-2-sine.wav)、[4-tap sine平均](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-4-sine.wav)
-- [2-tap random](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-2-random.wav)、[4-tap random平均](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-4-random.wav)
-- [4-tap sine・1/√N](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-4-sine-power.wav)、[4-tap random・1/√N](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-4-random-power.wav)
+- [Dry](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/dry-mono-chord.wav)
+- [1-tap sine](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-1-sine.wav)、[2-tap sine](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-2-sine.wav)、[4-tap sine平均](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-4-sine.wav)
+- [2-tap random](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-2-random.wav)、[4-tap random平均](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-4-random.wav)
+- [4-tap sine・1/√N](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-4-sine-power.wav)、[4-tap random・1/√N](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/chorus-4-random-power.wav)
 
-再現：`analysis/modulation_probe.rs`、`analysis/chorus_stereo.py`。[全数値・seed](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/metrics.json)、[LFO軌跡](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/trajectories.npz)。
+再現：`analysis/modulation_probe.rs`、`analysis/chorus_stereo.py`。[全数値・seed](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/metrics.json)、[LFO軌跡](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/delay_modulation/results/chorus-stereo/trajectories.npz)。
 
 [方式](Effects-Chorus-Methods-2026-11-05) · [CPU](Effects-Delay-Performance-2026-11-05) · [Chorusの一覧](Effects-Chorus-2026-11-05)

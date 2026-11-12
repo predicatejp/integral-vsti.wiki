@@ -48,11 +48,11 @@ Windows用DLLの実出力を44.1/48/96 kHzの57条件で比較した。時間・
 
 差分パッチは27ecc45へ適用する。DLLはREADMEのWindowsクロスビルド手順で生成し、同じMSVCターゲット・opt-level=3・panic=abort・codegen-units=16で検証ハーネスをコンパイルする。`SAMPLE_VSTI_BENCH_LIB`へDLLのパスを渡し、`standard.exe 48000 256 4 CASE 10`で1回の測定を行う。Wine上ではWindowsから見えるDLLパスを使う。乱数化した全実行順・測定時刻・生値・検定量はpaired.jsonへ保存した。
 
-- [paired.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/paired.json)
-- [metadata.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/metadata.json)
-- [statistics.md](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/statistics.md)
-- [audio/audio.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/audio/audio.json)
-- [after.patch](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/after.patch)
-- [standard.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/standard.rs)
-- [affinity.rs](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/affinity.rs)
-- [affinity-check.json](https://github.com/predicatejp/sample-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/affinity-check.json)
+- [paired.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/paired.json)
+- [metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/metadata.json)
+- [statistics.md](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/statistics.md)
+- [audio/audio.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/audio/audio.json)
+- [after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/after.patch)
+- [standard.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/standard.rs)
+- [affinity.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/affinity.rs)
+- [affinity-check.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-04/W1-windows-vst/affinity-check.json)

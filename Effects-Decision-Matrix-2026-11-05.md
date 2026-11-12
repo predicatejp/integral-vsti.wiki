@@ -83,4 +83,4 @@ Phaserの928 Bは最大12段を予約した試作の所有量である。Phaser�
 - [EQ](Effects-EQ-2026-11-05) / [Phaser](Effects-Phaser-2026-11-05): 固定・時変応答、精度、係数生成、FIR、聴取資料。
 - [Compressor](Effects-Compressor-2026-11-05) / [Limiter](Effects-Limiter-2026-11-05): 検出・時間応答、定位、長時間精度、true-peak、聴取資料。
 
-[表の全20行と元の測定条件の照合](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/decision-matrix-audit.json)では、平均値の丸め・全試行の状態容量と遅延・構成を確認した。[照合コード](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/common/audit_decision_matrix.py)も保存する。
+[表の全20行と元の測定条件の照合](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/decision-matrix-audit.json)では、平均値の丸め・全試行の状態容量と遅延・構成を確認した。[照合コード](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/common/audit_decision_matrix.py)も保存する。

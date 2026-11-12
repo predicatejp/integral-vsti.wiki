@@ -1,6 +1,6 @@
 # Compressor / Limiter: 数値型と出力バッファ
 
-[調査索引](https://github.com/predicatejp/sample-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/sample-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/sample-vsti/wiki/Effects-Limiter-2026-11-05)
+[調査索引](https://github.com/predicatejp/integral-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-2026-11-05)
 
 同じ処理式をf32へ置き換える場合、短時間の波形差だけでは安全性を判断できない。10分の連続試験で、移動和の丸め誤差が蓄積し、逆振幅Limiterのサンプル上限が約52%超過した。移動和だけをf64に保つ対照では、この試験の超過を出力f32の丸め程度まで抑えられた。
 
@@ -62,9 +62,9 @@ C6 smooth-decoupled、RMS IIR max-after、Limiter Box、Inverse Boxを比較す�
 
 ## 再現資料
 
-[短時間126条件](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/audio-metrics.json)、[入力生成・評価](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_precision_buffer.py)、[長時間全1秒指標と最悪波形窓](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer-long-check-mixed.json)、[長時間のseed・source・binary・結果hash](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/long-validation-metadata.json)、[長時間の図生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_precision_audio.py)、[90条件の音声・最終State一致](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer-state-check-mixed.json)。
+[短時間126条件](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/audio-metrics.json)、[入力生成・評価](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/analyze_precision_buffer.py)、[長時間全1秒指標と最悪波形窓](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer-long-check-mixed.json)、[長時間のseed・source・binary・結果hash](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/long-validation-metadata.json)、[長時間の図生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_precision_audio.py)、[90条件の音声・最終State一致](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer-state-check-mixed.json)。
 
-[固定計画](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/PLAN.md)、[CLIと長時間試験](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/main.rs)、[型別sourceの生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/prepare_sources.py)、[原始sourceと生成物のSHA](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/sources.json)、[Comp f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f64.rs)、[Comp f32](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f32.rs)、[Limiter f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_f64.rs)、[Limiter f32](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_f32.rs)、[Limiter mixed](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_mixed.rs)。元の固定coreは[DX04](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/dynamics.rs)・[DX05](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/dynamics.rs)。生成後にRust stdだけでビルドできる。
+[固定計画](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/PLAN.md)、[CLIと長時間試験](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/main.rs)、[型別sourceの生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/prepare_sources.py)、[原始sourceと生成物のSHA](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/sources.json)、[Comp f64](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f64.rs)、[Comp f32](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/compressor_f32.rs)、[Limiter f64](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_f64.rs)、[Limiter f32](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_f32.rs)、[Limiter mixed](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/limiter_mixed.rs)。元の固定coreは[DX04](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/stereo-link/dynamics.rs)・[DX05](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/inverse-limiter/dynamics.rs)。生成後にRust stdだけでビルドできる。
 
 ```sh
 python3 precision-buffer/prepare_sources.py
@@ -75,37 +75,37 @@ python3 analyze_precision_buffer.py
 python3 summarize_precision_audio.py
 ```
 
-CPU測定前に保存した[初期30条件案](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/initial-30-condition-plan.json)と[全f32の短時間結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/all-f32-short-metrics.json)、[最初の10分結果](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer-long-check.json)を保持する。その結果から移動和だけf64の対照を加え、[最終36条件/40比較](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-precision-buffer-plan.json)を性能測定前に固定した。[固定時metadata](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/premeasurement.json)。
+CPU測定前に保存した[初期30条件案](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/initial-30-condition-plan.json)と[全f32の短時間結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/all-f32-short-metrics.json)、[最初の10分結果](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer-long-check.json)を保持する。その結果から移動和だけf64の対照を加え、[最終36条件/40比較](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/performance-precision-buffer-plan.json)を性能測定前に固定した。[固定時metadata](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/premeasurement.json)。
 
 全短時間波形:
 
-- [automation-44100](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/automation-44100.npz)
-- [automation-48000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/automation-48000.npz)
-- [automation-96000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/automation-96000.npz)
-- [stereo-44100](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/stereo-44100.npz)
-- [stereo-48000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/stereo-48000.npz)
-- [stereo-96000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/stereo-96000.npz)
-- [tone1000-44100](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone1000-44100.npz)
-- [tone1000-48000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone1000-48000.npz)
-- [tone1000-96000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone1000-96000.npz)
-- [tone19000-44100](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone19000-44100.npz)
-- [tone19000-48000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone19000-48000.npz)
-- [tone19000-96000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone19000-96000.npz)
-- [tone40-44100](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone40-44100.npz)
-- [tone40-48000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone40-48000.npz)
-- [tone40-96000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone40-96000.npz)
-- [tone80-44100](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone80-44100.npz)
-- [tone80-48000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone80-48000.npz)
-- [tone80-96000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone80-96000.npz)
-- [transient-44100](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/transient-44100.npz)
-- [transient-48000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/transient-48000.npz)
-- [transient-96000](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/transient-96000.npz)
+- [automation-44100](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/automation-44100.npz)
+- [automation-48000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/automation-48000.npz)
+- [automation-96000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/automation-96000.npz)
+- [stereo-44100](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/stereo-44100.npz)
+- [stereo-48000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/stereo-48000.npz)
+- [stereo-96000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/stereo-96000.npz)
+- [tone1000-44100](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone1000-44100.npz)
+- [tone1000-48000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone1000-48000.npz)
+- [tone1000-96000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone1000-96000.npz)
+- [tone19000-44100](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone19000-44100.npz)
+- [tone19000-48000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone19000-48000.npz)
+- [tone19000-96000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone19000-96000.npz)
+- [tone40-44100](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone40-44100.npz)
+- [tone40-48000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone40-48000.npz)
+- [tone40-96000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone40-96000.npz)
+- [tone80-44100](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone80-44100.npz)
+- [tone80-48000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone80-48000.npz)
+- [tone80-96000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/tone80-96000.npz)
+- [transient-44100](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/transient-44100.npz)
+- [transient-48000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/transient-48000.npz)
+- [transient-96000](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/precision-buffer/transient-96000.npz)
 
-初期の全f32対照を生成したsourceも保存した: [main](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/main.rs)、[Comp f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/compressor_f64.rs)、[Comp f32](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/compressor_f32.rs)、[Limiter f64](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/limiter_f64.rs)、[Limiter f32](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/limiter_f32.rs)、[元hash記録](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/sources.json)。
+初期の全f32対照を生成したsourceも保存した: [main](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/main.rs)、[Comp f64](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/compressor_f64.rs)、[Comp f32](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/compressor_f32.rs)、[Limiter f64](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/limiter_f64.rs)、[Limiter f32](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/limiter_f32.rs)、[元hash記録](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/precision-buffer/all-f32-snapshot/sources.json)。
 
 ## CPU費用（初回10ms以上のburn-in）
 
-同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/sample-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
+同じ実行ファイル・条件による[3秒burn-inの独立確認](https://github.com/predicatejp/integral-vsti/wiki/Effects-Dynamics-Confirmation-2026-11-05)を別記録として保存する。以下は初回探索の値である。
 
 36条件をブロック内で無作為化した10ブロック、5秒cooldown、seed2026110506、事前登録40比較をHolm補正した。準備2秒、測定4秒分、burn-inは10ms以上かつ準備＋測定1周以上。Input Gainや時定数は上記の同じ基準値で、実効係数も各試行JSONへ保存した。
 
@@ -171,4 +171,4 @@ Compのf32化は22.9〜26.1%短縮、移動和f64のmixed Limiterは全f64に対
 | f32.reuse.invbox.b32 → mixed.reuse.invbox.b32 | +0.4210 | [+0.2988, +0.5433] | 0.000437 |
 | f64.reuse.invbox.b32 → mixed.reuse.invbox.b32 | -0.7926 | [-0.9324, -0.6528] | 9.16e-06 |
 
-差はcandidate−reference。[全試行・検定・実効設定](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX06-performance.json)、[図表生成](https://github.com/predicatejp/sample-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_precision_performance.py)。
+差はcandidate−reference。[全試行・検定・実効設定](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/results/DX06-performance.json)、[図表生成](https://github.com/predicatejp/integral-vsti/wiki/assets/effects-2026-11-05/dynamics/summarize_precision_performance.py)。
