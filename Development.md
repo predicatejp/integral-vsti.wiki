@@ -2,7 +2,7 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-ソース構成・コマンドは[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/scripts/ci-versions.sh)、CIの手動起動・マージ条件は[PR #99](https://github.com/predicatejp/integral-vsti/pull/99)に対応します。ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/8081de47ec331485be355fd782fa442113bfe3f2/.github/workflows/rust.yml)を参照してください。
+ソース構成・コマンドは[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/scripts/ci-versions.sh)、CIの手動起動・マージ条件は[PR #99](https://github.com/predicatejp/integral-vsti/pull/99)に対応します。ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/2a1e932f5f615111c310bc3cc4054180a217a95f/.github/workflows/rust.yml)を参照してください。
 
 - [ビルド](#ビルド)
 - [バージョン情報](#バージョン情報)
@@ -203,21 +203,18 @@ PRのマージ先・先頭コミット・先頭ブランチをRust CIの`PR targ
 
 ## Rust CI
 
-PR画面のコメント欄に、単独のコメントとして`/ci`を投稿するとCIを起動します。投稿者にはリポジトリの書き込み権限が必要です。この操作はPR #99のマージ後から利用できます。
-`PR CI`がPR番号から最新の先頭ブランチを取得し、そのコミットの`Rust CI`を開始します。同一リポジトリ内のopen PRで、マージ先が`main`であることを確認します。
+CIはユーザーの明示的な操作・実行指示で起動します。エージェントが検証目的で独自に起動・再実行することは禁止します。起動経路は`workflow_dispatch`だけです。
 
-Actions画面では、`PR CI`の「Run workflow」で`main`とPR番号を指定します。`Rust CI`を直接起動する場合はPRの先頭ブランチとPR番号を選択します。番号はバンドルの成果物名にも使われます。
+[ActionsのRust CI](https://github.com/predicatejp/integral-vsti/actions/workflows/rust.yml)を開き、「Run workflow」でPRの先頭ブランチと`pr_number`を指定します。PR本文にもこの手動実行画面へのリンクを置けます。番号はバンドルの成果物名にも使われます。
 
 ```sh
-# PR番号から先頭ブランチを解決して起動する。
-gh workflow run pull-request-policy.yml --ref main -f pr_number=123
-# PRの先頭ブランチを指定して直接起動する。
+# 明示的に実行する場合、PRの先頭ブランチとPR番号を指定する。
 gh workflow run rust.yml --ref feat/change-name -f pr_number=123
 # 正式版はタグを指定して起動する。
 gh workflow run rust.yml --ref v0.1.0
 ```
 
-CIは手動起動とし、push・PR作成／更新・タグ作成では実行しません。通常のコメントではRust CIを起動しません。
+push・PR作成／更新・コメント・タグ作成・定期実行による起動は行いません。
 同じブランチで再度起動すると、進行中の古いRust CIをキャンセルして最新の実行を優先します。
 
 `.github/workflows/rust.yml`では以下を検証します。
@@ -226,7 +223,7 @@ Linux x86_64とWindows x86_64のランナーを使用します。
 | ジョブ | 内容 |
 | --- | --- |
 | PR target | open PR・マージ先main・先頭コミット・先頭ブランチを照合 |
-| Format, Clippy, docs | 手動CI起動とビルド情報のPython回帰テスト、rustfmt、警告をエラーにするClippyとドキュメント生成 |
+| Format, Clippy, docs | ビルド情報のPython回帰テスト、rustfmt、警告をエラーにするClippyとドキュメント生成 |
 | Build and test | Linux/WindowsそれぞれでMSRV（Rust 1.95.0）と最新stableのdebug/releaseテスト・releaseビルド（全target・全feature） |
 | Miri | 固定したnightlyでRustテストの未定義動作を検査 |
 | Coverage | RustテストのLCOVレポートを生成・保存 |
@@ -235,7 +232,7 @@ Linux x86_64とWindows x86_64のランナーを使用します。
 | CI result | 上記すべてのジョブの成功を確認 |
 
 テスト・解析ジョブは読み取り専用のリポジトリ権限で動作します。`PR target`と`CI result`は結果通知用の`statuses: write`を持ち、対象コミットのstatusへ開始時のpendingと終了結果を通知します。再実行時もpendingへ戻し、前回の成功で実行中の検査を通過させません。全検査の成功時だけ`CI result`を成功とし、失敗・スキップ・キャンセルでは成功にしません。
-コメントを受ける`PR CI`は起動用の`actions: write`を持ち、コメントからの起動では既定ブランチのコードだけを実行します。成果物は14日間保持します。
+成果物は14日間保持します。
 Miriとカバレッジの対象はRustテストです。外部ホストとのABI互換性は別のVST3ジョブで検証します。
 現時点ではカバレッジ率の最低値は設けていません。
 
@@ -257,7 +254,7 @@ sh scripts/install-ci-tools.sh
 追加ツールとnightlyのバージョン、検証用SDKのリビジョンは `scripts/ci-versions.sh` で管理します。
 更新時はCI全体を再検証してください。SDK・CMake・C++コンパイラーは上記のVST3検証手順で別途準備します。
 
-手動起動の権限・PR検査は`python3 tests/pr-ci.py`、ワークフローの構文は`actionlint`で検証できます。イベントの実行条件は[GitHub Actionsの公式資料](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#issue_comment)、必須チェックの設定は[ルールセットの公式資料](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging)を参照してください。手動CIの結果通知には[commit status API](https://docs.github.com/en/rest/commits/statuses#about-commit-statuses)を使用します。
+ワークフローの構文は`actionlint`で検証できます。手動起動の仕様は[GitHub Actionsの公式資料](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)、必須チェックの設定は[ルールセットの公式資料](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging)を参照してください。手動CIの結果通知には[commit status API](https://docs.github.com/en/rest/commits/statuses#about-commit-statuses)を使用します。
 
 検証のローカル実行例:
 
@@ -317,8 +314,6 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `scripts/build-vst3.py` / `scripts/check-abi.py`: Linux/Windows共通のバンドル・ZIP生成とABI検証。
 - `tests/build-metadata.py`: コミット変更時の再ビルド、開発版・正式版の切り替え、出典検証。
 - `.github/workflows/rust.yml`: PR対象の照合とRust・VST3のCI。
-- `.github/workflows/pull-request-policy.yml` / `scripts/pr-ci.py`: PR画面またはActions画面からの手動CI起動。
-- `tests/pr-ci.py`: 手動起動の権限・PR対象・コミット照合の回帰テスト。
 - `scripts/install-ci-tools.sh`: CI用Rustツールの一括インストーラー。
 - `scripts/ci-versions.sh`: CI用ツールと検証SDKの固定バージョン。
 - `deny.toml`: 依存関係の監査ポリシー。
