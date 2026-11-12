@@ -2,7 +2,7 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-ソース構成・コマンドは[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/scripts/ci-versions.sh)、CIの手動起動・マージ条件は[PR #99](https://github.com/predicatejp/integral-vsti/pull/99)に対応します。ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/2a1e932f5f615111c310bc3cc4054180a217a95f/.github/workflows/rust.yml)を参照してください。
+ソース構成・コマンドは[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/scripts/ci-versions.sh)、CIの手動起動・マージ条件は[PR #99](https://github.com/predicatejp/integral-vsti/pull/99)に対応します。ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/f61751bf410460bdd7a598c72e8dea29cfc2b38d/.github/workflows/rust.yml)を参照してください。
 
 - [ビルド](#ビルド)
 - [バージョン情報](#バージョン情報)
@@ -133,12 +133,32 @@ LinuxではABIテストのコンパイルに `libx11-dev` が必要です。画�
 
 ```sh
 sudo apt-get install libx11-dev libxtst6 libxfixes3 libxkbcommon-x11-0 libgl1-mesa-dri libegl1 xvfb xauth
-LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a python3 scripts/check-abi.py --gui
+LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1920x1080x24" python3 scripts/check-abi.py --gui
 ```
 
 WindowsのGUI検証にはOpenGL対応ドライバーが必要です。CIでは固定版のMesaをABIテスト実行ファイルの隣にだけ配置し、
 ソフトウェア描画で検証します。このDLLは配布ZIPへ含めません。
 GUIテストは表示・クリック・ノブの上下ドラッグ・カーソルの非表示と復帰・UIスレッドでの標準編集通知・保存復元・フォーカス喪失・操作中の終了と再表示を確認します。
+
+GUI全体（1172×728 px）を画面内に収めるため、CIはLinux・Windowsとも1920×1080 pxで実行します。Windowsでは検証前にPowerShellで次を実行します。
+
+```powershell
+Set-DisplayResolution -Width 1920 -Height 1080 -Force
+Get-DisplayResolution
+```
+
+Windowsの色検査に用いる[GetPixel](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-getpixel)は、クリッピング範囲外で`CLR_INVALID`を返します。[GitHubのWindowsランナーにおける解像度設定](https://github.com/actions/runner-images/issues/2935)と[Set-DisplayResolution](https://learn.microsoft.com/en-us/powershell/module/servercore/set-displayresolution)を参照してください。
+
+ノブの移動テストは、プラグインがカーソルを元の位置へ戻したことを確認してから次の移動を送ります。固定時間の待機だけでは、処理が遅れた際に次の移動が先行し、31 px＋1 pxの操作が1 pxとして読まれて編集通知を待ち続ける場合があります。
+
+ローカルの再現試験では、Delay Timeの初期位置でマウス移動の処理に200 msの遅延を加えて確認しました。
+
+| テスト側の待機条件 | 結果 |
+| --- | --- |
+| 100 msの固定待機 | 最初の1段で編集通知が届かず、CIと同じ`time knob step`のタイムアウト |
+| カーソルの復帰を確認 | 全14音価の上下操作を含むGUI・ABI検証に成功 |
+
+
 
 この検証はSDKのインターフェースで共有ライブラリをロードし、バージョン・ID・戻り値、100回のインスタンス生成・解放、
 複数のブロック長、32/64ビットの発音・消音、音程変更・再発音での位相継承、
