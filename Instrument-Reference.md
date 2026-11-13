@@ -642,7 +642,7 @@ Gain・Mixはホストから届いた変更点間をホストレートで補間�
 
 [GUI実装 `c79b9a3`](https://github.com/predicatejp/integral-vsti/tree/c79b9a3)の操作と描画です。
 
-[初期値と基準目盛の検討](Control-Defaults-Review)
+[初期値と基準目盛の検討](Control-Defaults-Review) · [全118ノブの設定一覧・目盛検証](Knob-Settings-Audit)
 
 ![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-panel.png)
 
