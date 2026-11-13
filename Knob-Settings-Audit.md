@@ -1,5 +1,7 @@
 # 全ノブの設定一覧と目盛の検証
 
+[検証結果に基づく修正案](Knob-Scale-Proposal)
+
 [音源仕様・操作](Instrument-Reference#gui) · [初期値の検討](Control-Defaults-Review)
 
 対象は[PR #102の `c79b9a3`](https://github.com/predicatejp/integral-vsti/tree/c79b9a31849fabab6838edeea0a09c9177581a0b)。音色設定134個から、実際にノブとして操作する**118個**を全件照合しました。エフェクトの種類によって表示が切り替わるノブも含みます。表示名、実単位への換算、初期値、目盛、吸着、感度をソースから抽出しています。

@@ -1,5 +1,7 @@
 # 初期値とノブの基準目盛
 
+[目盛・整数tick・初期値の修正案](Knob-Scale-Proposal)
+
 [全118ノブの設定一覧・目盛の意味と密度の検証](Knob-Settings-Audit)
 
 対象：[Integral `51bc811`](https://github.com/predicatejp/integral-vsti/tree/51bc811)。
