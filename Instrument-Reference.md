@@ -2,7 +2,7 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-[現在のソース `415b743`](https://github.com/predicatejp/integral-vsti/tree/415b743)を基準とします。音色設定134個とProgram・Pitch Bendの計136パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
+[現在のソース `d5af496`](https://github.com/predicatejp/integral-vsti/tree/d5af496)を基準とします。音色設定134個とProgram・Pitch Bendの計136パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
 
 - [ノート操作](#ノート操作)
 - [発音と位相](#発音と位相)
@@ -647,7 +647,7 @@ Gain・Mixはホストから届いた変更点間をホストレートで補間�
 
 Note・Amp・Filter・EQの見出しは、Osc1/2/3・Eff 1/2/3と同じ小さい薄字のスタイルです。Oscillator・Effectsの大見出しは置かず、全列を上部バーの下に配置します。
 
-上部バーはVol → Pan → Limiter → Resetの順です。LimiterとResetは同じ76.8×48pxで隣接させ、その右にピークメーターと発音数インジケーターを置きます。両メーターは19.2px高で、間隔を9.6pxに揃えます。VolとPanは名前をノブの左に表示します。上部バーは下の3列と揃え、1列目にIntegral、2列目にVol・Pan・Limiter・Reset、3列目に両インジケーターを収めます。**Reset**ボタンは、音色パラメーター・サンプルレート・テンポを保ったまま、発音中ノート・エンベロープ・発振器位相・位相変調履歴・乱数列・全エフェクト／EQ／Limiterの履歴を初期化します。次のVoice割当は0へ戻ります。GUIはatomicで要求を渡し、次のVST3 `process`（0サンプルのフラッシュを含む）で初期化します。初期化時にメモリ確保や乱数のシード取得は行いません。
+上部バーはVol → Pan → Limiter → Resetの順です。LimiterとResetは同じ76.8×38.4pxで隣接させ、その右にピークメーターと発音数インジケーターを置きます。両メーターは14.4px高で、間隔を9.6pxに揃えます。VolとPanは名前をノブの左に表示し、文字の右端と目盛りの外周を4.8px空けて揃えます。上部バーは下の3列と揃え、1列目にIntegral、2列目にVol・Pan・Limiter・Reset、3列目に両インジケーターを収めます。**Reset**ボタンは、音色パラメーター・サンプルレート・テンポを保ったまま、発音中ノート・エンベロープ・発振器位相・位相変調履歴・乱数列・全エフェクト／EQ／Limiterの履歴を初期化します。次のVoice割当は0へ戻ります。GUIはatomicで要求を渡し、次のVST3 `process`（0サンプルのフラッシュを含む）で初期化します。初期化時にメモリ確保や乱数のシード取得は行いません。
 
 ホストのプラグイン画面に、ライトテーマの操作盤を表示します。全幅の上部にタイトルバーを配置し、Integralと、発音数を示す32枠の点灯インジケーターを表示します。
 左のOscillatorセクションにOsc1/2/3を縦にまとめ、その右の422.4px幅の列にNote・Amp・カットオフAHDSRを統合したFilterを上から順に配置し、右端列に3スロットをまとめたEffectsパネルを配置します。EQは左2列の下に横長で配置します。Ampのタイトルは他のパネルと同じ左上位置に固定し、その下にA・H・D・S・R・Sensの6ノブを横一列に均等配置します。上下・行間は標準の9.6pxに揃えます。FilterはF・Res・Amt・Sensを同じ行に並べます。Waveformは各Oscの行見出し、Filterはタイトルの右にドロップダウンを置きます。各エフェクタスロットはタイトル・種類の選択欄・↑／↓の交換ボタンを同じ行に置き、交換ボタンは右端に配置しX座標を3スロットで揃えます。DistortionはClipper選択欄とGain・Mixを同じ行に配置します。Delayは左にStereo方式の選択欄、中央にTime・Fdbkの縦列、右端に共通位置のMixを配置します。内部選択欄は縦方向の中央に置きます。選択欄の直上にタイトルを中央揃えで表示します。Timeは32物理pxの移動で音価を1段階変更します。Timeの各段階に目盛りを表示し、操作中のオーバーレイに音価名を表示します。EQはLow・Mid・Highの順に7ノブを横一列で均等配置します。Osc1/2/3の間は水平線、EQのLow/Mid/Highの間は垂直線で区切り、色と太さはパネルの枠線に揃えます。Phase・Clipper・Stereoのタイトルは共通の描画処理で、選択欄の直上に中央揃え・同じ文字サイズ・同じ間隔で表示します。淡いグリーンと白を基調とし、文字・指針・目盛りを濃い色で表示します。
@@ -684,7 +684,7 @@ Windowsではノブ操作の開始・終了でキーボードフォーカスを�
 選択肢・単位・整数tickの換算は`src/parameters.rs`で定義し、GUIとVST3 Controllerが共用します。
 VST3の `IPlugView` を直接実装し、WindowsではHWND、LinuxではX11EmbedWindowIDへ埋め込みます。
 Linuxではホストが `IPlugFrame` 経由で `Linux::IRunLoop` を提供する必要があります。Waylandへの直接埋め込みは未対応です。
-サイズは1076×778物理ピクセルで固定です。タイトルバーは76.8px高、EQは左2列の下段に配置しています。標準フォントとセクション見出しは19.2px、上部の製品名は26.4pxです。
+サイズは1076×768物理ピクセルで固定です。タイトルバーは67.2px高、EQは左2列の下段に配置しています。標準フォントとセクション見出しは19.2px、上部の製品名は26.4pxです。
 `python3 scripts/check-abi.py --gui`では、実ウィンドウを撮影した通常画面・選択状態・操作中・発音中の画像を`target/gui-panel.png`、`target/gui-choices.png`、`target/gui-overlay.png`、`target/gui-voices.png`へ保存します。
 Windowsでは、描画中に再描画と編集配送タイマーを意図的に再入させ、描画の延期と、描画終了後の編集通知を検証します。
 画面作成・描画・破棄と作成失敗時に、ホストのOpenGLコンテキストと描画先が復元されることも検証します。
@@ -712,8 +712,8 @@ EQの8設定はVST3の変更キューと状態保存へ接続し、内蔵Sineで
 
 ## 実装の参照先
 
-- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/integral-vsti/blob/415b743/src/parameters.rs)
-- [Voice合成後の処理順・遅延](https://github.com/predicatejp/integral-vsti/blob/415b743/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/integral-vsti/blob/415b743/src/effects.rs)
-- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/integral-vsti/blob/415b743/src/voice.rs)
-- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/integral-vsti/blob/415b743/src/plugin.rs)
-- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/integral-vsti/blob/415b743/src/editor.rs)
+- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/integral-vsti/blob/d5af496/src/parameters.rs)
+- [Voice合成後の処理順・遅延](https://github.com/predicatejp/integral-vsti/blob/d5af496/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/integral-vsti/blob/d5af496/src/effects.rs)
+- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/integral-vsti/blob/d5af496/src/voice.rs)
+- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/integral-vsti/blob/d5af496/src/plugin.rs)
+- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/integral-vsti/blob/d5af496/src/editor.rs)
