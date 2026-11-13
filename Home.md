@@ -28,6 +28,8 @@ Integralの操作・音源仕様、開発手順、技術調査をまとめてい
 
 ## 速度検証
 
+- [現行構成の標準性能回帰スイート：41ケース・実行検証](Standard-performance-suite-2026-11-13)
+
 - [音源全体の不要処理調査・個別比較（2026-11-02）](DSP-processing-audit-2026-11-02)
 
 - [ディストーションのADAA・FIR高速化（2026-11-02）](Distortion-performance-2026-11-02)

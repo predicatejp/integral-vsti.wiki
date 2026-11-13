@@ -3,6 +3,7 @@
 - [音源仕様・操作](Instrument-Reference)
 - [全ノブの設定・目盛検証](Knob-Settings-Audit)
 - [ビルド・検証・開発](Development)
+- [標準性能回帰スイート：41ケース](Standard-performance-suite-2026-11-13)
 
 **主要エフェクタ比較**
 
