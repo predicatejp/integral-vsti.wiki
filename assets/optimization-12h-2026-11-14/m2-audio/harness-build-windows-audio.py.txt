@@ -1,0 +1,12 @@
+from pathlib import Path
+import hashlib,json,subprocess,sys
+source=Path(sys.argv[1]).resolve()
+flags=['--edition=2024','-D','warnings','--target=x86_64-pc-windows-msvc','-C','opt-level=3','-C','panic=abort','-C','codegen-units=16','-C','target-feature=+crt-static','-C','linker=<llvm>/root/usr/lib/llvm-19/bin/lld-link','-C','linker-flavor=lld-link','-C','link-arg=-nodefaultlib:ucrt','-C','link-arg=-defaultlib:libucrt']
+for suffix in ['crt/lib/x86_64','sdk/lib/um/x86_64','sdk/lib/ucrt/x86_64']:
+ flags += ['-Lnative=<xwin>/xwin/'+suffix]
+subprocess.run(['rustc',*flags,'benchmarks/standard.rs','-o','audio.exe'],cwd=source,check=True)
+metadata=json.load(open(source/'metadata.json'))
+metadata['binary_sha256']=hashlib.sha256((source/'audio.exe').read_bytes()).hexdigest()
+metadata['flags']=[v.replace('<llvm>/root','<llvm-root>').replace('<xwin>/xwin','<windows-sdk-root>') for v in flags]
+(source/'windows-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
+print(source/'audio.exe')

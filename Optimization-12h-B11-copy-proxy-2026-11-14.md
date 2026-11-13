@@ -66,6 +66,6 @@ CPU 0へ固定し重い処理と排他実行。16条件×3方式を各ブロッ�
 - [全ブロック・順序・統計量・コンパイラ情報](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B11-copy-proxy/measurements.json)。
 - [parameter-copy-probe.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B11-copy-proxy/parameter-copy-probe.rs)。
 - [parameter-copy-probe.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B11-copy-proxy/parameter-copy-probe.py)。
-- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B11-copy-proxy/published-source-sha256.json)。import先・入出力の作業パスのみ相対化し、実測時の元ソースhashは測定JSONへ保存。
+- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B11-copy-proxy/published-source-sha256.json)。import先・入出力の作業用ルートを相対表記またはプレースホルダーへ置き換え、実測時の元ソースhashは測定JSONへ保存。
 
 実行用Pythonから参照する `baseline/scripts/bench-standard.py` は固定main `d937f28`のものを用いる。

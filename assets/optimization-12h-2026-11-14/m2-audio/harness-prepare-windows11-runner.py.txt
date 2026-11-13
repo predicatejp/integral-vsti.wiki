@@ -1,0 +1,13 @@
+from pathlib import Path
+import json,sys
+r=Path('<experiment>');src=Path(sys.argv[1]).resolve();dst=Path(sys.argv[2]).resolve();dst.mkdir(exist_ok=True)
+metadata=json.load(open(src/'windows-metadata.json'));(dst/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
+script='''#!/usr/bin/python3
+import os,sys
+binary=__EXE__
+args=[('Z:'+a.replace('/','\\\\')) if a.startswith('/') else a for a in sys.argv[1:]]
+env=dict(os.environ,WINEPREFIX=__PREFIX__,WINESERVER='<experiment>/profiling-tools/wine11/opt/wine-stable/bin/wineserver',WINEDEBUG='-all',WINEDLLOVERRIDES='winemenubuilder.exe=d')
+wine='<experiment>/profiling-tools/wine11/opt/wine-stable/bin/wine'
+os.execve(wine,[wine,binary,*args],env)
+'''.replace('__EXE__',repr(str(src/'audio.exe'))).replace('__PREFIX__',repr(str(r/'wine11-audio-prefix')))
+(dst/'audio').write_text(script);(dst/'audio').chmod(0o755)

@@ -15,9 +15,9 @@
 
 ## 直近の測定結果
 
-C21は固定mainとの比較で41ケースすべてが有意に短縮し、全41の平均生成時間が300 ns以内となった。最大はReverb Mix296.85 ns、Chorus Depth291.92 ns、Sine13.86 ns。境界に近い条件の余裕を増やす改善を続ける。
+C24は固定mainとの比較で41ケースすべてが有意に短縮し、全41の平均と各ブロックの生成時間が300 ns未満となった。最大平均はReverb Mix296.92 ns（最大ブロック298.39 ns）、Chorus Depth291.51 ns、Sine13.71 ns。境界に近い条件の余裕を増やす改善を続ける。
 
-Windows MSVCコードのC16をWine 11で実行した比較も全41ケースが有意に短縮した。4ケースは300 nsを超え、最大はCutoff Amount353.20 nsだった。Windows向けの生成コードも引き続き調べる。
+Windows MSVCコードのC23をWine 11で実行した比較も全41ケースが有意に短縮した。4ケースは300 nsを超え、最大はReverb Mix345.79 nsだった。Windows向けの生成コードと、同じカットオフ計算をボイス間で共有する方式を引き続き調べる。
 
 C16の標準演奏123条件・全スロット270条件・追加348条件は、固定mainとfloat64・float32の両方が一致した。各測定の条件と全データは下記の個別ページに記録する。
 
@@ -27,10 +27,12 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | --- | --- | --- |
 | [A1-effects-shortcut：エフェクトだけの変更でVoice判定を省く](Optimization-12h-A1-effects-shortcut-2026-11-14) | エフェクト設定だけの変更でもVoice関連グループを走査する。 | 不採用 |
 | [A10-chorus-inline：Chorus換算関数だけをinline化](Optimization-12h-A10-chorus-inline-2026-11-14) | Chorusの線形換算にslot位置の動的参照と関数呼出しが残る。 | 棄却 |
-| [A11-master-exp2：Master音量を2の指数で換算](Optimization-12h-A11-master-exp2-2026-11-14) | Master Volumeの変更ごとに10の汎用powfを計算する。 | Windows速度比較待ち |
+| [A11-master-exp2：Master音量を2の指数で換算](Optimization-12h-A11-master-exp2-2026-11-14) | Master Volumeの変更ごとに10の汎用powfを計算する。 | 両OS共通での採用は見送り |
 | [A12-synth-typed：Synthの固定パラメーター換算を特殊化](Optimization-12h-A12-synth-typed-2026-11-14) | 種別がコンパイル時に既知の設定も汎用のindex検索を経由する。 | 不採用 |
 | [A13-amount-typed：Cutoff Amountの換算だけを特殊化](Optimization-12h-A13-amount-typed-2026-11-14) | 固定indexの全置換ではAmountが短縮する一方でModが悪化した。 | 採用根拠なし |
 | [A14-gain-proxy：Master Gainの指数換算を両OSで比較](Optimization-12h-A14-gain-proxy-2026-11-14) | 音量automationで繰り返すdBの指数換算を短縮する。 | Linuxはpow10 6.84→exp2 2.10/exp 2.64 ns |
+| [A15-master-exp-linux：Master Gainの自然指数換算をLinux全体で比較](Optimization-12h-A15-master-exp-linux-2026-11-14) | 両OSで速いexp式を実際のSynthへ適用したとき、係数換算の短縮が残るか。 | 1短縮・39差未検出・1悪化 |
+| [A15-master-exp-windows：Master Gainの自然指数換算をWindows全体で比較](Optimization-12h-A15-master-exp-windows-2026-11-14) | Windowsの重いpow10換算をexpへ置き換え、実際のVolume automationを短縮できるか。 | 2短縮・39差未検出・0悪化 |
 | [A2-eq-cache：変更していないEQ設定の実値を再利用する](Optimization-12h-A2-eq-cache-2026-11-14) | EQの1項目の変更で、他の周波数やQも指数換算し直している。 | 統合候補 |
 | [A3-group-fold：パラメーター群の比較をSIMD化](Optimization-12h-A3-group-fold-2026-11-14) | 未変更のf64配列を要素ごとに分岐して比較している。 | 単独採用しない |
 | [A4-inline：正規化換算のインライン展開](Optimization-12h-A4-inline-2026-11-14) | 定数のパラメーター番号でも換算関数への呼出しが残る。 | 棄却 |
@@ -45,6 +47,8 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [B12-cutoff-amount：Cutoff AmountだけをVoiceへ配送](Optimization-12h-B12-cutoff-amount-2026-11-14) | Amountだけの変更でも全VoiceへAHDSR設定を複製し、Envelope入力の同値比較を繰り返す。 | 採用候補 |
 | [B14-windows-cutoff-cache：Windowsの複数Voiceだけでcutoff倍率を共有](Optimization-12h-B14-windows-cutoff-cache-2026-11-14) | Windowsでは同一cutoff量の指数計算の共有が大きく効くが、単音とLinuxの追加費用を避けたい。 | 統合検証候補 |
 | [B14-windows-cutoff-cache-linux：Windows限定cacheのLinux側を比較](Optimization-12h-B14-windows-cutoff-cache-linux-2026-11-14) | Windowsへの共有cache追加がLinuxのコード生成や性能へ影響しないかを確認する。 | 全41ケースで差未検出、全410音声ペアbit一致 |
+| [B15-windows-cutoff-local：Voice間のcutoff cacheをサンプル内の局所変数へ移す](Optimization-12h-B15-windows-cutoff-local-2026-11-14) | 同一サンプル内のVoice間で共有すれば、SynthStateの16 B追加と配置変更を避けられるか。 | 4短縮・35差未検出・2悪化 |
+| [B16-windows-cutoff-block：Windowsの定常区間でもVoice間のcutoff倍率を共有](Optimization-12h-B16-windows-cutoff-block-2026-11-14) | 固定設定の多音PADでは、単sample入口を使わず各Voiceが同じcutoff倍率を重複計算している。 | 有望候補 |
 | [B2-mask：設定変更マスクを共有](Optimization-12h-B2-mask-2026-11-14) | 同じ134値の変更位置をSynthとEffectsで繰り返し判定している。 | 9ケースで短縮、Cutoffが1.33 ns悪化 |
 | [B2-multi：共有maskの複数設定同時変更](Optimization-12h-B2-multi-2026-11-14) | 単項目の変更に偏らず、複数群が同時に変わる場合を確認する。 | 複数変更4ケースで短縮、未変更setterは差未検出 |
 | [B3-mask16：16値ずつ設定変更を集約](Optimization-12h-B3-mask16-2026-11-14) | 8値packでは上半分を使わずmovemaskと結合が繰り返される。 | 12ケースで短縮、29ケースは差未検出 |
@@ -76,6 +80,7 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [C17-chorus-depth：Chorus Depthの直接更新までを統合](Optimization-12h-C17-chorus-depth-2026-11-14) | Chorus Depthの連続操作を300 nsの境界からさらに短縮する。 | 固定mainとの全41比較で全ケースが有意に短縮し、全410音声ペアが一致 |
 | [C21-padding-block：設定更新と系列遅延の削減を統合](Optimization-12h-C21-padding-block-2026-11-14) | 残る300 ns近辺の処理を短縮し、軽い通常音色も改善する。 | 固定mainとの全41比較で全ケースが有意に短縮、全410音声ペアが一致 |
 | [C23-Windows：設定更新の削減をWindows向け統合版で比較](Optimization-12h-C23-Windows-2026-11-14) | Windows用コードで残る300 ns超の条件を最新の統合版で確認する。 | 全41ケースで有意に短縮 |
+| [C24-distortion-fade：通常Distortionの不要な乗算省略を統合](Optimization-12h-C24-distortion-fade-2026-11-14) | 元の数値を維持しながら全41ケースを300 nsの目標より短くする。 | 固定mainとの比較で全41ケースが有意に短縮、全410音声ペアが一致 |
 | [D2-eq-sample：単サンプル生成時のEQ Off呼出しを省く](Optimization-12h-D2-eq-sample-2026-11-14) | EQ Offでも単サンプルごとにEQ関数を呼び出している。 | 採用保留 |
 | [E00-baseline：基準実装の所要時間とA/A対照](Optimization-12h-E00-baseline-2026-11-14) | 現行41ケースの目標との差を明確にし、実装が同じ場合の測定変動を確認する。 | 全41ケースで有意差を検出せず、出力fingerprintも一致した |
 | [E1-conversions：エフェクトの係数換算を項目別に省く](Optimization-12h-E1-conversions-2026-11-14) | Mixだけの変更でもDecayやDampingなどの係数を換算している。 | 棄却 |
@@ -117,7 +122,9 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [E53-delay-split：Delayの整数位置と小数部を時間変更時に分割](Optimization-12h-E53-delay-split-2026-11-14) | 一定のDelay Timeでも毎sampleでfloat→u32、u32→float、小数部の差引きを繰り返す。 | 保留 |
 | [E55-drive-exp2：Distortion Gainをexp2で換算](Optimization-12h-E55-drive-exp2-2026-11-14) | Gainの連続変更では10の累乗による振幅換算が毎sample発生する。 | 採用保留 |
 | [E56-distortion-fade：Distortionの通常時のfade乗算を省く](Optimization-12h-E56-distortion-fade-2026-11-14) | 単一sample経路ではClipper切替中でなくてもWet×Mixへfade=1を掛ける。 | 統合比較候補 |
+| [E57-compressor-math：エフェクトの指数・対数を両OSで比較](Optimization-12h-E57-compressor-math-2026-11-14) | 圧縮ゲインや検出音量の数学関数が毎サンプルの固定費となる。 | Windowsのgainはexpが約24.47 ns短縮、Linuxの同変更は悪化 |
 | [E6-slots-borrow：slot定義配列のコピーを省く](Optimization-12h-E6-slots-borrow-2026-11-14) | setter内で720 byteの定数表をコピーしている。 | 単独採用しない |
+| [E60-compressor-windows-exp：WindowsのCompressorゲイン復元にexpを使う](Optimization-12h-E60-compressor-windows-exp-2026-11-14) | Windowsの標準数学関数ではexp2による圧縮ゲイン復元が毎sampleの固定費となる。単体比較はexp2約27.4ns、exp約2.93nsだった。 | 統合比較候補 |
 | [E7-slot-dispatch：slot別設定更新を固定indexへ展開](Optimization-12h-E7-slot-dispatch-2026-11-14) | slot定義のコピーと不連続indexの再走査が繰り返される。 | 統合候補 |
 | [E8-eq-amplitude：EQのgain倍率を保持](Optimization-12h-E8-eq-amplitude-2026-11-14) | 周波数だけの変更でもgainの指数換算を繰り返す。 | 7ケースで有意な改善を検出せず、24 byteの状態追加を採用しない |
 | [E9-selective-conversion：未変更の種類とDelay換算を省く](Optimization-12h-E9-selective-conversion-2026-11-14) | 他のエフェクト設定の変更でslot種類とDelayも換算している。 | 統合候補 |
@@ -161,14 +168,20 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [V36-math-runtime：Windowsの指数換算費用を切り分ける](Optimization-12h-V36-math-runtime-2026-11-14) | Windowsの連続カットオフ処理がLinuxより重い。 | Windows exp2は26〜27 ns、exp換算は約2.91 ns |
 | [V37-windows-cutoff-exp：Windowsの動的カットオフ倍率をexpで求める](Optimization-12h-V37-windows-cutoff-exp-2026-11-14) | Windows CRTのexp2は動的カットオフ倍率の更新1回に約26〜27nsを要する。標準Padの複数Voiceでは反復費用が支配的になる。 | Windows全41条件の10ブロック比較で11短縮・27差未検出・3悪化 |
 | [V38-unison-slices：SSE2ユニゾンの反復を同長sliceで処理](Optimization-12h-V38-unison-slices-2026-11-14) | 通常波形の2ユニゾン読出しは固定配列をindexで参照しており、反復ごとに範囲検査が残る可能性がある。 | 全41条件の10対応ブロックで短縮0・差未検出34・悪化7 |
+| [V39-unison-avx：4ユニゾンのAVX補間](Optimization-12h-V39-unison-avx-2026-11-14) | 通常波形のユニゾン読出しで、2laneのSSE2より並列幅を広げられるか検証する。 | 全41条件の10対応ブロックは短縮5・差未検出13・悪化23 |
 | [V4-sine-cast：Sineの範囲既知キャスト](Optimization-12h-V4-sine-cast-2026-11-14) | 範囲が既知のfloat→int変換に飽和判定が残る。 | 棄却 |
+| [V40-oscillator-layout：Oscillatorのホットフィールドを近接配置](Optimization-12h-V40-oscillator-layout-2026-11-14) | 通常サンプル生成で使用する位相・増分・ユニゾン数・波形テーブルが別々のキャッシュラインに位置する。 | 全41条件の10対応ブロックで短縮0・差未検出40・悪化1 |
+| [V41-sine-grid：正弦波の象限と補間区間を1回の整数変換で取得](Optimization-12h-V41-sine-grid-2026-11-14) | 正弦波の通常読出しでは象限と四半周期の補間セルを別々にfloatから整数へ変換している。 | 全41条件の10対応ブロックで短縮3・差未検出35・悪化3 |
+| [V42-remove-raw-pm：製品が使用しない生波形PM経路の削除](Optimization-12h-V42-remove-raw-pm-2026-11-14) | 通常発音でも位相offsetを整数化・小数化し、非ゼロoffsetをwrapする経路が残っていた。製品のVoiceはModが有効なら必ずADAA2を選び、無効時のoffsetは±0である。 | Linux全41条件の10対応ブロックで短縮16・差未検出25・悪化0 |
+| [V43-remove-raw-pm-windows：未使用の生波形PM削除：Windows比較](Optimization-12h-V43-remove-raw-pm-windows-2026-11-14) | 通常発音でも位相offsetを整数化・小数化し、非ゼロoffsetをwrapする経路が残っていた。製品のVoiceはModが有効なら必ずADAA2を選び、無効時のoffsetは±0である。 | Windows MSVC/Wine11の全41条件・10対応ブロックで短縮22・差未検出19・悪化0 |
+| [V44-filter-two-stages：SVFの1段目と2段目を固定添字で明示](Optimization-12h-V44-filter-two-stages-2026-11-14) | Filterの段数は1または2なのに、動的添字のloopで両段を処理している。添字とloop末尾の判定を省けるか調べる。 | 全41条件の10対応ブロックで短縮2・差未検出22・悪化17 |
 | [V5-table-cache：波形表の位置と長さを保持](Optimization-12h-V5-table-cache-2026-11-14) | 選択した波形表の位置と長さを繰り返し参照する。 | 棄却 |
 | [V6-prepared-entry：単sample入口で準備済み経路を選ぶ](Optimization-12h-V6-prepared-entry-2026-11-14) | 発振器準備済みでも単sample生成が一般経路を通る。 | 棄却 |
 | [V7-prewarp-hybrid：小さい引数のプリワープを短縮](Optimization-12h-V7-prewarp-hybrid-2026-11-14) | 小さい引数でも長い有理式を評価している。 | 6短縮、Sineが0.69 ns悪化 |
 | [V8-direct-output：発振器の出力配列への直接書込み](Optimization-12h-V8-direct-output-2026-11-14) | 波形ごとの生成結果からOscillatorSampleへの配列コピーがある。 | 17短縮、位相変調が2.24 ns悪化 |
 | [V9-direct-periodic：通常周期波だけ出力先を共通化](Optimization-12h-V9-direct-periodic-2026-11-14) | 直接書込みの位相変調経路への影響を切り分ける。 | 棄却 |
 
-[音声誤差の追加検証](Optimization-12h-Audio-2026-11-14)／[大振幅の丸め誤差](Optimization-12h-Extreme-audio-2026-11-14)／[命令数の内訳](Optimization-12h-Profile-2026-11-14)／[測定品質と中断試行](Optimization-12h-Measurement-quality-2026-11-14)
+[音声誤差の追加検証](Optimization-12h-Audio-2026-11-14)／[大振幅の丸め誤差](Optimization-12h-Extreme-audio-2026-11-14)／[Windows cutoff換算の誤差](Optimization-12h-M2-audio-2026-11-14)／[命令数の内訳](Optimization-12h-Profile-2026-11-14)／[測定品質と中断試行](Optimization-12h-Measurement-quality-2026-11-14)
 
 ## 基準測定からの優先課題
 

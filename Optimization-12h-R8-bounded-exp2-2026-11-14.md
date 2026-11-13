@@ -50,6 +50,6 @@ estrin maxabs=8.88178419700125232e-15 maxrel=6.33442654797998172e-16 maxulp=5 rm
 - [probe.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R8-bounded-exp2/probe.rs)。
 - [run.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R8-bounded-exp2/run.py)。
 - [generation.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R8-bounded-exp2/generation.json)。
-- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R8-bounded-exp2/published-source-sha256.json)。import先・入出力の作業パスのみ相対化し、実測時の元ソースhashは測定JSONへ保存。
+- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R8-bounded-exp2/published-source-sha256.json)。import先・入出力の作業用ルートを相対表記またはプレースホルダーへ置き換え、実測時の元ソースhashは測定JSONへ保存。
 
 実行用Pythonから参照する `baseline/scripts/bench-standard.py` は固定main `d937f28`のものを用いる。

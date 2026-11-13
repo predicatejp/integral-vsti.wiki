@@ -21,6 +21,6 @@ Rust 1.99.1、Linux x86_64、opt-level=3、codegen-units=16、panic=abortで静�
 ## 再現資料
 
 - [全ブロック・順序・統計量・コンパイラ情報](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R9-borrowed-setter/measurements.json)。
-- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R9-borrowed-setter/published-source-sha256.json)。import先・入出力の作業パスのみ相対化し、実測時の元ソースhashは測定JSONへ保存。
+- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R9-borrowed-setter/published-source-sha256.json)。import先・入出力の作業用ルートを相対表記またはプレースホルダーへ置き換え、実測時の元ソースhashは測定JSONへ保存。
 
 実行用Pythonから参照する `baseline/scripts/bench-standard.py` は固定main `d937f28`のものを用いる。

@@ -59,6 +59,6 @@ x=−4〜4を1048577点で比較した。基準は同じOS上の公開exp2。
 - [run-math-runtime-probe-cutoff.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V36-math-runtime/run-math-runtime-probe-cutoff.py)。
 - [build-math-runtime-probe.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V36-math-runtime/build-math-runtime-probe.py)。
 - [build-math-runtime-probe-cutoff.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V36-math-runtime/build-math-runtime-probe-cutoff.py)。
-- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V36-math-runtime/published-source-sha256.json)。import先・入出力の作業パスのみ相対化し、実測時の元ソースhashは測定JSONへ保存。
+- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V36-math-runtime/published-source-sha256.json)。import先・入出力の作業用ルートを相対表記またはプレースホルダーへ置き換え、実測時の元ソースhashは測定JSONへ保存。
 
 実行用Pythonから参照する `baseline/scripts/bench-standard.py` は固定main `d937f28`のものを用いる。

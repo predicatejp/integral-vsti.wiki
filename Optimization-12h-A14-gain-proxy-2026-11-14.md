@@ -55,6 +55,6 @@ WindowsはMSVCのstatic UCRTとWine 11.0、LinuxはGNU環境。定数のmuteは�
 - [master-gain-probe.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/A14-gain-proxy/master-gain-probe.rs)。
 - [build-master-gain-probe.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/A14-gain-proxy/build-master-gain-probe.py)。
 - [master-gain-probe.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/A14-gain-proxy/master-gain-probe.py)。
-- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/A14-gain-proxy/published-source-sha256.json)。import先・入出力の作業パスのみ相対化し、実測時の元ソースhashは測定JSONへ保存。
+- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/A14-gain-proxy/published-source-sha256.json)。import先・入出力の作業用ルートを相対表記またはプレースホルダーへ置き換え、実測時の元ソースhashは測定JSONへ保存。
 
 実行用Pythonから参照する `baseline/scripts/bench-standard.py` は固定main `d937f28`のものを用いる。
