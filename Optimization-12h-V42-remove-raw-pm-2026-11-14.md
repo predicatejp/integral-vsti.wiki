@@ -8,7 +8,7 @@
 
 ## 変更と評価
 
-OscillatorInputのfalseを位相変調なし、trueをADAA2付き変調へ統一し、無変調時は保持位相を直接読む。不要なcast・offset判定・wrap loopを削除。Voiceの単発・系列3箇所に不変条件のdebug_assertを置き、debug_assert有効でOsc33/Voice12/Synth25試験に成功。2ファイル+11/−36行、State不変。
+OscillatorInputのfalseを位相変調なし、trueをADAA2付き変調へ統一し、無変調時は保持位相を直接読む。不要なcast・offset判定・wrap loopを削除。Voiceの単発・系列3箇所に不変条件のdebug_assertを置き、debug_assert有効でOsc33/Voice12/Synth25試験に成功。2ファイル+11/−36行、State不変。 同じLinux opt3/16CGUハーネスで、通常多ユニゾンの生成コードは2951→2282 B（−22.7%）、単発は534→451 B（−15.5%）へ縮小した。
 
 Linux全41条件の10対応ブロックで短縮16・差未検出25・悪化0。three-osc-keys−3.617ns、Pan−2.977ns、Chorus automation−2.697ns、Resonance−2.346ns、slow-pad−1.694ns。全410音声ハッシュ一致。小さいコードで不要処理を除ける採用候補とし、Windowsでも別途比較する。
 

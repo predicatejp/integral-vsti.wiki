@@ -12,13 +12,17 @@
 - Dual：数値差分と保存すべきbit差分を同時に2 maskへ圧縮し、立ったbitの位置だけ保存する。
 - Sign：数値差分と符号bit変更の有無を同時に求める。符号が変われば全コピー、それ以外は数値変更位置だけ保存する。
 
-追加の持続状態は設けない。±0だけが異なる場合は保存せず、他の数値変更が同時にあれば±0のbitも保存する。NaNは同payloadでも数値変更とする。全134位置・7種類の値組・別位置の同時±0変更・逆方向・全値変更で、この既存契約をbit単位で検証した。
+追加の持続状態は設けない。±0だけが異なる場合は保存せず、他の数値変更が同時にあれば±0のbitも保存する。NaNは同payloadでも数値変更とする。全134位置・7種類の値組・別位置の同時±0変更・逆方向・全値変更で、従来の内部保存の挙動をbit単位で検証した。
 
 ## 結果
 
 採用しない。Dualは全16条件で悪化、Signは15条件で悪化・1条件で差未検出だった。単一値変更のFullは約23.48 ns、Dualは約26.5〜26.7 ns、Signは約24.1〜24.3 nsとなった。無変更は14.49 nsから22.69/20.43 nsへ悪化した。コピー位置を特定し、符号付きゼロの保存を保証する追加処理が、全コピーで省ける費用を上回る。
 
 ![snapshot保存の比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B11-copy-proxy/parameter-copy-probe.svg)
+
+## 保存要件の再確認
+
+DSPのsnapshotとは別に、VST3保存とController値はatomicのSharedParametersへ保持される。Synthesizer::parameters()はautomationの未変更値を補完するためだけに使われ、getStateはprocessor_parameters.snapshot()を保存する。元実装も±0だけの変更では古い符号を維持する。したがって、本比較で保守的に要求した内部snapshotの全bit一致は外部保存の要件ではない。R12では外部保存と生成音声を維持し、内部±0の符号一致を要求せずnumeric maskだけを使う方式を比較する。
 
 ## 条件と全結果
 
