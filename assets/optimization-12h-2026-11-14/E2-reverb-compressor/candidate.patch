@@ -1,0 +1,257 @@
+--- a/src/compressor.rs
++++ b/src/compressor.rs
+@@ -35,6 +35,8 @@
+     makeup_gain: f64,
+     /// knee下端の線形振幅。無圧縮域では対数計算を省く。
+     lower_gain: f64,
++    /// Ratioによる圧縮勾配と、二次Kneeの係数。
++    curve: [f64; 2],
+ }
+ 
+ #[cfg_attr(test, derive(Clone))]
+@@ -56,6 +58,7 @@
+                 makeup_gain: 10.0_f64.powf(parameters.makeup_db / 20.0),
+                 lower_gain: 10.0_f64
+                     .powf((parameters.threshold_db - parameters.knee_db * 0.5) / 20.0),
++                curve: compression_curve(parameters),
+             },
+         }
+     }
+@@ -74,6 +77,10 @@
+         true
+     }
+ 
++    pub fn parameters(&self) -> CompressorParameters {
++        self.state.parameters
++    }
++
+     pub fn set_parameters(&mut self, parameters: CompressorParameters) {
+         let sample_rate = self.state.sample_rate;
+         let old = self.state.parameters;
+@@ -89,6 +96,9 @@
+         if parameters.threshold_db != old.threshold_db || parameters.knee_db != old.knee_db {
+             self.state.lower_gain =
+                 10.0_f64.powf((parameters.threshold_db - parameters.knee_db * 0.5) / 20.0);
++        }
++        if parameters.ratio != old.ratio || parameters.knee_db != old.knee_db {
++            self.state.curve = compression_curve(parameters);
+         }
+         self.state.parameters = parameters;
+     }
+@@ -105,11 +115,11 @@
+         } else {
+             let over = 20.0 * peak.log10() - p.threshold_db;
+             let curve = if p.knee_db > 0.0 && over < p.knee_db * 0.5 {
+-                (over + p.knee_db * 0.5).powi(2) / (2.0 * p.knee_db)
++                (over + p.knee_db * 0.5).powi(2) * self.state.curve[1]
+             } else {
+                 over
+             };
+-            curve * (1.0 - 1.0 / p.ratio)
++            curve * self.state.curve[0]
+         };
+         let coefficient = self.state.coefficients[usize::from(target <= self.state.reduction_db)];
+         self.state.reduction_db = target + coefficient * (self.state.reduction_db - target);
+@@ -122,6 +132,17 @@
+         let mixed_gain = (1.0 - p.mix) + gain * p.mix;
+         input.map(|sample| sample * mixed_gain)
+     }
++}
++
++fn compression_curve(parameters: CompressorParameters) -> [f64; 2] {
++    [
++        1.0 - 1.0 / parameters.ratio,
++        if parameters.knee_db > 0.0 {
++            1.0 / (2.0 * parameters.knee_db)
++        } else {
++            0.0
++        },
++    ]
+ }
+ 
+ fn coefficient(ms: f64, sample_rate: f64) -> f64 {
+--- a/src/effects.rs
++++ b/src/effects.rs
+@@ -308,11 +308,23 @@
+     ) {
+         for (slot, indices) in EFFECT_SLOTS.into_iter().enumerate() {
+             if indices.into_iter().any(|i| values[i] != previous[i]) {
++                // 非線形換算は変更された操作値だけに適用し、他の値は実単位で保持する。
++                let plain = |i: usize, current| {
++                    if values[i] != previous[i] {
++                        parameters::to_plain(i, values[i])
++                    } else {
++                        current
++                    }
++                };
+                 if indices[8..12].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .reverb
+-                        .set_parameters(parameters::reverb(values, slot));
++                    let reverb = &mut self.state.slots[slot].state.reverb;
++                    let current = reverb.parameters();
++                    reverb.set_parameters(ReverbParameters {
++                        decay_seconds: plain(indices[8], current.decay_seconds),
++                        damping_hz: plain(indices[9], current.damping_hz),
++                        size: parameters::to_plain(indices[10], values[indices[10]]) / 100.0,
++                        mix: values[indices[11]],
++                    });
+                 }
+                 if indices[12..18].iter().any(|&i| values[i] != previous[i]) {
+                     self.state.slots[slot]
+@@ -321,23 +333,39 @@
+                         .set_parameters(parameters::chorus(values, slot));
+                 }
+                 if indices[18..23].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .phaser
+-                        .set_parameters(parameters::phaser(values, slot));
++                    let phaser = &mut self.state.slots[slot].state.phaser;
++                    let current = phaser.parameters();
++                    phaser.set_parameters(PhaserParameters {
++                        center_hz: plain(indices[18], current.center_hz),
++                        depth_cents: parameters::to_plain(indices[19], values[indices[19]]),
++                        rate_hz: parameters::to_plain(indices[20], values[indices[20]]),
++                        feedback: parameters::to_plain(indices[21], values[indices[21]]) / 100.0,
++                        mix: values[indices[22]],
++                    });
+                 }
+                 if indices[23..].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .compressor
+-                        .set_parameters(parameters::compressor(values, slot));
+-                }
+-                // 他のエフェクト設定変更でDistortionのGain換算をやり直さない。
+-                let distortion = if indices[1..4].iter().any(|&i| values[i] != previous[i]) {
+-                    parameters::distortion(values, slot)
+-                } else {
+-                    self.state.slots[slot].state.parameters
+-                };
++                    let compressor = &mut self.state.slots[slot].state.compressor;
++                    let current = compressor.parameters();
++                    compressor.set_parameters(CompressorParameters {
++                        threshold_db: parameters::to_plain(indices[23], values[indices[23]]),
++                        ratio: parameters::to_plain(indices[24], values[indices[24]]),
++                        attack_ms: plain(indices[25], current.attack_ms),
++                        release_ms: plain(indices[26], current.release_ms),
++                        knee_db: parameters::to_plain(indices[27], values[indices[27]]),
++                        makeup_db: parameters::to_plain(indices[28], values[indices[28]]),
++                        mix: values[indices[29]],
++                    });
++                }
++                let mut distortion = self.state.slots[slot].state.parameters;
++                if values[indices[1]] != previous[indices[1]] {
++                    distortion.clipper = parameters::CLIPPER_TYPES
++                        [parameters::to_plain(indices[1], values[indices[1]]) as usize];
++                }
++                if values[indices[2]] != previous[indices[2]] {
++                    distortion.gain =
++                        10.0_f64.powf(parameters::to_plain(indices[2], values[indices[2]]) / 20.0);
++                }
++                distortion.mix = values[indices[3]];
+                 self.state.slots[slot].set_parameters(
+                     parameters::EFFECT_TYPES
+                         [parameters::to_plain(indices[0], values[indices[0]]) as usize],
+@@ -416,6 +444,39 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++
++    #[test]
++    fn incremental_parameters_match_full_conversion() {
++        let mut effects = Effects::new();
++        let mut values = parameters::defaults();
++        for indices in EFFECT_SLOTS {
++            for index in indices {
++                for value in [0.0, 0.13, 0.5, 0.99, 1.0] {
++                    let previous = values;
++                    values[index] = value;
++                    effects.set_parameters(&values, &previous);
++                    for (slot, effect) in effects.state.slots.iter().enumerate() {
++                        let distortion = parameters::distortion(&values, slot);
++                        assert_eq!(effect.state.parameters.clipper, distortion.clipper);
++                        assert_eq!(effect.state.parameters.gain, distortion.gain);
++                        assert_eq!(effect.state.parameters.mix, distortion.mix);
++                        assert_eq!(
++                            effect.state.reverb.parameters(),
++                            parameters::reverb(&values, slot)
++                        );
++                        assert_eq!(
++                            effect.state.phaser.parameters(),
++                            parameters::phaser(&values, slot)
++                        );
++                        assert!(
++                            effect.state.compressor.parameters()
++                                == parameters::compressor(&values, slot)
++                        );
++                    }
++                }
++            }
++        }
++    }
+ 
+     fn configured(mask: usize) -> ([f64; parameters::COUNT], Effects) {
+         let mut values = parameters::defaults();
+--- a/src/phaser.rs
++++ b/src/phaser.rs
+@@ -78,6 +78,10 @@
+         self.reset();
+         true
+     }
++    pub fn parameters(&self) -> PhaserParameters {
++        self.state.parameters
++    }
++
+     pub fn set_parameters(&mut self, p: PhaserParameters) {
+         let old = self.state.parameters;
+         self.state.parameters = p;
+--- a/src/reverb.rs
++++ b/src/reverb.rs
+@@ -104,6 +104,10 @@
+         self.state.sample_rate == sample_rate && sample_rate >= 44100.0
+     }
+ 
++    pub fn parameters(&self) -> ReverbParameters {
++        self.state.parameters
++    }
++
+     pub fn set_parameters(&mut self, parameters: ReverbParameters) {
+         let old = self.state.parameters;
+         self.state.parameters = parameters;
+@@ -159,20 +163,23 @@
+             self.state.sample_rate >= 44100.0,
+             "prepare before processing"
+         );
+-        let mut feedback = [0.; 8];
+-        let mut wet = [0.; 2];
+-        for (i, value) in feedback.iter_mut().enumerate() {
+-            let delayed = if self.state.warmup[i] == 0 {
++        let delayed: [f64; 8] = std::array::from_fn(|i| {
++            if self.state.warmup[i] == 0 {
+                 self.state.lines[i][self.state.cursors[i]]
+             } else {
+                 self.state.warmup[i] -= 1;
+                 0.
+-            };
+-            wet[0] += OUTPUT_LEFT[i] * delayed;
+-            wet[1] += OUTPUT_RIGHT[i] * delayed;
+-            self.state.low[i] += self.state.damping * (delayed - self.state.low[i]);
+-            *value = self.state.low[i] * self.state.gains[i];
+-        }
++            }
++        });
++        let mut wet = [0.; 2];
++        for (i, value) in delayed.into_iter().enumerate() {
++            wet[0] += OUTPUT_LEFT[i] * value;
++            wet[1] += OUTPUT_RIGHT[i] * value;
++        }
++        let feedback: [f64; 8] = std::array::from_fn(|i| {
++            self.state.low[i] += self.state.damping * (delayed[i] - self.state.low[i]);
++            self.state.low[i] * self.state.gains[i]
++        });
+         let reflected = feedback.iter().sum::<f64>() * 0.25;
+         for (i, value) in feedback.into_iter().enumerate() {
+             self.state.lines[i][self.state.cursors[i]] =

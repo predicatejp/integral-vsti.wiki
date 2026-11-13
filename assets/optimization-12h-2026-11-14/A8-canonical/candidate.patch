@@ -1,0 +1,90 @@
+diff --git a/src/parameters.rs b/src/parameters.rs
+index b6be523..901d68b 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -997,8 +997,8 @@ pub fn eq(values: &[f64; COUNT]) -> crate::eq::EqParameters {
+ pub fn distortion(values: &[f64; COUNT], slot: usize) -> DistortionParameters {
+     let [_, clipper, gain, mix, ..] = EFFECT_SLOTS[slot];
+     DistortionParameters {
+-        clipper: CLIPPER_TYPES[to_plain(clipper, values[clipper]) as usize],
+-        gain: 10.0_f64.powf(to_plain(gain, values[gain]) / 20.0),
++        clipper: CLIPPER_TYPES[to_plain(31, values[clipper]) as usize],
++        gain: 10.0_f64.powf(to_plain(32, values[gain]) / 20.0),
+         mix: values[mix],
+     }
+ }
+@@ -1006,8 +1006,8 @@ pub fn distortion(values: &[f64; COUNT], slot: usize) -> DistortionParameters {
+ pub fn delay(values: &[f64; COUNT], slot: usize) -> crate::delay::DelayParameters {
+     let [_, _, _, _, beat, feedback, mix, stereo, ..] = EFFECT_SLOTS[slot];
+     crate::delay::DelayParameters {
+-        division: to_plain(beat, values[beat]) as usize,
+-        stereo: DELAY_STEREO_MODES[to_plain(stereo, values[stereo]) as usize],
++        division: to_plain(51, values[beat]) as usize,
++        stereo: DELAY_STEREO_MODES[to_plain(60, values[stereo]) as usize],
+         feedback: values[feedback],
+         mix: values[mix],
+     }
+@@ -1016,9 +1016,9 @@ pub fn delay(values: &[f64; COUNT], slot: usize) -> crate::delay::DelayParameter
+ pub fn reverb(values: &[f64; COUNT], slot: usize) -> crate::reverb::ReverbParameters {
+     let [_, _, _, _, _, _, _, _, decay, damping, size, mix, ..] = EFFECT_SLOTS[slot];
+     crate::reverb::ReverbParameters {
+-        decay_seconds: to_plain(decay, values[decay]),
+-        damping_hz: to_plain(damping, values[damping]),
+-        size: to_plain(size, values[size]) / 100.0,
++        decay_seconds: to_plain(63, values[decay]),
++        damping_hz: to_plain(64, values[damping]),
++        size: to_plain(65, values[size]) / 100.0,
+         mix: values[mix],
+     }
+ }
+@@ -1027,11 +1027,11 @@ pub fn chorus(values: &[f64; COUNT], slot: usize) -> crate::chorus::ChorusParame
+     let [time, depth, rate, detune, feedback, mix] =
+         [12, 13, 14, 15, 16, 17].map(|i| EFFECT_SLOTS[slot][i]);
+     crate::chorus::ChorusParameters {
+-        time_ms: to_plain(time, values[time]),
+-        depth_ms: to_plain(depth, values[depth]),
+-        rate_hz: to_plain(rate, values[rate]),
+-        detune: to_plain(detune, values[detune]),
+-        feedback: to_plain(feedback, values[feedback]) / 100.0,
++        time_ms: to_plain(75, values[time]),
++        depth_ms: to_plain(76, values[depth]),
++        rate_hz: to_plain(77, values[rate]),
++        detune: to_plain(78, values[detune]),
++        feedback: to_plain(79, values[feedback]) / 100.0,
+         mix: values[mix],
+     }
+ }
+@@ -1039,10 +1039,10 @@ pub fn chorus(values: &[f64; COUNT], slot: usize) -> crate::chorus::ChorusParame
+ pub fn phaser(values: &[f64; COUNT], slot: usize) -> crate::phaser::PhaserParameters {
+     let [center, depth, rate, feedback, mix] = [18, 19, 20, 21, 22].map(|i| EFFECT_SLOTS[slot][i]);
+     crate::phaser::PhaserParameters {
+-        center_hz: to_plain(center, values[center]),
+-        depth_cents: to_plain(depth, values[depth]),
+-        rate_hz: to_plain(rate, values[rate]),
+-        feedback: to_plain(feedback, values[feedback]) / 100.0,
++        center_hz: to_plain(93, values[center]),
++        depth_cents: to_plain(94, values[depth]),
++        rate_hz: to_plain(77, values[rate]),
++        feedback: to_plain(79, values[feedback]) / 100.0,
+         mix: values[mix],
+     }
+ }
+@@ -1050,12 +1050,12 @@ pub fn phaser(values: &[f64; COUNT], slot: usize) -> crate::phaser::PhaserParame
+ pub fn compressor(values: &[f64; COUNT], slot: usize) -> crate::compressor::CompressorParameters {
+     let [.., threshold, ratio, attack, release, knee, makeup, mix] = EFFECT_SLOTS[slot];
+     crate::compressor::CompressorParameters {
+-        threshold_db: to_plain(threshold, values[threshold]),
+-        ratio: to_plain(ratio, values[ratio]),
+-        attack_ms: to_plain(attack, values[attack]),
+-        release_ms: to_plain(release, values[release]),
+-        knee_db: to_plain(knee, values[knee]),
+-        makeup_db: to_plain(makeup, values[makeup]),
++        threshold_db: to_plain(109, values[threshold]),
++        ratio: to_plain(110, values[ratio]),
++        attack_ms: to_plain(1, values[attack]),
++        release_ms: to_plain(5, values[release]),
++        knee_db: to_plain(113, values[knee]),
++        makeup_db: to_plain(114, values[makeup]),
+         mix: values[mix],
+     }
+ }

@@ -1,0 +1,26 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index aaf492a..0a5e735 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -105,9 +105,8 @@ impl Synthesizer {
+     pub fn set_pitch_bend(&mut self, value: f64) {
+         if self.state.pitch_bend != value {
+             self.state.pitch_bend = value;
+-            let cents =
+-                parameters::to_plain(parameters::PITCH, self.state.parameters[parameters::PITCH]);
+-            let ratio = ((value * 2.0 - 1.0) * cents / 1200.0).exp2();
++            // Pitchの正規化値は、最大1 octaveに対する割合でもある。
++            let ratio = ((value * 2.0 - 1.0) * self.state.parameters[parameters::PITCH]).exp2();
+             for voice in &mut self.state.voices[..self.state.polyphony] {
+                 voice.set_pitch_ratio(ratio);
+             }
+@@ -179,8 +178,7 @@ impl Synthesizer {
+             }
+         }
+         if expanded || values[parameters::PITCH] != previous[parameters::PITCH] {
+-            let cents = parameters::to_plain(parameters::PITCH, values[parameters::PITCH]);
+-            let ratio = ((self.state.pitch_bend * 2.0 - 1.0) * cents / 1200.0).exp2();
++            let ratio = ((self.state.pitch_bend * 2.0 - 1.0) * values[parameters::PITCH]).exp2();
+             for voice in &mut self.state.voices[..self.state.polyphony] {
+                 voice.set_pitch_ratio(ratio);
+             }

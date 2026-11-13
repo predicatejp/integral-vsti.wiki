@@ -1,0 +1,20 @@
+diff --git a/src/parameters.rs b/src/parameters.rs
+index 92c9914..cdcf5f0 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -54,6 +54,7 @@ pub const DELAY_BEATS: [&str; 14] = [
+ ];
+ 
+ /// 同じ種類の設定は全スロットで同じ単位・量子化を用いる。
++#[inline]
+ pub fn control_kind(index: usize) -> usize {
+     match index {
+         PORTAMENTO => 1, // AHDSRと同じ時間軸。
+@@ -655,6 +656,7 @@ pub fn tick_to_plain(index: usize, tick: u32) -> f64 {
+         }
+     }
+ }
++#[inline]
+ pub fn to_plain(index: usize, normalized: f64) -> f64 {
+     let index = control_kind(index);
+     if is_volume(index) {

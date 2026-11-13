@@ -16,7 +16,7 @@
 
 - 基準：`d937f28ad00e755a1aefd7c0c01dd967464a630a`（source SHA-256 `ad505104d4b0cdfb2a4771cd6fde0cf13e2887e635d27883ab279af007fcac97`）。
 - 候補：`e02f5c8fa2877c7ae3e7a308e37fdc2a042535bd`（source SHA-256 `3ac3fcd53f9103d7e01fc7735a5f82a8775c87fffcc80aaf44c3c7d5e7719951`）。
-- Intel(R) Core(TM) i9-14900K、Linux、CPU [0]へ固定。Rust rustc 1.99.1 (58cf8f9c3 2026-10-13)。
+- Intel(R) Core(TM) i9-14900K、Linux、CPU [0]へ固定。rustc 1.99.1 (58cf8f9c3 2026-10-13)。
 - 48,000 Hz、256 sample/block、準備音声2秒・測定音声4秒。
 - 10ブロック、各ケースのburn-inは最低10 msかつ演奏1周、ブロック間5秒。seed `11131501`。
 - 同じブロック内の全ケース×変更前後を無作為順に実行し、重いローカル処理と排他的に測定した。

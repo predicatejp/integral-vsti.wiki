@@ -1,0 +1,70 @@
+diff --git a/src/effects.rs b/src/effects.rs
+index 695f2ed..9c23021 100644
+--- a/src/effects.rs
++++ b/src/effects.rs
+@@ -84,16 +84,10 @@ impl Effect {
+         }
+     }
+ 
+-    fn set_parameters(
+-        &mut self,
+-        kind: EffectType,
+-        parameters: DistortionParameters,
+-        delay_parameters: DelayParameters,
+-    ) {
++    fn set_parameters(&mut self, kind: EffectType, parameters: DistortionParameters) {
+         let changed = kind != self.state.kind;
+         self.state.parameters = parameters;
+         self.state.kind = kind;
+-        self.state.delay.set_parameters(delay_parameters);
+         // Off中は設定だけ更新し、種類の選択時または有効スロットの処理開始前に初期化する。
+         if changed || (!self.state.started && kind != EffectType::Off) {
+             self.reset();
+@@ -306,6 +300,7 @@ impl Effects {
+         values: &[f64; parameters::COUNT],
+         previous: &[f64; parameters::COUNT],
+     ) {
++        // 固定indexで各グループを比較する。|は3スロットすべての更新を実行する。
+         let changed = self.set_slot_parameters::<0>(values, previous)
+             | self.set_slot_parameters::<1>(values, previous)
+             | self.set_slot_parameters::<2>(values, previous);
+@@ -382,12 +377,19 @@ impl Effects {
+             } else {
+                 self.state.slots[SLOT].state.parameters
+             };
+-            self.state.slots[SLOT].set_parameters(
++            if delay_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .delay
++                    .set_parameters(parameters::delay(values, SLOT));
++            }
++            let kind = if kind_changed {
+                 parameters::EFFECT_TYPES
+-                    [parameters::to_plain(indices[0], values[indices[0]]) as usize],
+-                distortion,
+-                parameters::delay(values, SLOT),
+-            );
++                    [parameters::to_plain(indices[0], values[indices[0]]) as usize]
++            } else {
++                self.state.slots[SLOT].state.kind
++            };
++            self.state.slots[SLOT].set_parameters(kind, distortion);
+         }
+         kind_changed
+     }
+@@ -727,13 +729,12 @@ mod tests {
+             parameters::phaser(&parameters::defaults(), 0),
+             parameters::compressor(&parameters::defaults(), 0),
+         );
+-        effect.set_parameters(EffectType::Distortion, p, delay_parameters);
++        effect.set_parameters(EffectType::Distortion, p);
+         let mut dry = [0.0; 2];
+         for clipper in [ClipperType::Soft, ClipperType::Hard, ClipperType::None] {
+             effect.set_parameters(
+                 EffectType::Distortion,
+                 DistortionParameters { clipper, ..p },
+-                delay_parameters,
+             );
+             for n in 0..100 {
+                 let input = [n as f64 / 100.0, -(n as f64) / 100.0];

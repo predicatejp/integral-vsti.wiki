@@ -16,7 +16,7 @@ main d937f28の同じソースを両側へ使用した。演奏条件・計測�
 
 - 基準：`d937f28ad00e755a1aefd7c0c01dd967464a630a`（source SHA-256 `ad505104d4b0cdfb2a4771cd6fde0cf13e2887e635d27883ab279af007fcac97`）。
 - 候補：`d937f28ad00e755a1aefd7c0c01dd967464a630a`（source SHA-256 `ad505104d4b0cdfb2a4771cd6fde0cf13e2887e635d27883ab279af007fcac97`）。
-- Intel(R) Core(TM) i9-14900K、Linux、CPU [0]へ固定。Rust rustc 1.99.1 (58cf8f9c3 2026-10-13)。
+- Intel(R) Core(TM) i9-14900K、Linux、CPU [0]へ固定。rustc 1.99.1 (58cf8f9c3 2026-10-13)。
 - 48,000 Hz、256 sample/block、準備音声2秒・測定音声4秒。
 - 10ブロック、各ケースのburn-inは最低10 msかつ演奏1周、ブロック間5秒。seed `2026111400`。
 - 同じブロック内の全ケース×変更前後を無作為順に実行し、重いローカル処理と排他的に測定した。

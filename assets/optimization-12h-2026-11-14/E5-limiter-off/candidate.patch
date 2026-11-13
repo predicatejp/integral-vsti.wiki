@@ -1,0 +1,29 @@
+diff --git a/src/limiter.rs b/src/limiter.rs
+index 3a479d3..5b85a4f 100644
+--- a/src/limiter.rs
++++ b/src/limiter.rs
+@@ -146,11 +146,7 @@ impl Limiter {
+ 
+         // n−D..n−1のD区間を平均する。全区間の最大値窓が出力sample n−Dを
+         // 含むため、sum/Dはその入力ピーク以上となり、Ceilingを守れる。
+-        let gain = if s.sum > size as f64 {
+-            size as f64 / s.sum
+-        } else {
+-            1.0
+-        };
++        let sum = s.sum;
+         let delayed = std::mem::replace(&mut s.history[s.position], Frame { audio: input, mean });
+         s.sum += mean - delayed.mean;
+         s.position = if s.position + 1 == size {
+@@ -159,6 +155,11 @@ impl Limiter {
+             s.position + 1
+         };
+         if s.enabled {
++            let gain = if sum > size as f64 {
++                size as f64 / sum
++            } else {
++                1.0
++            };
+             delayed.audio.map(|x| x * gain)
+         } else {
+             delayed.audio

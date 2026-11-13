@@ -1,0 +1,39 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index b9b9e36..aaf492a 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -116,7 +116,7 @@ impl Synthesizer {
+ 
+     /// 設定は有効な枠の入力へ反映し、Polyphony増加時は追加した枠も同期する。
+     pub fn set_parameters(&mut self, values: [f64; parameters::COUNT]) -> bool {
+-        if values == self.state.parameters {
++        if parameters::unchanged(&values, &self.state.parameters) {
+             return false;
+         }
+         if values[13] != self.state.parameters[13] {
+@@ -151,9 +151,11 @@ impl Synthesizer {
+         let previous = &self.state.parameters;
+         // 有効範囲が広がるときは、休止していた枠へ現在の全設定を配送する。
+         let expanded = values[8] > previous[8];
+-        let oscillator_changed =
+-            expanded || !parameters::unchanged(&values[..8], &previous[..8]) || values[12] != previous[12];
+-        let envelope_changed = expanded || !parameters::unchanged(&values[14..20], &previous[14..20]);
++        let oscillator_changed = expanded
++            || !parameters::unchanged(&values[..8], &previous[..8])
++            || values[12] != previous[12];
++        let envelope_changed =
++            expanded || !parameters::unchanged(&values[14..20], &previous[14..20]);
+         if values[8] != previous[8] {
+             let count = parameters::to_plain(8, values[8]) as usize;
+             for voice in &mut self.state.voices[count..self.state.polyphony.max(count)] {
+@@ -298,7 +300,9 @@ impl Synthesizer {
+                 );
+             }
+         }
+-        if !parameters::unchanged(&values[31..34], &previous[31..34]) || !parameters::unchanged(&values[42..130], &previous[42..130]) {
++        if !parameters::unchanged(&values[31..34], &previous[31..34])
++            || !parameters::unchanged(&values[42..130], &previous[42..130])
++        {
+             self.state.effects.set_parameters(&values, previous);
+         }
+         if expanded || !parameters::unchanged(&values[9..11], &previous[9..11]) {

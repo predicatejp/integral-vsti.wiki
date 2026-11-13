@@ -1,0 +1,418 @@
+diff --git a/src/effects.rs b/src/effects.rs
+index ea424f7..695f2ed 100644
+--- a/src/effects.rs
++++ b/src/effects.rs
+@@ -306,45 +306,11 @@ impl Effects {
+         values: &[f64; parameters::COUNT],
+         previous: &[f64; parameters::COUNT],
+     ) {
+-        for (slot, indices) in EFFECT_SLOTS.into_iter().enumerate() {
+-            if indices.into_iter().any(|i| values[i] != previous[i]) {
+-                if indices[8..12].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .reverb
+-                        .set_parameters(parameters::reverb(values, slot));
+-                }
+-                if indices[12..18].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .chorus
+-                        .set_parameters(parameters::chorus(values, slot));
+-                }
+-                if indices[18..23].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .phaser
+-                        .set_parameters(parameters::phaser(values, slot));
+-                }
+-                if indices[23..].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .compressor
+-                        .set_parameters(parameters::compressor(values, slot));
+-                }
+-                // 他のエフェクト設定変更でDistortionのGain換算をやり直さない。
+-                let distortion = if indices[1..4].iter().any(|&i| values[i] != previous[i]) {
+-                    parameters::distortion(values, slot)
+-                } else {
+-                    self.state.slots[slot].state.parameters
+-                };
+-                self.state.slots[slot].set_parameters(
+-                    parameters::EFFECT_TYPES
+-                        [parameters::to_plain(indices[0], values[indices[0]]) as usize],
+-                    distortion,
+-                    parameters::delay(values, slot),
+-                );
+-            }
++        let changed = self.set_slot_parameters::<0>(values, previous)
++            | self.set_slot_parameters::<1>(values, previous)
++            | self.set_slot_parameters::<2>(values, previous);
++        if !changed {
++            return;
+         }
+         let padding = self
+             .state
+@@ -358,6 +324,74 @@ impl Effects {
+         }
+     }
+ 
++    fn set_slot_parameters<const SLOT: usize>(
++        &mut self,
++        values: &[f64; parameters::COUNT],
++        previous: &[f64; parameters::COUNT],
++    ) -> bool {
++        let indices = &EFFECT_SLOTS[SLOT];
++        let changed = |first, last| {
++            values[first..=last]
++                .iter()
++                .zip(&previous[first..=last])
++                .fold(false, |changed, (a, b)| changed | (a != b))
++        };
++        let kind_changed = values[indices[0]] != previous[indices[0]];
++        let distortion_changed = changed(indices[1], indices[3]);
++        let delay_changed =
++            changed(indices[4], indices[6]) | (values[indices[7]] != previous[indices[7]]);
++        let reverb_changed = changed(indices[8], indices[11]);
++        let chorus_changed = changed(indices[12], indices[17]);
++        let phaser_changed = changed(indices[18], indices[22]);
++        let compressor_changed = changed(indices[23], indices[29]);
++        if kind_changed
++            | distortion_changed
++            | delay_changed
++            | reverb_changed
++            | chorus_changed
++            | phaser_changed
++            | compressor_changed
++        {
++            if reverb_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .reverb
++                    .set_parameters(parameters::reverb(values, SLOT));
++            }
++            if chorus_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .chorus
++                    .set_parameters(parameters::chorus(values, SLOT));
++            }
++            if phaser_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .phaser
++                    .set_parameters(parameters::phaser(values, SLOT));
++            }
++            if compressor_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .compressor
++                    .set_parameters(parameters::compressor(values, SLOT));
++            }
++            // 他のエフェクト設定変更でDistortionのGain換算をやり直さない。
++            let distortion = if distortion_changed {
++                parameters::distortion(values, SLOT)
++            } else {
++                self.state.slots[SLOT].state.parameters
++            };
++            self.state.slots[SLOT].set_parameters(
++                parameters::EFFECT_TYPES
++                    [parameters::to_plain(indices[0], values[indices[0]]) as usize],
++                distortion,
++                parameters::delay(values, SLOT),
++            );
++        }
++        kind_changed
++    }
++
+     pub fn reset(&mut self) {
+         for slot in &mut self.state.slots {
+             slot.reset();
+diff --git a/src/envelope.rs b/src/envelope.rs
+index 4758cdf..d7f79b0 100644
+--- a/src/envelope.rs
++++ b/src/envelope.rs
+@@ -112,12 +112,12 @@ enum Segment {
+ struct EnvelopeState {
+     /// 次サンプル時点の正規化値。再ノートオンの開始値に使う。
+     current_value: f64,
+-    /// 現在の区間。線形区間の値は前回値へ加算せず、絶対時刻から求める。
++    /// 現在の区間。線形区間は準備済みの傾きと経過サンプル数から求める。
+     segment: Segment,
+-    /// Decayのピーク、またはRelease開始時の値。元式と同じ演算順で保持する。
+-    segment_value: f64,
+-    /// ノートオフ位置を現在のレートで換算したms。設定変更時に再計算する。
+-    release_start_ms: f64,
++    /// 準備済み区間の終了値。残りサンプル数から求め、反復加算の誤差を蓄積しない。
++    segment_end_value: f64,
++    /// 現区間の1サンプル当たりの変化量。時間の除算は区間境界でだけ行う。
++    segment_step: f64,
+     /// 次の段境界までのサンプル数。設定変更時の0は次回生成での再計算を表す。
+     remaining: u64,
+     /// 検証・値計算に使用した設定、レート、ピーク。変更時だけ再検証する。
+@@ -147,8 +147,8 @@ impl Envelope {
+             state: EnvelopeState {
+                 current_value: 0.0,
+                 segment: Segment::Constant,
+-                segment_value: 0.0,
+-                release_start_ms: 0.0,
++                segment_end_value: 0.0,
++                segment_step: 0.0,
+                 remaining: 0,
+                 input: None,
+                 start_value: 0.0,
+@@ -252,34 +252,13 @@ impl Envelope {
+         }
+     }
+ 
+-    /// 元のvalue_validatedと同じ演算順で、現在段の1つのランプだけを求める。
++    /// 線形区間の終了値・傾きから計算し、反復加算の誤差を蓄積しない。
+     #[inline]
+     fn update_segment_sample(&mut self) {
+-        if self.state.segment == Segment::Constant {
+-            return;
++        if self.state.segment != Segment::Constant {
++            self.state.current_value = self.state.segment_end_value
++                - self.state.remaining as f64 * self.state.segment_step;
+         }
+-        let Some((parameters, sample_rate, peak)) = self.state.input else {
+-            return;
+-        };
+-        let time = self.state.elapsed_samples as f64 / sample_rate * 1000.0;
+-        self.state.current_value = match self.state.segment {
+-            Segment::Attack => {
+-                let attack = ramp(time, parameters.attack_ms);
+-                self.state.start_value * (1.0 - attack) + peak * attack
+-            }
+-            Segment::Decay => {
+-                let decay = ramp(
+-                    time - parameters.attack_ms - parameters.hold_ms,
+-                    parameters.decay_ms,
+-                );
+-                self.state.segment_value * ((1.0 - decay) + parameters.sustain * decay)
+-            }
+-            Segment::Release => {
+-                self.state.segment_value
+-                    * (1.0 - ramp(time - self.state.release_start_ms, parameters.release_ms))
+-            }
+-            Segment::Constant => self.state.current_value,
+-        };
+     }
+ 
+     pub fn is_active(&self) -> bool {
+@@ -318,7 +297,6 @@ impl Envelope {
+         let (segment, value, boundary) = if let Some(off) = self.state.note_off_sample {
+             let off_ms = off as f64 / sample_rate * 1000.0;
+             let start = value_validated(&parameters, off_ms, None, self.state.start_value, peak);
+-            self.state.release_start_ms = off_ms;
+             (
+                 Segment::Release,
+                 start,
+@@ -344,12 +322,19 @@ impl Envelope {
+             (Segment::Constant, 0.0, boundary)
+         };
+         self.state.segment = segment;
+-        self.state.segment_value = value;
++        self.state.segment_step = match segment {
++            Segment::Constant => 0.0,
++            Segment::Attack => (peak - self.state.start_value) / parameters.attack_ms,
++            Segment::Decay => value * (parameters.sustain - 1.0) / parameters.decay_ms,
++            Segment::Release => -value / parameters.release_ms,
++        } * (1000.0 / sample_rate);
+         // ms→sampleとsample→msの丸めが境界の両側へ分かれる場合も、
+         // 境界直前から元式で判定し、0ms段階の切替を遅らせない。
+         self.state.remaining = boundary
+             .saturating_sub(1)
+             .saturating_sub(self.state.elapsed_samples);
++        self.state.segment_end_value = self.state.current_value
++            + self.state.remaining as f64 * self.state.segment_step;
+     }
+ }
+ 
+@@ -633,10 +618,8 @@ mod tests {
+             assert_eq!(envelope.generate_sample(), 0.0);
+             assert_eq!(envelope.is_active(), reset_first);
+             envelope.update_sample();
+-            assert_eq!(
+-                envelope.generate_sample(),
+-                if reset_first { 0.01 } else { 0.0 }
+-            );
++            let expected = if reset_first { 0.01 } else { 0.0 };
++            assert!((envelope.generate_sample() - expected).abs() < 1e-15);
+         }
+         let mut envelope = Envelope::new();
+         let parameters = EnvelopeParameters {
+@@ -668,7 +651,7 @@ mod tests {
+         envelope.note_on();
+         assert_eq!(envelope.generate_sample(), 0.0);
+         envelope.update_sample();
+-        assert_eq!(envelope.generate_sample(), 0.1);
++        assert!((envelope.generate_sample() - 0.1).abs() < 1e-15);
+         p.attack_ms = 20.0;
+         envelope.set_input(&p, 1000.0, 1.0);
+         assert_eq!(envelope.generate_sample(), 0.05);
+diff --git a/src/eq.rs b/src/eq.rs
+index 52d888f..f12dc51 100644
+--- a/src/eq.rs
++++ b/src/eq.rs
+@@ -66,6 +66,10 @@ impl Eq {
+         self.state.parameters.enabled
+     }
+ 
++    pub fn parameters(&self) -> EqParameters {
++        self.state.parameters
++    }
++
+     pub fn set_parameters(&mut self, parameters: EqParameters) {
+         let old = self.state.parameters;
+         self.state.parameters = parameters;
+diff --git a/src/parameters.rs b/src/parameters.rs
+index a6b917a..b6be523 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -90,6 +90,21 @@ pub fn control_kind(index: usize) -> usize {
+     }
+ }
+ 
++/// 32値までを並列比較し、変更を見つけたグループ以降の走査を省く。
++#[inline]
++pub fn unchanged(values: &[f64], previous: &[f64]) -> bool {
++    values.len() == previous.len()
++        && values
++            .chunks(32)
++            .zip(previous.chunks(32))
++            .all(|(values, previous)| {
++                values
++                    .iter()
++                    .zip(previous)
++                    .fold(true, |equal, (value, old)| equal & (value == old))
++            })
++}
++
+ /// 隣接スロットの種類と全設定を交換する。ホストのIDは移動しない。
+ pub fn swap_effects(values: &mut [f64; COUNT], first: usize) {
+     for (a, b) in EFFECT_SLOTS[first].into_iter().zip(EFFECT_SLOTS[first + 1]) {
+@@ -1347,6 +1362,25 @@ pub unsafe fn write_state(stream: This, values: [f64; COUNT]) -> TResult {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn group_comparison_preserves_float_equality() {
++        let a = [0.0; COUNT];
++        let mut b = a;
++        for length in 0..=COUNT {
++            assert!(unchanged(&a[..length], &b[..length]));
++            if length > 0 {
++                for value in [0.5, f64::INFINITY, f64::NAN] {
++                    b[length - 1] = value;
++                    assert!(!unchanged(&a[..length], &b[..length]));
++                }
++                b[length - 1] = -0.0;
++                assert!(unchanged(&a[..length], &b[..length]));
++                b[length - 1] = 0.0;
++                assert!(!unchanged(&a[..length], &b[..length - 1]));
++            }
++        }
++    }
++
+     #[test]
+     fn knob_values_increase_and_round_trip_with_exact_defaults() {
+         for (index, value) in defaults().into_iter().enumerate() {
+diff --git a/src/synth.rs b/src/synth.rs
+index fe9d57a..aaf492a 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -116,29 +116,46 @@ impl Synthesizer {
+ 
+     /// 設定は有効な枠の入力へ反映し、Polyphony増加時は追加した枠も同期する。
+     pub fn set_parameters(&mut self, values: [f64; parameters::COUNT]) -> bool {
+-        if values == self.state.parameters {
++        if parameters::unchanged(&values, &self.state.parameters) {
+             return false;
+         }
+         if values[13] != self.state.parameters[13] {
+             self.state.master_gain = 10.0_f64.powf(parameters::to_plain(13, values[13]) / 20.0);
+             // 全体の音量だけが変わる場合は、各Voiceへの設定配送を省く。
+-            if values[..13] == self.state.parameters[..13]
+-                && values[14..] == self.state.parameters[14..]
++            if parameters::unchanged(&values[..13], &self.state.parameters[..13])
++                && parameters::unchanged(&values[14..], &self.state.parameters[14..])
+             {
+                 self.state.parameters = values;
+                 return true;
+             }
+         }
+-        if values[34..42] != self.state.parameters[34..42] {
+-            self.state.eq.set_parameters(parameters::eq(&values));
++        if !parameters::unchanged(&values[34..42], &self.state.parameters[34..42]) {
++            let mut eq = self.state.eq.parameters();
++            eq.enabled = values[34] >= 0.5;
++            for (indices, fields) in [
++                ([35, 37, 40], &mut eq.frequencies_hz),
++                ([36, 38, 41], &mut eq.gains_db),
++            ] {
++                for (i, field) in indices.into_iter().zip(fields) {
++                    if values[i] != self.state.parameters[i] {
++                        *field = parameters::to_plain(i, values[i]);
++                    }
++                }
++            }
++            if values[39] != self.state.parameters[39] {
++                eq.mid_q = parameters::to_plain(39, values[39]);
++            }
++            self.state.eq.set_parameters(eq);
+         }
+         self.state.limiter.set_enabled(values[108] >= 0.5);
+         let previous = &self.state.parameters;
+         // 有効範囲が広がるときは、休止していた枠へ現在の全設定を配送する。
+         let expanded = values[8] > previous[8];
+-        let oscillator_changed =
+-            expanded || values[..8] != previous[..8] || values[12] != previous[12];
+-        let envelope_changed = expanded || values[14..20] != previous[14..20];
++        let oscillator_changed = expanded
++            || !parameters::unchanged(&values[..8], &previous[..8])
++            || values[12] != previous[12];
++        let envelope_changed =
++            expanded || !parameters::unchanged(&values[14..20], &previous[14..20]);
+         if values[8] != previous[8] {
+             let count = parameters::to_plain(8, values[8]) as usize;
+             for voice in &mut self.state.voices[count..self.state.polyphony.max(count)] {
+@@ -168,7 +185,7 @@ impl Synthesizer {
+                 voice.set_pitch_ratio(ratio);
+             }
+         }
+-        if expanded || values[130..132] != previous[130..132] {
++        if expanded || !parameters::unchanged(&values[130..132], &previous[130..132]) {
+             for voice in &mut self.state.voices[..self.state.polyphony] {
+                 voice.set_velocity_sensitivity([values[130], values[131]]);
+             }
+@@ -253,12 +270,12 @@ impl Synthesizer {
+                 }
+             }
+         }
+-        if expanded || values[29..31] != previous[29..31] {
++        if expanded || !parameters::unchanged(&values[29..31], &previous[29..31]) {
+             for voice in &mut self.state.voices[..self.state.polyphony] {
+                 voice.set_phase_modulation([values[29] * 2.0, values[30] * 2.0]);
+             }
+         }
+-        if values[20..22] != previous[20..22]
++        if !parameters::unchanged(&values[20..22], &previous[20..22])
+             || values[6] != previous[6]
+             || (values[7] == 0.0) != (previous[7] == 0.0)
+         {
+@@ -283,10 +300,12 @@ impl Synthesizer {
+                 );
+             }
+         }
+-        if values[31..34] != previous[31..34] || values[42..130] != previous[42..130] {
++        if !parameters::unchanged(&values[31..34], &previous[31..34])
++            || !parameters::unchanged(&values[42..130], &previous[42..130])
++        {
+             self.state.effects.set_parameters(&values, previous);
+         }
+-        if expanded || values[9..11] != previous[9..11] {
++        if expanded || !parameters::unchanged(&values[9..11], &previous[9..11]) {
+             let filter_type = parameters::FILTER_TYPES[parameters::to_plain(9, values[9]) as usize];
+             let cutoff_cents = parameters::to_plain(10, values[10]);
+             let resonance_q = parameters::to_plain(11, values[11]);

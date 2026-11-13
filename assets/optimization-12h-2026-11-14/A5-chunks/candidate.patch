@@ -1,0 +1,28 @@
+diff --git a/src/parameters.rs b/src/parameters.rs
+index cdcf5f0..dee1cc7 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -91,14 +91,19 @@ pub fn control_kind(index: usize) -> usize {
+     }
+ }
+ 
+-/// 変更のないグループを一括比較する。短絡を避け、浮動小数点比較を並列化する。
++/// 32値までを並列比較し、変更を見つけたグループ以降の走査を省く。
+ #[inline]
+ pub fn unchanged(values: &[f64], previous: &[f64]) -> bool {
+     values.len() == previous.len()
+         && values
+-            .iter()
+-            .zip(previous)
+-            .fold(true, |equal, (value, old)| equal & (value == old))
++            .chunks(32)
++            .zip(previous.chunks(32))
++            .all(|(values, previous)| {
++                values
++                    .iter()
++                    .zip(previous)
++                    .fold(true, |equal, (value, old)| equal & (value == old))
++            })
+ }
+ 
+ /// 隣接スロットの種類と全設定を交換する。ホストのIDは移動しない。

@@ -1,0 +1,15 @@
+diff --git a/src/effects.rs b/src/effects.rs
+index ea424f7..3860d5c 100644
+--- a/src/effects.rs
++++ b/src/effects.rs
+@@ -306,8 +306,8 @@ impl Effects {
+         values: &[f64; parameters::COUNT],
+         previous: &[f64; parameters::COUNT],
+     ) {
+-        for (slot, indices) in EFFECT_SLOTS.into_iter().enumerate() {
+-            if indices.into_iter().any(|i| values[i] != previous[i]) {
++        for (slot, indices) in EFFECT_SLOTS.iter().enumerate() {
++            if indices.iter().any(|&i| values[i] != previous[i]) {
+                 if indices[8..12].iter().any(|&i| values[i] != previous[i]) {
+                     self.state.slots[slot]
+                         .state
