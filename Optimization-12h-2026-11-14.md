@@ -27,13 +27,13 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | --- | --- | --- |
 | [A1-effects-shortcut：エフェクトだけの変更でVoice判定を省く](Optimization-12h-A1-effects-shortcut-2026-11-14) | エフェクト設定だけの変更でもVoice関連グループを走査する。 | 不採用 |
 | [A10-chorus-inline：Chorus換算関数だけをinline化](Optimization-12h-A10-chorus-inline-2026-11-14) | Chorusの線形換算にslot位置の動的参照と関数呼出しが残る。 | 棄却 |
-| [A11-master-exp2：Master音量を2の指数で換算](Optimization-12h-A11-master-exp2-2026-11-14) | Master Volumeの変更ごとに10の汎用powfを計算する。 | 不採用 |
+| [A11-master-exp2：Master音量を2の指数で換算](Optimization-12h-A11-master-exp2-2026-11-14) | Master Volumeの変更ごとに10の汎用powfを計算する。 | 両OS共通での採用は見送り |
 | [A12-synth-typed：Synthの固定パラメーター換算を特殊化](Optimization-12h-A12-synth-typed-2026-11-14) | 種別がコンパイル時に既知の設定も汎用のindex検索を経由する。 | 不採用 |
 | [A13-amount-typed：Cutoff Amountの換算だけを特殊化](Optimization-12h-A13-amount-typed-2026-11-14) | 固定indexの全置換ではAmountが短縮する一方でModが悪化した。 | 採用根拠なし |
 | [A14-gain-proxy：Master Gainの指数換算を両OSで比較](Optimization-12h-A14-gain-proxy-2026-11-14) | 音量automationで繰り返すdBの指数換算を短縮する。 | Linuxはpow10 6.84→exp2 2.10/exp 2.64 ns |
-| [A15-master-exp-linux：Master Gainの自然指数換算をLinux全体で比較](Optimization-12h-A15-master-exp-linux-2026-11-14) | 両OSで速いexp式を実際のSynthへ適用したとき、係数換算の短縮が残るか。 | 不採用 |
-| [A15-master-exp-windows：Master Gainの自然指数換算をWindows全体で比較](Optimization-12h-A15-master-exp-windows-2026-11-14) | Windowsの重いpow10換算をexpへ置き換え、実際のVolume automationを短縮できるか。 | 不採用 |
-| [A16-master-platform-exp：Master音量の指数換算をOSごとに選択](Optimization-12h-A16-master-platform-exp-2026-11-14) | Windowsのexp2はCRTで高コストとなる一方、Linuxの共通exp案はSineの小幅悪化を生じた。 | 不採用 |
+| [A15-master-exp-linux：Master Gainの自然指数換算をLinux全体で比較](Optimization-12h-A15-master-exp-linux-2026-11-14) | 両OSで速いexp式を実際のSynthへ適用したとき、係数換算の短縮が残るか。 | 1短縮・39差未検出・1悪化 |
+| [A15-master-exp-windows：Master Gainの自然指数換算をWindows全体で比較](Optimization-12h-A15-master-exp-windows-2026-11-14) | Windowsの重いpow10換算をexpへ置き換え、実際のVolume automationを短縮できるか。 | 2短縮・39差未検出・0悪化 |
+| [A16-master-platform-exp：Master音量の指数換算をOSごとに選択](Optimization-12h-A16-master-platform-exp-2026-11-14) | Windowsのexp2はCRTで高コストとなる一方、Linuxの共通exp案はSineの小幅悪化を生じた。 | RMS精度条件に合格し統合候補とする |
 | [A2-eq-cache：変更していないEQ設定の実値を再利用する](Optimization-12h-A2-eq-cache-2026-11-14) | EQの1項目の変更で、他の周波数やQも指数換算し直している。 | 統合候補 |
 | [A3-group-fold：パラメーター群の比較をSIMD化](Optimization-12h-A3-group-fold-2026-11-14) | 未変更のf64配列を要素ごとに分岐して比較している。 | 単独採用しない |
 | [A4-inline：正規化換算のインライン展開](Optimization-12h-A4-inline-2026-11-14) | 定数のパラメーター番号でも換算関数への呼出しが残る。 | 棄却 |
@@ -96,6 +96,8 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [C31-effects-state-review：C31エフェクト系統合差分とWindows状態遷移の確認](Optimization-12h-C31-effects-state-review-2026-11-14) | 最適化を統合したエフェクト系列が、設定変更・初期化・短ブロック・バイパス時の意味を維持するか確認する。 | 修正所見なし |
 | [C31-windows-integration：Windowsのカットオフ共有を統合して全41条件を比較](Optimization-12h-C31-windows-integration-2026-11-14) | Windowsの複数Voiceで同一のカットオフ指数計算が繰り返される。精度反例のあるCompressor換算も除く必要がある。 | 全41の平均は300ns未満 |
 | [C32-core-state-review：C32パラメーター・Voice・発振器の独立レビュー](Optimization-12h-C32-core-state-review-2026-11-14) | 最適化した配送と発振経路が、更新・準備・初期化・SIMDの安全条件を保つか確認する。 | 修正所見なし |
+| [C32-main-linux：統合した読み出し・設定配送を固定mainと比較（linux）](Optimization-12h-C32-main-linux-2026-11-14) | 個別改善を統合した際にも標準41ケースの300ns目標を満たすか確かめる。 | 全41ケースで有意に短縮し、全41平均と全測定ブロックが300ns未満 |
+| [C32-main-windows：統合した読み出し・設定配送を固定mainと比較（windows）](Optimization-12h-C32-main-windows-2026-11-14) | 個別改善を統合した際にも標準41ケースの300ns目標を満たすか確かめる。 | 全41ケースで有意に短縮し、全41平均と全測定ブロックが300ns未満 |
 | [D2-eq-sample：単サンプル生成時のEQ Off呼出しを省く](Optimization-12h-D2-eq-sample-2026-11-14) | EQ Offでも単サンプルごとにEQ関数を呼び出している。 | 採用保留 |
 | [E00-baseline：基準実装の所要時間とA/A対照](Optimization-12h-E00-baseline-2026-11-14) | 現行41ケースの目標との差を明確にし、実装が同じ場合の測定変動を確認する。 | 全41ケースで有意差を検出せず、出力fingerprintも一致した |
 | [E1-conversions：エフェクトの係数換算を項目別に省く](Optimization-12h-E1-conversions-2026-11-14) | Mixだけの変更でもDecayやDampingなどの係数を換算している。 | 棄却 |
@@ -135,17 +137,17 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [E51-reverb-pair-simd：Reverbの2本ずつのLPFをSSE2で計算](Optimization-12h-E51-reverb-pair-simd-2026-11-14) | 8本のdampingと帰還倍率がscalar演算で生成される。安全な2本ループE50はLPFがscalarのまま333→357命令に増加した。 | 不採用 |
 | [E52-compressor-tuple：Compressorのステレオ戻り値をレジスタで渡す](Optimization-12h-E52-compressor-tuple-2026-11-14) | 非inlineの配列APIは入力と返却のためメモリを経由する。 | 不採用 |
 | [E53-delay-split：Delayの整数位置と小数部を時間変更時に分割](Optimization-12h-E53-delay-split-2026-11-14) | 一定のDelay Timeでも毎sampleでfloat→u32、u32→float、小数部の差引きを繰り返す。 | 保留 |
-| [E55-drive-exp2：Distortion Gainをexp2で換算](Optimization-12h-E55-drive-exp2-2026-11-14) | Gainの連続変更では10の累乗による振幅換算が毎sample発生する。 | 採用保留 |
+| [E55-drive-exp2：Distortion Gainをexp2で換算](Optimization-12h-E55-drive-exp2-2026-11-14) | Gainの連続変更では10の累乗による振幅換算が毎sample発生する。 | 性能の採用保留 |
 | [E56-distortion-fade：Distortionの通常時のfade乗算を省く](Optimization-12h-E56-distortion-fade-2026-11-14) | 単一sample経路ではClipper切替中でなくてもWet×Mixへfade=1を掛ける。 | 統合比較候補 |
 | [E57-compressor-math：エフェクトの指数・対数を両OSで比較](Optimization-12h-E57-compressor-math-2026-11-14) | 圧縮ゲインや検出音量の数学関数が毎サンプルの固定費となる。 | Windowsのgainはexpが約24.47 ns短縮、Linuxの同変更は悪化 |
-| [E58-drive-exp-audio：E58: Distortion Gain換算と後段EQの丸め誤差](Optimization-12h-E58-drive-exp-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 本文の精度結果によって判断する |
+| [E58-drive-exp-audio：E58: Distortion Gain換算と後段EQの丸め誤差](Optimization-12h-E58-drive-exp-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 測定した全条件でabsolute RMS条件を通過 |
 | [E59-delay-bounded-cast：Delay読出し位置の限定範囲キャスト](Optimization-12h-E59-delay-bounded-cast-2026-11-14) | 有限かつ2^22以下の遅延位置でも、毎sampleのfloat→u32変換に飽和処理が残る。 | 不採用 |
 | [E6-slots-borrow：slot定義配列のコピーを省く](Optimization-12h-E6-slots-borrow-2026-11-14) | setter内で720 byteの定数表をコピーしている。 | 単独採用しない |
 | [E60-compressor-windows-exp：WindowsのCompressorゲイン復元にexpを使う](Optimization-12h-E60-compressor-windows-exp-2026-11-14) | Windowsの標準数学関数ではexp2による圧縮ゲイン復元が毎sampleの固定費となる。単体比較はexp2約27.4ns、exp約2.93nsだった。 | 不採用 |
 | [E61-compressor-boundary：E61: 微小Kneeでlog2換算の丸め差が増幅される](Optimization-12h-E61-compressor-boundary-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 本文の精度結果によって判断する |
 | [E61-compressor-linux-log2：Compressorの検出レベルをlog2へ置き換える比較](Optimization-12h-E61-compressor-linux-log2-2026-11-14) | Linuxのlog10換算はlog2より約1.8ns高価だったが、丸め誤差がsoft Kneeの境界へ影響する可能性がある。 | 不採用 |
-| [E62-reverb-balanced-audio：E62: Reverbの帰還加算木と丸め誤差](Optimization-12h-E62-reverb-balanced-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 本文の精度結果によって判断する |
-| [E63-reverb-mix-audio：E63: ReverbのMix差分形と丸め誤差](Optimization-12h-E63-reverb-mix-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 本文の精度結果によって判断する |
+| [E62-reverb-balanced-audio：E62: Reverbの帰還加算木と丸め誤差](Optimization-12h-E62-reverb-balanced-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 全64条件でabsolute RMS条件を通過 |
+| [E63-reverb-mix-audio：E63: ReverbのMix差分形と丸め誤差](Optimization-12h-E63-reverb-mix-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 全64条件でabsolute RMS条件を通過 |
 | [E64-phaser-exp-audio：Windows Phaserの指数換算と誤差](Optimization-12h-E64-phaser-exp-audio-2026-11-14) | 64sampleごとのexp2費用を省けるか検証。 | 高出力のf32 RMS超過で不採用 |
 | [E65-reverb-flat-storage：Reverbの8線を連続領域へ格納する比較](Optimization-12h-E65-reverb-flat-storage-2026-11-14) | 独立した8個のVecは未使用capacityと個別ptr/lenを保持し、Stateと読出しmetadataを増やしている。 | 不採用 |
 | [E66-reverb-boxed-lines：Reverbの固定長履歴をBox sliceで保持する比較](Optimization-12h-E66-reverb-boxed-lines-2026-11-14) | 準備後に拡張しない8本のVecがcapacityを保持している。 | 速度目的では採用保留 |
@@ -158,6 +160,10 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [E72-slot-tail-c28：現行構成で未変更スロット末尾更新を省く比較](Optimization-12h-E72-slot-tail-c28-2026-11-14) | 他FXだけの操作でもDistortion設定の同値書戻しとkind/reset判定を繰り返す。 | 不採用 |
 | [E73-compressor-chain-boundary：2段CompressorのKnee境界と指数換算の誤差](Optimization-12h-E73-compressor-chain-boundary-2026-11-14) | 微小なgain換算差が後段の既存検出境界で増幅されないか確認する。 | E60不採用 |
 | [E74-vst-borrowed-parameters：VSTオートメーションで設定配列を参照渡しする](Optimization-12h-E74-vst-borrowed-parameters-2026-11-14) | 区間内で設定配列を保持しても、Synthへのby-value呼出し直前に1072byteのmemcpyが毎sample残る。 | 保留 |
+| [E74-vst-borrowed-parameters-windows：WindowsのVST設定配送を参照渡しへ変更](Optimization-12h-E74-vst-borrowed-parameters-windows-2026-11-14) | 区間内で設定配列を保持しても、Synthへのby-value呼出し直前に1072byteのmemcpyが毎sample残る。 | 採否には使用しない |
+| [E74-vst-borrowed-parameters-windows-clean：Windowsの参照設定配送を同条件で再測定](Optimization-12h-E74-vst-borrowed-parameters-windows-clean-2026-11-14) | 区間内で設定配列を保持しても、Synthへのby-value呼出し直前に1072byteのmemcpyが毎sample残る。 | 同じ6条件・seed2026111375・10blockの全計画を再測定した |
+| [E75-vst-borrowed-current：現行の疎保存とVST参照配送を組み合わせる](Optimization-12h-E75-vst-borrowed-current-2026-11-14) | 参照渡しのコピー省略と、現在の疎な設定保存を組み合わせた実VST処理の速度を確認する。 | C34基準の独立した固定比較は5短縮・1差未検出・0悪化 |
+| [E75-vst-borrowed-current-windows：現行のVST参照配送をWindowsで比較](Optimization-12h-E75-vst-borrowed-current-windows-2026-11-14) | 参照渡しのコピー省略と、現在の疎な設定保存を組み合わせた実VST処理の速度を確認する。 | C34基準の全6条件・10block比較は3短縮・2差未検出・1悪化 |
 | [E8-eq-amplitude：EQのgain倍率を保持](Optimization-12h-E8-eq-amplitude-2026-11-14) | 周波数だけの変更でもgainの指数換算を繰り返す。 | 7ケースで有意な改善を検出せず、24 byteの状態追加を採用しない |
 | [E9-selective-conversion：未変更の種類とDelay換算を省く](Optimization-12h-E9-selective-conversion-2026-11-14) | 他のエフェクト設定の変更でslot種類とDelayも換算している。 | 統合候補 |
 | [P1-vst-pitch-only：Pitch専用キューで全パラメータ配送を省略](Optimization-12h-P1-vst-pitch-only-2026-11-14) | PitchのみのVST3オートメーションでも各sampleで134値のsnapshotをコピーし、変更されていない通常パラメータを比較していた。 | 標準41ケースとは別の実VST3 ABI 6条件を10ブロックで比較 |
@@ -176,10 +182,11 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [R16-limiter-bypass-block：Limiter Offの出力計算を系列入口で省く](Optimization-12h-R16-limiter-bypass-block-2026-11-14) | Offでも維持する検出履歴から、出力に使わないgain計算だけを除く。 | 不採用 |
 | [R17-prepared-rate-linux：定常Voice区間のレート比較を先頭へまとめる](Optimization-12h-R17-prepared-rate-linux-2026-11-14) | 同じレートを準備した後もPREPARED系列が毎sampleレートを比較する。 | 不採用 |
 | [R17-prepared-rate-windows：定常Voiceのレート比較を入口へまとめる（Windows）](Optimization-12h-R17-prepared-rate-windows-2026-11-14) | 同じレートを準備した後もPREPARED系列が毎sampleレートを比較する。 | 不採用 |
+| [R18-limiter-masked-head：Limiter queueの先頭添字をmaskで表す](Optimization-12h-R18-limiter-masked-head-2026-11-14) | 先頭添字は常にqueue範囲内だが、LLVMに境界が伝わらず追加の検査がある。 | 不採用 |
 | [R19-numeric-snapshot-multi-linux：変更値だけの設定保存で複数操作を比較](Optimization-12h-R19-numeric-snapshot-multi-linux-2026-11-14) | 疎な設定保存が同時に複数の設定群を動かす場合にも有効か確かめる。 | 追加5条件で3短縮・2差未検出・悪化0、全50音声ペア一致 |
 | [R19-numeric-snapshot-multi-windows：変更値だけの設定保存で複数操作を比較（Windows）](Optimization-12h-R19-numeric-snapshot-multi-windows-2026-11-14) | 疎な設定保存が同時に複数の設定群を動かす場合にも有効か確かめる。 | Windows MSVC/Wine 11の追加5条件で3短縮・2差未検出・悪化0、全50音声ペア一致 |
 | [R2-single-oscillator：単一発振器の経路を定数で指定](Optimization-12h-R2-single-oscillator-2026-11-14) | Osc2/3の1発振器経路でも一般のユニゾン数の判定が残る。 | C15との全41比較で11ケース短縮・有意な悪化0 |
-| [R21-master-rounding-grid：Master指数換算とfloat32丸め境界](Optimization-12h-R21-master-rounding-grid-2026-11-14) | 音量係数の微小差が大振幅のfloat32丸めで絶対誤差上限を超えないか確認する。 | A16不採用 |
+| [R21-master-rounding-grid：Master指数換算とfloat32丸め境界](Optimization-12h-R21-master-rounding-grid-2026-11-14) | 音量係数の微小差が大振幅のfloat32丸めで絶対誤差上限を超えないか確認する。 | RMS精度条件に合格 |
 | [R3-voice-stereo-return：Voiceのステレオ戻り値をレジスターへ移す](Optimization-12h-R3-voice-stereo-return-2026-11-14) | 配列の戻り値の受渡しに間接書込みと読出しが発生している。 | 全41ケースで短縮0・差未検出27・悪化14 |
 | [R4-codegen1：コード生成単位を1つへまとめる](Optimization-12h-R4-codegen1-2026-11-14) | コード生成単位の分割を減らすことで、呼出しや最適化境界が改善するか調べる。 | 全41で5短縮・20差未検出・16悪化 |
 | [R5-thin-lto：Thin LTOによる関数間の最適化](Optimization-12h-R5-thin-lto-2026-11-14) | ソースを複雑化せず、安定したビルド設定だけで速度を改善できるか調べる。 | 全41で1短縮・31差未検出・9悪化 |
@@ -250,7 +257,7 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [V8-direct-output：発振器の出力配列への直接書込み](Optimization-12h-V8-direct-output-2026-11-14) | 波形ごとの生成結果からOscillatorSampleへの配列コピーがある。 | 17短縮、位相変調が2.24 ns悪化 |
 | [V9-direct-periodic：通常周期波だけ出力先を共通化](Optimization-12h-V9-direct-periodic-2026-11-14) | 直接書込みの位相変調経路への影響を切り分ける。 | 棄却 |
 
-[音声誤差の追加検証](Optimization-12h-Audio-2026-11-14)／[大振幅の丸め誤差](Optimization-12h-Extreme-audio-2026-11-14)／[Windows cutoff換算の誤差](Optimization-12h-M2-audio-2026-11-14)／[指数換算の音声誤差](Optimization-12h-Exp-audio-2026-11-14)／[命令数の内訳](Optimization-12h-Profile-2026-11-14)／[測定品質と中断試行](Optimization-12h-Measurement-quality-2026-11-14)
+[誤差評価の基準](Optimization-12h-Precision-policy-2026-11-14)／[音声誤差の追加検証](Optimization-12h-Audio-2026-11-14)／[大振幅の丸め誤差](Optimization-12h-Extreme-audio-2026-11-14)／[Windows cutoff換算の誤差](Optimization-12h-M2-audio-2026-11-14)／[指数換算の音声誤差](Optimization-12h-Exp-audio-2026-11-14)／[命令数の内訳](Optimization-12h-Profile-2026-11-14)／[測定品質と中断試行](Optimization-12h-Measurement-quality-2026-11-14)
 
 ## 基準測定からの優先課題
 

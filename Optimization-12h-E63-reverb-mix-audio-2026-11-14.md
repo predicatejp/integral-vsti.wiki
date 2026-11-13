@@ -15,7 +15,7 @@ ReverbのDry/Wet混合をinput×(1−Mix)+wet×Scale×Mixからinput+Mix×(wet×
 |振幅1e5・EQなし|5.82e−11|0|0|
 |振幅1e5・最大EQ|3.34e−6|1.22e−4|4.40e−8|
 
-Mix=0はf64/f32ともbit一致。Mix=1はf64丸め差を生じたが、f32は全16条件で一致した。最大観測出力4.68e8、192kHz、Mix連続変更の1 channel-sampleでf32 peakが1e−4を超えた。f64 peakと全RMSは目標内である。追加peak条件を満たす候補としては保留し、性能実験へ進む前に記録した。
+Mix=0はf64/f32ともbit一致。Mix=1はf64丸め差を生じたが、f32は全16条件で一致した。最大観測出力4.68e8、192kHz、Mix連続変更の1 channel-sampleでf32 peakが1e−4を超えたが、全64条件のf64/f32 absolute RMSは1e−4以下で、今回のRMS精度条件を通過した。当初のpeakによる保留判断は訂正し、単発peakは診断情報として残す。性能は別に評価する。
 
 各方式64条件・121632000 stereo frame。4sample rate（44.1/48/96/192kHz）、入力振幅1/1e5、最大Gain EQ+Masterの有無を網羅した。EQは全帯域+18dB、Mid Q=10、Master+12dB。FTZ/DAZを有効化。前後それぞれの独立した状態から同じ信号を処理し、f64出力およびf32変換後のpeak/RMSを保存した。各候補の既存Reverb4テストも合格した。
 

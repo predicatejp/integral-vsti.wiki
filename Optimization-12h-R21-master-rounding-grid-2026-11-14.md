@@ -4,7 +4,7 @@
 
 ## 改善対象と判断
 
-Master VolumeのpowfをLinuxのexp2／Windowsのexpへ置換すると設定操作を短縮できるが、大振幅出力でfloat32の隣接値へ丸め分かれる可能性を確認する。A16は採用しない。f64差とRMS差は−80 dBFS未満だが、この調査で採用条件としている最大絶対差を2条件が超えた。可聴差を示すものではない。
+Master VolumeのpowfをLinuxのexp2／Windowsのexpへ置換すると設定操作を短縮できるが、大振幅出力でfloat32の隣接値へ丸め分かれる可能性を確認する。[評価基準の解釈訂正](Optimization-12h-Precision-policy-2026-11-14)に従い、RMS精度条件に合格と判定する。f64差とRMS差は−80 dBFS未満で、最大絶対差だけが2条件で1e−4を超えた。可聴差を示すものではない。
 
 ![音量換算の最大誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R21-master-rounding-grid/master-rounding-grid.svg)
 
@@ -33,7 +33,7 @@ Master VolumeのpowfをLinuxのexp2／Windowsのexpへ置換すると設定操�
 
 最大反例はWindowsのBP2・cutoff変更で0.0009765625（−60.21dBFS）、その設定のRMSは4.4574e−6（−107.02dBFS）。LinuxはHP2・cutoff変更で0.0001220703125（−78.27dBFS）、RMS5.5717e−7（−125.08dBFS）。元出力が0dBFSを大きく超える検証条件であり、出力の正規化や時間合わせを行わず絶対差を評価した。
 
-Masterの換算は元のpowfへ戻し、設定配送・波形読出し・Windowsカットオフ共有による短縮を維持する。以前の有限ケースでの「f32完全一致」はその測定範囲での結果であり、全入力での一致を意味しない。
+当初は追加peak条件でMasterの換算をpowfへ戻したが、RMSを主判定とする解釈訂正によりA16を統合候補へ戻す。以前の有限ケースでの「f32完全一致」はその測定範囲での結果であり、全入力での一致を意味しない。
 
 ## 再現資料
 

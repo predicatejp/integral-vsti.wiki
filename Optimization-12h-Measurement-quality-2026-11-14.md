@@ -35,7 +35,15 @@
 - [voice-direct-periodic.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-direct-periodic.json)（133.8 KiB）。
 - [voice-prewarp-hybrid.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-prewarp-hybrid.json)（64.5 KiB）。
 - [voice-prewarp-hybrid.wallclock.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-prewarp-hybrid.wallclock.json)（0.1 KiB）。
+- [vst-borrowed-parameters-windows.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/vst-borrowed-parameters-windows.json)（38.7 KiB）。
+- [vst-borrowed-parameters-windows.wallclock.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/vst-borrowed-parameters-windows.wallclock.json)（0.1 KiB）。
 - [vst-pitch-only.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/vst-pitch-only.json)（38.0 KiB）。
 - [vst-pitch-only.wallclock.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/vst-pitch-only.wallclock.json)（0.1 KiB）。
 
 音声一致のfingerprintは速度実験に付随する再現性確認であり、許容誤差の評価は[独立の波形比較](Optimization-12h-Audio-2026-11-14)で行う。
+
+## 追加確認
+
+2026-11-13 23:33:58.05〜58.15および23:34:12.79〜12.86に、asm解析がlock/CPU固定なしで約0.051秒・0.017秒実行された。第1回はR20 Windowsの測定終了23:33:57.921より後、第2回はE74 Windows（23:33:58.510〜23:34:59.576）と重複した。E74原データを保存して採否から除き、全6条件・10ブロックを同じseedで再実行した。R20の測定区間には重複しない。
+
+共有cutoffのMiri初回では既存project指定の -Zmiri-no-extra-rounding-error を付け忘れ、powf/tanの追加摂動によってbit比較が失敗した。メモリ違反ではなく検証条件の不備として初回ログを保存し、同じテストをproject既定flag付きで再実行する。

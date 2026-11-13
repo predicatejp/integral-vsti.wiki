@@ -10,7 +10,7 @@ Gainの連続変更では10の累乗による振幅換算が毎sample発生す�
 
 10^(dB/20)をexp2(dB×log2(10)/20)へ変更する1行案。追加Stateなし。
 
-採用保留。Linux8ケースではauto-drive−2.540ns（Holm p=.01550）、他7差未検出・悪化検出0。4ケースfingerprintは変化。単体ADAA144条件ではSoft peak5.35e−9だが、後段高Gain EQ＋Masterの24条件比較ではf32 peak0.00024414となり保守的peak目標を超えた（f64 peak/RMSは目標内）。Parameters17テスト合格。
+性能の採用保留。Linux8ケースではauto-drive−2.540ns（Holm p=.01550）、他7差未検出・悪化検出0。単体ADAA144条件と後段高Gain EQ＋Masterの12条件では、記録したf64/f32のabsolute RMSは全て1e−4以下であり、RMS精度条件を通過。f32 peak0.00024414は単発丸め差の診断値で、RMS不合格の根拠とはしない。Parameters17テスト合格。
 
 ## 測定条件
 

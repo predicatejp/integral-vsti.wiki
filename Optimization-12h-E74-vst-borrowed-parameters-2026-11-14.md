@@ -10,7 +10,7 @@
 
 Synthに参照引数のapply_parametersを置き、既存set_parametersをinline wrapperとする。実際のVST自動化配送は保持している配列を参照で渡す。通常の標準41ケースの呼出し方は維持する。
 
-保留。P3基準の追加VST6条件では3短縮・2差未検出・1悪化。Volume −7.782ns、Pitch+Volume −10.848ns、Reverb Mix −10.020nsだが、無変更単音は+0.730nsの有意悪化。全60音声ペアbit一致。既存と追加Program/Pitch/Range/Volume/Note境界のABI確認は両sideでfloat32/64通過。
+保留。P3基準の追加VST6条件では3短縮・2差未検出・1悪化。Volume −7.782ns、Pitch+Volume −10.848ns、Reverb Mix −10.020nsだが、無変更単音は+0.730nsの有意悪化。全60音声ペアbit一致。既存と追加Program/Pitch/Range/Volume/Note境界のABI確認は両sideでfloat32/64通過。 通常の系列処理とSynth setterの命令列・stackは同一で、配置が32byte変わっている。現行の統合候補との組合せを別比較する。
 
 ## 測定条件
 
