@@ -1,0 +1,43 @@
+diff --git a/src/eq.rs b/src/eq.rs
+index 52d888f..f12dc51 100644
+--- a/src/eq.rs
++++ b/src/eq.rs
+@@ -66,6 +66,10 @@ impl Eq {
+         self.state.parameters.enabled
+     }
+ 
++    pub fn parameters(&self) -> EqParameters {
++        self.state.parameters
++    }
++
+     pub fn set_parameters(&mut self, parameters: EqParameters) {
+         let old = self.state.parameters;
+         self.state.parameters = parameters;
+diff --git a/src/synth.rs b/src/synth.rs
+index fe9d57a..38519bc 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -130,7 +130,22 @@ impl Synthesizer {
+             }
+         }
+         if values[34..42] != self.state.parameters[34..42] {
+-            self.state.eq.set_parameters(parameters::eq(&values));
++            let mut eq = self.state.eq.parameters();
++            eq.enabled = values[34] >= 0.5;
++            for (indices, fields) in [
++                ([35, 37, 40], &mut eq.frequencies_hz),
++                ([36, 38, 41], &mut eq.gains_db),
++            ] {
++                for (i, field) in indices.into_iter().zip(fields) {
++                    if values[i] != self.state.parameters[i] {
++                        *field = parameters::to_plain(i, values[i]);
++                    }
++                }
++            }
++            if values[39] != self.state.parameters[39] {
++                eq.mid_q = parameters::to_plain(39, values[39]);
++            }
++            self.state.eq.set_parameters(eq);
+         }
+         self.state.limiter.set_enabled(values[108] >= 0.5);
+         let previous = &self.state.parameters;

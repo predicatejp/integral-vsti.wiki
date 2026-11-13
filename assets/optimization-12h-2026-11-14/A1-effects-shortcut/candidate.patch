@@ -1,0 +1,29 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index fe9d57a..0fb20fa 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -134,6 +134,14 @@ impl Synthesizer {
+         }
+         self.state.limiter.set_enabled(values[108] >= 0.5);
+         let previous = &self.state.parameters;
++        if values[31..34] != previous[31..34] || values[42..130] != previous[42..130] {
++            self.state.effects.set_parameters(&values, previous);
++        }
++        // 合成後のエフェクトだけの変更では、Voiceの設定グループを再走査しない。
++        if values[..31] == previous[..31] && values[130..] == previous[130..] {
++            self.state.parameters = values;
++            return true;
++        }
+         // 有効範囲が広がるときは、休止していた枠へ現在の全設定を配送する。
+         let expanded = values[8] > previous[8];
+         let oscillator_changed =
+@@ -283,9 +291,6 @@ impl Synthesizer {
+                 );
+             }
+         }
+-        if values[31..34] != previous[31..34] || values[42..130] != previous[42..130] {
+-            self.state.effects.set_parameters(&values, previous);
+-        }
+         if expanded || values[9..11] != previous[9..11] {
+             let filter_type = parameters::FILTER_TYPES[parameters::to_plain(9, values[9]) as usize];
+             let cutoff_cents = parameters::to_plain(10, values[10]);
