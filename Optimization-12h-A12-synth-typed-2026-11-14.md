@@ -8,7 +8,7 @@
 
 ## 変更と評価
 
-Synthの固定index19呼出しを既存plain_forへ置き換え、動的index・換算式・Stateは維持する。
+Synthでindexが固定された19箇所の呼出しを既存plain_forへ置き換え、動的index・換算式・Stateは維持する。
 
 不採用。全41で1短縮・39差未検出・1悪化。Amountは4.67 ns短縮したがModは3.43 ns悪化した。全410音声ペアはbit一致。Synth19テスト成功。
 

@@ -1,0 +1,60 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index 86be1c8..d127097 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -115,8 +115,13 @@ impl Synthesizer {
+     }
+ 
+     /// 設定は有効な枠の入力へ反映し、Polyphony増加時は追加した枠も同期する。
++    #[inline(always)]
+     pub fn set_parameters(&mut self, values: [f64; parameters::COUNT]) -> bool {
+-        let changes = parameters::ParameterChanges::new(&values, &self.state.parameters);
++        self.apply_parameters(&values)
++    }
++
++    fn apply_parameters(&mut self, values: &[f64; parameters::COUNT]) -> bool {
++        let changes = parameters::ParameterChanges::new(values, &self.state.parameters);
+         if !changes.any(0, parameters::COUNT) {
+             return false;
+         }
+@@ -124,7 +129,7 @@ impl Synthesizer {
+             self.state.master_gain = 10.0_f64.powf(parameters::to_plain(13, values[13]) / 20.0);
+             // 全体の音量だけが変わる場合は、各Voiceへの設定配送を省く。
+             if !changes.any(0, 13) && !changes.any(14, parameters::COUNT) {
+-                self.state.parameters = values;
++                self.state.parameters = *values;
+                 return true;
+             }
+         }
+@@ -148,11 +153,11 @@ impl Synthesizer {
+         }
+         self.state.limiter.set_enabled(values[108] >= 0.5);
+         if changes.any(31, 34) || changes.any(42, 130) {
+-            self.state.effects.set_parameters(&values, &changes);
++            self.state.effects.set_parameters(values, &changes);
+         }
+         // Voiceへ渡す入力が同じなら、合成後の処理だけを更新して終える。
+         if !changes.any(0, 13) && !changes.any(14, 31) && !changes.any(130, parameters::COUNT) {
+-            self.state.parameters = values;
++            self.state.parameters = *values;
+             return true;
+         }
+         let previous = &self.state.parameters;
+@@ -207,7 +212,7 @@ impl Synthesizer {
+                 if update {
+                     // 初期実値と正規化値の往復で丸めが変わるため、初回は従来と同じ全換算。
+                     if *envelope == DEFAULT_ENVELOPE {
+-                        *envelope = parameters::envelope(&values, first);
++                        *envelope = parameters::envelope(values, first);
+                         continue;
+                     }
+                     for (i, field) in [
+@@ -316,7 +321,7 @@ impl Synthesizer {
+                 voice.set_resonance(resonance_q);
+             }
+         }
+-        self.state.parameters = values;
++        self.state.parameters = *values;
+         true
+     }
+ 
