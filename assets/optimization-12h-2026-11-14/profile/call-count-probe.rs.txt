@@ -1,0 +1,29 @@
+use std::hint::black_box;
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+pub fn counted_leaf(value: f64) -> f64 {
+    black_box(value) + 1.0
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+pub fn repeated_calls(count: usize) -> f64 {
+    let mut sum = 0.0;
+    for value in 0..count {
+        sum += counted_leaf(black_box(value as f64));
+    }
+    sum
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+pub fn counted_region() -> f64 {
+    repeated_calls(black_box(200))
+}
+
+fn main() {
+    let mut sum = repeated_calls(black_box(100));
+    sum += counted_region();
+    println!("{sum}");
+}

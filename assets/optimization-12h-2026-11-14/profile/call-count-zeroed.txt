@@ -1,0 +1,104 @@
+# callgrind format
+version: 1
+creator: callgrind-3.19.0
+pid: 41
+cmd:  <experiment>/results/callgrind-shared-site-probe
+part: 1
+
+
+desc: I1 cache:
+desc: D1 cache:
+desc: LL cache:
+
+desc: Timerange: Basic block 0 - 67860
+desc: Trigger: Program termination
+
+positions: line
+events: Ir
+summary: 4423
+
+
+ob=(3) /usr/lib/x86_64-linux-gnu/libc.so.6
+fl=(3) ???
+fn=(4300) (below main)
+cfn=(4348) 0x00000000000271d0
+calls=0 0
+0 4423
+
+fn=(4348)
+cob=(6) <experiment>/results/callgrind-shared-site-probe
+cfi=(6) ???
+cfn=(4362) main
+calls=0 0
+0 4423
+
+ob=(6)
+fl=(8) /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/rt.rs
+fn=(4364) std::rt::lang_start_internal
+fi=(54) /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/function.rs
+cfi=(6)
+cfn=(5268) std::rt::lang_start::<()>::{closure#0}
+calls=0 0
+287 4423
+fe=(8)
+
+fl=(6)
+fn=(5268)
+cfn=(5270) std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+calls=0 0
+0 4423
+
+fn=(5272) callgrind_count_probe::main
+cfn=(5278) counted_region
+calls=1 0
+0 4423
+
+fn=(4362)
+cfi=(8)
+cfn=(4364)
+calls=0 152
+0 4423
+
+fn=(5278)
+0 5
+cfn=(5274) repeated_calls
+calls=1 0
+0 4416
+0 2
+
+fn=(4298) (below main)
+cob=(3)
+cfi=(3)
+cfn=(4300)
+calls=0 0
+0 4423
+
+fn=(5274)
+0 22
+cfn=(5276) counted_leaf
+calls=2 0
+0 5
+0 2189
+cfn=(5276)
+calls=298 0
+0 995
+0 1205
+
+fn=(5276)
+0 1000
+
+fn=(5270)
+cfn=(5272)
+calls=0 0
+0 4423
+
+ob=(1) /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+fl=(1) ???
+fn=(0) 0x000000000001ab70
+cob=(6)
+cfi=(6)
+cfn=(4298)
+calls=0 0
+0 4423
+
+totals: 4423

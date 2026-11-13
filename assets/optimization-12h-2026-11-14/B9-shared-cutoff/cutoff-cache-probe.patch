@@ -1,0 +1,46 @@
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -1,3 +1,9 @@
++use std::sync::atomic::{AtomicU64,Ordering};
++pub static PROBE_HIT:AtomicU64=AtomicU64::new(0);
++pub static PROBE_MISS:AtomicU64=AtomicU64::new(0);
++pub static PROBE_LOCAL:AtomicU64=AtomicU64::new(0);
++pub fn probe_reset(){PROBE_HIT.store(0,Ordering::Relaxed);PROBE_MISS.store(0,Ordering::Relaxed);PROBE_LOCAL.store(0,Ordering::Relaxed);}
++pub fn probe_report(){eprintln!("cache_probe local={} shared_hit={} shared_miss={}", PROBE_LOCAL.load(Ordering::Relaxed),PROBE_HIT.load(Ordering::Relaxed),PROBE_MISS.load(Ordering::Relaxed));}
+ // Copyright (C) 2026 Yusuke Oda
+ // SPDX-License-Identifier: AGPL-3.0-only
+ 
+@@ -47,9 +53,10 @@
+     #[inline]
+     fn ratio(&mut self, cents: f64) -> f64 {
+         if cents != self.state.cents {
++            PROBE_MISS.fetch_add(1, Ordering::Relaxed);
+             self.state.cents = cents;
+             self.state.ratio = 2.0_f64.powf(cents / 1200.0);
+-        }
++        } else { PROBE_HIT.fetch_add(1, Ordering::Relaxed); }
+         self.state.ratio
+     }
+ }
+@@ -625,6 +632,7 @@
+         if !matches!(self.state.filter_type, FilterType::None)
+             && cents != self.state.cutoff_modulation.0
+         {
++            PROBE_LOCAL.fetch_add(1, Ordering::Relaxed);
+             let ratio = match shared_cutoff {
+                 Some(cache) => cache.ratio(cents),
+                 None => 2.0_f64.powf(cents / 1200.0),
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -641,9 +641,11 @@
+         burn_in_cycles += 1;
+     };
+     let burn_in_ns = burn_start.elapsed().as_nanos();
++    voice::probe_reset();
+     let start = Instant::now();
+     playback.generate_samples(&scenario, block, &mut output);
+     let measurement_ns = start.elapsed().as_nanos();
++    voice::probe_report();
+     let ns = measurement_ns as f64 / length as f64;
+     let (hash, peak, rms) = fingerprint(&output);
+     assert_eq!(

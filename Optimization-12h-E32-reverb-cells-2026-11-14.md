@@ -10,7 +10,7 @@
 
 8本のセルへの可変参照を先に取得し、readとwriteで再利用する。unsafeと追加stateは使わず、実装+8/−2行。
 
-採用しない。Sine Monoが+0.453 ns、Chain Padが+3.286 ns、Reverb Mixが+4.733 nsと有意に悪化し、有意短縮なし。全8ケースfingerprint一致、既存Reverb4テスト・4rate/200万frameの履歴更新比較は合格。assemblyではbranch数32→24に減った一方、命令数332→361へ増えた。
+採用しない。Sine Monoが+0.453 ns、Chain Padが+3.286 ns、Reverb Mixが+4.733 nsと有意に悪化し、有意短縮なし。全8ケースfingerprint一致、既存Reverb4テスト・4rate/200万frameの履歴更新比較は合格。assemblyではbranch数32→24に減った一方、命令数333→362へ増えた。
 
 ## 測定条件
 

@@ -13,12 +13,21 @@
 
 ソース差分・測定条件・結果・採否は各実験ページへ記録する。個別候補の改善率を合算せず、統合版は固定比較元との比較で判断する。
 
+## 直近の測定結果
+
+C17は固定mainとの比較で41ケースすべてが有意に短縮し、全41の平均生成時間が300 ns以内となった。最大はReverb Mix299.03 ns、Chorus Depth293.99 ns、Sine14.83 ns。境界に近いため、余裕を増やす改善を続ける。
+
+Windows MSVCコードのC16をWine 11で実行した比較も全41ケースが有意に短縮した。4ケースは300 nsを超え、最大はCutoff Amount353.20 nsだった。Windows向けの生成コードも引き続き調べる。
+
+C16の標準演奏123条件・全スロット270条件・追加348条件は、固定mainとfloat64・float32の両方が一致した。各測定の条件と全データは下記の個別ページに記録する。
+
 ## 実験一覧
 
 | 実験 | 改善すべき課題 | 評価 |
 | --- | --- | --- |
 | [A1-effects-shortcut：エフェクトだけの変更でVoice判定を省く](Optimization-12h-A1-effects-shortcut-2026-11-14) | エフェクト設定だけの変更でもVoice関連グループを走査する。 | 不採用 |
 | [A10-chorus-inline：Chorus換算関数だけをinline化](Optimization-12h-A10-chorus-inline-2026-11-14) | Chorusの線形換算にslot位置の動的参照と関数呼出しが残る。 | 棄却 |
+| [A12-synth-typed：Synthの固定パラメーター換算を特殊化](Optimization-12h-A12-synth-typed-2026-11-14) | 種別がコンパイル時に既知の設定も汎用のindex検索を経由する。 | 不採用 |
 | [A2-eq-cache：変更していないEQ設定の実値を再利用する](Optimization-12h-A2-eq-cache-2026-11-14) | EQの1項目の変更で、他の周波数やQも指数換算し直している。 | 統合候補 |
 | [A3-group-fold：パラメーター群の比較をSIMD化](Optimization-12h-A3-group-fold-2026-11-14) | 未変更のf64配列を要素ごとに分岐して比較している。 | 単独採用しない |
 | [A4-inline：正規化換算のインライン展開](Optimization-12h-A4-inline-2026-11-14) | 定数のパラメーター番号でも換算関数への呼出しが残る。 | 棄却 |
@@ -27,6 +36,8 @@
 | [A7-pitch：Pitchの単位往復を省く](Optimization-12h-A7-pitch-2026-11-14) | Pitchのcent換算後に再び1200で除算している。 | 棄却 |
 | [A8-canonical：型が既知の設定換算を固定indexで行う](Optimization-12h-A8-canonical-2026-11-14) | slot番号により換算関数のindexが変わり、同じ型の選択が繰り返される。 | 有望 |
 | [A9-typed：型が既知の実単位換算を展開](Optimization-12h-A9-typed-2026-11-14) | 種別が定数でもcontrol_kindの関数呼出しが残る。 | 全41で3短縮・38差未検出 |
+| [B10-shared-cutoff-inline：共用倍率の生成経路を明示的に展開](Optimization-12h-B10-shared-cutoff-inline-2026-11-14) | 共有cache追加後、従来generate_sampleへ展開されていた8.5 KiBの本体がoutline化し、入口callとOption判定が増えた。 | 採用しない |
+| [B11-copy-proxy：パラメーターsnapshot保存の単体比較](Optimization-12h-B11-copy-proxy-2026-11-14) | 数値変更が1個でも全1,072 byteを保存している。 | 不採用 |
 | [B2-mask：設定変更マスクを共有](Optimization-12h-B2-mask-2026-11-14) | 同じ134値の変更位置をSynthとEffectsで繰り返し判定している。 | 9ケースで短縮、Cutoffが1.33 ns悪化 |
 | [B2-multi：共有maskの複数設定同時変更](Optimization-12h-B2-multi-2026-11-14) | 単項目の変更に偏らず、複数群が同時に変わる場合を確認する。 | 複数変更4ケースで短縮、未変更setterは差未検出 |
 | [B3-mask16：16値ずつ設定変更を集約](Optimization-12h-B3-mask16-2026-11-14) | 8値packでは上半分を使わずmovemaskと結合が繰り返される。 | 12ケースで短縮、29ケースは差未検出 |
@@ -35,6 +46,10 @@
 | [B4-slot-gate：未変更slotを先に判定](Optimization-12h-B4-slot-gate-2026-11-14) | 各slotの7群を判定してから全体が未変更と分かる。 | 採用しない |
 | [B5-postmix：Voiceに影響しない更新の配送を省く](Optimization-12h-B5-postmix-2026-11-14) | 全体エフェクトのみの変更でもVoice各群の判定を続けている。 | 採用候補 |
 | [B6-avx-proxy：AVX2によるパラメーター差分maskの比較](Optimization-12h-B6-avx-proxy-2026-11-14) | 134個のf64比較と位置maskへの圧縮が、連続パラメーター更新ごとに必要となる。 | 14条件×3案は全て短縮 |
+| [B7-mask-tail：末尾6値の比較結果をSSE2で直接圧縮](Optimization-12h-B7-mask-tail-2026-11-14) | 134値のうち最後6値のscalar比較は、生成コードでbit抽出と再組立てを繰り返している。 | 棄却 |
+| [B8-mask-avx2：AVX2差分maskを本体へ組み込む](Optimization-12h-B8-mask-avx2-2026-11-14) | 差分maskの単体試験で得た約2.4 nsの短縮が、DSP全体でも有効か確認する。 | 不採用 |
+| [B9-shared-cutoff：Voice間でカットオフ変調倍率を共用](Optimization-12h-B9-shared-cutoff-2026-11-14) | 同じ時刻・同じ変調量の複数Voiceが、同じpowfによる倍率を個別に計算している可能性がある。 | この構成は採用しない |
+| [B9-shared-cutoff-misses：カットオフ倍率共有を非同時・別velocityの和音で比較](Optimization-12h-B9-shared-cutoff-misses-2026-11-14) | 同時刻・同velocityの標準和音だけでは、共有cacheのmissが多い通常の演奏を評価できない。 | 全5ケースで悪化 |
 | [C01-dispatch：パラメーター更新の統合比較](Optimization-12h-C01-dispatch-2026-11-14) | 重いオートメーション処理の共通オーバーヘッドを減らす。 | 13ケースで有意な短縮、28ケースは差未検出、有意な悪化は0ケース |
 | [C02-envelope-effects：EnvelopeとEffectsの統合比較](Optimization-12h-C02-envelope-effects-2026-11-14) | Voiceの線形Envelopeと全体エフェクトの設定更新に繰り返し処理が残る。 | 30ケースで有意に短縮、11ケースは差未検出、有意な悪化は0ケース |
 | [C03-Windows：Windows機械語で統合版を比較](Optimization-12h-C03-Windows-2026-11-14) | Linux以外の機械語でも変更による速度差を確認する。 | 30短縮、11差未検出、悪化0 |
@@ -49,6 +64,9 @@
 | [C11-align32：関数の32 byte境界配置を比較](Optimization-12h-C11-align32-2026-11-14) | コード配置だけで発生する処理時間の変動と、配置指定の実益を確認する。 | 3短縮・1悪化・37差未検出 |
 | [C11-postmix-dispatch：合成後の設定変更でVoice更新を省略](Optimization-12h-C11-postmix-dispatch-2026-11-14) | エフェクトだけの操作時に各Voiceを検査する費用を減らす。 | 全41で36短縮・4差未検出・1悪化 |
 | [C14-filter-cache-niche：設定更新とキャッシュ縮小を統合](Optimization-12h-C14-filter-cache-niche-2026-11-14) | 軽い音色の悪化を解消し、残る300 ns超のオートメーションを短縮する。 | 全41ケースで有意に短縮し、音声fingerprintは全一致 |
+| [C15-three-oscillator-dispatch：固定3発振器の呼出しを統合](Optimization-12h-C15-three-oscillator-dispatch-2026-11-14) | 毎サンプルの動的な発振器番号と定位選択を減らす。 | 全41ケースが有意に短縮し、全410ペアの音声fingerprint一致 |
+| [C16-Windows：単一発振器経路までをWindows機械語で比較](Optimization-12h-C16-Windows-2026-11-14) | Linuxの300 ns達成がWindows用コードにも当てはまるか確認する。 | 全41ケースが有意に短縮し、全410音声ペアが一致 |
+| [C17-chorus-depth：Chorus Depthの直接更新までを統合](Optimization-12h-C17-chorus-depth-2026-11-14) | Chorus Depthの連続操作を300 nsの境界からさらに短縮する。 | 固定mainとの全41比較で全ケースが有意に短縮し、全410音声ペアが一致 |
 | [D2-eq-sample：単サンプル生成時のEQ Off呼出しを省く](Optimization-12h-D2-eq-sample-2026-11-14) | EQ Offでも単サンプルごとにEQ関数を呼び出している。 | 採用保留 |
 | [E00-baseline：基準実装の所要時間とA/A対照](Optimization-12h-E00-baseline-2026-11-14) | 現行41ケースの目標との差を明確にし、実装が同じ場合の測定変動を確認する。 | 全41ケースで有意差を検出せず、出力fingerprintも一致した |
 | [E1-conversions：エフェクトの係数換算を項目別に省く](Optimization-12h-E1-conversions-2026-11-14) | Mixだけの変更でもDecayやDampingなどの係数を換算している。 | 棄却 |
@@ -66,13 +84,29 @@
 | [E27-eq-bypass：EQのOff判定を小さい入口へ分離](Optimization-12h-E27-eq-bypass-2026-11-14) | scalar生成ではEQがOffでも大きいprocess_sampleへの呼出しが残る。 | 小さい採用候補 |
 | [E28-chorus-equality：Chorus設定の重複同値判定を省く](Optimization-12h-E28-chorus-equality-2026-11-14) | Effectsが変更を確認した後、Chorus入口でも6field全体を比較し、さらに更新対象ごとの比較を行う。 | 採用保留 |
 | [E29-compressor-threshold：CompressorのThreshold単独更新を直接適用](Optimization-12h-E29-compressor-threshold-2026-11-14) | Thresholdのみを動かす場合もAttack/Release等の実値換算と全体設定構築を繰り返す。 | 採用候補 |
+| [E30-reverb-ready：Reverbの充填完了後の読出しを分離](Optimization-12h-E30-reverb-ready-2026-11-14) | 8本の遅延線が充填済みでも、各線のwarmup判定を毎sample行い、読出しとLPF/gain演算が混在する。 | 採用を見合わせる |
 | [E32-reverb-cells：Reverbの読書き位置の参照を再利用](Optimization-12h-E32-reverb-cells-2026-11-14) | 各遅延線の同じbuffer添字をread/writeで繰り返し検査し、アドレスを計算する。 | 採用しない |
+| [E33-phaser-center：Phaser Centerだけの変更を直接反映する](Optimization-12h-E33-phaser-center-2026-11-14) | Centerオートメーションで他4設定を換算し直し、Parametersを配送してRate変更を検査している。 | 統合比較候補 |
+| [E35-slot-tail：無関係なDistortionとスロット状態の更新を省く](Optimization-12h-E35-slot-tail-2026-11-14) | 他FXだけの操作でも、slot末尾でDistortion設定のコピーとkind/reset判定を繰り返す。 | 採用候補として保留 |
+| [E36-chorus-lfo：Chorusの左右LFO更新を独立loopへ分離](Optimization-12h-E36-chorus-lfo-2026-11-14) | 遅延read/feedback/mixとLFO更新が同じloopにあり、左右の独立したLFOをscalar命令で更新する。 | 採用しない |
+| [E37-chorus-finite-min：Chorusの有限範囲でNaN選択処理を省く](Optimization-12h-E37-chorus-finite-min-2026-11-14) | Time/Depthと準備済みレートが検証されていても、可変同士のf64::minがNaN処理用の論理命令を生成する。 | 採用しない |
+| [E38-reverb-bounds：Reverbの遅延線境界検査を準備状態の検証へまとめる](Optimization-12h-E38-reverb-bounds-2026-11-14) | Reverbの8本の遅延線は同一サンプルで同じ位置へ読書きするが、読み出し8回と書込み8回の境界検査が残る。 | 採用しない |
+| [E39-chorus-tuple：Chorusの内部ステレオ呼出しをレジスタで渡す](Optimization-12h-E39-chorus-tuple-2026-11-14) | 非inlineのChorus処理では配列引数・戻り値にメモリを介し、入出力のロードとストアを必要とする。 | 統合比較候補 |
 | [E4-outline：エフェクト設定関数の展開を抑える](Optimization-12h-E4-outline-2026-11-14) | 設定更新の機械語を小さくできる可能性がある。 | 棄却 |
+| [E41-chorus-depth：Chorus Depthだけの変更を直接反映する](Optimization-12h-E41-chorus-depth-2026-11-14) | Depthオートメーションで他5設定の換算と構造体の配送、Timeからのcenter再計算、Rate更新判定まで毎sample繰り返す。 | 統合比較候補 |
+| [E43-compressor-ratio：CompressorのRatio係数を変更時に保持する](Optimization-12h-E43-compressor-ratio-2026-11-14) | 圧縮域では1−1/Ratioの同じ値をサンプルごとに除算している。 | 採用しない |
+| [E45-padding-block：エフェクト末尾の固定遅延を系列でまとめて処理する](Optimization-12h-E45-padding-block-2026-11-14) | 固定設定の音声系列でも、エフェクト末尾の補償遅延を各sampleで最大3回swapしている。 | 統合比較候補 |
+| [E46-distortion-mix：Distortion Mix変更時に固定Gainの換算を省く](Optimization-12h-E46-distortion-mix-2026-11-14) | MixだけのオートメーションでもClipperとGainを再構築し、固定のGainに対する10.powfを各sampleで再計算している。 | 統合比較候補 |
 | [E5-limiter-off：Limiter無効時のgain計算を省く](Optimization-12h-E5-limiter-off-2026-11-14) | Limiter Offでも出力に使わないgainを求めている。 | 採用を保留 |
 | [E6-slots-borrow：slot定義配列のコピーを省く](Optimization-12h-E6-slots-borrow-2026-11-14) | setter内で720 byteの定数表をコピーしている。 | 単独採用しない |
 | [E7-slot-dispatch：slot別設定更新を固定indexへ展開](Optimization-12h-E7-slot-dispatch-2026-11-14) | slot定義のコピーと不連続indexの再走査が繰り返される。 | 統合候補 |
 | [E8-eq-amplitude：EQのgain倍率を保持](Optimization-12h-E8-eq-amplitude-2026-11-14) | 周波数だけの変更でもgainの指数換算を繰り返す。 | 7ケースで有意な改善を検出せず、24 byteの状態追加を採用しない |
 | [E9-selective-conversion：未変更の種類とDelay換算を省く](Optimization-12h-E9-selective-conversion-2026-11-14) | 他のエフェクト設定の変更でslot種類とDelayも換算している。 | 統合候補 |
+| [R2-single-oscillator：単一発振器の経路を定数で指定](Optimization-12h-R2-single-oscillator-2026-11-14) | Osc2/3の1発振器経路でも一般のユニゾン数の判定が残る。 | C15との全41比較で11ケース短縮・有意な悪化0 |
+| [R3-voice-stereo-return：Voiceのステレオ戻り値をレジスターへ移す](Optimization-12h-R3-voice-stereo-return-2026-11-14) | 配列の戻り値の受渡しに間接書込みと読出しが発生している。 | 全41ケースで短縮0・差未検出27・悪化14 |
+| [R4-codegen1：コード生成単位を1つへまとめる](Optimization-12h-R4-codegen1-2026-11-14) | コード生成単位の分割を減らすことで、呼出しや最適化境界が改善するか調べる。 | 全41で5短縮・20差未検出・16悪化 |
+| [R5-thin-lto：Thin LTOによる関数間の最適化](Optimization-12h-R5-thin-lto-2026-11-14) | ソースを複雑化せず、安定したビルド設定だけで速度を改善できるか調べる。 | 全41で1短縮・31差未検出・9悪化 |
+| [R6-codegen1-thin：コード生成単位1とThin LTOの組合せ](Optimization-12h-R6-codegen1-thin-2026-11-14) | ソースを複雑化せず、安定したビルド設定だけで速度を改善できるか調べる。 | 全41で9短縮・30差未検出・2悪化 |
 | [V1-envelope-slope：エンベロープの傾きを区間境界で計算する](Optimization-12h-V1-envelope-slope-2026-11-14) | 線形エンベロープでサンプルごとに除算と範囲制限を行う。 | この版は採用保留 |
 | [V10-direct-banded：帯域波形だけ直接出力する](Optimization-12h-V10-direct-banded-2026-11-14) | 直接書込みの変更範囲をさらに絞って副作用を確認する。 | 棄却 |
 | [V11-mono-pan：単発振器の定位配列コピーを省く](Optimization-12h-V11-mono-pan-2026-11-14) | Osc2/3へ112 byteの7組定位係数を組み立てて渡している。 | 13ケースで短縮、10ケースは差未検出 |
@@ -86,7 +120,18 @@
 | [V19-filter-outline-reference：係数再計算の戻り値を参照にする](Optimization-12h-V19-filter-outline-reference-2026-11-14) | 分離した係数計算は、キャッシュ一致時も24 byteの係数をstackへ書き、呼出し合流後に読み直していた。 | C09からの全41ケースで1短縮・13悪化・27差未検出 |
 | [V2-envelope-remaining：Envelopeの残りsample数を再利用](Optimization-12h-V2-envelope-remaining-2026-11-14) | 線形区間内でも同じ時間換算と除算が繰り返される。 | 統合候補 |
 | [V20-filter-cache-niche：フィルタ係数キャッシュの空状態を圧縮](Optimization-12h-V20-filter-cache-niche-2026-11-14) | SVFのOptionキャッシュが追加の判別領域を持ち、各Filterに32 byteの余分な領域がある。 | 全41ケースで4短縮・37差未検出・悪化0 |
+| [V21-phase-sse2：ユニゾンの位相をSSE2で同時更新](Optimization-12h-V21-phase-sse2-2026-11-14) | 生成後の位相更新がユニゾンごとのscalar演算と個別のcount分岐へ展開されている。 | 全41ケースで有意な悪化が広く生じ、採用しない |
+| [V22-three-oscillator-dispatch：3発振器の固定順序を定数添字で配送](Optimization-12h-V22-three-oscillator-dispatch-2026-11-14) | 固定されたOsc3→2→1のループでも、実行時の添字・定位選択・変調先選択が残っている。 | 全41ケースで有意な悪化はなく、音声fingerprintは一致 |
+| [V23-phase-sse2-mono：1声の元式を維持した位相SSE2更新](Optimization-12h-V23-phase-sse2-mono-2026-11-14) | 2要素単位の位相更新では、単独発振器にもpair判定と動的な末尾処理が増える。 | 単音の大きい悪化は軽減したが、全41ケースの一部に有意な悪化が残り、採用しない |
+| [V24-modulation-mode-setter：位相変調の有効フラグを設定時に更新](Optimization-12h-V24-modulation-mode-setter-2026-11-14) | Mod設定から一意に決まる有効フラグを、各サンプルで3発振器へ再計算・代入している。 | 全41ケースでは重いReverb・Chorusを短縮した一方、一部に有意な悪化があり単独採用を保留する |
+| [V25-table-compact：帯域テーブル参照情報の圧縮と直接保持](Optimization-12h-V25-table-compact-2026-11-14) | 波形補間のたびに選択情報からテーブル構造体を介して長さとオフセットを読む依存ロードがある。 | 全41ケースの10ブロック比較で短縮0、差未検出22、悪化19 |
+| [V26-envelope-niche：Envelopeの入力キャッシュの判別領域を共有](Optimization-12h-V26-envelope-niche-2026-11-14) | Envelope入力キャッシュのOption判別領域が独立し、各Voiceに2個あるEnvelopeのサイズが136Bとなっている。 | 全41ケースの10ブロック比較で短縮1、差未検出37、悪化3 |
+| [V27-filter-validation：SVF設定の検証を係数更新時へまとめる](Optimization-12h-V27-filter-validation-2026-11-14) | 同じ周波数・Q・レートでも毎サンプル入力設定を検証している。 | 全41ケースの10ブロック比較で短縮14、差未検出21、悪化6 |
+| [V28-wave-index：波形セル添字の不要な符号拡張を省く](Optimization-12h-V28-wave-index-2026-11-14) | SSE2で得たi32の波形セル番号をusizeへ直接変換すると、非負と分かっている添字にも64bitへの符号拡張が入る。 | 全41ケースの10ブロック比較で短縮6、差未検出35、悪化0 |
+| [V29-envelope-cast：通常範囲のサンプル数を符号付き整数から換算](Optimization-12h-V29-envelope-cast-2026-11-14) | u64からf64への変換では上位bitを含む値への対応が毎サンプル実行され、通常のサンプル位置にも複数命令が必要となる。 | 単独のasmでは通常経路がcvtsi2sdへ短縮したが、全41ケースの10ブロック比較では短縮0、差未検出12、悪化29 |
 | [V3-prewarp：プリワープを有理式へ置き換える](Optimization-12h-V3-prewarp-2026-11-14) | フィルタ周波数の変化中にtanを繰り返す。 | 保留 |
+| [V30-envelope-asm：通常サンプル数の換算をinline assemblyで固定](Optimization-12h-V30-envelope-asm-2026-11-14) | 純Rustの条件付き変換はunsigned換算へ再統合され、cold helper分離では全体性能が悪化した。 | debug/release各13テストと全410音声hash一致 |
+| [V31-band-inline-linux：通常帯域波形のinline展開：Linux](Optimization-12h-V31-band-inline-linux-2026-11-14) | 通常帯域波形の入口を分離しているため毎サンプルcallが入り、Windowsでは多ユニゾン側でXMM10本の保存と復元が必要となる。 | Linux全41ケースの10ブロック比較で短縮2、差未検出13、悪化26 |
 | [V4-sine-cast：Sineの範囲既知キャスト](Optimization-12h-V4-sine-cast-2026-11-14) | 範囲が既知のfloat→int変換に飽和判定が残る。 | 棄却 |
 | [V5-table-cache：波形表の位置と長さを保持](Optimization-12h-V5-table-cache-2026-11-14) | 選択した波形表の位置と長さを繰り返し参照する。 | 棄却 |
 | [V6-prepared-entry：単sample入口で準備済み経路を選ぶ](Optimization-12h-V6-prepared-entry-2026-11-14) | 発振器準備済みでも単sample生成が一般経路を通る。 | 棄却 |

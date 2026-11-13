@@ -33,6 +33,13 @@ main d937f28を固定基準とし、同じ演奏・sample rate・初期乱数を
 | [C04 standard](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c04-standard-audio.json) | 123 | 123 | 1.20323973e-10 | 5.13543404e-13 | 2.98023224e-08 |
 | [C04 filter](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c04-filter-audio.json) | 80 | 80 | 7.05142611e-10 | 5.93220846e-11 | 1.52587891e-05 |
 | [C04 effects slots](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c04-effects-slots-audio.json) | 90 | 90 | 6.52861432e-10 | 2.24299147e-12 | 5.96046448e-08 |
+| [C14 standard](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c14-standard-audio.json) | 123 | 123 | 0 | 0 | 0 |
+| [C14 stress 44.1k](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c14-stress-44100-audio.json) | 116 | 116 | 0 | 0 | 0 |
+| [C14 stress 48k](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c14-stress-48000-audio.json) | 116 | 116 | 0 | 0 | 0 |
+| [C14 stress 96k](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c14-stress-96000-audio.json) | 116 | 116 | 0 | 0 | 0 |
+| [C16 standard](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c16-standard-audio.json) | 123 | 123 | 0 | 0 | 0 |
+| [C16 effects slots](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c16-effects-slots-audio.json) | 270 | 270 | 0 | 0 | 0 |
+| [C16 stress](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c16-stress-audio.json) | 348 | 348 | 0 | 0 | 0 |
 
 ![最大絶対誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/errors.svg)
 
