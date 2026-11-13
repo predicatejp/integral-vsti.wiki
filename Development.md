@@ -235,17 +235,17 @@ gh workflow run rust.yml --ref v0.1.0
 push・PR作成／更新・コメント・タグ作成・定期実行による起動は行いません。
 同じブランチで再度起動すると、進行中の古いRust CIをキャンセルして最新の実行を優先します。
 
-`.github/workflows/rust.yml`では以下を検証します。
+[CI並列化PR #100](https://github.com/predicatejp/integral-vsti/pull/100)の`.github/workflows/rust.yml`では以下を検証します。
 Linux x86_64とWindows x86_64のランナーを使用します。
 
 | ジョブ | 内容 |
 | --- | --- |
 | PR target | open PR・マージ先main・先頭コミット・先頭ブランチを照合 |
-| Format, Clippy, docs | ビルド情報のPython回帰テスト、rustfmt、警告をエラーにするClippyとドキュメント生成 |
-| Build and test | Linux/WindowsそれぞれでMSRV（Rust 1.95.0）と最新stableのdebug/releaseテスト・releaseビルド（全target・全feature） |
+| Static analysis | Linux/Windowsで警告をエラーにするClippy。Linuxでビルド情報のPython回帰テスト・rustfmt・ドキュメント生成 |
+| Test | Linux/Windows × MSRV（Rust 1.95.0）/最新stable × test（debug）/releaseの8組を別ジョブで実行（全target・全feature） |
 | Coverage | RustテストのLCOVレポートを生成・保存 |
 | Dependency audit | cargo-denyで脆弱性・ライセンス・依存元・依存バージョンを監査 |
-| VST3 bundle | Linux/WindowsのバンドルZIPを生成・保存。Windows用ClippyとCRT依存の検査も実行 |
+| VST3 bundle | Linux/WindowsのreleaseビルドとバンドルZIP生成・保存。WindowsでCRT依存を検査 |
 | CI result | 上記すべてのジョブの成功と、実行開始から180秒以内であることを確認 |
 
 テスト・解析ジョブは読み取り専用のリポジトリ権限で動作します。`PR target`と`CI result`は結果通知用の`statuses: write`を持ち、対象コミットのstatusへ開始時のpendingと終了結果を通知します。再実行時もpendingへ戻し、前回の成功で実行中の検査を通過させません。全検査の成功時だけ`CI result`を成功とし、失敗・スキップ・キャンセルでは成功にしません。
@@ -254,14 +254,15 @@ Linux x86_64とWindows x86_64のランナーを使用します。
 各検証ジョブの上限は3分です。`CI result`は当該実行attemptの`run_started_at`から集約時点までの経過時間も検査し、180秒を超える実行は失敗とします。経過時間は実行サマリーへ記録します。
 現時点ではカバレッジ率の最低値は設けていません。
 
-Build and testとVST3 bundleでは、Cargoの取得済み依存とビルド結果を
+TestとVST3 bundleでは、Cargoの取得済み依存とビルド結果を
 GitHub公式の`actions/cache` v4.3.0（MIT、コミット固定）で再利用します。
-キャッシュはOS・ジョブ・Rustコンパイラー・Cargo.lock・ビルド設定ごとに分けます。
+キャッシュはOS・ジョブ・Rustコンパイラー・Cargo.lock・ビルド設定ごとに分け、Testではtest/releaseプロファイルもキーへ含めます。
 Linuxの`cargo-deny`と`cargo-llvm-cov`は、公式リリースのビルド済みx86_64 muslバイナリを取得します。バージョンとSHA-256を`scripts/ci-versions.sh`で固定し、検証に成功した実行ファイルだけを`${CARGO_HOME:-$HOME/.cargo}/bin`へ導入します。初回からソースのコンパイルは不要です。
 依存変更時も同じコンパイラーのキャッシュから再利用できる分を復元し、Cargoが変更分を再ビルドします。
 初回やコンパイラー更新時にはキャッシュ生成が必要です。CIではincrementalを無効にしてキャッシュ容量を抑え、
 対象コミットを`INTEGRAL_COMMIT`でも明示して古いバージョン情報の再利用を防ぎます。
 独立した`cargo check`はテスト・ビルドと重複するため実行しません。
+テストジョブだけで`CARGO_PROFILE_DEV_DEBUG=0`・`CARGO_PROFILE_TEST_DEBUG=0`を指定し、デバッグ情報を生成しません。testプロファイルのdebug assertionsと整数overflow checksは有効です。releaseの製品ビルドはVST3 bundleへ集約します。テストとバンドルのstable導入はminimalプロファイルとし、Clippyは別のStatic analysisジョブで実行します。
 
 CIと同じRust用ツールをローカルへ一括インストールするには、rustup導入済みの環境で次を実行します。
 stableの更新、MSRV・nightlyの追加、rustfmt・Clippy・LLVMツール・Miri・cargo-deny・cargo-llvm-covの導入を行います。
@@ -433,3 +434,44 @@ Linuxでは公式リリースのビルド済みバイナリを導入します。
 | 導入したcargo-llvm-covで計測 | 17.660秒 | 156テスト成功、LCOV生成 |
 
 監査・計測では取得済みCargo依存を利用し、計測先のビルド出力は空から作成しました。この表はローカル実測であり、GitHubランナーの実行時間とは区別します。SHA-256を不正な値へ差し替えた検査では、導入が失敗し、既存の実行ファイルが保持され、一時ファイルが削除されることを確認しました。`sh -n`、actionlint、差分検査も成功しました。
+
+
+## 2026-11-13: キャッシュがないPRのCI時間切れ
+
+対象はmain `585d225ef969e28dc03517d299d23630f8b15c48` のワークフローと、URL変更PR #98の先頭 `b79fd7d874b16b1267af5266a9c1c7665910da7e`。
+[GitHub Actions実行43379621411](https://github.com/predicatejp/integral-vsti/actions/runs/43379621411)では、テスト4ジョブとWindowsバンドルが3分制限でキャンセルされた。静的解析・監査・Coverage・Linuxバンドルは成功した。
+
+改善対象は、キャッシュがない状態で複数のコンパイルを直列に実行する時間である。全テスト／バンドルジョブでキャッシュが見つからなかった。GitHubのキャッシュはブランチ単位でアクセスが制限されるため、別PRで作ったキャッシュが新しいPRでも利用できるとは限らない。
+
+| CIログの観測 | 時間／結果 |
+| --- | --- |
+| Linux stableのdebugビルド | 約63秒 |
+| 同debugテスト | 156件成功、30.63秒 |
+| 同releaseテスト | debug完了後に開始し、実行中にジョブの3分制限へ到達 |
+| WindowsバンドルのClippy | 約75秒。その後にreleaseビルドを開始して時間切れ |
+| Windows stableテストの依存ダウンロード | 最初から最後の取得ログまで約56秒。debugビルド途中で時間切れ |
+| Linuxバンドル | releaseビルド約130秒、ジョブ全体約167秒で成功 |
+
+[修正PR #100](https://github.com/predicatejp/integral-vsti/pull/100)（`f68752a5b787cabbf249cc73b1f778576dfbef67`）はtest/releaseの並列化、Windows Clippyの独立、テスト用デバッグ情報の省略、製品releaseビルドのバンドルジョブへの集約とする。テストのプロファイルごとにキャッシュキーを分ける。3分の各ジョブ上限と、全体180秒を超えた場合の不合格判定を維持する。
+
+### ローカル検証
+
+Linux x86_64、Intel Core i9-14900K。各実行を`taskset`で2論理CPUへ制限し、`CARGO_BUILD_JOBS=2`・`CARGO_INCREMENTAL=0`を指定した。実行ごとに空のtargetディレクトリを使用し、依存ライブラリも再コンパイルした。取得済みCargoレジストリと導入済みRustを使用する。各行の独立ジョブを同時実行し、以下は各コマンド開始から完了までの実時間である。
+
+| ローカル検証 | Rust | 実時間 | 結果 |
+| --- | --- | ---: | --- |
+| Linux test | 1.100.0 | 33.648秒 | 156件成功 |
+| Linux release | 1.100.0 | 76.176秒 | 156件成功 |
+| Linux test | 1.95.0（MSRV） | 36.563秒 | 156件成功 |
+| Linux release | 1.95.0（MSRV） | 86.280秒 | 156件成功 |
+| Windows MSVC testのクロスビルド | 1.100.0 | 22.920秒 | `cargo test --no-run`成功 |
+| Windows MSVC releaseのクロスビルド | 1.100.0 | 63.760秒 | `cargo test --no-run`成功 |
+| Linux静的解析一式 | 1.100.0 | 27.143秒 | build-metadata.py・fmt・Clippy・doc成功 |
+| WindowsターゲットのClippy | 1.100.0 | 25.267秒 | 警告をエラー扱いとして成功 |
+| Linuxバンドル | 1.100.0 | 79.038秒 | releaseビルド・ライセンス同梱・ZIP生成成功 |
+
+初期調査に使用したRust 1.99.1でも、Linux test/releaseは31.906／72.795秒で各156件成功、Windows向けtest/releaseクロスビルドは21.664／61.054秒で成功した。CIが1.100.0へ更新されていたため、上表はCIと同じRust版で測定し直した値を示す。
+
+ローカル値はコンパイル処理の所要時間であり、GitHubランナーの割当・チェックアウト・ツール導入・ネットワーク転送・成果物保存・結果集約を含むCI全体の時間とは区別する。Windowsの値はLinux上でLLVM lld-linkを使ったクロスビルド時間であり、Windowsでのテスト実行時間ではない。ワークフローの構文はactionlintと`git diff --check`で検証した。
+
+出典: [Cargoのprofile設定](https://doc.rust-lang.org/cargo/reference/profiles.html)、[GitHub Actionsのキャッシュアクセス範囲](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache)。
