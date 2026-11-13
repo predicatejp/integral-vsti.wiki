@@ -189,7 +189,7 @@ GUIの自動検証にはLinuxのXvfbとMesaを使用します。
 
 ## PRのテスト用ZIP
 
-配布バンドルが必要な場合だけ、[VST3 Build](https://github.com/predicatejp/integral-vsti/actions/workflows/vst3.yml)を手動起動し、PRの先頭ブランチとPR番号を指定します。Linux版とWindows版をビルドし、ライセンス通知とビルド情報を含むバンドルをGitHub ActionsのArtifactsへ保存します。実行サマリーのダウンロードリンクまたはArtifactsからZIPを取得してください。保持期間は14日、各OSの生成ジョブの上限は10分です。
+配布バンドルが必要な場合だけ、[VST3 Build](https://github.com/predicatejp/integral-vsti/actions/workflows/vst3.yml)を手動起動し、PRの先頭ブランチとPR番号を指定します。Linux版とWindows版をビルドし、ライセンス通知とビルド情報を含むバンドルをGitHub ActionsのArtifactsへ保存します。実行サマリーのダウンロードリンクまたはArtifactsからZIPを取得してください。保持期間は14日です。
 
 `VST3 Build`は通常の`Rust CI`と独立しています。PR検証からは起動せず、バンドル生成の成否をマージ条件に使用しません。PRのbase・先頭コミット・ブランチは生成前に照合します。
 
@@ -247,13 +247,13 @@ Linux x86_64とWindows x86_64のランナーを使用します。
 | Test | MSRV（Rust 1.95.0）/最新stableのtest（debug）でLinux/Windowsの全ケースを実行し、releaseはLinuxで実行する6組（全target・全feature） |
 | Coverage | RustテストのLCOVレポートを生成・保存 |
 | Dependency audit | cargo-denyで脆弱性・ライセンス・依存元・依存バージョンを監査 |
-| CI result | 上記すべてのジョブの成功と、実行開始から180秒以内であることを確認 |
+| CI result | PR対象の照合とすべての検証ジョブの成功を確認 |
 
 PR対象の検査・テスト・静的解析・Coverage・監査は並列に開始します。`CI result`は全ジョブを待ってから結果を集約します。
 テスト・解析ジョブは読み取り専用のリポジトリ権限で動作します。`PR target`と`CI result`は結果通知用の`statuses: write`を持ち、対象コミットのstatusへ開始時のpendingと終了結果を通知します。再実行時もpendingへ戻し、前回の成功で実行中の検査を通過させません。全検査の成功時だけ`CI result`を成功とし、失敗・スキップ・キャンセルでは成功にしません。
 成果物は14日間保持します。
 通常PRのCIからMiri・SDKによるABI検証・GUI検証・Validatorを除外します。必要な変更では、このページのローカル検証手順で実行します。
-各検証ジョブの上限は3分です。`CI result`は当該実行attemptの`run_started_at`から集約時点までの経過時間も検査し、180秒を超える実行は失敗とします。経過時間は実行サマリーへ記録します。
+テストとCIの実行時間は可能な限り短く保ちます。並列実行とキャッシュを使用し、不要な重複処理を避けます。walltimeを合否条件にせず、Rust CI・VST3 Buildともワークフロー独自の経過時間制限や`timeout-minutes`を設定しません。
 現時点ではカバレッジ率の最低値は設けていません。
 
 Rust CIのTestと、独立したVST3 Buildのbundleでは、Cargoの取得済み依存とビルド結果を
@@ -389,6 +389,8 @@ Windowsの画像保存は、LLVM 19.1.7・Windows SDK 10.0.26100でABIテスト�
 
 ### PR検証の3分制限とドロップダウン待機
 
+以下の調査記録は各コミット当時の設定と測定結果です。現在の実行時間の方針は[Rust CI](#rust-ci)を参照してください。
+
 修正: [`a2e3508`](https://github.com/predicatejp/integral-vsti/commit/a2e3508)。
 
 [実行43360075459](https://github.com/predicatejp/integral-vsti/actions/runs/43360075459)のWindows ABI・GUI検証は成功しました。Linux GUIはドロップダウンの選択通知待ちで停止しました。メニューを開く入力から選択までの待機が固定100 msだったため、描画を180 ms遅らせた一時的な検証用ビルドで、同じ通知待ちの失敗を再現しました。修正では開状態の描画、項目のホバー表示、選択通知、閉状態の描画を順に待ちます。失敗ログには選択欄の番号・項目・待機段階を記録します。
@@ -503,3 +505,12 @@ Windowsではreleaseの依存コンパイルだけで大半の時間を消費し
 ローカル検証では、両ワークフローのactionlint、ビルド情報テスト、起動条件・依存関係・バンドル側の読み取り権限を確認した。両ワークフローの対象照合について、正常なPR・main・タグを受理し、終了済みPR・別base・古いhead・別ブランチ・fork・不正PR番号・PR番号なしの作業ブランチを拒否する10条件が成功した。
 
 Rust 1.99.1のLinuxローカル検証でも、`CARGO_PROFILE_DEV_DEBUG=0`・`CARGO_PROFILE_TEST_DEBUG=0`を指定したtestプロファイルの156ケースがすべて成功した。
+
+
+## 2026-11-13: walltime制限の撤廃
+
+[PR #100](https://github.com/predicatejp/integral-vsti/pull/100)、`d379114822d7a2ac68be105c94c4689ff56e4edb`。
+
+実行時間の短縮を継続しつつ、合否は検証結果で判定する。CI全体の180秒超過による失敗判定、Rust CIとVST3 Buildの明示的なジョブタイムアウトを削除する。経過時間取得のAPI呼出しと、そのための`actions: read`権限も削除する。
+
+ローカルでは両ワークフローのactionlint、合否集約・status通知の11条件が成功した。検証失敗・キャンセル・スキップと通知失敗を不合格とし、全成功を経過時間に依存せず合格とすることを確認した。
