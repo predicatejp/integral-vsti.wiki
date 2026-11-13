@@ -257,7 +257,7 @@ Linux x86_64とWindows x86_64のランナーを使用します。
 Build and testとVST3 bundleでは、Cargoの取得済み依存とビルド結果を
 GitHub公式の`actions/cache` v4.3.0（MIT、コミット固定）で再利用します。
 キャッシュはOS・ジョブ・Rustコンパイラー・Cargo.lock・ビルド設定ごとに分けます。
-`cargo-deny`と`cargo-llvm-cov`も固定バージョンをキーに実行ファイルをキャッシュし、繰り返しのインストールを省きます。
+Linuxの`cargo-deny`と`cargo-llvm-cov`は、公式リリースのビルド済みx86_64 muslバイナリを取得します。バージョンとSHA-256を`scripts/ci-versions.sh`で固定し、検証に成功した実行ファイルだけを`${CARGO_HOME:-$HOME/.cargo}/bin`へ導入します。初回からソースのコンパイルは不要です。
 依存変更時も同じコンパイラーのキャッシュから再利用できる分を復元し、Cargoが変更分を再ビルドします。
 初回やコンパイラー更新時にはキャッシュ生成が必要です。CIではincrementalを無効にしてキャッシュ容量を抑え、
 対象コミットを`INTEGRAL_COMMIT`でも明示して古いバージョン情報の再利用を防ぎます。
@@ -265,6 +265,7 @@ GitHub公式の`actions/cache` v4.3.0（MIT、コミット固定）で再利用�
 
 CIと同じRust用ツールをローカルへ一括インストールするには、rustup導入済みの環境で次を実行します。
 stableの更新、MSRV・nightlyの追加、rustfmt・Clippy・LLVMツール・Miri・cargo-deny・cargo-llvm-covの導入を行います。
+Linuxのビルド済みツールの導入には`curl`・`tar`・`sha256sum`・`install`を使用します。ダウンロードは最大60秒、ハッシュ不一致では既存の実行ファイルを置き換えずに停止します。
 
 ```sh
 sh scripts/install-ci-tools.sh
@@ -407,3 +408,28 @@ MiriとABI・GUI・Validatorは通常CIから除外し、VST3ジョブはバン�
 最終実装のLinux ABI・GUI全体検証は約160秒で成功しました（実行ログの作成から最終出力までの実時間）。通常速度の選択欄専用試験では、上向きに開くリストを含む全選択欄を2回の表示にわたって検査しました。
 
 描画を毎回180 ms遅らせた最終試験は、全選択欄を1回表示分ずつ検証する構成で約95秒で成功しました。2回表示をまとめた同条件の試験は175秒の実行上限に達したため、1回表示分へ分割しています。一時的な遅延挿入と選択欄専用の実験プログラムは恒久コードへ追加しません。
+
+
+### CIツールの初回コンパイルを廃止
+
+修正: [`2cfbd17`](https://github.com/predicatejp/integral-vsti/commit/2cfbd17)。
+
+[実行43371582742](https://github.com/predicatejp/integral-vsti/actions/runs/43371582742)では、監査・カバレッジのツールキャッシュがない状態でコンパイルが発生しました。`cargo-deny`の導入は167秒、`cargo-llvm-cov`の導入は65秒でした。Coverageの計測自体は95秒で成功しましたが、ジョブ全体が3分へ達し、監査・カバレッジとも時間切れになりました。
+
+Linuxでは公式リリースのビルド済みバイナリを導入します。同じ固定バージョンを使い、アーカイブのSHA-256を照合してから単一の実行ファイルを取り出します。短いダウンロードで毎回再現できるため、この2ツールのActionsキャッシュを不要にしました。
+
+| ツール | 公式配布元 | 固定SHA-256 |
+| --- | --- | --- |
+| cargo-deny 0.20.2 / Linux x86_64 musl | [リリース](https://github.com/EmbarkStudios/cargo-deny/releases/tag/0.20.2) | `9f12ed4c49936e09b48bf862b595cde2fe64fcbd9d74dfacac6131ca824c8d5f` |
+| cargo-llvm-cov 0.9.1 / Linux x86_64 musl | [リリース](https://github.com/taiki-e/cargo-llvm-cov/releases/tag/v0.9.1) | `3fca950394a3c49457657c158b1619cec8dfd2647ae5b48746734c0ab969a522` |
+
+ローカルLinuxの空のインストール先で、実際のダウンロード・SHA-256検証・導入・バージョン表示を確認しました。LLVMツールは導入済みです。
+
+| 処理 | 実時間 | 結果 |
+| --- | ---: | --- |
+| cargo-denyの導入 | 0.607秒 | 0.20.2 |
+| cargo-llvm-covの導入 | 0.370秒 | 0.9.1 |
+| 導入したcargo-denyで依存監査 | 0.965秒 | advisories / bans / licenses / sourcesの全項目が成功 |
+| 導入したcargo-llvm-covで計測 | 17.660秒 | 156テスト成功、LCOV生成 |
+
+監査・計測では取得済みCargo依存を利用し、計測先のビルド出力は空から作成しました。この表はローカル実測であり、GitHubランナーの実行時間とは区別します。SHA-256を不正な値へ差し替えた検査では、導入が失敗し、既存の実行ファイルが保持され、一時ファイルが削除されることを確認しました。`sh -n`、actionlint、差分検査も成功しました。
