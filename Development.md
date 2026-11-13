@@ -527,6 +527,6 @@ Rust 1.99.1のLinuxローカル検証でも、`CARGO_PROFILE_DEV_DEBUG=0`・`CAR
 - 実GUIの134コントロールを操作し、VST3編集通知、整数tick、保存、フォーカス、再表示を確認。描画画像は[音源資料](Instrument-Reference#gui)に掲載。
 - 標準性能スイートの22ケースを48 kHz・256サンプル・音声4秒分で実行し、有限値と発音／無音の検査を通過。
 
-配置・描画は[ソース `768a75d`](https://github.com/predicatejp/integral-vsti/tree/768a75d)で確認しました。中央列を422.4px幅へ広げ、Note・Amp・Filterを縦に配置し、AmpのA/H/D/S/R/Sensを横一列に揃えています。上部バーはVol → Pan → Limiter → Resetの順とし、LimiterをOn／OffのプッシュスイッチとしてResetの隣に配置しました。画面は1076×797pxです。
+配置・描画は[ソース `91c50b8`](https://github.com/predicatejp/integral-vsti/tree/91c50b8)で確認しました。中央列を422.4px幅へ広げ、Note・Amp・Filterを縦に配置し、AmpのA/H/D/S/R/Sensを横一列に揃えています。上部バーはVol → Pan → Limiter → Resetの順とし、LimiterをOn／OffのプッシュスイッチとしてResetの隣に配置しました。LimiterとResetは96×57.6px、両メーターは24px高とし、VolとPanの名前をノブの左へ表示しています。画面は1076×797pxです。
 
 ローカルのGUI関連6テストとClippy、公式SDKによる100インスタンスのABI検証が成功しました。実ウィンドウでは全134コントロールの操作、Limiterの押下状態・ホスト更新・標準編集通知、Reset、ノブのオーバーレイ境界、保存復元、画面の再表示を確認しました。通常画面・選択状態・操作中の描画は[音源資料](Instrument-Reference#gui)に掲載しています。
