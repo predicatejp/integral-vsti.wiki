@@ -1,3 +1,18 @@
+diff --git a/src/eq.rs b/src/eq.rs
+index 52d888f..f12dc51 100644
+--- a/src/eq.rs
++++ b/src/eq.rs
+@@ -66,6 +66,10 @@ impl Eq {
+         self.state.parameters.enabled
+     }
+ 
++    pub fn parameters(&self) -> EqParameters {
++        self.state.parameters
++    }
++
+     pub fn set_parameters(&mut self, parameters: EqParameters) {
+         let old = self.state.parameters;
+         self.state.parameters = parameters;
 diff --git a/src/parameters.rs b/src/parameters.rs
 index a6b917a..92c9914 100644
 --- a/src/parameters.rs
@@ -46,10 +61,10 @@ index a6b917a..92c9914 100644
      fn knob_values_increase_and_round_trip_with_exact_defaults() {
          for (index, value) in defaults().into_iter().enumerate() {
 diff --git a/src/synth.rs b/src/synth.rs
-index 38519bc..b9b9e36 100644
+index fe9d57a..b9b9e36 100644
 --- a/src/synth.rs
 +++ b/src/synth.rs
-@@ -122,14 +122,14 @@ impl Synthesizer {
+@@ -122,23 +122,38 @@ impl Synthesizer {
          if values[13] != self.state.parameters[13] {
              self.state.master_gain = 10.0_f64.powf(parameters::to_plain(13, values[13]) / 20.0);
              // 全体の音量だけが変わる場合は、各Voiceへの設定配送を省く。
@@ -63,11 +78,27 @@ index 38519bc..b9b9e36 100644
              }
          }
 -        if values[34..42] != self.state.parameters[34..42] {
+-            self.state.eq.set_parameters(parameters::eq(&values));
 +        if !parameters::unchanged(&values[34..42], &self.state.parameters[34..42]) {
-             let mut eq = self.state.eq.parameters();
-             eq.enabled = values[34] >= 0.5;
-             for (indices, fields) in [
-@@ -152,8 +152,8 @@ impl Synthesizer {
++            let mut eq = self.state.eq.parameters();
++            eq.enabled = values[34] >= 0.5;
++            for (indices, fields) in [
++                ([35, 37, 40], &mut eq.frequencies_hz),
++                ([36, 38, 41], &mut eq.gains_db),
++            ] {
++                for (i, field) in indices.into_iter().zip(fields) {
++                    if values[i] != self.state.parameters[i] {
++                        *field = parameters::to_plain(i, values[i]);
++                    }
++                }
++            }
++            if values[39] != self.state.parameters[39] {
++                eq.mid_q = parameters::to_plain(39, values[39]);
++            }
++            self.state.eq.set_parameters(eq);
+         }
+         self.state.limiter.set_enabled(values[108] >= 0.5);
+         let previous = &self.state.parameters;
          // 有効範囲が広がるときは、休止していた枠へ現在の全設定を配送する。
          let expanded = values[8] > previous[8];
          let oscillator_changed =
@@ -78,7 +109,7 @@ index 38519bc..b9b9e36 100644
          if values[8] != previous[8] {
              let count = parameters::to_plain(8, values[8]) as usize;
              for voice in &mut self.state.voices[count..self.state.polyphony.max(count)] {
-@@ -183,7 +183,7 @@ impl Synthesizer {
+@@ -168,7 +183,7 @@ impl Synthesizer {
                  voice.set_pitch_ratio(ratio);
              }
          }
@@ -87,7 +118,7 @@ index 38519bc..b9b9e36 100644
              for voice in &mut self.state.voices[..self.state.polyphony] {
                  voice.set_velocity_sensitivity([values[130], values[131]]);
              }
-@@ -268,12 +268,12 @@ impl Synthesizer {
+@@ -253,12 +268,12 @@ impl Synthesizer {
                  }
              }
          }
@@ -102,7 +133,7 @@ index 38519bc..b9b9e36 100644
              || values[6] != previous[6]
              || (values[7] == 0.0) != (previous[7] == 0.0)
          {
-@@ -298,10 +298,10 @@ impl Synthesizer {
+@@ -283,10 +298,10 @@ impl Synthesizer {
                  );
              }
          }

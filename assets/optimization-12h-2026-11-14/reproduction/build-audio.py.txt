@@ -1,0 +1,45 @@
+"""Build deterministic audio exports from the immutable standard scenario harness."""
+from pathlib import Path
+import hashlib, json, shutil, subprocess, sys
+
+tree, destination, harness_root = map(lambda x: Path(x).resolve(), sys.argv[1:4])
+destination.mkdir(parents=True, exist_ok=True)
+shutil.copytree(tree/'src', destination/'src')
+(destination/'benchmarks').mkdir()
+original = (harness_root/'standard.rs').read_text()
+source = original.replace('fn main() {', 'fn benchmark_main() {', 1)
+source += '\n' + (harness_root/'audio-main.rs').read_text()
+(destination/'benchmarks/standard.rs').write_text(source)
+digest = hashlib.sha256()
+for p in sorted((destination/'src').rglob('*')):
+    if p.is_file():
+        digest.update(p.relative_to(destination).as_posix().encode()+b'\0')
+        digest.update(p.read_bytes())
+# Noise/Random phase use the production xoshiro256+ algorithm with deterministic initial seeds.
+# This initialization-only substitution is identical for the reference and candidate copies.
+p=destination/'src/random.rs'
+r=p.read_text()
+r=r.replace('use std::{collections::hash_map::RandomState as SeedSource, hash::BuildHasher};', '')
+old='''        let source = SeedSource::new();
+        Self::from_seed(std::array::from_fn(|i| source.hash_one(i)))'''
+new='''        static COUNT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let mut word = COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        Self::from_seed(std::array::from_fn(|_| {
+            word = word.wrapping_add(0x9e3779b97f4a7c15);
+            let mut z = word;
+            z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
+            z ^ (z >> 31)
+        }))'''
+assert r.count(old)==1
+p.write_text(r.replace(old,new))
+flags=['--edition=2024','-D','warnings','-C','opt-level=3','-C','panic=abort','-C','codegen-units=16']
+binary=destination/'audio'
+subprocess.run(['rustc',*flags,'benchmarks/standard.rs','-o',str(binary)],cwd=destination,check=True)
+metadata=dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=tree,text=True).strip(),
+    source_sha256=digest.hexdigest(),suite_sha256=hashlib.sha256(original.encode()).hexdigest(),
+    harness_sha256=hashlib.sha256(source.encode()).hexdigest(),
+    random_initialization_sha256=hashlib.sha256(new.encode()).hexdigest(),flags=flags,
+    binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest())
+(destination/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
+print(binary)

@@ -1,0 +1,87 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index 7da3ec1..4c755f8 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -117,7 +117,12 @@ impl Table {
+     }
+     #[inline]
+     fn coefficients(self, i: usize) -> [f64; 6] {
+-        read_coefficients(SECOND, self.offset + 6 * i)
++        let at = (self.offset + 6 * i) * 8;
++        // SAFETY: locの位相折返しでiは各テーブルの終端セル以下となる。
++        // 生成済みの全テーブルは終端を含む6個のf64係数（48バイト）のセルを持つ。
++        debug_assert!(at + 48 <= SECOND.len());
++        let bytes = unsafe { SECOND.get_unchecked(at..at + 48) };
++        std::array::from_fn(|k| f64::from_le_bytes(bytes[k * 8..k * 8 + 8].try_into().unwrap()))
+     }
+     fn p1<const FOLDED: bool>(self, q: f64) -> f64 {
+         let (i, t, _) = self.loc::<FOLDED>(q);
+@@ -183,20 +188,32 @@ impl Table {
+     }
+ }
+ 
+-#[inline]
+-fn read_coefficients<const N: usize>(data: &[u8], offset: usize) -> [f64; N] {
+-    std::array::from_fn(|i| {
+-        let at = (offset + i) * 8;
+-        f64::from_le_bytes(data[at..at + 8].try_into().unwrap())
+-    })
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+     use crate::oscillator::Waveform;
+     use std::f64::consts::TAU;
+ 
++    #[test]
++    fn all_primitive_tables_include_the_endpoint_cell() {
++        for table in tables::SINE
++            .iter()
++            .chain(&tables::TRIANGLE)
++            .chain(&tables::SQUARE)
++            .chain(&tables::SAW)
++        {
++            let cells = if table.n == 4096. {
++                table.n
++            } else {
++                table.n * 0.5
++            } as usize;
++            assert!((table.offset + (cells + 1) * 6) * 8 <= SECOND.len());
++            for i in [0, cells / 2, cells] {
++                assert!(table.coefficients(i).iter().all(|value| value.is_finite()));
++            }
++        }
++    }
++
+     #[test]
+     fn sine_divided_differences_match_analytic_primitives() {
+         let bank = Bank::new(Waveform::Sine, 0.02);
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 4afa136..010c3cd 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -28,7 +28,12 @@ impl Table {
+         let index = unsafe { position.to_int_unchecked::<i32>() };
+         let t = position - f64::from(index);
+         let at = self.offset + index as usize * 16;
+-        let bytes: &[u8; 16] = COEFFICIENTS[at..at + 16].try_into().unwrap();
++        // SAFETY: 折返し後の位相は各テーブルの終端セル以下。生成済みの全テーブルは
++        // 終端を含む16バイトのセルを持ち、offset + index*16 + 16はデータ長以下となる。
++        debug_assert!(at + 16 <= COEFFICIENTS.len());
++        let bytes: &[u8; 16] = unsafe { COEFFICIENTS.get_unchecked(at..at + 16) }
++            .try_into()
++            .unwrap();
+         let coefficient = |i| f64::from(f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()));
+         coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12)))
+     }
+@@ -151,6 +156,9 @@ mod tests {
+                 assert!((4.0..=131072.0).contains(&table.length));
+                 assert_eq!(table.length.fract(), 0.0);
+                 assert!(table.length * end <= 65536.0);
++                assert!(
++                    table.offset + (table.length * end) as usize * 16 + 16 <= COEFFICIENTS.len()
++                );
+                 for phase in [0.0, end / 2.0, end] {
+                     assert!(table.read_sample(phase).is_finite());
+                 }

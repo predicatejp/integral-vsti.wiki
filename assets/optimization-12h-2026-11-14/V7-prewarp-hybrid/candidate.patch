@@ -1,0 +1,57 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 5a5052c..c95a4c2 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -26,6 +26,27 @@ pub enum FilterType {
+     BandPass2,
+ }
+ 
++/// tan(x)の連分数を小引数では5段、それ以外は9段で打ち切った有理式。
++/// x=π*Hz/fsは0〜π*20000/44100。
++/// この範囲の最大相対誤差は2.4e-13以下。係数更新時の汎用三角関数を省く。
++#[inline]
++fn prewarp(x: f64) -> f64 {
++    let z = x * x;
++    if x <= 0.25 {
++        return x * (1.0 + z * (-1.0 / 9.0 + z * (1.0 / 945.0)))
++            / (1.0 + z * (-4.0 / 9.0 + z * (1.0 / 63.0)));
++    }
++    let numerator = 1.0
++        + z * (-0.13725490196078433
++            + z * (0.00392156862745098
++                + z * (-0.000028729440494146376 + z * 0.00000002901963686277412)));
++    let denominator = 1.0
++        + z * (-0.47058823529411764
++            + z * (0.027450980392156862
++                + z * (-0.00040221216691804925 + z * 0.0000013058836588248353)));
++    x * numerator / denominator
++}
++
+ /// 毎サンプル参照する設定。タイプ・ノート情報・積分器の履歴は含まない。
+ #[derive(Clone, Copy, PartialEq)]
+ pub struct FilterParameters {
+@@ -142,7 +163,7 @@ impl Svf {
+                 }
+                 cached.g
+             }
+-            _ => (std::f64::consts::PI * (cutoff_hz / sample_rate)).tan(),
++            _ => prewarp(std::f64::consts::PI * (cutoff_hz / sample_rate)),
+         };
+         let damping = 1.0 / parameters.resonance_q;
+         let coefficients = SvfCoefficients {
+@@ -354,6 +375,15 @@ mod tests {
+         FilterType::BandPass2,
+     ];
+ 
++    #[test]
++    fn prewarp_matches_tangent_over_supported_frequencies() {
++        for i in 0..=100_000 {
++            let x = (std::f64::consts::PI * 20000.0 / MIN_SAMPLE_RATE) * i as f64 / 100000.0;
++            let expected = x.tan();
++            assert!((prewarp(x) - expected).abs() <= 2.4e-13 * expected.abs());
++        }
++    }
++
+     #[test]
+     fn stereo_channels_share_coefficients_but_not_history() {
+         for kind in TYPES {

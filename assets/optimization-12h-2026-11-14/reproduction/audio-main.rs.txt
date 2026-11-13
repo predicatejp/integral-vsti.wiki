@@ -1,0 +1,59 @@
+// Standard scenario audio export; appended to an unmodified scenario/Playback implementation.
+fn main() {
+    use std::io::Write;
+    let args: Vec<_> = std::env::args().collect();
+    if args.get(1).is_some_and(|x| x == "--list") {
+        for c in cases() { println!("{}", c.name); }
+        return;
+    }
+    assert!(args.len() >= 6, "RATE BLOCK SECONDS CASE OUTPUT [index=value|period=seconds|transpose=semitones]");
+    let rate: usize = args[1].parse().unwrap();
+    let block: usize = args[2].parse().unwrap();
+    let seconds: usize = args[3].parse().unwrap();
+    let mut case = cases().into_iter().find(|x| x.name == args[4]).unwrap();
+    let mut overrides = Vec::new();
+    let mut transpose: i16 = 0;
+    let mut layers: i32 = 1;
+    let mut velocity: Option<f32> = None;
+    let mut fixed_pitch: Option<i16> = None;
+    for arg in &args[6..] {
+        let (key, value) = arg.split_once('=').unwrap();
+        match key {
+            "period" => { case.automation.as_mut().unwrap().period_seconds = value.parse().unwrap(); }
+            "param" => { case.automation.as_mut().unwrap().index = value.parse().unwrap(); }
+            "low" => { case.automation.as_mut().unwrap().low = value.parse().unwrap(); }
+            "high" => { case.automation.as_mut().unwrap().high = value.parse().unwrap(); }
+            "transpose" => { transpose = value.parse().unwrap(); }
+            "layers" => { layers = value.parse().unwrap(); assert!((1..=32).contains(&layers)); }
+            "velocity" => { velocity = Some(value.parse().unwrap()); }
+            "note" => { fixed_pitch = Some(value.parse().unwrap()); }
+            _ => { overrides.push((key.parse::<usize>().unwrap(), value.parse::<f64>().unwrap())); }
+        }
+    }
+    let mut scene = scenario(&case, rate, block, (2 + seconds) * rate);
+    for (i, value) in overrides {
+        assert!(parameters::valid_plain(i, value));
+        scene.parameters[i] = parameters::to_normalized(i, value);
+    }
+    for e in &mut scene.events {
+        e.note.pitch += transpose;
+        if let Some(pitch) = fixed_pitch { e.note.pitch = pitch; }
+        assert!((0..128).contains(&e.note.pitch));
+        if let Some(v) = velocity { assert!((0.0..=1.0).contains(&v)); e.velocity = v; }
+    }
+    if layers > 1 {
+        scene.events = scene.events.into_iter().flat_map(|e| (0..layers).map(move |layer| Event {
+            at: e.at, note: Note { id: e.note.id * layers + layer, ..e.note },
+            velocity: e.velocity, on: e.on,
+        })).collect();
+    }
+    let mut playback = Playback::new(&scene, rate);
+    playback.generate_samples(&scene, block, &mut vec![[0.0; 2]; 2 * rate]);
+    let mut output = vec![[0.0; 2]; seconds * rate];
+    playback.generate_samples(&scene, block, &mut output);
+    let (_, peak, rms) = fingerprint(&output);
+    let mut file = std::io::BufWriter::new(std::fs::File::create(&args[5]).unwrap());
+    for &value in output.iter().flatten() { file.write_all(&value.to_le_bytes()).unwrap(); }
+    file.flush().unwrap();
+    println!("{} {rate} {block} {seconds} {peak:.17} {rms:.17}", case.name);
+}

@@ -1,0 +1,33 @@
+diff --git a/src/eq.rs b/src/eq.rs
+index 52d888f..b20bb2b 100644
+--- a/src/eq.rs
++++ b/src/eq.rs
+@@ -19,7 +19,7 @@ pub struct EqParameters {
+ 
+ #[cfg_attr(test, derive(Clone))]
+ struct EqState {
+-    /// 各帯域・左右の2積分器状態。
++    /// 各帯域の2積分器状態。積分器ごとに左右を隣接させる。
+     integrators: [[[f64; 2]; 2]; 3],
+     /// 各帯域の[a1,a2,a3,m0,m1,m2]。設定変更時だけ設計する。
+     coefficients: [[f64; 6]; 3],
+@@ -117,12 +117,13 @@ impl Eq {
+         }
+         for band in 0..3 {
+             let [a1, a2, a3, m0, m1, m2] = self.state.coefficients[band];
+-            for (x, state) in input.iter_mut().zip(&mut self.state.integrators[band]) {
+-                let v3 = *x - state[1];
+-                let v1 = a1 * state[0] + a2 * v3;
+-                let v2 = state[1] + a2 * state[0] + a3 * v3;
+-                state[0] = 2. * v1 - state[0];
+-                state[1] = 2. * v2 - state[1];
++            let state = &mut self.state.integrators[band];
++            for (ch, x) in input.iter_mut().enumerate() {
++                let v3 = *x - state[1][ch];
++                let v1 = a1 * state[0][ch] + a2 * v3;
++                let v2 = state[1][ch] + a2 * state[0][ch] + a3 * v3;
++                state[0][ch] = 2. * v1 - state[0][ch];
++                state[1][ch] = 2. * v2 - state[1][ch];
+                 *x = m0 * *x + m1 * v1 + m2 * v2;
+             }
+         }

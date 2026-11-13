@@ -1,0 +1,74 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 56547cf..ee4311d 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -343,8 +343,15 @@ impl Oscillator {
+                 }
+                 OscillatorSample { values, count }
+             }
+-            Waveform::Sine => self.generate_periodic_sample::<false, OUTPUT>(input),
+-            _ => self.generate_bandlimited_sample::<OUTPUT>(input),
++            Waveform::Sine => self.generate_sine_sample::<OUTPUT>(input),
++            _ => {
++                let mut values = [0.0; 7];
++                self.generate_bandlimited_sample::<OUTPUT>(input, &mut values);
++                OscillatorSample {
++                    values,
++                    count: self.state.rendered_count,
++                }
++            }
+         }
+     }
+ 
+@@ -353,13 +360,21 @@ impl Oscillator {
+     fn generate_bandlimited_sample<const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
+-    ) -> OscillatorSample {
+-        self.generate_periodic_sample::<true, OUTPUT>(input)
++        values: &mut [f64; 7],
++    ) {
++        if input.phase_modulated {
++            *values = self.generate_antialiased_sample::<OUTPUT>(input).values;
++        } else {
++            self.state.valid = false;
++            if OUTPUT {
++                self.read_periodic_sample::<true>(input, values);
++            }
++        }
+     }
+ 
+-    /// 波形別に展開する周期波の読出し。位相変調の処理は両経路で共通にする。
++    /// Sineの読出し。位相変調の処理は帯域別波形と共用する。
+     #[inline(always)]
+-    fn generate_periodic_sample<const BANDED: bool, const OUTPUT: bool>(
++    fn generate_sine_sample<const OUTPUT: bool>(
+         &mut self,
+         input: &OscillatorInput,
+     ) -> OscillatorSample {
+@@ -372,6 +387,17 @@ impl Oscillator {
+         if !OUTPUT {
+             return OscillatorSample { values, count };
+         }
++        self.read_periodic_sample::<false>(input, &mut values);
++        OscillatorSample { values, count }
++    }
++
++    #[inline(always)]
++    fn read_periodic_sample<const BANDED: bool>(
++        &self,
++        input: &OscillatorInput,
++        values: &mut [f64; 7],
++    ) {
++        let count = self.state.rendered_count;
+         // 整数周期を先に除き、±1/±2回転では元の位相を厳密に保持する。
+         // SAFETY: generate_prepared_sampleの契約で、位相変調は有限のi32範囲内。
+         let cycles = unsafe { input.phase_modulation.to_int_unchecked::<i32>() };
+@@ -404,7 +430,6 @@ impl Oscillator {
+                 };
+             }
+         }
+-        OscillatorSample { values, count }
+     }
+ 
+     #[inline(never)]

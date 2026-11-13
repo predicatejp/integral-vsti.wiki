@@ -1,0 +1,13 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index 7da3ec1..d056bbc 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -88,7 +88,7 @@ impl Bank {
+         if x > y {
+             std::mem::swap(&mut x, &mut y)
+         }
+-        self.blend(|t| {
++        self.blend(move |t| {
+             if t.n == 4096. {
+                 t.second::<false>(x, y, z)
+             } else {

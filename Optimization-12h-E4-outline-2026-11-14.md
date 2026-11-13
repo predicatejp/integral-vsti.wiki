@@ -41,4 +41,4 @@ E1系とReverb分離へinline(never)を適用する。
 
 - [全ブロック・順序・fingerprint・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E4-outline/measurements.json)（42 KiB）。
 - 演奏定義は固定した標準41ケースの共通ハーネスを使用した。コンパイラーフラグとソース・バイナリー・suiteのSHA-256は上記JSONに記録した。
-- [比較候補のソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E4-outline/candidate.patch)。
+- [比較候補のソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E4-outline/candidate.patch)。固定main `d937f28`へ適用して比較後のソースを再構成する。

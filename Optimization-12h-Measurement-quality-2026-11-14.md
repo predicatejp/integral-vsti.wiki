@@ -1,0 +1,24 @@
+# 測定品質と中断した試行
+
+[調査全体](Optimization-12h-2026-11-14)
+
+性能測定は排他lockとCPU固定を用い、ビルド・音声検証・図作成を同時に走らせない。以下はこの手順からの逸脱または中断を記録したもので、都合のよい試行だけを残さないため原データも保持する。時刻はUTC。
+
+| 時刻 | 事象 | 扱い |
+| --- | --- | --- |
+| 16:09:00〜16:09:35頃 | Wine起動確認をlock外で実行 | V9初回が重なった可能性があるため、全23条件×10ブロックを同一計画で再実行。原結果とclean結果を保存。 |
+| 15:57:04 | E10初回が4ブロック後に終了コード143で中断 | 同一7条件×10ブロックを全て再実施。完了試行は16:21:21〜16:22:23。 |
+| 16:17〜16:20:59頃 | Wiki内容検索がGitの自動packをlock外で起動 | V7初回を採否に使わず、全11条件×10ブロックを再実施。E10完了試行は検索停止の約22秒後に開始したが、背景処理の終了時刻に不確かさが残る。 |
+| 16:52〜16:54頃 | 別のWiki検索で自動packが再発 | typed換算の41条件を同一計画で再実施。E15は終端に重複の可能性があり、採否根拠から外した。以降Wiki履歴検索を停止し、必要な個別ファイルだけlock内・auto GC無効で取得する。 |
+
+中断や干渉の疑いを理由とする再実行は、結果の良し悪しによらず対象計画全体をやり直す。ブロックや外れ値の選別は行わない。新しい統合版・別の構成の測定は、実装を固定した別実験として記録する。
+
+## 保存した原データ
+
+- [effects-e15-chorus-cast.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/effects-e15-chorus-cast.json)（47.4 KiB）。
+- [effects-e15-chorus-cast.wallclock.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/effects-e15-chorus-cast.wallclock.json)（0.1 KiB）。
+- [voice-direct-periodic.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-direct-periodic.json)（133.8 KiB）。
+- [voice-prewarp-hybrid.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-prewarp-hybrid.json)（64.5 KiB）。
+- [voice-prewarp-hybrid.wallclock.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-prewarp-hybrid.wallclock.json)（0.1 KiB）。
+
+音声一致のfingerprintは速度実験に付随する再現性確認であり、許容誤差の評価は[独立の波形比較](Optimization-12h-Audio-2026-11-14)で行う。

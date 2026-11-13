@@ -1,0 +1,221 @@
+diff --git a/src/effects.rs b/src/effects.rs
+index ea424f7..f3d2968 100644
+--- a/src/effects.rs
++++ b/src/effects.rs
+@@ -84,16 +84,10 @@ impl Effect {
+         }
+     }
+ 
+-    fn set_parameters(
+-        &mut self,
+-        kind: EffectType,
+-        parameters: DistortionParameters,
+-        delay_parameters: DelayParameters,
+-    ) {
++    fn set_parameters(&mut self, kind: EffectType, parameters: DistortionParameters) {
+         let changed = kind != self.state.kind;
+         self.state.parameters = parameters;
+         self.state.kind = kind;
+-        self.state.delay.set_parameters(delay_parameters);
+         // Off中は設定だけ更新し、種類の選択時または有効スロットの処理開始前に初期化する。
+         if changed || (!self.state.started && kind != EffectType::Off) {
+             self.reset();
+@@ -306,45 +300,12 @@ impl Effects {
+         values: &[f64; parameters::COUNT],
+         previous: &[f64; parameters::COUNT],
+     ) {
+-        for (slot, indices) in EFFECT_SLOTS.into_iter().enumerate() {
+-            if indices.into_iter().any(|i| values[i] != previous[i]) {
+-                if indices[8..12].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .reverb
+-                        .set_parameters(parameters::reverb(values, slot));
+-                }
+-                if indices[12..18].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .chorus
+-                        .set_parameters(parameters::chorus(values, slot));
+-                }
+-                if indices[18..23].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .phaser
+-                        .set_parameters(parameters::phaser(values, slot));
+-                }
+-                if indices[23..].iter().any(|&i| values[i] != previous[i]) {
+-                    self.state.slots[slot]
+-                        .state
+-                        .compressor
+-                        .set_parameters(parameters::compressor(values, slot));
+-                }
+-                // 他のエフェクト設定変更でDistortionのGain換算をやり直さない。
+-                let distortion = if indices[1..4].iter().any(|&i| values[i] != previous[i]) {
+-                    parameters::distortion(values, slot)
+-                } else {
+-                    self.state.slots[slot].state.parameters
+-                };
+-                self.state.slots[slot].set_parameters(
+-                    parameters::EFFECT_TYPES
+-                        [parameters::to_plain(indices[0], values[indices[0]]) as usize],
+-                    distortion,
+-                    parameters::delay(values, slot),
+-                );
+-            }
++        // 固定indexで各グループを比較する。|は3スロットすべての更新を実行する。
++        let changed = self.set_slot_parameters::<0>(values, previous)
++            | self.set_slot_parameters::<1>(values, previous)
++            | self.set_slot_parameters::<2>(values, previous);
++        if !changed {
++            return;
+         }
+         let padding = self
+             .state
+@@ -358,6 +319,90 @@ impl Effects {
+         }
+     }
+ 
++    fn set_slot_parameters<const SLOT: usize>(
++        &mut self,
++        values: &[f64; parameters::COUNT],
++        previous: &[f64; parameters::COUNT],
++    ) -> bool {
++        let indices = &EFFECT_SLOTS[SLOT];
++        let changed = |first, last| {
++            values[first..=last]
++                .iter()
++                .zip(&previous[first..=last])
++                .fold(false, |changed, (a, b)| changed | (a != b))
++        };
++        let kind_changed = values[indices[0]] != previous[indices[0]];
++        let distortion_changed = changed(indices[1], indices[3]);
++        let delay_changed =
++            changed(indices[4], indices[6]) | (values[indices[7]] != previous[indices[7]]);
++        let reverb_changed = changed(indices[8], indices[11]);
++        let chorus_changed = changed(indices[12], indices[17]);
++        let phaser_changed = changed(indices[18], indices[22]);
++        let compressor_changed = changed(indices[23], indices[29]);
++        if kind_changed
++            | distortion_changed
++            | delay_changed
++            | reverb_changed
++            | chorus_changed
++            | phaser_changed
++            | compressor_changed
++        {
++            if reverb_changed {
++                let reverb = &mut self.state.slots[SLOT].state.reverb;
++                let mut current = reverb.parameters();
++                if values[indices[8]] != previous[indices[8]] {
++                    current.decay_seconds = parameters::to_plain(63, values[indices[8]]);
++                }
++                if values[indices[9]] != previous[indices[9]] {
++                    current.damping_hz = parameters::to_plain(64, values[indices[9]]);
++                }
++                if values[indices[10]] != previous[indices[10]] {
++                    current.size = parameters::to_plain(65, values[indices[10]]) / 100.0;
++                }
++                current.mix = values[indices[11]];
++                reverb.set_parameters(current);
++            }
++            if chorus_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .chorus
++                    .set_parameters(parameters::chorus(values, SLOT));
++            }
++            if phaser_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .phaser
++                    .set_parameters(parameters::phaser(values, SLOT));
++            }
++            if compressor_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .compressor
++                    .set_parameters(parameters::compressor(values, SLOT));
++            }
++            // 他のエフェクト設定変更でDistortionのGain換算をやり直さない。
++            let distortion = if distortion_changed {
++                parameters::distortion(values, SLOT)
++            } else {
++                self.state.slots[SLOT].state.parameters
++            };
++            if delay_changed {
++                self.state.slots[SLOT]
++                    .state
++                    .delay
++                    .set_parameters(parameters::delay(values, SLOT));
++            }
++            let kind = if kind_changed {
++                parameters::EFFECT_TYPES
++                    [parameters::to_plain(indices[0], values[indices[0]]) as usize]
++            } else {
++                self.state.slots[SLOT].state.kind
++            };
++            self.state.slots[SLOT].set_parameters(kind, distortion);
++        }
++        kind_changed
++    }
++
+     pub fn reset(&mut self) {
+         for slot in &mut self.state.slots {
+             slot.reset();
+@@ -417,6 +462,25 @@ impl Effects {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn reverb_parameter_updates_match_full_conversion() {
++        let mut effects = Effects::new();
++        let mut values = parameters::defaults();
++        for (slot, indices) in EFFECT_SLOTS.iter().enumerate() {
++            for &index in &indices[8..12] {
++                for value in [0.0, 0.13, 0.5, 0.99, 1.0] {
++                    let previous = values;
++                    values[index] = value;
++                    effects.set_parameters(&values, &previous);
++                    assert_eq!(
++                        effects.state.slots[slot].state.reverb.parameters(),
++                        parameters::reverb(&values, slot)
++                    );
++                }
++            }
++        }
++    }
++
+     fn configured(mask: usize) -> ([f64; parameters::COUNT], Effects) {
+         let mut values = parameters::defaults();
+         for (slot, [kind, clipper, gain, mix, ..]) in EFFECT_SLOTS.into_iter().enumerate() {
+@@ -693,13 +757,12 @@ mod tests {
+             parameters::phaser(&parameters::defaults(), 0),
+             parameters::compressor(&parameters::defaults(), 0),
+         );
+-        effect.set_parameters(EffectType::Distortion, p, delay_parameters);
++        effect.set_parameters(EffectType::Distortion, p);
+         let mut dry = [0.0; 2];
+         for clipper in [ClipperType::Soft, ClipperType::Hard, ClipperType::None] {
+             effect.set_parameters(
+                 EffectType::Distortion,
+                 DistortionParameters { clipper, ..p },
+-                delay_parameters,
+             );
+             for n in 0..100 {
+                 let input = [n as f64 / 100.0, -(n as f64) / 100.0];
+diff --git a/src/reverb.rs b/src/reverb.rs
+index cc26506..a53d8d2 100644
+--- a/src/reverb.rs
++++ b/src/reverb.rs
+@@ -104,6 +104,10 @@ impl Reverb {
+         self.state.sample_rate == sample_rate && sample_rate >= 44100.0
+     }
+ 
++    pub fn parameters(&self) -> ReverbParameters {
++        self.state.parameters
++    }
++
+     pub fn set_parameters(&mut self, parameters: ReverbParameters) {
+         let old = self.state.parameters;
+         self.state.parameters = parameters;

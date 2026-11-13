@@ -44,4 +44,4 @@
 
 - [全ブロック・順序・fingerprint・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V1-envelope-slope/measurements.json)（59 KiB）。
 - 演奏定義は固定した標準41ケースの共通ハーネスを使用した。コンパイラーフラグとソース・バイナリー・suiteのSHA-256は上記JSONに記録した。
-- [比較候補のソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V1-envelope-slope/candidate.patch)。
+- [比較候補のソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V1-envelope-slope/candidate.patch)。固定main `d937f28`へ適用して比較後のソースを再構成する。

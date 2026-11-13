@@ -1,0 +1,59 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index 1a79375..6c98bc6 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -476,12 +476,12 @@ impl Voice {
+                 self.state.cutoff_envelope.update_sample();
+             }
+             rest.fill([0.0; 2]);
+-            let mono = [*mono_gains; 7];
++            let mono = std::slice::from_ref(mono_gains);
+             let depths = [0.0, self.state.phase_depths[0], self.state.phase_depths[1]];
+             // 変調配列をOsc3→Osc2→Osc1の順に上書きし、同じ順で音声へ加算する。
+             for i in (0..3).rev() {
+                 let gain = self.state.oscillator_gains[i];
+-                let pans = if i == 0 { gains } else { &mono };
++                let pans: &[[f64; 2]] = if i == 0 { gains } else { mono };
+                 let input = &mut self.state.oscillator_inputs[i];
+                 if gain == 0.0 && depths[i] == 0.0 {
+                     for phase_modulation in &mut modulation[..active_count] {
+@@ -581,7 +581,7 @@ impl Voice {
+             self.state.cutoff_modulation = (cents, 2.0_f64.powf(cents / 1200.0));
+         }
+         let active = self.state.envelope.is_active();
+-        let mono = [*mono_gains; 7];
++        let mono = std::slice::from_ref(mono_gains);
+         let mut sample = [0.0; 2];
+         if active {
+             let prepared = self.state.oscillators_prepared;
+@@ -615,7 +615,7 @@ impl Voice {
+                     // 無音の変調源はrawだけを使い、音声用の定位・加算を省く。
+                     let audio = volume::process_sample(
+                         &current.values[..current.count],
+-                        if i == 0 { gains } else { &mono },
++                        if i == 0 { gains } else { mono },
+                         self.state.oscillator_gains[i],
+                     );
+                     sample[0] += audio[0];
+diff --git a/src/volume.rs b/src/volume.rs
+index 6d5b42a..3b222ea 100644
+--- a/src/volume.rs
++++ b/src/volume.rs
+@@ -3,7 +3,7 @@
+ 
+ //! 発振器の生波形に対する実効値補正・ユニゾン合成・Vol・定位。
+ 
+-use crate::oscillator::{PanningGains, Waveform};
++use crate::oscillator::Waveform;
+ 
+ /// 波形の実効値補正とユニゾン補正にVolの線形倍率を掛ける。設定変更時に計算する。
+ /// countは検証済みの実発音数（1〜7）。
+@@ -19,7 +19,7 @@ pub fn gain(waveform: Waveform, count: usize, volume: f64) -> f64 {
+ /// 同時刻のユニゾン波形を定位・加算し、計算済みの音量倍率を適用する。
+ /// valuesは最大7要素。空の場合は無音。
+ #[inline]
+-pub fn process_sample(values: &[f64], panning: &PanningGains, gain: f64) -> [f64; 2] {
++pub fn process_sample(values: &[f64], panning: &[[f64; 2]], gain: f64) -> [f64; 2] {
+     let mut sum = [0.0; 2];
+     for (&value, gains) in values.iter().zip(panning) {
+         sum[0] += value * gains[0];

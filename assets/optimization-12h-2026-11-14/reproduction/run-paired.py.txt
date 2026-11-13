@@ -1,0 +1,31 @@
+import importlib.util
+import os
+import json
+import time
+from pathlib import Path
+import sys
+path = Path(sys.argv.pop(1)).resolve() / 'scripts/bench-standard.py'
+spec = importlib.util.spec_from_file_location('paired', path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+_original_build = module.build
+def compiled(*args, **kwargs):
+    affinity = os.sched_getaffinity(0)
+    os.sched_setaffinity(0, set(range(16,32)))
+    try:
+        return _original_build(*args, **kwargs)
+    finally:
+        os.sched_setaffinity(0, affinity)
+module.build = compiled
+_original_run_blocks = module.run_blocks
+def timed_blocks(*args, **kwargs):
+    start = time.time_ns()
+    try:
+        return _original_run_blocks(*args, **kwargs)
+    finally:
+        finish = time.time_ns()
+        if '--output' in sys.argv:
+            output = Path(sys.argv[sys.argv.index('--output') + 1])
+            output.with_suffix('.wallclock.json').write_text(json.dumps(dict(start_unix_ns=start, finish_unix_ns=finish)) + '\n')
+module.run_blocks = timed_blocks
+raise SystemExit(module.main())
