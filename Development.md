@@ -373,3 +373,11 @@ Windowsの画像保存は、LLVM 19.1.7・Windows SDK 10.0.26100でABIテスト�
 通常のdebug/releaseテストはそれぞれ156件成功、rustfmt・Clippy・ドキュメントの警告検査・actionlint・差分検査とLinuxのABI/GUI検証も成功しました。
 
 修正後のMiriは26件すべて成功しました。ログ作成〜終了の実時間は460.89秒（約7分41秒）、Miriのテストハーネスの仮想時計による表示は1332.92秒です。
+
+### Windows GUIの再入回数
+
+コミット`406e77f`の[手動実行43355830737](https://github.com/predicatejp/integral-vsti/actions/runs/43355830737)では、Windows GUI検証の最後に`GuiReentry::injections == 228`が失敗しました。ノブ追加後の対象は116個で、2回の表示を通した再入検査は232回です。期待値が114個×2回のまま残っていました。Linux/Windowsのビルド・テスト、静的解析、Miri、LinuxのABI・GUI・Validator、カバレッジ、依存関係監査は成功しました。
+
+[`9a81437`](https://github.com/predicatejp/integral-vsti/commit/9a81437d5dba7914cffa55063e48e2611aed61fa)では固定総数を廃止し、各ノブの押下前後で再入回数がちょうど1増えたことを検査します。ノブ数の変更に追従しつつ、再入の欠落・重複を操作単位で検出します。描画中にホストの編集通知を呼ばない既存の検査も継続します。
+
+最終差分に対してLinuxのABI・GUI検証とWindows MSVC向けABIテストのクロスコンパイルに成功しました。Windows実行を試したWine 8.0環境は`bcryptprimitives.dll`を提供せず、プラグインのロード時にエラー126となりました。Windowsでの実行結果は上記のGitHub Actionsログ、ローカルのWindows確認はコンパイル結果として区別します。
