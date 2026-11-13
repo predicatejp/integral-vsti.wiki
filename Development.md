@@ -139,7 +139,7 @@ LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1920x1080x24" python3 scripts/
 WindowsのGUI検証にはOpenGL対応ドライバーが必要です。ソフトウェア描画では固定版のMesaをABIテスト実行ファイルの隣に配置します。
 GUIテストは表示・クリック・ノブの上下ドラッグ・カーソルの非表示と復帰・UIスレッドでの標準編集通知・保存復元・フォーカス喪失・操作中の終了と再表示を確認します。
 
-GUI全体（1172×728 px）を画面内に収めるため、GUI検証はLinux・Windowsとも1920×1080 pxで実行します。Windowsでは検証前にPowerShellで次を実行します。
+GUI全体（1172×800 px）を画面内に収めるため、GUI検証はLinux・Windowsとも1920×1080 pxで実行します。Windowsでは検証前にPowerShellで次を実行します。
 
 ```powershell
 Set-DisplayResolution -Width 1920 -Height 1080 -Force
@@ -514,3 +514,15 @@ Rust 1.99.1のLinuxローカル検証でも、`CARGO_PROFILE_DEV_DEBUG=0`・`CAR
 実行時間の短縮を継続しつつ、合否は検証結果で判定する。CI全体の180秒超過による失敗判定、Rust CIとVST3 Buildの明示的なジョブタイムアウトを削除する。経過時間取得のAPI呼出しと、そのための`actions: read`権限も削除する。
 
 ローカルでは両ワークフローのactionlint、合否集約・status通知の11条件が成功した。検証失敗・キャンセル・スキップと通知失敗を不合格とし、全成功を経過時間に依存せず合格とすることを確認した。
+
+
+## Note操作の検証
+
+[ソース `2154aad`](https://github.com/predicatejp/integral-vsti/tree/2154aad)で、Portamentoとピッチベンド幅の追加を検証しました（2026-11-13）。
+
+- LinuxのRust stable 1.99.1とMSRV 1.95.0で各160テスト成功。Clippy、Windows x86_64 MSVCターゲットのコンパイル検査も成功。
+- 44.1／48／96 kHzで移行時間とcent上の音高推移を確認。移行中の再発音、release中と無音からの発音、Polyphony切替、ベンド幅0、3発振器のTuneとベンドの組合せを検証。
+- Unison=7、Detune=25cent、位相変調・LPFを使い、1／3／32／65／512サンプルの系列処理を単サンプル処理と比較。参照RMSに対する誤差RMSが−80 dB以下となる条件を通過。
+- SDKのC++インターフェースから100インスタンスを検証。IMidiMappingの識別子・参照カウント・バスとチャンネル・割当を照合し、float32/64でベンドの変更時刻、補間、末尾値の保持、停止中の0サンプル入力を実音と照合。音色を保存しても受信ベンド位置が混入しないことを確認。
+- 実GUIの134コントロールを操作し、VST3編集通知、整数tick、保存、フォーカス、再表示を確認。描画画像は[音源資料](Instrument-Reference#gui)に掲載。
+- 標準性能スイートの22ケースを48 kHz・256サンプル・音声4秒分で実行し、有限値と発音／無音の検査を通過。

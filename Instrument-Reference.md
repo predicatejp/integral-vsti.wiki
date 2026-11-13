@@ -2,8 +2,9 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-記載内容は、[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)のオーバーサンプリング削除版[ソース `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。音色設定132個とProgramの計133パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
+[ノート操作を追加したソース `2154aad`](https://github.com/predicatejp/integral-vsti/tree/2154aad)を基準とします。音色設定134個とProgram・Pitch Bendの計136パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
 
+- [ノート操作](#ノート操作)
 - [発音と位相](#発音と位相)
 - [ホワイトノイズ](#ホワイトノイズ)
 - [Voiceごとのフィルタ](#voiceごとのフィルタ)
@@ -23,6 +24,25 @@
 - [エフェクタ系列](#エフェクタ系列)
 - [GUI](#gui)
 - [EQ](#eq)
+
+## ノート操作
+
+左2列の上段のNoteグループにPhase・Poly・Porta・Pitchを配置します。
+
+| コントロール | 機能・範囲 | 初期値 | ParamID |
+| --- | --- | --- | --- |
+| Phase | Note On時の位相（Keep / Zero / Random） | Keep | `0x50484153` |
+| Poly | 同時発音枠数（1〜32） | 1 | `0x504f4c59` |
+| Porta | ポルタメント（0 ms、1 ms〜10 sの指数軸） | 0 ms | `0x504f5254` |
+| Pitch | ホストのピッチベンドに対する適用幅（0〜1200 cent） | 0 cent | `0x50495443` |
+
+PortamentoはPoly=1のときだけ有効です。発音中（release中を含む）に次のNote Onが来ると、その時点の音高から新しい音高へ指定時間で移行します。cent上で線形なので、同じ時間間隔で同じ音程幅ずつ変わります。無音からの発音は直ちに目標音高になります。移行中のNote Onでも現在の音高を出発点として、指定時間全体を使います。時間変更は次のNote Onから反映し、0 msまたはPoly>1にすると進行中の移行も直ちに目標へ到達します。
+
+Portaは音量AHDSRと同じ401tickの整数ノブです。0が0 ms、1が1 ms、以降100tickで10倍、401が10000 msです。1tickに必要な移動量は3物理pxです。Pitchは10 cent刻み・1tickにつき4物理pxで操作します。
+
+Pitchノブ単独では音程を変えません。ホストからのベンド正規化値を`b`（中央0.5）として、`(2b−1)×Pitch` centを全Voiceの3発振器へ共通に加えます。Pitch=1200 centでは最大で上下1オクターブ、0ではベンドの影響がなくなります。各OscillatorのTune・Detuneはこの後に加算します。ノート基準のフィルタもポルタメント・ベンド後の音高へ追従します。
+
+VST3の[IMidiMapping](https://steinbergmedia.github.io/vst3_doc/vstinterfaces/classSteinberg_1_1Vst_1_1IMidiMapping.html)を通じ、イベント入力バス0のチャンネル0〜15の`kPitchBend`を共通のPitch Bendパラメーター（`0x42454e44`）へ割り当てます。ホストは`inputParameterChanges`で受信値を配送します。ベンドは変更点間を正規化空間で線形補間し、最後の値を保持します。Portamento・Pitchは音色の保存対象、受信したベンド位置は演奏状態です。
 
 ## 発音と位相
 
@@ -392,7 +412,7 @@ Sustainも整数tick（0〜100）を保持し、`音量 = tick / 100` に換算�
 | パラメーター | 変更点の間の処理 |
 | --- | --- |
 | Osc1/2/3 Waveform・Unison・Polyphony・Filter・Cutoff・Phase・Clipper type・Effect種類・Delay Time・Stereo・Reverb Size・EQ Enable・Limiter | 直前の値を保持し、変更点で切り替える |
-| 音量／カットオフ用AHDSR・Amount・Detune・Resonance・全Volume・Osc2/3 Tune・Mod・Width・Pan・Gain・Mix・EQのFrequency/Gain/Mid Q・Reverb Decay/Damping・Chorus全6設定・Phaser全5設定・Compressor全7設定・Amp Sensitivity・Filter Amount Sensitivity | 前ブロック末尾（offset=-1）から各点まで正規化空間で線形補間する |
+| 音量／カットオフ用AHDSR・Amount・Detune・Resonance・全Volume・Osc2/3 Tune・Mod・Width・Pan・Gain・Mix・EQのFrequency/Gain/Mid Q・Reverb Decay/Damping・Chorus全6設定・Phaser全5設定・Compressor全7設定・Amp Sensitivity・Filter Amount Sensitivity・Portamento・Pitch・Pitch Bend | 前ブロック末尾（offset=-1）から各点まで正規化空間で線形補間する |
 
 最後の点以降は値を保持します。同位置ではパラメーターをキュー順に適用した後、ノートをイベントリスト順に処理します。
 
@@ -401,17 +421,17 @@ Sustainも整数tick（0〜100）を保持し、`音量 = tick / 100` に換算�
 Controllerの `setParamNormalized` は表示値を更新し、DSPの更新はホストが渡す変更キューを通じて行います。
 
 保存・復元には標準の `IComponent::getState/setState` と `IBStream` を使用します。
-保存形式v36は1060バイトです。すべてlittle endianで、先頭4バイトが`SVST`、次のu32がバージョン36、次のu32がOsc1の波形番号です。残る131設定を、`src/parameters.rs`の`IDS`と同じ順序で実単位のf64として保持します。Program番号は保存せず、編集済みの実際の132設定を保存します。
-読み込みは現行形式v36のみです。異なるバージョン・空データ・不正値・途中切れは拒否し、現在の設定を保持します。
+保存形式v37は1076バイトです。すべてlittle endianで、先頭4バイトが`SVST`、次のu32がバージョン37、次のu32がOsc1の波形番号です。残る133設定を、`src/parameters.rs`の`IDS`と同じ順序で実単位のf64として保持します。Program番号は保存せず、編集済みの実際の134設定を保存します。
+読み込みは現行形式v37のみです。異なるバージョン・空データ・不正値・途中切れは拒否し、現在の設定を保持します。
 `setState` はProcessorと同一インスタンスのControllerの値を復元し、DSPには次の音声処理ブロックから適用します。
 標準の `setComponentState` によるControllerの同期にも対応します。
-位相・乱数状態・発音中のノートは保存・復元の対象にせず、Controller固有の保存状態は空です。
+位相・乱数状態・発音中のノート・受信したベンド位置は保存・復元の対象にせず、Controller固有の保存状態は空です。
 状態の受け渡しはatomicで行い、音声スレッドをロックしません。
 
 ## 内蔵プリセット
 
 DAWのVST3プログラム一覧で「Factory → Sine」を選択できます。`IUnitInfo`でルートユニット0、
-プログラム一覧0、音色番号0の「Sine」を公開します。音色設定132個に加え、
+プログラム一覧0、音色番号0の「Sine」を公開します。音色設定134個に加え、
 `Program`（ParamID `0x50524f47`、`kIsList | kIsProgramChange`）をホストへ公開します。
 一覧は1音色なので選択番号・正規化値は0です。表示方法はDAWのプログラム選択画面に従います。
 
@@ -433,7 +453,7 @@ DAWのVST3プログラム一覧で「Factory → Sine」を選択できます。
 ControllerはGUI表示を更新し、`kParamValuesChanged`でホストへ値の再取得を通知します。
 音声側はProgramの変更キューの時刻で切り替えます。同位置ではProgram、個別パラメーター、ノートの順に適用します。
 連続パラメーターに後続の変更点がある場合、切替時のプリセット値からその点まで補間します。
-編集内容は実際の132設定として保存し、復元時にも編集後の値を保持します。
+編集内容は実際の134設定として保存し、復元時にも編集後の値を保持します。
 
 仕様: [VST3 Presets & Program Lists](https://steinbergmedia.github.io/vst3_dev_portal/pages/Technical%2BDocumentation/Presets%2BProgram%2BLists/Index.html)
 
@@ -623,6 +643,8 @@ Gain・Mixはホストから届いた変更点間をホストレートで補間�
 
 ![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-panel.png)
 
+[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-choices.png) · [ノブ操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-overlay.png)
+
 Amp・Filter・EQ・Masterの見出しは、Osc1/2/3・Eff 1/2/3と同じ小さい薄字のスタイルです。Oscillator・Effectsの大見出しは置かず、全列を上部バーの下に配置します。
 
 ピークメーター左側の**Reset**ボタンは、音色パラメーター・サンプルレート・テンポを保ったまま、発音中ノート・エンベロープ・発振器位相・位相変調履歴・乱数列・全エフェクト／EQ／Limiterの履歴を初期化します。次のVoice割当は0へ戻ります。GUIはatomicで要求を渡し、次のVST3 `process`（0サンプルのフラッシュを含む）で初期化します。初期化時にメモリ確保や乱数のシード取得は行いません。
@@ -632,11 +654,11 @@ Amp・Filter・EQ・Masterの見出しは、Osc1/2/3・Eff 1/2/3と同じ小さ�
 発音数は音量AHDSRのリリース中を含むVoice数です。ユニゾンやOsc1〜3の個数は加算しません。音声ブロック末尾にatomic値を更新し、GUIの既存タイマーで表示へ反映します。処理停止時は0に戻ります。
 タイトルバーの発音数インジケータの上に、同じ幅の出力ピークメータを表示します。Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFSで表示します。0 dBFSまでの部分は明るい緑、0 dBFSを超えた部分は明るい赤とし、0 dBFSの境界線を示します。描画間のピークを保持し、未点灯部分は白に近い色にします。表示は48 dB/秒で減衰します。
 
-Osc1にはWaveform・Unison・Detune・Width・Vol、Osc2/3にはWaveform・Tune・Vol・Mod、Masterには共通Phase・Limiter・Volume・Pan・Polyphonyを配置します。
-ノブは行内を均等割りします。ノブ行は76.8px高、外周・グループ間・枠内の左右余白は9.6pxで統一します。全列をタイトルバーの下へ配置し、OscillatorとAmp/Filter列の下端を揃え、その下にEQを配置します。EffectsとMasterもタイトルバーの下から配置します。見出しの下に残る高さは上余白・行間・下余白へ均等配分します。EffectsはOscillatorと共通の枠・見出しで描画し、同じ高さの3スロットを水平の区切り線で分けます。Effectsでは全種類のMixを右端中央の同じ位置へ固定し、他のコントロールとの間をパネル枠と同じ色・太さの縦線で区切ります。縦線の両側に9.6物理pxずつの余白を確保し、左側のコントロールは残りの領域を均等割りします。その他のノブは左側の最大3列・2段へ配置し、行ごとのノブ数に応じて均等割りします。Chorusは遅延設定とLFO設定、Compressorは圧縮特性と時間・補正ゲインを同じ行にまとめます。Reverbは左側のSize・Dec・Dampを等間隔に並べます。Masterは列全体を使用し、EQと下端を揃えます。見出し行とドロップダウンは33.6px高です。
+Osc1にはWaveform・Unison・Detune・Width・Vol、Osc2/3にはWaveform・Tune・Vol・Mod、Noteには共通Phase・Polyphony・Portamento・Pitch、MasterにはLimiter・Volume・Panを配置します。
+ノブは行内を均等割りします。ノブ行は76.8px高、外周・グループ間・枠内の左右余白は9.6pxで統一します。左2列はタイトルバー直下にNote、その下にOscillatorとAmp/Filter、最下段にEQを配置します。EffectsとMasterもタイトルバーの下から配置します。見出しの下に残る高さは上余白・行間・下余白へ均等配分します。EffectsはOscillatorと共通の枠・見出しで描画し、同じ高さの3スロットを水平の区切り線で分けます。Effectsでは全種類のMixを右端中央の同じ位置へ固定し、他のコントロールとの間をパネル枠と同じ色・太さの縦線で区切ります。縦線の両側に9.6物理pxずつの余白を確保し、左側のコントロールは残りの領域を均等割りします。その他のノブは左側の最大3列・2段へ配置し、行ごとのノブ数に応じて均等割りします。Chorusは遅延設定とLFO設定、Compressorは圧縮特性と時間・補正ゲインを同じ行にまとめます。Reverbは左側のSize・Dec・Dampを等間隔に並べます。Masterは列全体を使用し、EQと下端を揃えます。見出し行とドロップダウンは33.6px高です。
 ノブは直径約43.3pxとし、下に省略名A/H/D/S/R・Uni・Det・Poly・Vol・F・Res・Amtを表示します。
 Waveform・Filter・Phase・EQ On/Off・Limiter・エフェクト種類・Clipper・DelayのStereo方式はドロップダウンで選択します。リストは全選択肢が収まる高さとし、スクロールバーを表示しません。数値とDelayの音価はノブで操作します。機能を無効にする選択肢は「Off」に統一します。エフェクタ一覧はOffを先頭とし、各エフェクト名をアルファベット順に並べます。スロットがOffのときは種類選択と右端の交換ボタンだけを表示し、内部の選択欄・ノブ・ラベルを表示しません。Filter・EQ・エフェクトスロットがOffのときは種類の選択リストと交換ボタンを通常表示とし、枠・見出し・ノブとそのラベルを描画した後、グループ全体を画面背景と50%で合成します。Off中もノブは編集でき、操作中の値は通常のオーバーレイで表示します。ノブの円弧と目盛りが設定位置を示し、Tune・Pan・Cutoff Amountの円弧は中央のゼロを基準に伸びます。
-ノブを左ボタンで押し、上へ動かすと増加、下へ動かすと減少します。1tickに必要な移動量は、Cutoff・Resonance・Cutoff Amount・各Volが2物理px、時間（A/H/D/R）・Tune・Distortion Gainが3物理px、その他が4物理pxです。Uniは32物理px、Polyは8物理pxです。各エフェクトのノブは専用の感度を持ち、`KNOB_PIXELS_PER_TICK`で定義します。1tick未満の移動量は次の操作へ持ち越します。吸着中は0〜80物理pxの内部位置を保持します。小さい値側から進入したら0、大きい値側から進入したら80、吸着点からドラッグを開始したら40に初期化します。増加方向で80へ到達すると大きい側、減少方向で0へ到達すると小さい側へ抜けます。進入直後に方向を戻すと、その側へすぐ抜けます。最大・最小値は通常動作です。吸着対象はCutoff・Tune・Cutoff Amountの1200 cent刻み、Master・Osc1/2/3のVolの6 dB刻み、Panの中央、EQ Low/Mid/High GainとCompressor Makeupの6 dB刻みです。上下どちらにも適用し、大きな移動でも途中の吸着値で必要な距離を消費します。
+ノブを左ボタンで押し、上へ動かすと増加、下へ動かすと減少します。1tickに必要な移動量は、Cutoff・Resonance・Cutoff Amount・各Volが2物理px、時間（A/H/D/R/Porta）・Tune・Distortion Gainが3物理px、その他が4物理pxです。Uniは32物理px、Polyは8物理pxです。各エフェクトのノブは専用の感度を持ち、`KNOB_PIXELS_PER_TICK`で定義します。1tick未満の移動量は次の操作へ持ち越します。吸着中は0〜80物理pxの内部位置を保持します。小さい値側から進入したら0、大きい値側から進入したら80、吸着点からドラッグを開始したら40に初期化します。増加方向で80へ到達すると大きい側、減少方向で0へ到達すると小さい側へ抜けます。進入直後に方向を戻すと、その側へすぐ抜けます。最大・最小値は通常動作です。吸着対象はCutoff・Tune・Cutoff Amountの1200 cent刻み、Master・Osc1/2/3のVolの6 dB刻み、Panの中央、EQ Low/Mid/High GainとCompressor Makeupの6 dB刻みです。上下どちらにも適用し、大きな移動でも途中の吸着値で必要な距離を消費します。
 目盛り位置は`src/editor.rs`の`knob_marks`でノブごとに整数tickとして定義します。目盛りは円弧ガイドから直接伸ばし、基準点と両端はガイドと同じ色・太さの長い線で示します。
 
 | ノブ | 目盛りの値 | 強調する基準点 |
@@ -662,7 +684,7 @@ Windowsではノブ操作の開始・終了でキーボードフォーカスを�
 選択肢・単位・整数tickの換算は`src/parameters.rs`で定義し、GUIとVST3 Controllerが共用します。
 VST3の `IPlugView` を直接実装し、WindowsではHWND、LinuxではX11EmbedWindowIDへ埋め込みます。
 Linuxではホストが `IPlugFrame` 経由で `Linux::IRunLoop` を提供する必要があります。Waylandへの直接埋め込みは未対応です。
-サイズは1172×728物理ピクセルで固定です。EQは左2列の下段、Masterは右列全体に配置しています。標準フォントとセクション見出しは19.2px、上部の製品名は26.4pxです。
+サイズは1172×800物理ピクセルで固定です。EQは左2列の下段、Masterは右列全体に配置しています。標準フォントとセクション見出しは19.2px、上部の製品名は26.4pxです。
 `python3 scripts/check-abi.py --gui`では、実ウィンドウを撮影した通常画面・選択状態・操作中・発音中の画像を`target/gui-panel.png`、`target/gui-choices.png`、`target/gui-overlay.png`、`target/gui-voices.png`へ保存します。
 Windowsでは、描画中に再描画と編集配送タイマーを意図的に再入させ、描画の延期と、描画終了後の編集通知を検証します。
 画面作成・描画・破棄と作成失敗時に、ホストのOpenGLコンテキストと描画先が復元されることも検証します。
@@ -690,8 +712,8 @@ EQの8設定はVST3の変更キューと状態保存へ接続し、内蔵Sineで
 
 ## 実装の参照先
 
-- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/parameters.rs)
-- [Voice合成後の処理順・遅延](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/effects.rs)
-- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/voice.rs)
-- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/plugin.rs)
-- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/integral-vsti/blob/fdb8254/src/editor.rs)
+- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/integral-vsti/blob/2154aad/src/parameters.rs)
+- [Voice合成後の処理順・遅延](https://github.com/predicatejp/integral-vsti/blob/2154aad/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/integral-vsti/blob/2154aad/src/effects.rs)
+- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/integral-vsti/blob/2154aad/src/voice.rs)
+- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/integral-vsti/blob/2154aad/src/plugin.rs)
+- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/integral-vsti/blob/2154aad/src/editor.rs)
