@@ -2,7 +2,7 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-ソース構成・コマンドは[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/scripts/ci-versions.sh)、CIの手動起動・マージ条件は[PR #99](https://github.com/predicatejp/integral-vsti/pull/99)に対応します。ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/f61751bf410460bdd7a598c72e8dea29cfc2b38d/.github/workflows/rust.yml)を参照してください。
+ソース構成・コマンドは[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/scripts/ci-versions.sh)、CIの手動起動・マージ条件は[PR #99](https://github.com/predicatejp/integral-vsti/pull/99)に対応します。ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/406e77f64946e2dab1eb61fac6ed8fd3a3c231b0/.github/workflows/rust.yml)を参照してください。
 
 - [ビルド](#ビルド)
 - [バージョン情報](#バージョン情報)
@@ -159,7 +159,6 @@ Windowsの色検査に用いる[GetPixel](https://learn.microsoft.com/en-us/wind
 | カーソルの復帰を確認 | 全14音価の上下操作を含むGUI・ABI検証に成功 |
 
 
-
 この検証はSDKのインターフェースで共有ライブラリをロードし、バージョン・ID・戻り値、100回のインスタンス生成・解放、
 複数のブロック長、32/64ビットの発音・消音、音程変更・再発音での位相継承、
 イベントのサンプル位置とノート照合、バッファ境界、同一バッファを指す出力、停止・再開とフラッシュを確認します。
@@ -245,7 +244,7 @@ Linux x86_64とWindows x86_64のランナーを使用します。
 | PR target | open PR・マージ先main・先頭コミット・先頭ブランチを照合 |
 | Format, Clippy, docs | ビルド情報のPython回帰テスト、rustfmt、警告をエラーにするClippyとドキュメント生成 |
 | Build and test | Linux/WindowsそれぞれでMSRV（Rust 1.95.0）と最新stableのdebug/releaseテスト・releaseビルド（全target・全feature） |
-| Miri | 固定したnightlyでRustテストの未定義動作を検査 |
+| Miri | `scripts/check-miri.sh`でABI・所有権・IBStream・編集キュー・unsafeな数値変換・SIMDの未定義動作を検査 |
 | Coverage | RustテストのLCOVレポートを生成・保存 |
 | Dependency audit | cargo-denyで脆弱性・ライセンス・依存元・依存バージョンを監査 |
 | VST3 ABI and Validator | Linux/Windowsそれぞれで公式SDKの固定版を使ったABI・GUI検証・Validatorを実行し、バンドルZIPとログを保存 |
@@ -280,14 +279,16 @@ sh scripts/install-ci-tools.sh
 
 ```sh
 . scripts/ci-versions.sh
-MIRIFLAGS=-Zmiri-no-extra-rounding-error cargo +"$CI_NIGHTLY" miri test --locked --lib
+bash scripts/check-miri.sh
 cargo +stable deny --locked check
 mkdir -p target/coverage
 cargo +stable llvm-cov --locked --workspace --all-features --lcov --output-path target/coverage/lcov.info
 ```
 
-Miriでは数学関数へのランダムな追加丸めを無効にし、独立した音源の出力を厳密に比較します。
-メモリ安全性の検査は有効です。
+Miriでは数学関数へのランダムな追加丸めを無効にし、メモリ安全性の検査を有効にします。
+対象はルートのABIテスト、パラメーターの保存・復元と変換、編集通知キュー、および数値変換・SIMDの境界テストです。
+ホストイベントのテストはMiriでも実際のバッファを確保して発音・再初期化を検査し、サンプルレートの全組合せは通常のdebug/releaseテストで実行します。
+長時間の音声・周波数応答・全設定の数値走査は通常のdebug/releaseテストで検証します。
 音声の全組合せ・実効値の照合は通常テストで行い、Miriでは各コンポーネントの境界、
 不正入力、状態遷移、ABIと最大設定の系列処理を検証します。
 
@@ -337,3 +338,30 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `scripts/install-ci-tools.sh`: CI用Rustツールの一括インストーラー。
 - `scripts/ci-versions.sh`: CI用ツールと検証SDKの固定バージョン。
 - `deny.toml`: 依存関係の監査ポリシー。
+
+
+## 2026-11-13のCI検証修正
+
+対象は[PR #99](https://github.com/predicatejp/integral-vsti/pull/99)、修正前のコミットは`f61751bf410460bdd7a598c72e8dea29cfc2b38d`、修正版は[`406e77f`](https://github.com/predicatejp/integral-vsti/commit/406e77f64946e2dab1eb61fac6ed8fd3a3c231b0)です。[手動実行43347859307](https://github.com/predicatejp/integral-vsti/actions/runs/43347859307)では次の3点が失敗しました。
+
+| 対象 | ログ・原因 | 修正 |
+| --- | --- | --- |
+| ビルド情報 | Cargo 1.100.0で生成先の内部階層が変わり、固定globが0件になった | CargoのJSONメッセージ`build-script-executed.out_dir`から保存先を取得 |
+| Miri | 35分で終了。Delayの全音価・複数レートの音声走査へ進んだ後に時間切れ | 未定義動作を検査する26ケースを専用スクリプトで選択。音声走査は通常のdebug/releaseで実行 |
+| Windows GUI | 25分で終了。保存された画像から1回目の開閉・ノブ検証までの進行を確認 | 画像保存時のGetPixelを853,216回呼ぶ方式を、BitBltによる一括取得へ変更 |
+
+Cargoの内部生成先は安定APIではないため、[CargoのJSONメッセージ](https://doc.rust-lang.org/cargo/reference/external-tools.html#build-script-output)を利用します。[生成先の構造](https://github.com/rust-lang/cargo/blob/master/doc/book/src/reference/build-cache.md)にも1.100.0での変更が記されています。
+
+画像は`CreateDIBSection`で32 bit・上から下のDIBを確保し、`BitBlt`・`GdiFlush`後にRGBへ変換します。ビットマップの選択を元へ戻してからbitmap/DCを解放します。[Microsoftの画像取得手順](https://learn.microsoft.com/en-us/windows/win32/gdi/capturing-an-image)、[CreateDIBSectionの同期要件](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-createdibsection)を参照してください。
+
+### ローカル検証
+
+Linux x86_64、Cargo 1.95.0 / 1.99.1 / nightly-2026-10-18（1.101.0-nightly）でビルド情報テストを実行し、すべて成功しました。コミット変更、キャッシュ、正式版・開発版の切替、dirty判定、Gitのないソースからの出典指定を検査しています。
+
+Miriの負荷切り分けでは、Delayを1つ準備して不正テンポとバッファ上限を確認する単独テストに91.88秒を要しました。release指定でも91.89秒、`-Zmir-opt-level=4`指定でも91.91秒となり、Miri自身も最適化指定を無視する旨を出力しました。サンプル処理だけでなく、大容量バッファの要素ごとの初期化も時間を消費します。テスト範囲の分担を明示し、Miriのメモリ検査オプションは維持しました。
+
+Windowsの画像保存は、LLVM 19.1.7・Windows SDK 10.0.26100でABIテスト全体をクロスコンパイルしました。変更した画面保存関数はWine 8.0と1920×1080のXvfbで実行し、1172×728の4色画像の全853,216画素がGetPixelの値と一致しました。10回保存後のGDIオブジェクト数も保存前と一致しました。Wine上の10回の平均保存時間は旧方式58.4694 ms、一括取得32.9064 msでした。これはWineのGDIウィンドウでの測定であり、Windowsランナー上のOpenGL画面の時間を表すものではありません。
+
+通常のdebug/releaseテストはそれぞれ156件成功、rustfmt・Clippy・ドキュメントの警告検査・actionlint・差分検査とLinuxのABI/GUI検証も成功しました。
+
+修正後のMiriは26件すべて成功し、検査本体の実行時間は1332.92秒でした。
