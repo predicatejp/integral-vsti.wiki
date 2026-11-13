@@ -189,9 +189,9 @@ GUIの自動検証にはLinuxのXvfbとMesaを使用します。
 
 ## PRのテスト用ZIP
 
-PRの先頭ブランチを指定してRust CIを手動起動すると、Linux版とWindows版をビルドし、ライセンス通知とビルド情報を含む
-バンドルをGitHub ActionsのArtifactsへ保存します。PRのChecksから実行結果を開き、
-サマリーのダウンロードリンクまたはArtifactsからZIPを取得してください。保持期間は14日です。
+配布バンドルが必要な場合だけ、[VST3 Build](https://github.com/predicatejp/integral-vsti/actions/workflows/vst3.yml)を手動起動し、PRの先頭ブランチとPR番号を指定します。Linux版とWindows版をビルドし、ライセンス通知とビルド情報を含むバンドルをGitHub ActionsのArtifactsへ保存します。実行サマリーのダウンロードリンクまたはArtifactsからZIPを取得してください。保持期間は14日、各OSの生成ジョブの上限は10分です。
+
+`VST3 Build`は通常の`Rust CI`と独立しています。PR検証からは起動せず、バンドル生成の成否をマージ条件に使用しません。PRのbase・先頭コミット・ブランチは生成前に照合します。
 
 例: `Integral-windows-x86_64-pr2-<40桁のコミットID>.zip`
 
@@ -223,38 +223,40 @@ PRのマージ先・先頭コミット・先頭ブランチをRust CIの`PR targ
 
 CIはユーザーの明示的な操作・実行指示で起動します。エージェントが検証目的で独自に起動・再実行することは禁止します。起動経路は`workflow_dispatch`だけです。
 
-[ActionsのRust CI](https://github.com/predicatejp/integral-vsti/actions/workflows/rust.yml)を開き、「Run workflow」でPRの先頭ブランチと`pr_number`を指定します。PR本文にもこの手動実行画面へのリンクを置けます。番号はバンドルの成果物名にも使われます。
+[ActionsのRust CI](https://github.com/predicatejp/integral-vsti/actions/workflows/rust.yml)を開き、「Run workflow」でPRの先頭ブランチと`pr_number`を指定します。PR本文にもこの手動実行画面へのリンクを置けます。
 
 ```sh
 # 明示的に実行する場合、PRの先頭ブランチとPR番号を指定する。
 gh workflow run rust.yml --ref feat/change-name -f pr_number=123
-# 正式版はタグを指定して起動する。
-gh workflow run rust.yml --ref v0.1.0
+# バンドル生成は必要な場合だけ別途起動する。
+gh workflow run vst3.yml --ref feat/change-name -f pr_number=123
+# 正式版のバンドルはタグを指定する。
+gh workflow run vst3.yml --ref v0.1.0
 ```
 
 push・PR作成／更新・コメント・タグ作成・定期実行による起動は行いません。
 同じブランチで再度起動すると、進行中の古いRust CIをキャンセルして最新の実行を優先します。
 
-[CI並列化PR #100](https://github.com/predicatejp/integral-vsti/pull/100)の`.github/workflows/rust.yml`では以下を検証します。
+[通常検証とバンドル生成を分離するPR #100](https://github.com/predicatejp/integral-vsti/pull/100)の`.github/workflows/rust.yml`では以下を検証します。
 Linux x86_64とWindows x86_64のランナーを使用します。
 
 | ジョブ | 内容 |
 | --- | --- |
 | PR target | open PR・マージ先main・先頭コミット・先頭ブランチを照合 |
 | Static analysis | Linux/Windowsで警告をエラーにするClippy。Linuxでビルド情報のPython回帰テスト・rustfmt・ドキュメント生成 |
-| Test | Linux/Windows × MSRV（Rust 1.95.0）/最新stable × test（debug）/releaseの8組を別ジョブで実行（全target・全feature） |
+| Test | MSRV（Rust 1.95.0）/最新stableのtest（debug）でLinux/Windowsの全ケースを実行し、releaseはLinuxで実行する6組（全target・全feature） |
 | Coverage | RustテストのLCOVレポートを生成・保存 |
 | Dependency audit | cargo-denyで脆弱性・ライセンス・依存元・依存バージョンを監査 |
-| VST3 bundle | Linux/WindowsのreleaseビルドとバンドルZIP生成・保存。WindowsでCRT依存を検査 |
 | CI result | 上記すべてのジョブの成功と、実行開始から180秒以内であることを確認 |
 
+PR対象の検査・テスト・静的解析・Coverage・監査は並列に開始します。`CI result`は全ジョブを待ってから結果を集約します。
 テスト・解析ジョブは読み取り専用のリポジトリ権限で動作します。`PR target`と`CI result`は結果通知用の`statuses: write`を持ち、対象コミットのstatusへ開始時のpendingと終了結果を通知します。再実行時もpendingへ戻し、前回の成功で実行中の検査を通過させません。全検査の成功時だけ`CI result`を成功とし、失敗・スキップ・キャンセルでは成功にしません。
 成果物は14日間保持します。
 通常PRのCIからMiri・SDKによるABI検証・GUI検証・Validatorを除外します。必要な変更では、このページのローカル検証手順で実行します。
 各検証ジョブの上限は3分です。`CI result`は当該実行attemptの`run_started_at`から集約時点までの経過時間も検査し、180秒を超える実行は失敗とします。経過時間は実行サマリーへ記録します。
 現時点ではカバレッジ率の最低値は設けていません。
 
-TestとVST3 bundleでは、Cargoの取得済み依存とビルド結果を
+Rust CIのTestと、独立したVST3 Buildのbundleでは、Cargoの取得済み依存とビルド結果を
 GitHub公式の`actions/cache` v4.3.0（MIT、コミット固定）で再利用します。
 キャッシュはOS・ジョブ・Rustコンパイラー・Cargo.lock・ビルド設定ごとに分け、Testではtest/releaseプロファイルもキーへ含めます。
 Linuxの`cargo-deny`と`cargo-llvm-cov`は、公式リリースのビルド済みx86_64 muslバイナリを取得します。バージョンとSHA-256を`scripts/ci-versions.sh`で固定し、検証に成功した実行ファイルだけを`${CARGO_HOME:-$HOME/.cargo}/bin`へ導入します。初回からソースのコンパイルは不要です。
@@ -262,7 +264,7 @@ Linuxの`cargo-deny`と`cargo-llvm-cov`は、公式リリースのビルド済�
 初回やコンパイラー更新時にはキャッシュ生成が必要です。CIではincrementalを無効にしてキャッシュ容量を抑え、
 対象コミットを`INTEGRAL_COMMIT`でも明示して古いバージョン情報の再利用を防ぎます。
 独立した`cargo check`はテスト・ビルドと重複するため実行しません。
-テストジョブだけで`CARGO_PROFILE_DEV_DEBUG=0`・`CARGO_PROFILE_TEST_DEBUG=0`を指定し、デバッグ情報を生成しません。testプロファイルのdebug assertionsと整数overflow checksは有効です。releaseの製品ビルドはVST3 bundleへ集約します。テストとバンドルのstable導入はminimalプロファイルとし、Clippyは別のStatic analysisジョブで実行します。
+テストジョブだけで`CARGO_PROFILE_DEV_DEBUG=0`・`CARGO_PROFILE_TEST_DEBUG=0`を指定し、デバッグ情報を生成しません。testプロファイルのdebug assertionsと整数overflow checksは有効です。releaseの製品ビルドは独立したVST3 Buildへ集約します。テストとバンドルのstable導入はminimalプロファイルとし、Clippyは別のStatic analysisジョブで実行します。
 
 CIと同じRust用ツールをローカルへ一括インストールするには、rustup導入済みの環境で次を実行します。
 stableの更新、MSRV・nightlyの追加、rustfmt・Clippy・LLVMツール・Miri・cargo-deny・cargo-llvm-covの導入を行います。
@@ -475,3 +477,29 @@ Linux x86_64、Intel Core i9-14900K。各実行を`taskset`で2論理CPUへ制�
 ローカル値はコンパイル処理の所要時間であり、GitHubランナーの割当・チェックアウト・ツール導入・ネットワーク転送・成果物保存・結果集約を含むCI全体の時間とは区別する。Windowsの値はLinux上でLLVM lld-linkを使ったクロスビルド時間であり、Windowsでのテスト実行時間ではない。ワークフローの構文はactionlintと`git diff --check`で検証した。
 
 出典: [Cargoのprofile設定](https://doc.rust-lang.org/cargo/reference/profiles.html)、[GitHub Actionsのキャッシュアクセス範囲](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache)。
+
+
+## 2026-11-13: 通常検証とバンドル生成の分離
+
+[PR #100](https://github.com/predicatejp/integral-vsti/pull/100)の修正版: `60fbfbad1a2d41f89c3a268cd2987e0a96427ca9`。
+
+対象はPR #100の`f68752a5b787cabbf249cc73b1f778576dfbef67`。[CI実行43386597477](https://github.com/predicatejp/integral-vsti/actions/runs/43386597477)では、Windowsのreleaseテスト2組と配布バンドルが時間切れになった。他の検証ジョブは成功した。
+
+| GitHub上のジョブ | 結果 | ジョブ所要時間 |
+| --- | --- | ---: |
+| Windows stable test | 156件成功 | 156秒 |
+| Windows MSRV test | 156件成功 | 158秒 |
+| Linux stable release | 156件成功 | 167秒 |
+| Linux MSRV release | 156件成功 | 152秒 |
+| Linuxバンドル | 成功 | 109秒 |
+| Windows releaseテスト2組・バンドル | 3分制限でキャンセル | 約191〜192秒（終了処理込み） |
+
+Windowsではreleaseの依存コンパイルだけで大半の時間を消費した。バンドルはepaint／windowsクレートのコンパイル段階、MSRV releaseテストはepaintの段階、stable releaseテストはIntegralを含む最終コンパイル段階で停止している。Linux上でのWindowsクロスコンパイル時間は、Windowsランナーの時間の見積もりには不足していた。
+
+通常CIはLinux・Windowsのtestプロファイルで全156ケースをMSRV／stableそれぞれ実行し、最適化時の追加検査をLinuxへ集約する。PR対象の確認と検証を同時に開始し、直列の開始待ちを除く。最終判定は全検証とPR対象の確認を必須とし、180秒上限を維持する。
+
+配布バンドルは独立した手動ワークフロー`VST3 Build`へ移す。必要なときだけ実行し、通常CIから呼び出さず、マージ条件の`CI result`へ結果を混ぜない。生成ジョブには各10分を確保する。生成対象の照合、コミットID・版情報・ライセンス同梱、Windows CRT依存の検査、ZIPの配布形式を引き継ぐ。
+
+ローカル検証では、両ワークフローのactionlint、ビルド情報テスト、起動条件・依存関係・バンドル側の読み取り権限を確認した。両ワークフローの対象照合について、正常なPR・main・タグを受理し、終了済みPR・別base・古いhead・別ブランチ・fork・不正PR番号・PR番号なしの作業ブランチを拒否する10条件が成功した。
+
+Rust 1.99.1のLinuxローカル検証でも、`CARGO_PROFILE_DEV_DEBUG=0`・`CARGO_PROFILE_TEST_DEBUG=0`を指定したtestプロファイルの156ケースがすべて成功した。
