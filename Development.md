@@ -527,6 +527,8 @@ Rust 1.99.1のLinuxローカル検証でも、`CARGO_PROFILE_DEV_DEBUG=0`・`CAR
 - 実GUIの134コントロールを操作し、VST3編集通知、整数tick、保存、フォーカス、再表示を確認。描画画像は[音源資料](Instrument-Reference#gui)に掲載。
 - 標準性能スイートの22ケースを48 kHz・256サンプル・音声4秒分で実行し、有限値と発音／無音の検査を通過。
 
-配置・描画は[ソース `b8361a7`](https://github.com/predicatejp/integral-vsti/tree/b8361a7)で確認しました。中央列を422.4px幅へ広げ、Note・Amp・Filterを縦に配置し、AmpのA/H/D/S/R/Sensを横一列に揃えています。上部バーはVol → Pan → Limiter → Resetの順とし、LimiterをOn／OffのプッシュスイッチとしてResetの隣に配置しました。LimiterとResetは76.8×38.4px、両メーターは14.4px高とし、VolとPanの名前をノブの左へ表示しています。ラベルの基準は実際のガイド・目盛りの左端とし、両ノブの操作領域とLimiterの間に19.2pxの間隔を取ります。画面は1076×768pxです。
+配置・描画は[ソース `c79b9a3`](https://github.com/predicatejp/integral-vsti/tree/c79b9a3)で確認しました。中央列を422.4px幅へ広げ、Note・Amp・Filterを縦に配置し、AmpのA/H/D/S/R/Sensを横一列に揃えています。上部バーはVol → Pan → Limiter → Resetの順とし、LimiterをOn／OffのプッシュスイッチとしてResetの隣に配置しました。LimiterとResetは76.8×38.4px、両メーターは14.4px高とし、VolとPanの名前をノブの左へ表示しています。ラベルの基準は実際のガイド・目盛りの左端とし、両ノブの操作領域とLimiterの間に19.2pxの間隔を取ります。画面は1076×768pxです。
 
-ローカルのGUI関連6テストとClippy、公式SDKによる100インスタンスのABI検証が成功しました。実ウィンドウでは全134コントロールの操作、Limiterの押下状態・ホスト更新・標準編集通知、Reset、ノブのオーバーレイ境界、保存復元、画面の再表示を確認しました。通常画面・選択状態・操作中の描画は[音源資料](Instrument-Reference#gui)に掲載しています。
+ローカルのGUI関連7テストとClippy、公式SDKによる100インスタンスのABI検証が成功しました。実ウィンドウでは全134コントロールの操作、Limiterの短いクリック・1 px移動・1秒長押し・16 px移動・外側でのキャンセル・ホスト更新・標準編集通知、Reset、上部で下側へ切り替わる全ノブのオーバーレイ境界、保存復元、画面の再表示を確認しました。通常画面・選択状態・操作中の描画は[音源資料](Instrument-Reference#gui)に掲載しています。
+
+目盛りは全ノブで実単位との往復変換・端点・順序・基準点を検証しました。吸着位置は描画と共通の定義を参照し、既定の吸着対象、全tickの双方向操作、80 px区間への進入・反転・脱出を検査しています。
