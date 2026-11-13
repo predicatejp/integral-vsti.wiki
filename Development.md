@@ -136,11 +136,10 @@ sudo apt-get install libx11-dev libxtst6 libxfixes3 libxkbcommon-x11-0 libgl1-me
 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1920x1080x24" python3 scripts/check-abi.py --gui
 ```
 
-WindowsのGUI検証にはOpenGL対応ドライバーが必要です。CIでは固定版のMesaをABIテスト実行ファイルの隣にだけ配置し、
-ソフトウェア描画で検証します。このDLLは配布ZIPへ含めません。
+WindowsのGUI検証にはOpenGL対応ドライバーが必要です。ソフトウェア描画では固定版のMesaをABIテスト実行ファイルの隣に配置します。
 GUIテストは表示・クリック・ノブの上下ドラッグ・カーソルの非表示と復帰・UIスレッドでの標準編集通知・保存復元・フォーカス喪失・操作中の終了と再表示を確認します。
 
-GUI全体（1172×728 px）を画面内に収めるため、CIはLinux・Windowsとも1920×1080 pxで実行します。Windowsでは検証前にPowerShellで次を実行します。
+GUI全体（1172×728 px）を画面内に収めるため、GUI検証はLinux・Windowsとも1920×1080 pxで実行します。Windowsでは検証前にPowerShellで次を実行します。
 
 ```powershell
 Set-DisplayResolution -Width 1920 -Height 1080 -Force
@@ -190,7 +189,7 @@ GUIの自動検証にはLinuxのXvfbとMesaを使用します。
 
 ## PRのテスト用ZIP
 
-PRの先頭ブランチを指定してRust CIを手動起動すると、Linux版とWindows版をビルドし、ABI検証と公式Validatorに成功した
+PRの先頭ブランチを指定してRust CIを手動起動すると、Linux版とWindows版をビルドし、ライセンス通知とビルド情報を含む
 バンドルをGitHub ActionsのArtifactsへ保存します。PRのChecksから実行結果を開き、
 サマリーのダウンロードリンクまたはArtifactsからZIPを取得してください。保持期間は14日です。
 
@@ -244,20 +243,21 @@ Linux x86_64とWindows x86_64のランナーを使用します。
 | PR target | open PR・マージ先main・先頭コミット・先頭ブランチを照合 |
 | Format, Clippy, docs | ビルド情報のPython回帰テスト、rustfmt、警告をエラーにするClippyとドキュメント生成 |
 | Build and test | Linux/WindowsそれぞれでMSRV（Rust 1.95.0）と最新stableのdebug/releaseテスト・releaseビルド（全target・全feature） |
-| Miri | `scripts/check-miri.sh`でABI・所有権・IBStream・編集キュー・unsafeな数値変換・SIMDの未定義動作を検査 |
 | Coverage | RustテストのLCOVレポートを生成・保存 |
 | Dependency audit | cargo-denyで脆弱性・ライセンス・依存元・依存バージョンを監査 |
-| VST3 ABI and Validator | Linux/Windowsそれぞれで公式SDKの固定版を使ったABI・GUI検証・Validatorを実行し、バンドルZIPとログを保存 |
-| CI result | 上記すべてのジョブの成功を確認 |
+| VST3 bundle | Linux/WindowsのバンドルZIPを生成・保存。Windows用ClippyとCRT依存の検査も実行 |
+| CI result | 上記すべてのジョブの成功と、実行開始から180秒以内であることを確認 |
 
 テスト・解析ジョブは読み取り専用のリポジトリ権限で動作します。`PR target`と`CI result`は結果通知用の`statuses: write`を持ち、対象コミットのstatusへ開始時のpendingと終了結果を通知します。再実行時もpendingへ戻し、前回の成功で実行中の検査を通過させません。全検査の成功時だけ`CI result`を成功とし、失敗・スキップ・キャンセルでは成功にしません。
 成果物は14日間保持します。
-Miriとカバレッジの対象はRustテストです。外部ホストとのABI互換性は別のVST3ジョブで検証します。
+通常PRのCIからMiri・SDKによるABI検証・GUI検証・Validatorを除外します。必要な変更では、このページのローカル検証手順で実行します。
+各検証ジョブの上限は3分です。`CI result`は当該実行attemptの`run_started_at`から集約時点までの経過時間も検査し、180秒を超える実行は失敗とします。経過時間は実行サマリーへ記録します。
 現時点ではカバレッジ率の最低値は設けていません。
 
-Build and testとVST3検証では、Cargoの取得済み依存とビルド結果を
+Build and testとVST3 bundleでは、Cargoの取得済み依存とビルド結果を
 GitHub公式の`actions/cache` v4.3.0（MIT、コミット固定）で再利用します。
 キャッシュはOS・ジョブ・Rustコンパイラー・Cargo.lock・ビルド設定ごとに分けます。
+`cargo-deny`と`cargo-llvm-cov`も固定バージョンをキーに実行ファイルをキャッシュし、繰り返しのインストールを省きます。
 依存変更時も同じコンパイラーのキャッシュから再利用できる分を復元し、Cargoが変更分を再ビルドします。
 初回やコンパイラー更新時にはキャッシュ生成が必要です。CIではincrementalを無効にしてキャッシュ容量を抑え、
 対象コミットを`INTEGRAL_COMMIT`でも明示して古いバージョン情報の再利用を防ぎます。
@@ -381,3 +381,29 @@ Windowsの画像保存は、LLVM 19.1.7・Windows SDK 10.0.26100でABIテスト�
 [`9a81437`](https://github.com/predicatejp/integral-vsti/commit/9a81437d5dba7914cffa55063e48e2611aed61fa)では固定総数を廃止し、各ノブの押下前後で再入回数がちょうど1増えたことを検査します。ノブ数の変更に追従しつつ、再入の欠落・重複を操作単位で検出します。描画中にホストの編集通知を呼ばない既存の検査も継続します。
 
 最終差分に対してLinuxのABI・GUI検証とWindows MSVC向けABIテストのクロスコンパイルに成功しました。Windows実行を試したWine 8.0環境は`bcryptprimitives.dll`を提供せず、プラグインのロード時にエラー126となりました。Windowsでの実行結果は上記のGitHub Actionsログ、ローカルのWindows確認はコンパイル結果として区別します。
+
+
+### PR検証の3分制限とドロップダウン待機
+
+修正: [`a2e3508`](https://github.com/predicatejp/integral-vsti/commit/a2e3508)。
+
+[実行43360075459](https://github.com/predicatejp/integral-vsti/actions/runs/43360075459)のWindows ABI・GUI検証は成功しました。Linux GUIはドロップダウンの選択通知待ちで停止しました。メニューを開く入力から選択までの待機が固定100 msだったため、描画を180 ms遅らせた一時的な検証用ビルドで、同じ通知待ちの失敗を再現しました。修正では開状態の描画、項目のホバー表示、選択通知、閉状態の描画を順に待ちます。失敗ログには選択欄の番号・項目・待機段階を記録します。
+
+同実行の実時間は次の通りです。
+
+| 検査 | ジョブ全体 | 主な処理 |
+| --- | ---: | ---: |
+| Miri | 18分05秒 | Miri検証17分23秒 |
+| Windows ABI・GUI・Validator | 11分21秒 | ABI・GUI等のステップ8分35秒 |
+| 通常Rustテスト（最長のWindows MSRV） | 2分15秒 | debug/releaseのテストとビルド |
+| Format・Clippy・docs | 1分23秒 | Clippy60秒 |
+| Coverage | 2分42秒 | ツール導入62秒、計測78秒 |
+| Dependency audit | 2分23秒 | ツール導入125秒、監査2秒 |
+
+MiriとABI・GUI・Validatorは通常CIから除外し、VST3ジョブはバンドル生成へ縮小します。通常のRustテスト・静的解析・監査・カバレッジを維持し、検証ツールをキャッシュします。各ジョブの3分上限に加え、全体の180秒超過も合格にしません。上表は変更前の実測であり、短縮後のCI実測値とは区別します。
+
+ローカルでは結果集約の実際のシェル処理を、GitHub APIだけ代替した環境で実行しました。全件成功・179秒は成功、181秒・失敗・キャンセル・スキップは失敗になることを確認しました。actionlint、差分検査、Linuxのバンドル生成、Windows用ABIテストのコンパイルも成功しました。
+
+最終実装のLinux ABI・GUI全体検証は約160秒で成功しました（実行ログの作成から最終出力までの実時間）。通常速度の選択欄専用試験では、上向きに開くリストを含む全選択欄を2回の表示にわたって検査しました。
+
+描画を毎回180 ms遅らせた最終試験は、全選択欄を1回表示分ずつ検証する構成で約95秒で成功しました。2回表示をまとめた同条件の試験は175秒の実行上限に達したため、1回表示分へ分割しています。一時的な遅延挿入と選択欄専用の実験プログラムは恒久コードへ追加しません。
