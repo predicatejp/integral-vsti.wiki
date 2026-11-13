@@ -10,7 +10,7 @@ Windowsの標準数学関数ではexp2による圧縮ゲイン復元が毎sample
 
 Windowsだけexp(-reduction_db×ln(10)/20)へ変更する。Linuxは従来exp2を保つ。追加Stateなし、+5/−2行。
 
-統合比較候補。Windows8ケース中4短縮0悪化検出：Compressor Bass−21.468ns、Chords−20.511ns、chain-lead−21.946ns、autoThreshold−18.224ns。他4は差未検出。対象4fingerprintは変化。追加16条件・160万frameのWindows音声はf64 peak1.25e−6/f32差0、最大観測出力1.93e8。Linuxは完全一致。Compressor4テスト合格。
+不採用。標準性能ではWindows8ケース中4短縮0悪化検出（−18.224〜−21.946ns）で、単体・広域音声も通過した。しかし[2段CompressorのKnee境界検証](Optimization-12h-E73-compressor-chain-boundary-2026-11-14)で、後段Knee≈1e−200の555129条件中2047条件が誤差1e−4を超え、最大差0.039805となった。1段目の微小なgain換算差が既存の検出境界で増幅されるため、最終実装から撤回する。
 
 ## 測定条件
 

@@ -19,14 +19,14 @@
 - Chorus Depthの係数は同じcenterを参照し、掛け算順とminの上限が従来式と一致する。未prepareの係数を変更しないguardも保持される。
 - Delay/Chorusのu32化は飽和変換を維持している。準備成功時のリング容量はそれぞれ2^22/2^20 frame以下で、通常入力範囲の整数部と分数部はusize版と一致する。unsafe変換への置換ではない。
 - DistortionはWet×Mixを元と同じ順序で計算し、遷移中だけ従来のfadeを乗じる。遷移完了時の×1を省く。
-- CompressorのThreshold直接更新は同じ式でlower_gainを再計算する。全設定更新はState.parametersを更新後に同じ式を呼ぶ。Windowsのexp置換以外の検出・Knee・平滑化・混合式は維持する。Windows expの広域741条件について親側検証はf64最大差8.8818e−16、f32一致。
+- CompressorのThreshold直接更新は同じ式でlower_gainを再計算する。全設定更新はState.parametersを更新後に同じ式を呼ぶ。Windowsのexp置換以外の検出・Knee・平滑化・混合式は維持する。Windows expの広域741条件ではf64最大差8.8818e−16、f32一致だった。その後の[2段CompressorのKnee境界検証](Optimization-12h-E73-compressor-chain-boundary-2026-11-14)で最大差0.039805の反例を確認したため、E60のexp置換は撤回する。
 - EQ本体の追加はCopyのparameters getterのみ。Synth側は周波数・Gain・Qの変更値だけを換算し、Enableの切替は既存set_parametersへ渡して積分器resetを保持する。
 
 ![sample rateごとの音声照合](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/C28-effects-state-review/c28-effects-review-audio.svg)
 
 ## 検証
 
-静的レビューで修正が必要な問題は見つからなかった。全90項目の単独変更、複数同時変更、各種類・隣接交換、tempo・reset・prepare成功/失敗、sample/block切替を組み合わせ、44.1/48/96kHzの計748,509 frameでmainとf64 bit一致した。出力peakは5.8041813508、peak/RMS差はいずれも0。コンパイラ・ソース・実行バイナリ・検証コードのSHAは results/c28-effects-review-audio.json に記録した。プローブは review-c28-effects-driver.rs、実行手順は review-c28-effects.py。
+設定・状態遷移の静的レビューで修正が必要な問題は見つからなかった。追加の数値境界検証では上記のE60撤回を要する所見が得られた。全90項目の単独変更、複数同時変更、各種類・隣接交換、tempo・reset・prepare成功/失敗、sample/block切替を組み合わせ、Linuxの44.1/48/96kHzの計748,509 frameでmainとf64 bit一致した。出力peakは5.8041813508、peak/RMS差はいずれも0。コンパイラ・ソース・実行バイナリ・検証コードのSHAは results/c28-effects-review-audio.json に記録した。プローブは review-c28-effects-driver.rs、実行手順は review-c28-effects.py。
 
 ## 再現資料
 

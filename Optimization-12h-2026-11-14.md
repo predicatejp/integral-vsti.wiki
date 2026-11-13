@@ -91,7 +91,7 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [C21-padding-block：設定更新と系列遅延の削減を統合](Optimization-12h-C21-padding-block-2026-11-14) | 残る300 ns近辺の処理を短縮し、軽い通常音色も改善する。 | 固定mainとの全41比較で全ケースが有意に短縮、全410音声ペアが一致 |
 | [C23-Windows：設定更新の削減をWindows向け統合版で比較](Optimization-12h-C23-Windows-2026-11-14) | Windows用コードで残る300 ns超の条件を最新の統合版で確認する。 | 全41ケースで有意に短縮 |
 | [C24-distortion-fade：通常Distortionの不要な乗算省略を統合](Optimization-12h-C24-distortion-fade-2026-11-14) | 元の数値を維持しながら全41ケースを300 nsの目標より短くする。 | 固定mainとの比較で全41ケースが有意に短縮、全410音声ペアが一致 |
-| [C28-effects-state-review：C28エフェクト系の状態遷移レビュー](Optimization-12h-C28-effects-state-review-2026-11-14) | 設定換算・呼出し・固定遅延の省略によって履歴や初期化の意味が変わらないか確認する。 | 修正を要する所見なし |
+| [C28-effects-state-review：C28エフェクト系の状態遷移レビュー](Optimization-12h-C28-effects-state-review-2026-11-14) | 設定換算・呼出し・固定遅延の省略によって履歴や初期化の意味が変わらないか確認する。 | Linuxの44.1/48/96kHz・748509frameはmainとf64 bit一致 |
 | [D2-eq-sample：単サンプル生成時のEQ Off呼出しを省く](Optimization-12h-D2-eq-sample-2026-11-14) | EQ Offでも単サンプルごとにEQ関数を呼び出している。 | 採用保留 |
 | [E00-baseline：基準実装の所要時間とA/A対照](Optimization-12h-E00-baseline-2026-11-14) | 現行41ケースの目標との差を明確にし、実装が同じ場合の測定変動を確認する。 | 全41ケースで有意差を検出せず、出力fingerprintも一致した |
 | [E1-conversions：エフェクトの係数換算を項目別に省く](Optimization-12h-E1-conversions-2026-11-14) | Mixだけの変更でもDecayやDampingなどの係数を換算している。 | 棄却 |
@@ -137,7 +137,7 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [E58-drive-exp-audio：E58: Distortion Gain換算と後段EQの丸め誤差](Optimization-12h-E58-drive-exp-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 本文の精度結果によって判断する |
 | [E59-delay-bounded-cast：Delay読出し位置の限定範囲キャスト](Optimization-12h-E59-delay-bounded-cast-2026-11-14) | 有限かつ2^22以下の遅延位置でも、毎sampleのfloat→u32変換に飽和処理が残る。 | 不採用 |
 | [E6-slots-borrow：slot定義配列のコピーを省く](Optimization-12h-E6-slots-borrow-2026-11-14) | setter内で720 byteの定数表をコピーしている。 | 単独採用しない |
-| [E60-compressor-windows-exp：WindowsのCompressorゲイン復元にexpを使う](Optimization-12h-E60-compressor-windows-exp-2026-11-14) | Windowsの標準数学関数ではexp2による圧縮ゲイン復元が毎sampleの固定費となる。単体比較はexp2約27.4ns、exp約2.93nsだった。 | 統合比較候補 |
+| [E60-compressor-windows-exp：WindowsのCompressorゲイン復元にexpを使う](Optimization-12h-E60-compressor-windows-exp-2026-11-14) | Windowsの標準数学関数ではexp2による圧縮ゲイン復元が毎sampleの固定費となる。単体比較はexp2約27.4ns、exp約2.93nsだった。 | 不採用 |
 | [E61-compressor-boundary：E61: 微小Kneeでlog2換算の丸め差が増幅される](Optimization-12h-E61-compressor-boundary-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 本文の精度結果によって判断する |
 | [E61-compressor-linux-log2：Compressorの検出レベルをlog2へ置き換える比較](Optimization-12h-E61-compressor-linux-log2-2026-11-14) | Linuxのlog10換算はlog2より約1.8ns高価だったが、丸め誤差がsoft Kneeの境界へ影響する可能性がある。 | 不採用 |
 | [E62-reverb-balanced-audio：E62: Reverbの帰還加算木と丸め誤差](Optimization-12h-E62-reverb-balanced-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 本文の精度結果によって判断する |
@@ -151,8 +151,12 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [E7-slot-dispatch：slot別設定更新を固定indexへ展開](Optimization-12h-E7-slot-dispatch-2026-11-14) | slot定義のコピーと不連続indexの再走査が繰り返される。 | 統合候補 |
 | [E70-chorus-tuple-c28：現行構成でChorusのレジスタ受渡しを再評価](Optimization-12h-E70-chorus-tuple-c28-2026-11-14) | 配列のステレオ受渡しによるメモリアクセスを省けるか、係数更新・音声生成の最適化を統合した構成で確認する。 | 採用保留 |
 | [E71-eq-bypass-c28：現行構成でEQのOff入口分離を再評価](Optimization-12h-E71-eq-bypass-c28-2026-11-14) | 系列側のEQ Off省略を適用した構成でも、単sample経路の入口分離で呼出し費用を省けるか確認する。 | 不採用 |
+| [E72-slot-tail-c28：現行構成で未変更スロット末尾更新を省く比較](Optimization-12h-E72-slot-tail-c28-2026-11-14) | 他FXだけの操作でもDistortion設定の同値書戻しとkind/reset判定を繰り返す。 | 不採用 |
+| [E73-compressor-chain-boundary：2段CompressorのKnee境界と指数換算の誤差](Optimization-12h-E73-compressor-chain-boundary-2026-11-14) | 微小なgain換算差が後段の既存検出境界で増幅されないか確認する。 | E60不採用 |
 | [E8-eq-amplitude：EQのgain倍率を保持](Optimization-12h-E8-eq-amplitude-2026-11-14) | 周波数だけの変更でもgainの指数換算を繰り返す。 | 7ケースで有意な改善を検出せず、24 byteの状態追加を採用しない |
 | [E9-selective-conversion：未変更の種類とDelay換算を省く](Optimization-12h-E9-selective-conversion-2026-11-14) | 他のエフェクト設定の変更でslot種類とDelayも換算している。 | 統合候補 |
+| [P1-vst-pitch-only：Pitch専用キューで全パラメータ配送を省略](Optimization-12h-P1-vst-pitch-only-2026-11-14) | PitchのみのVST3オートメーションでも各sampleで134値のsnapshotをコピーし、変更されていない通常パラメータを比較していた。 | 標準41ケースとは別の実VST3 ABI 6条件を10ブロックで比較 |
+| [P2-vst-parameter-range：VST3オートメーション区間でパラメータsnapshotを保持](Optimization-12h-P2-vst-parameter-range-2026-11-14) | 通常パラメータを連続変更するVST3経路は、同じ区間内でも各sampleでSynthの134値snapshotを再取得していた。 | P1比の実VST3 ABI追加6条件で2短縮・4差未検出・0悪化、全60音声ペアbit一致 |
 | [R10-limiter-peaks：Limiterのピーク履歴の境界検査を省く比較](Optimization-12h-R10-limiter-peaks-2026-11-14) | Limiterのピーク履歴は準備時に非空の2冪長を確保し添字をmaskするが、サンプル処理にも境界検査が残る。 | 採用しない |
 | [R11-limiter-inline：Limiter単sampleの強制inline比較](Optimization-12h-R11-limiter-inline-2026-11-14) | Limiterの系列ループにもsampleごとの関数呼出しが残る。 | 不採用 |
 | [R12-numeric-copy：数値が変わったDSP設定だけを保存する比較](Optimization-12h-R12-numeric-copy-2026-11-14) | 少数の設定変更でもDSP cacheの全134値を保存する。 | 疎保存は単一変更で約6 ns、4項目で約4.8 ns短縮 |
@@ -163,7 +167,10 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [R15-numeric-snapshot-outline-linux：設定保存を配送本体から分離する（Linux）](Optimization-12h-R15-numeric-snapshot-outline-linux-2026-11-14) | 疎保存の展開によって配送関数が大きくなり、無関係な演奏ケースを遅くすることを避ける。 | 共通採用は保留 |
 | [R15-numeric-snapshot-outline-windows：設定保存を配送本体から分離する（Windows）](Optimization-12h-R15-numeric-snapshot-outline-windows-2026-11-14) | 疎保存の展開によって配送関数が大きくなり、無関係な演奏ケースを遅くすることを避ける。 | 採用候補 |
 | [R16-limiter-bypass-block：Limiter Offの出力計算を系列入口で省く](Optimization-12h-R16-limiter-bypass-block-2026-11-14) | Offでも維持する検出履歴から、出力に使わないgain計算だけを除く。 | 不採用 |
-| [R17-prepared-rate-linux：定常Voice区間のレート比較を先頭へまとめる](Optimization-12h-R17-prepared-rate-linux-2026-11-14) | 同じレートを準備した後もPREPARED系列が毎sampleレートを比較する。 | 採用候補 |
+| [R17-prepared-rate-linux：定常Voice区間のレート比較を先頭へまとめる](Optimization-12h-R17-prepared-rate-linux-2026-11-14) | 同じレートを準備した後もPREPARED系列が毎sampleレートを比較する。 | 不採用 |
+| [R17-prepared-rate-windows：定常Voiceのレート比較を入口へまとめる（Windows）](Optimization-12h-R17-prepared-rate-windows-2026-11-14) | 同じレートを準備した後もPREPARED系列が毎sampleレートを比較する。 | 不採用 |
+| [R19-numeric-snapshot-multi-linux：変更値だけの設定保存で複数操作を比較](Optimization-12h-R19-numeric-snapshot-multi-linux-2026-11-14) | 疎な設定保存が同時に複数の設定群を動かす場合にも有効か確かめる。 | 追加5条件で3短縮・2差未検出・悪化0、全50音声ペア一致 |
+| [R19-numeric-snapshot-multi-windows：変更値だけの設定保存で複数操作を比較（Windows）](Optimization-12h-R19-numeric-snapshot-multi-windows-2026-11-14) | 疎な設定保存が同時に複数の設定群を動かす場合にも有効か確かめる。 | Windows MSVC/Wine 11の追加5条件で3短縮・2差未検出・悪化0、全50音声ペア一致 |
 | [R2-single-oscillator：単一発振器の経路を定数で指定](Optimization-12h-R2-single-oscillator-2026-11-14) | Osc2/3の1発振器経路でも一般のユニゾン数の判定が残る。 | C15との全41比較で11ケース短縮・有意な悪化0 |
 | [R3-voice-stereo-return：Voiceのステレオ戻り値をレジスターへ移す](Optimization-12h-R3-voice-stereo-return-2026-11-14) | 配列の戻り値の受渡しに間接書込みと読出しが発生している。 | 全41ケースで短縮0・差未検出27・悪化14 |
 | [R4-codegen1：コード生成単位を1つへまとめる](Optimization-12h-R4-codegen1-2026-11-14) | コード生成単位の分割を減らすことで、呼出しや最適化境界が改善するか調べる。 | 全41で5短縮・20差未検出・16悪化 |
@@ -221,11 +228,14 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [V51-adaa-floor-windows：WindowsのADAA位相折返しを厳密な切捨てと補正で計算](Optimization-12h-V51-adaa-floor-windows-2026-11-14) | ADAAは評価点ごとにfloorを呼ぶ。Windowsの実asmではCRT関数の呼出しが残る。 | Windows全41条件の10対応ブロックで短縮0・差未検出38・悪化3 |
 | [V52-pm-phase-update：ADAA履歴と保持位相の更新で計算を共有](Optimization-12h-V52-pm-phase-update-2026-11-14) | ADAA履歴の折返し補正と保持位相の更新が、同じphase+incrementと周期判定をそれぞれ計算する。 | Linux全41条件の10対応ブロックで短縮0・差未検出40・悪化1 |
 | [V53-adaa-floor-inline-windows：Windowsの位相折返しと原始関数展開を同時に評価](Optimization-12h-V53-adaa-floor-inline-windows-2026-11-14) | floorの有界整数変換案ではp1/p2/rawのoutline化により、新たな内部関数呼出しが増えた。 | Windows全41条件の10対応ブロックで短縮1・差未検出38・悪化2 |
-| [V54-adaa-index：ADAAテーブルの非負インデックスをzero extensionで広げる](Optimization-12h-V54-adaa-index-2026-11-14) | 位相から求めたセル番号は非負だが、i32からusizeへの変換が符号拡張として残る。 | この測定は22:24:23.28〜22:25:02.27 UTCの無施錠asm集計との重複が報告されたため、採否判断には使用しない |
+| [V54-adaa-index：ADAAテーブルの非負インデックスをzero extensionで広げる](Optimization-12h-V54-adaa-index-2026-11-14) | 位相から求めたセル番号は非負だが、i32からusizeへの変換が符号拡張として残る。 | 無施錠asm集計と重なった原測定を保全し、全41条件を同seed・同条件で再測定した |
 | [V55-adaa-bounds：ADAAセルの境界検証を不変条件の下で省略する](Optimization-12h-V55-adaa-bounds-2026-11-14) | ADAAは1セル内の6係数を読むたびに、同じ共有データの境界を個別に検証している。 | Linux全41条件・10対応ブロックで2条件短縮、39条件差未検出、悪化なし |
 | [V56-adaa-bounds-windows：WindowsでのADAAセル境界検証省略](Optimization-12h-V56-adaa-bounds-windows-2026-11-14) | ADAAは1セル内の6係数を読むたびに、同じ共有データの境界を個別に検証している。 | Windows全41条件・10対応ブロックで4条件短縮、37条件差未検出、悪化なし |
 | [V57-adaa-sse41-windows：SSE4.1でADAAの位相折返しを同じfloor式のまま評価する](Optimization-12h-V57-adaa-sse41-windows-2026-11-14) | WindowsのADAA位相折返しはfloorランタイム呼出しを繰り返す。 | Windows全41条件・10対応ブロックで4条件短縮、36条件差未検出、1条件悪化 |
+| [V58-adaa-safe-cell：ADAAの係数を安全な48バイトセルとして一括取得する](Optimization-12h-V58-adaa-safe-cell-2026-11-14) | 1セル6係数の個別読出しが重複した境界検証を生成する。 | Linux全41条件・10対応ブロックで6条件短縮、35条件差未検出、悪化なし |
+| [V59-adaa-safe-cell-windows：WindowsでもADAAセルを安全なスライスとして取得する](Optimization-12h-V59-adaa-safe-cell-windows-2026-11-14) | 1セル6係数の個別読出しが重複した境界検証を生成する。 | Windows全41条件・10対応ブロックで4条件短縮、37条件差未検出、悪化なし |
 | [V6-prepared-entry：単sample入口で準備済み経路を選ぶ](Optimization-12h-V6-prepared-entry-2026-11-14) | 発振器準備済みでも単sample生成が一般経路を通る。 | 棄却 |
+| [V60-pm-single-series：位相変調の系列生成でOsc2/3を1発振器として特殊化する](Optimization-12h-V60-pm-single-series-2026-11-14) | 単サンプル入口には1発振器専用処理があるが、位相変調の系列入口ではOsc2/3も可変ユニゾン用処理を通る。 | Linux全41条件・10対応ブロックで2条件短縮、38条件差未検出、1条件悪化 |
 | [V7-prewarp-hybrid：小さい引数のプリワープを短縮](Optimization-12h-V7-prewarp-hybrid-2026-11-14) | 小さい引数でも長い有理式を評価している。 | 6短縮、Sineが0.69 ns悪化 |
 | [V8-direct-output：発振器の出力配列への直接書込み](Optimization-12h-V8-direct-output-2026-11-14) | 波形ごとの生成結果からOscillatorSampleへの配列コピーがある。 | 17短縮、位相変調が2.24 ns悪化 |
 | [V9-direct-periodic：通常周期波だけ出力先を共通化](Optimization-12h-V9-direct-periodic-2026-11-14) | 直接書込みの位相変調経路への影響を切り分ける。 | 棄却 |

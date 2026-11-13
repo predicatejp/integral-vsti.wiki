@@ -1,0 +1,18 @@
+diff --git a/src/compressor.rs b/src/compressor.rs
+index fd32d65..d67ffc3 100644
+--- a/src/compressor.rs
++++ b/src/compressor.rs
+@@ -126,8 +126,11 @@ impl Compressor {
+         if peak == 0.0 {
+             return input.map(|sample| sample * 0.0);
+         }
+-        let gain = (-self.state.reduction_db * (std::f64::consts::LOG2_10 / 20.0)).exp2()
+-            * self.state.makeup_gain;
++        let gain = if cfg!(target_os = "windows") {
++            (-self.state.reduction_db * (std::f64::consts::LN_10 / 20.0)).exp()
++        } else {
++            (-self.state.reduction_db * (std::f64::consts::LOG2_10 / 20.0)).exp2()
++        } * self.state.makeup_gain;
+         let mixed_gain = (1.0 - p.mix) + gain * p.mix;
+         input.map(|sample| sample * mixed_gain)
+     }
