@@ -23,7 +23,7 @@ Effectsが変更を確認した後、Chorus入口でも6field全体を比較し�
 - 対応のある両側t検定、選択ケース全体にHolm補正（5%）。下表のCIは個別の対応差の95%信頼区間。外れ値は除外していない。
 - ns/sampleは、測定区間の経過時間をステレオsample数で割った値。各sample単独の最悪実行時間とは異なる。
 
-![Chorus設定の重複同値判定を省くの処理時間と対応差](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E28-chorus-equality/performance.svg)
+![Chorus設定の重複同値判定を省くの処理時間と対応差](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E28-chorus-equality/performance.svg)
 
 ## 全ケースの結果
 
@@ -40,8 +40,8 @@ Effectsが変更を確認した後、Chorus入口でも6field全体を比較し�
 
 ## 再現資料
 
-- [全ブロック・順序・fingerprint・統計量](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E28-chorus-equality/measurements.json)（47 KiB）。
+- [全ブロック・順序・fingerprint・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E28-chorus-equality/measurements.json)（47 KiB）。
 - 上図・表は標準41ケースから選択した8ケースの音声生成測定。別の単体setter測定は2,000,000回/試行・10 ms burn-in・10対応block・5秒cooldownとし、単位はns/callである。標準スイートのns/stereo sampleとは合算・同列比較しない。
-- 単体測定の[全結果](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E28-chorus-equality/component-measurements.json)、[Rust probe](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E28-chorus-equality/chorus-equality-bench.rs)、[実行・統計計算](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E28-chorus-equality/chorus-equality-bench.py)。元probe/binary SHA、before/after source SHA、コンパイラ・flagsは全結果に記録した。
-- [比較候補のソース差分](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E28-chorus-equality/candidate.patch)。固定main `d937f28`へ適用して比較後のソースを再構成する。
-- [比較前のソース差分](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E28-chorus-equality/before.patch)。同じ固定mainへ適用して比較前のソースを再構成する。
+- 単体測定の[全結果](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E28-chorus-equality/component-measurements.json)、[Rust probe](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E28-chorus-equality/chorus-equality-bench.rs)、[実行・統計計算](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E28-chorus-equality/chorus-equality-bench.py)。元probe/binary SHA、before/after source SHA、コンパイラ・flagsは全結果に記録した。
+- [比較候補のソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E28-chorus-equality/candidate.patch)。固定main `d937f28`へ適用して比較後のソースを再構成する。
+- [比較前のソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E28-chorus-equality/before.patch)。同じ固定mainへ適用して比較前のソースを再構成する。

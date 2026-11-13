@@ -15,12 +15,12 @@
 
 ## 保存した原データ
 
-- [automation-typed-interference.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/quality/automation-typed-interference.json)（235.2 KiB）。
-- [automation-typed-interference.wallclock.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/quality/automation-typed-interference.wallclock.json)（0.1 KiB）。
-- [effects-e15-chorus-cast.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/quality/effects-e15-chorus-cast.json)（47.4 KiB）。
-- [effects-e15-chorus-cast.wallclock.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/quality/effects-e15-chorus-cast.wallclock.json)（0.1 KiB）。
-- [voice-direct-periodic.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/quality/voice-direct-periodic.json)（133.8 KiB）。
-- [voice-prewarp-hybrid.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/quality/voice-prewarp-hybrid.json)（64.5 KiB）。
-- [voice-prewarp-hybrid.wallclock.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/quality/voice-prewarp-hybrid.wallclock.json)（0.1 KiB）。
+- [automation-typed-interference.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/automation-typed-interference.json)（235.2 KiB）。
+- [automation-typed-interference.wallclock.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/automation-typed-interference.wallclock.json)（0.1 KiB）。
+- [effects-e15-chorus-cast.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/effects-e15-chorus-cast.json)（47.4 KiB）。
+- [effects-e15-chorus-cast.wallclock.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/effects-e15-chorus-cast.wallclock.json)（0.1 KiB）。
+- [voice-direct-periodic.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-direct-periodic.json)（133.8 KiB）。
+- [voice-prewarp-hybrid.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-prewarp-hybrid.json)（64.5 KiB）。
+- [voice-prewarp-hybrid.wallclock.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/quality/voice-prewarp-hybrid.wallclock.json)（0.1 KiB）。
 
 音声一致のfingerprintは速度実験に付随する再現性確認であり、許容誤差の評価は[独立の波形比較](Optimization-12h-Audio-2026-11-14)で行う。

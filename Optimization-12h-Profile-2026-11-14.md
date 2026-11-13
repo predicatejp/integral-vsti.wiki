@@ -14,7 +14,7 @@
 
 ## 結果
 
-![実行命令数](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/profile/instructions.svg)
+![実行命令数](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/profile/instructions.svg)
 
 | 処理 | main 命令/sample | C02 命令/sample |
 | --- | ---: | ---: |
@@ -31,4 +31,4 @@
 
 全体は1,831,009,605→1,616,704,977命令（約11.7%減）。Effects設定更新は約1,145→520命令/sample、Synthesizer設定更新は756→500命令/sampleへ減った。帯域波形読出しの命令数は変わらず、Voiceと発振器の配列・係数読出しが次の調査対象となる。
 
-[関数別の全集計](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/profile/instructions.json)。
+[関数別の全集計](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/profile/instructions.json)。

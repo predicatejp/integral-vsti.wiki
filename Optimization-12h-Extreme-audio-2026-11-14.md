@@ -17,15 +17,15 @@
 
 ## 結果
 
-![大振幅での誤差比較](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/extreme-errors.svg)
+![大振幅での誤差比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/extreme-errors.svg)
 
 exactは全サンプルの数値差0。図の−330 dBFSは表示上の下端。各列は条件群内の最大値であり、必ずしも同一条件で発生した値ではない。
 
 | 候補 | 条件数 | ピーク条件を超えた条件 | f64最大差 | f32最大差 | f32誤差RMS最大 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [F1b](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/voice-prewarp-coherent.json) | 18 | 12 | 8.87753231e-07 | 0.0078125 | 6.23915353e-05 |
-| [C09](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/voice-c09-coherent.json) | 24 | 1 | 3.31783667e-09 | 0.0078125 | 2.14788047e-05 |
-| [C10](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/voice-c10-coherent.json) | 24 | 0 | 0 | 0 | 0 |
+| [F1b](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/voice-prewarp-coherent.json) | 18 | 12 | 8.87753231e-07 | 0.0078125 | 6.23915353e-05 |
+| [C09](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/voice-c09-coherent.json) | 24 | 1 | 3.31783667e-09 | 0.0078125 | 2.14788047e-05 |
+| [C10](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/voice-c10-coherent.json) | 24 | 0 | 0 | 0 | 0 |
 
 F1bでは44.1／48 kHzの12条件でfloat32のピーク差が0.0078125となった。C09では44.1 kHz・Attack=100msの1ステレオフレームだけが同じ差を生んだ。C10は24条件すべてでf64・f32とも数値差0だった。
 
@@ -43,19 +43,19 @@ E24は同じ近似をEQへ適用した候補。44.1／48／96／192 kHz、固定
 
 全出力は有限値。入力倍率128／1024ではそれぞれ1 channel-sampleがピーク条件を超え、RMSは全条件で目標以下だった。近似プリワープは採用候補から外し、係数式を維持する処理削減を継続する。
 
-- [全48条件](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/effects-e24-eq-prewarp-audio.json)／[ソース・コンパイラ・バイナリの検証情報](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/effects-e24-eq-prewarp-audio.metadata.json)。
+- [全48条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/effects-e24-eq-prewarp-audio.json)／[ソース・コンパイラ・バイナリの検証情報](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/effects-e24-eq-prewarp-audio.metadata.json)。
 
 ## 再現資料
 
 音源検査は下記standard.rsとaudio-main.rsを組み合わせ、共通のbuild-audio.pyで双方を作成し、check.pyとmanifest.jsonで照合する。EQは固定mainからbefore／afterディレクトリを作り、対応patchを適用する。EQ probeの.txt拡張子を外し、`rustc --edition=2024 -O eq-prewarp-check.rs`で構築する。公開用probeはimport先だけ相対パスへ変更した。元probeのhashはmetadata、公開用のhashは下記一覧で区別する。
 
-- [eq-after.patch](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/eq-after.patch)（40.5 KiB）。
-- [eq-before.patch](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/eq-before.patch)（39.8 KiB）。
-- [eq-prewarp-check.rs.txt](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/eq-prewarp-check.rs.txt)（2.2 KiB）。
-- [harness-coherent-attack-audio-main.rs.txt](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-attack-audio-main.rs.txt)（2.4 KiB）。
-- [harness-coherent-attack-check.py.txt](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-attack-check.py.txt)（4.1 KiB）。
-- [harness-coherent-attack-standard.rs.txt](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-attack-standard.rs.txt)（23.6 KiB）。
-- [harness-coherent-audio-main.rs.txt](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-audio-main.rs.txt)（2.2 KiB）。
-- [harness-coherent-check.py.txt](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-check.py.txt)（4.1 KiB）。
-- [harness-coherent-standard.rs.txt](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-standard.rs.txt)（23.6 KiB）。
-- [reproduction-sha256.json](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/extreme-audio/reproduction-sha256.json)（0.9 KiB）。
+- [eq-after.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/eq-after.patch)（40.5 KiB）。
+- [eq-before.patch](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/eq-before.patch)（39.8 KiB）。
+- [eq-prewarp-check.rs.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/eq-prewarp-check.rs.txt)（2.2 KiB）。
+- [harness-coherent-attack-audio-main.rs.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-attack-audio-main.rs.txt)（2.4 KiB）。
+- [harness-coherent-attack-check.py.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-attack-check.py.txt)（4.1 KiB）。
+- [harness-coherent-attack-standard.rs.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-attack-standard.rs.txt)（23.6 KiB）。
+- [harness-coherent-audio-main.rs.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-audio-main.rs.txt)（2.2 KiB）。
+- [harness-coherent-check.py.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-check.py.txt)（4.1 KiB）。
+- [harness-coherent-standard.rs.txt](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/harness-coherent-standard.rs.txt)（23.6 KiB）。
+- [reproduction-sha256.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/reproduction-sha256.json)（0.9 KiB）。

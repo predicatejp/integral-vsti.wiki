@@ -16,7 +16,7 @@ CPU検出は測定前に実行した。各呼出し中のcachedbit参照、分�
 
 全14条件・3案で有意な短縮を検出した。最良の32要素packは変更がある条件で約2.3〜2.4 ns、無変更条件で2.1 nsの短縮。ただし本体へ組み込んだ際のコード生成と固定スイート全41ケースの影響を確認するまでは採用判定を行わない。
 
-![差分maskの単体比較](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/B6-avx-proxy/parameter-avx-probe.svg)
+![差分maskの単体比較](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B6-avx-proxy/parameter-avx-probe.svg)
 
 | 変更位置 | SSE2 平均 ns | AVX4 差 ns | AVX16 差 ns | AVX32 差 ns |
 | --- | ---: | ---: | ---: | ---: |
@@ -45,9 +45,9 @@ CPU 0へ固定、測定中は共通lockで重い処理を排除した。10ブロ
 
 ## 再現資料
 
-- [全ブロック・順序・統計量・コンパイラ情報](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/B6-avx-proxy/measurements.json)。
-- [parameter-avx-probe.rs](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/B6-avx-proxy/parameter-avx-probe.rs)。
-- [parameter-avx-probe.py](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/B6-avx-proxy/parameter-avx-probe.py)。
-- [公開用ソースhash](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/B6-avx-proxy/published-source-sha256.json)。import先・入出力の作業パスのみ相対化し、実測時の元ソースhashは測定JSONへ保存。
+- [全ブロック・順序・統計量・コンパイラ情報](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B6-avx-proxy/measurements.json)。
+- [parameter-avx-probe.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B6-avx-proxy/parameter-avx-probe.rs)。
+- [parameter-avx-probe.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B6-avx-proxy/parameter-avx-probe.py)。
+- [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/B6-avx-proxy/published-source-sha256.json)。import先・入出力の作業パスのみ相対化し、実測時の元ソースhashは測定JSONへ保存。
 
 実行用Pythonから参照する `baseline/scripts/bench-standard.py` は固定main `d937f28`のものを用いる。

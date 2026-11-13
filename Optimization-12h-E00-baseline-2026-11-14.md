@@ -23,7 +23,7 @@ main d937f28の同じソースを両側へ使用した。演奏条件・計測�
 - 対応のある両側t検定、選択ケース全体にHolm補正（5%）。下表のCIは個別の対応差の95%信頼区間。外れ値は除外していない。
 - ns/sampleは、測定区間の経過時間をステレオsample数で割った値。各sample単独の最悪実行時間とは異なる。
 
-![基準実装の所要時間とA/A対照の処理時間と対応差](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E00-baseline/performance.svg)
+![基準実装の所要時間とA/A対照の処理時間と対応差](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E00-baseline/performance.svg)
 
 ## 全ケースの結果
 
@@ -73,5 +73,5 @@ main d937f28の同じソースを両側へ使用した。演奏条件・計測�
 
 ## 再現資料
 
-- [全ブロック・順序・fingerprint・統計量](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E00-baseline/measurements.json)（235 KiB）。
+- [全ブロック・順序・fingerprint・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E00-baseline/measurements.json)（235 KiB）。
 - 演奏定義は固定した標準41ケースの共通ハーネスを使用した。コンパイラーフラグとソース・バイナリー・suiteのSHA-256は上記JSONに記録した。
