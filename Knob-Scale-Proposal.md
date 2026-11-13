@@ -1,5 +1,7 @@
 # ノブ目盛・換算・基準点の修正案
 
+実装済み：[全118ノブの設定・検証結果](Knob-Settings)。以下は採用した設計の記録です。
+
 [全118ノブの現行設定と検証](Knob-Settings-Audit)を踏まえた提案です。比較元は[PR #102の `c79b9a3`](https://github.com/predicatejp/integral-vsti/tree/c79b9a31849fabab6838edeea0a09c9177581a0b)。
 
 ## 共通ルール

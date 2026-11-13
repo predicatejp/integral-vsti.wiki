@@ -2,7 +2,7 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-[現在のソース `51bc811`](https://github.com/predicatejp/integral-vsti/tree/51bc811)を基準とします。音色設定134個とProgram・Pitch Bendの計136パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
+[現在のソース `213ac97`](https://github.com/predicatejp/integral-vsti/tree/213ac97)を基準とします。音色設定134個とProgram・Pitch Bendの計136パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
 
 - [ノート操作](#ノート操作)
 - [発音と位相](#発音と位相)
@@ -34,7 +34,7 @@ Amp列の最上段のNoteグループにPhase・Poly・Porta・Pitchを配置し
 | Phase | Note On時の位相（Keep / Zero / Random） | Keep | `0x50484153` |
 | Poly | 同時発音枠数（1〜32） | 1 | `0x504f4c59` |
 | Porta | ポルタメント（0 ms、1 ms〜10 sの指数軸） | 0 ms | `0x504f5254` |
-| Pitch | ホストのピッチベンドに対する適用幅（0〜1200 cent） | 0 cent | `0x50495443` |
+| Pitch | ホストのピッチベンドに対する適用幅（0〜1200 cent） | 200 cent | `0x50495443` |
 
 PortamentoはPoly=1のときだけ有効です。発音中（release中を含む）に次のNote Onが来ると、その時点の音高から新しい音高へ指定時間で移行します。cent上で線形なので、同じ時間間隔で同じ音程幅ずつ変わります。無音からの発音は直ちに目標音高になります。移行中のNote Onでも現在の音高を出発点として、指定時間全体を使います。時間変更は次のNote Onから反映し、0 msまたはPoly>1にすると進行中の移行も直ちに目標へ到達します。
 
@@ -640,9 +640,9 @@ Gain・Mixはホストから届いた変更点間をホストレートで補間�
 
 ## GUI
 
-[GUI実装 `c79b9a3`](https://github.com/predicatejp/integral-vsti/tree/c79b9a3)の操作と描画です。
+[GUI実装 `213ac97`](https://github.com/predicatejp/integral-vsti/tree/213ac97)の操作と描画です。
 
-[初期値と基準目盛の検討](Control-Defaults-Review) · [全118ノブの設定一覧・目盛検証](Knob-Settings-Audit)
+[初期値と基準目盛の検討](Control-Defaults-Review) · [全118ノブの設定一覧](Knob-Settings)
 
 ![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-panel.png)
 
@@ -660,24 +660,27 @@ Note・Amp・Filter・EQの見出しは、Osc1/2/3・Eff 1/2/3と同じ小さい
 Osc1にはWaveform・Unison・Detune・Width・Vol、Osc2/3にはWaveform・Tune・Vol・Mod、Noteには共通Phase・Polyphony・Portamento・Pitch、上部バーにはVolume・Pan・Limiter・Resetを配置します。
 ノブは行内を均等割りします。ノブ行は76.8px高、外周・グループ間・枠内の左右余白は9.6pxで統一します。左列はタイトルバー直下からOscillator、中央列はNote・Amp・Filterを縦に配置し、EQを左2列の最下段に配置します。Effectsもタイトルバーの下から配置します。見出しの下に残る高さは上余白・行間・下余白へ均等配分します。EffectsはOscillatorと共通の枠・見出しで描画し、同じ高さの3スロットを水平の区切り線で分けます。Effectsでは全種類のMixを右端中央の同じ位置へ固定し、他のコントロールとの間をパネル枠と同じ色・太さの縦線で区切ります。縦線の両側に9.6物理pxずつの余白を確保し、左側のコントロールは残りの領域を均等割りします。その他のノブは左側の最大3列・2段へ配置し、行ごとのノブ数に応じて均等割りします。Chorusは遅延設定とLFO設定、Compressorは圧縮特性と時間・補正ゲインを同じ行にまとめます。Reverbは左側のSize・Dec・Dampを等間隔に並べます。EffectsはEQと下端を揃えます。見出し行とドロップダウンは33.6px高です。
 ノブは直径約43.3pxとし、下に省略名A/H/D/S/R・Uni・Det・Poly・Vol・F・Res・Amtを表示します。
-Waveform・Filter・Phase・EQ On/Off・エフェクト種類・Clipper・DelayのStereo方式はドロップダウンで選択します。リストは全選択肢が収まる高さとし、スクロールバーを表示しません。数値とDelayの音価はノブで操作します。機能を無効にする選択肢は「Off」に統一します。エフェクタ一覧はOffを先頭とし、各エフェクト名をアルファベット順に並べます。スロットがOffのときは種類選択と右端の交換ボタンだけを表示し、内部の選択欄・ノブ・ラベルを表示しません。Filter・EQ・エフェクトスロットがOffのときは種類の選択リストと交換ボタンを通常表示とし、枠・見出し・ノブとそのラベルを描画した後、グループ全体を画面背景と50%で合成します。Off中もノブは編集でき、操作中の値は通常のオーバーレイで表示します。ノブの円弧と目盛りが設定位置を示し、Tune・Pan・Cutoff Amountの円弧は中央のゼロを基準に伸びます。
+Waveform・Filter・Phase・EQ On/Off・エフェクト種類・Clipper・DelayのStereo方式はドロップダウンで選択します。リストは全選択肢が収まる高さとし、スクロールバーを表示しません。数値とDelayの音価はノブで操作します。機能を無効にする選択肢は「Off」に統一します。エフェクタ一覧はOffを先頭とし、各エフェクト名をアルファベット順に並べます。スロットがOffのときは種類選択と右端の交換ボタンだけを表示し、内部の選択欄・ノブ・ラベルを表示しません。Filter・EQ・エフェクトスロットがOffのときは種類の選択リストと交換ボタンを通常表示とし、枠・見出し・ノブとそのラベルを描画した後、グループ全体を画面背景と50%で合成します。Off中もノブは編集でき、操作中の値は通常のオーバーレイで表示します。ノブの円弧と目盛りが設定位置を示し、Cutoff・Tune・Cutoff Amount・Pan・EQ Gainの円弧はゼロ、Reverb Sizeは100%を起点に伸びます。Volumeの円弧は無音を起点に伸びます。
 ノブを左ボタンで押し、上へ動かすと増加、下へ動かすと減少します。1tickに必要な移動量は、Cutoff・Resonance・Cutoff Amount・各Volが2物理px、時間（A/H/D/R/Porta）・Tune・Distortion Gainが3物理px、その他が4物理pxです。Uniは32物理px、Polyは8物理pxです。各エフェクトのノブは専用の感度を持ち、`KNOB_PIXELS_PER_TICK`で定義します。1tick未満の移動量は次の操作へ持ち越します。吸着中は0〜80物理pxの内部位置を保持します。小さい値側から進入したら0、大きい値側から進入したら80、吸着点からドラッグを開始したら40に初期化します。増加方向で80へ到達すると大きい側、減少方向で0へ到達すると小さい側へ抜けます。進入直後に方向を戻すと、その側へすぐ抜けます。最大・最小値は通常動作です。吸着対象はCutoff・Tune・Cutoff Amountの1200 cent刻み、Master・Osc1/2/3のVolの6 dB刻み、Panの中央、EQ Low/Mid/High GainとCompressor Makeupの6 dB刻みです。上下どちらにも適用し、大きな移動でも途中の吸着値で必要な距離を消費します。
-目盛り位置は`src/editor.rs`の`knob_marks`でノブごとに整数tickとして定義し、吸着も同じ定義を参照します。目盛りは円弧ガイドから直接伸ばし、基準点と両端はガイドと同じ色・太さの長い線で示します。
+目盛り位置は`src/editor.rs`の`knob_marks`でノブごとに整数tickとして定義し、吸着も同じ定義を参照します。目盛りは円弧ガイドから直接伸ばし、中立値と両端はガイドと同じ色・太さの長い線で示します。目盛間のガイド上の弧長は6物理px以上です。初期値だけを理由に強調しません。
 
-| ノブ | 目盛りの値 | 強調する基準点 |
+| ノブ | 目盛りの値 | 内側の長い目盛 |
 | --- | --- | --- |
-| A / H / D / R | 0 / 10 / 100 / 1000 / 10000 ms | 0 ms |
-| S | 0 / 0.25 / 0.5 / 0.75 / 1 | 1 |
-| Uni | 1〜7の各整数 | 1 |
-| Poly | 1 / 8 / 16 / 24 / 32 | 1 |
-| Det / Width / Mix | 0〜100、25刻み | 0 |
+| A / H / D / R / Porta | 0 / 10 / 100 / 1000 / 10000 ms | — |
+| S | 0 / 0.25 / 0.5 / 0.75 / 1 | — |
+| Uni | 1〜7の各整数 | — |
+| Poly | 1 / 8 / 16 / 24 / 32 | — |
+| Det / Width / Mix / Sens | 0〜100、25刻み | — |
 | F / Amt / Tune | 1200 cent（1 oct）刻み | 0 cent |
-| Res | Q = 0.5 / 1 / 2 / 4 / 6 / 8 / 10 | Q = 1 |
+| Pitch | 0〜1200 cent、100 cent刻み | — |
+| Res | Q = 0.5 / 1 / 2 / 5 / 10 | — |
 | Vol | −∞と−54〜+12 dBの6 dB刻み | 0 dB |
-| Gain | 0〜48 dB、12 dB刻み | 0 dB |
+| Distortion Gain / Compressor Threshold | 6 dB刻み | — |
 | EQ Low G / Mid G / High G | −18〜+18 dBの6 dB刻み | 0 dB |
-| Pan | −100 / −50 / 0 / 50 / 100 % | 中央 |
-| Mod | 0 / 50 / 100 / 150 / 200 % | 0 % |
+| Pan | −100 / −50 / 0 / 50 / 100 % | 0 % |
+| Mod | 0 / 50 / 100 / 150 / 200 % | — |
+
+周波数・秒・Qの目盛は1・2・5系列を基本とします。EQ Frequency、Reverb Damping、Phaser Center、EQ Mid Q、Reverb Decayでは、目盛と初期値を正確に選べる少数の整数tick対応点を定義し、その間を対数補間します。GUIは同じ対応表を双方向に使用します。[全33規則の範囲・目盛・吸着・操作量](Knob-Settings#33種類の設定規則)と[換算式・対応表](Knob-Scale-Proposal#対数ノブの整数tick換算)を参照してください。
 
 操作中はカーソルを隠して移動のたびに基準位置へ戻し、ノブの中央直上に「正式名称」「現在値」を中央揃えの2行で表示します。上側に収まらない上部のVol・Panではノブの中央直下へ表示します。オーバーレイは全パラメーター共通の268.8×72 pxとし、操作中のノブに重ならず、枠全体が画面内に収まるよう位置を補正します。
 Unison・Polyphonyは整数、連続パラメーターは小数点以下最大3桁と単位を表示し、末尾の不要なゼロは省略します。
@@ -715,8 +718,8 @@ EQの8設定はVST3の変更キューと状態保存へ接続し、内蔵Sineで
 
 ## 実装の参照先
 
-- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/integral-vsti/blob/51bc811/src/parameters.rs)
-- [Voice合成後の処理順・遅延](https://github.com/predicatejp/integral-vsti/blob/51bc811/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/integral-vsti/blob/51bc811/src/effects.rs)
-- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/integral-vsti/blob/51bc811/src/voice.rs)
-- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/integral-vsti/blob/51bc811/src/plugin.rs)
-- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/integral-vsti/blob/51bc811/src/editor.rs)
+- [パラメーターの名前・ID・範囲・初期値・補間・保存形式](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/parameters.rs)
+- [Voice合成後の処理順・遅延](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/effects.rs)
+- [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/voice.rs)
+- [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/plugin.rs)
+- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/editor.rs)

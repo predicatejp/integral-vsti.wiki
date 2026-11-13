@@ -1,6 +1,6 @@
 # 全ノブの設定一覧と目盛の検証
 
-[検証結果に基づく修正案](Knob-Scale-Proposal)
+[実装後の全設定](Knob-Settings) · [検証結果に基づく修正案](Knob-Scale-Proposal)
 
 [音源仕様・操作](Instrument-Reference#gui) · [初期値の検討](Control-Defaults-Review)
 

@@ -4,7 +4,9 @@
 
 [全118ノブの設定一覧・目盛の意味と密度の検証](Knob-Settings-Audit)
 
-対象：[Integral `51bc811`](https://github.com/predicatejp/integral-vsti/tree/51bc811)。
+実装結果：Pitchは通常音色・Sineとも200 centを採用しました。対数ノブの対応表により全118ノブの初期値が整数tickで再現できます。[実装後の全設定](Knob-Settings)を参照してください。
+
+以下は変更前の検討記録です。対象：[Integral `51bc811`](https://github.com/predicatejp/integral-vsti/tree/51bc811)。
 
 初期値は発音を始めるための設定、基準目盛は編集時に戻りやすくする位置として扱います。初期値をすべて吸着点へ揃えると、エフェクトのMixや時間にも吸着を増やすことになるため、吸着はオクターブ・6 dB・Pan中央の指定範囲に限定します。
 
