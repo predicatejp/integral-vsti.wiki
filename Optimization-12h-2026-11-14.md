@@ -57,6 +57,7 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [B2-mask：設定変更マスクを共有](Optimization-12h-B2-mask-2026-11-14) | 同じ134値の変更位置をSynthとEffectsで繰り返し判定している。 | 9ケースで短縮、Cutoffが1.33 ns悪化 |
 | [B2-multi：共有maskの複数設定同時変更](Optimization-12h-B2-multi-2026-11-14) | 単項目の変更に偏らず、複数群が同時に変わる場合を確認する。 | 複数変更4ケースで短縮、未変更setterは差未検出 |
 | [B20-cutoff-series-common-linux：共有あり/なしのVoice系列処理を一つに集約](Optimization-12h-B20-cutoff-series-common-linux-2026-11-14) | 通常系列とcutoff共有系列に同じ停止/準備/PM判定と生成ループが重複する。 | LinuxのB16文脈で全41差未検出、全410音声ペアbit一致 |
+| [B21-cutoff-active-only：無発音経路からcutoff共有の判定を移動](Optimization-12h-B21-cutoff-active-only-2026-11-14) | 共有block処理を加えた最終形でidle-padが約0.3 ns遅くなったため、無発音時の追加判定を疑った。 | B19比で全41差未検出、全410音声ペアbit一致 |
 | [B3-mask16：16値ずつ設定変更を集約](Optimization-12h-B3-mask16-2026-11-14) | 8値packでは上半分を使わずmovemaskと結合が繰り返される。 | 12ケースで短縮、29ケースは差未検出 |
 | [B3-multi：16値maskの同時変更と無変更](Optimization-12h-B3-multi-2026-11-14) | 変更のないsetterでmask固定費が増えないか確認する。 | 複数変更4ケースで短縮 |
 | [B4-prepared-route：Synthから準備済み生成経路を選ぶ](Optimization-12h-B4-prepared-route-2026-11-14) | Voiceの準備済み判定をSynth全体でまとめられるか調べる。 | 棄却 |
@@ -151,6 +152,7 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [R13-limiter-block-windows：Limiterの系列loopだけで呼出しを省く（windows）](Optimization-12h-R13-limiter-block-windows-2026-11-14) | 単sample側への大きい本体の展開を避けつつ、系列loopの毎sample呼出しを省く。 | 採用候補 |
 | [R14-numeric-snapshot-linux：変更値だけのDSP設定保存を音源で比較](Optimization-12h-R14-numeric-snapshot-linux-2026-11-14) | 連続操作のたびに134値を全保存する処理を減らす。 | 採用候補 |
 | [R14-numeric-snapshot-windows：変更値だけのDSP設定保存をWindowsで比較](Optimization-12h-R14-numeric-snapshot-windows-2026-11-14) | 連続操作のたびに134値を全保存する処理を減らす。 | 保留 |
+| [R15-numeric-snapshot-outline-windows：設定保存を配送本体から分離する（Windows）](Optimization-12h-R15-numeric-snapshot-outline-windows-2026-11-14) | 疎保存の展開によって配送関数が大きくなり、無関係な演奏ケースを遅くすることを避ける。 | 採用候補 |
 | [R2-single-oscillator：単一発振器の経路を定数で指定](Optimization-12h-R2-single-oscillator-2026-11-14) | Osc2/3の1発振器経路でも一般のユニゾン数の判定が残る。 | C15との全41比較で11ケース短縮・有意な悪化0 |
 | [R3-voice-stereo-return：Voiceのステレオ戻り値をレジスターへ移す](Optimization-12h-R3-voice-stereo-return-2026-11-14) | 配列の戻り値の受渡しに間接書込みと読出しが発生している。 | 全41ケースで短縮0・差未検出27・悪化14 |
 | [R4-codegen1：コード生成単位を1つへまとめる](Optimization-12h-R4-codegen1-2026-11-14) | コード生成単位の分割を減らすことで、呼出しや最適化境界が改善するか調べる。 | 全41で5短縮・20差未検出・16悪化 |
@@ -206,12 +208,13 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [V5-table-cache：波形表の位置と長さを保持](Optimization-12h-V5-table-cache-2026-11-14) | 選択した波形表の位置と長さを繰り返し参照する。 | 棄却 |
 | [V50-lazy-adaa-bank-u8-windows：配置を維持したADAA帯域準備省略のWindows評価](Optimization-12h-V50-lazy-adaa-bank-u8-windows-2026-11-14) | 変調を使わない発振器の原始関数帯域準備を省く最初の案では、bool追加がStateのフィールド配置を変え、他の処理を遅くした。 | Windows MSVC / Wine 11、全41条件の10対応ブロックで短縮2・差未検出39・悪化0 |
 | [V51-adaa-floor-windows：WindowsのADAA位相折返しを厳密な切捨てと補正で計算](Optimization-12h-V51-adaa-floor-windows-2026-11-14) | ADAAは評価点ごとにfloorを呼ぶ。Windowsの実asmではCRT関数の呼出しが残る。 | Windows全41条件の10対応ブロックで短縮0・差未検出38・悪化3 |
+| [V52-pm-phase-update：ADAA履歴と保持位相の更新で計算を共有](Optimization-12h-V52-pm-phase-update-2026-11-14) | ADAA履歴の折返し補正と保持位相の更新が、同じphase+incrementと周期判定をそれぞれ計算する。 | Linux全41条件の10対応ブロックで短縮0・差未検出40・悪化1 |
 | [V6-prepared-entry：単sample入口で準備済み経路を選ぶ](Optimization-12h-V6-prepared-entry-2026-11-14) | 発振器準備済みでも単sample生成が一般経路を通る。 | 棄却 |
 | [V7-prewarp-hybrid：小さい引数のプリワープを短縮](Optimization-12h-V7-prewarp-hybrid-2026-11-14) | 小さい引数でも長い有理式を評価している。 | 6短縮、Sineが0.69 ns悪化 |
 | [V8-direct-output：発振器の出力配列への直接書込み](Optimization-12h-V8-direct-output-2026-11-14) | 波形ごとの生成結果からOscillatorSampleへの配列コピーがある。 | 17短縮、位相変調が2.24 ns悪化 |
 | [V9-direct-periodic：通常周期波だけ出力先を共通化](Optimization-12h-V9-direct-periodic-2026-11-14) | 直接書込みの位相変調経路への影響を切り分ける。 | 棄却 |
 
-[音声誤差の追加検証](Optimization-12h-Audio-2026-11-14)／[大振幅の丸め誤差](Optimization-12h-Extreme-audio-2026-11-14)／[Windows cutoff換算の誤差](Optimization-12h-M2-audio-2026-11-14)／[命令数の内訳](Optimization-12h-Profile-2026-11-14)／[測定品質と中断試行](Optimization-12h-Measurement-quality-2026-11-14)
+[音声誤差の追加検証](Optimization-12h-Audio-2026-11-14)／[大振幅の丸め誤差](Optimization-12h-Extreme-audio-2026-11-14)／[Windows cutoff換算の誤差](Optimization-12h-M2-audio-2026-11-14)／[指数換算の音声誤差](Optimization-12h-Exp-audio-2026-11-14)／[命令数の内訳](Optimization-12h-Profile-2026-11-14)／[測定品質と中断試行](Optimization-12h-Measurement-quality-2026-11-14)
 
 ## 基準測定からの優先課題
 
