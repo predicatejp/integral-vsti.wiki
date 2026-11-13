@@ -10,7 +10,7 @@
 
 各入口は先頭sampleを元のメソッドで生成し、残りをinline(always)なgenerate_remaining_samples<const CACHED>へ渡す。API外形とPM pipelineを維持する。
 
-LinuxのB16文脈で全41差未検出、全410音声ペアbit一致。Voice14/Synth20テスト成功。+63/−65行で総量の削減は小さいが、同じ制御フローを1箇所に集約する。Windowsはscalar入口inline/隔離を加えた最終文脈で別途比較する。
+LinuxのB16文脈で全41差未検出、全410音声ペアbit一致。Voice14/Synth20テスト成功。+63/−65行で同じ制御フローを集約したが、Windowsの最終B19構成では4ケースが悪化したため、今回は共通化を採用しない。
 
 ## 測定条件
 
