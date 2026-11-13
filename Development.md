@@ -139,7 +139,7 @@ LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1920x1080x24" python3 scripts/
 WindowsのGUI検証にはOpenGL対応ドライバーが必要です。ソフトウェア描画では固定版のMesaをABIテスト実行ファイルの隣に配置します。
 GUIテストは表示・クリック・ノブの上下ドラッグ・カーソルの非表示と復帰・UIスレッドでの標準編集通知・保存復元・フォーカス喪失・操作中の終了と再表示を確認します。
 
-GUI全体（1172×800 px）を画面内に収めるため、GUI検証はLinux・Windowsとも1920×1080 pxで実行します。Windowsでは検証前にPowerShellで次を実行します。
+GUI全体（1240×744 px）を画面内に収めるため、GUI検証はLinux・Windowsとも1920×1080 pxで実行します。Windowsでは検証前にPowerShellで次を実行します。
 
 ```powershell
 Set-DisplayResolution -Width 1920 -Height 1080 -Force
@@ -526,3 +526,5 @@ Rust 1.99.1のLinuxローカル検証でも、`CARGO_PROFILE_DEV_DEBUG=0`・`CAR
 - SDKのC++インターフェースから100インスタンスを検証。IMidiMappingの識別子・参照カウント・バスとチャンネル・割当を照合し、float32/64でベンドの変更時刻、補間、末尾値の保持、停止中の0サンプル入力を実音と照合。音色を保存しても受信ベンド位置が混入しないことを確認。
 - 実GUIの134コントロールを操作し、VST3編集通知、整数tick、保存、フォーカス、再表示を確認。描画画像は[音源資料](Instrument-Reference#gui)に掲載。
 - 標準性能スイートの22ケースを48 kHz・256サンプル・音声4秒分で実行し、有限値と発音／無音の検査を通過。
+
+配置・描画は[ソース `6159828`](https://github.com/predicatejp/integral-vsti/tree/6159828)で確認しました。中央列を422.4px幅へ広げ、Note・Amp・Filterを縦に配置し、AmpのA/H/D/S/R/Sensを横一列に揃えました。画面は1240×744pxです。GUI関連6テストとClippy、公式SDKによる100インスタンスのABI検証、実ウィンドウでの全コントロール操作・編集通知・保存復元・再表示の検証が成功しました。
