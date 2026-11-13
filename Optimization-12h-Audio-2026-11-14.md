@@ -21,20 +21,20 @@ main d937f28を固定基準とし、同じ演奏・sample rate・初期乱数を
 
 | 候補・条件 | 条件数 | 合格数 | f64最大絶対差 | f64最大誤差RMS | f32最大絶対差 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [EQ standard](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/eq-cache-standard-audio.json) | 123 | 123 | 0 | 0 | 0 |
-| [EQ stress](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/eq-cache-stress-audio.json) | 348 | 348 | 0 | 0 | 0 |
-| [Envelope stress](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/envelope-stress-audio.json) | 348 | 348 | 1.97928784e-10 | 4.05018151e-12 | 1.86264515e-09 |
-| [Prewarp stress](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/prewarp-stress-audio.json) | 348 | 348 | 6.97987446e-10 | 4.64297233e-11 | 3.81469727e-06 |
-| [C02 standard](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c02-standard-audio.json) | 123 | 123 | 9.54132329e-11 | 3.79245993e-13 | 2.98023224e-08 |
-| [C02 effects slots](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c02-effects-slots-audio.json) | 270 | 270 | 8.54625259e-10 | 2.23996676e-12 | 2.27373675e-13 |
-| [C03 stress](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c03-stress-audio.json) | 348 | 348 | 1.97928784e-10 | 4.05018151e-12 | 1.86264515e-09 |
-| [C03 effects slots](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c03-effects-slots-audio.json) | 270 | 270 | 8.54625259e-10 | 2.23996676e-12 | 2.27373675e-13 |
-| [C03 Windows](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c03-windows-standard-audio.json) | 41 | 41 | 6.84103885e-11 | 1.95207078e-13 | 0 |
-| [C04 standard](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c04-standard-audio.json) | 123 | 123 | 1.20323973e-10 | 5.13543404e-13 | 2.98023224e-08 |
-| [C04 filter](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c04-filter-audio.json) | 80 | 80 | 7.05142611e-10 | 5.93220846e-11 | 1.52587891e-05 |
-| [C04 effects slots](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/c04-effects-slots-audio.json) | 90 | 90 | 6.52861432e-10 | 2.24299147e-12 | 5.96046448e-08 |
+| [EQ standard](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/eq-cache-standard-audio.json) | 123 | 123 | 0 | 0 | 0 |
+| [EQ stress](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/eq-cache-stress-audio.json) | 348 | 348 | 0 | 0 | 0 |
+| [Envelope stress](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/envelope-stress-audio.json) | 348 | 348 | 1.97928784e-10 | 4.05018151e-12 | 1.86264515e-09 |
+| [Prewarp stress](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/prewarp-stress-audio.json) | 348 | 348 | 6.97987446e-10 | 4.64297233e-11 | 3.81469727e-06 |
+| [C02 standard](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/c02-standard-audio.json) | 123 | 123 | 9.54132329e-11 | 3.79245993e-13 | 2.98023224e-08 |
+| [C02 effects slots](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/c02-effects-slots-audio.json) | 270 | 270 | 8.54625259e-10 | 2.23996676e-12 | 2.27373675e-13 |
+| [C03 stress](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/c03-stress-audio.json) | 348 | 348 | 1.97928784e-10 | 4.05018151e-12 | 1.86264515e-09 |
+| [C03 effects slots](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/c03-effects-slots-audio.json) | 270 | 270 | 8.54625259e-10 | 2.23996676e-12 | 2.27373675e-13 |
+| [C03 Windows](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/c03-windows-standard-audio.json) | 41 | 41 | 6.84103885e-11 | 1.95207078e-13 | 0 |
+| [C04 standard](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/c04-standard-audio.json) | 123 | 123 | 1.20323973e-10 | 5.13543404e-13 | 2.98023224e-08 |
+| [C04 filter](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/c04-filter-audio.json) | 80 | 80 | 7.05142611e-10 | 5.93220846e-11 | 1.52587891e-05 |
+| [C04 effects slots](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/c04-effects-slots-audio.json) | 90 | 90 | 6.52861432e-10 | 2.24299147e-12 | 5.96046448e-08 |
 
-![最大絶対誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/audio/errors.svg)
+![最大絶対誤差](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/audio/errors.svg)
 
 図のexactは全sample一致を示す。表示上の−320 dBFSは軸の下端であり、測定誤差値ではない。各条件のRMS差・相対RMS差・最大誤差・音声hashは上表のJSONで確認できる。
 

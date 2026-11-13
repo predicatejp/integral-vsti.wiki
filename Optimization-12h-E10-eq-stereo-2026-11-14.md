@@ -23,7 +23,7 @@
 - 対応のある両側t検定、選択ケース全体にHolm補正（5%）。下表のCIは個別の対応差の95%信頼区間。外れ値は除外していない。
 - ns/sampleは、測定区間の経過時間をステレオsample数で割った値。各sample単独の最悪実行時間とは異なる。
 
-![EQの左右処理をまとめるの処理時間と対応差](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E10-eq-stereo/performance.svg)
+![EQの左右処理をまとめるの処理時間と対応差](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E10-eq-stereo/performance.svg)
 
 ## 全ケースの結果
 
@@ -39,6 +39,6 @@
 
 ## 再現資料
 
-- [全ブロック・順序・fingerprint・統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E10-eq-stereo/measurements.json)（42 KiB）。
+- [全ブロック・順序・fingerprint・統計量](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E10-eq-stereo/measurements.json)（42 KiB）。
 - 演奏定義は固定した標準41ケースの共通ハーネスを使用した。コンパイラーフラグとソース・バイナリー・suiteのSHA-256は上記JSONに記録した。
-- [比較候補のソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E10-eq-stereo/candidate.patch)。固定main `d937f28`へ適用して比較後のソースを再構成する。
+- [比較候補のソース差分](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/assets/optimization-12h-2026-11-14/E10-eq-stereo/candidate.patch)。固定main `d937f28`へ適用して比較後のソースを再構成する。
