@@ -10,7 +10,7 @@ VST3の連続変更では各sampleで134値snapshotを取り直し、Pitchだけ
 
 キューのない区間を最初に系列生成へ配送する。PitchのみはPitch更新とsample生成へ直接配送し、通常パラメータがある区間は1回取得したsnapshotを更新しながら使う。
 
-C25を基準とした追加VST3 ABI6条件の10ブロック比較は6短縮・0悪化、全60音声ペアbit一致。Pitch単音76.41→46.90 ns、多音346.15→313.48 ns、Volume78.11→71.33 ns、Pitch+Volume94.01→90.72 ns、Reverb Mix146.12→136.72 ns、無変更単音15.56→15.45 ns。既存SDKのPitch/Program試験はfloat32/64で通過。Windows版と同位置のProgram/Pitch/Noteを組み合わせた回帰検証を続ける。
+C25を基準とした追加VST3 ABI6条件の10ブロック比較は6短縮・0悪化、全60音声ペアbit一致。Pitch単音76.41→46.90 ns、多音346.15→313.48 ns、Volume78.11→71.33 ns、Pitch+Volume94.01→90.72 ns、Reverb Mix146.12→136.72 ns、無変更単音15.56→15.45 ns。既存SDKのPitch/Program試験と、Program/Pitch/Range/VolumeおよびNote境界を組み合わせた追加回帰検査は、C25/P3の両方でfloat32/64通過。Windows版も5短縮・1差未検出・0悪化で、最終統合候補とする。
 
 ## 測定条件
 

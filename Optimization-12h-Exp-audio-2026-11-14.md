@@ -25,7 +25,7 @@ MasterのLinux比較は標準123＋追加348＋同位相24＋音量変更90=585�
 | Master exp / Windows | 90 | 4.365574569e-11 | 9.336298692e-12 | 0 | 0 | 90/90 |
 | Compressor exp / Windows | 741 | 8.881784197e-16 | 4.299538808e-17 | 0 | 0 | 741/741 |
 
-この表の条件では最大絶対差・誤差RMSとも1e−4以下で、float32出力は全サンプルが一致した。図のexactは差が厳密に0（−∞ dBFS）を示す。ただしCompressorについては、追加の[2段CompressorのKnee境界検証](Optimization-12h-E73-compressor-chain-boundary-2026-11-14)で誤差条件を満たさない反例が見つかった。後段Knee≈1e−200の555129条件中2047条件が絶対差1e−4を超え、最大差は0.039805だった。E60のWindows exp置換は不採用とし、既存のKnee境界の式は今回変更しない。
+この表の条件では最大絶対差・誤差RMSとも1e−4以下で、float32出力は全サンプルが一致した。図のexactは差が厳密に0（−∞ dBFS）を示す。ただしMasterについては、追加の[大振幅float32丸め検証](Optimization-12h-R21-master-rounding-grid-2026-11-14)で最大絶対差が上限を超えたため、A16を不採用とした。RMSは上限内だが、ここではpeakも合否条件とする。Compressorについても、追加の[2段CompressorのKnee境界検証](Optimization-12h-E73-compressor-chain-boundary-2026-11-14)で誤差条件を満たさない反例が見つかった。後段Knee≈1e−200の555129条件中2047条件が絶対差1e−4を超え、最大差は0.039805だった。E60のWindows exp置換は不採用とし、既存のKnee境界の式は今回変更しない。
 
 ## 測定データ
 

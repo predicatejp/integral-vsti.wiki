@@ -10,7 +10,7 @@
 
 C23のMaster gain 1箇所を10.powf(dB/20)からexp(dB×LN_10/20)へ変更する。
 
-1短縮・39差未検出・1悪化。auto-volume204.68→202.29 ns（2.39 ns短縮）、Sine0.32 ns悪化。40ケースのf64 fingerprint一致、auto-volumeだけ異なる。Native585条件とWindows高出力Volume90条件でf32差0、f64最大差4.37e−11。Linuxはexp2を使うA16で再比較する。
+不採用。追加R21の大振幅float32丸め試験で最大絶対誤差の上限を超えた。1短縮・39差未検出・1悪化。auto-volume204.68→202.29 ns（2.39 ns短縮）、Sine0.32 ns悪化。40ケースのf64 fingerprint一致、auto-volumeだけ異なる。Native585条件とWindows高出力Volume90条件でf32差0、f64最大差4.37e−11。Linuxはexp2を使うA16で再比較する。
 
 ## 測定条件
 

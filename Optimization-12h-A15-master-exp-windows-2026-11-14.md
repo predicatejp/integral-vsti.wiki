@@ -10,7 +10,7 @@ Windowsの重いpow10換算をexpへ置き換え、実際のVolume automationを
 
 Linuxと同じC23→041dfb7の実装組をMSVC/Wine 11で比較する。Master gain 1箇所をexp(dB×LN_10/20)へ変更する。
 
-2短縮・39差未検出・0悪化。auto-volume220.15→208.34 ns（11.80 ns短縮）、Release tail1.23 ns短縮。40ケースのf64 fingerprint一致、auto-volumeだけ異なる。係数誤差はA14に記録。Native585条件とWindows高出力Volume90条件でf32差0、f64最大差4.37e−11。Windows向けの採用候補とする。
+不採用。追加R21の大振幅float32丸め試験で最大絶対誤差の上限を超えた。2短縮・39差未検出・0悪化。auto-volume220.15→208.34 ns（11.80 ns短縮）、Release tail1.23 ns短縮。40ケースのf64 fingerprint一致、auto-volumeだけ異なる。係数誤差はA14に記録。Native585条件とWindows高出力Volume90条件でf32差0、f64最大差4.37e−11。Windows向けの採用候補とする。
 
 ## 測定条件
 
