@@ -1,0 +1,16 @@
+diff --git a/src/chorus.rs b/src/chorus.rs
+index 1dc86dd..a665d82 100644
+--- a/src/chorus.rs
++++ b/src/chorus.rs
+@@ -188,7 +188,10 @@ impl Chorus {
+             let wet = a + (b - a) * fraction;
+             state.buffer[state.write][ch] = input[ch] + state.parameters.feedback * wet;
+             output[ch] = input[ch] + (wet - input[ch]) * state.parameters.mix;
+-            // 更新済みsineを2行目へ使うmodified coupled form。
++        }
++        // 遅延読出しから独立した左右のMCFを同じループで更新する。
++        // 更新済みsineを2行目へ使うmodified coupled form。
++        for ch in 0..2 {
+             state.sine[ch] += state.epsilon[ch] * state.cosine[ch];
+             state.cosine[ch] -= state.epsilon[ch] * state.sine[ch];
+         }

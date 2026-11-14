@@ -1,0 +1,22 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index dc2c0e1..c010877 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -68,7 +68,7 @@ impl Bank {
+             }
+         })
+     }
+-    fn blend(self, f: impl Fn(&Table) -> f64) -> f64 {
++    fn blend(&self, f: impl Fn(&Table) -> f64) -> f64 {
+         let v = f(self.hi);
+         self.gain
+             * if self.mix == 0. {
+@@ -77,7 +77,7 @@ impl Bank {
+                 v + (f(self.lo) - v) * self.mix
+             }
+     }
+-    pub fn generate_sample(self, a: f64, b: f64, c: f64) -> f64 {
++    pub fn generate_sample(&self, a: f64, b: f64, c: f64) -> f64 {
+         let (mut x, mut y, mut z) = (a, b, c);
+         if x > y {
+             std::mem::swap(&mut x, &mut y)

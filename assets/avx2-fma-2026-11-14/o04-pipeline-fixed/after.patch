@@ -1,0 +1,57 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..1f78541 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -590,7 +590,7 @@ impl Voice {
+             let mut values = [0.0; 7];
+             let depths = [0.0, self.state.phase_depths[0], self.state.phase_depths[1]];
+             // 変調配列をOsc3→Osc2→Osc1の順に上書きし、同じ順で音声へ加算する。
+-            for i in (0..3).rev() {
++            let mut generate = |i: usize| {
+                 let gain = self.state.oscillator_gains[i];
+                 let pans: &[[f64; 2]] = if i == 0 { gains } else { mono };
+                 let input = &mut self.state.oscillator_inputs[i];
+@@ -601,8 +601,13 @@ impl Voice {
+                         // SAFETY: 区間の先頭で同じ定常入力を反映済み。
+                         // activeはtrue→falseだけ、変調は有限のi32範囲内。
+                         unsafe {
+-                            self.state.oscillators[i]
+-                                .generate_prepared_sample::<false, false>(input, &mut values);
++                            if i == 0 {
++                                self.state.oscillators[i]
++                                    .generate_prepared_sample::<false, false>(input, &mut values);
++                            } else {
++                                self.state.oscillators[i]
++                                    .generate_prepared_sample::<false, true>(input, &mut values);
++                            }
+                         }
+                         *phase_modulation = 0.0;
+                     }
+@@ -612,8 +617,13 @@ impl Voice {
+                         debug_assert!(input.phase_modulated || input.phase_modulation == 0.0);
+                         // SAFETY: 上と同じ準備済みの定常入力と発音期間を使う。
+                         let count = unsafe {
+-                            self.state.oscillators[i]
+-                                .generate_prepared_sample::<true, false>(input, &mut values)
++                            if i == 0 {
++                                self.state.oscillators[i]
++                                    .generate_prepared_sample::<true, false>(input, &mut values)
++                            } else {
++                                self.state.oscillators[i]
++                                    .generate_prepared_sample::<true, true>(input, &mut values)
++                            }
+                         };
+                         modulation[n] = values[0] * depths[i];
+                         if gain != 0.0 {
+@@ -627,7 +637,10 @@ impl Voice {
+                 if active_count < rest.len() {
+                     input.active = false;
+                 }
+-            }
++            };
++            generate(2);
++            generate(1);
++            generate(0);
+             if matches!(self.state.filter_type, FilterType::None) {
+                 for (sample, amplitude) in rest.iter_mut().zip(amplitudes) {
+                     *sample = sample.map(|value| value * amplitude);

@@ -1,0 +1,47 @@
+{
+  "before_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "after_commit": "b6ccc668fab11e1730d5a8e08853d3c53fd7f6d0",
+  "candidate_tree": "effects-reverb-avx",
+  "source": "reverb.rs",
+  "source_sha256": "0f33c9ece51567da156188f92eae6b71e5b9b734e86addf77a57752435fdd78f",
+  "probe": "reverb-avx-audio.rs",
+  "probe_sha256": "aeaecb3082fc5bf6e80561f8690cec65bddbebed503432c03dddbf4dbef4e7a7",
+  "csv_sha256": "04d5d2058e8610d5ea6a12b3464d7b668d6288bdc2bbb4b0876799d16be9c999",
+  "patch_sha256": "2b585349233cebb44e7243cf479a764bb7b7a52c14eeccb39c0d92f3bc7984ac",
+  "verification": {
+    "summary": {
+      "cases": 72,
+      "frames": 6841800,
+      "bit_mismatches": 0,
+      "max_rms": 0.0,
+      "nonfinite": 0
+    },
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "source_sha256": "aeaecb3082fc5bf6e80561f8690cec65bddbebed503432c03dddbf4dbef4e7a7",
+    "binary_sha256": "0c38b82f6e50395c12eb839f9520292e71ff278698099dcd2859496f7406f0b4",
+    "before_sha256": "a810c9a68bb035884e9d8203d2d074082515fce115304eccf5df2235294b59de",
+    "after_sha256": "0f33c9ece51567da156188f92eae6b71e5b9b734e86addf77a57752435fdd78f",
+    "assembly": {
+      "before": {
+        "instructions": 323,
+        "ymm": 0,
+        "fma": 0
+      },
+      "after": {
+        "instructions": 318,
+        "ymm": 15,
+        "fma": 0
+      }
+    },
+    "assembly_count_note": "Count all mnemonic digits, including FMA and lane permutations."
+  }
+}

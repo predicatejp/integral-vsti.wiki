@@ -1,0 +1,45 @@
+diff --git a/src/parameters.rs b/src/parameters.rs
+index 348b114..9d5cd60 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -101,24 +101,29 @@ impl ParameterChanges {
+         for (word, output) in words.iter_mut().enumerate().take(COUNT / 64) {
+             for group in 0..4 {
+                 let offset = word * 64 + group * 16;
+-                // 対応するx86_64ではSSE2を常備する。offset..offset+16は両配列内。
++                // 起動時にAVX2対応を確認済み。offset..offset+16は両配列内。
+                 // !=比較はNaNを変更、+0/-0を同値とし、符号付きpackは-1/0を保持する。
+                 let bits = unsafe {
+-                    let pairs = std::array::from_fn::<_, 8, _>(|pair| {
+-                        _mm_cmpneq_pd(
+-                            _mm_loadu_pd(values.as_ptr().add(offset + pair * 2)),
+-                            _mm_loadu_pd(previous.as_ptr().add(offset + pair * 2)),
++                    let groups = std::array::from_fn::<_, 4, _>(|group| {
++                        _mm256_cmp_pd::<_CMP_NEQ_UQ>(
++                            _mm256_loadu_pd(values.as_ptr().add(offset + group * 4)),
++                            _mm256_loadu_pd(previous.as_ptr().add(offset + group * 4)),
+                         )
+                     });
+-                    let quarters = std::array::from_fn::<_, 4, _>(|i| {
+-                        _mm_castps_si128(_mm_shuffle_ps::<0x88>(
+-                            _mm_castpd_ps(pairs[2 * i]),
+-                            _mm_castpd_ps(pairs[2 * i + 1]),
++                    let halves = std::array::from_fn::<_, 2, _>(|i| {
++                        _mm256_castps_si256(_mm256_shuffle_ps::<0x88>(
++                            _mm256_castpd_ps(groups[2 * i]),
++                            _mm256_castpd_ps(groups[2 * i + 1]),
+                         ))
+                     });
++                    let packed = _mm256_packs_epi32(halves[0], halves[1]);
++                    let ordered = _mm256_permutevar8x32_epi32(
++                        packed,
++                        _mm256_setr_epi32(0, 4, 1, 5, 2, 6, 3, 7),
++                    );
+                     _mm_movemask_epi8(_mm_packs_epi16(
+-                        _mm_packs_epi32(quarters[0], quarters[1]),
+-                        _mm_packs_epi32(quarters[2], quarters[3]),
++                        _mm256_castsi256_si128(ordered),
++                        _mm256_extracti128_si256::<1>(ordered),
+                     ))
+                 };
+                 *output |= (bits as u64) << (group * 16);

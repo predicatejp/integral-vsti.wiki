@@ -1,0 +1,41 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index dc2c0e1..0d49836 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -124,19 +124,33 @@ impl Table {
+     fn p1<const FOLDED: bool>(self, q: f64) -> f64 {
+         let (i, t, _) = self.loc::<FOLDED>(q);
+         let c = self.coefficients(i);
+-        self.n * (c[1] + t * (2. * c[2] + t * (3. * c[3] + t * (4. * c[4] + t * 5. * c[5]))))
++        self.n
++            * (t * 5.)
++                .mul_add(c[5], 4. * c[4])
++                .mul_add(t, 3. * c[3])
++                .mul_add(t, 2. * c[2])
++                .mul_add(t, c[1])
+     }
+     fn p2<const FOLDED: bool>(self, q: f64) -> f64 {
+         let (i, t, sign) = self.loc::<FOLDED>(q);
+         let c = self.coefficients(i);
+-        let value = c[0] + t * (c[1] + t * (c[2] + t * (c[3] + t * (c[4] + t * c[5]))));
++        let value = c[5]
++            .mul_add(t, c[4])
++            .mul_add(t, c[3])
++            .mul_add(t, c[2])
++            .mul_add(t, c[1])
++            .mul_add(t, c[0]);
+         // Odd reflection changes only the sign bit, avoiding multiplication by +/-1.
+         f64::from_bits(value.to_bits() ^ (sign.to_bits() & (1 << 63)))
+     }
+     fn raw<const FOLDED: bool>(self, q: f64) -> f64 {
+         let (i, t, sign) = self.loc::<FOLDED>(q);
+         let c = self.coefficients(i);
+-        sign * self.scale * (c[2] + t * (3. * c[3] + t * (6. * c[4] + t * 10. * c[5])))
++        sign * self.scale
++            * (t * 10.)
++                .mul_add(c[5], 6. * c[4])
++                .mul_add(t, 3. * c[3])
++                .mul_add(t, c[2])
+     }
+     // Keep the ordinary subtraction/division in the per-sample path inline.
+     #[inline(always)]

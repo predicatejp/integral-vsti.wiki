@@ -1,0 +1,35 @@
+diff --git a/src/reverb.rs b/src/reverb.rs
+index 3ef0aca..c96365c 100644
+--- a/src/reverb.rs
++++ b/src/reverb.rs
+@@ -159,6 +159,21 @@ impl Reverb {
+     }
+ 
+     pub fn process_sample(&mut self, input: [f64; 2]) -> [f64; 2] {
++        if self.state.warmup == [0; 8] {
++            self.process_inner_sample::<false>(input)
++        } else {
++            self.process_warming_sample(input)
++        }
++    }
++
++    #[cold]
++    #[inline(never)]
++    fn process_warming_sample(&mut self, input: [f64; 2]) -> [f64; 2] {
++        self.process_inner_sample::<true>(input)
++    }
++
++    #[inline(always)]
++    fn process_inner_sample<const WARMUP: bool>(&mut self, input: [f64; 2]) -> [f64; 2] {
+         debug_assert!(
+             self.state.sample_rate >= 44100.0,
+             "prepare before processing"
+@@ -166,7 +181,7 @@ impl Reverb {
+         let mut feedback = [0.; 8];
+         let mut wet = [0.; 2];
+         for (i, value) in feedback.iter_mut().enumerate() {
+-            let delayed = if self.state.warmup[i] == 0 {
++            let delayed = if !WARMUP || self.state.warmup[i] == 0 {
+                 self.state.lines[i][self.state.cursors[i]]
+             } else {
+                 self.state.warmup[i] -= 1;

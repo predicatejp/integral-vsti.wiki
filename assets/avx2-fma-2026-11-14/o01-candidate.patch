@@ -1,0 +1,40 @@
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 223e52e..c6afd05 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -30,7 +30,10 @@ impl Table {
+         let at = self.offset + index as u32 as usize * 16;
+         let bytes: &[u8; 16] = COEFFICIENTS[at..at + 16].try_into().unwrap();
+         let coefficient = |i| f64::from(f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()));
+-        coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12)))
++        coefficient(12)
++            .mul_add(t, coefficient(8))
++            .mul_add(t, coefficient(4))
++            .mul_add(t, coefficient(0))
+     }
+ }
+ 
+@@ -42,7 +45,7 @@ fn read_pair_sample(
+     phase: std::arch::x86_64::__m128d,
+ ) -> std::arch::x86_64::__m128d {
+     use std::arch::x86_64::*;
+-    // SAFETY: x86_64必須のSSE2だけを使う。位相の折返しと生成済みlengthから
++    // SAFETY: 製品必須のAVX2/FMAを使う。位相の折返しと生成済みlengthから
+     // positionは有限の[0,65536]。各読出しは範囲検査済みの16byteセル内。
+     unsafe {
+         let position = _mm_mul_pd(phase, _mm_set_pd(b.length, a.length));
+@@ -62,13 +65,7 @@ fn read_pair_sample(
+         let c2 = _mm_cvtps_pd(hi);
+         let c3 = _mm_cvtps_pd(_mm_movehl_ps(hi, hi));
+         let t = _mm_sub_pd(position, _mm_cvtepi32_pd(indexes));
+-        _mm_add_pd(
+-            c0,
+-            _mm_mul_pd(
+-                t,
+-                _mm_add_pd(c1, _mm_mul_pd(t, _mm_add_pd(c2, _mm_mul_pd(t, c3)))),
+-            ),
+-        )
++        _mm_fmadd_pd(t, _mm_fmadd_pd(t, _mm_fmadd_pd(t, c3, c2), c1), c0)
+     }
+ }
+ 

@@ -1,0 +1,40 @@
+diff --git a/src/eq.rs b/src/eq.rs
+index f12dc51..dfab585 100644
+--- a/src/eq.rs
++++ b/src/eq.rs
+@@ -23,6 +23,8 @@ struct EqState {
+     integrators: [[[f64; 2]; 2]; 3],
+     /// 各帯域の[a1,a2,a3,m0,m1,m2]。設定変更時だけ設計する。
+     coefficients: [[f64; 6]; 3],
++    /// Gain変更時だけ換算する各帯域の10^(dB/40)。
++    gains: [f64; 3],
+     /// 適用中の設定とレート。
+     parameters: EqParameters,
+     /// 準備済みのサンプルレート（Hz）。
+@@ -41,6 +43,7 @@ impl Eq {
+             state: EqState {
+                 integrators: [[[0.; 2]; 2]; 3],
+                 coefficients: [[0.; 6]; 3],
++                gains: parameters.gains_db.map(|db| 10_f64.powf(db / 40.)),
+                 parameters,
+                 sample_rate,
+             },
+@@ -74,6 +77,9 @@ impl Eq {
+         let old = self.state.parameters;
+         self.state.parameters = parameters;
+         for i in 0..3 {
++            if old.gains_db[i] != parameters.gains_db[i] {
++                self.state.gains[i] = 10_f64.powf(parameters.gains_db[i] / 40.);
++            }
+             if old.frequencies_hz[i] != parameters.frequencies_hz[i]
+                 || old.gains_db[i] != parameters.gains_db[i]
+                 || (i == 1 && old.mid_q != parameters.mid_q)
+@@ -88,7 +94,7 @@ impl Eq {
+ 
+     fn update_coefficients(&mut self, band: usize) {
+         let p = self.state.parameters;
+-        let a = 10_f64.powf(p.gains_db[band] / 40.);
++        let a = self.state.gains[band];
+         let mut g = (PI * p.frequencies_hz[band].min(self.state.sample_rate * 0.49)
+             / self.state.sample_rate)
+             .tan();

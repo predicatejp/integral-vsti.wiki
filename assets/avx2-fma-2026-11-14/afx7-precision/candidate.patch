@@ -1,0 +1,19 @@
+diff --git a/src/reverb.rs b/src/reverb.rs
+index 3ef0aca..52a3d42 100644
+--- a/src/reverb.rs
++++ b/src/reverb.rs
+@@ -181,9 +181,11 @@ impl Reverb {
+         for (i, value) in feedback.into_iter().enumerate() {
+             self.state.lines[i][self.state.cursors[i]] =
+                 (input[0] + INPUT_RIGHT[i] * input[1]) * SCALE + value - reflected;
+-            self.state.cursors[i] += 1;
+-            if self.state.cursors[i] == self.state.lengths[i] {
+-                self.state.cursors[i] = 0;
++        }
++        for (cursor, length) in self.state.cursors.iter_mut().zip(self.state.lengths) {
++            *cursor += 1;
++            if *cursor == length {
++                *cursor = 0;
+             }
+         }
+         let mix = self.state.parameters.mix;

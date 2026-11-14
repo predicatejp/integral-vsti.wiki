@@ -1,0 +1,45 @@
+{
+  "before_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "after_commit": "b0a76cb292d7a84fdd5fd5e719643a3cad981c0a",
+  "candidate_tree": "effects-filter-fma",
+  "source": "filter.rs",
+  "source_sha256": "641b396fe6ed067d58a1b0b797c23a9b99bc408d0b3a26b16623de4a4ff3f1f2",
+  "probe": "filter-fma-audio.rs",
+  "probe_sha256": "28fc319a8a8aec4e132af09b029479cb096624039ae78105e7023dcbad70e88c",
+  "csv_sha256": "d31ab8a2bc20c28a9488dae4b7cbd96de293a5176bf14cf2a70cd0b503fb5164",
+  "patch_sha256": "afd3aefb79f3048025a06c99a0b30bad59698b65c69a16684a85741c42570f0f",
+  "verification": {
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "source_sha256": "28fc319a8a8aec4e132af09b029479cb096624039ae78105e7023dcbad70e88c",
+    "binary_sha256": "8dc24ca35b7868f733bbea831f5b58c2586b4f2a8ad229dbfec82fd2642fb8d4",
+    "before_sha256": "1efd48f047ce53194de7e9d21f11ba7a80e4b522d45726090308ee1e2fbd1e9d",
+    "after_sha256": "641b396fe6ed067d58a1b0b797c23a9b99bc408d0b3a26b16623de4a4ff3f1f2",
+    "summary": {
+      "filter": {
+        "cases": 216,
+        "rms64": 4.124258145905237e-09,
+        "rms32": 3.4823262438798196e-08,
+        "peak64": 2.8172507882118225e-08,
+        "peak32": 1.52587890625e-05,
+        "failed": 0
+      },
+      "filter-compressor": {
+        "cases": 1,
+        "rms64": 0.00013152971826394845,
+        "rms32": 0.0001315297134122875,
+        "peak64": 0.038785794363087184,
+        "peak32": 0.038785792887210846,
+        "failed": 1
+      }
+    }
+  }
+}

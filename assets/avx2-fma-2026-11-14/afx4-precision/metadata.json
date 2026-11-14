@@ -1,0 +1,63 @@
+{
+  "before_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "after_commit": "aec3a0f16d3ceee4225a43ac45642bfd10a186e2",
+  "candidate_tree": "effects-eq-simd",
+  "source": "eq.rs",
+  "source_sha256": "13d11805d2c74248afc8f120903512847f86d2c6352135c9da562930d7299ec7",
+  "probe": "eq-simd-audio.rs",
+  "probe_sha256": "ab8d59ade98b273880cdccf26ca4a402444716898f57e2bf420048b41686cb52",
+  "csv_sha256": "4e943d56cb8d2b1ef4743fa1c6e2e64ca6a39798ed65fdb5abf9bf5aea41d497",
+  "patch_sha256": "dc715ca7460922a3ad1efc676068ae88862dfc90c37bb706d347c4cdc03fe57e",
+  "verification": {
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "before_eq_sha256": "dafe9cdbc229cbc51392af544ad568f85d9d43368e64ebaa36627837fbd6458f",
+    "after_eq_sha256": "13d11805d2c74248afc8f120903512847f86d2c6352135c9da562930d7299ec7",
+    "probe_sha256": "ab8d59ade98b273880cdccf26ca4a402444716898f57e2bf420048b41686cb52",
+    "binary_sha256": "4b4fae7a4c2538ecc848cf27f4dc500d13dd52f22bc8145b302c6a369e6359df",
+    "csv_sha256": "4e943d56cb8d2b1ef4743fa1c6e2e64ca6a39798ed65fdb5abf9bf5aea41d497",
+    "summary": {
+      "false": {
+        "cases": 80,
+        "max_rms64": 1.8521330000341396e-09,
+        "max_rms32": 8.914755167727313e-06,
+        "max_peak64": 1.6996636986732483e-08,
+        "max_peak32": 0.0078125,
+        "failed_rms64": 0,
+        "failed_rms32": 0,
+        "nonfinite": 0
+      },
+      "true": {
+        "cases": 80,
+        "max_rms64": 1.38961281240054e-11,
+        "max_rms32": 7.901538500941966e-10,
+        "max_peak64": 5.7715499046651075e-11,
+        "max_peak32": 5.960464477539063e-08,
+        "failed_rms64": 0,
+        "failed_rms32": 0,
+        "nonfinite": 0
+      }
+    },
+    "assembly": {
+      "before": {
+        "instructions": 104,
+        "ymm": 36,
+        "fma": 0
+      },
+      "after": {
+        "instructions": 69,
+        "ymm": 0,
+        "fma": 21
+      }
+    },
+    "assembly_count_note": "Count all mnemonic digits, including FMA and lane permutations."
+  }
+}

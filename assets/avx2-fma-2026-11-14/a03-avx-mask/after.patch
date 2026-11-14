@@ -1,0 +1,42 @@
+diff --git a/src/parameters.rs b/src/parameters.rs
+index 348b114..f2ad1b9 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -99,29 +99,17 @@ impl ParameterChanges {
+         use std::arch::x86_64::*;
+         let mut words = [0; COUNT.div_ceil(64)];
+         for (word, output) in words.iter_mut().enumerate().take(COUNT / 64) {
+-            for group in 0..4 {
+-                let offset = word * 64 + group * 16;
+-                // 対応するx86_64ではSSE2を常備する。offset..offset+16は両配列内。
+-                // !=比較はNaNを変更、+0/-0を同値とし、符号付きpackは-1/0を保持する。
++            for group in 0..16 {
++                let offset = word * 64 + group * 4;
++                // 起動時にAVX2対応を確認済み。offset..offset+4は両配列内。
++                // !=比較はNaNを変更、+0/-0を同値とする。
+                 let bits = unsafe {
+-                    let pairs = std::array::from_fn::<_, 8, _>(|pair| {
+-                        _mm_cmpneq_pd(
+-                            _mm_loadu_pd(values.as_ptr().add(offset + pair * 2)),
+-                            _mm_loadu_pd(previous.as_ptr().add(offset + pair * 2)),
+-                        )
+-                    });
+-                    let quarters = std::array::from_fn::<_, 4, _>(|i| {
+-                        _mm_castps_si128(_mm_shuffle_ps::<0x88>(
+-                            _mm_castpd_ps(pairs[2 * i]),
+-                            _mm_castpd_ps(pairs[2 * i + 1]),
+-                        ))
+-                    });
+-                    _mm_movemask_epi8(_mm_packs_epi16(
+-                        _mm_packs_epi32(quarters[0], quarters[1]),
+-                        _mm_packs_epi32(quarters[2], quarters[3]),
++                    _mm256_movemask_pd(_mm256_cmp_pd::<_CMP_NEQ_UQ>(
++                        _mm256_loadu_pd(values.as_ptr().add(offset)),
++                        _mm256_loadu_pd(previous.as_ptr().add(offset)),
+                     ))
+                 };
+-                *output |= (bits as u64) << (group * 16);
++                *output |= (bits as u64) << (group * 4);
+             }
+         }
+         for index in COUNT / 64 * 64..COUNT {

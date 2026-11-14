@@ -1,0 +1,48 @@
+{
+  "before_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "after_commit": "b89776132cdc95b8b79e257096facb1f61a0b59b",
+  "candidate_tree": "effects-reverb-warmup",
+  "source": "reverb.rs",
+  "source_sha256": "d0c9f2f216ee963d24fe269bc8141e27cfdc9325c0518f533bb0240d1cbecbfa",
+  "probe": "reverb-warmup-audio.rs",
+  "probe_sha256": "1ebba35679d49094dbb662e1ffb108c3a93be1604b4e4066063ed9fa766e6379",
+  "csv_sha256": "04d5d2058e8610d5ea6a12b3464d7b668d6288bdc2bbb4b0876799d16be9c999",
+  "patch_sha256": "e3ce904d3935053f00544c9cc0b05a49074087e94b255eeeeb0c5a83958e16e5",
+  "verification": {
+    "cases": 72,
+    "maxima": {
+      "frames": 192000.0,
+      "bit_mismatches": 0.0,
+      "peak": 0.0,
+      "rms": 0.0,
+      "nonfinite": 0.0
+    },
+    "assembly": {
+      "before": {
+        "instructions": 323,
+        "ymm": 0,
+        "fma": 0
+      },
+      "after": {
+        "instructions": 271,
+        "ymm": 14,
+        "fma": 0
+      }
+    },
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "probe_sha256": "1ebba35679d49094dbb662e1ffb108c3a93be1604b4e4066063ed9fa766e6379",
+    "binary_sha256": "ea5ec9c7eed3dbbbd88952bddab3557c4e37d18d902f2caf3d9b8ce4ee55a53c",
+    "before_sha256": "a810c9a68bb035884e9d8203d2d074082515fce115304eccf5df2235294b59de",
+    "after_sha256": "d0c9f2f216ee963d24fe269bc8141e27cfdc9325c0518f533bb0240d1cbecbfa",
+    "assembly_count_note": "Count all mnemonic digits, including FMA and lane permutations."
+  }
+}

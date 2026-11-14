@@ -1,0 +1,19 @@
+#![allow(dead_code)]
+#[path="baseline/src/random.rs"] mod random;
+#[path="baseline/src/oscillator.rs"] mod before;
+#[path="candidate/src/oscillator.rs"] mod after;
+fn main() {
+ println!("wave,rate,hz,voices,profile,count,peak,rms");
+ let waves = [(before::Waveform::Sine,after::Waveform::Sine),(before::Waveform::Triangle,after::Waveform::Triangle),(before::Waveform::Square,after::Waveform::Square),(before::Waveform::Sawtooth,after::Waveform::Sawtooth)];
+ for (wave,(w1,w2)) in waves.into_iter().enumerate() { for rate in [44100.,48000.,96000.] { for hz in [0.,1e-9,1.,20.,55.,440.,4186.,12543.] { for voices in [1,3,7] { for profile in 0..4 {
+  let mut a=before::Oscillator::new(); let mut b=after::Oscillator::new();
+  let mut ai=before::OscillatorInput {waveform:w1,phase_mode:before::PhaseMode::Zero,unison_voices:voices,detune_cents:25.,frequency_hz:hz,phase_modulation:0.,phase_modulated:true,active:true,note_generation:1};
+  let mut bi=after::OscillatorInput {waveform:w2,phase_mode:after::PhaseMode::Zero,unison_voices:voices,detune_cents:25.,frequency_hz:hz,phase_modulation:0.,phase_modulated:true,active:true,note_generation:1};
+  let(mut peak,mut sum,mut n)=(0.0_f64,0.0,0_u64);
+  for i in 0..4096 { let x=i as f64 / rate; let offset=match profile {0=>0.,1=>(x*std::f64::consts::TAU*hz*2.).sin()*0.3,2=>(x*std::f64::consts::TAU*hz*2.).sin()*2.55,_=>if i%257==0 {-2.55} else {2.55}}; ai.phase_modulation=offset;bi.phase_modulation=offset;
+   let left=a.generate_sample(&ai,rate);let right=b.generate_sample(&bi,rate);assert_eq!(left.count,right.count);
+   for k in 0..left.count { let diff=(left.values[k]-right.values[k]).abs();assert!(diff.is_finite());peak=peak.max(diff);sum+=diff*diff;n+=1; }
+  }
+  println!("{wave},{rate},{hz},{voices},{profile},{n},{peak:.17e},{:.17e}",(sum/n as f64).sqrt());
+ }}}}}
+}
