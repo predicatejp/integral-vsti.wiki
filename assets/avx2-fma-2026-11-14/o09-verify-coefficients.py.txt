@@ -1,0 +1,7 @@
+from pathlib import Path
+import numpy as np
+old = np.frombuffer(Path("before/src/oscillator/wavetable.bin").read_bytes(), dtype="<f4").astype("<f8")
+new = np.frombuffer(Path("after/src/oscillator/wavetable.bin").read_bytes(), dtype="<f8")
+assert old.shape == new.shape
+assert np.array_equal(old.view("<u8"), new.view("<u8"))
+print(len(new), "coefficients: bit-identical after f32-to-f64 conversion")

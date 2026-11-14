@@ -1,0 +1,64 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index dc2c0e1..267e369 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -126,12 +126,42 @@ impl Table {
+         let c = self.coefficients(i);
+         self.n * (c[1] + t * (2. * c[2] + t * (3. * c[3] + t * (4. * c[4] + t * 5. * c[5]))))
+     }
+-    fn p2<const FOLDED: bool>(self, q: f64) -> f64 {
+-        let (i, t, sign) = self.loc::<FOLDED>(q);
+-        let c = self.coefficients(i);
+-        let value = c[0] + t * (c[1] + t * (c[2] + t * (c[3] + t * (c[4] + t * c[5]))));
+-        // Odd reflection changes only the sign bit, avoiding multiplication by +/-1.
+-        f64::from_bits(value.to_bits() ^ (sign.to_bits() & (1 << 63)))
++    /// 同じ差商で使う3点の原始関数を並列評価する。
++    fn p2_three<const FOLDED: bool>(self, q: [f64; 3]) -> [f64; 3] {
++        use std::arch::x86_64::*;
++        let locations = q.map(|value| self.loc::<FOLDED>(value));
++        let c = locations.map(|(i, _, _)| self.coefficients(i));
++        // SAFETY: 製品必須のAVX2を使う。loadは各6要素の係数配列の先頭4要素、
++        // storeは4要素の結果配列内。第4laneは計算用の0で、出力には含めない。
++        unsafe {
++            let a = _mm256_loadu_pd(c[0].as_ptr());
++            let b = _mm256_loadu_pd(c[1].as_ptr());
++            let d = _mm256_loadu_pd(c[2].as_ptr());
++            let zero = _mm256_setzero_pd();
++            let ab0 = _mm256_unpacklo_pd(a, b);
++            let ab1 = _mm256_unpackhi_pd(a, b);
++            let dz0 = _mm256_unpacklo_pd(d, zero);
++            let dz1 = _mm256_unpackhi_pd(d, zero);
++            let c0 = _mm256_permute2f128_pd::<0x20>(ab0, dz0);
++            let c1 = _mm256_permute2f128_pd::<0x20>(ab1, dz1);
++            let c2 = _mm256_permute2f128_pd::<0x31>(ab0, dz0);
++            let c3 = _mm256_permute2f128_pd::<0x31>(ab1, dz1);
++            let c4 = _mm256_set_pd(0.0, c[2][4], c[1][4], c[0][4]);
++            let c5 = _mm256_set_pd(0.0, c[2][5], c[1][5], c[0][5]);
++            let t = _mm256_set_pd(0.0, locations[2].1, locations[1].1, locations[0].1);
++            let mut v = _mm256_add_pd(c4, _mm256_mul_pd(t, c5));
++            v = _mm256_add_pd(c3, _mm256_mul_pd(t, v));
++            v = _mm256_add_pd(c2, _mm256_mul_pd(t, v));
++            v = _mm256_add_pd(c1, _mm256_mul_pd(t, v));
++            v = _mm256_add_pd(c0, _mm256_mul_pd(t, v));
++            let signs = _mm256_and_pd(
++                _mm256_set1_pd(-0.0),
++                _mm256_set_pd(0.0, locations[2].2, locations[1].2, locations[0].2),
++            );
++            let mut result = [0.0; 4];
++            _mm256_storeu_pd(result.as_mut_ptr(), _mm256_xor_pd(v, signs));
++            [result[0], result[1], result[2]]
++        }
+     }
+     fn raw<const FOLDED: bool>(self, q: f64) -> f64 {
+         let (i, t, sign) = self.loc::<FOLDED>(q);
+@@ -178,9 +208,7 @@ impl Table {
+             }
+             return y;
+         }
+-        let ga = self.p2::<FOLDED>(a);
+-        let gb = self.p2::<FOLDED>(b);
+-        let gc = self.p2::<FOLDED>(c);
++        let [ga, gb, gc] = self.p2_three::<FOLDED>([a, b, c]);
+         2. * (self.sec::<FOLDED>(b, c, gb, gc) - self.sec::<FOLDED>(a, b, ga, gb)) / span
+     }
+ }

@@ -1,0 +1,41 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index 88d08c7..e96f77f 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -162,6 +162,18 @@ impl Synthesizer {
+             self.save_parameters(&values, &changes);
+             return true;
+         }
++        self.set_voice_parameters(&values, &changes);
++        self.save_parameters(&values, &changes);
++        true
++    }
++
++    // 合成後のパラメーター更新でVoice専用の一時値を保持しない。
++    #[inline(never)]
++    fn set_voice_parameters(
++        &mut self,
++        values: &[f64; parameters::COUNT],
++        changes: &parameters::ParameterChanges,
++    ) {
+         let previous = &self.state.parameters;
+         // 有効範囲が広がるときは、休止していた枠へ現在の全設定を配送する。
+         let expanded = values[8] > previous[8];
+@@ -214,7 +226,7 @@ impl Synthesizer {
+                 if update {
+                     // 初期実値と正規化値の往復で丸めが変わるため、初回は従来と同じ全換算。
+                     if *envelope == DEFAULT_ENVELOPE {
+-                        *envelope = parameters::envelope(&values, first);
++                        *envelope = parameters::envelope(values, first);
+                         continue;
+                     }
+                     for (i, field) in [
+@@ -323,8 +335,6 @@ impl Synthesizer {
+                 voice.set_resonance(resonance_q);
+             }
+         }
+-        self.save_parameters(&values, &changes);
+-        true
+     }
+ 
+     /// 数値が変わった項目だけを保存する。±0の符号だけなら既存のDSP値を保つ。

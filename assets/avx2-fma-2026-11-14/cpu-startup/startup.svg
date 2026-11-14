@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#485b53"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#183d2e;text-anchor:middle} .box{fill:#eff7f2;stroke:#54816b;stroke-width:1.5} .flow{fill:none;stroke:#485b53;stroke-width:1.8;marker-end:url(#arrow)}</style>
+<rect width="960" height="300" fill="white"/>
+<text x="480" y="26" font-size="20">AVX2 / FMA startup boundary</text>
+<rect class="box" x="20" y="55" width="210" height="65" rx="7"/>
+<text x="125" y="79" font-size="17">LoadLibrary / dlopen</text><text x="125" y="103" font-size="13">CRT / ELF initializers (load-tested)</text>
+<path class="flow" d="M230 87 H265"/>
+<rect class="box" x="268" y="55" width="210" height="65" rx="7"/>
+<text x="373" y="79" font-size="17">VST3 entry</text><text x="373" y="103" font-size="13">naked assembly: baseline ISA</text>
+<path class="flow" d="M478 87 H513"/>
+<rect class="box" x="516" y="55" width="422" height="65" rx="7"/>
+<text x="727" y="80" font-size="17">CPUID → XGETBV → CPUID.7</text><text x="727" y="103" font-size="13">FMA + dependencies / OS XMM,YMM state / AVX2</text>
+<path class="flow" d="M640 120 V168 H373 V194"/>
+<text x="469" y="159" font-size="14">unsupported</text>
+<rect x="268" y="198" width="210" height="65" rx="7" fill="#fff0ee" stroke="#b85d50" stroke-width="1.5"/>
+<text x="373" y="223" font-size="17">false / null</text><text x="373" y="246" font-size="13">host reports load failure</text>
+<path class="flow" d="M812 120 V194"/>
+<text x="858" y="163" font-size="14">supported</text>
+<rect class="box" x="628" y="198" width="310" height="65" rx="7"/>
+<text x="783" y="223" font-size="17">Rust Factory / DSP</text><text x="783" y="246" font-size="13">AVX2 + FMA enabled globally</text>
+</svg>

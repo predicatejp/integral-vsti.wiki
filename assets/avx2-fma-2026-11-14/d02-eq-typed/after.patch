@@ -1,0 +1,41 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index 88d08c7..b33afe5 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -138,18 +138,26 @@ impl Synthesizer {
+         if changes.any(34, 42) {
+             let mut eq = self.state.eq.parameters();
+             eq.enabled = values[34] >= 0.5;
+-            for (indices, fields) in [
+-                ([35, 37, 40], &mut eq.frequencies_hz),
+-                ([36, 38, 41], &mut eq.gains_db),
+-            ] {
+-                for (i, field) in indices.into_iter().zip(fields) {
+-                    if changes.contains(i) {
+-                        *field = parameters::to_plain(i, values[i]);
+-                    }
+-                }
++            if changes.contains(35) {
++                eq.frequencies_hz[0] = parameters::plain_for::<35>(values[35]);
++            }
++            if changes.contains(37) {
++                eq.frequencies_hz[1] = parameters::plain_for::<37>(values[37]);
++            }
++            if changes.contains(40) {
++                eq.frequencies_hz[2] = parameters::plain_for::<40>(values[40]);
++            }
++            if changes.contains(36) {
++                eq.gains_db[0] = parameters::plain_for::<36>(values[36]);
++            }
++            if changes.contains(38) {
++                eq.gains_db[1] = parameters::plain_for::<38>(values[38]);
++            }
++            if changes.contains(41) {
++                eq.gains_db[2] = parameters::plain_for::<41>(values[41]);
+             }
+             if changes.contains(39) {
+-                eq.mid_q = parameters::to_plain(39, values[39]);
++                eq.mid_q = parameters::plain_for::<39>(values[39]);
+             }
+             self.state.eq.set_parameters(eq);
+         }
