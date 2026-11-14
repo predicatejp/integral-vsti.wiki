@@ -1,0 +1,76 @@
+diff --git a/src/envelope.rs b/src/envelope.rs
+index 4758cdf..d0fa6ac 100644
+--- a/src/envelope.rs
++++ b/src/envelope.rs
+@@ -261,7 +261,7 @@ impl Envelope {
+         let Some((parameters, sample_rate, peak)) = self.state.input else {
+             return;
+         };
+-        let time = self.state.elapsed_samples as f64 / sample_rate * 1000.0;
++        let time = sample_count_f64(self.state.elapsed_samples) / sample_rate * 1000.0;
+         self.state.current_value = match self.state.segment {
+             Segment::Attack => {
+                 let attack = ramp(time, parameters.attack_ms);
+@@ -291,16 +291,16 @@ impl Envelope {
+             return;
+         };
+         self.state.active &= !self.state.note_off_sample.is_some_and(|off| {
+-            (self.state.elapsed_samples - off) as f64
++            sample_count_f64(self.state.elapsed_samples - off)
+                 >= (parameters.release_ms * sample_rate / 1000.0).ceil()
+         });
+         self.state.current_value = if self.state.active {
+             value_validated(
+                 &parameters,
+-                self.state.elapsed_samples as f64 / sample_rate * 1000.0,
++                sample_count_f64(self.state.elapsed_samples) / sample_rate * 1000.0,
+                 self.state
+                     .note_off_sample
+-                    .map(|off| off as f64 / sample_rate * 1000.0),
++                    .map(|off| sample_count_f64(off) / sample_rate * 1000.0),
+                 self.state.start_value,
+                 peak,
+             )
+@@ -311,12 +311,12 @@ impl Envelope {
+             self.state.remaining = u64::MAX;
+             return;
+         }
+-        let time = self.state.elapsed_samples as f64 / sample_rate * 1000.0;
++        let time = sample_count_f64(self.state.elapsed_samples) / sample_rate * 1000.0;
+         let decay_start = parameters.attack_ms + parameters.hold_ms;
+         let decay_end = decay_start + parameters.decay_ms;
+         let sample_at = |ms: f64| (ms * sample_rate / 1000.0).ceil() as u64;
+         let (segment, value, boundary) = if let Some(off) = self.state.note_off_sample {
+-            let off_ms = off as f64 / sample_rate * 1000.0;
++            let off_ms = sample_count_f64(off) / sample_rate * 1000.0;
+             let start = value_validated(&parameters, off_ms, None, self.state.start_value, peak);
+             self.state.release_start_ms = off_ms;
+             (
+@@ -353,6 +353,27 @@ impl Envelope {
+     }
+ }
+ 
++/// 通常の経過サンプル数を符号付き変換1命令で扱い、u64の上半分は従来式を使う。
++#[inline]
++fn sample_count_f64(value: u64) -> f64 {
++    #[cfg(not(miri))]
++    if value <= i64::MAX as u64 {
++        let result: f64;
++        // SAFETY: AVX対応を起動入口で検証済み。valueは非負のi64に収まる。
++        unsafe {
++            core::arch::asm!(
++                "vcvtsi2sd {result}, {zero}, {value}",
++                result = lateout(xmm_reg) result,
++                zero = in(xmm_reg) 0.0_f64,
++                value = in(reg) value,
++                options(pure, nomem, nostack, preserves_flags),
++            );
++        }
++        return result;
++    }
++    value as f64
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;

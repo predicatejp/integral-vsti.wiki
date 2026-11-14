@@ -1,0 +1,87 @@
+{
+  "before_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "commits": {
+    "compact": "87690ea88e58d329c2a3953877d6601977f4da81",
+    "candidate": "2466db120d7dd0ba38b7ff51d82af57c1d46898e"
+  },
+  "audio": {
+    "summary": {
+      "cases": 270,
+      "frames": 16929000,
+      "bit_mismatches": 0,
+      "compact_bit_mismatches": 0,
+      "peak": 0.0
+    },
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "probe_sha256": "0f0181f7609ab25728641bd53dd0d5b85a98023df81bc08d7dbe001bf9a35c88",
+    "binary_sha256": "974ee355381d3a9ca839ecf5367c3ad933f11c3c5948c37c8727bdda0e7f94b2",
+    "before_sha256": "1efd48f047ce53194de7e9d21f11ba7a80e4b522d45726090308ee1e2fbd1e9d",
+    "after_sha256": "4ea8e3ff379643f88c2e6eede5c2ef35e89ac2b3a83bf8b3180a90410f3862ce"
+  },
+  "standalone_svf": {
+    "summary": {
+      "cases": 45,
+      "frames": 2821500,
+      "bit_mismatches": 0,
+      "peak": 0.0
+    },
+    "sizes": "sizes Filter 256 -> 112, Svf 64 -> 64\n",
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "probe_sha256": "712a1e4b10eea0034db69bcf11cb5957cc02ee22b60a0d9da91f18c5f60ca882",
+    "binary_sha256": "c354d3780ef023ee22c8914be68affc18e3547295605c9e63476800996c928a3",
+    "assembly": {
+      "before_filter": {
+        "instructions": 360,
+        "branches": 55
+      },
+      "compact_filter": {
+        "instructions": 360,
+        "branches": 55
+      },
+      "after_filter": {
+        "instructions": 347,
+        "branches": 58
+      },
+      "before_svf": {
+        "instructions": 157,
+        "branches": 26
+      },
+      "after_svf": {
+        "instructions": 157,
+        "branches": 26
+      }
+    },
+    "assembly_codegen_units": 1
+  },
+  "sources_sha256": {
+    "filter-stereo-audio.rs": "0f0181f7609ab25728641bd53dd0d5b85a98023df81bc08d7dbe001bf9a35c88",
+    "filter-stereo-svf.rs": "712a1e4b10eea0034db69bcf11cb5957cc02ee22b60a0d9da91f18c5f60ca882",
+    "filter-stereo-asm.rs": "4b8a43b8d60b96709a6828306132e5ddba977d12995ee1c1ccab0f59a6c0b93a"
+  },
+  "patch_sha256": {
+    "compact": "43355e131bbddbba7ba3056bae3a1d146219f54ed8cc260c1e5cda69913ab6ca",
+    "candidate": "a1c08624de720f19d5eb327873d3c52737375507eb58e99acb6e242708b2e6ba"
+  },
+  "lint_probe": {
+    "filter_only_private_module": "warning count = 0 for baseline, AFX22, AFX23",
+    "command": "rustc --edition=2024 --crate-type=lib --emit=metadata filter-compact-lint.rs"
+  }
+}

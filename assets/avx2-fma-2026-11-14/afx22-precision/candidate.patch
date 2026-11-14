@@ -1,0 +1,197 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 60b5160..c492e73 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -75,28 +75,60 @@ struct SvfCoefficients {
+     inverse_denominator: f64,
+ }
+ 
+-/// 1段のTPT SVF。フィルタタイプ・多段化・ノートを扱わない。
++/// 1段の台形積分器の履歴。係数cacheは含まない。
+ #[derive(Default)]
+ #[cfg_attr(test, derive(Clone))]
+-pub struct SvfState {
+-    /// 台形積分器の履歴。[帯域通過側, 低域通過側]。設定変更時も保持する。
++struct SvfStageState {
++    /// [帯域通過側, 低域通過側]。設定変更時も保持する。
+     integrators: [f64; 2],
+-    /// 最後に使用した係数。検証済み正レートのbitを非ゼロ整数で保持し、Noneの判別領域を共有する。
++}
++
++/// 係数を受け取り、積分器を更新してlow・band・highを生成する。
++#[derive(Default)]
++#[cfg_attr(test, derive(Clone))]
++struct SvfStage {
++    /// この段の積分器履歴。
++    state: SvfStageState,
++}
++
++/// 同じHz・Q・レートで共用する最後の係数。
++#[derive(Default)]
++#[cfg_attr(test, derive(Clone))]
++struct SvfCoefficientCacheState {
++    /// 検証済み正レートのbitを非ゼロ整数で保持し、Noneの判別領域を共有する。
+     coefficients: Option<(FilterParameters, std::num::NonZeroU64, SvfCoefficients)>,
+ }
+ 
+-/// TPT SVFの処理。Stateは積分器の履歴と計算済み係数を保持する。
++/// パラメーターとレートを照合して必要な場合だけ係数を再計算する。
++#[derive(Default)]
++#[cfg_attr(test, derive(Clone))]
++struct SvfCoefficientCache {
++    /// 最後の要求と計算済み係数。
++    state: SvfCoefficientCacheState,
++}
++
++/// 単体SVF用の積分器と係数cache。
++#[derive(Default)]
++#[cfg_attr(test, derive(Clone))]
++pub struct SvfState {
++    /// 3出力を生成する1段の積分器。
++    stage: SvfStage,
++    /// 単体APIでも未変更の係数を再計算しない。
++    cache: SvfCoefficientCache,
++}
++
++/// 単体SVFの入力検証、係数準備と積分器処理を担当する。
+ #[derive(Default)]
+ #[cfg_attr(test, derive(Clone))]
+ pub struct Svf {
+-    /// この段の積分器の状態。
++    /// 単体処理用の積分器と係数。
+     state: SvfState,
+ }
+ 
+ impl Svf {
+     /// 3出力を生成してから次サンプル用の状態を更新する。確保・ロック・I/Oは行わない。
+     /// 不正入力では状態を保持して無音、演算オーバーフローでは状態を消去して無音を返す。
+-    #[allow(dead_code)] // SVF単体の入口。多段Filterは係数を共用してprocess_prepared_sampleを呼ぶ。
++    #[allow(dead_code)] // 単体SVFの入口。多段FilterはStageと係数cacheを直接所有する。
+     #[inline]
+     pub fn process_sample(
+         &mut self,
+@@ -108,13 +140,20 @@ impl Svf {
+             return SvfOutput::default();
+         }
+         // 厳密に無入力・無履歴のときだけ省略する。微小な通常数の残響は打ち切らない。
+-        if sample == 0.0 && self.state.integrators == [0.0; 2] {
++        if sample == 0.0 && self.state.stage.state.integrators == [0.0; 2] {
+             return SvfOutput::default();
+         }
+-        let coefficients = self.prepare_coefficients(parameters, sample_rate);
+-        self.process_prepared_sample(sample, coefficients)
++        let coefficients = self
++            .state
++            .cache
++            .prepare_coefficients(parameters, sample_rate);
++        self.state
++            .stage
++            .process_prepared_sample(sample, coefficients)
+     }
++}
+ 
++impl SvfCoefficientCache {
+     #[inline]
+     fn prepare_coefficients(
+         &mut self,
+@@ -162,7 +201,9 @@ impl Svf {
+         ));
+         coefficients
+     }
++}
+ 
++impl SvfStage {
+     // 呼び出し側で検証済みの入力・係数を使い、この段の積分器だけを更新する。
+     #[inline]
+     fn process_prepared_sample(&mut self, sample: f64, coefficients: SvfCoefficients) -> SvfOutput {
+@@ -249,7 +290,9 @@ fn valid_input(sample: f64, parameters: &FilterParameters, sample_rate: f64) ->
+ #[cfg_attr(test, derive(Clone))]
+ pub struct FilterState {
+     /// [左右][段]のSVF。左右の履歴を独立させ、未使用の段は消去する。
+-    stages: [[Svf; 2]; 2],
++    stages: [[SvfStage; 2]; 2],
++    /// 全段・左右で共用する係数cache。
++    cache: SvfCoefficientCache,
+ }
+ 
+ /// Filterの処理を担当し、専用のStateを所有するコンポーネント。
+@@ -263,7 +306,8 @@ impl Filter {
+     pub fn new() -> Self {
+         Self {
+             state: FilterState {
+-                stages: std::array::from_fn(|_| [Svf::default(), Svf::default()]),
++                stages: std::array::from_fn(|_| [SvfStage::default(), SvfStage::default()]),
++                cache: SvfCoefficientCache::default(),
+             },
+         }
+     }
+@@ -284,11 +328,11 @@ impl Filter {
+         sample_rate: f64,
+     ) -> [f64; 2] {
+         if matches!(filter_type, FilterType::None) {
+-            // 履歴を進める前には必ず先頭SVFで係数を準備する。
++            // 履歴を進める前には必ず共用cacheで係数を準備する。
+             // 初回バイパスで両方を消去すれば、以降のゼロ書込みは不要。
+-            if self.state.stages[0][0].state.coefficients.is_some() {
++            if self.state.cache.state.coefficients.is_some() {
+                 self.reset();
+-                self.state.stages[0][0].state.coefficients = None;
++                self.state.cache.state.coefficients = None;
+             }
+             return samples;
+         }
+@@ -314,7 +358,10 @@ impl Filter {
+             return [0.0; 2];
+         }
+         // 左右・両段で係数を共用し、積分器の履歴だけ独立させる。
+-        let coefficients = self.state.stages[0][0].prepare_coefficients(parameters, sample_rate);
++        let coefficients = self
++            .state
++            .cache
++            .prepare_coefficients(parameters, sample_rate);
+         match output_index {
+             0 => self.process_selected_sample::<0>(samples, coefficients, count),
+             1 => self.process_selected_sample::<1>(samples, coefficients, count),
+@@ -637,13 +684,13 @@ mod tests {
+     fn invalid_values_do_not_poison_state() {
+         let mut state = Svf::default();
+         state.process_sample(1.0, &TEST_PARAMETERS, 48_000.0);
+-        let previous = state.state.integrators;
++        let previous = state.state.stage.state.integrators;
+         let silent = |output: SvfOutput| {
+             assert_eq!([output.low, output.band, output.high], [0.0; 3]);
+         };
+         for rate in [1.0, 22_050.0, 32_000.0, MIN_SAMPLE_RATE.next_down()] {
+             silent(state.process_sample(1.0, &TEST_PARAMETERS, rate));
+-            assert_eq!(state.state.integrators, previous);
++            assert_eq!(state.state.stage.state.integrators, previous);
+         }
+         for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -1.0, 0.0] {
+             silent(state.process_sample(1.0, &TEST_PARAMETERS, bad));
+@@ -655,7 +702,7 @@ mod tests {
+                 },
+                 48_000.0,
+             ));
+-            assert_eq!(state.state.integrators, previous);
++            assert_eq!(state.state.stage.state.integrators, previous);
+         }
+         for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+             silent(state.process_sample(bad, &TEST_PARAMETERS, 48_000.0));
+@@ -667,7 +714,7 @@ mod tests {
+                 },
+                 48_000.0,
+             ));
+-            assert_eq!(state.state.integrators, previous);
++            assert_eq!(state.state.stage.state.integrators, previous);
+         }
+         for q in [0.499, 10.1] {
+             assert!(
+@@ -689,7 +736,7 @@ mod tests {
+             );
+         }
+         silent(state.process_sample(f64::MAX, &TEST_PARAMETERS, 48_000.0));
+-        assert_eq!(state.state.integrators, [0.0; 2]);
++        assert_eq!(state.state.stage.state.integrators, [0.0; 2]);
+         assert!(
+             state
+                 .process_sample(1.0, &TEST_PARAMETERS, 48_000.0)

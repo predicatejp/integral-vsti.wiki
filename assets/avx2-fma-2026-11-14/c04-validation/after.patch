@@ -1,0 +1,1049 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 60b5160..ac323e9 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -104,14 +104,16 @@ impl Svf {
+         parameters: &FilterParameters,
+         sample_rate: f64,
+     ) -> SvfOutput {
+-        if !valid_input(sample, parameters, sample_rate) {
++        if !sample.is_finite() {
+             return SvfOutput::default();
+         }
+         // 厳密に無入力・無履歴のときだけ省略する。微小な通常数の残響は打ち切らない。
+         if sample == 0.0 && self.state.integrators == [0.0; 2] {
+             return SvfOutput::default();
+         }
+-        let coefficients = self.prepare_coefficients(parameters, sample_rate);
++        let Some(coefficients) = self.prepare_coefficients(parameters, sample_rate) else {
++            return SvfOutput::default();
++        };
+         self.process_prepared_sample(sample, coefficients)
+     }
+ 
+@@ -120,12 +122,19 @@ impl Svf {
+         &mut self,
+         parameters: &FilterParameters,
+         sample_rate: f64,
+-    ) -> SvfCoefficients {
++    ) -> Option<SvfCoefficients> {
+         if let Some((previous, rate, cached)) = self.state.coefficients
+             && previous == *parameters
+             && rate.get() == sample_rate.to_bits()
+         {
+-            return cached;
++            return Some(cached);
++        }
++        // キャッシュの入力は検証済みなので、設定が変わったときだけ検査する。
++        if !(parameters.is_valid()
++            & sample_rate.is_finite()
++            & (sample_rate >= MIN_SAMPLE_RATE))
++        {
++            return None;
+         }
+         // 入力設定を書き換えず、係数計算時だけ20〜20,000 Hzへクランプする。
+         // レートは44.1 kHz以上なので、20 kHzは常にNyquist未満となる。
+@@ -143,7 +152,7 @@ impl Svf {
+                         std::num::NonZeroU64::new(sample_rate.to_bits()).unwrap(),
+                         cached,
+                     ));
+-                    return cached;
++                    return Some(cached);
+                 }
+                 cached.g
+             }
+@@ -160,7 +169,7 @@ impl Svf {
+             std::num::NonZeroU64::new(sample_rate.to_bits()).unwrap(),
+             coefficients,
+         ));
+-        coefficients
++        Some(coefficients)
+     }
+ 
+     // 呼び出し側で検証済みの入力・係数を使い、この段の積分器だけを更新する。
+@@ -238,13 +247,6 @@ impl Svf {
+     }
+ }
+ 
+-fn valid_input(sample: f64, parameters: &FilterParameters, sample_rate: f64) -> bool {
+-    sample.is_finite()
+-        & parameters.is_valid()
+-        & sample_rate.is_finite()
+-        & (sample_rate >= MIN_SAMPLE_RATE)
+-}
+-
+ /// SVFの外側で出力を選択し、必要な段数だけ直列接続するコンポーネント。
+ #[cfg_attr(test, derive(Clone))]
+ pub struct FilterState {
+@@ -292,9 +294,18 @@ impl Filter {
+             }
+             return samples;
+         }
+-        if !(valid_input(samples[0], parameters, sample_rate) & samples[1].is_finite()) {
++        if !(samples[0].is_finite() & samples[1].is_finite()) {
++            return [0.0; 2];
++        }
++        // 無入力・全履歴0の枠は係数を使わない。停止したVoiceの再検証を省く。
++        if samples == [0.0; 2]
++            && self.state.stages.iter().flatten().all(|stage| stage.state.integrators == [0.0; 2])
++        {
+             return [0.0; 2];
+         }
++        let Some(coefficients) = self.state.stages[0][0].prepare_coefficients(parameters, sample_rate) else {
++            return [0.0; 2];
++        };
+         let kind = filter_type as usize - 1;
+         let count = 1 + (kind & 1);
+         let output_index = kind / 2;
+@@ -304,17 +315,7 @@ impl Filter {
+                 *value = f64::from_bits(value.to_bits() & keep_second);
+             }
+         }
+-        if samples == [0.0; 2]
+-            && self.state.stages.iter().all(|channel| {
+-                channel[..count]
+-                    .iter()
+-                    .all(|s| s.state.integrators == [0.0; 2])
+-            })
+-        {
+-            return [0.0; 2];
+-        }
+         // 左右・両段で係数を共用し、積分器の履歴だけ独立させる。
+-        let coefficients = self.state.stages[0][0].prepare_coefficients(parameters, sample_rate);
+         match output_index {
+             0 => self.process_selected_sample::<0>(samples, coefficients, count),
+             1 => self.process_selected_sample::<1>(samples, coefficients, count),
+diff --git a/src/oscillator/wavetable.bin b/src/oscillator/wavetable.bin
+index b0a56ae..e188e95 100644
+Binary files a/src/oscillator/wavetable.bin and b/src/oscillator/wavetable.bin differ
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 223e52e..1c328a8 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -11,7 +11,7 @@ mod data;
+ static COEFFICIENTS: &[u8] = include_bytes!("wavetable.bin");
+ 
+ struct Table {
+-    /// 各区間4個のlittle-endian f32係数を格納した位置（バイト）。
++    /// 各区間4個のlittle-endian f64係数を格納した位置（バイト）。
+     offset: usize,
+     /// 対称性で省略する前の、1周期の区間数。
+     length: f64,
+@@ -27,10 +27,10 @@ impl Table {
+         // 生成済みテーブルのlengthは最大131072なのでpositionは有限の[0,65536]。
+         let index = unsafe { position.to_int_unchecked::<i32>() };
+         let t = position - f64::from(index);
+-        let at = self.offset + index as u32 as usize * 16;
+-        let bytes: &[u8; 16] = COEFFICIENTS[at..at + 16].try_into().unwrap();
+-        let coefficient = |i| f64::from(f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()));
+-        coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12)))
++        let at = self.offset + index as u32 as usize * 32;
++        let bytes: &[u8; 32] = COEFFICIENTS[at..at + 32].try_into().unwrap();
++        let coefficient = |i| f64::from_le_bytes(bytes[i..i + 8].try_into().unwrap());
++        coefficient(0) + t * (coefficient(8) + t * (coefficient(16) + t * coefficient(24)))
+     }
+ }
+ 
+@@ -42,25 +42,25 @@ fn read_pair_sample(
+     phase: std::arch::x86_64::__m128d,
+ ) -> std::arch::x86_64::__m128d {
+     use std::arch::x86_64::*;
+-    // SAFETY: x86_64必須のSSE2だけを使う。位相の折返しと生成済みlengthから
+-    // positionは有限の[0,65536]。各読出しは範囲検査済みの16byteセル内。
++    // SAFETY: 製品必須のAVX2を使う。位相の折返しと生成済みlengthから
++    // positionは有限の[0,65536]。各読出しは範囲検査済みの32byteセル内。
+     unsafe {
+         let position = _mm_mul_pd(phase, _mm_set_pd(b.length, a.length));
+         let indexes = _mm_cvttpd_epi32(position);
+         let i = _mm_cvtsi128_si32(indexes) as u32 as usize;
+         let j = _mm_cvtsi128_si32(_mm_shuffle_epi32::<0x55>(indexes)) as u32 as usize;
+-        let at_a = a.offset + i * 16;
+-        let at_b = b.offset + j * 16;
+-        let bytes_a = &COEFFICIENTS[at_a..at_a + 16];
+-        let bytes_b = &COEFFICIENTS[at_b..at_b + 16];
+-        let a = _mm_loadu_ps(bytes_a.as_ptr().cast::<f32>());
+-        let b = _mm_loadu_ps(bytes_b.as_ptr().cast::<f32>());
+-        let lo = _mm_unpacklo_ps(a, b);
+-        let hi = _mm_unpackhi_ps(a, b);
+-        let c0 = _mm_cvtps_pd(lo);
+-        let c1 = _mm_cvtps_pd(_mm_movehl_ps(lo, lo));
+-        let c2 = _mm_cvtps_pd(hi);
+-        let c3 = _mm_cvtps_pd(_mm_movehl_ps(hi, hi));
++        let at_a = a.offset + i * 32;
++        let at_b = b.offset + j * 32;
++        let bytes_a = &COEFFICIENTS[at_a..at_a + 32];
++        let bytes_b = &COEFFICIENTS[at_b..at_b + 32];
++        let a = _mm256_loadu_pd(bytes_a.as_ptr().cast::<f64>());
++        let b = _mm256_loadu_pd(bytes_b.as_ptr().cast::<f64>());
++        let lo = _mm256_unpacklo_pd(a, b);
++        let hi = _mm256_unpackhi_pd(a, b);
++        let c0 = _mm256_castpd256_pd128(lo);
++        let c1 = _mm256_castpd256_pd128(hi);
++        let c2 = _mm256_extractf128_pd::<1>(lo);
++        let c3 = _mm256_extractf128_pd::<1>(hi);
+         let t = _mm_sub_pd(position, _mm_cvtepi32_pd(indexes));
+         _mm_add_pd(
+             c0,
+diff --git a/src/oscillator/wavetable_data.rs b/src/oscillator/wavetable_data.rs
+index 99514c6..ca956c1 100644
+--- a/src/oscillator/wavetable_data.rs
++++ b/src/oscillator/wavetable_data.rs
+@@ -6,90 +6,90 @@ pub(super) const BAND_IDS: [u8; 15] = [26, 25, 23, 21, 19, 17, 15, 13, 11, 9, 7,
+ #[rustfmt::skip]
+ pub(super) static SAW: [Table; 27] = [
+     Table { offset: 0, length: 4096.0, harmonic: 1.0 },
+-    Table { offset: 32784, length: 4096.0, harmonic: 2.0 },
+-    Table { offset: 65568, length: 4096.0, harmonic: 4.0 },
+-    Table { offset: 98352, length: 4096.0, harmonic: 5.0 },
+-    Table { offset: 131136, length: 4096.0, harmonic: 8.0 },
+-    Table { offset: 163920, length: 4096.0, harmonic: 11.0 },
+-    Table { offset: 196704, length: 4096.0, harmonic: 16.0 },
+-    Table { offset: 229488, length: 4096.0, harmonic: 22.0 },
+-    Table { offset: 262272, length: 4096.0, harmonic: 32.0 },
+-    Table { offset: 295056, length: 4096.0, harmonic: 45.0 },
+-    Table { offset: 327840, length: 4096.0, harmonic: 64.0 },
+-    Table { offset: 360624, length: 4096.0, harmonic: 90.0 },
+-    Table { offset: 393408, length: 4096.0, harmonic: 128.0 },
+-    Table { offset: 426192, length: 4096.0, harmonic: 181.0 },
+-    Table { offset: 458976, length: 4096.0, harmonic: 256.0 },
+-    Table { offset: 491760, length: 4096.0, harmonic: 362.0 },
+-    Table { offset: 524544, length: 4096.0, harmonic: 512.0 },
+-    Table { offset: 557328, length: 5792.0, harmonic: 724.0 },
+-    Table { offset: 603680, length: 8192.0, harmonic: 1024.0 },
+-    Table { offset: 669232, length: 11584.0, harmonic: 1448.0 },
+-    Table { offset: 761920, length: 16384.0, harmonic: 2048.0 },
+-    Table { offset: 893008, length: 23168.0, harmonic: 2896.0 },
+-    Table { offset: 1078368, length: 32768.0, harmonic: 4096.0 },
+-    Table { offset: 1340528, length: 46336.0, harmonic: 5792.0 },
+-    Table { offset: 1711232, length: 65536.0, harmonic: 8192.0 },
+-    Table { offset: 2235536, length: 92680.0, harmonic: 11585.0 },
+-    Table { offset: 2976992, length: 131072.0, harmonic: 16384.0 },
++    Table { offset: 65568, length: 4096.0, harmonic: 2.0 },
++    Table { offset: 131136, length: 4096.0, harmonic: 4.0 },
++    Table { offset: 196704, length: 4096.0, harmonic: 5.0 },
++    Table { offset: 262272, length: 4096.0, harmonic: 8.0 },
++    Table { offset: 327840, length: 4096.0, harmonic: 11.0 },
++    Table { offset: 393408, length: 4096.0, harmonic: 16.0 },
++    Table { offset: 458976, length: 4096.0, harmonic: 22.0 },
++    Table { offset: 524544, length: 4096.0, harmonic: 32.0 },
++    Table { offset: 590112, length: 4096.0, harmonic: 45.0 },
++    Table { offset: 655680, length: 4096.0, harmonic: 64.0 },
++    Table { offset: 721248, length: 4096.0, harmonic: 90.0 },
++    Table { offset: 786816, length: 4096.0, harmonic: 128.0 },
++    Table { offset: 852384, length: 4096.0, harmonic: 181.0 },
++    Table { offset: 917952, length: 4096.0, harmonic: 256.0 },
++    Table { offset: 983520, length: 4096.0, harmonic: 362.0 },
++    Table { offset: 1049088, length: 4096.0, harmonic: 512.0 },
++    Table { offset: 1114656, length: 5792.0, harmonic: 724.0 },
++    Table { offset: 1207360, length: 8192.0, harmonic: 1024.0 },
++    Table { offset: 1338464, length: 11584.0, harmonic: 1448.0 },
++    Table { offset: 1523840, length: 16384.0, harmonic: 2048.0 },
++    Table { offset: 1786016, length: 23168.0, harmonic: 2896.0 },
++    Table { offset: 2156736, length: 32768.0, harmonic: 4096.0 },
++    Table { offset: 2681056, length: 46336.0, harmonic: 5792.0 },
++    Table { offset: 3422464, length: 65536.0, harmonic: 8192.0 },
++    Table { offset: 4471072, length: 92680.0, harmonic: 11585.0 },
++    Table { offset: 5953984, length: 131072.0, harmonic: 16384.0 },
+ ];
+ #[rustfmt::skip]
+ pub(super) static SQUARE: [Table; 27] = [
+-    Table { offset: 4025584, length: 4096.0, harmonic: 1.0 },
+-    Table { offset: 4041984, length: 4096.0, harmonic: 2.0 },
+-    Table { offset: 4058384, length: 4096.0, harmonic: 4.0 },
+-    Table { offset: 4074784, length: 4096.0, harmonic: 5.0 },
+-    Table { offset: 4091184, length: 4096.0, harmonic: 8.0 },
+-    Table { offset: 4107584, length: 4096.0, harmonic: 11.0 },
+-    Table { offset: 4123984, length: 4096.0, harmonic: 16.0 },
+-    Table { offset: 4140384, length: 4096.0, harmonic: 22.0 },
+-    Table { offset: 4156784, length: 4096.0, harmonic: 32.0 },
+-    Table { offset: 4173184, length: 4096.0, harmonic: 45.0 },
+-    Table { offset: 4189584, length: 4096.0, harmonic: 64.0 },
+-    Table { offset: 4205984, length: 4096.0, harmonic: 90.0 },
+-    Table { offset: 4222384, length: 4096.0, harmonic: 128.0 },
+-    Table { offset: 4238784, length: 4096.0, harmonic: 181.0 },
+-    Table { offset: 4255184, length: 4096.0, harmonic: 256.0 },
+-    Table { offset: 4271584, length: 4096.0, harmonic: 362.0 },
+-    Table { offset: 4287984, length: 4096.0, harmonic: 512.0 },
+-    Table { offset: 4304384, length: 5792.0, harmonic: 724.0 },
+-    Table { offset: 4327568, length: 8192.0, harmonic: 1024.0 },
+-    Table { offset: 4360352, length: 11584.0, harmonic: 1448.0 },
+-    Table { offset: 4406704, length: 16384.0, harmonic: 2048.0 },
+-    Table { offset: 4472256, length: 23168.0, harmonic: 2896.0 },
+-    Table { offset: 4564944, length: 32768.0, harmonic: 4096.0 },
+-    Table { offset: 4696032, length: 46336.0, harmonic: 5792.0 },
+-    Table { offset: 4881392, length: 65536.0, harmonic: 8192.0 },
+-    Table { offset: 5143552, length: 92680.0, harmonic: 11585.0 },
+-    Table { offset: 5514288, length: 131072.0, harmonic: 16384.0 },
++    Table { offset: 8051168, length: 4096.0, harmonic: 1.0 },
++    Table { offset: 8083968, length: 4096.0, harmonic: 2.0 },
++    Table { offset: 8116768, length: 4096.0, harmonic: 4.0 },
++    Table { offset: 8149568, length: 4096.0, harmonic: 5.0 },
++    Table { offset: 8182368, length: 4096.0, harmonic: 8.0 },
++    Table { offset: 8215168, length: 4096.0, harmonic: 11.0 },
++    Table { offset: 8247968, length: 4096.0, harmonic: 16.0 },
++    Table { offset: 8280768, length: 4096.0, harmonic: 22.0 },
++    Table { offset: 8313568, length: 4096.0, harmonic: 32.0 },
++    Table { offset: 8346368, length: 4096.0, harmonic: 45.0 },
++    Table { offset: 8379168, length: 4096.0, harmonic: 64.0 },
++    Table { offset: 8411968, length: 4096.0, harmonic: 90.0 },
++    Table { offset: 8444768, length: 4096.0, harmonic: 128.0 },
++    Table { offset: 8477568, length: 4096.0, harmonic: 181.0 },
++    Table { offset: 8510368, length: 4096.0, harmonic: 256.0 },
++    Table { offset: 8543168, length: 4096.0, harmonic: 362.0 },
++    Table { offset: 8575968, length: 4096.0, harmonic: 512.0 },
++    Table { offset: 8608768, length: 5792.0, harmonic: 724.0 },
++    Table { offset: 8655136, length: 8192.0, harmonic: 1024.0 },
++    Table { offset: 8720704, length: 11584.0, harmonic: 1448.0 },
++    Table { offset: 8813408, length: 16384.0, harmonic: 2048.0 },
++    Table { offset: 8944512, length: 23168.0, harmonic: 2896.0 },
++    Table { offset: 9129888, length: 32768.0, harmonic: 4096.0 },
++    Table { offset: 9392064, length: 46336.0, harmonic: 5792.0 },
++    Table { offset: 9762784, length: 65536.0, harmonic: 8192.0 },
++    Table { offset: 10287104, length: 92680.0, harmonic: 11585.0 },
++    Table { offset: 11028576, length: 131072.0, harmonic: 16384.0 },
+ ];
+ #[rustfmt::skip]
+ pub(super) static TRIANGLE: [Table; 27] = [
+-    Table { offset: 6038592, length: 4096.0, harmonic: 1.0 },
+-    Table { offset: 6054992, length: 4096.0, harmonic: 2.0 },
+-    Table { offset: 6071392, length: 4096.0, harmonic: 4.0 },
+-    Table { offset: 6087792, length: 4096.0, harmonic: 5.0 },
+-    Table { offset: 6104192, length: 4096.0, harmonic: 8.0 },
+-    Table { offset: 6120592, length: 4096.0, harmonic: 11.0 },
+-    Table { offset: 6136992, length: 4096.0, harmonic: 16.0 },
+-    Table { offset: 6153392, length: 4096.0, harmonic: 22.0 },
+-    Table { offset: 6169792, length: 4096.0, harmonic: 32.0 },
+-    Table { offset: 6186192, length: 4096.0, harmonic: 45.0 },
+-    Table { offset: 6202592, length: 4096.0, harmonic: 64.0 },
+-    Table { offset: 6218992, length: 4096.0, harmonic: 90.0 },
+-    Table { offset: 6235392, length: 4096.0, harmonic: 128.0 },
+-    Table { offset: 6251792, length: 4096.0, harmonic: 181.0 },
+-    Table { offset: 6268192, length: 4096.0, harmonic: 256.0 },
+-    Table { offset: 6284592, length: 4096.0, harmonic: 362.0 },
+-    Table { offset: 6300992, length: 4096.0, harmonic: 512.0 },
+-    Table { offset: 6317392, length: 5792.0, harmonic: 724.0 },
+-    Table { offset: 6340576, length: 8192.0, harmonic: 1024.0 },
+-    Table { offset: 6373360, length: 11584.0, harmonic: 1448.0 },
+-    Table { offset: 6419712, length: 16384.0, harmonic: 2048.0 },
+-    Table { offset: 6485264, length: 23168.0, harmonic: 2896.0 },
+-    Table { offset: 6577952, length: 32768.0, harmonic: 4096.0 },
+-    Table { offset: 6709040, length: 46336.0, harmonic: 5792.0 },
+-    Table { offset: 6894400, length: 65536.0, harmonic: 8192.0 },
+-    Table { offset: 7156560, length: 92680.0, harmonic: 11585.0 },
+-    Table { offset: 7527296, length: 131072.0, harmonic: 16384.0 },
++    Table { offset: 12077184, length: 4096.0, harmonic: 1.0 },
++    Table { offset: 12109984, length: 4096.0, harmonic: 2.0 },
++    Table { offset: 12142784, length: 4096.0, harmonic: 4.0 },
++    Table { offset: 12175584, length: 4096.0, harmonic: 5.0 },
++    Table { offset: 12208384, length: 4096.0, harmonic: 8.0 },
++    Table { offset: 12241184, length: 4096.0, harmonic: 11.0 },
++    Table { offset: 12273984, length: 4096.0, harmonic: 16.0 },
++    Table { offset: 12306784, length: 4096.0, harmonic: 22.0 },
++    Table { offset: 12339584, length: 4096.0, harmonic: 32.0 },
++    Table { offset: 12372384, length: 4096.0, harmonic: 45.0 },
++    Table { offset: 12405184, length: 4096.0, harmonic: 64.0 },
++    Table { offset: 12437984, length: 4096.0, harmonic: 90.0 },
++    Table { offset: 12470784, length: 4096.0, harmonic: 128.0 },
++    Table { offset: 12503584, length: 4096.0, harmonic: 181.0 },
++    Table { offset: 12536384, length: 4096.0, harmonic: 256.0 },
++    Table { offset: 12569184, length: 4096.0, harmonic: 362.0 },
++    Table { offset: 12601984, length: 4096.0, harmonic: 512.0 },
++    Table { offset: 12634784, length: 5792.0, harmonic: 724.0 },
++    Table { offset: 12681152, length: 8192.0, harmonic: 1024.0 },
++    Table { offset: 12746720, length: 11584.0, harmonic: 1448.0 },
++    Table { offset: 12839424, length: 16384.0, harmonic: 2048.0 },
++    Table { offset: 12970528, length: 23168.0, harmonic: 2896.0 },
++    Table { offset: 13155904, length: 32768.0, harmonic: 4096.0 },
++    Table { offset: 13418080, length: 46336.0, harmonic: 5792.0 },
++    Table { offset: 13788800, length: 65536.0, harmonic: 8192.0 },
++    Table { offset: 14313120, length: 92680.0, harmonic: 11585.0 },
++    Table { offset: 15054592, length: 131072.0, harmonic: 16384.0 },
+ ];
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 527c9a5..74177c6 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -76,7 +76,8 @@ fn detune_ratio(cents: f64) -> f64 {
+ /// 1/4周期1024区間と対称性による正弦波。入力位相は[0, 1)。実効値補正は行わない。
+ fn sine_sample(phase: f64) -> f64 {
+     let position = phase * 4.0;
+-    let quadrant = position as u32;
++    // SAFETY: 検証済みの保持位相は有限の[0,1]で、positionは[0,4]。
++    let quadrant = unsafe { position.to_int_unchecked::<i32>() };
+     let fraction = position - f64::from(quadrant);
+     // 偶数象限はfraction、奇数象限は1-fractionへ折り返す。
+     let folded = (f64::from(quadrant & 1) - fraction).abs();
+@@ -502,6 +503,12 @@ impl Oscillator {
+     fn update_sample<const SINGLE: bool>(&mut self) {
+         // generate_prepared_sampleが発音中であることを確認してから呼ぶ。
+         let count = if SINGLE { 1 } else { self.state.rendered_count };
++        // 1発振器では不要なlaneとmaskを構築せず、同じ式を直接評価する。
++        if count == 1 {
++            let next = self.state.phases[0] + self.state.phase_increments[0];
++            self.state.phases[0] = next - f64::from((next >= 1.0) as u8);
++            return;
++        }
+         for (phase, increment) in self.state.phases[..count]
+             .iter_mut()
+             .zip(&self.state.phase_increments)
+diff --git a/src/parameters.rs b/src/parameters.rs
+index 348b114..b82354e 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -130,6 +130,25 @@ impl ParameterChanges {
+         Self(words)
+     }
+ 
++    /// 呼出し元が更新した候補だけ比較する。候補外の値は既存値と同じであること。
++    #[inline]
++    pub fn from_candidates(
++        values: &[f64; COUNT],
++        previous: &[f64; COUNT],
++        candidates: [u64; COUNT.div_ceil(64)],
++    ) -> Self {
++        let mut words = [0; COUNT.div_ceil(64)];
++        for (word, mut pending) in candidates.into_iter().enumerate() {
++            while pending != 0 {
++                let bit = pending.trailing_zeros() as usize;
++                let index = word * 64 + bit;
++                pending &= pending - 1;
++                words[word] |= u64::from(values[index] != previous[index]) << bit;
++            }
++        }
++        Self(words)
++    }
++
+     /// DSPの保存値を更新するための、64項目ずつの数値変更mask。
+     #[inline]
+     pub fn words(&self) -> [u64; COUNT.div_ceil(64)] {
+@@ -1454,6 +1473,10 @@ mod tests {
+                 values[index] = a;
+                 previous[index] = b;
+                 let changes = ParameterChanges::new(&values, &previous);
++                let mut candidates = [0; COUNT.div_ceil(64)];
++                candidates[index / 64] = 1 << (index % 64);
++                let selected = ParameterChanges::from_candidates(&values, &previous, candidates);
++                assert_eq!(changes.words(), selected.words());
+                 for position in 0..COUNT {
+                     assert_eq!(changes.contains(position), index == position && a != b);
+                 }
+diff --git a/src/plugin.rs b/src/plugin.rs
+index ba8e0f1..fd2d5ec 100644
+--- a/src/plugin.rs
++++ b/src/plugin.rs
+@@ -986,7 +986,7 @@ unsafe extern "system" fn process(this: This, data: *mut ProcessData) -> TResult
+     // synthの参照・ホストのイベントやバッファのポインターを呼び出し後へ保持しない。
+     let synth = unsafe { &mut *plugin.synth.get() };
+     let values = plugin.processor_parameters.snapshot();
+-    synth.set_parameters(values);
++    synth.set_parameters(&values);
+     // SAFETY: 音色設定とProgramのカーソルはこのprocess中だけホストのキューを借用する。
+     let mut changes = unsafe { ParameterPoints::all(data, &values, synth.pitch_bend()) };
+     let event_active = plugin.event_active.load(Ordering::Relaxed);
+@@ -1215,7 +1215,11 @@ fn apply_parameters(
+             values[i] = changes[i].value_at(offset);
+         }
+     }
+-    let changed = synth.set_parameters(*values);
++    let changed = if loaded {
++        synth.set_parameters(values)
++    } else {
++        synth.set_automated_parameters(values, controls)
++    };
+     if loaded {
+         plugin.processor_parameters.store(*values);
+     } else if changed {
+@@ -1256,7 +1260,7 @@ mod meter_tests {
+             values[21] = parameters::to_normalized(21, 100.0);
+             plugin.processor_parameters.store(values);
+             let synth = &mut *plugin.synth.get();
+-            synth.set_parameters(values);
++            synth.set_parameters(&values);
+             synth.note_on(
+                 Note {
+                     id: 1,
+diff --git a/src/synth.rs b/src/synth.rs
+index 88d08c7..a31164c 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -116,9 +116,31 @@ impl Synthesizer {
+         }
+     }
+ 
+-    /// 設定は有効な枠の入力へ反映し、Polyphony増加時は追加した枠も同期する。
+-    pub fn set_parameters(&mut self, values: [f64; parameters::COUNT]) -> bool {
+-        let changes = parameters::ParameterChanges::new(&values, &self.state.parameters);
++    /// 設定は呼出し中だけ借用し、有効な枠へ反映する。Polyphony増加時は追加枠も同期する。
++    pub fn set_parameters(&mut self, values: &[f64; parameters::COUNT]) -> bool {
++        let changes = parameters::ParameterChanges::new(values, &self.state.parameters);
++        self.apply_parameters(values, changes)
++    }
++
++    /// キューが更新した項目だけ比較する。候補外の設定は既存値から変えないこと。
++    pub fn set_automated_parameters(
++        &mut self,
++        values: &[f64; parameters::COUNT],
++        candidates: [u64; parameters::COUNT.div_ceil(64)],
++    ) -> bool {
++        let changes = parameters::ParameterChanges::from_candidates(
++            values,
++            &self.state.parameters,
++            candidates,
++        );
++        self.apply_parameters(values, changes)
++    }
++
++    fn apply_parameters(
++        &mut self,
++        values: &[f64; parameters::COUNT],
++        changes: parameters::ParameterChanges,
++    ) -> bool {
+         if !changes.any(0, parameters::COUNT) {
+             return false;
+         }
+@@ -131,7 +153,7 @@ impl Synthesizer {
+             self.state.master_gain = gain;
+             // 全体の音量だけが変わる場合は、各Voiceへの設定配送を省く。
+             if !changes.any(0, 13) && !changes.any(14, parameters::COUNT) {
+-                self.save_parameters(&values, &changes);
++                self.save_parameters(values, &changes);
+                 return true;
+             }
+         }
+@@ -155,11 +177,11 @@ impl Synthesizer {
+         }
+         self.state.limiter.set_enabled(values[108] >= 0.5);
+         if changes.any(31, 34) || changes.any(42, 130) {
+-            self.state.effects.set_parameters(&values, &changes);
++            self.state.effects.set_parameters(values, &changes);
+         }
+         // Voiceへ渡す入力が同じなら、合成後の処理だけを更新して終える。
+         if !changes.any(0, 13) && !changes.any(14, 31) && !changes.any(130, parameters::COUNT) {
+-            self.save_parameters(&values, &changes);
++            self.save_parameters(values, &changes);
+             return true;
+         }
+         let previous = &self.state.parameters;
+@@ -214,7 +236,7 @@ impl Synthesizer {
+                 if update {
+                     // 初期実値と正規化値の往復で丸めが変わるため、初回は従来と同じ全換算。
+                     if *envelope == DEFAULT_ENVELOPE {
+-                        *envelope = parameters::envelope(&values, first);
++                        *envelope = parameters::envelope(values, first);
+                         continue;
+                     }
+                     for (i, field) in [
+@@ -323,7 +345,7 @@ impl Synthesizer {
+                 voice.set_resonance(resonance_q);
+             }
+         }
+-        self.save_parameters(&values, &changes);
++        self.save_parameters(values, &changes);
+         true
+     }
+ 
+@@ -561,12 +583,50 @@ impl Synthesizer {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn automation_candidates_match_full_parameter_updates() {
++        let mut actual = Synthesizer::new();
++        assert!(actual.set_sample_rate(48000.0));
++        let mut values = parameters::sine_preset();
++        actual.set_parameters(&values);
++        let mut reference = actual.clone();
++        for first in 0..parameters::COUNT {
++            let mut candidates = [0; parameters::COUNT.div_ceil(64)];
++            for index in [
++                first,
++                (first + 63) % parameters::COUNT,
++                (first + 127) % parameters::COUNT,
++            ] {
++                values[index] = (values[index] + 0.25) % 1.0;
++                candidates[index / 64] |= 1 << (index % 64);
++            }
++            assert_eq!(
++                actual.set_automated_parameters(&values, candidates),
++                reference.set_parameters(&values)
++            );
++            assert!(!actual.set_automated_parameters(&values, candidates));
++            if first % 17 == 0 {
++                let note = Note {
++                    id: first as i32,
++                    channel: 0,
++                    pitch: 60 + (first % 12) as i16,
++                };
++                actual.note_on(note, 0.0, 0.8);
++                reference.note_on(note, 0.0, 0.8);
++            }
++            assert_eq!(actual.parameters(), reference.parameters());
++            for _ in 0..8 {
++                assert_eq!(actual.generate_sample(), reference.generate_sample());
++            }
++        }
++    }
++
+     #[test]
+     fn numeric_snapshot_preserves_audio_with_mixed_signed_zero_changes() {
+         let mut actual = super::Synthesizer::new();
+         assert!(actual.set_sample_rate(44100.0));
+         let mut values = crate::parameters::sine_preset();
+-        actual.set_parameters(values);
++        actual.set_parameters(&values);
+         actual.note_on(
+             crate::voice::Note {
+                 id: 1,
+@@ -584,8 +644,8 @@ mod tests {
+                 }
+             }
+             values[13] = crate::parameters::to_normalized(13, [-12.0, -6.0, 0.0][step % 3]);
+-            actual.set_parameters(values);
+-            reference.set_parameters(values);
++            actual.set_parameters(&values);
++            reference.set_parameters(&values);
+             reference.state.parameters = values;
+             assert_eq!(actual.parameters(), values);
+             let mut a = [[0.0; 2]; 257];
+@@ -605,7 +665,7 @@ mod tests {
+         let mut synth = Synthesizer::new();
+         let mut values = parameters::defaults();
+         values[9] = 0.0;
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         synth
+     }
+ 
+@@ -619,7 +679,7 @@ mod tests {
+         let mut values = parameters::sine_preset();
+         values[parameters::PORTAMENTO] = parameters::to_normalized(parameters::PORTAMENTO, 10.0);
+         values[parameters::PITCH] = 1.0;
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         synth.note_on(
+             Note {
+                 id: 1,
+@@ -654,7 +714,7 @@ mod tests {
+             440.0
+         );
+         values[8] = parameters::to_normalized(8, 2.0);
+-        synth.set_parameters(values); // Poly変更は進行中の移行も終了する。
++        synth.set_parameters(&values); // Poly変更は進行中の移行も終了する。
+         assert_eq!(
+             synth.state.voices[0].state.oscillator_inputs[0].frequency_hz,
+             880.0
+@@ -674,7 +734,7 @@ mod tests {
+         );
+         synth.set_pitch_bend(1.0);
+         values[parameters::PITCH] = 0.0;
+-        synth.set_parameters(values); // 幅0では受信値によらず元の音高。
++        synth.set_parameters(&values); // 幅0では受信値によらず元の音高。
+         assert_eq!(
+             synth.state.voices[0].state.oscillator_inputs[0].frequency_hz,
+             220.0
+@@ -715,7 +775,7 @@ mod tests {
+                     values[indices[0]] = parameters::to_normalized(indices[0], kind as f64);
+                     values[indices[4]] = 0.0; // 最短音価で再発音後のテンポ依存も照合する。
+                 }
+-                synth.set_parameters(values);
++                synth.set_parameters(&values);
+                 synth.set_tempo(173.0);
+                 let mut fresh = synth.clone();
+                 for id in 0..3 {
+@@ -766,15 +826,15 @@ mod tests {
+                 let mut values = parameters::sine_preset();
+                 values[5] = parameters::to_normalized(5, 100.0);
+                 values[8] = parameters::to_normalized(8, if resized { 2.0 } else { 1.0 });
+-                synth.set_parameters(values);
++                synth.set_parameters(&values);
+                 synth.set_sample_rate(48000.0);
+                 if resized {
+                     // 2枠目を停止して外し、再拡大後も未使用のままにする。
+                     values[8] = parameters::to_normalized(8, 1.0);
+-                    synth.set_parameters(values);
++                    synth.set_parameters(&values);
+                     synth.generate_samples(&mut [[0.0; 2]; 8]);
+                     values[8] = parameters::to_normalized(8, 2.0);
+-                    synth.set_parameters(values);
++                    synth.set_parameters(&values);
+                     assert!(synth.note_on(note(1, 0, 60), 0.0, 0.0));
+                 } else {
+                     synth.stop();
+@@ -823,7 +883,7 @@ mod tests {
+             }
+             let mut serial = Synthesizer::new();
+             serial.set_sample_rate(48000.);
+-            serial.set_parameters(values);
++            serial.set_parameters(&values);
+             // ノイズ・Random位相を含む全ての初期乱数状態を同じにする。
+             let mut series = serial.clone();
+             let mut heard = false;
+@@ -899,7 +959,7 @@ mod tests {
+                     if step == 17 {
+                         synth.set_sample_rate(96000.);
+                     }
+-                    synth.set_parameters(values);
++                    synth.set_parameters(&values);
+                     for &(on, id, pitch) in events {
+                         if on {
+                             assert!(synth.note_on(note(id, 0, pitch), 0., 0.8));
+@@ -963,7 +1023,7 @@ mod tests {
+             if (14..20).contains(&index) || index == 8 {
+                 expected[1] = parameters::envelope(&values, 14);
+             }
+-            synth.set_parameters(values);
++            synth.set_parameters(&values);
+             for voice in &synth.state.voices[..synth.state.polyphony] {
+                 assert_eq!(voice.envelope_parameters(), expected);
+             }
+@@ -979,7 +1039,7 @@ mod tests {
+         values[8] = parameters::to_normalized(8, 4.0);
+         for synth in [&mut delayed, &mut reference] {
+             synth.set_sample_rate(48000.0);
+-            synth.set_parameters(values);
++            synth.set_parameters(&values);
+             for id in 0..4 {
+                 assert!(synth.note_on(note(id, 0, 60 + id as i16), 0.0, 0.8));
+             }
+@@ -988,9 +1048,9 @@ mod tests {
+             }
+             let mut limited = values;
+             limited[8] = 0.0;
+-            synth.set_parameters(limited);
++            synth.set_parameters(&limited);
+         }
+-        reference.set_parameters(values);
++        reference.set_parameters(&values);
+         for (i, plain) in [
+             (0, 3.),
+             (1, 2.),
+@@ -1027,11 +1087,11 @@ mod tests {
+         ] {
+             values[i] = parameters::to_normalized(i, plain);
+         }
+-        reference.set_parameters(values);
++        reference.set_parameters(&values);
+         let mut limited = values;
+         limited[8] = 0.0;
+-        delayed.set_parameters(limited);
+-        delayed.set_parameters(values);
++        delayed.set_parameters(&limited);
++        delayed.set_parameters(&values);
+         for id in 0..4 {
+             let n = note(id + 20, 0, 48 + id as i16 * 3);
+             assert!(delayed.note_on(n, 0.0, 0.7));
+@@ -1051,7 +1111,7 @@ mod tests {
+         values[8] = parameters::to_normalized(8, 32.0);
+         values[6] = 1.0; // ユニゾン7でもVoiceの数は変わらない。
+         values[7] = 1.0;
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         assert_eq!(synth.active_voice_count(), 0);
+         for id in 0..33 {
+             assert!(synth.note_on(note(id, 0, 60), 0.0, 1.0));
+@@ -1074,12 +1134,12 @@ mod tests {
+             synth.note_on(note(id, 0, 60), 0.0, 1.0);
+         }
+         values[8] = parameters::to_normalized(8, 2.0);
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         assert_eq!(synth.active_voice_count(), 2);
+         synth.stop();
+         assert_eq!(synth.active_voice_count(), 0);
+         values[8] = 1.0;
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         assert_eq!(synth.active_voice_count(), 0);
+         synth.mix_sample();
+         assert_eq!(synth.active_voice_count(), 0);
+@@ -1108,7 +1168,7 @@ mod tests {
+                     values[index] = parameters::to_normalized(index, 12.0);
+                 }
+                 values[9] = parameters::to_normalized(9, 2.0);
+-                synth.set_parameters(values);
++                synth.set_parameters(&values);
+                 for id in 0..32 {
+                     assert!(synth.note_on(note(id, 0, 127), 0.0, 1.0));
+                 }
+@@ -1145,7 +1205,7 @@ mod tests {
+                             values[7] = parameters::to_normalized(7, detune);
+                             values[20] = parameters::to_normalized(20, width * 100.0);
+                             values[21] = parameters::to_normalized(21, pan * 100.0);
+-                            synth.set_parameters(values);
++                            synth.set_parameters(&values);
+                             let count = if detune == 0.0 { 1 } else { unison };
+                             let mut expected = [0.0; 2];
+                             for (k, phase) in phases.iter_mut().enumerate().take(count) {
+@@ -1180,12 +1240,12 @@ mod tests {
+             values[12] = parameters::to_normalized(12, 1.0); // 再発音時の位相を揃える。
+             values[20] = 0.43;
+             values[21] = 0.31;
+-            synth.set_parameters(values);
++            synth.set_parameters(&values);
+             assert_eq!(synth.mix_sample(), [0.0; 2]);
+             // 保存復元と同じ、発音前の設定配送が新しい全枠へ適用される。
+             let mut restored = Synthesizer::new();
+             restored.set_sample_rate(48000.0);
+-            restored.set_parameters(values);
++            restored.set_parameters(&values);
+             for id in 0..polyphony {
+                 synth.note_on(note(id as i32, 0, 0), 0.0, 1.0);
+                 restored.note_on(note(id as i32, 0, 0), 0.0, 1.0);
+@@ -1209,10 +1269,10 @@ mod tests {
+                     } else {
+                         value
+                     };
+-                    synth.set_parameters(values);
++                    synth.set_parameters(&values);
+                     // 設定を配送した後に使用枠を増やす。
+                     values[8] = parameters::to_normalized(8, f64::from(count));
+-                    synth.set_parameters(values);
++                    synth.set_parameters(&values);
+                     let mut reference = Voice::new();
+                     reference.set_parameters(
+                         parameters::from_normalized(values[0]).unwrap(),
+@@ -1292,8 +1352,8 @@ mod tests {
+                 if sample == 768 {
+                     values[8] = parameters::to_normalized(8, 1.0);
+                 }
+-                synth.set_parameters(values);
+-                reference.set_parameters(values);
++                synth.set_parameters(&values);
++                reference.set_parameters(&values);
+                 // Amountの更新でも従来どおりAHDSR全体を通知する基準経路。
+                 for voice in &mut reference.state.voices[..reference.state.polyphony] {
+                     voice.set_cutoff_envelope(
+@@ -1338,7 +1398,7 @@ mod tests {
+         values[4] = 1.0;
+         values[5] = 0.0;
+         values[8] = parameters::to_normalized(8, count as f64);
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         synth.set_sample_rate(48000.0);
+         synth
+     }
+@@ -1350,7 +1410,7 @@ mod tests {
+         let mut values = parameters::sine_preset();
+         values[34] = 1.0;
+         values[36] = parameters::to_normalized(36, 6.0);
+-        reference.set_parameters(values);
++        reference.set_parameters(&values);
+         reference.note_on(note(1, 0, 60), 0.0, 1.0);
+         let mut batched = reference.clone();
+         for block in 0..128 {
+@@ -1387,12 +1447,12 @@ mod tests {
+             values[14] = parameters::to_normalized(14, 0.5);
+             values[16] = parameters::to_normalized(16, 1.0);
+             values[19] = parameters::to_normalized(19, 1200.0);
+-            synth.set_parameters(values);
++            synth.set_parameters(&values);
+             let mut references: [Synthesizer; 2] = std::array::from_fn(|_| {
+                 let mut single = Synthesizer::new();
+                 let mut values = values;
+                 values[8] = 0.0;
+-                single.set_parameters(values);
++                single.set_parameters(&values);
+                 single
+             });
+             let mut delayed_expected =
+@@ -1406,7 +1466,7 @@ mod tests {
+                     _ => 0.0,
+                 };
+                 values[13] = parameters::to_normalized(13, db);
+-                synth.set_parameters(values);
++                synth.set_parameters(&values);
+                 for (at, slot, id, pitch) in [(0, 0, 1, 57), (3, 1, 2, 81), (32, 0, 3, 69)] {
+                     if n == at {
+                         synth.note_on(note(id, 0, pitch), 0.0, 1.0);
+@@ -1419,7 +1479,7 @@ mod tests {
+                 }
+                 if n == 64 {
+                     values[8] = 0.0;
+-                    synth.set_parameters(values);
++                    synth.set_parameters(&values);
+                     references[1].stop();
+                 }
+                 let expected: f64 = references.iter_mut().map(|s| s.mix_sample()[0]).sum();
+@@ -1479,12 +1539,12 @@ mod tests {
+         values[5] = parameters::to_normalized(5, 10.0);
+         values[6] = 1.0;
+         values[7] = 0.37;
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         let mut references: [Synthesizer; 3] = std::array::from_fn(|_| {
+             let mut single = polyphonic(1);
+             let mut settings = values;
+             settings[8] = 0.0;
+-            single.set_parameters(settings);
++            single.set_parameters(&settings);
+             single
+         });
+         // 発音時刻・音高・ベロシティが異なる3音。4音目は0番を再使用。
+@@ -1528,12 +1588,12 @@ mod tests {
+         assert_eq!(synth.active_voice_count(), 3);
+         let mut values = synth.state.parameters;
+         values[8] = parameters::to_normalized(8, 2.0);
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         assert_eq!(synth.state.next_oscillator_id, 1); // 3 % 2
+         synth.mix_sample();
+         assert_eq!(synth.active_voice_count(), 2);
+         values[8] = parameters::to_normalized(8, 4.0);
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         synth.mix_sample();
+         assert_eq!(synth.active_voice_count(), 2); // 除外したノートは復活しない。
+         synth.note_on(note(4, 0, 60), 0.0, 1.0); // 1番を上書き。
+@@ -1542,10 +1602,10 @@ mod tests {
+         assert_eq!(synth.active_voice_count(), 3);
+         // サンプル処理を挟まず減少→増加→再割り当てしても古い振幅を引き継がない。
+         values[8] = 0.0;
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         values[8] = parameters::to_normalized(8, 4.0);
+         values[1] = parameters::to_normalized(1, 10.0);
+-        synth.set_parameters(values);
++        synth.set_parameters(&values);
+         synth.note_on(note(6, 0, 60), 0.0, 1.0);
+         synth.note_on(note(7, 0, 60), 0.0, 1.0);
+         let phase = 4.0 * 440.0 * 2.0_f64.powf(-9.0 / 12.0) / 48000.0;
+@@ -1741,7 +1801,7 @@ mod distortion_tests {
+             let mut p = settings();
+             p[31] = parameters::to_normalized(31, clipper);
+             for synth in [&mut mixed, &mut wet, &mut dry] {
+-                synth.set_parameters(p);
++                synth.set_parameters(&p);
+                 for id in 0..4 {
+                     synth.note_on(
+                         Note {
+@@ -1756,13 +1816,13 @@ mod distortion_tests {
+             }
+             let mut bypass = p;
+             bypass[42] = 0.0;
+-            dry.set_parameters(bypass);
++            dry.set_parameters(&bypass);
+             let mut mixes =
+                 std::collections::VecDeque::from(vec![0.0; mixed.latency_samples() - 1]);
+             for n in 0..500 {
+                 // Gainの段差・ランプ、Mixの急変。Mixは遅延前の値を使わない。
+                 p[32] = (n % 71) as f64 / 70.0;
+-                wet.set_parameters(p);
++                wet.set_parameters(&p);
+                 let mix = if n % 17 < 8 {
+                     0.0
+                 } else {
+@@ -1770,7 +1830,7 @@ mod distortion_tests {
+                 };
+                 let mut m = p;
+                 m[33] = mix;
+-                mixed.set_parameters(m);
++                mixed.set_parameters(&m);
+                 let dry_sample = dry.generate_sample();
+                 let wet_sample = wet.generate_sample();
+                 let actual = mixed.generate_sample();
+@@ -1794,8 +1854,8 @@ mod distortion_tests {
+         let mut native = Synthesizer::new();
+         let mut p = settings();
+         p[42] = 0.0;
+-        synth.set_parameters(p);
+-        native.set_parameters(p);
++        synth.set_parameters(&p);
++        native.set_parameters(&p);
+         let mut expected =
+             std::collections::VecDeque::from(vec![[0.0; 2]; synth.latency_samples()]);
+         for n in 0..600 {
+@@ -1845,7 +1905,7 @@ mod distortion_tests {
+             ] {
+                 p[index] = parameters::to_normalized(index, value);
+             }
+-            synth.set_parameters(p);
++            synth.set_parameters(&p);
+             let settings = parameters::distortion(&p, 0);
+             let mut distortion = Distortion::new();
+             let mut eq = Eq::new(44100.0, parameters::eq(&p));
+@@ -1863,7 +1923,7 @@ mod distortion_tests {
+                 let mut s = Synthesizer::new();
+                 let mut p = p;
+                 p[8] = 0.0;
+-                s.set_parameters(p);
++                s.set_parameters(&p);
+                 s
+             });
+             for (i, s) in references.iter_mut().enumerate() {
+@@ -1887,14 +1947,14 @@ mod distortion_tests {
+                 }
+                 if n == 100 {
+                     p[8] = 0.0;
+-                    synth.set_parameters(p);
++                    synth.set_parameters(&p);
+                     for reference in &mut references[1..] {
+                         reference.stop();
+                     }
+                 }
+                 if n == 150 {
+                     p[8] = parameters::to_normalized(8, 4.0);
+-                    synth.set_parameters(p);
++                    synth.set_parameters(&p);
+                     for (i, reference) in references.iter_mut().enumerate() {
+                         let note = Note {
+                             id: 10 + i as i32,
+@@ -1937,7 +1997,7 @@ mod distortion_tests {
+             let mut synth = Synthesizer::new();
+             synth.set_sample_rate(rate);
+             let mut p = settings();
+-            synth.set_parameters(p);
++            synth.set_parameters(&p);
+             synth.note_on(
+                 Note {
+                     id: 1,
+@@ -1953,7 +2013,7 @@ mod distortion_tests {
+                     synth.generate_sample();
+                 }
+                 p[31] = parameters::to_normalized(31, target);
+-                synth.set_parameters(p);
++                synth.set_parameters(&p);
+                 for n in 0..66 + delay {
+                     let out = synth.generate_sample();
+                     assert!(out.into_iter().all(f64::is_finite));
+@@ -1971,10 +2031,10 @@ mod distortion_tests {
+         let mut reference = Synthesizer::new();
+         let mut p = settings();
+         p[33] = 0.0;
+-        synth.set_parameters(p);
++        synth.set_parameters(&p);
+         let mut bypass = p;
+         bypass[42] = 0.0;
+-        reference.set_parameters(bypass);
++        reference.set_parameters(&bypass);
+         for s in [&mut synth, &mut reference] {
+             s.note_on(
+                 Note {
+@@ -1990,7 +2050,7 @@ mod distortion_tests {
+         for n in 0..if cfg!(miri) { 1200 } else { 3000 } {
+             if n % 300 == 0 {
+                 p[31] = ((n / 300) % 2) as f64;
+-                synth.set_parameters(p);
++                synth.set_parameters(&p);
+             }
+             assert_eq!(synth.generate_sample(), reference.generate_sample());
+         }
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..44e1a1c 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -431,6 +431,7 @@ impl Voice {
+     /// 親が検証したOsc2・Osc3のMod設定を配送する。
+     pub fn set_phase_modulation(&mut self, depths: [f64; 2]) {
+         for (i, (&old, &new)) in self.state.phase_depths.iter().zip(&depths).enumerate() {
++            self.state.oscillator_inputs[i].phase_modulated = new != 0.0;
+             if (old != 0.0) != (new != 0.0) {
+                 self.state.oscillators_prepared &= !(1 << i);
+             }
+@@ -681,7 +682,6 @@ impl Voice {
+         let input = &mut self.state.oscillator_inputs[I];
+         input.active = true;
+         input.phase_modulation = modulation;
+-        input.phase_modulated = I < 2 && self.state.phase_depths[I] != 0.0;
+         debug_assert!(input.phase_modulated || input.phase_modulation == 0.0);
+         // SAFETY: 定常入力は親とVoiceで検証済み。設定・ノート変更で準備を失効させる。
+         if !PREPARED && self.state.oscillators_prepared & (1 << I) == 0 {

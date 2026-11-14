@@ -1,0 +1,263 @@
+diff --git a/src/oscillator/wavetable.bin b/src/oscillator/wavetable.bin
+index b0a56ae..e188e95 100644
+Binary files a/src/oscillator/wavetable.bin and b/src/oscillator/wavetable.bin differ
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 223e52e..f9260a4 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -11,7 +11,7 @@ mod data;
+ static COEFFICIENTS: &[u8] = include_bytes!("wavetable.bin");
+ 
+ struct Table {
+-    /// 各区間4個のlittle-endian f32係数を格納した位置（バイト）。
++    /// 各区間4個のlittle-endian f64係数を格納した位置（バイト）。
+     offset: usize,
+     /// 対称性で省略する前の、1周期の区間数。
+     length: f64,
+@@ -27,10 +27,15 @@ impl Table {
+         // 生成済みテーブルのlengthは最大131072なのでpositionは有限の[0,65536]。
+         let index = unsafe { position.to_int_unchecked::<i32>() };
+         let t = position - f64::from(index);
+-        let at = self.offset + index as u32 as usize * 16;
+-        let bytes: &[u8; 16] = COEFFICIENTS[at..at + 16].try_into().unwrap();
+-        let coefficient = |i| f64::from(f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()));
+-        coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12)))
++        let at = self.offset + index as u32 as usize * 32;
++        // SAFETY: offset/lengthは生成済みのprivate Tableであり、入力から変更されない。
++        // 生成器は最大折返し位相の端点セルまで保存するため、上記indexのセル全体が有効。
++        debug_assert!(at + 32 <= COEFFICIENTS.len());
++        let bytes: &[u8; 32] = unsafe { COEFFICIENTS.get_unchecked(at..at + 32) }
++            .try_into()
++            .unwrap();
++        let coefficient = |i| f64::from_le_bytes(bytes[i..i + 8].try_into().unwrap());
++        coefficient(0) + t * (coefficient(8) + t * (coefficient(16) + t * coefficient(24)))
+     }
+ }
+ 
+@@ -42,25 +47,28 @@ fn read_pair_sample(
+     phase: std::arch::x86_64::__m128d,
+ ) -> std::arch::x86_64::__m128d {
+     use std::arch::x86_64::*;
+-    // SAFETY: x86_64必須のSSE2だけを使う。位相の折返しと生成済みlengthから
+-    // positionは有限の[0,65536]。各読出しは範囲検査済みの16byteセル内。
++    // SAFETY: 製品必須のAVX2を使う。位相の折返しと生成済みlengthから
++    // positionは有限の[0,65536]。offset/lengthは生成済みのprivate Tableのみ。
++    // 端点セルまで生成されるため、折返し位相に対応する32byteは常に範囲内。
+     unsafe {
+         let position = _mm_mul_pd(phase, _mm_set_pd(b.length, a.length));
+         let indexes = _mm_cvttpd_epi32(position);
+         let i = _mm_cvtsi128_si32(indexes) as u32 as usize;
+         let j = _mm_cvtsi128_si32(_mm_shuffle_epi32::<0x55>(indexes)) as u32 as usize;
+-        let at_a = a.offset + i * 16;
+-        let at_b = b.offset + j * 16;
+-        let bytes_a = &COEFFICIENTS[at_a..at_a + 16];
+-        let bytes_b = &COEFFICIENTS[at_b..at_b + 16];
+-        let a = _mm_loadu_ps(bytes_a.as_ptr().cast::<f32>());
+-        let b = _mm_loadu_ps(bytes_b.as_ptr().cast::<f32>());
+-        let lo = _mm_unpacklo_ps(a, b);
+-        let hi = _mm_unpackhi_ps(a, b);
+-        let c0 = _mm_cvtps_pd(lo);
+-        let c1 = _mm_cvtps_pd(_mm_movehl_ps(lo, lo));
+-        let c2 = _mm_cvtps_pd(hi);
+-        let c3 = _mm_cvtps_pd(_mm_movehl_ps(hi, hi));
++        let at_a = a.offset + i * 32;
++        let at_b = b.offset + j * 32;
++        debug_assert!(at_a + 32 <= COEFFICIENTS.len());
++        debug_assert!(at_b + 32 <= COEFFICIENTS.len());
++        let bytes_a = COEFFICIENTS.get_unchecked(at_a..at_a + 32);
++        let bytes_b = COEFFICIENTS.get_unchecked(at_b..at_b + 32);
++        let a = _mm256_loadu_pd(bytes_a.as_ptr().cast::<f64>());
++        let b = _mm256_loadu_pd(bytes_b.as_ptr().cast::<f64>());
++        let lo = _mm256_unpacklo_pd(a, b);
++        let hi = _mm256_unpackhi_pd(a, b);
++        let c0 = _mm256_castpd256_pd128(lo);
++        let c1 = _mm256_castpd256_pd128(hi);
++        let c2 = _mm256_extractf128_pd::<1>(lo);
++        let c3 = _mm256_extractf128_pd::<1>(hi);
+         let t = _mm_sub_pd(position, _mm_cvtepi32_pd(indexes));
+         _mm_add_pd(
+             c0,
+@@ -249,6 +257,8 @@ mod tests {
+                 assert!((4.0..=131072.0).contains(&table.length));
+                 assert_eq!(table.length.fract(), 0.0);
+                 assert!(table.length * end <= 65536.0);
++                let endpoint = (table.length * end) as usize;
++                assert!(table.offset + (endpoint + 1) * 32 <= COEFFICIENTS.len());
+                 for phase in [0.0, end / 2.0, end] {
+                     assert!(table.read_sample(phase).is_finite());
+                 }
+diff --git a/src/oscillator/wavetable_data.rs b/src/oscillator/wavetable_data.rs
+index 99514c6..ca956c1 100644
+--- a/src/oscillator/wavetable_data.rs
++++ b/src/oscillator/wavetable_data.rs
+@@ -6,90 +6,90 @@ pub(super) const BAND_IDS: [u8; 15] = [26, 25, 23, 21, 19, 17, 15, 13, 11, 9, 7,
+ #[rustfmt::skip]
+ pub(super) static SAW: [Table; 27] = [
+     Table { offset: 0, length: 4096.0, harmonic: 1.0 },
+-    Table { offset: 32784, length: 4096.0, harmonic: 2.0 },
+-    Table { offset: 65568, length: 4096.0, harmonic: 4.0 },
+-    Table { offset: 98352, length: 4096.0, harmonic: 5.0 },
+-    Table { offset: 131136, length: 4096.0, harmonic: 8.0 },
+-    Table { offset: 163920, length: 4096.0, harmonic: 11.0 },
+-    Table { offset: 196704, length: 4096.0, harmonic: 16.0 },
+-    Table { offset: 229488, length: 4096.0, harmonic: 22.0 },
+-    Table { offset: 262272, length: 4096.0, harmonic: 32.0 },
+-    Table { offset: 295056, length: 4096.0, harmonic: 45.0 },
+-    Table { offset: 327840, length: 4096.0, harmonic: 64.0 },
+-    Table { offset: 360624, length: 4096.0, harmonic: 90.0 },
+-    Table { offset: 393408, length: 4096.0, harmonic: 128.0 },
+-    Table { offset: 426192, length: 4096.0, harmonic: 181.0 },
+-    Table { offset: 458976, length: 4096.0, harmonic: 256.0 },
+-    Table { offset: 491760, length: 4096.0, harmonic: 362.0 },
+-    Table { offset: 524544, length: 4096.0, harmonic: 512.0 },
+-    Table { offset: 557328, length: 5792.0, harmonic: 724.0 },
+-    Table { offset: 603680, length: 8192.0, harmonic: 1024.0 },
+-    Table { offset: 669232, length: 11584.0, harmonic: 1448.0 },
+-    Table { offset: 761920, length: 16384.0, harmonic: 2048.0 },
+-    Table { offset: 893008, length: 23168.0, harmonic: 2896.0 },
+-    Table { offset: 1078368, length: 32768.0, harmonic: 4096.0 },
+-    Table { offset: 1340528, length: 46336.0, harmonic: 5792.0 },
+-    Table { offset: 1711232, length: 65536.0, harmonic: 8192.0 },
+-    Table { offset: 2235536, length: 92680.0, harmonic: 11585.0 },
+-    Table { offset: 2976992, length: 131072.0, harmonic: 16384.0 },
++    Table { offset: 65568, length: 4096.0, harmonic: 2.0 },
++    Table { offset: 131136, length: 4096.0, harmonic: 4.0 },
++    Table { offset: 196704, length: 4096.0, harmonic: 5.0 },
++    Table { offset: 262272, length: 4096.0, harmonic: 8.0 },
++    Table { offset: 327840, length: 4096.0, harmonic: 11.0 },
++    Table { offset: 393408, length: 4096.0, harmonic: 16.0 },
++    Table { offset: 458976, length: 4096.0, harmonic: 22.0 },
++    Table { offset: 524544, length: 4096.0, harmonic: 32.0 },
++    Table { offset: 590112, length: 4096.0, harmonic: 45.0 },
++    Table { offset: 655680, length: 4096.0, harmonic: 64.0 },
++    Table { offset: 721248, length: 4096.0, harmonic: 90.0 },
++    Table { offset: 786816, length: 4096.0, harmonic: 128.0 },
++    Table { offset: 852384, length: 4096.0, harmonic: 181.0 },
++    Table { offset: 917952, length: 4096.0, harmonic: 256.0 },
++    Table { offset: 983520, length: 4096.0, harmonic: 362.0 },
++    Table { offset: 1049088, length: 4096.0, harmonic: 512.0 },
++    Table { offset: 1114656, length: 5792.0, harmonic: 724.0 },
++    Table { offset: 1207360, length: 8192.0, harmonic: 1024.0 },
++    Table { offset: 1338464, length: 11584.0, harmonic: 1448.0 },
++    Table { offset: 1523840, length: 16384.0, harmonic: 2048.0 },
++    Table { offset: 1786016, length: 23168.0, harmonic: 2896.0 },
++    Table { offset: 2156736, length: 32768.0, harmonic: 4096.0 },
++    Table { offset: 2681056, length: 46336.0, harmonic: 5792.0 },
++    Table { offset: 3422464, length: 65536.0, harmonic: 8192.0 },
++    Table { offset: 4471072, length: 92680.0, harmonic: 11585.0 },
++    Table { offset: 5953984, length: 131072.0, harmonic: 16384.0 },
+ ];
+ #[rustfmt::skip]
+ pub(super) static SQUARE: [Table; 27] = [
+-    Table { offset: 4025584, length: 4096.0, harmonic: 1.0 },
+-    Table { offset: 4041984, length: 4096.0, harmonic: 2.0 },
+-    Table { offset: 4058384, length: 4096.0, harmonic: 4.0 },
+-    Table { offset: 4074784, length: 4096.0, harmonic: 5.0 },
+-    Table { offset: 4091184, length: 4096.0, harmonic: 8.0 },
+-    Table { offset: 4107584, length: 4096.0, harmonic: 11.0 },
+-    Table { offset: 4123984, length: 4096.0, harmonic: 16.0 },
+-    Table { offset: 4140384, length: 4096.0, harmonic: 22.0 },
+-    Table { offset: 4156784, length: 4096.0, harmonic: 32.0 },
+-    Table { offset: 4173184, length: 4096.0, harmonic: 45.0 },
+-    Table { offset: 4189584, length: 4096.0, harmonic: 64.0 },
+-    Table { offset: 4205984, length: 4096.0, harmonic: 90.0 },
+-    Table { offset: 4222384, length: 4096.0, harmonic: 128.0 },
+-    Table { offset: 4238784, length: 4096.0, harmonic: 181.0 },
+-    Table { offset: 4255184, length: 4096.0, harmonic: 256.0 },
+-    Table { offset: 4271584, length: 4096.0, harmonic: 362.0 },
+-    Table { offset: 4287984, length: 4096.0, harmonic: 512.0 },
+-    Table { offset: 4304384, length: 5792.0, harmonic: 724.0 },
+-    Table { offset: 4327568, length: 8192.0, harmonic: 1024.0 },
+-    Table { offset: 4360352, length: 11584.0, harmonic: 1448.0 },
+-    Table { offset: 4406704, length: 16384.0, harmonic: 2048.0 },
+-    Table { offset: 4472256, length: 23168.0, harmonic: 2896.0 },
+-    Table { offset: 4564944, length: 32768.0, harmonic: 4096.0 },
+-    Table { offset: 4696032, length: 46336.0, harmonic: 5792.0 },
+-    Table { offset: 4881392, length: 65536.0, harmonic: 8192.0 },
+-    Table { offset: 5143552, length: 92680.0, harmonic: 11585.0 },
+-    Table { offset: 5514288, length: 131072.0, harmonic: 16384.0 },
++    Table { offset: 8051168, length: 4096.0, harmonic: 1.0 },
++    Table { offset: 8083968, length: 4096.0, harmonic: 2.0 },
++    Table { offset: 8116768, length: 4096.0, harmonic: 4.0 },
++    Table { offset: 8149568, length: 4096.0, harmonic: 5.0 },
++    Table { offset: 8182368, length: 4096.0, harmonic: 8.0 },
++    Table { offset: 8215168, length: 4096.0, harmonic: 11.0 },
++    Table { offset: 8247968, length: 4096.0, harmonic: 16.0 },
++    Table { offset: 8280768, length: 4096.0, harmonic: 22.0 },
++    Table { offset: 8313568, length: 4096.0, harmonic: 32.0 },
++    Table { offset: 8346368, length: 4096.0, harmonic: 45.0 },
++    Table { offset: 8379168, length: 4096.0, harmonic: 64.0 },
++    Table { offset: 8411968, length: 4096.0, harmonic: 90.0 },
++    Table { offset: 8444768, length: 4096.0, harmonic: 128.0 },
++    Table { offset: 8477568, length: 4096.0, harmonic: 181.0 },
++    Table { offset: 8510368, length: 4096.0, harmonic: 256.0 },
++    Table { offset: 8543168, length: 4096.0, harmonic: 362.0 },
++    Table { offset: 8575968, length: 4096.0, harmonic: 512.0 },
++    Table { offset: 8608768, length: 5792.0, harmonic: 724.0 },
++    Table { offset: 8655136, length: 8192.0, harmonic: 1024.0 },
++    Table { offset: 8720704, length: 11584.0, harmonic: 1448.0 },
++    Table { offset: 8813408, length: 16384.0, harmonic: 2048.0 },
++    Table { offset: 8944512, length: 23168.0, harmonic: 2896.0 },
++    Table { offset: 9129888, length: 32768.0, harmonic: 4096.0 },
++    Table { offset: 9392064, length: 46336.0, harmonic: 5792.0 },
++    Table { offset: 9762784, length: 65536.0, harmonic: 8192.0 },
++    Table { offset: 10287104, length: 92680.0, harmonic: 11585.0 },
++    Table { offset: 11028576, length: 131072.0, harmonic: 16384.0 },
+ ];
+ #[rustfmt::skip]
+ pub(super) static TRIANGLE: [Table; 27] = [
+-    Table { offset: 6038592, length: 4096.0, harmonic: 1.0 },
+-    Table { offset: 6054992, length: 4096.0, harmonic: 2.0 },
+-    Table { offset: 6071392, length: 4096.0, harmonic: 4.0 },
+-    Table { offset: 6087792, length: 4096.0, harmonic: 5.0 },
+-    Table { offset: 6104192, length: 4096.0, harmonic: 8.0 },
+-    Table { offset: 6120592, length: 4096.0, harmonic: 11.0 },
+-    Table { offset: 6136992, length: 4096.0, harmonic: 16.0 },
+-    Table { offset: 6153392, length: 4096.0, harmonic: 22.0 },
+-    Table { offset: 6169792, length: 4096.0, harmonic: 32.0 },
+-    Table { offset: 6186192, length: 4096.0, harmonic: 45.0 },
+-    Table { offset: 6202592, length: 4096.0, harmonic: 64.0 },
+-    Table { offset: 6218992, length: 4096.0, harmonic: 90.0 },
+-    Table { offset: 6235392, length: 4096.0, harmonic: 128.0 },
+-    Table { offset: 6251792, length: 4096.0, harmonic: 181.0 },
+-    Table { offset: 6268192, length: 4096.0, harmonic: 256.0 },
+-    Table { offset: 6284592, length: 4096.0, harmonic: 362.0 },
+-    Table { offset: 6300992, length: 4096.0, harmonic: 512.0 },
+-    Table { offset: 6317392, length: 5792.0, harmonic: 724.0 },
+-    Table { offset: 6340576, length: 8192.0, harmonic: 1024.0 },
+-    Table { offset: 6373360, length: 11584.0, harmonic: 1448.0 },
+-    Table { offset: 6419712, length: 16384.0, harmonic: 2048.0 },
+-    Table { offset: 6485264, length: 23168.0, harmonic: 2896.0 },
+-    Table { offset: 6577952, length: 32768.0, harmonic: 4096.0 },
+-    Table { offset: 6709040, length: 46336.0, harmonic: 5792.0 },
+-    Table { offset: 6894400, length: 65536.0, harmonic: 8192.0 },
+-    Table { offset: 7156560, length: 92680.0, harmonic: 11585.0 },
+-    Table { offset: 7527296, length: 131072.0, harmonic: 16384.0 },
++    Table { offset: 12077184, length: 4096.0, harmonic: 1.0 },
++    Table { offset: 12109984, length: 4096.0, harmonic: 2.0 },
++    Table { offset: 12142784, length: 4096.0, harmonic: 4.0 },
++    Table { offset: 12175584, length: 4096.0, harmonic: 5.0 },
++    Table { offset: 12208384, length: 4096.0, harmonic: 8.0 },
++    Table { offset: 12241184, length: 4096.0, harmonic: 11.0 },
++    Table { offset: 12273984, length: 4096.0, harmonic: 16.0 },
++    Table { offset: 12306784, length: 4096.0, harmonic: 22.0 },
++    Table { offset: 12339584, length: 4096.0, harmonic: 32.0 },
++    Table { offset: 12372384, length: 4096.0, harmonic: 45.0 },
++    Table { offset: 12405184, length: 4096.0, harmonic: 64.0 },
++    Table { offset: 12437984, length: 4096.0, harmonic: 90.0 },
++    Table { offset: 12470784, length: 4096.0, harmonic: 128.0 },
++    Table { offset: 12503584, length: 4096.0, harmonic: 181.0 },
++    Table { offset: 12536384, length: 4096.0, harmonic: 256.0 },
++    Table { offset: 12569184, length: 4096.0, harmonic: 362.0 },
++    Table { offset: 12601984, length: 4096.0, harmonic: 512.0 },
++    Table { offset: 12634784, length: 5792.0, harmonic: 724.0 },
++    Table { offset: 12681152, length: 8192.0, harmonic: 1024.0 },
++    Table { offset: 12746720, length: 11584.0, harmonic: 1448.0 },
++    Table { offset: 12839424, length: 16384.0, harmonic: 2048.0 },
++    Table { offset: 12970528, length: 23168.0, harmonic: 2896.0 },
++    Table { offset: 13155904, length: 32768.0, harmonic: 4096.0 },
++    Table { offset: 13418080, length: 46336.0, harmonic: 5792.0 },
++    Table { offset: 13788800, length: 65536.0, harmonic: 8192.0 },
++    Table { offset: 14313120, length: 92680.0, harmonic: 11585.0 },
++    Table { offset: 15054592, length: 131072.0, harmonic: 16384.0 },
+ ];

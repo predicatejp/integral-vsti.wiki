@@ -1,0 +1,15 @@
+diff --git a/src/parameters.rs b/src/parameters.rs
+index b82354e..3caa0bd 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -143,7 +143,9 @@ impl ParameterChanges {
+                 let bit = pending.trailing_zeros() as usize;
+                 let index = word * 64 + bit;
+                 pending &= pending - 1;
+-                words[word] |= u64::from(values[index] != previous[index]) << bit;
++                if values[index] != previous[index] {
++                    words[word] |= 1 << bit;
++                }
+             }
+         }
+         Self(words)

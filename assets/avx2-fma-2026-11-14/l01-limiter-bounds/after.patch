@@ -1,0 +1,53 @@
+diff --git a/src/limiter.rs b/src/limiter.rs
+index fc7b1db..3718687 100644
+--- a/src/limiter.rs
++++ b/src/limiter.rs
+@@ -132,21 +132,30 @@ impl Limiter {
+         let peak = input[0].abs().max(input[1].abs());
+         let size = s.history.len();
+         let mask = s.peaks.len() - 1;
+-        if s.length > 0 && s.frame.wrapping_sub(s.peaks[s.head].1) > size as u64 {
++        // SAFETY: prepare/new allocate a nonempty power-of-two peaks buffer.
++        // head starts at zero and only advances through the buffer mask.
++        if s.length > 0
++            && s.frame
++                .wrapping_sub(unsafe { s.peaks.get_unchecked(s.head) }.1)
++                > size as u64
++        {
+             s.head = (s.head + 1) & mask;
+             s.length -= 1;
+         }
+         while s.length > 0 {
+             let tail = (s.head + s.length - 1) & mask;
+-            if s.peaks[tail].0 > peak {
++            // SAFETY: tail is masked to the nonempty peaks buffer above.
++            if unsafe { s.peaks.get_unchecked(tail) }.0 > peak {
+                 break;
+             }
+             s.length -= 1;
+         }
+-        s.peaks[(s.head + s.length) & mask] = (peak, s.frame);
++        // SAFETY: the insertion index is masked to the same allocated buffer.
++        unsafe { *s.peaks.get_unchecked_mut((s.head + s.length) & mask) = (peak, s.frame) };
+         s.length += 1;
+         s.frame = s.frame.wrapping_add(1);
+-        let maximum = s.peaks[s.head].0;
++        // SAFETY: head retains the masked index established above.
++        let maximum = unsafe { s.peaks.get_unchecked(s.head) }.0;
+         let excess = (s.envelope - maximum).max(0.0);
+         s.envelope = maximum + s.release * excess;
+         let mean = maximum + s.release_mean * excess;
+@@ -158,7 +167,12 @@ impl Limiter {
+         } else {
+             1.0
+         };
+-        let delayed = std::mem::replace(&mut s.history[s.position], Frame { audio: input, mean });
++        // SAFETY: position starts at zero, advances by one, and wraps at size.
++        // prepare replaces history and resets position together; size is nonzero.
++        let delayed = std::mem::replace(
++            unsafe { s.history.get_unchecked_mut(s.position) },
++            Frame { audio: input, mean },
++        );
+         s.sum += mean - delayed.mean;
+         s.position = if s.position + 1 == size {
+             0

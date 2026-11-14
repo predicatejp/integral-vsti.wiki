@@ -1,0 +1,120 @@
+diff --git a/src/oscillator/wavetable.bin b/src/oscillator/wavetable.bin
+index b0a56ae..bb00a1e 100644
+Binary files a/src/oscillator/wavetable.bin and b/src/oscillator/wavetable.bin differ
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 223e52e..2915554 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -1,7 +1,7 @@
+ // Copyright (C) 2026 Yusuke Oda
+ // SPDX-License-Identifier: AGPL-3.0-only
+ 
+-//! 帯域ごとのFourier級数を、対称性と事前計算した4点Lagrange補間で読む。
++//! 帯域ごとのFourier級数を、対称性と事前計算した2点線形補間で読む。
+ 
+ use super::Waveform;
+ 
+@@ -11,7 +11,7 @@ mod data;
+ static COEFFICIENTS: &[u8] = include_bytes!("wavetable.bin");
+ 
+ struct Table {
+-    /// 各区間4個のlittle-endian f32係数を格納した位置（バイト）。
++    /// 各区間2個のlittle-endian f64係数を格納した位置（バイト）。
+     offset: usize,
+     /// 対称性で省略する前の、1周期の区間数。
+     length: f64,
+@@ -29,8 +29,8 @@ impl Table {
+         let t = position - f64::from(index);
+         let at = self.offset + index as u32 as usize * 16;
+         let bytes: &[u8; 16] = COEFFICIENTS[at..at + 16].try_into().unwrap();
+-        let coefficient = |i| f64::from(f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()));
+-        coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12)))
++        let coefficient = |i| f64::from_le_bytes(bytes[i..i + 8].try_into().unwrap());
++        coefficient(0) + t * coefficient(8)
+     }
+ }
+ 
+@@ -42,7 +42,7 @@ fn read_pair_sample(
+     phase: std::arch::x86_64::__m128d,
+ ) -> std::arch::x86_64::__m128d {
+     use std::arch::x86_64::*;
+-    // SAFETY: x86_64必須のSSE2だけを使う。位相の折返しと生成済みlengthから
++    // SAFETY: 製品必須のAVX2を使う。位相の折返しと生成済みlengthから
+     // positionは有限の[0,65536]。各読出しは範囲検査済みの16byteセル内。
+     unsafe {
+         let position = _mm_mul_pd(phase, _mm_set_pd(b.length, a.length));
+@@ -53,22 +53,12 @@ fn read_pair_sample(
+         let at_b = b.offset + j * 16;
+         let bytes_a = &COEFFICIENTS[at_a..at_a + 16];
+         let bytes_b = &COEFFICIENTS[at_b..at_b + 16];
+-        let a = _mm_loadu_ps(bytes_a.as_ptr().cast::<f32>());
+-        let b = _mm_loadu_ps(bytes_b.as_ptr().cast::<f32>());
+-        let lo = _mm_unpacklo_ps(a, b);
+-        let hi = _mm_unpackhi_ps(a, b);
+-        let c0 = _mm_cvtps_pd(lo);
+-        let c1 = _mm_cvtps_pd(_mm_movehl_ps(lo, lo));
+-        let c2 = _mm_cvtps_pd(hi);
+-        let c3 = _mm_cvtps_pd(_mm_movehl_ps(hi, hi));
++        let a = _mm_loadu_pd(bytes_a.as_ptr().cast::<f64>());
++        let b = _mm_loadu_pd(bytes_b.as_ptr().cast::<f64>());
++        let c0 = _mm_unpacklo_pd(a, b);
++        let c1 = _mm_unpackhi_pd(a, b);
+         let t = _mm_sub_pd(position, _mm_cvtepi32_pd(indexes));
+-        _mm_add_pd(
+-            c0,
+-            _mm_mul_pd(
+-                t,
+-                _mm_add_pd(c1, _mm_mul_pd(t, _mm_add_pd(c2, _mm_mul_pd(t, c3)))),
+-            ),
+-        )
++        _mm_add_pd(c0, _mm_mul_pd(t, c1))
+     }
+ }
+ 
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 527c9a5..74177c6 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -76,7 +76,8 @@ fn detune_ratio(cents: f64) -> f64 {
+ /// 1/4周期1024区間と対称性による正弦波。入力位相は[0, 1)。実効値補正は行わない。
+ fn sine_sample(phase: f64) -> f64 {
+     let position = phase * 4.0;
+-    let quadrant = position as u32;
++    // SAFETY: 検証済みの保持位相は有限の[0,1]で、positionは[0,4]。
++    let quadrant = unsafe { position.to_int_unchecked::<i32>() };
+     let fraction = position - f64::from(quadrant);
+     // 偶数象限はfraction、奇数象限は1-fractionへ折り返す。
+     let folded = (f64::from(quadrant & 1) - fraction).abs();
+@@ -502,6 +503,12 @@ impl Oscillator {
+     fn update_sample<const SINGLE: bool>(&mut self) {
+         // generate_prepared_sampleが発音中であることを確認してから呼ぶ。
+         let count = if SINGLE { 1 } else { self.state.rendered_count };
++        // 1発振器では不要なlaneとmaskを構築せず、同じ式を直接評価する。
++        if count == 1 {
++            let next = self.state.phases[0] + self.state.phase_increments[0];
++            self.state.phases[0] = next - f64::from((next >= 1.0) as u8);
++            return;
++        }
+         for (phase, increment) in self.state.phases[..count]
+             .iter_mut()
+             .zip(&self.state.phase_increments)
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..44e1a1c 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -431,6 +431,7 @@ impl Voice {
+     /// 親が検証したOsc2・Osc3のMod設定を配送する。
+     pub fn set_phase_modulation(&mut self, depths: [f64; 2]) {
+         for (i, (&old, &new)) in self.state.phase_depths.iter().zip(&depths).enumerate() {
++            self.state.oscillator_inputs[i].phase_modulated = new != 0.0;
+             if (old != 0.0) != (new != 0.0) {
+                 self.state.oscillators_prepared &= !(1 << i);
+             }
+@@ -681,7 +682,6 @@ impl Voice {
+         let input = &mut self.state.oscillator_inputs[I];
+         input.active = true;
+         input.phase_modulation = modulation;
+-        input.phase_modulated = I < 2 && self.state.phase_depths[I] != 0.0;
+         debug_assert!(input.phase_modulated || input.phase_modulation == 0.0);
+         // SAFETY: 定常入力は親とVoiceで検証済み。設定・ノート変更で準備を失効させる。
+         if !PREPARED && self.state.oscillators_prepared & (1 << I) == 0 {

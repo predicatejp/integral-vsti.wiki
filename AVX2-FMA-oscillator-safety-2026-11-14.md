@@ -48,7 +48,7 @@ O20は発音数が4以上なら4lane、残り2laneと1要素を処理する。�
 
 O21は4声以上の全生成だけを独立helperへ分け、4セルのf64係数をAVX2で転置して読む。Miriでは4〜7声、3波形、6周波数、周期の端点と隣接値をscalarとbit比較した。全41速度は短縮0・差未検出23・悪化18で採用しない。[追加差分](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/o21-wide-band.patch)。
 
-O23は全有効Selectionでmix=0/gain=1が成立することを準備時に保持し、その場合だけ混合と倍率1を省く。既存の全Table試験に通常経路とのbit比較を加え、同じMiri条件で成功した。[追加差分](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/o23-unmixed.patch)。
+O23は全有効Selectionでmix=0/gain=1が成立することを準備時に保持し、その場合だけ混合と倍率1を省く。既存の全Table試験に通常経路とのbit比較を加え、同じMiri条件で成功した。全41速度は短縮0・差未検出35・悪化6で採用しない。[追加差分](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/o23-unmixed.patch)。
 
 V06はADAAの2階原始関数の48 byteセル読出しだけを範囲検査から生成済みテーブルの不変条件へ移す。全Tableの端点セルの存在と、折返し後の位置をそれぞれ検証した。[候補差分](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v06-adaa-bounds.patch)。対象`adaa.rs`のSHA-256は`3cc9140b5237370b8cacc96746b873181db524c7ec14e6b153cbd87bb285cf72`で、性能測定snapshotと一致する。記録には基点コミットに加えて、対象ファイルのhashと追加差分を保存した。
 

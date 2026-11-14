@@ -6,7 +6,7 @@
 
 Triangle/Square/Sawのセルを4個のf64係数から2個のf64係数へ変え、3段Hornerを`base + fraction × delta`にする。deltaは隣接するFourierサンプルの差。サンプルは従来と同じf32丸めの値、deltaはf64で保持する。格子数は`max(4096,8×最高倍音)`を4の倍数へ切上げた従来値を使用する。SineとADAA原始関数は同じ計算を使う。
 
-共有係数は16,103,200→8,051,600 bytes（15.36→7.68 MiB）。生成器と読出しが簡単になり、帯域選択・クロスフェード・符号の対称性は維持する。[生成器・読出しの差分](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/r04-linear-source.patch)。生成バイナリは同梱せず、差分を適用して`scripts/generate-wavetables.py`を実行すれば生成できる。
+共有係数は16,103,200→8,051,600 bytes（15.36→7.68 MiB）。生成器と読出しが簡単になり、帯域選択・クロスフェード・符号の対称性は維持する。[生成器・読出しの差分](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/r04-linear-source.patch)。[基準mainからの全ソース差分](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/r04-main-source.patch)を適用して`scripts/generate-wavetables.py`を実行すれば生成できる。[生成条件とSHA-256](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/r04-generation.json)。
 
 ## 音声誤差
 
@@ -36,3 +36,14 @@ Triangle/Square/Sawのセルを4個のf64係数から2個のf64係数へ変え�
 native167件中162件が成功し、5件の音声精度検査が失敗した。Fourier波形との差、ADAA参照波形との差、周波数sweepの差、sustain RMSの許容値を変更せずに保持した。帯域選択・scalar/pair一致・範囲検証は成功した。[native出力](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/r04-native-tests.log)。
 
 Miriでは全生成Tableの最大セル・端点と、scalar/pairの全帯域・クロスフェード一致の2件が成功した（1.40秒、5.90秒）。nightly-2026-10-18、AVX2/FMA、`-Zmiri-no-extra-rounding-error`を使用。[境界記録](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/miri-r04-generated_table_positions_fit_fast_integer_conversion.json)・[pair記録](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/miri-r04-paired_unison_matches_scalar_cells_and_crossfades.json)。
+
+## 速度
+
+C01との41ケース・10ブロックの対応比較で、短縮34・差未検出7・悪化0。
+
+| ケース | C01平均 ns | R04平均 ns | 平均差 ns |
+|---|---:|---:|---:|
+| slow-pad | 211.377 | 197.560 | -13.816 |
+| chain-pad | 236.990 | 223.327 | -13.664 |
+| auto-reverb-mix | 264.318 | 249.477 | -14.841 |
+| auto-chorus-depth | 258.979 | 245.762 | -13.217 |

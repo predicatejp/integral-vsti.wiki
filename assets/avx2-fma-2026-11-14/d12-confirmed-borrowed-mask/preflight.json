@@ -1,0 +1,58 @@
+{
+  "assembly": {
+    "candidate": "d12-confirmed-borrowed-mask",
+    "instructions": 830,
+    "stack": [
+      "2f6f90a:\t48 81 ec 08 03 00 00 \tsub    $0x308,%rsp",
+      "2f70277:\t4c 29 7c 24 18       \tsub    %r15,0x18(%rsp)"
+    ],
+    "stack_refs": 152,
+    "before_call": [
+      " 2f6fd7e:\tc4 e1 f9 7e c8       \tvmovq  %xmm1,%rax",
+      " 2f6fd83:\t83 e0 01             \tand    $0x1,%eax",
+      " 2f6fd86:\t48 8b 4c 24 38       \tmov    0x38(%rsp),%rcx",
+      " 2f6fd8b:\t48 d3 e0             \tshl    %cl,%rax",
+      " 2f6fd8e:\t48 8b 4c 24 40       \tmov    0x40(%rsp),%rcx",
+      " 2f6fd93:\t48 89 84 cc d0 00 00 \tmov    %rax,0xd0(%rsp,%rcx,8)",
+      " 2f6fd9a:\t00 ",
+      " 2f6fd9b:\tc4 81 7b 11 44 c6 08 \tvmovsd %xmm0,0x8(%r14,%r8,8)",
+      " 2f6fda2:\t48 8b 44 24 18       \tmov    0x18(%rsp),%rax",
+      " 2f6fda7:\t48 89 44 24 78       \tmov    %rax,0x78(%rsp)",
+      " 2f6fdac:\t48 8d 44 24 78       \tlea    0x78(%rsp),%rax",
+      " 2f6fdb1:\t48 8b 74 24 78       \tmov    0x78(%rsp),%rsi",
+      " 2f6fdb6:\t48 8b 84 24 e0 00 00 \tmov    0xe0(%rsp),%rax",
+      " 2f6fdbd:\t00 ",
+      " 2f6fdbe:\t48 89 84 24 00 01 00 \tmov    %rax,0x100(%rsp)",
+      " 2f6fdc5:\t00 ",
+      " 2f6fdc6:\tc5 f9 28 84 24 d0 00 \tvmovapd 0xd0(%rsp),%xmm0",
+      " 2f6fdcd:\t00 00 ",
+      " 2f6fdcf:\tc5 f9 29 84 24 f0 00 \tvmovapd %xmm0,0xf0(%rsp)",
+      " 2f6fdd6:\t00 00 ",
+      " 2f6fdd8:\t49 8b 3e             \tmov    (%r14),%rdi",
+      " 2f6fddb:\t48 89 da             \tmov    %rbx,%rdx",
+      " 2f6fdde:\te8 2d 15 00 00       \tcall   2f71310 <_RNvMNtCs4phFPHENl5i_8standard5synthNtB2_11Synthesizer16apply_parameters.llvm.10433286920190179666>"
+    ],
+    "source": "d12-confirmed-borrowed-mask-playback.asm"
+  },
+  "tests": [
+    {
+      "candidate": "d12-confirmed-borrowed-mask",
+      "module": "synth::tests",
+      "returncode": 0,
+      "output": "\nrunning 22 tests\ntest synth::tests::amount_only_updates_preserve_envelope_history_across_rate_and_voice_changes ... ok\ntest synth::tests::automation_updates_match_full_parameter_updates ... ok\ntest synth::tests::constant_input_series_matches_sample_processing_across_boundaries ... ok\ntest synth::tests::every_waveform_has_expected_sustain_rms ... ok\ntest synth::tests::global_effect_matches_single_sample_and_batched_processing ... ok\ntest synth::tests::increasing_polyphony_synchronizes_settings_changed_while_disabled ... ok\ntest synth::tests::individual_parameter_updates_reach_current_and_future_voices ... ok\ntest synth::tests::master_volume_scales_the_sum_of_filtered_voices_and_their_tails ... ok\ntest synth::tests::maximum_phase_modulation_stays_finite_with_high_notes_and_all_waveforms ... ok\ntest synth::tests::missing_note_ids_match_channel_and_pitch_and_invalid_notes_are_ignored ... ok\ntest synth::tests::note_controls_apply_bend_range_and_restrict_glide_to_mono ... ok\ntest synth::tests::numeric_snapshot_preserves_audio_with_mixed_signed_zero_changes ... ok\ntest synth::tests::polyphony_cycles_all_counts_and_sums_independent_notes ... ok\ntest synth::tests::polyphony_envelopes_and_unison_match_independent_oscillators ... ok\ntest synth::tests::polyphony_note_off_matches_ids_and_missing_id_channel_pitch ... ok\ntest synth::tests::polyphony_resize_stops_removed_notes_and_bounds_next_id ... ok\ntest synth::tests::reset_clears_history_and_replays_from_initial_state_with_current_settings ... ok\ntest synth::tests::retrigger_release_and_stop_preserve_amplitude_and_phase ... ok\ntest synth::tests::reused_envelopes_preserve_initial_conversion_and_expansion ... ok\ntest synth::tests::shared_panning_follows_unison_detune_and_inactive_settings ... ok\ntest synth::tests::unused_stop_is_consumed_only_after_a_valid_sample ... ok\ntest synth::tests::voice_count_tracks_allocation_release_limits_and_stop ... ok\n\ntest result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 146 filtered out; finished in 2.08s\n\n"
+    },
+    {
+      "candidate": "d12-confirmed-borrowed-mask",
+      "module": "parameters::tests",
+      "returncode": 0,
+      "output": "\nrunning 17 tests\ntest parameters::tests::change_mask_preserves_float_comparison_and_range_membership ... ok\ntest parameters::tests::controls_cover_all_steps_and_defaults ... ok\ntest parameters::tests::delay_stereo_switches_at_automation_point_in_each_slot ... ok\ntest parameters::tests::delay_triplet_and_dotted_names_match_their_durations ... ok\ntest parameters::tests::effect_fields_use_the_same_conversion_in_every_slot ... ok\ntest parameters::tests::effect_ticks_round_trip_and_preset_bypasses ... ok\ntest parameters::tests::knob_values_increase_and_round_trip_with_exact_defaults ... ok\ntest parameters::tests::logarithmic_knobs_select_meaningful_values_and_round_host_updates ... ok\ntest parameters::tests::note_controls_use_envelope_time_axis_and_ten_cent_ticks ... ok\ntest parameters::tests::polyphony_integer_control_round_trips_all_values ... ok\ntest parameters::tests::sample_positions_interpolate_only_known_continuous_intervals ... ok\ntest parameters::tests::state_stream_handles_short_transfers_and_rejects_truncation ... ok\ntest parameters::tests::time_axes_have_zero_endpoint_and_one_decade_per_hundred_ticks ... ok\ntest parameters::tests::unison_and_detune_integer_controls_round_trip ... ok\ntest parameters::tests::velocity_sensitivity_accepts_percentages_and_linear_automation ... ok\ntest parameters::tests::volume_minimum_is_silence_and_next_tick_is_minus_59_9_db ... ok\ntest parameters::tests::waveform_values_round_trip_and_reject_invalid_values ... ok\n\ntest result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.02s\n\n"
+    },
+    {
+      "candidate": "d12-confirmed-borrowed-mask",
+      "module": "effects::tests",
+      "returncode": 0,
+      "output": "\nrunning 10 tests\ntest effects::tests::blocks_match_samples_during_selection_and_clipper_changes ... ok\ntest effects::tests::clipper_transitions_finish_and_do_not_reset_dry ... ok\ntest effects::tests::compressor_automation_matches_sample_and_block_paths ... ok\ntest effects::tests::compressors_have_independent_history_and_follow_slot_order ... ok\ntest effects::tests::delay_slots_match_scalar_across_tempo_kind_and_mix_changes ... ok\ntest effects::tests::independent_slots_follow_order_with_exact_dry_latency ... ok\ntest effects::tests::off_skips_processing_and_all_dry_paths_have_three_sample_latency ... ok\ntest effects::tests::padding_blocks_preserve_history_at_every_short_length ... ok\ntest effects::tests::phaser_automation_matches_sample_and_block_paths ... ok\ntest effects::tests::swapping_adjacent_settings_changes_the_processing_order ... ok\n\ntest result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 158 filtered out; finished in 0.12s\n\n"
+    }
+  ],
+  "whole_text_equal": false
+}

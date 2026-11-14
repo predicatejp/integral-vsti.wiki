@@ -1,0 +1,61 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index 37805f7..eb7f8e4 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -119,7 +119,7 @@ impl Synthesizer {
+     /// 設定は呼出し中だけ借用し、有効な枠へ反映する。Polyphony増加時は追加枠も同期する。
+     pub fn set_parameters(&mut self, values: &[f64; parameters::COUNT]) -> bool {
+         let changes = parameters::ParameterChanges::new(values, &self.state.parameters);
+-        self.apply_parameters(values, changes)
++        self.apply_parameters(values, &changes)
+     }
+ 
+     /// 適用済み設定を基準に、代入と同時に確定した数値変更maskを受け取る。
+@@ -129,13 +129,13 @@ impl Synthesizer {
+         values: &[f64; parameters::COUNT],
+         changed: [u64; parameters::COUNT.div_ceil(64)],
+     ) -> bool {
+-        self.apply_parameters(values, parameters::ParameterChanges::from_words(changed))
++        self.apply_parameters(values, &parameters::ParameterChanges::from_words(changed))
+     }
+ 
+     fn apply_parameters(
+         &mut self,
+         values: &[f64; parameters::COUNT],
+-        changes: parameters::ParameterChanges,
++        changes: &parameters::ParameterChanges,
+     ) -> bool {
+         if !changes.any(0, parameters::COUNT) {
+             return false;
+@@ -149,7 +149,7 @@ impl Synthesizer {
+             self.state.master_gain = gain;
+             // 全体の音量だけが変わる場合は、各Voiceへの設定配送を省く。
+             if !changes.any(0, 13) && !changes.any(14, parameters::COUNT) {
+-                self.save_parameters(values, &changes);
++                self.save_parameters(values, changes);
+                 return true;
+             }
+         }
+@@ -173,11 +173,11 @@ impl Synthesizer {
+         }
+         self.state.limiter.set_enabled(values[108] >= 0.5);
+         if changes.any(31, 34) || changes.any(42, 130) {
+-            self.state.effects.set_parameters(values, &changes);
++            self.state.effects.set_parameters(values, changes);
+         }
+         // Voiceへ渡す入力が同じなら、合成後の処理だけを更新して終える。
+         if !changes.any(0, 13) && !changes.any(14, 31) && !changes.any(130, parameters::COUNT) {
+-            self.save_parameters(values, &changes);
++            self.save_parameters(values, changes);
+             return true;
+         }
+         let previous = &self.state.parameters;
+@@ -341,7 +341,7 @@ impl Synthesizer {
+                 voice.set_resonance(resonance_q);
+             }
+         }
+-        self.save_parameters(values, &changes);
++        self.save_parameters(values, changes);
+         true
+     }
+ 

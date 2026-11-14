@@ -1,0 +1,15 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index a31164c..76e1f32 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -175,7 +175,9 @@ impl Synthesizer {
+             }
+             self.state.eq.set_parameters(eq);
+         }
+-        self.state.limiter.set_enabled(values[108] >= 0.5);
++        if changes.contains(108) {
++            self.state.limiter.set_enabled(values[108] >= 0.5);
++        }
+         if changes.any(31, 34) || changes.any(42, 130) {
+             self.state.effects.set_parameters(values, &changes);
+         }

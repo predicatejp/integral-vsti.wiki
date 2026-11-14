@@ -1,0 +1,53 @@
+diff --git a/src/chorus.rs b/src/chorus.rs
+index 1dc86dd..d166a4a 100644
+--- a/src/chorus.rs
++++ b/src/chorus.rs
+@@ -165,22 +165,40 @@ impl Chorus {
+             self.state.sample_rate >= 44100.0,
+             "prepare before processing"
+         );
++        self.state.valid = (self.state.valid + 1).min(self.state.buffer.len());
++        let delays = self
++            .state
++            .sine
++            .map(|sine| (self.state.delay[0] + self.state.delay[1] * sine).max(1.0));
++        let whole = delays.map(|delay| delay as u32);
++        let fractions = std::array::from_fn(|ch| delays[ch] - f64::from(whole[ch]));
++        let whole = whole.map(|value| value as usize);
++        if whole[0] + 1 < self.state.valid && whole[1] + 1 < self.state.valid {
++            self.process_buffered_sample::<true>(input, whole, fractions)
++        } else {
++            self.process_buffered_sample::<false>(input, whole, fractions)
++        }
++    }
++
++    #[inline(always)]
++    fn process_buffered_sample<const VALID: bool>(
++        &mut self,
++        input: [f64; 2],
++        whole: [usize; 2],
++        fractions: [f64; 2],
++    ) -> [f64; 2] {
+         let state = &mut self.state;
+         let mask = state.buffer.len() - 1;
+-        state.valid = (state.valid + 1).min(state.buffer.len());
+         let mut output = input;
+         for ch in 0..2 {
+-            let delay = (state.delay[0] + state.delay[1] * state.sine[ch]).max(1.0);
+-            // 準備時の上限は2^20 sample。u64相当のusizeとの浮動小数点変換を避ける。
+-            let whole = delay as u32;
+-            let fraction = delay - f64::from(whole);
+-            let whole = whole as usize;
+-            let a = if whole < state.valid {
++            let whole = whole[ch];
++            let fraction = fractions[ch];
++            let a = if VALID || whole < state.valid {
+                 state.buffer[state.write.wrapping_sub(whole) & mask][ch]
+             } else {
+                 0.0
+             };
+-            let b = if whole + 1 < state.valid {
++            let b = if VALID || whole + 1 < state.valid {
+                 state.buffer[state.write.wrapping_sub(whole + 1) & mask][ch]
+             } else {
+                 0.0

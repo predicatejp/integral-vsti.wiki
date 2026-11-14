@@ -35,3 +35,7 @@
 標準41ケース×44.1/48/96 kHz、block=128、準備2秒＋評価4秒の123条件で、float64出力は全サンプルbit一致、float32出力のRMS/peak差も全て0。参照が無音の3条件は候補も無音。位相合わせ・時間ずらしは行わない。
 
 [123条件の音声統計](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/o09-standard-audio.json)・[Miri検証](AVX2-FMA-oscillator-safety-2026-11-14)。
+
+## DAZとの整合性
+
+元f32の全2,012,900係数を整数bitで調べ、非ゼロsubnormalは0個だった。最小非ゼロ絶対値は2^-54 = 5.551115123125783e−17（f32 bits `0x24800000`）で、f32最小normal 1.1754943508222875e−38より大きい。ゼロ係数は146,079個。したがってDAZ有効時の実行時f32→f64変換と、事前f64化との間にsubnormal入力の扱いによる差は生じない。[全係数の検査値と元データhash](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/o09-coefficient-subnormals.json)。

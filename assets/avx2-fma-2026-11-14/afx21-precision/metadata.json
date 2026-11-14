@@ -1,0 +1,46 @@
+{
+  "before_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "after_commit": "b4898ca603e078078ee6f2bd8694e6f9ada4d241",
+  "probe_sha256": "f0f91e98e61fe64d4a5e19804fdb577fa0c76e09b8ebe02b8d06515204916f19",
+  "patch_sha256": "06bcdeadf8d81e6deea9024e307a2d4b88b30b18bed1414f2abd65b89c123c49",
+  "verification": {
+    "summary": {
+      "cases": 108,
+      "frames": 10262700,
+      "bit_mismatches": 0,
+      "peak": 0.0
+    },
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "probe_sha256": "f0f91e98e61fe64d4a5e19804fdb577fa0c76e09b8ebe02b8d06515204916f19",
+    "binary_sha256": "017af0e2e3ed789d9092bca6003da1bb9080e263d61fa70a0ec1ce4505fc1698",
+    "before_sha256": "0ddbc581ddc10fefdf97f342ba287dc4fe6d3696f4cfb62c394482762e6dd78c",
+    "after_sha256": "c0cb1e5259e1f808b1c6b7e53562c2c81bf503c5d8ac4e2455320d60e1d1abe3",
+    "assembly": {
+      "before": {
+        "instructions": 122,
+        "branches": 5,
+        "ymm": 0
+      },
+      "after": {
+        "instructions": 188,
+        "branches": 9,
+        "ymm": 6
+      }
+    },
+    "assembly_codegen_units": 1,
+    "assembly_full_history_path": {
+      "before": 119,
+      "after": 103,
+      "note": "全tap有効時の直線経路。panic/cold fallbackを除く。"
+    }
+  }
+}

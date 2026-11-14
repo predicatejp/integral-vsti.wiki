@@ -1,0 +1,36 @@
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 223e52e..ca385cc 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -42,7 +42,7 @@ fn read_pair_sample(
+     phase: std::arch::x86_64::__m128d,
+ ) -> std::arch::x86_64::__m128d {
+     use std::arch::x86_64::*;
+-    // SAFETY: x86_64必須のSSE2だけを使う。位相の折返しと生成済みlengthから
++    // SAFETY: 製品必須のAVX2を使う。位相の折返しと生成済みlengthから
+     // positionは有限の[0,65536]。各読出しは範囲検査済みの16byteセル内。
+     unsafe {
+         let position = _mm_mul_pd(phase, _mm_set_pd(b.length, a.length));
+@@ -53,14 +53,14 @@ fn read_pair_sample(
+         let at_b = b.offset + j * 16;
+         let bytes_a = &COEFFICIENTS[at_a..at_a + 16];
+         let bytes_b = &COEFFICIENTS[at_b..at_b + 16];
+-        let a = _mm_loadu_ps(bytes_a.as_ptr().cast::<f32>());
+-        let b = _mm_loadu_ps(bytes_b.as_ptr().cast::<f32>());
+-        let lo = _mm_unpacklo_ps(a, b);
+-        let hi = _mm_unpackhi_ps(a, b);
+-        let c0 = _mm_cvtps_pd(lo);
+-        let c1 = _mm_cvtps_pd(_mm_movehl_ps(lo, lo));
+-        let c2 = _mm_cvtps_pd(hi);
+-        let c3 = _mm_cvtps_pd(_mm_movehl_ps(hi, hi));
++        let a = _mm256_cvtps_pd(_mm_loadu_ps(bytes_a.as_ptr().cast::<f32>()));
++        let b = _mm256_cvtps_pd(_mm_loadu_ps(bytes_b.as_ptr().cast::<f32>()));
++        let lo = _mm256_unpacklo_pd(a, b);
++        let hi = _mm256_unpackhi_pd(a, b);
++        let c0 = _mm256_castpd256_pd128(lo);
++        let c1 = _mm256_castpd256_pd128(hi);
++        let c2 = _mm256_extractf128_pd::<1>(lo);
++        let c3 = _mm256_extractf128_pd::<1>(hi);
+         let t = _mm_sub_pd(position, _mm_cvtepi32_pd(indexes));
+         _mm_add_pd(
+             c0,

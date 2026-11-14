@@ -1,0 +1,77 @@
+# d08-known-automation-mask
+ 2f6fe17:	01 00 
+ 2f6fe19:	c5 fb c2 04 06 04    	vcmpneqsd (%rsi,%rax,1),%xmm0,%xmm0
+ 2f6fe1f:	c4 c1 f9 7e c3       	vmovq  %xmm0,%r11
+ 2f6fe24:	41 83 e3 01          	and    $0x1,%r11d
+ 2f6fe28:	49 d3 e3             	shl    %cl,%r11
+ 2f6fe2b:	49 8d 42 ff          	lea    -0x1(%r10),%rax
+ 2f6fe2f:	4d 09 d8             	or     %r11,%r8
+ 2f6fe32:	4c 21 d0             	and    %r10,%rax
+ 2f6fe35:	75 c9                	jne    2f6fe00 <_RNvMs_Cs4phFPHENl5i_8standardNtB4_8Playback16generate_samples+0x4e0>
+ 2f6fe37:	45 31 d2             	xor    %r10d,%r10d
+ 2f6fe3a:	4d 85 c9             	test   %r9,%r9
+ 2f6fe3d:	74 42                	je     2f6fe81 <_RNvMs_Cs4phFPHENl5i_8standardNtB4_8Playback16generate_samples+0x561>
+ 2f6fe3f:	90                   	nop
+ 2f6fe40:	f3 49 0f bc c9       	tzcnt  %r9,%rcx
+ 2f6fe45:	48 8d 81 80 00 00 00 	lea    0x80(%rcx),%rax
+ 2f6fe4c:	48 3d 85 00 00 00    	cmp    $0x85,%rax
+ 2f6fe52:	0f 87 ab 0c 00 00    	ja     2f70b03 <_RNvMs_Cs4phFPHENl5i_8standardNtB4_8Playback16generate_samples+0x11e3>
+ 2f6fe58:	c1 e0 03             	shl    $0x3,%eax
+ 2f6fe5b:	c5 fb 10 84 07 e8 e4 	vmovsd 0x1e4e8(%rdi,%rax,1),%xmm0
+ 2f6fe62:	01 00 
+ 2f6fe64:	c5 fb c2 04 06 04    	vcmpneqsd (%rsi,%rax,1),%xmm0,%xmm0
+ 2f6fe6a:	c4 e1 f9 7e c0       	vmovq  %xmm0,%rax
+ 2f6fe6f:	83 e0 01             	and    $0x1,%eax
+ 2f6fe72:	48 d3 e0             	shl    %cl,%rax
+ 2f6fe75:	49 8d 49 ff          	lea    -0x1(%r9),%rcx
+ 2f6fe79:	49 09 c2             	or     %rax,%r10
+ 2f6fe7c:	49 21 c9             	and    %rcx,%r9
+ 2f6fe7f:	75 bf                	jne    2f6fe40 <_RNvMs_Cs4phFPHENl5i_8standardNtB4_8Playback16generate_samples+0x520>
+ 2f6fe81:	48 89 94 24 e0 00 00 	mov    %rdx,0xe0(%rsp)
+ 2f6fe88:	00 
+ 2f6fe89:	4c 89 84 24 e8 00 00 	mov    %r8,0xe8(%rsp)
+ 2f6fe90:	00 
+ 2f6fe91:	4c 89 94 24 f0 00 00 	mov    %r10,0xf0(%rsp)
+ 2f6fe98:	00 
+ 2f6fe99:	4c 89 f2             	mov    %r14,%rdx
+ 2f6fe9c:	e8 1f 15 00 00       	call   2f713c0 <_RNvMNtCs4phFPHENl5i_8standard5synthNtB2_11Synthesizer16apply_parameters.llvm.13923145011352251767>
+ 2f6fea1:	49 8b 87 38 04 00 00 	mov    0x438(%r15),%rax
+
+# d10-confirmed-automation-mask
+ 2f6fd41:	00 00 
+ 2f6fd43:	e9 68 ff ff ff       	jmp    2f6fcb0 <_RNvMs_Cs4phFPHENl5i_8standardNtB4_8Playback16generate_samples+0x3b0>
+ 2f6fd48:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+ 2f6fd4f:	00 
+ 2f6fd50:	c5 f0 57 c9          	vxorps %xmm1,%xmm1,%xmm1
+ 2f6fd54:	c5 f8 29 8c 24 d0 00 	vmovaps %xmm1,0xd0(%rsp)
+ 2f6fd5b:	00 00 
+ 2f6fd5d:	48 c7 84 24 e0 00 00 	movq   $0x0,0xe0(%rsp)
+ 2f6fd64:	00 00 00 00 00 
+ 2f6fd69:	49 81 f8 86 00 00 00 	cmp    $0x86,%r8
+ 2f6fd70:	0f 83 73 0d 00 00    	jae    2f70ae9 <_RNvMs_Cs4phFPHENl5i_8standardNtB4_8Playback16generate_samples+0x11e9>
+ 2f6fd76:	c4 81 7b c2 4c c6 08 	vcmpneqsd 0x8(%r14,%r8,8),%xmm0,%xmm1
+ 2f6fd7d:	04 
+ 2f6fd7e:	c4 e1 f9 7e c8       	vmovq  %xmm1,%rax
+ 2f6fd83:	83 e0 01             	and    $0x1,%eax
+ 2f6fd86:	48 8b 4c 24 38       	mov    0x38(%rsp),%rcx
+ 2f6fd8b:	48 d3 e0             	shl    %cl,%rax
+ 2f6fd8e:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+ 2f6fd93:	48 89 84 cc d0 00 00 	mov    %rax,0xd0(%rsp,%rcx,8)
+ 2f6fd9a:	00 
+ 2f6fd9b:	c4 81 7b 11 44 c6 08 	vmovsd %xmm0,0x8(%r14,%r8,8)
+ 2f6fda2:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+ 2f6fda7:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+ 2f6fdac:	48 8d 44 24 78       	lea    0x78(%rsp),%rax
+ 2f6fdb1:	48 8b 74 24 78       	mov    0x78(%rsp),%rsi
+ 2f6fdb6:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+ 2f6fdbd:	00 
+ 2f6fdbe:	48 89 84 24 00 01 00 	mov    %rax,0x100(%rsp)
+ 2f6fdc5:	00 
+ 2f6fdc6:	c5 f9 28 84 24 d0 00 	vmovapd 0xd0(%rsp),%xmm0
+ 2f6fdcd:	00 00 
+ 2f6fdcf:	c5 f9 29 84 24 f0 00 	vmovapd %xmm0,0xf0(%rsp)
+ 2f6fdd6:	00 00 
+ 2f6fdd8:	49 8b 3e             	mov    (%r14),%rdi
+ 2f6fddb:	48 89 da             	mov    %rbx,%rdx
+ 2f6fdde:	e8 2d 15 00 00       	call   2f71310 <_RNvMNtCs4phFPHENl5i_8standard5synthNtB2_11Synthesizer16apply_parameters.llvm.4610493015219443057>
+ 2f6fde3:	49 8b 86 38 04 00 00 	mov    0x438(%r14),%rax

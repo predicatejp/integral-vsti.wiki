@@ -1,0 +1,6 @@
+#[path="baseline/src/filter.rs"]mod before;
+#[path="effects-filter-compact/src/filter.rs"]mod compact;
+#[path="effects-filter-stereo/src/filter.rs"]mod stereo;
+pub fn before(){let mut f=before::Filter::new();for t in[before::FilterType::None,before::FilterType::LowPass1,before::FilterType::LowPass2,before::FilterType::HighPass1,before::FilterType::HighPass2,before::FilterType::BandPass1,before::FilterType::BandPass2]{std::hint::black_box(f.process_sample([1.;2],t,&before::FilterParameters{cutoff_hz:1000.,resonance_q:1.},48000.));}f.reset();}
+pub fn compact(){let mut f=compact::Filter::new();for t in[compact::FilterType::None,compact::FilterType::LowPass1,compact::FilterType::LowPass2,compact::FilterType::HighPass1,compact::FilterType::HighPass2,compact::FilterType::BandPass1,compact::FilterType::BandPass2]{std::hint::black_box(f.process_sample([1.;2],t,&compact::FilterParameters{cutoff_hz:1000.,resonance_q:1.},48000.));}f.reset();}
+pub fn stereo(){let mut f=stereo::Filter::new();for t in[stereo::FilterType::None,stereo::FilterType::LowPass1,stereo::FilterType::LowPass2,stereo::FilterType::HighPass1,stereo::FilterType::HighPass2,stereo::FilterType::BandPass1,stereo::FilterType::BandPass2]{std::hint::black_box(f.process_sample([1.;2],t,&stereo::FilterParameters{cutoff_hz:1000.,resonance_q:1.},48000.));}f.reset();}

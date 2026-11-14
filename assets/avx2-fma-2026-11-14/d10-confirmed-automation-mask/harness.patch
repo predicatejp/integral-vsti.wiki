@@ -1,0 +1,20 @@
+diff --git a/benchmarks/standard.rs b/benchmarks/standard.rs
+index 61656aa..3739a0c 100644
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -439,11 +439,12 @@ impl Playback {
+                         if index == parameters::PITCH_BEND_INDEX {
+                             s.synth.set_pitch_bend(black_box(value));
+                         } else {
++                            let mut changed = [0; parameters::COUNT.div_ceil(64)];
++                            changed[index / 64] =
++                                u64::from(s.parameters[index] != value) << (index % 64);
+                             s.parameters[index] = value;
+-                            let mut candidates = [0; parameters::COUNT.div_ceil(64)];
+-                            candidates[index / 64] = 1 << (index % 64);
+                             s.synth
+-                                .set_automated_parameters(black_box(&s.parameters), candidates);
++                                .set_automated_parameters(black_box(&s.parameters), changed);
+                         }
+                     }
+                     while let Some(event) = scenario.events.get(s.event) {

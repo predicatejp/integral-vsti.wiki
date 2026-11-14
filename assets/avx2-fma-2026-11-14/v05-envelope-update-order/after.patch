@@ -1,0 +1,32 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..556e12d 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -750,7 +750,10 @@ impl Voice {
+             );
+         }
+         let amplitude = self.state.envelope.generate_sample();
++        let active = self.state.envelope.is_active();
++        self.state.envelope.update_sample();
+         let level = self.state.cutoff_envelope.generate_sample();
++        self.state.cutoff_envelope.update_sample();
+         let cents = level * self.state.velocity_cutoff_amount;
+         // バイパス中もEnvelopeは進め、有効化したサンプルで現在値の倍率を求める。
+         if !matches!(self.state.filter_type, FilterType::None)
+@@ -762,7 +765,6 @@ impl Voice {
+             };
+             self.state.cutoff_modulation = (cents, ratio);
+         }
+-        let active = self.state.envelope.is_active();
+         let mono = std::slice::from_ref(mono_gains);
+         let mut sample = [0.0; 2];
+         let mut values = [0.0; 7];
+@@ -811,8 +813,6 @@ impl Voice {
+             },
+             sample_rate,
+         );
+-        self.state.envelope.update_sample();
+-        self.state.cutoff_envelope.update_sample();
+         if !PREPARED && active {
+             self.update_pitch_sample();
+         }

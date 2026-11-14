@@ -1,0 +1,65 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..e35e63d 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -490,22 +490,14 @@ impl Voice {
+                 }
+                 return;
+             }
+-            if self.state.oscillator_inputs[0].phase_modulated
+-                || self.state.oscillator_inputs[1].phase_modulated
+-            {
+-                self.generate_pipeline_samples(
+-                    sample_rate,
+-                    gains,
+-                    mono_gains,
+-                    rest,
+-                    #[cfg(any(windows, test))]
+-                    None,
+-                );
+-                return;
+-            }
+-            for value in rest {
+-                *value = self.generate_one_sample::<true>(sample_rate, gains, mono_gains, None);
+-            }
++            self.generate_pipeline_samples(
++                sample_rate,
++                gains,
++                mono_gains,
++                rest,
++                #[cfg(any(windows, test))]
++                None,
++            );
+         }
+     }
+ 
+@@ -538,22 +530,13 @@ impl Voice {
+                 }
+                 return;
+             }
+-            if self.state.oscillator_inputs[0].phase_modulated
+-                || self.state.oscillator_inputs[1].phase_modulated
+-            {
+-                self.generate_pipeline_samples(
+-                    sample_rate,
+-                    gains,
+-                    mono_gains,
+-                    rest,
+-                    Some(rest_caches),
+-                );
+-                return;
+-            }
+-            for (value, cache) in rest.iter_mut().zip(rest_caches) {
+-                *value =
+-                    self.generate_one_sample::<true>(sample_rate, gains, mono_gains, Some(cache));
+-            }
++            self.generate_pipeline_samples(
++                sample_rate,
++                gains,
++                mono_gains,
++                rest,
++                Some(rest_caches),
++            );
+         }
+     }
+ 
