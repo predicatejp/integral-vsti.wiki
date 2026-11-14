@@ -1,0 +1,68 @@
+{
+  "before_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "after_commit": "4d32845893ad9c73e3ed84565ad920c0060ad668",
+  "source_tree": "effects-filter-rational7",
+  "probe_sha256": "b886417b58cda449f462b7d71ae982bbcca6bc7e84fd6e68079752535092a90c",
+  "patch_sha256": "5a721f00f6825c0dbc18164d97f4e5ce64180c058a54a90696a7a0d55a64e162",
+  "verification": {
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "source_sha256": "b886417b58cda449f462b7d71ae982bbcca6bc7e84fd6e68079752535092a90c",
+    "binary_sha256": "ce04683910a412c61b854fe90c924c771a0ca52ddeb5ea744f5e2ffa6693a49b",
+    "before_sha256": "1efd48f047ce53194de7e9d21f11ba7a80e4b522d45726090308ee1e2fbd1e9d",
+    "after_sha256": "7b455f8b1da3c8696ad9b4d33bc02ff8a7dbe0435337c3548076655cd446c526",
+    "summary": {
+      "filter": {
+        "cases": 216,
+        "rms64": 0.023702590483938298,
+        "rms32": 0.03038088082666653,
+        "peak64": 0.16978204529732466,
+        "peak32": 0.25,
+        "failed": 13
+      },
+      "filter-compressor": {
+        "cases": 1,
+        "rms64": 0.00015195209557251844,
+        "rms32": 0.0001519520965884938,
+        "peak64": 0.03493491479233263,
+        "peak32": 0.034934915602207184,
+        "failed": 1
+      }
+    },
+    "coefficient_grid": {
+      "points": 100000,
+      "max_absolute": 3.037291751439852e-08,
+      "max_relative": 4.4673966556766215e-09,
+      "theta_at_max_relative": 1.4247585730565953
+    },
+    "component_tests_returncode": 0,
+    "by_amplitude": {
+      "0.25": {
+        "cases": 72,
+        "rms64": 5.9256476619974686e-08,
+        "rms32": 7.285267025190955e-08,
+        "failed": 0
+      },
+      "1": {
+        "cases": 72,
+        "rms64": 2.3702590647989874e-07,
+        "rms32": 2.914106810076382e-07,
+        "failed": 0
+      },
+      "100000": {
+        "cases": 72,
+        "rms64": 0.023702590483938298,
+        "rms32": 0.03038088082666653,
+        "failed": 13
+      }
+    }
+  }
+}

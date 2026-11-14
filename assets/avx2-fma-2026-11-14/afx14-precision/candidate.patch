@@ -1,0 +1,36 @@
+diff --git a/src/phaser.rs b/src/phaser.rs
+index 3c69a92..48ec63b 100644
+--- a/src/phaser.rs
++++ b/src/phaser.rs
+@@ -125,12 +125,26 @@ impl Phaser {
+         let [a, b] = s.coefficient;
+         let mut wet = std::array::from_fn(|ch| input[ch] + s.previous[ch] * s.parameters.feedback);
+         // 端点は直交行列。係数の線形補間中もa²+b²<=1となり、時変状態を増幅しない。
+-        for memory in &mut s.stages {
+-            for ch in 0..2 {
+-                let x = wet[ch];
+-                wet[ch] = a * x + b * memory[ch];
+-                memory[ch] = b * x - a * memory[ch];
++        // SAFETY: 対応CPUはAVX2を備える。各load/storeは左右2要素の範囲内。
++        unsafe {
++            use std::arch::x86_64::*;
++            let a = _mm256_set1_pd(a);
++            let b = _mm256_set1_pd(b);
++            let mut signal = _mm_loadu_pd(wet.as_ptr());
++            for memory in &mut s.stages {
++                let old = _mm_loadu_pd(memory.as_ptr());
++                // [memory L, wet L, memory R, wet R]。
++                let values =
++                    _mm256_set_m128d(_mm_unpackhi_pd(old, signal), _mm_unpacklo_pd(old, signal));
++                let output = _mm256_addsub_pd(
++                    _mm256_mul_pd(b, _mm256_permute_pd::<0b0101>(values)),
++                    _mm256_mul_pd(a, values),
++                );
++                let output = _mm256_permute4x64_pd::<0b11_01_10_00>(output);
++                _mm_storeu_pd(memory.as_mut_ptr(), _mm256_castpd256_pd128(output));
++                signal = _mm256_extractf128_pd::<1>(output);
+             }
++            _mm_storeu_pd(wet.as_mut_ptr(), signal);
+         }
+         s.previous = wet;
+         let output = std::array::from_fn(|ch| input[ch] + (wet[ch] - input[ch]) * s.parameters.mix);

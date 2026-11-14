@@ -1,0 +1,50 @@
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 1c328a8..f9260a4 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -28,7 +28,12 @@ impl Table {
+         let index = unsafe { position.to_int_unchecked::<i32>() };
+         let t = position - f64::from(index);
+         let at = self.offset + index as u32 as usize * 32;
+-        let bytes: &[u8; 32] = COEFFICIENTS[at..at + 32].try_into().unwrap();
++        // SAFETY: offset/lengthは生成済みのprivate Tableであり、入力から変更されない。
++        // 生成器は最大折返し位相の端点セルまで保存するため、上記indexのセル全体が有効。
++        debug_assert!(at + 32 <= COEFFICIENTS.len());
++        let bytes: &[u8; 32] = unsafe { COEFFICIENTS.get_unchecked(at..at + 32) }
++            .try_into()
++            .unwrap();
+         let coefficient = |i| f64::from_le_bytes(bytes[i..i + 8].try_into().unwrap());
+         coefficient(0) + t * (coefficient(8) + t * (coefficient(16) + t * coefficient(24)))
+     }
+@@ -43,7 +48,8 @@ fn read_pair_sample(
+ ) -> std::arch::x86_64::__m128d {
+     use std::arch::x86_64::*;
+     // SAFETY: 製品必須のAVX2を使う。位相の折返しと生成済みlengthから
+-    // positionは有限の[0,65536]。各読出しは範囲検査済みの32byteセル内。
++    // positionは有限の[0,65536]。offset/lengthは生成済みのprivate Tableのみ。
++    // 端点セルまで生成されるため、折返し位相に対応する32byteは常に範囲内。
+     unsafe {
+         let position = _mm_mul_pd(phase, _mm_set_pd(b.length, a.length));
+         let indexes = _mm_cvttpd_epi32(position);
+@@ -51,8 +57,10 @@ fn read_pair_sample(
+         let j = _mm_cvtsi128_si32(_mm_shuffle_epi32::<0x55>(indexes)) as u32 as usize;
+         let at_a = a.offset + i * 32;
+         let at_b = b.offset + j * 32;
+-        let bytes_a = &COEFFICIENTS[at_a..at_a + 32];
+-        let bytes_b = &COEFFICIENTS[at_b..at_b + 32];
++        debug_assert!(at_a + 32 <= COEFFICIENTS.len());
++        debug_assert!(at_b + 32 <= COEFFICIENTS.len());
++        let bytes_a = COEFFICIENTS.get_unchecked(at_a..at_a + 32);
++        let bytes_b = COEFFICIENTS.get_unchecked(at_b..at_b + 32);
+         let a = _mm256_loadu_pd(bytes_a.as_ptr().cast::<f64>());
+         let b = _mm256_loadu_pd(bytes_b.as_ptr().cast::<f64>());
+         let lo = _mm256_unpacklo_pd(a, b);
+@@ -249,6 +257,8 @@ mod tests {
+                 assert!((4.0..=131072.0).contains(&table.length));
+                 assert_eq!(table.length.fract(), 0.0);
+                 assert!(table.length * end <= 65536.0);
++                let endpoint = (table.length * end) as usize;
++                assert!(table.offset + (endpoint + 1) * 32 <= COEFFICIENTS.len());
+                 for phase in [0.0, end / 2.0, end] {
+                     assert!(table.read_sample(phase).is_finite());
+                 }

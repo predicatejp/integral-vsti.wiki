@@ -1,0 +1,48 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index 88d08c7..1940096 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -7,7 +7,6 @@ use crate::eq::Eq;
+ use crate::limiter::Limiter;
+ use crate::oscillator::{PanningGains, panning_gains};
+ use crate::parameters;
+-#[cfg(windows)]
+ use crate::voice::CutoffRatioCache;
+ use crate::voice::{Note, Voice};
+ 
+@@ -522,7 +521,6 @@ impl Synthesizer {
+     /// フィルタまでのVoice出力を加算する。
+     fn mix_sample(&mut self) -> [f64; 2] {
+         // 単一Voiceには再利用先がないため、共有cacheの照合自体を省く。
+-        #[cfg(windows)]
+         if self.state.used_voices > 1 {
+             return self.mix_cached_sample();
+         }
+@@ -539,7 +537,6 @@ impl Synthesizer {
+         sum
+     }
+ 
+-    #[cfg(windows)]
+     #[inline(never)]
+     fn mix_cached_sample(&mut self) -> [f64; 2] {
+         // Windows CRTの指数計算を、同じサンプル時刻のVoice間で共用する。
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..2418d53 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -35,7 +35,6 @@ pub(super) struct CutoffRatioCache {
+ }
+ 
+ impl CutoffRatioCache {
+-    #[cfg(any(windows, test))]
+     pub fn new() -> Self {
+         Self {
+             state: CutoffRatioCacheState {
+@@ -450,7 +449,6 @@ impl Voice {
+     }
+ 
+     /// 親の単サンプル合成で、同じカットオフ変調量の倍率だけを他Voiceと共用する。
+-    #[cfg(any(windows, test))]
+     #[inline(always)]
+     pub(super) fn generate_cached_sample(
+         &mut self,

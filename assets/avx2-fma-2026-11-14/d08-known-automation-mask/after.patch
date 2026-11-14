@@ -1,0 +1,152 @@
+diff --git a/benchmarks/standard.rs b/benchmarks/standard.rs
+index e62093e..61656aa 100644
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -440,7 +440,10 @@ impl Playback {
+                             s.synth.set_pitch_bend(black_box(value));
+                         } else {
+                             s.parameters[index] = value;
+-                            s.synth.set_parameters(black_box(&s.parameters));
++                            let mut candidates = [0; parameters::COUNT.div_ceil(64)];
++                            candidates[index / 64] = 1 << (index % 64);
++                            s.synth
++                                .set_automated_parameters(black_box(&s.parameters), candidates);
+                         }
+                     }
+                     while let Some(event) = scenario.events.get(s.event) {
+diff --git a/src/parameters.rs b/src/parameters.rs
+index 348b114..b82354e 100644
+--- a/src/parameters.rs
++++ b/src/parameters.rs
+@@ -130,6 +130,25 @@ impl ParameterChanges {
+         Self(words)
+     }
+ 
++    /// 呼出し元が更新した候補だけ比較する。候補外の値は既存値と同じであること。
++    #[inline]
++    pub fn from_candidates(
++        values: &[f64; COUNT],
++        previous: &[f64; COUNT],
++        candidates: [u64; COUNT.div_ceil(64)],
++    ) -> Self {
++        let mut words = [0; COUNT.div_ceil(64)];
++        for (word, mut pending) in candidates.into_iter().enumerate() {
++            while pending != 0 {
++                let bit = pending.trailing_zeros() as usize;
++                let index = word * 64 + bit;
++                pending &= pending - 1;
++                words[word] |= u64::from(values[index] != previous[index]) << bit;
++            }
++        }
++        Self(words)
++    }
++
+     /// DSPの保存値を更新するための、64項目ずつの数値変更mask。
+     #[inline]
+     pub fn words(&self) -> [u64; COUNT.div_ceil(64)] {
+@@ -1454,6 +1473,10 @@ mod tests {
+                 values[index] = a;
+                 previous[index] = b;
+                 let changes = ParameterChanges::new(&values, &previous);
++                let mut candidates = [0; COUNT.div_ceil(64)];
++                candidates[index / 64] = 1 << (index % 64);
++                let selected = ParameterChanges::from_candidates(&values, &previous, candidates);
++                assert_eq!(changes.words(), selected.words());
+                 for position in 0..COUNT {
+                     assert_eq!(changes.contains(position), index == position && a != b);
+                 }
+diff --git a/src/plugin.rs b/src/plugin.rs
+index ede5198..fd2d5ec 100644
+--- a/src/plugin.rs
++++ b/src/plugin.rs
+@@ -1215,7 +1215,11 @@ fn apply_parameters(
+             values[i] = changes[i].value_at(offset);
+         }
+     }
+-    let changed = synth.set_parameters(values);
++    let changed = if loaded {
++        synth.set_parameters(values)
++    } else {
++        synth.set_automated_parameters(values, controls)
++    };
+     if loaded {
+         plugin.processor_parameters.store(*values);
+     } else if changed {
+diff --git a/src/synth.rs b/src/synth.rs
+index 03dc5b3..a31164c 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -119,6 +119,28 @@ impl Synthesizer {
+     /// 設定は呼出し中だけ借用し、有効な枠へ反映する。Polyphony増加時は追加枠も同期する。
+     pub fn set_parameters(&mut self, values: &[f64; parameters::COUNT]) -> bool {
+         let changes = parameters::ParameterChanges::new(values, &self.state.parameters);
++        self.apply_parameters(values, changes)
++    }
++
++    /// キューが更新した項目だけ比較する。候補外の設定は既存値から変えないこと。
++    pub fn set_automated_parameters(
++        &mut self,
++        values: &[f64; parameters::COUNT],
++        candidates: [u64; parameters::COUNT.div_ceil(64)],
++    ) -> bool {
++        let changes = parameters::ParameterChanges::from_candidates(
++            values,
++            &self.state.parameters,
++            candidates,
++        );
++        self.apply_parameters(values, changes)
++    }
++
++    fn apply_parameters(
++        &mut self,
++        values: &[f64; parameters::COUNT],
++        changes: parameters::ParameterChanges,
++    ) -> bool {
+         if !changes.any(0, parameters::COUNT) {
+             return false;
+         }
+@@ -561,6 +583,44 @@ impl Synthesizer {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn automation_candidates_match_full_parameter_updates() {
++        let mut actual = Synthesizer::new();
++        assert!(actual.set_sample_rate(48000.0));
++        let mut values = parameters::sine_preset();
++        actual.set_parameters(&values);
++        let mut reference = actual.clone();
++        for first in 0..parameters::COUNT {
++            let mut candidates = [0; parameters::COUNT.div_ceil(64)];
++            for index in [
++                first,
++                (first + 63) % parameters::COUNT,
++                (first + 127) % parameters::COUNT,
++            ] {
++                values[index] = (values[index] + 0.25) % 1.0;
++                candidates[index / 64] |= 1 << (index % 64);
++            }
++            assert_eq!(
++                actual.set_automated_parameters(&values, candidates),
++                reference.set_parameters(&values)
++            );
++            assert!(!actual.set_automated_parameters(&values, candidates));
++            if first % 17 == 0 {
++                let note = Note {
++                    id: first as i32,
++                    channel: 0,
++                    pitch: 60 + (first % 12) as i16,
++                };
++                actual.note_on(note, 0.0, 0.8);
++                reference.note_on(note, 0.0, 0.8);
++            }
++            assert_eq!(actual.parameters(), reference.parameters());
++            for _ in 0..8 {
++                assert_eq!(actual.generate_sample(), reference.generate_sample());
++            }
++        }
++    }
++
+     #[test]
+     fn numeric_snapshot_preserves_audio_with_mixed_signed_zero_changes() {
+         let mut actual = super::Synthesizer::new();

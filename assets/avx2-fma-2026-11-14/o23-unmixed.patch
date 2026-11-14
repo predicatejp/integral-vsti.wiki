@@ -1,0 +1,261 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 74177c6..2277075 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -171,6 +171,8 @@ pub struct OscillatorState {
+     valid: bool,
+     /// 定常入力から求めた実ユニゾン数。未使用スロットの再利用も検出する。
+     rendered_count: usize,
++    /// 全有効帯域がmix=0/gain=1なら1。周波数・波形・ユニゾン変更時に更新する。
++    bands_unmixed: u8,
+     /// Note On時だけ進める位相用乱数。ノイズ用とは独立した状態を持つ。
+     random: Random,
+     /// ノイズ専用xoshiro256+の状態。各ユニゾンに連続する別の値を割り当てる。
+@@ -214,6 +216,7 @@ impl Oscillator {
+                 bank: [adaa::Bank::new(Waveform::Sine, 0.); 7],
+                 valid: false,
+                 rendered_count: 0,
++                bands_unmixed: 0,
+                 random: Random::new(),
+                 noise: Random::new(),
+                 note_generation: 0,
+@@ -382,21 +385,10 @@ impl Oscillator {
+             return;
+         }
+         if BANDED {
+-            let pairs = count / 2;
+-            for pair in 0..pairs {
+-                let k = pair * 2;
+-                let sample = wavetable::Selection::generate_pair_sample(
+-                    &self.state.bands[k],
+-                    &self.state.bands[k + 1],
+-                    input.waveform,
+-                    [self.state.phases[k], self.state.phases[k + 1]],
+-                );
+-                values[k..k + 2].copy_from_slice(&sample);
+-            }
+-            if count % 2 != 0 {
+-                let k = count - 1;
+-                values[k] =
+-                    self.state.bands[k].generate_sample(input.waveform, self.state.phases[k]);
++            if self.state.bands_unmixed != 0 {
++                self.generate_banded_values_sample::<true>(input.waveform, count, values);
++            } else {
++                self.generate_banded_values_sample::<false>(input.waveform, count, values);
+             }
+         } else {
+             for (value, &phase) in values[..count].iter_mut().zip(&self.state.phases) {
+@@ -405,6 +397,31 @@ impl Oscillator {
+         }
+     }
+ 
++    #[inline(always)]
++    fn generate_banded_values_sample<const UNMIXED: bool>(
++        &self,
++        waveform: Waveform,
++        count: usize,
++        values: &mut [f64; 7],
++    ) {
++        let pairs = count / 2;
++        for pair in 0..pairs {
++            let k = pair * 2;
++            let sample = wavetable::Selection::generate_pair_sample::<UNMIXED>(
++                &self.state.bands[k],
++                &self.state.bands[k + 1],
++                waveform,
++                [self.state.phases[k], self.state.phases[k + 1]],
++            );
++            values[k..k + 2].copy_from_slice(&sample);
++        }
++        if count % 2 != 0 {
++            let k = count - 1;
++            values[k] =
++                self.state.bands[k].generate_sample::<UNMIXED>(waveform, self.state.phases[k]);
++        }
++    }
++
+     #[inline(never)]
+     fn generate_antialiased_sample<const OUTPUT: bool, const SINGLE: bool>(
+         &mut self,
+@@ -437,7 +454,7 @@ impl Oscillator {
+         match wave {
+             Waveform::Sine => sine_sample(phase),
+             Waveform::Noise => 2.0 * phase - 1.0,
+-            _ => self.state.bands[k].generate_sample(wave, phase),
++            _ => self.state.bands[k].generate_sample::<false>(wave, phase),
+         }
+     }
+ 
+@@ -495,6 +512,13 @@ impl Oscillator {
+                     hz % sample_rate
+                 } / sample_rate;
+             }
++            if !matches!(input.waveform, Waveform::Sine | Waveform::Noise) {
++                self.state.bands_unmixed = u8::from(
++                    self.state.bands[..count]
++                        .iter()
++                        .all(wavetable::Selection::is_unmixed),
++                );
++            }
+             self.state.frequency_input = frequency;
+         }
+     }
+@@ -613,8 +637,8 @@ mod tests {
+                     let right = wavetable::Selection::new(wave, boundary * (1.0 + 1e-10));
+                     for n in 0..=257 {
+                         let phase = f64::from(n) / 257.0;
+-                        let a = left.generate_sample(wave, phase);
+-                        let b = right.generate_sample(wave, phase);
++                        let a = left.generate_sample::<false>(wave, phase);
++                        let b = right.generate_sample::<false>(wave, phase);
+                         assert!(a.is_finite() && b.is_finite());
+                         assert!((a - b).abs() < 1e-8);
+                     }
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index dc2c0e1..fc12e30 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -253,7 +253,7 @@ mod tests {
+                         (TAU * phase).sin()
+                     } else {
+                         crate::oscillator::wavetable::Selection::new(wave, inc)
+-                            .generate_sample(wave, phase)
++                            .generate_sample::<false>(wave, phase)
+                     };
+                     assert!((bank.read_sample(phase) - expected).abs() < 1e-6);
+                     assert!((bank.generate_sample(phase, phase, phase) - expected).abs() < 1e-6);
+@@ -328,7 +328,9 @@ mod tests {
+                     if wave == Waveform::Sine {
+                         (TAU * q).sin()
+                     } else {
+-                        selection.unwrap().generate_sample(wave, q - q.floor())
++                        selection
++                            .unwrap()
++                            .generate_sample::<false>(wave, q - q.floor())
+                     }
+                 };
+                 let mut signal = 0.0;
+diff --git a/src/oscillator/reference.rs b/src/oscillator/reference.rs
+index 097c95f..8a74e1d 100644
+--- a/src/oscillator/reference.rs
++++ b/src/oscillator/reference.rs
+@@ -53,7 +53,7 @@ pub fn raw_sample(wave: Waveform, phase: f64, increment: f64) -> f64 {
+     if wave == Waveform::Sine {
+         super::sine_sample(phase)
+     } else {
+-        wavetable::Selection::new(wave, increment).generate_sample(wave, phase)
++        wavetable::Selection::new(wave, increment).generate_sample::<false>(wave, phase)
+     }
+ }
+ 
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 1c328a8..5a98d78 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -126,10 +126,22 @@ impl Selection {
+         }
+     }
+ 
++    /// クロスフェードもNyquist付近の減衰も不要な定常入力。
++    pub fn is_unmixed(&self) -> bool {
++        self.mix == 0.0 && self.gain == 1.0
++    }
++
+     /// 同一時刻の2ユニゾンを並列に読む。各位相は有限の[0,1]。
++    /// UNMIXED=trueでは両Selectionがis_unmixed()を満たすこと。
+     #[inline(always)]
+-    pub fn generate_pair_sample(a: &Self, b: &Self, wave: Waveform, phases: [f64; 2]) -> [f64; 2] {
++    pub fn generate_pair_sample<const UNMIXED: bool>(
++        a: &Self,
++        b: &Self,
++        wave: Waveform,
++        phases: [f64; 2],
++    ) -> [f64; 2] {
+         use std::arch::x86_64::*;
++        debug_assert!(!UNMIXED || (a.is_unmixed() && b.is_unmixed()));
+         // SAFETY: x86_64必須のSSE2。load/storeは2要素の配列内。
+         unsafe {
+             let phase = _mm_loadu_pd(phases.as_ptr());
+@@ -146,7 +158,7 @@ impl Selection {
+                 _mm_sub_pd(quarter, _mm_andnot_pd(sign_bit, _mm_sub_pd(half, quarter)))
+             };
+             let mut value = read_pair_sample(a.hi, b.hi, folded);
+-            if a.mix != 0.0 || b.mix != 0.0 {
++            if !UNMIXED && (a.mix != 0.0 || b.mix != 0.0) {
+                 let mix = _mm_set_pd(b.mix, a.mix);
+                 let low = read_pair_sample(a.lo, b.lo, folded);
+                 let blended = _mm_add_pd(value, _mm_mul_pd(_mm_sub_pd(low, value), mix));
+@@ -154,16 +166,22 @@ impl Selection {
+                 value = _mm_or_pd(_mm_and_pd(changed, blended), _mm_andnot_pd(changed, value));
+             }
+             let signs = _mm_and_pd(sign_bit, _mm_sub_pd(half_cycle, phase));
+-            let gain = _mm_or_pd(_mm_set_pd(b.gain, a.gain), signs);
++            let value = if UNMIXED {
++                _mm_xor_pd(value, signs)
++            } else {
++                let gain = _mm_or_pd(_mm_set_pd(b.gain, a.gain), signs);
++                _mm_mul_pd(value, gain)
++            };
+             let mut result = [0.0; 2];
+-            _mm_storeu_pd(result.as_mut_ptr(), _mm_mul_pd(value, gain));
++            _mm_storeu_pd(result.as_mut_ptr(), value);
+             result
+         }
+     }
+ 
+     /// phaseは発振器の保持位相または変調後の、有限の[0,1]。
+     #[inline(always)] // 帯域別のユニゾンループ内へ展開し、サンプルごとの呼出しを省く。
+-    pub fn generate_sample(&self, wave: Waveform, phase: f64) -> f64 {
++    pub fn generate_sample<const UNMIXED: bool>(&self, wave: Waveform, phase: f64) -> f64 {
++        debug_assert!(!UNMIXED || self.is_unmixed());
+         let half = 0.5 - (phase - 0.5).abs();
+         let folded = if wave == Waveform::Sawtooth {
+             half
+@@ -171,10 +189,14 @@ impl Selection {
+             0.25 - (half - 0.25).abs()
+         };
+         let mut value = self.hi.read_sample(folded);
+-        if self.mix != 0.0 {
++        if !UNMIXED && self.mix != 0.0 {
+             value += (self.lo.read_sample(folded) - value) * self.mix;
+         }
+-        value * (self.gain.copysign(0.5 - phase))
++        if UNMIXED {
++            f64::from_bits(value.to_bits() ^ ((0.5 - phase).to_bits() & (1 << 63)))
++        } else {
++            value * (self.gain.copysign(0.5 - phase))
++        }
+     }
+ }
+ 
+@@ -225,12 +247,27 @@ mod tests {
+                             f64::from(n) / f64::from(steps),
+                             f64::from((n * 137) % (steps + 1)) / f64::from(steps),
+                         ];
+-                        let actual = Selection::generate_pair_sample(&a, &b, wave, phases);
++                        let actual = Selection::generate_pair_sample::<false>(&a, &b, wave, phases);
+                         let expected = [
+-                            a.generate_sample(wave, phases[0]),
+-                            b.generate_sample(wave, phases[1]),
++                            a.generate_sample::<false>(wave, phases[0]),
++                            b.generate_sample::<false>(wave, phases[1]),
+                         ];
+                         assert_eq!(actual.map(f64::to_bits), expected.map(f64::to_bits));
++                        if a.is_unmixed() && b.is_unmixed() {
++                            assert_eq!(
++                                Selection::generate_pair_sample::<true>(&a, &b, wave, phases)
++                                    .map(f64::to_bits),
++                                expected.map(f64::to_bits)
++                            );
++                            assert_eq!(
++                                a.generate_sample::<true>(wave, phases[0]).to_bits(),
++                                expected[0].to_bits()
++                            );
++                            assert_eq!(
++                                b.generate_sample::<true>(wave, phases[1]).to_bits(),
++                                expected[1].to_bits()
++                            );
++                        }
+                     }
+                 }
+             }

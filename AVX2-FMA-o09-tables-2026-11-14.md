@@ -29,3 +29,9 @@
 [全係数検査の件数・SHA-256・容量](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/o09-coefficient-values.json)。
 
 [全41条件の対応t検定・前後/差の統計量](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/o09-performance.csv)。
+
+## 音声とメモリ安全性
+
+標準41ケース×44.1/48/96 kHz、block=128、準備2秒＋評価4秒の123条件で、float64出力は全サンプルbit一致、float32出力のRMS/peak差も全て0。参照が無音の3条件は候補も無音。位相合わせ・時間ずらしは行わない。
+
+[123条件の音声統計](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/o09-standard-audio.json)・[Miri検証](AVX2-FMA-oscillator-safety-2026-11-14)。

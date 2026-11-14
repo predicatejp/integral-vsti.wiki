@@ -1,0 +1,42 @@
+{
+  "candidate": "d05-slot-update-guard",
+  "commit": "39e224a20a9616ec8243da5b92cf59634d47b28f",
+  "assembly": [
+    {
+      "candidate": "a01-avx2-fma",
+      "instructions": 1633,
+      "stack": [
+        "2f64efa:\t48 81 ec c8 00 00 00 \tsub    $0xc8,%rsp",
+        "2f64f14:\t48 89 94 24 a0 00 00 \tmov    %rdx,0xa0(%rsp)"
+      ],
+      "stack_references": 232,
+      "calls": 63,
+      "conditional_branches": 168
+    },
+    {
+      "candidate": "d05-slot-update-guard",
+      "instructions": 1641,
+      "stack": [
+        "2f64efa:\t48 81 ec d8 00 00 00 \tsub    $0xd8,%rsp",
+        "2f64f14:\t48 89 54 24 50       \tmov    %rdx,0x50(%rsp)"
+      ],
+      "stack_references": 234,
+      "calls": 63,
+      "conditional_branches": 174
+    }
+  ],
+  "tests": [
+    {
+      "candidate": "d05-slot-update-guard",
+      "module": "effects::tests",
+      "returncode": 0,
+      "output": "\nrunning 10 tests\ntest effects::tests::blocks_match_samples_during_selection_and_clipper_changes ... ok\ntest effects::tests::clipper_transitions_finish_and_do_not_reset_dry ... ok\ntest effects::tests::compressor_automation_matches_sample_and_block_paths ... ok\ntest effects::tests::compressors_have_independent_history_and_follow_slot_order ... ok\ntest effects::tests::delay_slots_match_scalar_across_tempo_kind_and_mix_changes ... ok\ntest effects::tests::independent_slots_follow_order_with_exact_dry_latency ... ok\ntest effects::tests::off_skips_processing_and_all_dry_paths_have_three_sample_latency ... ok\ntest effects::tests::padding_blocks_preserve_history_at_every_short_length ... ok\ntest effects::tests::phaser_automation_matches_sample_and_block_paths ... ok\ntest effects::tests::swapping_adjacent_settings_changes_the_processing_order ... ok\n\ntest result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.12s\n\n"
+    },
+    {
+      "candidate": "d05-slot-update-guard",
+      "module": "synth::tests",
+      "returncode": 0,
+      "output": "\nrunning 21 tests\ntest synth::tests::amount_only_updates_preserve_envelope_history_across_rate_and_voice_changes ... ok\ntest synth::tests::constant_input_series_matches_sample_processing_across_boundaries ... ok\ntest synth::tests::every_waveform_has_expected_sustain_rms ... ok\ntest synth::tests::global_effect_matches_single_sample_and_batched_processing ... ok\ntest synth::tests::increasing_polyphony_synchronizes_settings_changed_while_disabled ... ok\ntest synth::tests::individual_parameter_updates_reach_current_and_future_voices ... ok\ntest synth::tests::master_volume_scales_the_sum_of_filtered_voices_and_their_tails ... ok\ntest synth::tests::maximum_phase_modulation_stays_finite_with_high_notes_and_all_waveforms ... ok\ntest synth::tests::missing_note_ids_match_channel_and_pitch_and_invalid_notes_are_ignored ... ok\ntest synth::tests::note_controls_apply_bend_range_and_restrict_glide_to_mono ... ok\ntest synth::tests::numeric_snapshot_preserves_audio_with_mixed_signed_zero_changes ... ok\ntest synth::tests::polyphony_cycles_all_counts_and_sums_independent_notes ... ok\ntest synth::tests::polyphony_envelopes_and_unison_match_independent_oscillators ... ok\ntest synth::tests::polyphony_note_off_matches_ids_and_missing_id_channel_pitch ... ok\ntest synth::tests::polyphony_resize_stops_removed_notes_and_bounds_next_id ... ok\ntest synth::tests::reset_clears_history_and_replays_from_initial_state_with_current_settings ... ok\ntest synth::tests::retrigger_release_and_stop_preserve_amplitude_and_phase ... ok\ntest synth::tests::reused_envelopes_preserve_initial_conversion_and_expansion ... ok\ntest synth::tests::shared_panning_follows_unison_detune_and_inactive_settings ... ok\ntest synth::tests::unused_stop_is_consumed_only_after_a_valid_sample ... ok\ntest synth::tests::voice_count_tracks_allocation_release_limits_and_stop ... ok\n\ntest result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 146 filtered out; finished in 1.96s\n\n"
+    }
+  ]
+}

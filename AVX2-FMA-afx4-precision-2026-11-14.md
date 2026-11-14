@@ -19,7 +19,7 @@ AFX4とAFX1の大振幅40条件を直接比較したところ、f64/f32の数値
 
 既存の対象コンポーネント単体テスト3件が合格。
 
-静的命令数は性能測定とは区別する。`process_sample`本体の機械命令を、数字を含むmnemonicまで集計した。
+静的asm probeは`codegen-units=1`で生成し、命令数は性能測定とは区別する。`process_sample`本体の機械命令を、数字を含むmnemonicまで集計した。
 基準 104 → 試作 69 命令。
 
 [全ケースCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx4-precision/measurements.csv)、[構成・source/binary hash](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx4-precision/metadata.json)、[変更patch](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx4-precision/candidate.patch)、[比較用Rustソース](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx4-precision/eq-simd-audio.rs)。

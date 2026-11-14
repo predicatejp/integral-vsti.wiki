@@ -1,0 +1,112 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index 88d08c7..67564ee 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -7,7 +7,6 @@ use crate::eq::Eq;
+ use crate::limiter::Limiter;
+ use crate::oscillator::{PanningGains, panning_gains};
+ use crate::parameters;
+-#[cfg(windows)]
+ use crate::voice::CutoffRatioCache;
+ use crate::voice::{Note, Voice};
+ 
+@@ -401,7 +400,6 @@ impl Synthesizer {
+         if self.state.unused_pending {
+             self.update_unused_sample();
+         }
+-        #[cfg(windows)]
+         if self.state.used_voices > 1
+             && parameters::plain_for::<9>(self.state.parameters[9]) != 0.0
+             && parameters::plain_for::<19>(self.state.parameters[19]) != 0.0
+@@ -442,7 +440,6 @@ impl Synthesizer {
+     }
+ 
+     /// 32サンプルごとにVoiceを巡回し、同時刻のカットオフ倍率を共用する。
+-    #[cfg(windows)]
+     fn mix_cached_samples(&mut self, output: &mut [[f64; 2]]) {
+         let Some((first, rest)) = self.state.voices[..self.state.used_voices].split_first_mut()
+         else {
+@@ -522,7 +519,6 @@ impl Synthesizer {
+     /// フィルタまでのVoice出力を加算する。
+     fn mix_sample(&mut self) -> [f64; 2] {
+         // 単一Voiceには再利用先がないため、共有cacheの照合自体を省く。
+-        #[cfg(windows)]
+         if self.state.used_voices > 1 {
+             return self.mix_cached_sample();
+         }
+@@ -539,7 +535,6 @@ impl Synthesizer {
+         sum
+     }
+ 
+-    #[cfg(windows)]
+     #[inline(never)]
+     fn mix_cached_sample(&mut self) -> [f64; 2] {
+         // Windows CRTの指数計算を、同じサンプル時刻のVoice間で共用する。
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..1d12fa2 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -35,7 +35,6 @@ pub(super) struct CutoffRatioCache {
+ }
+ 
+ impl CutoffRatioCache {
+-    #[cfg(any(windows, test))]
+     pub fn new() -> Self {
+         Self {
+             state: CutoffRatioCacheState {
+@@ -450,7 +449,6 @@ impl Voice {
+     }
+ 
+     /// 親の単サンプル合成で、同じカットオフ変調量の倍率だけを他Voiceと共用する。
+-    #[cfg(any(windows, test))]
+     #[inline(always)]
+     pub(super) fn generate_cached_sample(
+         &mut self,
+@@ -493,14 +491,7 @@ impl Voice {
+             if self.state.oscillator_inputs[0].phase_modulated
+                 || self.state.oscillator_inputs[1].phase_modulated
+             {
+-                self.generate_pipeline_samples(
+-                    sample_rate,
+-                    gains,
+-                    mono_gains,
+-                    rest,
+-                    #[cfg(any(windows, test))]
+-                    None,
+-                );
++                self.generate_pipeline_samples(sample_rate, gains, mono_gains, rest, None);
+                 return;
+             }
+             for value in rest {
+@@ -510,7 +501,6 @@ impl Voice {
+     }
+ 
+     /// 最大32サンプルについて、同じ時刻のカットオフ倍率を他Voiceと共用する。
+-    #[cfg(any(windows, test))]
+     pub(super) fn generate_cached_samples(
+         &mut self,
+         sample_rate: f64,
+@@ -565,7 +555,7 @@ impl Voice {
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
+         output: &mut [[f64; 2]],
+-        #[cfg(any(windows, test))] mut shared_cutoffs: Option<&mut [CutoffRatioCache]>,
++        mut shared_cutoffs: Option<&mut [CutoffRatioCache]>,
+     ) {
+         if !(sample_rate.is_finite() && sample_rate > 0.0) {
+             output.fill([0.0; 2]);
+@@ -637,14 +627,11 @@ impl Voice {
+             for (n, sample) in rest.iter_mut().enumerate() {
+                 let cents = cutoffs[n];
+                 if cents != self.state.cutoff_modulation.0 {
+-                    #[cfg(any(windows, test))]
+                     let ratio = match shared_cutoffs.as_deref_mut() {
+                         // 共有入口の区間は32サンプル以下で、先頭分を除いた同じ長さ。
+                         Some(caches) => caches[n].ratio(cents),
+                         None => 2.0_f64.powf(cents / 1200.0),
+                     };
+-                    #[cfg(not(any(windows, test)))]
+-                    let ratio = 2.0_f64.powf(cents / 1200.0);
+                     self.state.cutoff_modulation = (cents, ratio);
+                 }
+                 *sample = self.state.filter.process_sample(

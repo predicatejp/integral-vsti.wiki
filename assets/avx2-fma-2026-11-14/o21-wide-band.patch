@@ -1,0 +1,219 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 74177c6..902eec7 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -382,6 +382,10 @@ impl Oscillator {
+             return;
+         }
+         if BANDED {
++            if count >= 4 {
++                self.generate_wide_bandlimited_sample(input.waveform, values);
++                return;
++            }
+             let pairs = count / 2;
+             for pair in 0..pairs {
+                 let k = pair * 2;
+@@ -405,6 +409,32 @@ impl Oscillator {
+         }
+     }
+ 
++    /// 4声以上の帯域波形をまとめて生成し、通常の2声ループのレジスター割当を保つ。
++    #[inline(never)]
++    fn generate_wide_bandlimited_sample(&self, waveform: Waveform, values: &mut [f64; 7]) {
++        let count = self.state.rendered_count;
++        debug_assert!((4..=7).contains(&count));
++        let sample = wavetable::Selection::generate_quad_sample(
++            self.state.bands[..4].try_into().unwrap(),
++            waveform,
++            self.state.phases[..4].try_into().unwrap(),
++        );
++        values[..4].copy_from_slice(&sample);
++        if count >= 6 {
++            let pair = wavetable::Selection::generate_pair_sample(
++                &self.state.bands[4],
++                &self.state.bands[5],
++                waveform,
++                [self.state.phases[4], self.state.phases[5]],
++            );
++            values[4..6].copy_from_slice(&pair);
++        }
++        if count % 2 != 0 {
++            let k = count - 1;
++            values[k] = self.state.bands[k].generate_sample(waveform, self.state.phases[k]);
++        }
++    }
++
+     #[inline(never)]
+     fn generate_antialiased_sample<const OUTPUT: bool, const SINGLE: bool>(
+         &mut self,
+@@ -526,6 +556,50 @@ mod tests {
+ 
+     const BANDLIMITED: [Waveform; 3] = [Waveform::Triangle, Waveform::Square, Waveform::Sawtooth];
+ 
++    #[test]
++    fn wide_band_generation_matches_scalar_samples() {
++        for waveform in BANDLIMITED {
++            for count in 4..=7 {
++                for hz in [0.0, 55.0, 440.0, 4000.0, 10000.0, 20000.0] {
++                    let mut oscillator = Oscillator::new();
++                    let input = OscillatorInput {
++                        waveform,
++                        frequency_hz: hz,
++                        unison_voices: count,
++                        detune_cents: 25.0,
++                        ..test_input()
++                    };
++                    // SAFETY: 入力は有効、レートは正の有限値。
++                    unsafe {
++                        oscillator.prepare_sample(&input, 44100.0);
++                    }
++                    for shift in 0..7 {
++                        oscillator.state.phases = std::array::from_fn(|k| {
++                            [
++                                0.0,
++                                0.25,
++                                0.5,
++                                0.75,
++                                1.0,
++                                1.0_f64.next_down(),
++                                f64::MIN_POSITIVE,
++                            ][(k + shift) % 7]
++                        });
++                        let sentinel = f64::from_bits(0x7ff8_0000_0000_0123);
++                        let mut expected = [sentinel; 7];
++                        for (k, value) in expected[..count as usize].iter_mut().enumerate() {
++                            *value = oscillator.state.bands[k]
++                                .generate_sample(waveform, oscillator.state.phases[k]);
++                        }
++                        let mut actual = [sentinel; 7];
++                        oscillator.generate_wide_bandlimited_sample(waveform, &mut actual);
++                        assert_eq!(actual.map(f64::to_bits), expected.map(f64::to_bits));
++                    }
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn single_voice_path_preserves_samples_and_state_at_changes() {
+         for waveform in [
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 1c328a8..5551f18 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -72,6 +72,53 @@ fn read_pair_sample(
+     }
+ }
+ 
++/// 同一時刻の4ユニゾンを同じHorner順で評価する。
++#[inline]
++fn read_quad_sample(
++    tables: [&Table; 4],
++    phase: std::arch::x86_64::__m256d,
++) -> std::arch::x86_64::__m256d {
++    use std::arch::x86_64::*;
++    // SAFETY: 製品必須のAVX2を使用する。各位置は有限の[0,65536]でi32へ収まり、
++    // 係数の各loadは範囲検査済み32byteセル、indexのstoreは4要素配列内にある。
++    unsafe {
++        let lengths = _mm256_set_pd(
++            tables[3].length,
++            tables[2].length,
++            tables[1].length,
++            tables[0].length,
++        );
++        let position = _mm256_mul_pd(phase, lengths);
++        let indexes = _mm256_cvttpd_epi32(position);
++        let mut at = [0_i32; 4];
++        _mm_storeu_si128(at.as_mut_ptr().cast(), indexes);
++        let rows: [__m256d; 4] = std::array::from_fn(|k| {
++            let start = tables[k].offset + at[k] as u32 as usize * 32;
++            let bytes = &COEFFICIENTS[start..start + 32];
++            _mm256_loadu_pd(bytes.as_ptr().cast())
++        });
++        let lo0 = _mm256_unpacklo_pd(rows[0], rows[1]);
++        let lo1 = _mm256_unpacklo_pd(rows[2], rows[3]);
++        let hi0 = _mm256_unpackhi_pd(rows[0], rows[1]);
++        let hi1 = _mm256_unpackhi_pd(rows[2], rows[3]);
++        let c0 = _mm256_permute2f128_pd::<0x20>(lo0, lo1);
++        let c1 = _mm256_permute2f128_pd::<0x20>(hi0, hi1);
++        let c2 = _mm256_permute2f128_pd::<0x31>(lo0, lo1);
++        let c3 = _mm256_permute2f128_pd::<0x31>(hi0, hi1);
++        let t = _mm256_sub_pd(position, _mm256_cvtepi32_pd(indexes));
++        _mm256_add_pd(
++            c0,
++            _mm256_mul_pd(
++                t,
++                _mm256_add_pd(
++                    c1,
++                    _mm256_mul_pd(t, _mm256_add_pd(c2, _mm256_mul_pd(t, c3))),
++                ),
++            ),
++        )
++    }
++}
++
+ fn tables(wave: Waveform) -> &'static [Table] {
+     match wave {
+         Waveform::Sawtooth => &data::SAW,
+@@ -161,6 +208,61 @@ impl Selection {
+         }
+     }
+ 
++    /// 同一時刻の4ユニゾンを並列に読む。各位相は有限の[0,1]。
++    #[inline(always)]
++    pub fn generate_quad_sample(
++        selections: &[Self; 4],
++        wave: Waveform,
++        phases: &[f64; 4],
++    ) -> [f64; 4] {
++        use std::arch::x86_64::*;
++        // SAFETY: 製品必須のAVX2。load/storeは4要素の配列内。
++        unsafe {
++            let phase = _mm256_loadu_pd(phases.as_ptr());
++            let half_cycle = _mm256_set1_pd(0.5);
++            let sign_bit = _mm256_set1_pd(-0.0);
++            let half = _mm256_sub_pd(
++                half_cycle,
++                _mm256_andnot_pd(sign_bit, _mm256_sub_pd(phase, half_cycle)),
++            );
++            let folded = if wave == Waveform::Sawtooth {
++                half
++            } else {
++                let quarter = _mm256_set1_pd(0.25);
++                _mm256_sub_pd(
++                    quarter,
++                    _mm256_andnot_pd(sign_bit, _mm256_sub_pd(half, quarter)),
++                )
++            };
++            let mut value = read_quad_sample(selections.each_ref().map(|s| s.hi), folded);
++            if selections.iter().any(|s| s.mix != 0.0) {
++                let mix = _mm256_set_pd(
++                    selections[3].mix,
++                    selections[2].mix,
++                    selections[1].mix,
++                    selections[0].mix,
++                );
++                let low = read_quad_sample(selections.each_ref().map(|s| s.lo), folded);
++                let blended = _mm256_add_pd(value, _mm256_mul_pd(_mm256_sub_pd(low, value), mix));
++                let changed = _mm256_cmp_pd::<_CMP_NEQ_UQ>(mix, _mm256_setzero_pd());
++                value = _mm256_blendv_pd(value, blended, changed);
++            }
++            let signs = _mm256_and_pd(sign_bit, _mm256_sub_pd(half_cycle, phase));
++            let gain = _mm256_or_pd(
++                _mm256_set_pd(
++                    selections[3].gain,
++                    selections[2].gain,
++                    selections[1].gain,
++                    selections[0].gain,
++                ),
++                signs,
++            );
++            let mut result = [0.0; 4];
++            _mm256_storeu_pd(result.as_mut_ptr(), _mm256_mul_pd(value, gain));
++            result
++        }
++    }
++
+     /// phaseは発振器の保持位相または変調後の、有限の[0,1]。
+     #[inline(always)] // 帯域別のユニゾンループ内へ展開し、サンプルごとの呼出しを省く。
+     pub fn generate_sample(&self, wave: Waveform, phase: f64) -> f64 {

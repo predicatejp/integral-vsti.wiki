@@ -1,0 +1,40 @@
+{
+  "command": [
+    "cargo",
+    "+nightly-2026-10-18",
+    "miri",
+    "test",
+    "--offline",
+    "--manifest-path",
+    "<experiment>/miri-v06/Cargo.toml",
+    "oscillator::adaa::tests::folded_lookup_covers_valid_phase_endpoints",
+    "--",
+    "--exact",
+    "--test-threads=1"
+  ],
+  "environment": {
+    "CARGO_HOME": "<cargo-cache>",
+    "XDG_CACHE_HOME": "<miri-cache>",
+    "MIRIFLAGS": "-Zmiri-no-extra-rounding-error",
+    "RUSTFLAGS": "-C target-feature=+avx2,+fma"
+  },
+  "source_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "started_utc": "2026-11-14T03:44:36.601073+00:00",
+  "finished_utc": "2026-11-14T03:44:37.827604+00:00",
+  "seconds": 1.2265431843698025,
+  "exit_code": 0,
+  "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "source_status": "tracked modification on source_commit",
+  "tested_adaa_sha256": "3cc9140b5237370b8cacc96746b873181db524c7ec14e6b153cbd87bb285cf72",
+  "performance_snapshot_adaa_sha256": "3cc9140b5237370b8cacc96746b873181db524c7ec14e6b153cbd87bb285cf72",
+  "source_patch": "diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs\nindex dc2c0e1..4110bbe 100644\n--- a/src/oscillator/adaa.rs\n+++ b/src/oscillator/adaa.rs\n@@ -118,7 +118,10 @@ impl Table {\n     #[inline]\n     fn coefficients(self, i: usize) -> [f64; 6] {\n         let at = (self.offset + 6 * i) * 8;\n-        let bytes = &SECOND[at..at + 48];\n+        // SAFETY: loc produces a cell index at or before this generated table's\n+        // endpoint. Every immutable table includes that complete 48-byte cell;\n+        // all_primitive_tables_include_the_endpoint_cell verifies the asset bounds.\n+        let bytes = unsafe { SECOND.get_unchecked(at..at + 48) };\n         std::array::from_fn(|k| f64::from_le_bytes(bytes[k * 8..k * 8 + 8].try_into().unwrap()))\n     }\n     fn p1<const FOLDED: bool>(self, q: f64) -> f64 {\n"
+}

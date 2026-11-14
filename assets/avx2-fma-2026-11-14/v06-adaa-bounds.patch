@@ -1,0 +1,16 @@
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index dc2c0e1..4110bbe 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -118,7 +118,10 @@ impl Table {
+     #[inline]
+     fn coefficients(self, i: usize) -> [f64; 6] {
+         let at = (self.offset + 6 * i) * 8;
+-        let bytes = &SECOND[at..at + 48];
++        // SAFETY: loc produces a cell index at or before this generated table's
++        // endpoint. Every immutable table includes that complete 48-byte cell;
++        // all_primitive_tables_include_the_endpoint_cell verifies the asset bounds.
++        let bytes = unsafe { SECOND.get_unchecked(at..at + 48) };
+         std::array::from_fn(|k| f64::from_le_bytes(bytes[k * 8..k * 8 + 8].try_into().unwrap()))
+     }
+     fn p1<const FOLDED: bool>(self, q: f64) -> f64 {

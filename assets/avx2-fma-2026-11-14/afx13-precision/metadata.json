@@ -1,0 +1,61 @@
+{
+  "before_commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "after_commit": "38006c7dacb0b1732ea7212c95f9bdc770d8651e",
+  "verification": {
+    "summary": {
+      "cases": 270,
+      "pair_frames": 16929000,
+      "bit_mismatches": 0,
+      "peak": 0.0
+    },
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "target-feature=+avx2,+fma"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "probe_sha256": "ead8c05879f5b22ed0c090961565479f9f4453e318cfcb988b48d2ce0efd7298",
+    "binary_sha256": "73ec767b7f6179ab9ca9a779c280540029e02d667bd9046e6b88f84e4d4642f6",
+    "before_sha256": "1efd48f047ce53194de7e9d21f11ba7a80e4b522d45726090308ee1e2fbd1e9d",
+    "after_sha256": "a29b5595fec0148fc9e5fbad194b36f6303c12f4dbba1d06d276ff7bd3a99c2f",
+    "assembly": {
+      "before": {
+        "instructions": 664,
+        "ymm_instructions": 18,
+        "fma": 0
+      },
+      "after": {
+        "instructions": 951,
+        "ymm_instructions": 114,
+        "fma": 0
+      }
+    },
+    "assembly_codegen_units": 1,
+    "tests": {
+      "native_passed": 169,
+      "miri_passed": 1,
+      "miri_flags": "-Zmiri-no-extra-rounding-error",
+      "miri_toolchain": "nightly-2026-10-18",
+      "miri_seconds": 21.38
+    },
+    "after_commit": "38006c7dacb0b1732ea7212c95f9bdc770d8651e"
+  },
+  "miri_initial_attempt": {
+    "no_extra_rounding_error": false,
+    "result": "Numerical comparison failed at independent transcendental evaluations; no memory-access violation reported.",
+    "tan_bits_8_evaluations": [
+      4589806355520157616,
+      4589806355520157617,
+      4589806355520157616,
+      4589806355520157617,
+      4589806355520157615,
+      4589806355520157615,
+      4589806355520157619,
+      4589806355520157616
+    ]
+  }
+}

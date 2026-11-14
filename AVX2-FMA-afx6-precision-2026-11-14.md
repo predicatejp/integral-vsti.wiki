@@ -14,7 +14,7 @@ Size0.5/1/2、Damping500/6000/20000Hz、Decay0.1/10秒。prepare上限とその�
 
 既存の対象コンポーネント単体テスト4件が合格。
 
-静的命令数は性能測定とは区別する。`process_sample`本体の機械命令を、数字を含むmnemonicまで集計した。
+静的asm probeは`codegen-units=1`で生成し、命令数は性能測定とは区別する。`process_sample`本体の機械命令を、数字を含むmnemonicまで集計した。
 基準 323 → 試作 319 命令。
 
 [全ケースCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx6-precision/measurements.csv)、[構成・source/binary hash](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx6-precision/metadata.json)、[変更patch](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx6-precision/candidate.patch)、[比較用Rustソース](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx6-precision/reverb-packed-audio.rs)。

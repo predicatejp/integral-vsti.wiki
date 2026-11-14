@@ -1,0 +1,31 @@
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 1c328a8..c32465b 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -30,7 +30,10 @@ impl Table {
+         let at = self.offset + index as u32 as usize * 32;
+         let bytes: &[u8; 32] = COEFFICIENTS[at..at + 32].try_into().unwrap();
+         let coefficient = |i| f64::from_le_bytes(bytes[i..i + 8].try_into().unwrap());
+-        coefficient(0) + t * (coefficient(8) + t * (coefficient(16) + t * coefficient(24)))
++        coefficient(24)
++            .mul_add(t, coefficient(16))
++            .mul_add(t, coefficient(8))
++            .mul_add(t, coefficient(0))
+     }
+ }
+ 
+@@ -62,13 +65,7 @@ fn read_pair_sample(
+         let c2 = _mm256_extractf128_pd::<1>(lo);
+         let c3 = _mm256_extractf128_pd::<1>(hi);
+         let t = _mm_sub_pd(position, _mm_cvtepi32_pd(indexes));
+-        _mm_add_pd(
+-            c0,
+-            _mm_mul_pd(
+-                t,
+-                _mm_add_pd(c1, _mm_mul_pd(t, _mm_add_pd(c2, _mm_mul_pd(t, c3)))),
+-            ),
+-        )
++        _mm_fmadd_pd(t, _mm_fmadd_pd(t, _mm_fmadd_pd(t, c3, c2), c1), c0)
+     }
+ }
+ 

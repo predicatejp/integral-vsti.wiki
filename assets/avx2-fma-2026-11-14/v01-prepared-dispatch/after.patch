@@ -1,0 +1,30 @@
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..18ae22e 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -446,7 +446,11 @@ impl Voice {
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
+     ) -> [f64; 2] {
+-        self.generate_one_sample::<false>(sample_rate, gains, mono_gains, None)
++        if self.state.oscillators_prepared == 0b111 && sample_rate == self.state.sample_rate {
++            self.generate_one_sample::<true>(sample_rate, gains, mono_gains, None)
++        } else {
++            self.generate_one_sample::<false>(sample_rate, gains, mono_gains, None)
++        }
+     }
+ 
+     /// 親の単サンプル合成で、同じカットオフ変調量の倍率だけを他Voiceと共用する。
+@@ -459,7 +463,11 @@ impl Voice {
+         mono_gains: &[f64; 2],
+         cache: &mut CutoffRatioCache,
+     ) -> [f64; 2] {
+-        self.generate_one_sample::<false>(sample_rate, gains, mono_gains, Some(cache))
++        if self.state.oscillators_prepared == 0b111 && sample_rate == self.state.sample_rate {
++            self.generate_one_sample::<true>(sample_rate, gains, mono_gains, Some(cache))
++        } else {
++            self.generate_one_sample::<false>(sample_rate, gains, mono_gains, Some(cache))
++        }
+     }
+ 
+     /// 定常入力が同じ区間の先頭で必要な準備を済ませ、残りのサンプルを生成する。

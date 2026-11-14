@@ -1,0 +1,101 @@
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index f8a115e..2254573 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -508,13 +508,38 @@ impl Oscillator {
+             self.state.phases[0] = next - f64::from((next >= 1.0) as u8);
+             return;
+         }
+-        for (phase, increment) in self.state.phases[..count]
+-            .iter_mut()
+-            .zip(&self.state.phase_increments)
+-        {
+-            // 増分は[0, 1)、和は[0, 2)。周期境界を1回だけ補正する。
+-            let next = *phase + increment;
+-            *phase = next - f64::from((next >= 1.0) as u8);
++        use std::arch::x86_64::*;
++        debug_assert!(count <= 7);
++        let mut k = 0;
++        // SAFETY: 製品必須のAVX2を使用する。各load/storeのlaneはcount以内。
++        // 未使用位相へ触れず、有限の位相と増分の和から0または1を引く。
++        unsafe {
++            if count >= 4 {
++                let phase = self.state.phases.as_mut_ptr();
++                let next = _mm256_add_pd(
++                    _mm256_loadu_pd(phase),
++                    _mm256_loadu_pd(self.state.phase_increments.as_ptr()),
++                );
++                let one = _mm256_set1_pd(1.0);
++                let wrap = _mm256_and_pd(_mm256_cmp_pd::<_CMP_GE_OQ>(next, one), one);
++                _mm256_storeu_pd(phase, _mm256_sub_pd(next, wrap));
++                k = 4;
++            }
++            if count - k >= 2 {
++                let phase = self.state.phases.as_mut_ptr().add(k);
++                let next = _mm_add_pd(
++                    _mm_loadu_pd(phase),
++                    _mm_loadu_pd(self.state.phase_increments.as_ptr().add(k)),
++                );
++                let one = _mm_set1_pd(1.0);
++                let wrap = _mm_and_pd(_mm_cmpge_pd(next, one), one);
++                _mm_storeu_pd(phase, _mm_sub_pd(next, wrap));
++                k += 2;
++            }
++        }
++        if k != count {
++            let next = self.state.phases[k] + self.state.phase_increments[k];
++            self.state.phases[k] = next - f64::from((next >= 1.0) as u8);
+         }
+     }
+ }
+@@ -525,6 +550,50 @@ mod tests {
+ 
+     const BANDLIMITED: [Waveform; 3] = [Waveform::Triangle, Waveform::Square, Waveform::Sawtooth];
+ 
++    #[test]
++    fn vector_phase_updates_preserve_used_and_unused_lanes() {
++        let edges = [
++            0.0,
++            1.0,
++            1.0_f64.next_down(),
++            0.5,
++            0.5_f64.next_up(),
++            0.5_f64.next_down(),
++            f64::MIN_POSITIVE,
++        ];
++        for count in 0..=7 {
++            for shift in 0..edges.len() {
++                let mut oscillator = Oscillator::new();
++                oscillator.state.rendered_count = count;
++                oscillator.state.phases = std::array::from_fn(|k| {
++                    if k < count {
++                        edges[(k + shift) % edges.len()]
++                    } else {
++                        f64::from_bits(0x7ff8_0000_0000_0100 + k as u64)
++                    }
++                });
++                oscillator.state.phase_increments = std::array::from_fn(|k| {
++                    edges[(k + shift + 2) % edges.len()].min(1.0_f64.next_down())
++                });
++                let mut expected = oscillator.state.phases;
++                for _ in 0..8 {
++                    for (phase, increment) in expected[..count]
++                        .iter_mut()
++                        .zip(&oscillator.state.phase_increments)
++                    {
++                        let next = *phase + increment;
++                        *phase = next - f64::from((next >= 1.0) as u8);
++                    }
++                    oscillator.update_sample::<false>();
++                    assert_eq!(
++                        oscillator.state.phases.map(f64::to_bits),
++                        expected.map(f64::to_bits)
++                    );
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn single_voice_path_preserves_samples_and_state_at_changes() {
+         for waveform in [

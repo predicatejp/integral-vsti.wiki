@@ -11,7 +11,7 @@ Rust 1.99.1 / LLVM 23.1.1、Linux x86_64、`opt-level=3`、`codegen-units=16`、
 
 ![レート別比較量](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx12-precision/precision.svg)
 
-静的命令数は性能測定とは区別する。基準 323 → 試作 255 命令。
+静的asm probeは`codegen-units=1`で生成し、命令数は性能測定とは区別する。基準 323 → 試作 255 命令。
 
 [全ケースCSV](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx12-precision/measurements.csv)、[構成・hash](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx12-precision/metadata.json)、[変更patch](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx12-precision/candidate.patch)、[比較用Rustソース](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx12-precision/reverb-combined-audio.rs)。
 

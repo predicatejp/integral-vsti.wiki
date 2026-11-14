@@ -1,0 +1,388 @@
+{
+  "harness_sha256": "5670990d8adebe34bf5fa7237607e6df477f20044a0694941fc3621b23ba899d",
+  "builds": {
+    "before": {
+      "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+      "dirty": false,
+      "source_sha256": "9c846f794a9e2fb32701988b320838a46d8f3f522831d9ad8541fbfef7fb13fc",
+      "cfg": [
+        "owned_parameter_api"
+      ],
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "--cfg",
+        "owned_parameter_api",
+        "benchmarks/standard.rs",
+        "-o",
+        "/tmp/integral-avx-20261114/parameter-api-adapter-check/before/standard"
+      ],
+      "binary_sha256": "17d6345c75864e18ddc8614916ecb6a4a1443e33af09f4d3ef7fff79c62ff843"
+    },
+    "after": {
+      "commit": "d76bfd08eff626107f88130d2f6365c7550a5d9c",
+      "dirty": false,
+      "source_sha256": "bdf24aa1f681986b2e2289bb8078c6e0fa624175b3ef80e6a52c4a9149787e08",
+      "cfg": [],
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "benchmarks/standard.rs",
+        "-o",
+        "/tmp/integral-avx-20261114/parameter-api-adapter-check/after/standard"
+      ],
+      "binary_sha256": "669e2c986972d44505bbf4ca77edaada60276eedfc05bb159313fee407c19e02"
+    }
+  },
+  "checks": [
+    {
+      "case": "sine-mono",
+      "audio": {
+        "fingerprint": "823cd1f85a4c6f77",
+        "peak": "0.283111888091",
+        "rms": "0.126130861263"
+      }
+    },
+    {
+      "case": "saw-bass",
+      "audio": {
+        "fingerprint": "3b60976a0837a5f5",
+        "peak": "0.570656435990",
+        "rms": "0.134943725069"
+      }
+    },
+    {
+      "case": "triangle-pluck",
+      "audio": {
+        "fingerprint": "f0e6782579d835f9",
+        "peak": "0.366385329399",
+        "rms": "0.109056396455"
+      }
+    },
+    {
+      "case": "square-lead",
+      "audio": {
+        "fingerprint": "81a8dd6e2f033481",
+        "peak": "0.393449132116",
+        "rms": "0.132056946996"
+      }
+    },
+    {
+      "case": "saw-chords",
+      "audio": {
+        "fingerprint": "6b3ac2270029ba00",
+        "peak": "1.800887877225",
+        "rms": "0.233041483951"
+      }
+    },
+    {
+      "case": "slow-pad",
+      "audio": {
+        "fingerprint": "f1586d3314d2d908",
+        "peak": "1.144708555906",
+        "rms": "0.259110776523"
+      }
+    },
+    {
+      "case": "three-osc-keys",
+      "audio": {
+        "fingerprint": "b5229cebb7404237",
+        "peak": "0.565966343840",
+        "rms": "0.119086470467"
+      }
+    },
+    {
+      "case": "phase-mod-bell",
+      "audio": {
+        "fingerprint": "1ae8c268349014e5",
+        "peak": "0.422353148813",
+        "rms": "0.166832055968"
+      }
+    },
+    {
+      "case": "portamento-lead",
+      "audio": {
+        "fingerprint": "39ab71c5804aa745",
+        "peak": "0.351631239390",
+        "rms": "0.132499645079"
+      }
+    },
+    {
+      "case": "soft-bass",
+      "audio": {
+        "fingerprint": "c440c3d418a18381",
+        "peak": "0.548447824867",
+        "rms": "0.182025655860"
+      }
+    },
+    {
+      "case": "hard-lead",
+      "audio": {
+        "fingerprint": "a565761e7967eeab",
+        "peak": "0.420383657493",
+        "rms": "0.163424362494"
+      }
+    },
+    {
+      "case": "compressor-bass",
+      "audio": {
+        "fingerprint": "fca87c9ce73b4e19",
+        "peak": "0.311350298840",
+        "rms": "0.062519794529"
+      }
+    },
+    {
+      "case": "compressor-chords",
+      "audio": {
+        "fingerprint": "115d68a30b76da49",
+        "peak": "0.682201841282",
+        "rms": "0.066467844328"
+      }
+    },
+    {
+      "case": "delay-lead",
+      "audio": {
+        "fingerprint": "cf0443bea7a2cead",
+        "peak": "0.360711018924",
+        "rms": "0.108920537533"
+      }
+    },
+    {
+      "case": "ping-pong-keys",
+      "audio": {
+        "fingerprint": "823d59dc1c71551e",
+        "peak": "0.371239604022",
+        "rms": "0.129191159487"
+      }
+    },
+    {
+      "case": "reverb-pad",
+      "audio": {
+        "fingerprint": "8b90a9c9fff13ef8",
+        "peak": "0.852899451069",
+        "rms": "0.202489745093"
+      }
+    },
+    {
+      "case": "chorus-pad",
+      "audio": {
+        "fingerprint": "7cd1aa0889831bae",
+        "peak": "0.878454753473",
+        "rms": "0.193457547437"
+      }
+    },
+    {
+      "case": "flanger-lead",
+      "audio": {
+        "fingerprint": "bc7a2cd6a69789f2",
+        "peak": "0.461606178606",
+        "rms": "0.101070869406"
+      }
+    },
+    {
+      "case": "phaser-keys",
+      "audio": {
+        "fingerprint": "72220f6147596869",
+        "peak": "0.939808111762",
+        "rms": "0.148733028876"
+      }
+    },
+    {
+      "case": "eq-keys",
+      "audio": {
+        "fingerprint": "1c2d7b7f0b80c69c",
+        "peak": "2.115306180653",
+        "rms": "0.238671851053"
+      }
+    },
+    {
+      "case": "limiter-chords",
+      "audio": {
+        "fingerprint": "9e016974a97e3d3b",
+        "peak": "0.501187233627",
+        "rms": "0.180723163272"
+      }
+    },
+    {
+      "case": "chain-pad",
+      "audio": {
+        "fingerprint": "64538dde56604054",
+        "peak": "0.619530908677",
+        "rms": "0.128163229374"
+      }
+    },
+    {
+      "case": "chain-lead",
+      "audio": {
+        "fingerprint": "078e96e36f4b951d",
+        "peak": "0.376989310575",
+        "rms": "0.115412282959"
+      }
+    },
+    {
+      "case": "release-tail",
+      "audio": {
+        "fingerprint": "30d43079547ddee6",
+        "peak": "0.436908239872",
+        "rms": "0.041733330173"
+      }
+    },
+    {
+      "case": "idle-pad",
+      "audio": {
+        "fingerprint": "d5998a159b615325",
+        "peak": "0.000000000000",
+        "rms": "0.000000000000"
+      }
+    },
+    {
+      "case": "auto-cutoff",
+      "audio": {
+        "fingerprint": "5404996befb55dc4",
+        "peak": "1.555080865116",
+        "rms": "0.221301608664"
+      }
+    },
+    {
+      "case": "auto-resonance",
+      "audio": {
+        "fingerprint": "f90649ce8dc87e77",
+        "peak": "2.499957287721",
+        "rms": "0.278090196342"
+      }
+    },
+    {
+      "case": "auto-cutoff-amount",
+      "audio": {
+        "fingerprint": "1ac7271f3352734d",
+        "peak": "1.802359328359",
+        "rms": "0.237192013552"
+      }
+    },
+    {
+      "case": "auto-drive",
+      "audio": {
+        "fingerprint": "532a71f574428cde",
+        "peak": "1.280993239444",
+        "rms": "0.271179589875"
+      }
+    },
+    {
+      "case": "auto-mix",
+      "audio": {
+        "fingerprint": "96505f455adc8457",
+        "peak": "1.666964556569",
+        "rms": "0.263342241243"
+      }
+    },
+    {
+      "case": "auto-pan",
+      "audio": {
+        "fingerprint": "c36027c633b694c5",
+        "peak": "2.294355690567",
+        "rms": "0.233737674703"
+      }
+    },
+    {
+      "case": "auto-volume",
+      "audio": {
+        "fingerprint": "50569c6bfe6d0ce7",
+        "peak": "2.797061166033",
+        "rms": "0.270719450128"
+      }
+    },
+    {
+      "case": "auto-width",
+      "audio": {
+        "fingerprint": "736e4550c1b52df8",
+        "peak": "1.889558916255",
+        "rms": "0.233451409884"
+      }
+    },
+    {
+      "case": "auto-phase-mod",
+      "audio": {
+        "fingerprint": "e969bb06e97f7047",
+        "peak": "0.423706748091",
+        "rms": "0.180258896278"
+      }
+    },
+    {
+      "case": "auto-pitch-bend",
+      "audio": {
+        "fingerprint": "4a47a8b93009b4ef",
+        "peak": "0.394016448969",
+        "rms": "0.141767088231"
+      }
+    },
+    {
+      "case": "auto-eq-frequency",
+      "audio": {
+        "fingerprint": "2ee58065931a3160",
+        "peak": "2.031271234930",
+        "rms": "0.238114121422"
+      }
+    },
+    {
+      "case": "auto-delay-feedback",
+      "audio": {
+        "fingerprint": "ef6a6589ba15e74d",
+        "peak": "0.353531110299",
+        "rms": "0.108924477257"
+      }
+    },
+    {
+      "case": "auto-reverb-mix",
+      "audio": {
+        "fingerprint": "43bd61985ccb79a3",
+        "peak": "0.976564502085",
+        "rms": "0.202319133544"
+      }
+    },
+    {
+      "case": "auto-chorus-depth",
+      "audio": {
+        "fingerprint": "6f9dc3b20e95c5dd",
+        "peak": "0.923106695502",
+        "rms": "0.195207085254"
+      }
+    },
+    {
+      "case": "auto-phaser-center",
+      "audio": {
+        "fingerprint": "9db60f9090bff9fc",
+        "peak": "1.259554480203",
+        "rms": "0.137947341041"
+      }
+    },
+    {
+      "case": "auto-compressor-threshold",
+      "audio": {
+        "fingerprint": "202e8e50b655a8c5",
+        "peak": "0.785994835771",
+        "rms": "0.061210616167"
+      }
+    }
+  ],
+  "script_tests": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.007s\n\nOK\n"
+}

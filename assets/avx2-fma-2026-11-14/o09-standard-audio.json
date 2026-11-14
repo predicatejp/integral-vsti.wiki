@@ -1,0 +1,3830 @@
+{
+  "implementations": {
+    "before": {
+      "config": {
+        "name": "a01-avx2-fma",
+        "tree": "<experiment>/baseline",
+        "flags": [
+          "-C",
+          "target-feature=+avx2,+fma"
+        ]
+      },
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "<experiment>/binaries/a01-avx2-fma/benchmarks/audio.rs",
+        "-o",
+        "<experiment>/binaries/a01-avx2-fma/audio"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+      "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+      "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+      "harness_sha256": "2ebb371535cd11df21a374caa99ab79c91c9c147da9289a82b24bf57d373ed92",
+      "binary_sha256": "c34985822807886f16103c4151c535ee1368374abb06280c0e0b9fd5329b6c4b",
+      "audio_binary_sha256": "e1feafa3fe25beebab14795a6d8165330c5cb4c742dc295b1215527bd487cdd7",
+      "audio_harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d"
+    },
+    "after": {
+      "config": {
+        "name": "o09-f64-tables",
+        "tree": "<experiment>/osc-f64-tables",
+        "flags": [
+          "-C",
+          "target-feature=+avx2,+fma"
+        ]
+      },
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "<experiment>/binaries/o09-f64-tables/benchmarks/audio.rs",
+        "-o",
+        "<experiment>/binaries/o09-f64-tables/audio"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+      "commit": "595c4516231a1db6455c5dd28bb444e5af7be739",
+      "source_sha256": "b24eb093f92e26cbddc65ef34340f089452e1fc5e61304051d3d0406b063eaf0",
+      "harness_sha256": "2ebb371535cd11df21a374caa99ab79c91c9c147da9289a82b24bf57d373ed92",
+      "binary_sha256": "2bc6f084aa470c56951a4a613cbc29e365de1203ed257a80468af0102d8ac51d",
+      "audio_binary_sha256": "8ef782db32b13edc68ca06ba3c5b9c46b8cf58f83ed4c61654e638a652e5354d",
+      "audio_harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d"
+    }
+  },
+  "conditions": {
+    "cases": [
+      "sine-mono",
+      "saw-bass",
+      "triangle-pluck",
+      "square-lead",
+      "saw-chords",
+      "slow-pad",
+      "three-osc-keys",
+      "phase-mod-bell",
+      "portamento-lead",
+      "soft-bass",
+      "hard-lead",
+      "compressor-bass",
+      "compressor-chords",
+      "delay-lead",
+      "ping-pong-keys",
+      "reverb-pad",
+      "chorus-pad",
+      "flanger-lead",
+      "phaser-keys",
+      "eq-keys",
+      "limiter-chords",
+      "chain-pad",
+      "chain-lead",
+      "release-tail",
+      "idle-pad",
+      "auto-cutoff",
+      "auto-resonance",
+      "auto-cutoff-amount",
+      "auto-drive",
+      "auto-mix",
+      "auto-pan",
+      "auto-volume",
+      "auto-width",
+      "auto-phase-mod",
+      "auto-pitch-bend",
+      "auto-eq-frequency",
+      "auto-delay-feedback",
+      "auto-reverb-mix",
+      "auto-chorus-depth",
+      "auto-phaser-center",
+      "auto-compressor-threshold"
+    ],
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "block": 128,
+    "seconds": 4,
+    "prepare_seconds": 2,
+    "absolute_rms_limit": 0.0001,
+    "affinity": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "results": [
+    {
+      "rate": 44100,
+      "case": "sine-mono",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.2831037573307948,
+        0.2831037573307948
+      ],
+      "after_peak": [
+        0.2831037573307948,
+        0.2831037573307948
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "saw-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5706599396146265,
+        0.5706599396146265
+      ],
+      "after_peak": [
+        0.5706599396146265,
+        0.5706599396146265
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "triangle-pluck",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.36678169980206793,
+        0.36678169980206793
+      ],
+      "after_peak": [
+        0.36678169980206793,
+        0.36678169980206793
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "square-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3935965256932937,
+        0.3935965256932937
+      ],
+      "after_peak": [
+        0.3935965256932937,
+        0.3935965256932937
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "saw-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.7141291517120436,
+        1.8004072639892061
+      ],
+      "after_peak": [
+        1.7141291517120436,
+        1.8004072639892061
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "slow-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.143921722089667,
+        1.0338144428715141
+      ],
+      "after_peak": [
+        1.143921722089667,
+        1.0338144428715141
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "three-osc-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5659919554494974,
+        0.5659919554494974
+      ],
+      "after_peak": [
+        0.5659919554494974,
+        0.5659919554494974
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "phase-mod-bell",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.4210707938243984,
+        0.4210707938243984
+      ],
+      "after_peak": [
+        0.4210707938243984,
+        0.4210707938243984
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "portamento-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.35184340167014583,
+        0.35184340167014583
+      ],
+      "after_peak": [
+        0.35184340167014583,
+        0.35184340167014583
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "soft-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5483261999422455,
+        0.5483261999422455
+      ],
+      "after_peak": [
+        0.5483261999422455,
+        0.5483261999422455
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "hard-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.42049420267678833,
+        0.42049420267678833
+      ],
+      "after_peak": [
+        0.42049420267678833,
+        0.42049420267678833
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "compressor-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3113560227111623,
+        0.3113560227111623
+      ],
+      "after_peak": [
+        0.3113560227111623,
+        0.3113560227111623
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "compressor-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.6574109794509523,
+        0.6820137328392045
+      ],
+      "after_peak": [
+        0.6574109794509523,
+        0.6820137328392045
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "delay-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3606011081710479,
+        0.3606011081710479
+      ],
+      "after_peak": [
+        0.3606011081710479,
+        0.3606011081710479
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "ping-pong-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3716158792098045,
+        0.3331080129664603
+      ],
+      "after_peak": [
+        0.3716158792098045,
+        0.3331080129664603
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "reverb-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8512598614634567,
+        0.8285271717864198
+      ],
+      "after_peak": [
+        0.8512598614634567,
+        0.8285271717864198
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "chorus-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.879136251797466,
+        0.7335090305146716
+      ],
+      "after_peak": [
+        0.879136251797466,
+        0.7335090305146716
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "flanger-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.36850033090758183,
+        0.4615817220541401
+      ],
+      "after_peak": [
+        0.36850033090758183,
+        0.4615817220541401
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "phaser-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8820148306680576,
+        0.9409012474496017
+      ],
+      "after_peak": [
+        0.8820148306680576,
+        0.9409012474496017
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "eq-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.057231952367505,
+        2.115405915425582
+      ],
+      "after_peak": [
+        2.057231952367505,
+        2.115405915425582
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "limiter-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5011872336272915,
+        0.5011872336272926
+      ],
+      "after_peak": [
+        0.5011872336272915,
+        0.5011872336272926
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "chain-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.6178297855117274,
+        0.5817337247734455
+      ],
+      "after_peak": [
+        0.6178297855117274,
+        0.5817337247734455
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "chain-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.37671724231319426,
+        0.37671724231319426
+      ],
+      "after_peak": [
+        0.37671724231319426,
+        0.37671724231319426
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "release-tail",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.44044451060633133,
+        0.4423664951017721
+      ],
+      "after_peak": [
+        0.44044451060633133,
+        0.4423664951017721
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "idle-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.0,
+        0.0
+      ],
+      "after_peak": [
+        0.0,
+        0.0
+      ],
+      "bit_equal": true,
+      "zero_equal": true
+    },
+    {
+      "rate": 44100,
+      "case": "auto-cutoff",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.5552939941702364,
+        1.5374874629298767
+      ],
+      "after_peak": [
+        1.5552939941702364,
+        1.5374874629298767
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-resonance",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.497753037303416,
+        2.1984483512582353
+      ],
+      "after_peak": [
+        2.497753037303416,
+        2.1984483512582353
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-cutoff-amount",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.7165260024641191,
+        1.8023431296638595
+      ],
+      "after_peak": [
+        1.7165260024641191,
+        1.8023431296638595
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-drive",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.2289291902160466,
+        1.2807048581492593
+      ],
+      "after_peak": [
+        1.2289291902160466,
+        1.2807048581492593
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-mix",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.589165878942671,
+        1.666537517376782
+      ],
+      "after_peak": [
+        1.589165878942671,
+        1.666537517376782
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-pan",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.2940202096591373,
+        1.8637849891447558
+      ],
+      "after_peak": [
+        2.2940202096591373,
+        1.8637849891447558
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-volume",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.7556144667134292,
+        2.797790227748799
+      ],
+      "after_peak": [
+        2.7556144667134292,
+        2.797790227748799
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-width",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.8574598060692704,
+        1.8893786577878564
+      ],
+      "after_peak": [
+        1.8574598060692704,
+        1.8893786577878564
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-phase-mod",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.42498461550569455,
+        0.42498461550569455
+      ],
+      "after_peak": [
+        0.42498461550569455,
+        0.42498461550569455
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-pitch-bend",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.39389102269629467,
+        0.39389102269629467
+      ],
+      "after_peak": [
+        0.39389102269629467,
+        0.39389102269629467
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-eq-frequency",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.946699125758084,
+        2.0308389936316713
+      ],
+      "after_peak": [
+        1.946699125758084,
+        2.0308389936316713
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-delay-feedback",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.35339881915012233,
+        0.35339881915012233
+      ],
+      "after_peak": [
+        0.35339881915012233,
+        0.35339881915012233
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-reverb-mix",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.9752847816646157,
+        0.8466875490665071
+      ],
+      "after_peak": [
+        0.9752847816646157,
+        0.8466875490665071
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-chorus-depth",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8749573496857656,
+        0.9241718354103068
+      ],
+      "after_peak": [
+        0.8749573496857656,
+        0.9241718354103068
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-phaser-center",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.1941401840060044,
+        1.2577869301599989
+      ],
+      "after_peak": [
+        1.1941401840060044,
+        1.2577869301599989
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 44100,
+      "case": "auto-compressor-threshold",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.739397077245725,
+        0.7856420909982132
+      ],
+      "after_peak": [
+        0.739397077245725,
+        0.7856420909982132
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "sine-mono",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.2831118880914971,
+        0.2831118880914971
+      ],
+      "after_peak": [
+        0.2831118880914971,
+        0.2831118880914971
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "saw-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5706564359897166,
+        0.5706564359897166
+      ],
+      "after_peak": [
+        0.5706564359897166,
+        0.5706564359897166
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "triangle-pluck",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3663853293991887,
+        0.3663853293991887
+      ],
+      "after_peak": [
+        0.3663853293991887,
+        0.3663853293991887
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "square-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3934491321155279,
+        0.3934491321155279
+      ],
+      "after_peak": [
+        0.3934491321155279,
+        0.3934491321155279
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "saw-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.7142929514046807,
+        1.8008878772250287
+      ],
+      "after_peak": [
+        1.7142929514046807,
+        1.8008878772250287
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "slow-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.1447085559055292,
+        1.0350363162676657
+      ],
+      "after_peak": [
+        1.1447085559055292,
+        1.0350363162676657
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "three-osc-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.565966343839533,
+        0.565966343839533
+      ],
+      "after_peak": [
+        0.565966343839533,
+        0.565966343839533
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "phase-mod-bell",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.42235314881315267,
+        0.42235314881315267
+      ],
+      "after_peak": [
+        0.42235314881315267,
+        0.42235314881315267
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "portamento-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.35163123939020885,
+        0.35163123939020885
+      ],
+      "after_peak": [
+        0.35163123939020885,
+        0.35163123939020885
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "soft-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5484478248674144,
+        0.5484478248674144
+      ],
+      "after_peak": [
+        0.5484478248674144,
+        0.5484478248674144
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "hard-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.42038365749346407,
+        0.42038365749346407
+      ],
+      "after_peak": [
+        0.42038365749346407,
+        0.42038365749346407
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "compressor-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.31135029884024473,
+        0.31135029884024473
+      ],
+      "after_peak": [
+        0.31135029884024473,
+        0.31135029884024473
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "compressor-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.6573831598375184,
+        0.6822018412819084
+      ],
+      "after_peak": [
+        0.6573831598375184,
+        0.6822018412819084
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "delay-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.36071101892388013,
+        0.36071101892388013
+      ],
+      "after_peak": [
+        0.36071101892388013,
+        0.36071101892388013
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "ping-pong-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.37123960402203915,
+        0.3344296848429138
+      ],
+      "after_peak": [
+        0.37123960402203915,
+        0.3344296848429138
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "reverb-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8528994510689176,
+        0.8391414117676061
+      ],
+      "after_peak": [
+        0.8528994510689176,
+        0.8391414117676061
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "chorus-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8784547534731012,
+        0.7343516930309794
+      ],
+      "after_peak": [
+        0.8784547534731012,
+        0.7343516930309794
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "flanger-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.36845883892507875,
+        0.46160617860581915
+      ],
+      "after_peak": [
+        0.36845883892507875,
+        0.46160617860581915
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "phaser-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8813238118007468,
+        0.9398081117615962
+      ],
+      "after_peak": [
+        0.8813238118007468,
+        0.9398081117615962
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "eq-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.058693567567,
+        2.115306180652894
+      ],
+      "after_peak": [
+        2.058693567567,
+        2.115306180652894
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "limiter-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5011872336272645,
+        0.5011872336272722
+      ],
+      "after_peak": [
+        0.5011872336272645,
+        0.5011872336272722
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "chain-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.6195309086771019,
+        0.583054107866668
+      ],
+      "after_peak": [
+        0.6195309086771019,
+        0.583054107866668
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "chain-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3769893105747126,
+        0.3769893105747126
+      ],
+      "after_peak": [
+        0.3769893105747126,
+        0.3769893105747126
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "release-tail",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.43690823987162897,
+        0.4356104278973109
+      ],
+      "after_peak": [
+        0.43690823987162897,
+        0.4356104278973109
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "idle-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.0,
+        0.0
+      ],
+      "after_peak": [
+        0.0,
+        0.0
+      ],
+      "bit_equal": true,
+      "zero_equal": true
+    },
+    {
+      "rate": 48000,
+      "case": "auto-cutoff",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.5550808650138679,
+        1.5389243135641115
+      ],
+      "after_peak": [
+        1.5550808650138679,
+        1.5389243135641115
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-resonance",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.49995728772109,
+        2.2006945658024972
+      ],
+      "after_peak": [
+        2.49995728772109,
+        2.2006945658024972
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-cutoff-amount",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.7166885499687585,
+        1.8023593283587211
+      ],
+      "after_peak": [
+        1.7166885499687585,
+        1.8023593283587211
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-drive",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.2290275234015187,
+        1.2809932394405252
+      ],
+      "after_peak": [
+        1.2290275234015187,
+        1.2809932394405252
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-mix",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.5893127343896327,
+        1.6669645565691313
+      ],
+      "after_peak": [
+        1.5893127343896327,
+        1.6669645565691313
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-pan",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.2943556905672886,
+        1.8651478118862055
+      ],
+      "after_peak": [
+        2.2943556905672886,
+        1.8651478118862055
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-volume",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.75446297465858,
+        2.7970611660334384
+      ],
+      "after_peak": [
+        2.75446297465858,
+        2.7970611660334384
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-width",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.8577602579228316,
+        1.8895589162551851
+      ],
+      "after_peak": [
+        1.8577602579228316,
+        1.8895589162551851
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-phase-mod",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.4237067480910423,
+        0.4237067480910423
+      ],
+      "after_peak": [
+        0.4237067480910423,
+        0.4237067480910423
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-pitch-bend",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3940164489689452,
+        0.3940164489689452
+      ],
+      "after_peak": [
+        0.3940164489689452,
+        0.3940164489689452
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-eq-frequency",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.9471535641565731,
+        2.031271868880438
+      ],
+      "after_peak": [
+        1.9471535641565731,
+        2.031271868880438
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-delay-feedback",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3535311102987655,
+        0.3535311102987655
+      ],
+      "after_peak": [
+        0.3535311102987655,
+        0.3535311102987655
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-reverb-mix",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.9765645020848631,
+        0.8501035481473364
+      ],
+      "after_peak": [
+        0.9765645020848631,
+        0.8501035481473364
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-chorus-depth",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8768038373604558,
+        0.9231066955021636
+      ],
+      "after_peak": [
+        0.8768038373604558,
+        0.9231066955021636
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-phaser-center",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.1950991659519863,
+        1.2595528361385255
+      ],
+      "after_peak": [
+        1.1950991659519863,
+        1.2595528361385255
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 48000,
+      "case": "auto-compressor-threshold",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.7397548307641476,
+        0.7859948357714144
+      ],
+      "after_peak": [
+        0.7397548307641476,
+        0.7859948357714144
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "sine-mono",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.28315225987164194,
+        0.28315225987164194
+      ],
+      "after_peak": [
+        0.28315225987164194,
+        0.28315225987164194
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "saw-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5706566149884876,
+        0.5706566149884876
+      ],
+      "after_peak": [
+        0.5706566149884876,
+        0.5706566149884876
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "triangle-pluck",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.36696504394435503,
+        0.36696504394435503
+      ],
+      "after_peak": [
+        0.36696504394435503,
+        0.36696504394435503
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "square-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.39322931175092524,
+        0.39322931175092524
+      ],
+      "after_peak": [
+        0.39322931175092524,
+        0.39322931175092524
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "saw-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.7143938774000016,
+        1.8035948175190084
+      ],
+      "after_peak": [
+        1.7143938774000016,
+        1.8035948175190084
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "slow-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.1441996422549545,
+        1.0337086211177278
+      ],
+      "after_peak": [
+        1.1441996422549545,
+        1.0337086211177278
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "three-osc-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5690301378336405,
+        0.5690301378336405
+      ],
+      "after_peak": [
+        0.5690301378336405,
+        0.5690301378336405
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "phase-mod-bell",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.4251197421541436,
+        0.4251197421541436
+      ],
+      "after_peak": [
+        0.4251197421541436,
+        0.4251197421541436
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "portamento-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3514747643117674,
+        0.3514747643117674
+      ],
+      "after_peak": [
+        0.3514747643117674,
+        0.3514747643117674
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "soft-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5484494631071086,
+        0.5484494631071086
+      ],
+      "after_peak": [
+        0.5484494631071086,
+        0.5484494631071086
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "hard-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.420218792220012,
+        0.420218792220012
+      ],
+      "after_peak": [
+        0.420218792220012,
+        0.420218792220012
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "compressor-bass",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3115545278657506,
+        0.3115545278657506
+      ],
+      "after_peak": [
+        0.3115545278657506,
+        0.3115545278657506
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "compressor-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.6580961198967039,
+        0.6832725888177003
+      ],
+      "after_peak": [
+        0.6580961198967039,
+        0.6832725888177003
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "delay-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3605474720960113,
+        0.3605474720960113
+      ],
+      "after_peak": [
+        0.3605474720960113,
+        0.3605474720960113
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "ping-pong-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3726472700585518,
+        0.3352235039121765
+      ],
+      "after_peak": [
+        0.3726472700585518,
+        0.3352235039121765
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "reverb-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8637092430798919,
+        0.8240698927861396
+      ],
+      "after_peak": [
+        0.8637092430798919,
+        0.8240698927861396
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "chorus-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8790828371216536,
+        0.7348962871490398
+      ],
+      "after_peak": [
+        0.8790828371216536,
+        0.7348962871490398
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "flanger-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.36836140242939036,
+        0.46165347243868426
+      ],
+      "after_peak": [
+        0.36836140242939036,
+        0.46165347243868426
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "phaser-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8768087737013845,
+        0.9329849022485912
+      ],
+      "after_peak": [
+        0.8768087737013845,
+        0.9329849022485912
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "eq-keys",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.0601239876413713,
+        2.117105812837859
+      ],
+      "after_peak": [
+        2.0601239876413713,
+        2.117105812837859
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "limiter-chords",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.5011872336272462,
+        0.5011872336272606
+      ],
+      "after_peak": [
+        0.5011872336272462,
+        0.5011872336272606
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "chain-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.6205740324803501,
+        0.585969580194022
+      ],
+      "after_peak": [
+        0.6205740324803501,
+        0.585969580194022
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "chain-lead",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.38097919438341693,
+        0.38097919438341693
+      ],
+      "after_peak": [
+        0.38097919438341693,
+        0.38097919438341693
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "release-tail",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.4360565223239495,
+        0.44253087741307184
+      ],
+      "after_peak": [
+        0.4360565223239495,
+        0.44253087741307184
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "idle-pad",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.0,
+        0.0
+      ],
+      "after_peak": [
+        0.0,
+        0.0
+      ],
+      "bit_equal": true,
+      "zero_equal": true
+    },
+    {
+      "rate": 96000,
+      "case": "auto-cutoff",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.5573867033455755,
+        1.5402020824921823
+      ],
+      "after_peak": [
+        1.5573867033455755,
+        1.5402020824921823
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-resonance",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.508915502924134,
+        2.204350668414845
+      ],
+      "after_peak": [
+        2.508915502924134,
+        2.204350668414845
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-cutoff-amount",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.7167787336951656,
+        1.8053737800074323
+      ],
+      "after_peak": [
+        1.7167787336951656,
+        1.8053737800074323
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-drive",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.2290881688024191,
+        1.2826178655970406
+      ],
+      "after_peak": [
+        1.2290881688024191,
+        1.2826178655970406
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-mix",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.58940831745548,
+        1.6694007092755498
+      ],
+      "after_peak": [
+        1.58940831745548,
+        1.6694007092755498
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-pan",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.295529884859448,
+        1.8658638077593563
+      ],
+      "after_peak": [
+        2.295529884859448,
+        1.8658638077593563
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-volume",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        2.7569737918341,
+        2.8000274179778697
+      ],
+      "after_peak": [
+        2.7569737918341,
+        2.8000274179778697
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-width",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.8587207761406435,
+        1.891319498817569
+      ],
+      "after_peak": [
+        1.8587207761406435,
+        1.891319498817569
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-phase-mod",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.42540163055209657,
+        0.42540163055209657
+      ],
+      "after_peak": [
+        0.42540163055209657,
+        0.42540163055209657
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-pitch-bend",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.39385773777789196,
+        0.39385773777789196
+      ],
+      "after_peak": [
+        0.39385773777789196,
+        0.39385773777789196
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-eq-frequency",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.9487841142027118,
+        2.0328417117358994
+      ],
+      "after_peak": [
+        1.9487841142027118,
+        2.0328417117358994
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-delay-feedback",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.3533669803925443,
+        0.3533669803925443
+      ],
+      "after_peak": [
+        0.3533669803925443,
+        0.3533669803925443
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-reverb-mix",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.9825793211852886,
+        0.846780955767813
+      ],
+      "after_peak": [
+        0.9825793211852886,
+        0.846780955767813
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-chorus-depth",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.8761729756193117,
+        0.924472268810202
+      ],
+      "after_peak": [
+        0.8761729756193117,
+        0.924472268810202
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-phaser-center",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        1.2008000380687502,
+        1.2649334849296838
+      ],
+      "after_peak": [
+        1.2008000380687502,
+        1.2649334849296838
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    },
+    {
+      "rate": 96000,
+      "case": "auto-compressor-threshold",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ],
+      "f32_peak": [
+        0.0,
+        0.0
+      ],
+      "before_peak": [
+        0.7404736012075168,
+        0.786676801616
+      ],
+      "after_peak": [
+        0.7404736012075168,
+        0.786676801616
+      ],
+      "bit_equal": true,
+      "zero_equal": null
+    }
+  ],
+  "started_unix_ns": 1794627332415013945,
+  "finished_unix_ns": 1794627474472910017
+}

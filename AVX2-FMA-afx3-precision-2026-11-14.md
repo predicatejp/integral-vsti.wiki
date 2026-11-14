@@ -21,7 +21,7 @@ Filter単体では216条件（44.1/48/96kHz、6応答、固定/急速切替/連�
 
 目標−80dBFSに対して−77.62dBFSとなるため採用しない。既存Compressorの境界動作を変えてこの最適化を成立させる変更は加えない。
 
-判定：精度不合格。速度比較には進めない。
+判定：精度不合格。誤差目標を無視した場合の速度比較として別枠で測定する。採用候補には混ぜない。
 
 
 ![検証結果](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx3-precision/precision.svg)

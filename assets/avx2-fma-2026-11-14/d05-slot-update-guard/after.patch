@@ -1,0 +1,16 @@
+diff --git a/src/effects.rs b/src/effects.rs
+index cce1326..06e33b4 100644
+--- a/src/effects.rs
++++ b/src/effects.rs
+@@ -409,7 +409,10 @@ impl Effects {
+             } else {
+                 self.state.slots[SLOT].state.kind
+             };
+-            self.state.slots[SLOT].set_parameters(kind, distortion);
++            // 処理開始前の初期化は保ち、他FXだけの変更では同じ設定を書き直さない。
++            if kind_changed || distortion_changed || !self.state.slots[SLOT].state.started {
++                self.state.slots[SLOT].set_parameters(kind, distortion);
++            }
+         }
+         kind_changed
+     }

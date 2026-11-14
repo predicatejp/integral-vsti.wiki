@@ -1,0 +1,518 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 60b5160..9fb5f21 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -292,12 +292,33 @@ impl Filter {
+             }
+             return samples;
+         }
+-        if !(valid_input(samples[0], parameters, sample_rate) & samples[1].is_finite()) {
++        let Some(coefficients) = self.prepare_sample(samples, filter_type, parameters, sample_rate)
++        else {
+             return [0.0; 2];
+-        }
++        };
+         let kind = filter_type as usize - 1;
+         let count = 1 + (kind & 1);
+         let output_index = kind / 2;
++        match output_index {
++            0 => self.process_selected_sample::<0>(samples, coefficients, count),
++            1 => self.process_selected_sample::<1>(samples, coefficients, count),
++            _ => self.process_selected_sample::<2>(samples, coefficients, count),
++        }
++    }
++
++    #[inline]
++    fn prepare_sample(
++        &mut self,
++        samples: [f64; 2],
++        filter_type: FilterType,
++        parameters: &FilterParameters,
++        sample_rate: f64,
++    ) -> Option<SvfCoefficients> {
++        if !(valid_input(samples[0], parameters, sample_rate) & samples[1].is_finite()) {
++            return None;
++        }
++        let kind = filter_type as usize - 1;
++        let count = 1 + (kind & 1);
+         let keep_second = 0_u64.wrapping_sub((count - 1) as u64);
+         for channel in &mut self.state.stages {
+             for value in &mut channel[1].state.integrators {
+@@ -311,15 +332,110 @@ impl Filter {
+                     .all(|s| s.state.integrators == [0.0; 2])
+             })
+         {
+-            return [0.0; 2];
++            return None;
+         }
+-        // 左右・両段で係数を共用し、積分器の履歴だけ独立させる。
+-        let coefficients = self.state.stages[0][0].prepare_coefficients(parameters, sample_rate);
+-        match output_index {
+-            0 => self.process_selected_sample::<0>(samples, coefficients, count),
+-            1 => self.process_selected_sample::<1>(samples, coefficients, count),
+-            _ => self.process_selected_sample::<2>(samples, coefficients, count),
++        Some(self.state.stages[0][0].prepare_coefficients(parameters, sample_rate))
++    }
++
++    /// 2台の独立したFilterを同じ時刻に処理し、Voice順の出力を返す。
++    pub(super) fn process_pair_sample(
++        &mut self,
++        other: &mut Self,
++        samples: [[f64; 2]; 2],
++        types: [FilterType; 2],
++        parameters: [FilterParameters; 2],
++        sample_rate: f64,
++    ) -> [[f64; 2]; 2] {
++        if matches!(types[0], FilterType::None) || types[0] as usize != types[1] as usize {
++            return [
++                self.process_sample(samples[0], types[0], &parameters[0], sample_rate),
++                other.process_sample(samples[1], types[1], &parameters[1], sample_rate),
++            ];
++        }
++        let first = self.prepare_sample(samples[0], types[0], &parameters[0], sample_rate);
++        let second = other.prepare_sample(samples[1], types[1], &parameters[1], sample_rate);
++        let (Some(first), Some(second)) = (first, second) else {
++            return [
++                self.process_sample(samples[0], types[0], &parameters[0], sample_rate),
++                other.process_sample(samples[1], types[1], &parameters[1], sample_rate),
++            ];
++        };
++        let kind = types[0] as usize - 1;
++        let count = 1 + (kind & 1);
++        match kind / 2 {
++            0 => self.process_pair_prepared_sample::<0>(other, samples, [first, second], count),
++            1 => self.process_pair_prepared_sample::<1>(other, samples, [first, second], count),
++            _ => self.process_pair_prepared_sample::<2>(other, samples, [first, second], count),
++        }
++    }
++
++    #[inline(always)]
++    fn process_pair_prepared_sample<const OUTPUT: usize>(
++        &mut self,
++        other: &mut Self,
++        mut samples: [[f64; 2]; 2],
++        coefficients: [SvfCoefficients; 2],
++        count: usize,
++    ) -> [[f64; 2]; 2] {
++        // SAFETY: 対応CPUはAVX2を備える。4laneは2台×左右で、各Stateは別々の可変借用。
++        // load/storeは連続した[[f64;2];2]または[f64;4]の4要素内だけを参照する。
++        unsafe {
++            use std::arch::x86_64::*;
++            let [c0, c1] = coefficients;
++            let g = _mm256_set_pd(c1.g, c1.g, c0.g, c0.g);
++            let damping = _mm256_set_pd(
++                c1.damping_plus_g,
++                c1.damping_plus_g,
++                c0.damping_plus_g,
++                c0.damping_plus_g,
++            );
++            let inverse = _mm256_set_pd(
++                c1.inverse_denominator,
++                c1.inverse_denominator,
++                c0.inverse_denominator,
++                c0.inverse_denominator,
++            );
++            let (l0, r0) = self.state.stages.split_at_mut(1);
++            let (l1, r1) = other.state.stages.split_at_mut(1);
++            for stage in 0..count {
++                let states = [
++                    &mut l0[0][stage].state.integrators,
++                    &mut r0[0][stage].state.integrators,
++                    &mut l1[0][stage].state.integrators,
++                    &mut r1[0][stage].state.integrators,
++                ];
++                let s1 = _mm256_set_pd(states[3][0], states[2][0], states[1][0], states[0][0]);
++                let s2 = _mm256_set_pd(states[3][1], states[2][1], states[1][1], states[0][1]);
++                let input = _mm256_loadu_pd(samples.as_ptr().cast::<f64>());
++                let high = _mm256_mul_pd(
++                    _mm256_sub_pd(_mm256_sub_pd(input, _mm256_mul_pd(damping, s1)), s2),
++                    inverse,
++                );
++                let band = _mm256_add_pd(s1, _mm256_mul_pd(g, high));
++                let low = _mm256_add_pd(s2, _mm256_mul_pd(g, band));
++                let two = _mm256_set1_pd(2.0);
++                let a = _mm256_sub_pd(_mm256_mul_pd(two, band), s1);
++                let b = _mm256_sub_pd(_mm256_mul_pd(two, low), s2);
++                let sign = _mm256_set1_pd(-0.0);
++                let max = _mm256_set1_pd(f64::MAX);
++                let finite = _mm256_and_pd(
++                    _mm256_cmp_pd::<_CMP_LE_OQ>(_mm256_andnot_pd(sign, a), max),
++                    _mm256_cmp_pd::<_CMP_LE_OQ>(_mm256_andnot_pd(sign, b), max),
++                );
++                let mut next_a = [0.0; 4];
++                let mut next_b = [0.0; 4];
++                _mm256_storeu_pd(next_a.as_mut_ptr(), _mm256_and_pd(a, finite));
++                _mm256_storeu_pd(next_b.as_mut_ptr(), _mm256_and_pd(b, finite));
++                for (i, state) in states.into_iter().enumerate() {
++                    *state = [next_a[i], next_b[i]];
++                }
++                _mm256_storeu_pd(
++                    samples.as_mut_ptr().cast::<f64>(),
++                    _mm256_and_pd([low, high, band][OUTPUT], finite),
++                );
++            }
+         }
++        samples
+     }
+ 
+     #[inline(always)]
+@@ -363,6 +479,58 @@ mod tests {
+         FilterType::BandPass2,
+     ];
+ 
++    #[test]
++    fn four_lane_filter_matches_independent_states_and_invalid_lanes() {
++        let kinds = [
++            FilterType::None,
++            FilterType::LowPass1,
++            FilterType::LowPass2,
++            FilterType::HighPass1,
++            FilterType::HighPass2,
++            FilterType::BandPass1,
++            FilterType::BandPass2,
++        ];
++        for offset in 0..7 {
++            let mut actual = [Filter::new(), Filter::new()];
++            let mut reference = actual.clone();
++            for n in 0..if cfg!(miri) { 128 } else { 2048 } {
++                let types = [kinds[(n / 17) % 7], kinds[(n / 17 + offset) % 7]];
++                let p = std::array::from_fn(|i| FilterParameters {
++                    cutoff_hz: if n % 41 == i {
++                        f64::NAN
++                    } else {
++                        20.0 + ((n * 97 + i * 101) % 21000) as f64
++                    },
++                    resonance_q: 0.5 + (n % 96) as f64 * 0.1,
++                });
++                let rate = if n % 73 == 0 { 0.0 } else { 44100.0 };
++                let x = std::array::from_fn(|i| {
++                    if n % 59 == i {
++                        [0.0, -0.0]
++                    } else if n % 61 == i {
++                        [f64::MAX, 0.1]
++                    } else {
++                        [(n as f64 * 0.17).sin(), (n as f64 * 0.29 + i as f64).cos()]
++                    }
++                });
++                if n % 101 == 0 {
++                    actual[0].reset();
++                    reference[0].reset();
++                }
++                let expected = std::array::from_fn::<_, 2, _>(|i| {
++                    reference[i].process_sample(x[i], types[i], &p[i], rate)
++                });
++                let (first, second) = actual.split_at_mut(1);
++                let output = first[0].process_pair_sample(&mut second[0], x, types, p, rate);
++                assert_eq!(
++                    output.map(|x| x.map(f64::to_bits)),
++                    expected.map(|x| x.map(f64::to_bits)),
++                    "n={n}, offset={offset}"
++                );
++            }
++        }
++    }
++
+     #[test]
+     fn stereo_channels_share_coefficients_but_not_history() {
+         for kind in TYPES {
+diff --git a/src/synth.rs b/src/synth.rs
+index 88d08c7..0df047c 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -527,7 +527,22 @@ impl Synthesizer {
+             return self.mix_cached_sample();
+         }
+         let mut sum = [0.0; 2];
+-        for voice in &mut self.state.voices[..self.state.used_voices] {
++        let mut pairs = self.state.voices[..self.state.used_voices].chunks_exact_mut(2);
++        for pair in &mut pairs {
++            let (first, second) = pair.split_at_mut(1);
++            let outputs = first[0].generate_pair_sample(
++                &mut second[0],
++                self.state.sample_rate,
++                &self.state.panning_gains,
++                &self.state.mono_gains,
++                None,
++            );
++            for sample in outputs {
++                sum[0] += sample[0];
++                sum[1] += sample[1];
++            }
++        }
++        if let Some(voice) = pairs.into_remainder().first_mut() {
+             let sample = voice.generate_sample(
+                 self.state.sample_rate,
+                 &self.state.panning_gains,
+@@ -545,7 +560,22 @@ impl Synthesizer {
+         // Windows CRTの指数計算を、同じサンプル時刻のVoice間で共用する。
+         let mut cache = CutoffRatioCache::new();
+         let mut sum = [0.0; 2];
+-        for voice in &mut self.state.voices[..self.state.used_voices] {
++        let mut pairs = self.state.voices[..self.state.used_voices].chunks_exact_mut(2);
++        for pair in &mut pairs {
++            let (first, second) = pair.split_at_mut(1);
++            let outputs = first[0].generate_pair_sample(
++                &mut second[0],
++                self.state.sample_rate,
++                &self.state.panning_gains,
++                &self.state.mono_gains,
++                Some(&mut cache),
++            );
++            for sample in outputs {
++                sum[0] += sample[0];
++                sum[1] += sample[1];
++            }
++        }
++        if let Some(voice) = pairs.into_remainder().first_mut() {
+             let sample = voice.generate_cached_sample(
+                 self.state.sample_rate,
+                 &self.state.panning_gains,
+diff --git a/src/voice.rs b/src/voice.rs
+index a599172..068ae96 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -729,9 +729,27 @@ impl Voice {
+         mono_gains: &[f64; 2],
+         shared_cutoff: Option<&mut CutoffRatioCache>,
+     ) -> [f64; 2] {
++        let Some(sample) =
++            self.generate_input_sample::<PREPARED>(sample_rate, gains, mono_gains, shared_cutoff)
++        else {
++            return [0.0; 2];
++        };
++        let output = self.filter_sample(sample, sample_rate);
++        self.advance_sample::<PREPARED>();
++        output
++    }
++
++    #[inline(always)]
++    fn generate_input_sample<const PREPARED: bool>(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++        shared_cutoff: Option<&mut CutoffRatioCache>,
++    ) -> Option<[f64; 2]> {
+         if sample_rate != self.state.sample_rate {
+             if !(sample_rate.is_finite() & (sample_rate > 0.0)) {
+-                return [0.0; 2];
++                return None;
+             }
+             self.state.oscillators_prepared = 0;
+             self.state.sample_rate = sample_rate;
+@@ -798,24 +816,92 @@ impl Voice {
+                 input.active = false;
+             }
+         }
+-        let sample = sample.map(|value| value * amplitude);
+-        let output = self.state.filter.process_sample(
++        Some(sample.map(|value| value * amplitude))
++    }
++
++    #[inline(always)]
++    fn filter_parameters(&self) -> FilterParameters {
++        FilterParameters {
++            cutoff_hz: (self.state.oscillator_inputs[0].frequency_hz
++                * self.state.cutoff_ratio
++                * self.state.cutoff_modulation.1)
++                .min(f64::MAX),
++            resonance_q: self.state.resonance_q,
++        }
++    }
++
++    #[inline(always)]
++    fn filter_sample(&mut self, sample: [f64; 2], sample_rate: f64) -> [f64; 2] {
++        self.state.filter.process_sample(
+             sample,
+             self.state.filter_type,
+-            &FilterParameters {
+-                cutoff_hz: (self.state.oscillator_inputs[0].frequency_hz
+-                    * self.state.cutoff_ratio
+-                    * self.state.cutoff_modulation.1)
+-                    .min(f64::MAX),
+-                resonance_q: self.state.resonance_q,
+-            },
++            &self.filter_parameters(),
+             sample_rate,
+-        );
++        )
++    }
++
++    #[inline(always)]
++    fn advance_sample<const PREPARED: bool>(&mut self) {
++        let active = self.state.envelope.is_active();
+         self.state.envelope.update_sample();
+         self.state.cutoff_envelope.update_sample();
+         if !PREPARED && active {
+             self.update_pitch_sample();
+         }
++    }
++
++    // 単一Voiceの既存入口はinline生成を保ち、2台処理からは同じ入力生成本体を呼ぶ。
++    #[inline(never)]
++    fn generate_filter_input_sample(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++        shared_cutoff: Option<&mut CutoffRatioCache>,
++    ) -> Option<[f64; 2]> {
++        self.generate_input_sample::<false>(sample_rate, gains, mono_gains, shared_cutoff)
++    }
++
++    /// 子Filterの所有を維持したまま、2台×左右を同じ時刻に処理する。
++    #[inline(always)]
++    pub(super) fn generate_pair_sample(
++        &mut self,
++        other: &mut Self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++        mut shared_cutoff: Option<&mut CutoffRatioCache>,
++    ) -> [[f64; 2]; 2] {
++        if matches!(self.state.filter_type, FilterType::None)
++            && matches!(other.state.filter_type, FilterType::None)
++        {
++            return [
++                self.generate_sample(sample_rate, gains, mono_gains),
++                other.generate_sample(sample_rate, gains, mono_gains),
++            ];
++        }
++        let first = self.generate_filter_input_sample(
++            sample_rate,
++            gains,
++            mono_gains,
++            shared_cutoff.as_deref_mut(),
++        );
++        let second =
++            other.generate_filter_input_sample(sample_rate, gains, mono_gains, shared_cutoff);
++        // 両台へ同じレートを渡す。不正レートでは両方とも入力を生成しない。
++        let (Some(first), Some(second)) = (first, second) else {
++            return [[0.0; 2]; 2];
++        };
++        let parameters = [self.filter_parameters(), other.filter_parameters()];
++        let output = self.state.filter.process_pair_sample(
++            &mut other.state.filter,
++            [first, second],
++            [self.state.filter_type, other.state.filter_type],
++            parameters,
++            sample_rate,
++        );
++        self.advance_sample::<false>();
++        other.advance_sample::<false>();
+         output
+     }
+ }
+@@ -824,6 +910,112 @@ impl Voice {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn paired_voices_preserve_clocks_notes_and_filter_tails() {
++        let kinds = [
++            FilterType::None,
++            FilterType::LowPass1,
++            FilterType::LowPass2,
++            FilterType::HighPass1,
++            FilterType::HighPass2,
++            FilterType::BandPass1,
++            FilterType::BandPass2,
++        ];
++        for shared in [false, true] {
++            let mut actual: [Voice; 2] = std::array::from_fn(|i| {
++                let mut voice = Voice::new();
++                voice.set_parameters(
++                    Waveform::Sawtooth,
++                    DEFAULT_ENVELOPE,
++                    5,
++                    25.0,
++                    PhaseMode::Keep,
++                );
++                voice.set_cutoff_envelope(DEFAULT_ENVELOPE, 3600.0);
++                voice.set_portamento(50.0);
++                assert!(voice.note_on(
++                    Note {
++                        id: i as i32,
++                        channel: 0,
++                        pitch: 60 + i as i16 * 7
++                    },
++                    0.0,
++                    0.8
++                ));
++                voice
++            });
++            let mut reference = actual.clone();
++            let mut actual_cache = CutoffRatioCache::new();
++            let mut reference_cache = CutoffRatioCache::new();
++            for n in 0..if cfg!(miri) { 256 } else { 2048 } {
++                for (i, (a, b)) in actual.iter_mut().zip(&mut reference).enumerate() {
++                    let kind = kinds[(n / 29 + i * usize::from(n % 71 == 0)) % 7];
++                    let cents = (n % 401) as f64 * 23.0 - 2400.0;
++                    a.set_filter(kind, cents, 0.5 + (n % 96) as f64 * 0.1);
++                    b.set_filter(kind, cents, 0.5 + (n % 96) as f64 * 0.1);
++                    if n % 191 == 50 {
++                        a.stop();
++                        b.stop();
++                    }
++                    if n % 191 == 100 {
++                        let note = Note {
++                            id: n as i32,
++                            channel: 0,
++                            pitch: 60 + i as i16 * 3,
++                        };
++                        assert!(a.note_on(note, 0.0, 0.7));
++                        assert!(b.note_on(note, 0.0, 0.7));
++                    }
++                    if n % 191 == 150 {
++                        let note = Note {
++                            id: (n - 50) as i32,
++                            channel: 0,
++                            pitch: 60 + i as i16 * 3,
++                        };
++                        a.note_off(note);
++                        b.note_off(note);
++                    }
++                }
++                let rate = if n % 53 == 0 {
++                    f64::NAN
++                } else if n % 37 == 0 {
++                    1000.0
++                } else {
++                    48000.0
++                };
++                let expected = reference.each_mut().map(|voice| {
++                    if shared {
++                        voice.generate_cached_sample(
++                            rate,
++                            &[[1.0; 2]; 7],
++                            &[1.0; 2],
++                            &mut reference_cache,
++                        )
++                    } else {
++                        voice.generate_sample(rate, &[[1.0; 2]; 7], &[1.0; 2])
++                    }
++                });
++                let (first, second) = actual.split_at_mut(1);
++                let output = first[0].generate_pair_sample(
++                    &mut second[0],
++                    rate,
++                    &[[1.0; 2]; 7],
++                    &[1.0; 2],
++                    if shared {
++                        Some(&mut actual_cache)
++                    } else {
++                        None
++                    },
++                );
++                assert_eq!(
++                    output.map(|x| x.map(f64::to_bits)),
++                    expected.map(|x| x.map(f64::to_bits)),
++                    "n={n}, shared={shared}"
++                );
++            }
++        }
++    }
++
+     #[test]
+     fn shared_cutoff_series_preserves_prepared_and_modulated_audio() {
+         for modulation in [0.0, 0.5] {
