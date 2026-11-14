@@ -1,0 +1,224 @@
+{
+  "variants": [
+    {
+      "name": "c09-windows-filter-layout",
+      "metadata": {
+        "config": {
+          "name": "c09-windows-filter-layout",
+          "tree": "<experiment>/c09-filter-layout",
+          "features": "+avx2,+fma",
+          "harness_change": "Borrowed parameter arrays and known automation indices; same scenarios and timing."
+        },
+        "command": [
+          "rustc",
+          "--edition=2024",
+          "-D",
+          "warnings",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "panic=abort",
+          "-C",
+          "codegen-units=16",
+          "--target=x86_64-pc-windows-msvc",
+          "-C",
+          "target-feature=+crt-static,+avx2,+fma",
+          "-C",
+          "linker=<toolchain>/llvm/root/usr/lib/llvm-19/bin/lld-link",
+          "-C",
+          "linker-flavor=lld-link",
+          "-C",
+          "link-arg=-nodefaultlib:ucrt",
+          "-C",
+          "link-arg=-defaultlib:libucrt",
+          "-C",
+          "link-arg=/ignore:4099",
+          "-Lnative=<toolchain>/xwin/crt/lib/x86_64",
+          "-Lnative=<toolchain>/xwin/sdk/lib/um/x86_64",
+          "-Lnative=<toolchain>/xwin/sdk/lib/ucrt/x86_64",
+          "benchmarks/standard.rs",
+          "-o",
+          "<experiment>/binaries/c09-windows-filter-layout/standard.exe"
+        ],
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+        "commit": "5b4b7570b9521ad10c0a0ae90ab493e08db25cf1",
+        "source_sha256": "6613dd30d5dc588f4993818e602af55c2202004ceafd0335f53825d61c329d6e",
+        "harness_sha256": "c15828908d4a317ced58939cdb3da7dbb285310001a1b3d6d84d360eaf6574f1",
+        "binary_sha256": "56f1c64bc9fd26990c27f5f0c4f105e31a77cc1cf0c9f624d0f7d001ee5d551d",
+        "wrapper_sha256": "3e2f5ab53da5e15074f73520bfbad9711667bec1e188aede29733680668a7362",
+        "target": "x86_64-pc-windows-msvc"
+      },
+      "sections": {
+        ".text": {
+          "size": 376832,
+          "vsize": 376726,
+          "va": 4096,
+          "offset": 1024,
+          "sha256": "470f79bc1a1296992c37f0466c1c6b6f686d797337ce6c208694f7e98f96e6dc"
+        },
+        ".rdata": {
+          "size": 57706496,
+          "vsize": 57706404,
+          "va": 380928,
+          "offset": 377856,
+          "sha256": "b8356358a399212f9f51610c34043c1c53003237db4b91669b61917953f74e67"
+        },
+        ".data": {
+          "size": 3072,
+          "vsize": 7240,
+          "va": 58089472,
+          "offset": 58084352,
+          "sha256": "0f129197af98673d7e435e9e3348b6f38ed20313609f4b6002e9f41fff267361"
+        },
+        ".pdata": {
+          "size": 9728,
+          "vsize": 9672,
+          "va": 58097664,
+          "offset": 58087424,
+          "sha256": "9db5d6d366435f9ba9dcf37974719064418b0a15d012911b0bdffbea8756e084"
+        },
+        ".gfids": {
+          "size": 512,
+          "vsize": 128,
+          "va": 58109952,
+          "offset": 58097152,
+          "sha256": "64797688beaa7eac2df756ccedc0bdc91667964c65dbafa29ba6ab3e297b0e41"
+        },
+        ".tls": {
+          "size": 512,
+          "vsize": 114,
+          "va": 58114048,
+          "offset": 58097664,
+          "sha256": "045ab5f9a1595ba05837dfe21ea39d010e84fab4eabc7ae730191e5ab9300320"
+        },
+        "_RDATA": {
+          "size": 512,
+          "vsize": 500,
+          "va": 58118144,
+          "offset": 58098176,
+          "sha256": "71154ddd4441b5b3b8f7f0a73e88b13e300edf780899e9d05f44dd16018e1ccb"
+        },
+        ".reloc": {
+          "size": 3072,
+          "vsize": 2808,
+          "va": 58122240,
+          "offset": 58098688,
+          "sha256": "69d183fc64380d205d2ad0f4539a3824717b1071cbd18a5295d1772df1d43940"
+        }
+      }
+    },
+    {
+      "name": "final-3e802dc0d967-windows",
+      "metadata": {
+        "config": {
+          "name": "final-3e802dc0d967-windows",
+          "tree": "<experiment>/final-3e802dc0d967",
+          "features": "+avx2,+fma",
+          "harness_change": "Borrowed parameter arrays and known automation indices; unchanged scenarios and timing."
+        },
+        "command": [
+          "rustc",
+          "--edition=2024",
+          "-D",
+          "warnings",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "panic=abort",
+          "-C",
+          "codegen-units=16",
+          "--target=x86_64-pc-windows-msvc",
+          "-C",
+          "target-feature=+crt-static,+avx2,+fma",
+          "-C",
+          "linker=<toolchain>/llvm/root/usr/lib/llvm-19/bin/lld-link",
+          "-C",
+          "linker-flavor=lld-link",
+          "-C",
+          "link-arg=-nodefaultlib:ucrt",
+          "-C",
+          "link-arg=-defaultlib:libucrt",
+          "-C",
+          "link-arg=/ignore:4099",
+          "-Lnative=<toolchain>/xwin/crt/lib/x86_64",
+          "-Lnative=<toolchain>/xwin/sdk/lib/um/x86_64",
+          "-Lnative=<toolchain>/xwin/sdk/lib/ucrt/x86_64",
+          "benchmarks/standard.rs",
+          "-o",
+          "<experiment>/binaries/final-3e802dc0d967-windows/standard.exe"
+        ],
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+        "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3",
+        "source_sha256": "9cf795d3f6c99053aad1ae7e05492c2b901289c9255fa1210b0614286a2c2d1d",
+        "harness_sha256": "c626687e000cfc5f087e2aee239d4f447e0254fb1423b80399d1709a974d13b5",
+        "binary_sha256": "ea34601ad3e8c891dc4bed1471252640f5fde27e570df2636a390e9954778c7f",
+        "wrapper_sha256": "39defe539ce16dcf8774be997fc96e5c765a5550aeb6b4341e40d11d6926ca38",
+        "target": "x86_64-pc-windows-msvc"
+      },
+      "sections": {
+        ".text": {
+          "size": 376832,
+          "vsize": 376726,
+          "va": 4096,
+          "offset": 1024,
+          "sha256": "470f79bc1a1296992c37f0466c1c6b6f686d797337ce6c208694f7e98f96e6dc"
+        },
+        ".rdata": {
+          "size": 57706496,
+          "vsize": 57706404,
+          "va": 380928,
+          "offset": 377856,
+          "sha256": "4bfef7e31d26dd0d431ba523c9a0b54684eb5d6fbef4578b85e1f28f647a5b76"
+        },
+        ".data": {
+          "size": 3072,
+          "vsize": 7240,
+          "va": 58089472,
+          "offset": 58084352,
+          "sha256": "0f129197af98673d7e435e9e3348b6f38ed20313609f4b6002e9f41fff267361"
+        },
+        ".pdata": {
+          "size": 9728,
+          "vsize": 9672,
+          "va": 58097664,
+          "offset": 58087424,
+          "sha256": "9db5d6d366435f9ba9dcf37974719064418b0a15d012911b0bdffbea8756e084"
+        },
+        ".gfids": {
+          "size": 512,
+          "vsize": 128,
+          "va": 58109952,
+          "offset": 58097152,
+          "sha256": "64797688beaa7eac2df756ccedc0bdc91667964c65dbafa29ba6ab3e297b0e41"
+        },
+        ".tls": {
+          "size": 512,
+          "vsize": 114,
+          "va": 58114048,
+          "offset": 58097664,
+          "sha256": "045ab5f9a1595ba05837dfe21ea39d010e84fab4eabc7ae730191e5ab9300320"
+        },
+        "_RDATA": {
+          "size": 512,
+          "vsize": 500,
+          "va": 58118144,
+          "offset": 58098176,
+          "sha256": "71154ddd4441b5b3b8f7f0a73e88b13e300edf780899e9d05f44dd16018e1ccb"
+        },
+        ".reloc": {
+          "size": 3072,
+          "vsize": 2808,
+          "va": 58122240,
+          "offset": 58098688,
+          "sha256": "69d183fc64380d205d2ad0f4539a3824717b1071cbd18a5295d1772df1d43940"
+        }
+      }
+    }
+  ],
+  "different_source": [
+    "src/envelope.rs",
+    "src/lib.rs",
+    "src/oscillator.rs"
+  ],
+  "harness_diff": "--- C09/harness\n+++ final/harness\n@@ -389,6 +389,10 @@\n     fn new(scenario: &Scenario, rate: usize) -> Self {\n         let mut synth = synth::Synthesizer::new();\n         assert!(synth.set_sample_rate(rate as f64));\n+        // \u6bd4\u8f03\u5bfe\u8c61\u306e\u65e7Rust API\u3060\u3051\u578b\u3092\u9069\u5fdc\u3059\u308b\u3002\u97f3\u8272\u30fb\u5909\u66f4\u70b9\u306f\u5171\u901a\u3002\n+        #[cfg(owned_parameter_api)]\n+        synth.set_parameters(scenario.parameters);\n+        #[cfg(not(owned_parameter_api))]\n         synth.set_parameters(&scenario.parameters);\n         if scenario.parameter == Some(parameters::PITCH_BEND_INDEX) {\n             synth.set_pitch_bend(scenario.automation[0]);\n@@ -440,10 +444,15 @@\n                             s.synth.set_pitch_bend(black_box(value));\n                         } else {\n                             s.parameters[index] = value;\n-                            let mut candidates = [0; parameters::COUNT.div_ceil(64)];\n-                            candidates[index / 64] = 1 << (index % 64);\n-                            s.synth\n-                                .set_automated_parameters(black_box(&s.parameters), candidates);\n+                            #[cfg(owned_parameter_api)]\n+                            s.synth.set_parameters(black_box(s.parameters));\n+                            #[cfg(not(owned_parameter_api))]\n+                            {\n+                                let mut candidates = [0; parameters::COUNT.div_ceil(64)];\n+                                candidates[index / 64] = 1 << (index % 64);\n+                                s.synth\n+                                    .set_automated_parameters(black_box(&s.parameters), candidates);\n+                            }\n                         }\n                     }\n                     while let Some(event) = scenario.events.get(s.event) {\n"
+}

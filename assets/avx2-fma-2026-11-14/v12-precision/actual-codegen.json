@@ -1,0 +1,440 @@
+{
+  "a01-avx2-fma": {
+    "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+    "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+    "binary_sha256": "c34985822807886f16103c4151c535ee1368374abb06280c0e0b9fd5329b6c4b",
+    "functions": {
+      "<standard::voice::Voice>::generate_sample": {
+        "bytes": 8342,
+        "instructions": 1640,
+        "calls": [
+          "*%r15",
+          "*%r15",
+          "*0x6b030(%rip)          # 0x2fc8518 <writev+0x2fc8518>",
+          "0x2f7e740 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7e740 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7e0f0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7e0f0 <<standard::envelope::Envelope>::refresh_value>",
+          "*0x6af22(%rip)          # 0x2fc8518 <writev+0x2fc8518>",
+          "0x2f75520 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "*0x6a9e8(%rip)          # 0x2fc8520 <writev+0x2fc8520>",
+          "0x2f73ef0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73e80 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74b10 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74af0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f75520 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "0x2f73ef0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73e80 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74b10 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74af0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f75520 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "0x2f73be0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74ad0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f740b0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74cb0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "0x2f7e530 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7e530 <<standard::envelope::Envelope>::update_sample>",
+          "*0x6955d(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "0x2f7e670 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f7e670 <<standard::envelope::Envelope>::apply_note_change>",
+          "*0x690e0(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x690c9(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x690b2(%rip)          # 0x2fc8528 <writev+0x2fc8528>"
+        ],
+        "stack_allocations": [
+          "subq $0xa8, %rsp"
+        ],
+        "stack_operand_instructions": 115,
+        "scalar_div_static": 7,
+        "packed_div_static": 0
+      },
+      "<standard::voice::Voice>::generate_samples": {
+        "bytes": 8634,
+        "instructions": 1689,
+        "calls": [
+          "0x2f5d3e0 <<standard::voice::Voice>::generate_sample>",
+          "0x2f7e530 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7e530 <<standard::envelope::Envelope>::update_sample>",
+          "*%r12",
+          "*%r12",
+          "*0x68cea(%rip)          # 0x2fc8518 <writev+0x2fc8518>",
+          "0x2f7e740 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7e740 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7e0f0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7e0f0 <<standard::envelope::Envelope>::refresh_value>",
+          "*0x68b8f(%rip)          # 0x2fc8518 <writev+0x2fc8518>",
+          "0x2f74b10 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74af0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f73ef0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73e80 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74b10 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74af0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f73be0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74ad0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f740b0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74cb0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "*0x678e3(%rip)          # 0x2fc8520 <writev+0x2fc8520>",
+          "0x2f7e670 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f7e670 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f5d3e0 <<standard::voice::Voice>::generate_sample>",
+          "*0x66fc2(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x66fab(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x66f94(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x66f0d(%rip)          # 0x2fc8530 <writev+0x2fc8530>",
+          "*0x66eee(%rip)          # 0x2fc8528 <writev+0x2fc8528>"
+        ],
+        "stack_allocations": [
+          "subq $0x188, %rsp            # imm = 0x188"
+        ],
+        "stack_operand_instructions": 162,
+        "scalar_div_static": 6,
+        "packed_div_static": 0
+      },
+      "<standard::voice::Voice>::generate_pipeline_samples": {
+        "bytes": 7746,
+        "instructions": 1539,
+        "calls": [
+          "0x2f7e670 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f7e530 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7e530 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7e0f0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7e0f0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7e670 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f73be0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74ad0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f740b0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74cb0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "*0x65a14(%rip)          # 0x2fc8518 <writev+0x2fc8518>",
+          "*0x656ca(%rip)          # 0x2fc8520 <writev+0x2fc8520>",
+          "*0x65151(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x6513a(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x65123(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x6510c(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x650f2(%rip)          # 0x2fc8528 <writev+0x2fc8528>",
+          "*0x650b8(%rip)          # 0x2fc8508 <writev+0x2fc8508>",
+          "*0x650a0(%rip)          # 0x2fc8508 <writev+0x2fc8508>",
+          "*0x65086(%rip)          # 0x2fc8508 <writev+0x2fc8508>"
+        ],
+        "stack_allocations": [
+          "subq $0x5b8, %rsp            # imm = 0x5B8",
+          "subq 0x10(%rsp), %r13"
+        ],
+        "stack_operand_instructions": 178,
+        "scalar_div_static": 4,
+        "packed_div_static": 0
+      },
+      "<standard::envelope::Envelope>::update_sample": {
+        "bytes": 309,
+        "instructions": 65,
+        "calls": [],
+        "stack_allocations": [],
+        "stack_operand_instructions": 0,
+        "scalar_div_static": 4,
+        "packed_div_static": 0
+      }
+    }
+  },
+  "v11-envelope-series-arrays": {
+    "commit": "705b1111d3db6ee96901dd0797cc67a954199a38",
+    "source_sha256": "557d79e6765590b73a6e8e7744dcebe108282362fd298c056ba1a5f3eff8bfc4",
+    "binary_sha256": "0d165aec7647a4780bc073a0774f213576bd2cea10ded10ad29b04f0a10f7cb5",
+    "functions": {
+      "<standard::voice::Voice>::generate_sample": {
+        "bytes": 8342,
+        "instructions": 1640,
+        "calls": [
+          "*%r15",
+          "*%r15",
+          "*0x6b810(%rip)          # 0x2fc8d28 <writev+0x2fc8d28>",
+          "0x2f7c770 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7c770 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7b9c0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7b9c0 <<standard::envelope::Envelope>::refresh_value>",
+          "*0x6b702(%rip)          # 0x2fc8d28 <writev+0x2fc8d28>",
+          "0x2f755f0 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "*0x6b1c8(%rip)          # 0x2fc8d30 <writev+0x2fc8d30>",
+          "0x2f73fc0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73f50 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74be0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74bc0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f755f0 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "0x2f73fc0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73f50 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74be0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74bc0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f755f0 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "0x2f73cb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74ba0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f74180 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74d80 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "0x2f7be00 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7be00 <<standard::envelope::Envelope>::update_sample>",
+          "*0x69d3d(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "0x2f7c6a0 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f7c6a0 <<standard::envelope::Envelope>::apply_note_change>",
+          "*0x698c0(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x698a9(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x69892(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>"
+        ],
+        "stack_allocations": [
+          "subq $0xa8, %rsp"
+        ],
+        "stack_operand_instructions": 115,
+        "scalar_div_static": 7,
+        "packed_div_static": 0
+      },
+      "<standard::voice::Voice>::generate_samples": {
+        "bytes": 8634,
+        "instructions": 1689,
+        "calls": [
+          "0x2f5d410 <<standard::voice::Voice>::generate_sample>",
+          "0x2f7be00 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7be00 <<standard::envelope::Envelope>::update_sample>",
+          "*%r12",
+          "*%r12",
+          "*0x694ca(%rip)          # 0x2fc8d28 <writev+0x2fc8d28>",
+          "0x2f7c770 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7c770 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7b9c0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7b9c0 <<standard::envelope::Envelope>::refresh_value>",
+          "*0x6936f(%rip)          # 0x2fc8d28 <writev+0x2fc8d28>",
+          "0x2f74be0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74bc0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f73fc0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73f50 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74be0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74bc0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f73cb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74ba0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f74180 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74d80 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "*0x680c3(%rip)          # 0x2fc8d30 <writev+0x2fc8d30>",
+          "0x2f7c6a0 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f7c6a0 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f5d410 <<standard::voice::Voice>::generate_sample>",
+          "*0x677a2(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x6778b(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x67774(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x676ed(%rip)          # 0x2fc8d40 <writev+0x2fc8d40>",
+          "*0x676ce(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>"
+        ],
+        "stack_allocations": [
+          "subq $0x188, %rsp            # imm = 0x188"
+        ],
+        "stack_operand_instructions": 162,
+        "scalar_div_static": 6,
+        "packed_div_static": 0
+      },
+      "<standard::voice::Voice>::generate_pipeline_samples": {
+        "bytes": 7902,
+        "instructions": 1554,
+        "calls": [
+          "0x2f7bf40 <<standard::envelope::Envelope>::generate_samples>",
+          "0x2f7bf40 <<standard::envelope::Envelope>::generate_samples>",
+          "0x2f73cb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74ba0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f74180 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74d80 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "*0x66193(%rip)          # 0x2fc8d28 <writev+0x2fc8d28>",
+          "*0x65e1d(%rip)          # 0x2fc8d30 <writev+0x2fc8d30>",
+          "*0x65893(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x6587c(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x65865(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x6584e(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x65834(%rip)          # 0x2fc8d38 <writev+0x2fc8d38>",
+          "*0x657fa(%rip)          # 0x2fc8d18 <writev+0x2fc8d18>",
+          "*0x657e4(%rip)          # 0x2fc8d18 <writev+0x2fc8d18>",
+          "*0x657ca(%rip)          # 0x2fc8d18 <writev+0x2fc8d18>"
+        ],
+        "stack_allocations": [
+          "subq $0x5b8, %rsp            # imm = 0x5B8"
+        ],
+        "stack_operand_instructions": 193,
+        "scalar_div_static": 4,
+        "packed_div_static": 0
+      },
+      "<standard::envelope::Envelope>::update_sample": {
+        "bytes": 309,
+        "instructions": 65,
+        "calls": [],
+        "stack_allocations": [],
+        "stack_operand_instructions": 0,
+        "scalar_div_static": 4,
+        "packed_div_static": 0
+      },
+      "<standard::envelope::Envelope>::generate_samples": {
+        "bytes": 1876,
+        "instructions": 403,
+        "calls": [
+          "0x2f7be00 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7b9c0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f82e00 <<&mut core::array::drain::Drain<u64, <core::ops::try_trait::NeverShortCircuit<f64>>::wrap_mut_1<u64, <standard::envelope::Envelope>::generate_samples::{closure#0}>::{closure#0}> as core::ops::function::FnMut<(usize,)>>::call_mut>",
+          "0x2f82e00 <<&mut core::array::drain::Drain<u64, <core::ops::try_trait::NeverShortCircuit<f64>>::wrap_mut_1<u64, <standard::envelope::Envelope>::generate_samples::{closure#0}>::{closure#0}> as core::ops::function::FnMut<(usize,)>>::call_mut>",
+          "0x2f82e00 <<&mut core::array::drain::Drain<u64, <core::ops::try_trait::NeverShortCircuit<f64>>::wrap_mut_1<u64, <standard::envelope::Envelope>::generate_samples::{closure#0}>::{closure#0}> as core::ops::function::FnMut<(usize,)>>::call_mut>",
+          "0x2f82e00 <<&mut core::array::drain::Drain<u64, <core::ops::try_trait::NeverShortCircuit<f64>>::wrap_mut_1<u64, <standard::envelope::Envelope>::generate_samples::{closure#0}>::{closure#0}> as core::ops::function::FnMut<(usize,)>>::call_mut>",
+          "0x2f7c6a0 <<standard::envelope::Envelope>::apply_note_change>"
+        ],
+        "stack_allocations": [
+          "subq $0xb8, %rsp"
+        ],
+        "stack_operand_instructions": 45,
+        "scalar_div_static": 5,
+        "packed_div_static": 0
+      },
+      "<&mut core::array::drain::Drain<u64, <core::ops::try_trait::NeverShortCircuit<f64>>::wrap_mut_1<u64, <standard::envelope::Envelope>::generate_samples::{closure#0}>::{closure#0}> as core::ops::function::FnMut<(usize,)>>::call_mut": {
+        "bytes": 298,
+        "instructions": 66,
+        "calls": [],
+        "stack_allocations": [],
+        "stack_operand_instructions": 0,
+        "scalar_div_static": 4,
+        "packed_div_static": 0
+      }
+    }
+  },
+  "v12-envelope-series-explicit": {
+    "commit": "426cc0fc07704f529d9c534b2fbc705966e477b8",
+    "source_sha256": "5ae7610ca330a708b40b459613a4c520c2d3b343ec3892a7882db156396f3487",
+    "binary_sha256": "98fa3b7a5248d1fcd8efcc58e683599891e4aae858c13e3959c89e07118a4013",
+    "functions": {
+      "<standard::voice::Voice>::generate_sample": {
+        "bytes": 8342,
+        "instructions": 1640,
+        "calls": [
+          "*%r15",
+          "*%r15",
+          "*0x6ba20(%rip)          # 0x2fc8f28 <writev+0x2fc8f28>",
+          "0x2f7caa0 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7caa0 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7b9b0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7b9b0 <<standard::envelope::Envelope>::refresh_value>",
+          "*0x6b912(%rip)          # 0x2fc8f28 <writev+0x2fc8f28>",
+          "0x2f755e0 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "*0x6b3d8(%rip)          # 0x2fc8f30 <writev+0x2fc8f30>",
+          "0x2f73fb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73f40 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74bd0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74bb0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f755e0 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "0x2f73fb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73f40 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74bd0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74bb0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f755e0 <<standard::oscillator::Oscillator>::prepare_sample>",
+          "0x2f73ca0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74b90 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f74170 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74d70 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "0x2f7bdf0 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7bdf0 <<standard::envelope::Envelope>::update_sample>",
+          "*0x69f4d(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "0x2f7c9d0 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f7c9d0 <<standard::envelope::Envelope>::apply_note_change>",
+          "*0x69ad0(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x69ab9(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x69aa2(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>"
+        ],
+        "stack_allocations": [
+          "subq $0xa8, %rsp"
+        ],
+        "stack_operand_instructions": 115,
+        "scalar_div_static": 7,
+        "packed_div_static": 0
+      },
+      "<standard::voice::Voice>::generate_samples": {
+        "bytes": 8634,
+        "instructions": 1689,
+        "calls": [
+          "0x2f5d400 <<standard::voice::Voice>::generate_sample>",
+          "0x2f7bdf0 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7bdf0 <<standard::envelope::Envelope>::update_sample>",
+          "*%r12",
+          "*%r12",
+          "*0x696da(%rip)          # 0x2fc8f28 <writev+0x2fc8f28>",
+          "0x2f7caa0 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7caa0 <<standard::envelope::Envelope>::set_input>",
+          "0x2f7b9b0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7b9b0 <<standard::envelope::Envelope>::refresh_value>",
+          "*0x6957f(%rip)          # 0x2fc8f28 <writev+0x2fc8f28>",
+          "0x2f74bd0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74bb0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f73fb0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, true>>",
+          "0x2f73f40 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, true>>",
+          "0x2f74bd0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, true>>",
+          "0x2f74bb0 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, true>>",
+          "0x2f73ca0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74b90 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f74170 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74d70 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "*0x682d3(%rip)          # 0x2fc8f30 <writev+0x2fc8f30>",
+          "0x2f7c9d0 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f7c9d0 <<standard::envelope::Envelope>::apply_note_change>",
+          "0x2f5d400 <<standard::voice::Voice>::generate_sample>",
+          "*0x679b2(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x6799b(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x67984(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x678fd(%rip)          # 0x2fc8f40 <writev+0x2fc8f40>",
+          "*0x678de(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>"
+        ],
+        "stack_allocations": [
+          "subq $0x188, %rsp            # imm = 0x188"
+        ],
+        "stack_operand_instructions": 162,
+        "scalar_div_static": 6,
+        "packed_div_static": 0
+      },
+      "<standard::voice::Voice>::generate_pipeline_samples": {
+        "bytes": 7902,
+        "instructions": 1554,
+        "calls": [
+          "0x2f7bf30 <<standard::envelope::Envelope>::generate_samples>",
+          "0x2f7bf30 <<standard::envelope::Envelope>::generate_samples>",
+          "0x2f73ca0 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<false, false>>",
+          "0x2f74b90 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<false, false>>",
+          "0x2f74170 <<standard::oscillator::Oscillator>::generate_antialiased_sample::<true, false>>",
+          "0x2f74d70 <<standard::oscillator::Oscillator>::generate_bandlimited_sample::<true, false>>",
+          "*0x663a3(%rip)          # 0x2fc8f28 <writev+0x2fc8f28>",
+          "*0x6602d(%rip)          # 0x2fc8f30 <writev+0x2fc8f30>",
+          "*0x65aa3(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x65a8c(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x65a75(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x65a5e(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x65a44(%rip)          # 0x2fc8f38 <writev+0x2fc8f38>",
+          "*0x65a0a(%rip)          # 0x2fc8f18 <writev+0x2fc8f18>",
+          "*0x659f4(%rip)          # 0x2fc8f18 <writev+0x2fc8f18>",
+          "*0x659da(%rip)          # 0x2fc8f18 <writev+0x2fc8f18>"
+        ],
+        "stack_allocations": [
+          "subq $0x5b8, %rsp            # imm = 0x5B8"
+        ],
+        "stack_operand_instructions": 193,
+        "scalar_div_static": 4,
+        "packed_div_static": 0
+      },
+      "<standard::envelope::Envelope>::update_sample": {
+        "bytes": 309,
+        "instructions": 65,
+        "calls": [],
+        "stack_allocations": [],
+        "stack_operand_instructions": 0,
+        "scalar_div_static": 4,
+        "packed_div_static": 0
+      },
+      "<standard::envelope::Envelope>::generate_samples": {
+        "bytes": 2719,
+        "instructions": 549,
+        "calls": [
+          "0x2f7bdf0 <<standard::envelope::Envelope>::update_sample>",
+          "0x2f7b9b0 <<standard::envelope::Envelope>::refresh_value>",
+          "0x2f7c9d0 <<standard::envelope::Envelope>::apply_note_change>"
+        ],
+        "stack_allocations": [
+          "subq $0x158, %rsp            # imm = 0x158"
+        ],
+        "stack_operand_instructions": 34,
+        "scalar_div_static": 5,
+        "packed_div_static": 10
+      }
+    }
+  }
+}

@@ -36,3 +36,5 @@ rustc --edition=2024 -C opt-level=3 -C codegen-units=16 -C target-feature=+avx2,
 ```
 
 [調査の索引](AVX2-FMA-2026-11-14)
+
+標準41ケース×44.1/48/96kHzの123条件を固定main音声とblock256で比較した追加検証では、全条件の絶対RMSが1e−4未満だった。最大の左右別f64/f32 RMSは`4.8093290952436836e-11`。通常の標準条件の精度合格と、上記の極小Knee・高振幅ストレスでの誤差超過を区別する。[標準123条件の元データ](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx3-precision/standard-audio.json)。

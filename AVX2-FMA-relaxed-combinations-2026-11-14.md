@@ -14,6 +14,12 @@
 
 同じサンプル位置で左右別にf64とf32のRMSを求め、大きい方を表に記す。準備2秒後の全4秒を使用し、位相合わせ・時間ずらしは行わない。標準条件は41ケース×44.1/48/96 kHz、block256。追加条件はblock128。
 
+| 同位相32ノートの参照出力（左右共通・両OS） | 実効値 | peak |
+|---|---:|---:|
+| Master0 dB・全Voice単純加算 | 7.66904472（+17.69 dBFS） | 17.9030451（+25.06 dBFS） |
+
+誤差はこの出力で正規化せず、指定の絶対dBFSを基準に判定する。
+
 | 候補・環境 | 標準123条件 最大RMS | 同位相32ノート 最大RMS | 後段Compressor 最大RMS | 境界超過／設定数 |
 |---|---:|---:|---:|---:|
 | C07 / linux | 1.0136493e-05 (-99.88 dBFS) | 0.021384543 (-33.40 dBFS) | 0.00018827759 (-74.50 dBFS) | 19/576 |
@@ -22,6 +28,17 @@
 | C08 / windows | 1.0753176e-06 (-119.37 dBFS) | 0.0024299463 (-52.29 dBFS) | 0.00018882163 (-74.48 dBFS) | 19/576 |
 | C10 / linux | 1.0136493e-05 (-99.88 dBFS) | 0.021384543 (-33.40 dBFS) | 0.00018796998 (-74.52 dBFS) | 21/576 |
 | C10 / windows | 1.0136493e-05 (-99.88 dBFS) | 0.021384543 (-33.40 dBFS) | 0.00018882598 (-74.48 dBFS) | 19/576 |
+
+最大絶対誤差も併記する。RMSは全4秒、peakはその区間内の最大1サンプル差であり、同じ値ではない。
+
+| 候補・環境 | 標準 最大絶対誤差 | 同位相32ノート 最大絶対誤差 | 後段Compressor 最大絶対誤差 |
+|---|---:|---:|---:|
+| C07 / linux | 0.00016681477 (-75.56 dBFS) | 1.4559373 (3.26 dBFS) | 0.039812256 (-28.00 dBFS) |
+| C07 / windows | 0.00016681477 (-75.56 dBFS) | 1.4559373 (3.26 dBFS) | 0.039809518 (-28.00 dBFS) |
+| C08 / linux | 1.956196e-05 (-94.17 dBFS) | 0.15776949 (-16.04 dBFS) | 0.039810497 (-28.00 dBFS) |
+| C08 / windows | 1.956196e-05 (-94.17 dBFS) | 0.15776949 (-16.04 dBFS) | 0.039810624 (-28.00 dBFS) |
+| C10 / linux | 0.00016681477 (-75.56 dBFS) | 1.4559373 (3.26 dBFS) | 0.039812256 (-28.00 dBFS) |
+| C10 / windows | 0.00016681477 (-75.56 dBFS) | 1.4559373 (3.26 dBFS) | 0.0398104 (-28.00 dBFS) |
 
 ![各組合せのRMS誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/relaxed-combinations/accuracy.svg)
 
@@ -33,13 +50,22 @@ Compressor境界はsaw-bass/slow-pad/auto-cutoff-amount/auto-reverb-mix×3レー
 
 ## 速度
 
-Linux全41条件をmainに対して対応する10ブロックで測定。平均時間が最大だったケースと、その平均値を示す。
+各環境の全41条件をmainに対して対応する10ブロックで測定。平均時間が最大だったケースと、その平均値を示す。
 
-| 候補 | 最大ケース | 最大平均 ns/stereo sample | 短縮／差未検出／悪化 |
-|---|---|---:|---:|
-| C07 | auto-reverb-mix | 215.392 | 40/1/0 |
-| C08 | auto-reverb-mix | 218.245 | 39/2/0 |
-| C10 | auto-reverb-mix | 202.279 | 40/1/0 |
+| 候補・環境 | 最大ケース | 最大平均 ns/stereo sample | 200 ns以下 | 短縮／差未検出／悪化 |
+|---|---|---:|---:|---:|
+| C07 / linux | auto-reverb-mix | 215.392 | 38/41 | 40/1/0 |
+| C08 / linux | auto-reverb-mix | 218.245 | 38/41 | 39/2/0 |
+| C10 / linux | auto-reverb-mix | 202.279 | 40/41 | 40/1/0 |
+| C10 / windows | auto-chorus-depth | 212.642 | 38/41 | 36/2/3 |
+
+C10はWindowsで3条件が有意に悪化した。誤差を許す構成でも、全ての設定で高速化する結果にはなっていない。
+
+| Windowsで悪化したケース | main平均 ns | C10平均 ns | 平均差 ns |
+|---|---:|---:|---:|
+| square-lead | 34.812 | 40.172 | +5.361 |
+| hard-lead | 31.556 | 36.962 | +5.406 |
+| delay-lead | 33.642 | 37.380 | +3.738 |
 
 ## 詳細データ
 
@@ -53,3 +79,14 @@ Linux全41条件をmainに対して対応する10ブロックで測定。平均�
 [集計・最悪条件・source hash](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/relaxed-combinations/summary.json)。個々の比較は同ディレクトリの`c07/c08/c10-final-{linux,windows}-standard-{44100,48000,96000}.json`、`*-coherent-pm-96000.json`、`*-compressor-boundary-<rate>-<case>.json`へ保存した。
 
 [単独候補の速度・誤差一覧](AVX2-FMA-error-tradeoffs-2026-11-14)。
+
+
+## C10の差分波形とスペクトル
+
+coherent32とLinux側の最大Compressor境界について、評価4秒全体から誤差を集計した。上段2図は最大差の近傍256サンプル、下段は4秒全体のWelch出力・差分スペクトル（Hann4096、50%重複）である。位相合わせは行わない。差分スペクトルには正規高調波や時変パラメータの差も含まれる。
+
+![C10 coherent-pm](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/relaxed-combinations/c10-coherent-pm.svg)
+
+![C10 compressor-boundary](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/relaxed-combinations/c10-compressor-boundary.svg)
+
+[全条件・RMS・参照レベル・解析設定](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/relaxed-combinations/c10-error-plots.json)。Compressorは選択したThreshold/Kneeを全4秒で固定し、波形窓とは独立にRMSを算出した。

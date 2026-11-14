@@ -1,0 +1,4 @@
+#![feature(core_intrinsics)]
+#![allow(internal_features)]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn write_prefetch(p: *const u8) { unsafe { core::intrinsics::prefetch_write_data::<_, 3>(p) }; }

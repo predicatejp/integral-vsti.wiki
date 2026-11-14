@@ -1,0 +1,206 @@
+[
+  {
+    "toolchain": "stable",
+    "name": "a01-avx2-fma",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "asm",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-feature=+avx2,+fma",
+      "<experiment>/scheduler-isa-audit/prefetch.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-a01-avx2-fma-prefetch.s"
+    ],
+    "instructions": [
+      "prefetcht0"
+    ],
+    "asm": "\t.att_syntax\n\t.file\t\"prefetch.bbcd05f32926c4ad-cgu.0\"\n\t.section\t.text.write_prefetch,\"ax\",@progbits\n\t.globl\twrite_prefetch\n\t.prefalign\t4, .Lfunc_end0, nop\n\t.type\twrite_prefetch,@function\nwrite_prefetch:\n\t.cfi_startproc\n\tprefetcht0\t(%rdi)\n\tretq\n.Lfunc_end0:\n\t.size\twrite_prefetch, .Lfunc_end0-write_prefetch\n\t.cfi_endproc\n\n\t.ident\t\"rustc version 1.99.1 (58cf8f9c3 2026-10-13)\"\n\t.section\t\".note.GNU-stack\",\"\",@progbits\n"
+  },
+  {
+    "toolchain": "stable",
+    "name": "a11-tune-haswell",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "asm",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=haswell",
+      "-C",
+      "target-feature=+avx2,+fma,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-xsave,-xsaveopt",
+      "<experiment>/scheduler-isa-audit/prefetch.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-a11-tune-haswell-prefetch.s"
+    ],
+    "instructions": [
+      "prefetcht0"
+    ],
+    "asm": "\t.att_syntax\n\t.file\t\"prefetch.bbcd05f32926c4ad-cgu.0\"\n\t.section\t.text.write_prefetch,\"ax\",@progbits\n\t.globl\twrite_prefetch\n\t.prefalign\t4, .Lfunc_end0, nop\n\t.type\twrite_prefetch,@function\nwrite_prefetch:\n\t.cfi_startproc\n\tprefetcht0\t(%rdi)\n\tretq\n.Lfunc_end0:\n\t.size\twrite_prefetch, .Lfunc_end0-write_prefetch\n\t.cfi_endproc\n\n\t.ident\t\"rustc version 1.99.1 (58cf8f9c3 2026-10-13)\"\n\t.section\t\".note.GNU-stack\",\"\",@progbits\n"
+  },
+  {
+    "toolchain": "stable",
+    "name": "a12-tune-skylake",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "asm",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=skylake",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/prefetch.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-a12-tune-skylake-prefetch.s"
+    ],
+    "instructions": [
+      "prefetchw"
+    ],
+    "asm": "\t.att_syntax\n\t.file\t\"prefetch.bbcd05f32926c4ad-cgu.0\"\n\t.section\t.text.write_prefetch,\"ax\",@progbits\n\t.globl\twrite_prefetch\n\t.prefalign\t4, .Lfunc_end0, nop\n\t.type\twrite_prefetch,@function\nwrite_prefetch:\n\t.cfi_startproc\n\tprefetchw\t(%rdi)\n\tretq\n.Lfunc_end0:\n\t.size\twrite_prefetch, .Lfunc_end0-write_prefetch\n\t.cfi_endproc\n\n\t.ident\t\"rustc version 1.99.1 (58cf8f9c3 2026-10-13)\"\n\t.section\t\".note.GNU-stack\",\"\",@progbits\n"
+  },
+  {
+    "toolchain": "stable",
+    "name": "a13-tune-znver2",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "asm",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=znver2",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-sha,-sse4a,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/prefetch.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-a13-tune-znver2-prefetch.s"
+    ],
+    "instructions": [
+      "prefetchw"
+    ],
+    "asm": "\t.att_syntax\n\t.file\t\"prefetch.bbcd05f32926c4ad-cgu.0\"\n\t.section\t.text.write_prefetch,\"ax\",@progbits\n\t.globl\twrite_prefetch\n\t.prefalign\t4, .Lfunc_end0, nop\n\t.type\twrite_prefetch,@function\nwrite_prefetch:\n\t.cfi_startproc\n\tprefetchw\t(%rdi)\n\tretq\n.Lfunc_end0:\n\t.size\twrite_prefetch, .Lfunc_end0-write_prefetch\n\t.cfi_endproc\n\n\t.ident\t\"rustc version 1.99.1 (58cf8f9c3 2026-10-13)\"\n\t.section\t\".note.GNU-stack\",\"\",@progbits\n"
+  },
+  {
+    "toolchain": "1.95.0",
+    "name": "a01-avx2-fma",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "asm",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-feature=+avx2,+fma",
+      "<experiment>/scheduler-isa-audit/prefetch.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-a01-avx2-fma-prefetch.s"
+    ],
+    "instructions": [
+      "prefetcht0"
+    ],
+    "asm": "\t.file\t\"prefetch.9a172ad8976250db-cgu.0\"\n\t.section\t.text.write_prefetch,\"ax\",@progbits\n\t.globl\twrite_prefetch\n\t.p2align\t4\n\t.type\twrite_prefetch,@function\nwrite_prefetch:\n\t.cfi_startproc\n\tprefetcht0\t(%rdi)\n\tretq\n.Lfunc_end0:\n\t.size\twrite_prefetch, .Lfunc_end0-write_prefetch\n\t.cfi_endproc\n\n\t.ident\t\"rustc version 1.95.0 (59807616e 2026-04-14)\"\n\t.section\t\".note.GNU-stack\",\"\",@progbits\n"
+  },
+  {
+    "toolchain": "1.95.0",
+    "name": "a11-tune-haswell",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "asm",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=haswell",
+      "-C",
+      "target-feature=+avx2,+fma,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-xsave,-xsaveopt",
+      "<experiment>/scheduler-isa-audit/prefetch.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-a11-tune-haswell-prefetch.s"
+    ],
+    "instructions": [
+      "prefetcht0"
+    ],
+    "asm": "\t.file\t\"prefetch.9a172ad8976250db-cgu.0\"\n\t.section\t.text.write_prefetch,\"ax\",@progbits\n\t.globl\twrite_prefetch\n\t.p2align\t4\n\t.type\twrite_prefetch,@function\nwrite_prefetch:\n\t.cfi_startproc\n\tprefetcht0\t(%rdi)\n\tretq\n.Lfunc_end0:\n\t.size\twrite_prefetch, .Lfunc_end0-write_prefetch\n\t.cfi_endproc\n\n\t.ident\t\"rustc version 1.95.0 (59807616e 2026-04-14)\"\n\t.section\t\".note.GNU-stack\",\"\",@progbits\n"
+  },
+  {
+    "toolchain": "1.95.0",
+    "name": "a12-tune-skylake",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "asm",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=skylake",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/prefetch.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-a12-tune-skylake-prefetch.s"
+    ],
+    "instructions": [
+      "prefetchw"
+    ],
+    "asm": "\t.file\t\"prefetch.9a172ad8976250db-cgu.0\"\n\t.section\t.text.write_prefetch,\"ax\",@progbits\n\t.globl\twrite_prefetch\n\t.p2align\t4\n\t.type\twrite_prefetch,@function\nwrite_prefetch:\n\t.cfi_startproc\n\tprefetchw\t(%rdi)\n\tretq\n.Lfunc_end0:\n\t.size\twrite_prefetch, .Lfunc_end0-write_prefetch\n\t.cfi_endproc\n\n\t.ident\t\"rustc version 1.95.0 (59807616e 2026-04-14)\"\n\t.section\t\".note.GNU-stack\",\"\",@progbits\n"
+  },
+  {
+    "toolchain": "1.95.0",
+    "name": "a13-tune-znver2",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "asm",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=znver2",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-sha,-sse4a,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/prefetch.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-a13-tune-znver2-prefetch.s"
+    ],
+    "instructions": [
+      "prefetchw"
+    ],
+    "asm": "\t.file\t\"prefetch.9a172ad8976250db-cgu.0\"\n\t.section\t.text.write_prefetch,\"ax\",@progbits\n\t.globl\twrite_prefetch\n\t.p2align\t4\n\t.type\twrite_prefetch,@function\nwrite_prefetch:\n\t.cfi_startproc\n\tprefetchw\t(%rdi)\n\tretq\n.Lfunc_end0:\n\t.size\twrite_prefetch, .Lfunc_end0-write_prefetch\n\t.cfi_endproc\n\n\t.ident\t\"rustc version 1.95.0 (59807616e 2026-04-14)\"\n\t.section\t\".note.GNU-stack\",\"\",@progbits\n"
+  }
+]

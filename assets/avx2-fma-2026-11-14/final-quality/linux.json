@@ -1,0 +1,293 @@
+{
+  "commit": "4736ce6233de8d27d269f9c83d611aadffd61627",
+  "platform": "linux",
+  "environment": {
+    "CARGO_TARGET_DIR": "<experiment>/cpu-gate-target"
+  },
+  "checks": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "+stable",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641882877258418,
+      "finished_unix_ns": 1794641883011451279,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "+stable",
+        "clippy",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641883011552658,
+      "finished_unix_ns": 1794641884046898432,
+      "log_sha256": "d2b7311d84c5bb688b4922a76390fd268c112f200ca07a58cbade94a6c3883f5",
+      "summary": [
+        "    Finished `dev` profile [unoptimized] target(s) in 1.01s"
+      ]
+    },
+    {
+      "name": "test-stable-test",
+      "command": [
+        "cargo",
+        "+stable",
+        "test",
+        "--profile",
+        "test",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641884046999667,
+      "finished_unix_ns": 1794641890976369952,
+      "log_sha256": "ca665237d0ce46e45ab0123994509ff00942ed28eb5dbd3619fc0293b0b37d19",
+      "summary": [
+        "test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.43s",
+        "    Finished `test` profile [unoptimized] target(s) in 1.48s"
+      ]
+    },
+    {
+      "name": "test-stable-release",
+      "command": [
+        "cargo",
+        "+stable",
+        "test",
+        "--profile",
+        "release",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641890976559280,
+      "finished_unix_ns": 1794641895304725452,
+      "log_sha256": "c6b940d2eb727d2685c6651814bb5e57a099cd1dfe279485ac01abc6531cd59e",
+      "summary": [
+        "test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s",
+        "    Finished `release` profile [optimized] target(s) in 3.51s"
+      ]
+    },
+    {
+      "name": "test-1.95.0-test",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--profile",
+        "test",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641895304927242,
+      "finished_unix_ns": 1794641902629466986,
+      "log_sha256": "fd045eb4c7f5c9ca830358f0700637c65b7902105e1ad520832a2faf24495a58",
+      "summary": [
+        "test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.46s",
+        "    Finished `test` profile [unoptimized] target(s) in 1.84s"
+      ]
+    },
+    {
+      "name": "test-1.95.0-release",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--profile",
+        "release",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641902629664979,
+      "finished_unix_ns": 1794641906998219993,
+      "log_sha256": "0367f8e30616c4e917491fb099aefee44a824ce619d75b051fe3ae9eee8e6c94",
+      "summary": [
+        "test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s",
+        "    Finished `release` profile [optimized] target(s) in 3.55s"
+      ]
+    },
+    {
+      "name": "doc",
+      "command": [
+        "cargo",
+        "+stable",
+        "doc",
+        "--locked",
+        "--workspace",
+        "--all-features",
+        "--no-deps"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641906998421777,
+      "finished_unix_ns": 1794641907324612116,
+      "log_sha256": "1ff40fd4e4cda6aa73d15b36d0a95d431de4fa2e46270f18906c1e4de7022ad6",
+      "summary": [
+        "    Finished `dev` profile [unoptimized] target(s) in 0.31s"
+      ]
+    },
+    {
+      "name": "metadata",
+      "command": [
+        "python3",
+        "tests/build-metadata.py"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641907324765019,
+      "finished_unix_ns": 1794641908257340127,
+      "log_sha256": "b907e2d64f372a0faf406e9cabe3e5fdf0ff30a5eff02bce6f8139ab7cab35ec",
+      "summary": [
+        "Build metadata checks passed: cached commits, dev/release, dirty tree, archive provenance"
+      ]
+    },
+    {
+      "name": "paired-statistics",
+      "command": [
+        "python3",
+        "tests/bench-standard.py"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641908257489243,
+      "finished_unix_ns": 1794641908645799850,
+      "log_sha256": "60bb849356ffbc091f601e17fc6ae0b2eb5e26d734d433da020c6e775efbf97f",
+      "summary": []
+    },
+    {
+      "name": "benchmark-adapter",
+      "command": [
+        "python3",
+        "<experiment>/final-benchmark-adapter.py",
+        "<experiment>/final-quality/4736ce6233de8d27d269f9c83d611aadffd61627/linux/source",
+        "<experiment>/final-quality/4736ce6233de8d27d269f9c83d611aadffd61627/linux/benchmark-adapter"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641908645967985,
+      "finished_unix_ns": 1794641912328492842,
+      "log_sha256": "f0dfd713ff8825fe41cf31e52ed695b3d2452dbc6826fb9084cee4c58ab357e4",
+      "summary": []
+    },
+    {
+      "name": "benchmark-rust-build",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=2",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "--test",
+        "benchmarks/standard.rs",
+        "-o",
+        "<experiment>/final-quality/4736ce6233de8d27d269f9c83d611aadffd61627/linux/standard-tests"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641912328661029,
+      "finished_unix_ns": 1794641914731747207,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "name": "benchmark-rust-tests",
+      "command": [
+        "<experiment>/final-quality/4736ce6233de8d27d269f9c83d611aadffd61627/linux/standard-tests",
+        "suite_tests::",
+        "--test-threads=1"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641914731933715,
+      "finished_unix_ns": 1794641914828196225,
+      "log_sha256": "0d2f2bf19770653a6c07106bbd6760f5d630d5a1bc436488926ae431a3bbb84a",
+      "summary": [
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.09s"
+      ]
+    },
+    {
+      "name": "component-benchmark-build",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "benchmarks/dsp.rs",
+        "-o",
+        "<experiment>/final-quality/4736ce6233de8d27d269f9c83d611aadffd61627/linux/bench-dsp"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641914828394639,
+      "finished_unix_ns": 1794641916155398282,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "cargo",
+        "+stable",
+        "llvm-cov",
+        "--locked",
+        "--workspace",
+        "--all-features",
+        "--lcov",
+        "--output-path",
+        "<experiment>/final-quality/4736ce6233de8d27d269f9c83d611aadffd61627/linux/coverage.lcov"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641916155577090,
+      "finished_unix_ns": 1794641925881055061,
+      "log_sha256": "b42696e8afdbd8f4c2555d39a4434a60527d598781fd6572eb339adfb1d1d5fe",
+      "summary": [
+        "test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.11s",
+        "    Finished `test` profile [unoptimized] target(s) in 1.49s",
+        "    Finished report saved to <experiment>/final-quality/4736ce6233de8d27d269f9c83d611aadffd61627/linux/coverage.lcov"
+      ]
+    },
+    {
+      "name": "dependency-audit",
+      "command": [
+        "cargo",
+        "+stable",
+        "deny",
+        "--locked",
+        "check"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641925881295816,
+      "finished_unix_ns": 1794641926742613831,
+      "log_sha256": "14d4945859d3cba805ac7492df5502772106029a04babc54eed609f1cc3535a5",
+      "summary": []
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 各実行は準備音声2秒、演奏1周以上かつ実時間10ms以上のburn-in後に音声4秒分を生成する。ブロック内の前後×ケースを無作為化し、ブロック間5秒休止する。
 時間差は同じブロック内で対応付け、両側t検定と選択ケース全体のHolm補正（5%）を用いる。図の区間はケースごとの未補正95%信頼区間。差未検出は同等を意味しない。
 
-判定：性能比較用。浮動小数の比較を使用するため、SNaNで従来のbit検査と例外flagが変わる。採用判断では整数bit検査のAFX26を優先する。
+判定：不採用。2短縮33差未検出6悪化。SNaN入力では浮動比較がinvalid flagを立てることも実測した。
 
 有意短縮 2、差未検出 33、有意悪化 6。
 変更後の最大ケース平均：286.635 ns／ステレオサンプル。200 ns以下は27/41ケース。
@@ -58,7 +58,7 @@
 | auto-phaser-center | 205.481 ± 0.330 | 205.793 ± 0.852 | 0.312 ± 0.774 | 1.276 | 9 | 1 | not_detected |
 | auto-compressor-threshold | 223.331 ± 1.076 | 223.963 ± 0.828 | 0.632 ± 1.361 | 1.468 | 9 | 1 | not_detected |
 
-
+[境界・乱数bit・FTZ/DAZの検証](AVX2-FMA-validation-precision-2026-11-14)。全11テスト成功。入力4値の並列化だけの差分で、通常のフィルタ数式は変更しない。
 
 [全統計量・構成・ハッシュ・計測時刻](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx25-packed-validation/statistics.json)、[全測定順序・実行値](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx25-packed-validation/measurements.csv)。
 音声fingerprint一致は数値比較の補助情報とし、数式変更の精度は波形のRMS誤差で別に検査する。

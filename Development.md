@@ -2,7 +2,7 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-ソース構成・コマンドは[PR #97](https://github.com/predicatejp/integral-vsti/pull/97)の[オーバーサンプリング削除版 `fdb8254`](https://github.com/predicatejp/integral-vsti/tree/fdb8254)を基準とします。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/fdb8254/scripts/ci-versions.sh)、CIの手動起動・マージ条件は[PR #99](https://github.com/predicatejp/integral-vsti/pull/99)に対応します。ジョブ定義は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/406e77f64946e2dab1eb61fac6ed8fd3a3c231b0/.github/workflows/rust.yml)を参照してください。
+このページは最適化候補[`4736ce6`](https://github.com/predicatejp/integral-vsti/tree/4736ce6233de8d27d269f9c83d611aadffd61627)のソース構成・コマンドを説明します。採否は[最終測定結果](AVX2-FMA-Final-Results-2026-11-14)を参照してください。CI用ツールの固定値は[`scripts/ci-versions.sh`](https://github.com/predicatejp/integral-vsti/blob/4736ce6233de8d27d269f9c83d611aadffd61627/scripts/ci-versions.sh)、手動起動・マージ条件は[`.github/workflows/rust.yml`](https://github.com/predicatejp/integral-vsti/blob/4736ce6233de8d27d269f9c83d611aadffd61627/.github/workflows/rust.yml)を参照してください。
 
 - [ビルド](#ビルド)
 - [バージョン情報](#バージョン情報)
@@ -14,6 +14,8 @@
 - [構成](#構成)
 
 ## ビルド
+
+実行環境はAVX2・FMA3対応のx86_64 CPUと、XMM/YMM状態を保存・復元するOSを必要とします。Linux GNU版・Windows MSVC版とも、`.cargo/config.toml`で`+avx2,+fma`を有効にします。VST3のモジュール開始とFactory取得では、通常のRustコードへ入る前にCPUIDとXGETBVで検証し、非対応環境を拒否します。
 
 Rust 1.95以上が必要です。LinuxではCリンカー、WindowsではVisual Studio Build Toolsの
 「C++によるデスクトップ開発」とWindows SDKを導入してください。
@@ -185,7 +187,7 @@ Linuxでの確認済み環境: Linux x86_64、Rust 1.95.0 / 1.99.1、GCC 12.2、
 参照した公式SDKヘッダのライセンスはMITです。出典とライセンス全文は [THIRD_PARTY_NOTICES.txt](https://github.com/predicatejp/integral-vsti/blob/main/THIRD_PARTY_NOTICES.txt) を参照してください。
 FL Studioで発音とGUI操作の動作報告があります。
 GUIの自動検証にはLinuxのXvfbとMesaを使用します。
-通常演奏・連続操作41ケースの[標準性能回帰スイート](Standard-performance-suite-2026-11-13)は、検証用Python環境を準備し、`scripts/bench-standard.py --before <変更前worktree> --after <変更後worktree>`で実行します。無作為化ブロックによる対応比較・統計検定とDSP単体の測定手順は[benchmarks/README.md](https://github.com/predicatejp/integral-vsti/blob/main/benchmarks/README.md)、比較実験の結果は[Wiki](https://github.com/predicatejp/integral-vsti/wiki)にまとめています。
+通常演奏・連続操作41ケースの[標準性能回帰スイート](Standard-performance-suite-2026-11-13)は、検証用Python環境を準備し、`scripts/bench-standard.py --before <変更前worktree> --after <変更後worktree>`で実行します。ビルドは比較する各ツリーのCPU命令設定を使用し、借用型へのAPI差だけを同一ハーネスへ適応します。実際のハーネスと設定は測定情報へ記録します。無作為化ブロックによる対応比較・統計検定とDSP単体の測定手順は[benchmarks/README.md](https://github.com/predicatejp/integral-vsti/blob/main/benchmarks/README.md)、比較実験の結果は[Wiki](https://github.com/predicatejp/integral-vsti/wiki)にまとめています。
 
 ## PRのテスト用ZIP
 
@@ -304,6 +306,7 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `build.rs`: Gitコミットと正式版指定からバージョン・ビルド情報を生成。
 - `src/abi.rs`: 必要なABI型、OS別のID表現・戻り値、vtable定義。
 - `src/lib.rs`: モジュールの公開関数とファクトリー。
+- `src/cpu.rs`: AVX2・FMAとOSの状態保存対応を検証する起動入口。
 - `src/plugin/programs.rs`: VST3のルートユニットと内蔵プログラム一覧。
 - `src/plugin.rs`: インスタンス、バス、イベント・パラメーター処理、音声出力、Controller。
 - `src/gui.rs`: VST3画面の直接実装とホストへの編集通知。

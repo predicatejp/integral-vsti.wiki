@@ -44,3 +44,9 @@ Miriの全Table端点検査1.26秒、全帯域のscalar/pair・クロスフェ�
 [生成条件/hash](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/r06-linear-dense/metadata.json)・[mainからのソースpatch](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/r06-linear-dense/source.patch)。patch適用後に`scripts/generate-wavetables.py`を実行してテーブルを再生成する。
 
 [誤差と速度の一覧](AVX2-FMA-error-tradeoffs-2026-11-14)。
+
+## 同位相32ノートでの密度比較
+
+96 kHz・低音Squareモジュレータ・Mod200%・Phase Zero・同位相32ノートを、block256で再評価した。R06のabsolute RMS誤差は0.00242994627（−52.29 dBFS）。参照出力のRMSは7.66904472（+17.69 dBFS）、peakは17.9030451（+25.06 dBFS）で、Master0 dBの単純加算による0 dBFS超の出力である。判定は出力レベルで正規化せず、絶対−80 dBFSを維持する。
+
+[1倍・3倍・16倍密度の同一条件比較](AVX2-FMA-r07-density-2026-11-14)。

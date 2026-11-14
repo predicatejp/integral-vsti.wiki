@@ -1,0 +1,5016 @@
+{
+  "implementations": {
+    "reference": {
+      "target": "x86_64-unknown-linux-gnu",
+      "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+      "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+      "suite_sha256": "ba864c61f061492e3a00e6b4007249593e0bac1293ab5cce1b0543f2cb0a7540",
+      "harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d",
+      "compiled_harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d",
+      "api_adapters": [],
+      "random_initialization_sha256": "564bc9649162af0962cb79d1918cef6b023809fa2cd300810b446a93607cef6f",
+      "flags": [
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16"
+      ],
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "benchmarks/audio.rs",
+        "-o",
+        "./final-audio/reference-linux-standard/audio"
+      ],
+      "binary_sha256": "72963ce6f91a436e050e519a5a855a0bbe5d932fffbcdd37e874bbb5e86656ae"
+    },
+    "candidate": {
+      "target": "x86_64-unknown-linux-gnu",
+      "commit": "0490d132bdefd2336b8bbfaf4677014653724416",
+      "source_sha256": "9efb18ba47aaaeb01f91604bb2f25b3c0f2f3e27b138e452b0d56c8d9efde713",
+      "suite_sha256": "ba864c61f061492e3a00e6b4007249593e0bac1293ab5cce1b0543f2cb0a7540",
+      "harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d",
+      "compiled_harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d",
+      "api_adapters": [],
+      "random_initialization_sha256": "564bc9649162af0962cb79d1918cef6b023809fa2cd300810b446a93607cef6f",
+      "flags": [
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma"
+      ],
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "benchmarks/audio.rs",
+        "-o",
+        "./final-audio/afx18-filter-rational-linux-standard/audio"
+      ],
+      "binary_sha256": "18199adf2d735c2aea7d983e8d92d48a7d473985b63db42cafbb45d0c8204f27"
+    }
+  },
+  "conditions": {
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "block": 256,
+    "preparation_seconds": 2,
+    "seconds": 4,
+    "phase_alignment": false
+  },
+  "results": [
+    {
+      "name": "sine-mono",
+      "case": "sine-mono",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.1261308615658479,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "1c3b56bca7e49ff10ef4e999f4ee08a6f5115ed214db3235ab9c0fc0c09e0757",
+      "candidate_sha256": "1c3b56bca7e49ff10ef4e999f4ee08a6f5115ed214db3235ab9c0fc0c09e0757",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "saw-bass",
+      "case": "saw-bass",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.440892098500626e-16,
+      "rms": [
+        5.115343117604913e-17,
+        5.115343117604913e-17
+      ],
+      "peak_dbfs": -307.0505955772608,
+      "rms_dbfs": -325.82250460331915,
+      "relative_rms_db": -308.4254958032556,
+      "reference_rms": 0.1349427511169212,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.115343117604913e-17,
+        5.115343117604913e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "35b39dc51e3987a6c62fca9bd56dfd3aed33b9defabb97c0a3931d6e9e65cd1c",
+      "candidate_sha256": "624bed3473a3bf058157152d29cc8b6e7f60e5acd3a32db04da2ffa04bf82429",
+      "rms_channels_original": [
+        5.115343117604913e-17,
+        5.115343117604913e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "triangle-pluck",
+      "case": "triangle-pluck",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.499978085130806e-14,
+      "rms": [
+        3.4308071830754763e-15,
+        3.4308071830754763e-15
+      ],
+      "peak_dbfs": -269.11869349891765,
+      "rms_dbfs": -289.2920737862355,
+      "relative_rms_db": -270.044766666364,
+      "reference_rms": 0.10905225338992797,
+      "float32_max_abs": 3.637978807091713e-12,
+      "float32_rms": 1.22497118300357e-14,
+      "float32_peak_dbfs": -228.78279670462572,
+      "passed": true,
+      "rms_channels": [
+        3.4308071830754763e-15,
+        3.4308071830754763e-15
+      ],
+      "float32_rms_channels": [
+        1.22497118300357e-14,
+        1.22497118300357e-14
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "6e9a7f7cb9f44b7832c4d92247eb876aacc166b76be4cf929a57d4a483728c32",
+      "candidate_sha256": "e0cb9e3118bd809d0f63d4a7c46f290c504219b4c3112b79e7b76baaa03a2ffe",
+      "rms_channels_original": [
+        3.4308071830754763e-15,
+        3.4308071830754763e-15
+      ],
+      "f32_rms": [
+        1.22497118300357e-14,
+        1.22497118300357e-14
+      ]
+    },
+    {
+      "name": "square-lead",
+      "case": "square-lead",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.13205312059469534,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "da2067e03f03095001144b448dddddadc4e6ea4d4842fda20ecd522ef462443e",
+      "candidate_sha256": "da2067e03f03095001144b448dddddadc4e6ea4d4842fda20ecd522ef462443e",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "saw-chords",
+      "case": "saw-chords",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 6.705747068735946e-14,
+      "rms": [
+        6.3315539191392236e-15,
+        6.34966783566559e-15
+      ],
+      "peak_dbfs": -263.47105663139746,
+      "rms_dbfs": -283.9573691109292,
+      "relative_rms_db": -271.30566858167975,
+      "reference_rms": 0.23303168396385943,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        6.3315539191392236e-15,
+        6.34966783566559e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c01ca1dd263c3085c58779dab4dd1d08402ea55fade41ca9f3b95a6327222d77",
+      "candidate_sha256": "b56c02ed87cc7b2b35e9ac01a98222381d6983fe1d2e982e9596e73ea565041f",
+      "rms_channels_original": [
+        6.3315539191392236e-15,
+        6.34966783566559e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "slow-pad",
+      "case": "slow-pad",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.0308420783644578e-13,
+      "rms": [
+        3.377610474761313e-15,
+        3.391027901460762e-15
+      ],
+      "peak_dbfs": -259.7361572423041,
+      "rms_dbfs": -289.41055660898064,
+      "relative_rms_db": -277.6793951264057,
+      "reference_rms": 0.2590847948387766,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.377610474761313e-15,
+        3.391027901460762e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "48e889ddbdef29c648e2ac7ffd87104be441249dab8c1e0578c315aa4e20da36",
+      "candidate_sha256": "a277c032e8b718688b00a292888ad40b99ce94adf2d040889413482979d7b5a8",
+      "rms_channels_original": [
+        3.377610474761313e-15,
+        3.391027901460762e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "three-osc-keys",
+      "case": "three-osc-keys",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.3425705819590803e-14,
+      "rms": [
+        2.410450877076938e-15,
+        2.410450877076938e-15
+      ],
+      "peak_dbfs": -272.6061462978662,
+      "rms_dbfs": -292.3580342928027,
+      "relative_rms_db": -273.8744636237795,
+      "reference_rms": 0.11907524028233736,
+      "float32_max_abs": 1.4551915228366852e-11,
+      "float32_rms": 3.464741721039727e-14,
+      "float32_peak_dbfs": -216.74159687806647,
+      "passed": true,
+      "rms_channels": [
+        2.410450877076938e-15,
+        2.410450877076938e-15
+      ],
+      "float32_rms_channels": [
+        3.464741721039727e-14,
+        3.464741721039727e-14
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "48549f07fecd70201394efc8f498a64cd05a22650574b62c35afa14045e95043",
+      "candidate_sha256": "7a7749bf8dbc1e15f86ebd28e58df4c14fc930e67ee53f4d2127527a005da496",
+      "rms_channels_original": [
+        2.410450877076938e-15,
+        2.410450877076938e-15
+      ],
+      "f32_rms": [
+        3.464741721039727e-14,
+        3.464741721039727e-14
+      ]
+    },
+    {
+      "name": "phase-mod-bell",
+      "case": "phase-mod-bell",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.16687005007770284,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "6e9f279492a15a637f93663e4b6d9dc9767b23bea7958315386bafb8a82db372",
+      "candidate_sha256": "6e9f279492a15a637f93663e4b6d9dc9767b23bea7958315386bafb8a82db372",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "portamento-lead",
+      "case": "portamento-lead",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.3306690738754696e-16,
+      "rms": [
+        1.805668729025491e-17,
+        1.805668729025491e-17
+      ],
+      "peak_dbfs": -309.5493703094268,
+      "rms_dbfs": -334.86723846198595,
+      "relative_rms_db": -317.3112985937306,
+      "reference_rms": 0.13249607300313837,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.805668729025491e-17,
+        1.805668729025491e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "b0a265e81490b5759cf990faf3c276b6f5e408b0b98f86ab342284752ddb6b4b",
+      "candidate_sha256": "dbf3c50cfef5eb2512eefb6ba71f741a4b4a6bcafd2427e1221afce6c959c607",
+      "rms_channels_original": [
+        1.805668729025491e-17,
+        1.805668729025491e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "soft-bass",
+      "case": "soft-bass",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.4994117059075052e-11,
+      "rms": [
+        1.540800294355791e-13,
+        1.540800294355791e-13
+      ],
+      "peak_dbfs": -216.48158205879116,
+      "rms_dbfs": -256.24507294503087,
+      "relative_rms_db": -241.4475928846415,
+      "reference_rms": 0.1820228864571789,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.540800294355791e-13,
+        1.540800294355791e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "bd578b74ada128388c57a27f49f41e46c012c1615a8b2be3e909c0acdf5e6a29",
+      "candidate_sha256": "959275c82119f72d873fa57e8df4280be3cc2520c3429b2e3e6391808e2f62ff",
+      "rms_channels_original": [
+        1.540800294355791e-13,
+        1.540800294355791e-13
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "hard-lead",
+      "case": "hard-lead",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.16340595566316002,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c479d92cdb6293e6daf1bebe774b7a489d8a0d1434bdddf8769e515c8b8abaab",
+      "candidate_sha256": "c479d92cdb6293e6daf1bebe774b7a489d8a0d1434bdddf8769e515c8b8abaab",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compressor-bass",
+      "case": "compressor-bass",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.0531133177191805e-16,
+      "rms": [
+        4.18864813799269e-17,
+        4.18864813799269e-17
+      ],
+      "peak_dbfs": -310.3051415272148,
+      "rms_dbfs": -327.55852240913447,
+      "relative_rms_db": -303.4786699933938,
+      "reference_rms": 0.06251833153413097,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.18864813799269e-17,
+        4.18864813799269e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "62f63e2b67bd102a6f18fa180ced581191e43b2c468c5893c8234709a72c9d76",
+      "candidate_sha256": "3b83bf417991eb7cd916f9b5870292e1f42641fda5a1d2e9701d7aca57eee99c",
+      "rms_channels_original": [
+        4.18864813799269e-17,
+        4.18864813799269e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compressor-chords",
+      "case": "compressor-chords",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.5868196473766147e-14,
+      "rms": [
+        1.96117749019811e-15,
+        1.967489207268191e-15
+      ],
+      "peak_dbfs": -271.7446769832997,
+      "rms_dbfs": -294.135684994839,
+      "relative_rms_db": -270.5877674725981,
+      "reference_rms": 0.06646670104551236,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.96117749019811e-15,
+        1.967489207268191e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "270d8b89b822361613106efb960d42022409d6c77b17edfff283bcc945f7e6a2",
+      "candidate_sha256": "98dc6d5c2d282b0e80d7eef5ba03a0e280678a0149a9f5ee5e7837acb1c61362",
+      "rms_channels_original": [
+        1.96117749019811e-15,
+        1.967489207268191e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "delay-lead",
+      "case": "delay-lead",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.10891759539207893,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "a22ca0f7c9bf73edb1d182932f569c3ba12994efd53264dc3dd329e455b74841",
+      "candidate_sha256": "a22ca0f7c9bf73edb1d182932f569c3ba12994efd53264dc3dd329e455b74841",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "ping-pong-keys",
+      "case": "ping-pong-keys",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.12914969141512006,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "d210eeeb7eb7eb0dfef72ba03803951e73a8edf30eceac67b768dc094a807069",
+      "candidate_sha256": "d210eeeb7eb7eb0dfef72ba03803951e73a8edf30eceac67b768dc094a807069",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "reverb-pad",
+      "case": "reverb-pad",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 7.693845560652335e-14,
+      "rms": [
+        2.7092271080248565e-15,
+        2.619370435188614e-15
+      ],
+      "peak_dbfs": -262.27713071158394,
+      "rms_dbfs": -291.487106706863,
+      "relative_rms_db": -277.6202239472247,
+      "reference_rms": 0.2026076605998552,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.7092271080248565e-15,
+        2.619370435188614e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "ca5ab8b457f516d85088dcff7ee7829c6cf6085fc165eb0521366824a726f765",
+      "candidate_sha256": "41dcf8b93a47bf096fab9e8239f7ef4a69dda1fc068ea2f8173036eb1ba392fc",
+      "rms_channels_original": [
+        2.7092271080248565e-15,
+        2.619370435188614e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "chorus-pad",
+      "case": "chorus-pad",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 7.843725668976731e-14,
+      "rms": [
+        2.6885517596758097e-15,
+        2.5054507854522685e-15
+      ],
+      "peak_dbfs": -262.10955208012854,
+      "rms_dbfs": -291.7051629915745,
+      "relative_rms_db": -277.4358417482063,
+      "reference_rms": 0.19343450116111793,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.6885517596758097e-15,
+        2.5054507854522685e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "1e5e5a5d5c2532d6ed8dbab38678a9e36f288ed35e41f44d23952f311c29470c",
+      "candidate_sha256": "8cdde81b586b754173a073b31646c471bd648b505bbc558b21fa50b4ef08d222",
+      "rms_channels_original": [
+        2.6885517596758097e-15,
+        2.5054507854522685e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "flanger-lead",
+      "case": "flanger-lead",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.10106264548750332,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "a0df08f946d2af07d7dfe66f0bfea4768b9b614363bfe6b8fb3da2daef9ba897",
+      "candidate_sha256": "a0df08f946d2af07d7dfe66f0bfea4768b9b614363bfe6b8fb3da2daef9ba897",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "phaser-keys",
+      "case": "phaser-keys",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.1308289294429414e-14,
+      "rms": [
+        4.350334417044328e-15,
+        4.363649556344624e-15
+      ],
+      "peak_dbfs": -270.08681323743286,
+      "rms_dbfs": -287.21625463612276,
+      "relative_rms_db": -270.66613670436715,
+      "reference_rms": 0.14876271758404164,
+      "float32_max_abs": 2.3283064365386963e-10,
+      "float32_rms": 3.9199079316393656e-13,
+      "float32_peak_dbfs": -192.65919722494797,
+      "passed": true,
+      "rms_channels": [
+        4.350334417044328e-15,
+        4.363649556344624e-15
+      ],
+      "float32_rms_channels": [
+        5.543586753663563e-13,
+        1.5131636743602427e-16
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "2f7738d6017a640d7834798ee98c510a85c29cb11ace4e2a6837ee2927ae36e0",
+      "candidate_sha256": "c3ebc9c9b79072538f244770d16e739c75e3f3ebf859e42112bbbfbbcc534ee1",
+      "rms_channels_original": [
+        4.350334417044328e-15,
+        4.363649556344624e-15
+      ],
+      "f32_rms": [
+        5.543586753663563e-13,
+        1.5131636743602427e-16
+      ]
+    },
+    {
+      "name": "eq-keys",
+      "case": "eq-keys",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.684341886080802e-14,
+      "rms": [
+        5.528402375351731e-15,
+        5.543732703528647e-15
+      ],
+      "peak_dbfs": -264.90639618430345,
+      "rms_dbfs": -285.13596407767886,
+      "relative_rms_db": -272.69191195897645,
+      "reference_rms": 0.23866975871869683,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.528402375351731e-15,
+        5.543732703528647e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "4802eb417a554bf0203d18b6dbece019a965b3fc1ac7587873fdd5b07c618b4f",
+      "candidate_sha256": "a9df4c7cd70c15e69d005e8adea5c86a2f64d3729e8fb08041031ba74c1d05ff",
+      "rms_channels_original": [
+        5.528402375351731e-15,
+        5.543732703528647e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "limiter-chords",
+      "case": "limiter-chords",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 6.06736882957648e-14,
+      "rms": [
+        5.822835909504628e-15,
+        5.838579256973189e-15
+      ],
+      "peak_dbfs": -264.33999207810564,
+      "rms_dbfs": -284.68556685266634,
+      "relative_rms_db": -269.82593421136295,
+      "reference_rms": 0.18072505597670951,
+      "float32_max_abs": 1.4901161193847656e-08,
+      "float32_rms": 2.5087409827913114e-11,
+      "float32_peak_dbfs": -156.53559774527022,
+      "passed": true,
+      "rms_channels": [
+        5.822835909504628e-15,
+        5.838579256973189e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        3.5478955223446804e-11
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "99e7362924fc05dd98d00bb24523a0a23807161fc6baad7fe1a3653ed7ac486f",
+      "candidate_sha256": "097836913637d020240d974d122607b3b3fa1ceca28634d3c01ab9b2782270c5",
+      "rms_channels_original": [
+        5.822835909504628e-15,
+        5.838579256973189e-15
+      ],
+      "f32_rms": [
+        0.0,
+        3.5478955223446804e-11
+      ]
+    },
+    {
+      "name": "chain-pad",
+      "case": "chain-pad",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.549138843401579e-14,
+      "rms": [
+        1.7549137362427662e-15,
+        1.782654399062706e-15
+      ],
+      "peak_dbfs": -266.8414161589693,
+      "rms_dbfs": -295.04623659502084,
+      "relative_rms_db": -277.19750983123583,
+      "reference_rms": 0.1281042864666392,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.7549137362427662e-15,
+        1.782654399062706e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "525b76f1fb273d33d6ddbee760ae18b17fd2c79bfabec0a5b0d2256dc1d33c9f",
+      "candidate_sha256": "e7472027e790e3d65931c4621841e4a35e5cb0b9f521aa62d4edc89ac9716936",
+      "rms_channels_original": [
+        1.7549137362427662e-15,
+        1.782654399062706e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "chain-lead",
+      "case": "chain-lead",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.11540679231669401,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "9296cd8ded4c72e170614cce148bbc86de4e63c6aff1acece6214aef848a04c8",
+      "candidate_sha256": "9296cd8ded4c72e170614cce148bbc86de4e63c6aff1acece6214aef848a04c8",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "release-tail",
+      "case": "release-tail",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.1102230246251565e-16,
+      "rms": [
+        6.3540709750446135e-18,
+        6.038204691660277e-18
+      ],
+      "peak_dbfs": -319.0917954038201,
+      "rms_dbfs": -344.15475795798636,
+      "relative_rms_db": -316.624574113464,
+      "reference_rms": 0.042023363296734374,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        6.3540709750446135e-18,
+        6.038204691660277e-18
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "22a902f6575fdc93deb94ada9cd0d0276b8f6330a5f15786575537e812d8dc4c",
+      "candidate_sha256": "9bf0da5db1df501ab2833a1ffc48a5780b53c21b3e4f0485e72c7dff6a9c69d7",
+      "rms_channels_original": [
+        6.3540709750446135e-18,
+        6.038204691660277e-18
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "idle-pad",
+      "case": "idle-pad",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.0,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "4d5dfececf9ba311f7dce724f3e5f00f9d05c24c267d4f94905ce0be10c7ebee",
+      "candidate_sha256": "4d5dfececf9ba311f7dce724f3e5f00f9d05c24c267d4f94905ce0be10c7ebee",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-cutoff",
+      "case": "auto-cutoff",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.582914603368238e-11,
+      "rms": [
+        1.0475443118946939e-12,
+        1.0506268752874089e-12
+      ],
+      "peak_dbfs": -206.77716470381245,
+      "rms_dbfs": -239.58377216224204,
+      "relative_rms_db": -226.48323577367307,
+      "reference_rms": 0.22129580463390067,
+      "float32_max_abs": 2.9802322387695312e-08,
+      "float32_rms": 6.784163031332533e-11,
+      "float32_peak_dbfs": -150.5149978319906,
+      "passed": true,
+      "rms_channels": [
+        1.0475443118946939e-12,
+        1.0506268752874089e-12
+      ],
+      "float32_rms_channels": [
+        8.82528225883792e-11,
+        3.763526155514093e-11
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "4ae6e4d31d7a46f10b5450ca0191cc686af0f7b90c45556c45f2951b38f39cd2",
+      "candidate_sha256": "0b18388407c6ca49ecc5f304bc5cc5f775ca57aa4ad0cd6bd3b8eaaf6b84d8d1",
+      "rms_channels_original": [
+        1.0475443118946939e-12,
+        1.0506268752874089e-12
+      ],
+      "f32_rms": [
+        8.82528225883792e-11,
+        3.763526155514093e-11
+      ]
+    },
+    {
+      "name": "auto-resonance",
+      "case": "auto-resonance",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.016265181012614e-13,
+      "rms": [
+        3.403917840705309e-14,
+        3.412413028691876e-14
+      ],
+      "peak_dbfs": -245.99239025851358,
+      "rms_dbfs": -269.3495799030805,
+      "relative_rms_db": -258.2302970049552,
+      "reference_rms": 0.27799427687045314,
+      "float32_max_abs": 2.2737367544323206e-13,
+      "float32_rms": 5.4975966413811e-16,
+      "float32_peak_dbfs": -252.86519635774422,
+      "passed": true,
+      "rms_channels": [
+        3.403917840705309e-14,
+        3.412413028691876e-14
+      ],
+      "float32_rms_channels": [
+        1.3534147347811433e-16,
+        7.656069893772313e-16
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "548e992eaea25993455c352d7b2a2d672107bccf15f2a0c7c274da5ec278f0fc",
+      "candidate_sha256": "fa90e3d071ac5dae8de8b4732e720ae6f165972cf9809a04d70aca62a098d627",
+      "rms_channels_original": [
+        3.403917840705309e-14,
+        3.412413028691876e-14
+      ],
+      "f32_rms": [
+        1.3534147347811433e-16,
+        7.656069893772313e-16
+      ]
+    },
+    {
+      "name": "auto-cutoff-amount",
+      "case": "auto-cutoff-amount",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.612317865999472e-08,
+      "rms": [
+        4.89128328356924e-10,
+        4.906586763855448e-10
+      ],
+      "peak_dbfs": -145.01715479442677,
+      "rms_dbfs": -186.19795581910148,
+      "relative_rms_db": -173.699309558476,
+      "reference_rms": 0.2371743324925593,
+      "float32_max_abs": 1.1920928955078125e-07,
+      "float32_rms": 9.436115389291573e-10,
+      "float32_peak_dbfs": -138.47379800543135,
+      "passed": true,
+      "rms_channels": [
+        4.89128328356924e-10,
+        4.906586763855448e-10
+      ],
+      "float32_rms_channels": [
+        9.222244748498298e-10,
+        9.645244894705685e-10
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c57c06f654d5a31b277255ab4a93aa772383e0d0fc984263937ba95a4b73b765",
+      "candidate_sha256": "8f0ecac1246b09c4199b9664c86b0acde2b65234d172c220bbbf6f3480e6f820",
+      "rms_channels_original": [
+        4.89128328356924e-10,
+        4.906586763855448e-10
+      ],
+      "f32_rms": [
+        9.222244748498298e-10,
+        9.645244894705685e-10
+      ]
+    },
+    {
+      "name": "auto-drive",
+      "case": "auto-drive",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.047573387566672e-11,
+      "rms": [
+        3.3268689494992195e-13,
+        2.6247164285147474e-13
+      ],
+      "peak_dbfs": -207.8561053640239,
+      "rms_dbfs": -250.46791537129664,
+      "relative_rms_db": -239.1319868443317,
+      "reference_rms": 0.27114623202363813,
+      "float32_max_abs": 2.9802322387695312e-08,
+      "float32_rms": 5.017481965582623e-11,
+      "float32_peak_dbfs": -150.5149978319906,
+      "passed": true,
+      "rms_channels": [
+        3.3268689494992195e-13,
+        2.6247164285147474e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        7.095791044689361e-11
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "d6d706363e3d8de769aed28fcd5bb429ba68c25f6ce26278a4068535dff01e2c",
+      "candidate_sha256": "417ad30a49692097c07ef59456c59fa195db0060a9ad8d39e166a4a445eaba51",
+      "rms_channels_original": [
+        3.3268689494992195e-13,
+        2.6247164285147474e-13
+      ],
+      "f32_rms": [
+        0.0,
+        7.095791044689361e-11
+      ]
+    },
+    {
+      "name": "auto-mix",
+      "case": "auto-mix",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.365252686573285e-11,
+      "rms": [
+        2.975706847540167e-13,
+        2.586936975811906e-13
+      ],
+      "peak_dbfs": -205.4081963861687,
+      "rms_dbfs": -251.09381325517862,
+      "relative_rms_db": -239.50331415580604,
+      "reference_rms": 0.26331466362508055,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.975706847540167e-13,
+        2.586936975811906e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "a52f3aafcd7bd0d3b21c973238e10b6ccf0eba5bdf17e0f68bf03e3f9638073c",
+      "candidate_sha256": "64594a531c939748cb28c084cd8d354ddc14888865121786596a5a404844b5b2",
+      "rms_channels_original": [
+        2.975706847540167e-13,
+        2.586936975811906e-13
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-pan",
+      "case": "auto-pan",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 7.779193955670394e-14,
+      "rms": [
+        6.149566592134285e-15,
+        6.515740395285746e-15
+      ],
+      "peak_dbfs": -262.1813080055526,
+      "rms_dbfs": -283.964656838294,
+      "relative_rms_db": -271.33886692944,
+      "reference_rms": 0.2337278717580731,
+      "float32_max_abs": 9.313225746154785e-10,
+      "float32_rms": 1.5679631144271045e-12,
+      "float32_peak_dbfs": -180.61799739838872,
+      "passed": true,
+      "rms_channels": [
+        6.149566592134285e-15,
+        6.515740395285746e-15
+      ],
+      "float32_rms_channels": [
+        2.2174347014654252e-12,
+        3.3835368369528583e-17
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "fdb9cbf9cd51b5510f182b724924b5a363cf405655fc9148f6e7371cc2cf16ed",
+      "candidate_sha256": "6e01b767d737f25532584788cd58691574966e12250571f29130e8867e5dce25",
+      "rms_channels_original": [
+        6.149566592134285e-15,
+        6.515740395285746e-15
+      ],
+      "f32_rms": [
+        2.2174347014654252e-12,
+        3.3835368369528583e-17
+      ]
+    },
+    {
+      "name": "auto-volume",
+      "case": "auto-volume",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.3183898417423734e-13,
+      "rms": [
+        7.8683097399328e-15,
+        7.88906557081208e-15
+      ],
+      "peak_dbfs": -257.599123037882,
+      "rms_dbfs": -282.07091479390164,
+      "relative_rms_db": -270.720909868968,
+      "reference_rms": 0.27070716690006325,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        7.8683097399328e-15,
+        7.88906557081208e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "1d3332b3edd6eb3cebdfe16dacb7be883f67ab8c391ff6298f82cd9d8535d4ba",
+      "candidate_sha256": "1a7c1b2507786eb8224290c32d51bfd9738cdc2add3a908b02904f1902ffa8fc",
+      "rms_channels_original": [
+        7.8683097399328e-15,
+        7.88906557081208e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-width",
+      "case": "auto-width",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 6.919465000976288e-14,
+      "rms": [
+        6.340604547556788e-15,
+        6.355926360723156e-15
+      ],
+      "peak_dbfs": -263.19854966030385,
+      "rms_dbfs": -283.94689210371564,
+      "relative_rms_db": -271.31045718635863,
+      "reference_rms": 0.23344160157731156,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        6.340604547556788e-15,
+        6.355926360723156e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e0d6fb0fb2e34a864df8265ccfe64bc027896d200444f4525ebc757cb0a9eddb",
+      "candidate_sha256": "7b2f25a7958e6c2dbf035375a8a45f246cdb459218b77ed28cb0860865eac62d",
+      "rms_channels_original": [
+        6.340604547556788e-15,
+        6.355926360723156e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-phase-mod",
+      "case": "auto-phase-mod",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.18026474378600993,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "a9745c379109d465f5629e97f0a56f89fb321a6b7ebea1f77c4af112955a65c3",
+      "candidate_sha256": "a9745c379109d465f5629e97f0a56f89fb321a6b7ebea1f77c4af112955a65c3",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-pitch-bend",
+      "case": "auto-pitch-bend",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.3306690738754696e-16,
+      "rms": [
+        3.492943059768149e-17,
+        3.492943059768149e-17
+      ],
+      "peak_dbfs": -309.5493703094268,
+      "rms_dbfs": -329.1361698791741,
+      "relative_rms_db": -312.16741309122375,
+      "reference_rms": 0.1417627602069932,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.492943059768149e-17,
+        3.492943059768149e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e7454c056e86b031f14273f326f4fcd202e8cfbb07b8e22ed911aa8f72686404",
+      "candidate_sha256": "d05e6219ff7d2cfa8b147b9ba2c96023a6bfcf0edd8ceac8dffb7e7041ca12eb",
+      "rms_channels_original": [
+        3.492943059768149e-17,
+        3.492943059768149e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-eq-frequency",
+      "case": "auto-eq-frequency",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.79813974610488e-14,
+      "rms": [
+        5.349097693008719e-15,
+        5.364457279540716e-15
+      ],
+      "peak_dbfs": -264.7342264307731,
+      "rms_dbfs": -285.42191893947336,
+      "relative_rms_db": -272.95755514995204,
+      "reference_rms": 0.2381122893055323,
+      "float32_max_abs": 1.4551915228366852e-11,
+      "float32_rms": 2.44994236600714e-14,
+      "float32_peak_dbfs": -216.74159687806647,
+      "passed": true,
+      "rms_channels": [
+        5.349097693008719e-15,
+        5.364457279540716e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        3.464741721039727e-14
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "b0c258bebdec4cb551162d5b63c4714151c1e140ebf7b42933c977c202cf567a",
+      "candidate_sha256": "678acd9399e0745ef3b9a8a8c2fc6185a6a0784730399969df8832d1b7a6d3a3",
+      "rms_channels_original": [
+        5.349097693008719e-15,
+        5.364457279540716e-15
+      ],
+      "f32_rms": [
+        0.0,
+        3.464741721039727e-14
+      ]
+    },
+    {
+      "name": "auto-delay-feedback",
+      "case": "auto-delay-feedback",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.10892153529540802,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "8cc6e80e1a30454b879aef9994df3bd0bb46d75aed994363736e421c407727fc",
+      "candidate_sha256": "8cc6e80e1a30454b879aef9994df3bd0bb46d75aed994363736e421c407727fc",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-reverb-mix",
+      "case": "auto-reverb-mix",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 7.155387393709134e-14,
+      "rms": [
+        2.5988832253764645e-15,
+        2.4969390038948675e-15
+      ],
+      "peak_dbfs": -262.9073369700316,
+      "rms_dbfs": -291.87457675651535,
+      "relative_rms_db": -278.00554476061325,
+      "reference_rms": 0.2025575335685455,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.5988832253764645e-15,
+        2.4969390038948675e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "574a840ae9fe8ce61c681d13729a9961a0ddcafba93c8a05728397c761092b76",
+      "candidate_sha256": "e00aa06d9494d07be9607267dc5555846b9de873474f203dcbc4ea44a32c289d",
+      "rms_channels_original": [
+        2.5988832253764645e-15,
+        2.4969390038948675e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-chorus-depth",
+      "case": "auto-chorus-depth",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 6.683542608243442e-14,
+      "rms": [
+        2.517625225266128e-15,
+        2.5155855369984623e-15
+      ],
+      "peak_dbfs": -263.4998655786636,
+      "rms_dbfs": -291.9836968688056,
+      "relative_rms_db": -277.79252061889804,
+      "reference_rms": 0.19518263983016396,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.517625225266128e-15,
+        2.5155855369984623e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "002c3d0331c3542e106d76ad6eff7e8a899f8eba71a788aaf0874560709d2eb5",
+      "candidate_sha256": "44e6b32cdfa273d4788bd443781c640409992ee2cf40cf74bb1c23cfdf5206f9",
+      "rms_channels_original": [
+        2.517625225266128e-15,
+        2.5155855369984623e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-phaser-center",
+      "case": "auto-phaser-center",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.405609128037668e-14,
+      "rms": [
+        4.161337007827344e-15,
+        4.170439571267214e-15
+      ],
+      "peak_dbfs": -269.35610397583923,
+      "rms_dbfs": -287.60584241761626,
+      "relative_rms_db": -270.40202760049215,
+      "reference_rms": 0.1379778137017535,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.161337007827344e-15,
+        4.170439571267214e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "93ee8144a6f7f00dc5bc4496f065424438eab21efc46b2a6841b51c93927935d",
+      "candidate_sha256": "cc80c5df23073e84a744c48062f57cd93007776a14d62ef74f03cfd17e4ade7e",
+      "rms_channels_original": [
+        4.161337007827344e-15,
+        4.170439571267214e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-compressor-threshold",
+      "case": "auto-compressor-threshold",
+      "rate": 44100,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.913536161803677e-14,
+      "rms": [
+        1.9147769482044134e-15,
+        1.9212452599500863e-15
+      ],
+      "peak_dbfs": -268.14861297727174,
+      "rms_dbfs": -294.34296530913525,
+      "relative_rms_db": -270.07908458782504,
+      "reference_rms": 0.0612076864137867,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.9147769482044134e-15,
+        1.9212452599500863e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "767b5075d58e1ed06ebc037c4fec6ccac489277777eac825429a108fd8a0d2dc",
+      "candidate_sha256": "069020d61601d0bc177f1f4e2a842ab0cd8ae7b7e6a2dd778f53e81663370dc6",
+      "rms_channels_original": [
+        1.9147769482044134e-15,
+        1.9212452599500863e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "sine-mono",
+      "case": "sine-mono",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.12613086126270986,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "af67ae792a151f94329743d3abe96f42aab590bf12780dd94df2ba552b311108",
+      "candidate_sha256": "af67ae792a151f94329743d3abe96f42aab590bf12780dd94df2ba552b311108",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "saw-bass",
+      "case": "saw-bass",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 6.106226635438361e-16,
+      "rms": [
+        4.8900059406589773e-17,
+        4.8900059406589773e-17
+      ],
+      "peak_dbfs": -304.2845416139352,
+      "rms_dbfs": -326.2138122654055,
+      "relative_rms_db": -308.81686615572465,
+      "reference_rms": 0.13494372506934096,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.8900059406589773e-17,
+        4.8900059406589773e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e53cc0d36e24e49923d4b6d9db8f246632c769345fc1f835fc79f88ab08d00f9",
+      "candidate_sha256": "3fda2626cce2e402751e6c7d38883c7dc68952d8f9131b5c79a9b45b7ba44575",
+      "rms_channels_original": [
+        4.8900059406589773e-17,
+        4.8900059406589773e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "triangle-pluck",
+      "case": "triangle-pluck",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.5015766408055242e-14,
+      "rms": [
+        1.4652298581982361e-15,
+        1.4652298581982361e-15
+      ],
+      "peak_dbfs": -276.46904992824795,
+      "rms_dbfs": -296.6818847988038,
+      "relative_rms_db": -277.4349076631431,
+      "reference_rms": 0.10905639645492718,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.4652298581982361e-15,
+        1.4652298581982361e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "5b76256fc43bd8829105d66e6bdcfb050ffb2b6a8c4c0a0813ca13f7b066559b",
+      "candidate_sha256": "01cdb0d63ad666a3e1372c6cc3613063bedadf9e02bfb897afbb8891c4960b3d",
+      "rms_channels_original": [
+        1.4652298581982361e-15,
+        1.4652298581982361e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "square-lead",
+      "case": "square-lead",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.885780586188048e-16,
+      "rms": [
+        3.3213662000175254e-17,
+        3.3213662000175254e-17
+      ],
+      "peak_dbfs": -308.21043451681453,
+      "rms_dbfs": -329.57366476518314,
+      "relative_rms_db": -311.9888898184824,
+      "reference_rms": 0.132056946995522,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.3213662000175254e-17,
+        3.3213662000175254e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "d226b3f4b33b50781323ddfe342ea1c9099fb1772cc94ef74f602e5507ebd1b6",
+      "candidate_sha256": "58bd410e44c9707ad3d887ec626380d241e32379383be2446a17c76cbbe8551b",
+      "rms_channels_original": [
+        3.3213662000175254e-17,
+        3.3213662000175254e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "saw-chords",
+      "case": "saw-chords",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.881028748902281e-14,
+      "rms": [
+        2.696506878312527e-15,
+        2.704232737364447e-15
+      ],
+      "peak_dbfs": -270.80904816013054,
+      "rms_dbfs": -291.37152624056506,
+      "relative_rms_db": -278.72019098274285,
+      "reference_rms": 0.23304148395086757,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.696506878312527e-15,
+        2.704232737364447e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "82e29df3a2eed43d76c1756226a09a63d2240f1a4966c5d1ee6d65b0a7eab3d4",
+      "candidate_sha256": "41f3d155eb7b71b76e10d65ba657fd1dd4a0f24065058b742d682768d2b3f65a",
+      "rms_channels_original": [
+        2.696506878312527e-15,
+        2.704232737364447e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "slow-pad",
+      "case": "slow-pad",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.4075854077618715e-14,
+      "rms": [
+        1.4459697973772843e-15,
+        1.4517237874144464e-15
+      ],
+      "peak_dbfs": -267.1159852685578,
+      "rms_dbfs": -296.77953360276666,
+      "relative_rms_db": -285.0492431197082,
+      "reference_rms": 0.2591107765234704,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.4459697973772843e-15,
+        1.4517237874144464e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "ea4354a77238cfd6a7fee58e553158daddc1624a15c224c93d4bf4ddbcab5816",
+      "candidate_sha256": "8d951002eea7a12ac96eb82523a91359f43c4029e9a8c9d91a9c24659752989a",
+      "rms_channels_original": [
+        1.4459697973772843e-15,
+        1.4517237874144464e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "three-osc-keys",
+      "case": "three-osc-keys",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 9.992007221626409e-15,
+      "rms": [
+        1.0282220264096891e-15,
+        1.0282220264096891e-15
+      ],
+      "peak_dbfs": -280.00694521503357,
+      "rms_dbfs": -299.7582619396321,
+      "relative_rms_db": -281.27551041276723,
+      "reference_rms": 0.11908647046748522,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.0282220264096891e-15,
+        1.0282220264096891e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "808f05166daa7ff979ff22849136305d09b5f06a3d55ab578446230dd4a2d1b0",
+      "candidate_sha256": "eb03776397038d89b75bfd092466fd45a48c46d81be6961d2eea512f3e0063a2",
+      "rms_channels_original": [
+        1.0282220264096891e-15,
+        1.0282220264096891e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "phase-mod-bell",
+      "case": "phase-mod-bell",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.16683205596848605,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "639cfce44ec793dca11033e0285c88f925a9de0faf99c3289f75074a20eabd12",
+      "candidate_sha256": "639cfce44ec793dca11033e0285c88f925a9de0faf99c3289f75074a20eabd12",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "portamento-lead",
+      "case": "portamento-lead",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.3306690738754696e-16,
+      "rms": [
+        3.5062142088793495e-17,
+        3.5062142088793495e-17
+      ],
+      "peak_dbfs": -309.5493703094268,
+      "rms_dbfs": -329.10323109232627,
+      "relative_rms_db": -311.5475253913117,
+      "reference_rms": 0.13249964507915443,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.5062142088793495e-17,
+        3.5062142088793495e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "038026a95f273ca37b75ff8c7d248576c2a5ba9275c64cc8fe9b05d031bc3906",
+      "candidate_sha256": "046ab948afc642c0ae3f95bfcbd5becd39cd2191cd0793854573b63883ef067a",
+      "rms_channels_original": [
+        3.5062142088793495e-17,
+        3.5062142088793495e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "soft-bass",
+      "case": "soft-bass",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.6813272996074602e-11,
+      "rms": [
+        1.8365300017404084e-13,
+        1.8365300017404084e-13
+      ],
+      "peak_dbfs": -215.4869547070927,
+      "rms_dbfs": -254.72003945164047,
+      "relative_rms_db": -239.9226915424622,
+      "reference_rms": 0.18202565586007138,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.8365300017404084e-13,
+        1.8365300017404084e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e1852988bc9cadd7b6e9807b9586e2bf8edcc8b476b7c0f9e0de09436d75fe16",
+      "candidate_sha256": "f99f778f24b5f096dd4780e06a35fee7fd6b39aac07236dc817485d296e45187",
+      "rms_channels_original": [
+        1.8365300017404084e-13,
+        1.8365300017404084e-13
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "hard-lead",
+      "case": "hard-lead",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.885780586188048e-16,
+      "rms": [
+        4.0170989276628696e-17,
+        4.0170989276628696e-17
+      ],
+      "peak_dbfs": -308.21043451681453,
+      "rms_dbfs": -327.9217494584258,
+      "relative_rms_db": -312.18808544825754,
+      "reference_rms": 0.1634243624940187,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.0170989276628696e-17,
+        4.0170989276628696e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "3b01faf847019c0a054df344004161e618da7f705d1aa68f6169ee38f9904a58",
+      "candidate_sha256": "c09cd2da98a2939e70390732eaf0463a1d2df707d7acca6d20c9bc4d123bc969",
+      "rms_channels_original": [
+        4.0170989276628696e-17,
+        4.0170989276628696e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compressor-bass",
+      "case": "compressor-bass",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.440892098500626e-16,
+      "rms": [
+        4.278552711610716e-17,
+        4.278552711610716e-17
+      ],
+      "peak_dbfs": -307.0505955772608,
+      "rms_dbfs": -327.3740622629964,
+      "relative_rms_db": -303.2944131037989,
+      "reference_rms": 0.06251979452861528,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.278552711610716e-17,
+        4.278552711610716e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e83e1faf425f5fac8bf1bd49eadc144094b6162bddc4a4037b94085a897e4465",
+      "candidate_sha256": "d26475d960d83659cc6eef6fab7e56232ca5c9f0e62c99083b7af750259028c3",
+      "rms_channels_original": [
+        4.278552711610716e-17,
+        4.278552711610716e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compressor-chords",
+      "case": "compressor-chords",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.1046719095020308e-14,
+      "rms": [
+        8.378578164027605e-16,
+        8.404772825602101e-16
+      ],
+      "peak_dbfs": -279.13533378890554,
+      "rms_dbfs": -301.52301579303,
+      "relative_rms_db": -277.9752476739694,
+      "reference_rms": 0.06646784432758675,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        8.378578164027605e-16,
+        8.404772825602101e-16
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c57c10a04e3c0474eef3ffb647027697799c9ec16a057a5e7e8f27f0e4f051e4",
+      "candidate_sha256": "037f8a8c752389cab021654192abe385377bf1117243559b946890728c80aecc",
+      "rms_channels_original": [
+        8.378578164027605e-16,
+        8.404772825602101e-16
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "delay-lead",
+      "case": "delay-lead",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.0531133177191805e-16,
+      "rms": [
+        2.7625639946361826e-17,
+        2.7625639946361826e-17
+      ],
+      "peak_dbfs": -310.3051415272148,
+      "rms_dbfs": -331.1737530556718,
+      "relative_rms_db": -311.9159485748213,
+      "reference_rms": 0.10892053753313295,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.7625639946361826e-17,
+        2.7625639946361826e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "6d306b84c95ead2ee1795cb92ecc4ed5f93b41d15b411e4dc1f7672d6b0e04fa",
+      "candidate_sha256": "56cfcb7caa7f569ee21530eb09045a68fa90704ea43f9cb87af4cbfe4fff12ad",
+      "rms_channels_original": [
+        2.7625639946361826e-17,
+        2.7625639946361826e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "ping-pong-keys",
+      "case": "ping-pong-keys",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.129191159487364,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "9ed4f2a1f3c8386ea003668a6f0b44a464d93d4d7eeb1a9fd51f93b6631a8c99",
+      "candidate_sha256": "9ed4f2a1f3c8386ea003668a6f0b44a464d93d4d7eeb1a9fd51f93b6631a8c99",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "reverb-pad",
+      "case": "reverb-pad",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.319566843629218e-14,
+      "rms": [
+        1.1663651812667029e-15,
+        1.1249353261996113e-15
+      ],
+      "peak_dbfs": -269.57837163733143,
+      "rms_dbfs": -298.81753925455837,
+      "relative_rms_db": -284.9455999278176,
+      "reference_rms": 0.2024897450930735,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.1663651812667029e-15,
+        1.1249353261996113e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "7739bb6ea8ce5c5f7cfa073ffd5b5b7d1caeba620f7de06e1da708a76e113b33",
+      "candidate_sha256": "d314faf2060b81592713b7fe61139f95e96ae266c91d16cd20f91db608e569fe",
+      "rms_channels_original": [
+        1.1663651812667029e-15,
+        1.1249353261996113e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "chorus-pad",
+      "case": "chorus-pad",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.3639757646142243e-14,
+      "rms": [
+        1.151330799162568e-15,
+        1.0727380918348334e-15
+      ],
+      "peak_dbfs": -269.462942833774,
+      "rms_dbfs": -299.07221542786095,
+      "relative_rms_db": -284.80392898170913,
+      "reference_rms": 0.19345754743680993,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.151330799162568e-15,
+        1.0727380918348334e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c9e014ef2d343c385324924a9e3b2df03810d2484be644686b80430db9110483",
+      "candidate_sha256": "ae2787945dca18adb340a26db34d3bdd07652508a74ef65a7004d846a2657fab",
+      "rms_channels_original": [
+        1.151330799162568e-15,
+        1.0727380918348334e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "flanger-lead",
+      "case": "flanger-lead",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.7755575615628914e-16,
+      "rms": [
+        2.694060307600582e-17,
+        2.722853672255948e-17
+      ],
+      "peak_dbfs": -311.1329952303793,
+      "rms_dbfs": -331.34543842752896,
+      "relative_rms_db": -311.43795845737395,
+      "reference_rms": 0.10107086940563018,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.694060307600582e-17,
+        2.722853672255948e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "f37c6a0dd2367ab2e0f3a98e918b014404382e501f1e31f58dd46bf590c620e2",
+      "candidate_sha256": "c8b4aab9fd3fce3880507e129e7ce110faefd2f72163e75537f32f15c4b02655",
+      "rms_channels_original": [
+        2.694060307600582e-17,
+        2.722853672255948e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "phaser-keys",
+      "case": "phaser-keys",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.3655743202889425e-14,
+      "rms": [
+        1.8585263228638196e-15,
+        1.862556902253432e-15
+      ],
+      "peak_dbfs": -277.2936931750321,
+      "rms_dbfs": -294.6072071481167,
+      "relative_rms_db": -278.05535559264206,
+      "reference_rms": 0.14873302887614073,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.8585263228638196e-15,
+        1.862556902253432e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "d4a7ef68f2dcf1a11071360774507ad58293a19521d2ace38c0da183fd3dbfc6",
+      "candidate_sha256": "a690cbd78acd048b2c4b102f08a33c3ac145e08c692692da00482366c65bc97f",
+      "rms_channels_original": [
+        1.8585263228638196e-15,
+        1.862556902253432e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "eq-keys",
+      "case": "eq-keys",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.4424906541753444e-14,
+      "rms": [
+        2.3548443880921527e-15,
+        2.3608221489569567e-15
+      ],
+      "peak_dbfs": -272.2433417873759,
+      "rms_dbfs": -292.5497311971217,
+      "relative_rms_db": -280.105755224224,
+      "reference_rms": 0.23867185105250086,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.3548443880921527e-15,
+        2.3608221489569567e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c5aa5fa30dcfb5fd6956f6391955b0048ed671adbc4d484d5b6abd9a62f03a43",
+      "candidate_sha256": "42e626d7fb9bd8e9f7533033b6ebe31b61109f5e9ee733bfdb3e8f022933e45d",
+      "rms_channels_original": [
+        2.3548443880921527e-15,
+        2.3608221489569567e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "limiter-chords",
+      "case": "limiter-chords",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.8227420401094605e-14,
+      "rms": [
+        2.912880598794356e-15,
+        2.9186942225137508e-15
+      ],
+      "peak_dbfs": -270.9865761719244,
+      "rms_dbfs": -290.70487855383567,
+      "relative_rms_db": -275.8451549461335,
+      "reference_rms": 0.18072316327232119,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.912880598794356e-15,
+        2.9186942225137508e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "31f46e969b68e703b094b9aecc711ec9106b97af5fbaddd12b612b6ff0d73a4d",
+      "candidate_sha256": "14f13305e0b299014f2843b9d871c5244ffd135b1d105f438ae6d6fa8b9d6885",
+      "rms_channels_original": [
+        2.912880598794356e-15,
+        2.9186942225137508e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "chain-pad",
+      "case": "chain-pad",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.940114735532461e-14,
+      "rms": [
+        7.496200168372001e-16,
+        7.63757605290947e-16
+      ],
+      "peak_dbfs": -274.2434517154657,
+      "rms_dbfs": -302.421274770934,
+      "relative_rms_db": -284.576543609891,
+      "reference_rms": 0.1281632293736743,
+      "float32_max_abs": 1.1368683772161603e-13,
+      "float32_rms": 1.8346134549116835e-16,
+      "float32_peak_dbfs": -258.8857962710238,
+      "passed": true,
+      "rms_channels": [
+        7.496200168372001e-16,
+        7.63757605290947e-16
+      ],
+      "float32_rms_channels": [
+        0.0,
+        2.5945352296482634e-16
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "bc4296c89848956a61f9157a4cd979adabdaaa547d10e6da6d25dc8cf57602d2",
+      "candidate_sha256": "edc1f7a0319b4136fe863be3de4998431379bd7f191acd0f08cc5a2c75b23104",
+      "rms_channels_original": [
+        7.496200168372001e-16,
+        7.63757605290947e-16
+      ],
+      "f32_rms": [
+        0.0,
+        2.5945352296482634e-16
+      ]
+    },
+    {
+      "name": "chain-lead",
+      "case": "chain-lead",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.5908552253307562e-11,
+      "rms": [
+        1.296530290414589e-13,
+        1.296530290414589e-13
+      ],
+      "peak_dbfs": -215.96738682442634,
+      "rms_dbfs": -257.7443466499134,
+      "relative_rms_db": -238.9893872868986,
+      "reference_rms": 0.11541228295938603,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.296530290414589e-13,
+        1.296530290414589e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "899d283690e6cdd3c22f61a746299cff1e1f1687baedd3f45091edbc93b8723d",
+      "candidate_sha256": "707159a784c16200fa9b910daa58ea01583513cd9f47bf02ed3e4b94a6cbb067",
+      "rms_channels_original": [
+        1.296530290414589e-13,
+        1.296530290414589e-13
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "release-tail",
+      "case": "release-tail",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.608224830031759e-16,
+      "rms": [
+        1.8410234625403154e-17,
+        1.853639096924755e-17
+      ],
+      "peak_dbfs": -308.85412818424254,
+      "rms_dbfs": -334.6690536862503,
+      "relative_rms_db": -307.07871451163885,
+      "reference_rms": 0.04173333017323284,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.8410234625403154e-17,
+        1.853639096924755e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "58e150df87cf5d0ed476f6806319de642c09c8610b3488eba7dc4001aa9cee6c",
+      "candidate_sha256": "900db55cd097209e22c89f86d82e816fae1bdc198c88cb1116be91acfb4b5c34",
+      "rms_channels_original": [
+        1.8410234625403154e-17,
+        1.853639096924755e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "idle-pad",
+      "case": "idle-pad",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.0,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "76ed5c9c326ba62322d464a22d3fcf7b76c7352c6d33badc36ccea7a33325e97",
+      "candidate_sha256": "76ed5c9c326ba62322d464a22d3fcf7b76c7352c6d33badc36ccea7a33325e97",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-cutoff",
+      "case": "auto-cutoff",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.9406892759477046e-11,
+      "rms": [
+        4.4202358040319613e-13,
+        4.441425246762578e-13
+      ],
+      "peak_dbfs": -214.24087988001043,
+      "rms_dbfs": -247.07027238828164,
+      "relative_rms_db": -233.96996380565594,
+      "reference_rms": 0.2213016086635048,
+      "float32_max_abs": 4.656612873077393e-10,
+      "float32_rms": 9.452521047093255e-13,
+      "float32_peak_dbfs": -186.63859731166835,
+      "passed": true,
+      "rms_channels": [
+        4.4202358040319613e-13,
+        4.441425246762578e-13
+      ],
+      "float32_rms_channels": [
+        1.1901297977790635e-12,
+        6.087644432398993e-13
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c32dbe0ce6af25a8b8776761b657ed6f28b1cb7fa3ca2b9cdbbf68c186996528",
+      "candidate_sha256": "921096f1a5214fcfc4bf9f268860b023a61ee7037854524e3822a2dad9463021",
+      "rms_channels_original": [
+        4.4202358040319613e-13,
+        4.441425246762578e-13
+      ],
+      "f32_rms": [
+        1.1901297977790635e-12,
+        6.087644432398993e-13
+      ]
+    },
+    {
+      "name": "auto-resonance",
+      "case": "auto-resonance",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.123301534595612e-13,
+      "rms": [
+        1.4519632065783008e-14,
+        1.4557446299178725e-14
+      ],
+      "peak_dbfs": -253.45976652730695,
+      "rms_dbfs": -276.7495772299658,
+      "relative_rms_db": -265.6332908044623,
+      "reference_rms": 0.2780901963417034,
+      "float32_max_abs": 2.9103830456733704e-11,
+      "float32_rms": 4.69661044457391e-14,
+      "float32_peak_dbfs": -210.72099696478685,
+      "passed": true,
+      "rms_channels": [
+        1.4519632065783008e-14,
+        1.4557446299178725e-14
+      ],
+      "float32_rms_channels": [
+        6.642010187899554e-14,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e61f106548245a76fdd84c41d23309c101061e51d3f95a699778b1436f709867",
+      "candidate_sha256": "0ad873aedbebdf676136d87f5981dab728db1193d3b94e88adb7d0318c356205",
+      "rms_channels_original": [
+        1.4519632065783008e-14,
+        1.4557446299178725e-14
+      ],
+      "f32_rms": [
+        6.642010187899554e-14,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-cutoff-amount",
+      "case": "auto-cutoff-amount",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.1322565740833355e-08,
+      "rms": [
+        1.9651312956375605e-10,
+        1.9722102600561842e-10
+      ],
+      "peak_dbfs": -153.4232107583481,
+      "rms_dbfs": -194.11652406464955,
+      "relative_rms_db": -181.61852530243488,
+      "reference_rms": 0.23719201355160094,
+      "float32_max_abs": 1.1920928955078125e-07,
+      "float32_rms": 5.454416105914431e-10,
+      "float32_peak_dbfs": -138.47379800543135,
+      "passed": true,
+      "rms_channels": [
+        1.9651312956375605e-10,
+        1.9722102600561842e-10
+      ],
+      "float32_rms_channels": [
+        5.484330489452867e-10,
+        5.424336751656848e-10
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "8d21d3fe6903351fab4a199c369d698617a31d8b9e54187369f3678ebbbfec9d",
+      "candidate_sha256": "61856eba0e0705648e0ab6c0e9032e21c0df056c059ea45987e2782ceb6cc125",
+      "rms_channels_original": [
+        1.9651312956375605e-10,
+        1.9722102600561842e-10
+      ],
+      "f32_rms": [
+        5.484330489452867e-10,
+        5.424336751656848e-10
+      ]
+    },
+    {
+      "name": "auto-drive",
+      "case": "auto-drive",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 7.107131549943801e-11,
+      "rms": [
+        4.623668141961463e-13,
+        3.450812081728721e-13
+      ],
+      "peak_dbfs": -202.9661129175875,
+      "rms_dbfs": -247.7876302294569,
+      "relative_rms_db": -236.4527702210965,
+      "reference_rms": 0.2711795898749252,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.623668141961463e-13,
+        3.450812081728721e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "cb72f2a066bef4f37addc8768539542f49c0cfbc4f4b42ac96f6e1421a45e63e",
+      "candidate_sha256": "86eb90fb06eb21c435584a0c03f9522ecb263ed21ca7aefa0871a24e9605636e",
+      "rms_channels_original": [
+        4.623668141961463e-13,
+        3.450812081728721e-13
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-mix",
+      "case": "auto-mix",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 9.00005625581457e-11,
+      "rms": [
+        3.7226224248036975e-13,
+        2.2636381926499623e-13
+      ],
+      "peak_dbfs": -200.91509551896132,
+      "rms_dbfs": -250.22688585203895,
+      "relative_rms_db": -238.6372964004771,
+      "reference_rms": 0.2633422412434979,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.7226224248036975e-13,
+        2.2636381926499623e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "15b9c2b2281e46fa6731ee97db1c3abd78a626555165d27ee8877eefc785338e",
+      "candidate_sha256": "088350c919bbcf9da92f8c510250cc51b49343e366388301aea20bac7896e75b",
+      "rms_channels_original": [
+        3.7226224248036975e-13,
+        2.2636381926499623e-13
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-pan",
+      "case": "auto-pan",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.327893516313907e-14,
+      "rms": [
+        2.61916129142271e-15,
+        2.7749298254278607e-15
+      ],
+      "peak_dbfs": -269.55661156840233,
+      "rms_dbfs": -291.3786142009236,
+      "relative_rms_db": -278.753188585447,
+      "reference_rms": 0.2337376747034157,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.61916129142271e-15,
+        2.7749298254278607e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "9f92a7cfe6ad3059137e30e3ec915370f3b576d3d49c57fb490cef542124f781",
+      "candidate_sha256": "0a6d532c8dc96e92b21da47ceabbc3108f9e1d5bded8cd2bce4728d3e61186d4",
+      "rms_channels_original": [
+        2.61916129142271e-15,
+        2.7749298254278607e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-volume",
+      "case": "auto-volume",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.67323965583455e-14,
+      "rms": [
+        3.3508347979646174e-15,
+        3.3600826625619763e-15
+      ],
+      "peak_dbfs": -264.92337740112583,
+      "rms_dbfs": -289.4849537193785,
+      "relative_rms_db": -278.1353429042251,
+      "reference_rms": 0.2707194501280294,
+      "float32_max_abs": 2.2737367544323206e-13,
+      "float32_rms": 3.669226909823367e-16,
+      "float32_peak_dbfs": -252.86519635774422,
+      "passed": true,
+      "rms_channels": [
+        3.3508347979646174e-15,
+        3.3600826625619763e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        5.189070459296527e-16
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "f4339b40721239eaa239c3ffb0a52cdf3e35dbc1f5618ebe44a50b3731316db0",
+      "candidate_sha256": "5f59faee5da677774effd6ab4c2956a6615c2c2210ff1000bb5c2d34de6f3910",
+      "rms_channels_original": [
+        3.3508347979646174e-15,
+        3.3600826625619763e-15
+      ],
+      "f32_rms": [
+        0.0,
+        5.189070459296527e-16
+      ]
+    },
+    {
+      "name": "auto-width",
+      "case": "auto-width",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.919886554764162e-14,
+      "rms": [
+        2.7002975570906504e-15,
+        2.707449030682707e-15
+      ],
+      "peak_dbfs": -270.6926804340249,
+      "rms_dbfs": -291.3602656789919,
+      "relative_rms_db": -278.7241957011977,
+      "reference_rms": 0.2334514098835733,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.7002975570906504e-15,
+        2.707449030682707e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "a8ed17511db1b1b8db6e0744b9e8a54113a70ede7bfa1cb24fd81018766b0943",
+      "candidate_sha256": "2eb9c06961b9dc2789e8ca29f089ee24c5b7e427dd70e5990dda3b22ddf702a3",
+      "rms_channels_original": [
+        2.7002975570906504e-15,
+        2.707449030682707e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-phase-mod",
+      "case": "auto-phase-mod",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.18025889627771818,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "0dc67c7283815957b28cf68d4e2609dda9eebe4093ecfa2fc5f63859f2454b42",
+      "candidate_sha256": "0dc67c7283815957b28cf68d4e2609dda9eebe4093ecfa2fc5f63859f2454b42",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-pitch-bend",
+      "case": "auto-pitch-bend",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.440892098500626e-16,
+      "rms": [
+        3.560923071916813e-17,
+        3.560923071916813e-17
+      ],
+      "peak_dbfs": -307.0505955772608,
+      "rms_dbfs": -328.96874816932825,
+      "relative_rms_db": -312.00025655794485,
+      "reference_rms": 0.1417670882306597,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.560923071916813e-17,
+        3.560923071916813e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "ea3926433f49432bc514c63396ec4b5641b40e38643ea78a1e642ebef8b4968a",
+      "candidate_sha256": "e9555986002f2dbc7eaa46c46c214458dbcd005f5be3767ab6110281f6752695",
+      "rms_channels_original": [
+        3.560923071916813e-17,
+        3.560923071916813e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-eq-frequency",
+      "case": "auto-eq-frequency",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.42861286636753e-14,
+      "rms": [
+        2.2784464252062083e-15,
+        2.284979150337036e-15
+      ],
+      "peak_dbfs": -272.29283416993303,
+      "rms_dbfs": -292.83477157210297,
+      "relative_rms_db": -280.3704746145117,
+      "reference_rms": 0.2381141214224185,
+      "float32_max_abs": 7.275957614183426e-12,
+      "float32_rms": 1.1741526111434774e-14,
+      "float32_peak_dbfs": -222.7621967913461,
+      "passed": true,
+      "rms_channels": [
+        2.2784464252062083e-15,
+        2.284979150337036e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        1.6605025469748886e-14
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "823ec688e535468c7c8d8ce32de9b199f4fa8adba5be8da458eb2176cbd13f26",
+      "candidate_sha256": "41cadd6a7dc5d7617ea324f3ee9f6f03c3f8531f950ade9a87165ee778d158b6",
+      "rms_channels_original": [
+        2.2784464252062083e-15,
+        2.284979150337036e-15
+      ],
+      "f32_rms": [
+        0.0,
+        1.6605025469748886e-14
+      ]
+    },
+    {
+      "name": "auto-delay-feedback",
+      "case": "auto-delay-feedback",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.7755575615628914e-16,
+      "rms": [
+        2.7613038711993078e-17,
+        2.7613038711993078e-17
+      ],
+      "peak_dbfs": -311.1329952303793,
+      "rms_dbfs": -331.1777159648357,
+      "relative_rms_db": -311.92022565237966,
+      "reference_rms": 0.10892447725729384,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.7613038711993078e-17,
+        2.7613038711993078e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "3e99bc1e011e40257da02a8cc4deb8c467de03c9864b803f72444be79443e978",
+      "candidate_sha256": "f75ff46e095cea1d7d8590b0450b9a553d2f6853e1f390c0df458e6a3d28a89a",
+      "rms_channels_original": [
+        2.7613038711993078e-17,
+        2.7613038711993078e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-reverb-mix",
+      "case": "auto-reverb-mix",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.097522238704187e-14,
+      "rms": [
+        1.1197268480607023e-15,
+        1.0739676728297912e-15
+      ],
+      "peak_dbfs": -270.1797113383481,
+      "rms_dbfs": -299.1951876332036,
+      "relative_rms_db": -285.31592676162455,
+      "reference_rms": 0.2023191335435426,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.1197268480607023e-15,
+        1.0739676728297912e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e216103fbc12cedaa01704f0157eadd09e2e65f405f28c5dc543af9d971b65e0",
+      "candidate_sha256": "801800e0777d252b34969c18aa882e3c8a87ff502ce08f4d08b0d53e4566b27c",
+      "rms_channels_original": [
+        1.1197268480607023e-15,
+        1.0739676728297912e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-chorus-depth",
+      "case": "auto-chorus-depth",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.8754776337791554e-14,
+      "rms": [
+        1.0787295660579248e-15,
+        1.077951739452413e-15
+      ],
+      "peak_dbfs": -270.825800122195,
+      "rms_dbfs": -299.34487987222724,
+      "relative_rms_db": -285.15479140839494,
+      "reference_rms": 0.19520708525395025,
+      "float32_max_abs": 5.684341886080802e-14,
+      "float32_rms": 9.173067274558417e-17,
+      "float32_peak_dbfs": -264.90639618430345,
+      "passed": true,
+      "rms_channels": [
+        1.0787295660579248e-15,
+        1.077951739452413e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        1.2972676148241317e-16
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e7bf2718a50dc0e946112c67e4e1769ad2a4f5567a2ef70de03ddac03d0ff293",
+      "candidate_sha256": "50ba6e196353eecb43f9d7762a60136e5fe71f5e717ead247595c45d941942c4",
+      "rms_channels_original": [
+        1.0787295660579248e-15,
+        1.077951739452413e-15
+      ],
+      "f32_rms": [
+        0.0,
+        1.2972676148241317e-16
+      ]
+    },
+    {
+      "name": "auto-phaser-center",
+      "case": "auto-phaser-center",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.482147737874584e-14,
+      "rms": [
+        1.7719601091889404e-15,
+        1.7762149168510422e-15
+      ],
+      "peak_dbfs": -276.5821700898082,
+      "rms_dbfs": -295.020492972865,
+      "relative_rms_db": -277.814759648773,
+      "reference_rms": 0.1379473410413877,
+      "float32_max_abs": 1.862645149230957e-09,
+      "float32_rms": 3.0058306845273022e-12,
+      "float32_peak_dbfs": -174.5973974851091,
+      "passed": true,
+      "rms_channels": [
+        1.7719601091889404e-15,
+        1.7762149168510422e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        4.250886520255715e-12
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "f11bbf737e4208cf88acad1d41d580c7ba89651752eff7af6094f2c1e12879db",
+      "candidate_sha256": "6bfb140e4a09afbfd077520c7155d854a22e1e1d706a00826ab1bbbcbe53b541",
+      "rms_channels_original": [
+        1.7719601091889404e-15,
+        1.7762149168510422e-15
+      ],
+      "f32_rms": [
+        0.0,
+        4.250886520255715e-12
+      ]
+    },
+    {
+      "name": "auto-compressor-threshold",
+      "case": "auto-compressor-threshold",
+      "rate": 48000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.6930901125533637e-14,
+      "rms": [
+        8.179515830226125e-16,
+        8.208964431468211e-16
+      ],
+      "peak_dbfs": -275.42639853016397,
+      "rms_dbfs": -301.7298122425461,
+      "relative_rms_db": -277.46634726808145,
+      "reference_rms": 0.06121061616682626,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        8.179515830226125e-16,
+        8.208964431468211e-16
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "48d2e5fd93f22a4a0fe1e28796c34b266b0bb427cf79a459a3d474503fa2982c",
+      "candidate_sha256": "f4230e44659a14c65ce923da140aa0ace3120c8e4156758c43cb42fbc76c2ff3",
+      "rms_channels_original": [
+        8.179515830226125e-16,
+        8.208964431468211e-16
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "sine-mono",
+      "case": "sine-mono",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.12613086003184112,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "2b85c5f5397e8e2b84d4ac931908ec20ea9cc4a16d053d01c90da311f72982b7",
+      "candidate_sha256": "2b85c5f5397e8e2b84d4ac931908ec20ea9cc4a16d053d01c90da311f72982b7",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "saw-bass",
+      "case": "saw-bass",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.885780586188048e-16,
+      "rms": [
+        4.6270755203148124e-17,
+        4.6270755203148124e-17
+      ],
+      "peak_dbfs": -308.21043451681453,
+      "rms_dbfs": -326.6938682430328,
+      "relative_rms_db": -309.29717666123975,
+      "reference_rms": 0.13494767946503264,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.6270755203148124e-17,
+        4.6270755203148124e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "9deef6c30c24b03740dff855770ebf8dfa9edeac7f61deeef0a8a709a4152e8e",
+      "candidate_sha256": "759e42564ee79ac8d71ad6cc65afa36fdf0d342d9eca51c04a1c39b512a2e931",
+      "rms_channels_original": [
+        4.6270755203148124e-17,
+        4.6270755203148124e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "triangle-pluck",
+      "case": "triangle-pluck",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.6653345369377348e-16,
+      "rms": [
+        1.3857382899476999e-17,
+        1.3857382899476999e-17
+      ],
+      "peak_dbfs": -315.56997022270644,
+      "rms_dbfs": -337.1663756537009,
+      "relative_rms_db": -317.9207319905694,
+      "reference_rms": 0.10907314026336504,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.3857382899476999e-17,
+        1.3857382899476999e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "99c9fc672c1986d5e58601fed16fe64eee914a228f992c6957d5db4eaa0efb2c",
+      "candidate_sha256": "4ba0918ca48fae61bc590463bfd27b84eeb2350166c846699a3c446624d0b80f",
+      "rms_channels_original": [
+        1.3857382899476999e-17,
+        1.3857382899476999e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "square-lead",
+      "case": "square-lead",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.885780586188048e-16,
+      "rms": [
+        4.3060291588273097e-17,
+        4.3060291588273097e-17
+      ],
+      "peak_dbfs": -308.21043451681453,
+      "rms_dbfs": -327.3184606724386,
+      "relative_rms_db": -309.7347081485048,
+      "reference_rms": 0.1320724924354966,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.3060291588273097e-17,
+        4.3060291588273097e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "4a885845cff9aa6ca456e3f3bca9752de5ddedf8bef4fdc9b0f6a4ada7b52cbb",
+      "candidate_sha256": "39a4d580eb94053b3ecc3285a7c4f6cda11e16110e22be6f59482e646a97cc19",
+      "rms_channels_original": [
+        4.3060291588273097e-17,
+        4.3060291588273097e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "saw-chords",
+      "case": "saw-chords",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 8.881784197001252e-16,
+      "rms": [
+        5.890404156781414e-17,
+        5.856752910687682e-17
+      ],
+      "peak_dbfs": -301.0299956639812,
+      "rms_dbfs": -324.62190876272075,
+      "relative_rms_db": -311.97205445301114,
+      "reference_rms": 0.2330812210168011,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.890404156781414e-17,
+        5.856752910687682e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "17a231597e38c3e9a62713db33be720a2222c52d6bdb8e726d250c2ed3962706",
+      "candidate_sha256": "bec3c828275b33174a5de8256e4bc7602cfdedca4f6fb30b3a9bbf4d80348b40",
+      "rms_channels_original": [
+        5.890404156781414e-17,
+        5.856752910687682e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "slow-pad",
+      "case": "slow-pad",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 6.661338147750939e-16,
+      "rms": [
+        7.122242569366181e-17,
+        7.128216551534186e-17
+      ],
+      "peak_dbfs": -303.5287703961472,
+      "rms_dbfs": -322.9440220168991,
+      "relative_rms_db": -311.21727170959184,
+      "reference_rms": 0.25921640584719285,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        7.122242569366181e-17,
+        7.128216551534186e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "df3089988f1cb40e8f463ea32a8521410ac9df80f8a8db8c1c7b43399955e642",
+      "candidate_sha256": "a111549738cab753e41297cb70a7714f5bdb03dcb6397730cf328be8dc643ef2",
+      "rms_channels_original": [
+        7.122242569366181e-17,
+        7.128216551534186e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "three-osc-keys",
+      "case": "three-osc-keys",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.220446049250313e-16,
+      "rms": [
+        2.3899686345358155e-17,
+        2.3899686345358155e-17
+      ],
+      "peak_dbfs": -313.07119549054045,
+      "rms_dbfs": -332.4321559721452,
+      "relative_rms_db": -313.9527555777054,
+      "reference_rms": 0.11913242448523657,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        2.3899686345358155e-17,
+        2.3899686345358155e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "62d33286b620d665c841c7164cd42647f63fa28d9b19dcc6c7ee6802054353f7",
+      "candidate_sha256": "946eb3917931dae34b76dff597ad0413670574d383fd1f291db29c0a8cc3e0cd",
+      "rms_channels_original": [
+        2.3899686345358155e-17,
+        2.3899686345358155e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "phase-mod-bell",
+      "case": "phase-mod-bell",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.16668373346480048,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "70a41be4fb24e5db3ee1a64df6b08ad49014a3078bc1f5bb0215af509fdb21f4",
+      "candidate_sha256": "70a41be4fb24e5db3ee1a64df6b08ad49014a3078bc1f5bb0215af509fdb21f4",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "portamento-lead",
+      "case": "portamento-lead",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.3306690738754696e-16,
+      "rms": [
+        4.0491062232883334e-17,
+        4.0491062232883334e-17
+      ],
+      "peak_dbfs": -309.5493703094268,
+      "rms_dbfs": -327.8528165980827,
+      "relative_rms_db": -310.2980795384467,
+      "reference_rms": 0.1325144221257115,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.0491062232883334e-17,
+        4.0491062232883334e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c3073b85a86dd62f5ab4a7c04ec0147b7f35c69f48644002a5a7fd3b1b915ccb",
+      "candidate_sha256": "68b8a816a3e4e803d8120f9f7e8b0a76c7022e560cff39a780deb2e7d4950e8d",
+      "rms_channels_original": [
+        4.0491062232883334e-17,
+        4.0491062232883334e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "soft-bass",
+      "case": "soft-bass",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.739475561483687e-11,
+      "rms": [
+        3.3322570350141603e-13,
+        3.3322570350141603e-13
+      ],
+      "peak_dbfs": -204.82255577977264,
+      "rms_dbfs": -249.54523012980061,
+      "relative_rms_db": -234.74842165594185,
+      "reference_rms": 0.1820369608755674,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.3322570350141603e-13,
+        3.3322570350141603e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "45c07824ffa36d5aa93ec6c76cb2138ba343d6e1cb3efc733bb261cbc47780d2",
+      "candidate_sha256": "d285dcb1b916123be9e6520462d29f494e665fb0ebcf0f554ad5972e2cc1447c",
+      "rms_channels_original": [
+        3.3322570350141603e-13,
+        3.3322570350141603e-13
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "hard-lead",
+      "case": "hard-lead",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.440892098500626e-16,
+      "rms": [
+        5.198612761044447e-17,
+        5.198612761044447e-17
+      ],
+      "peak_dbfs": -307.0505955772608,
+      "rms_dbfs": -325.68225062961284,
+      "relative_rms_db": -309.95256599049617,
+      "reference_rms": 0.16349925121560674,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.198612761044447e-17,
+        5.198612761044447e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "0bbb253dda8c2f0c5a93267e70f646a9cee850fb54978d62b8916726b0b4476a",
+      "candidate_sha256": "bbbf03768bf9b46425830c4ea6c7cd7d9843624e5e038347406d7d69a59d05d7",
+      "rms_channels_original": [
+        5.198612761044447e-17,
+        5.198612761044447e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compressor-bass",
+      "case": "compressor-bass",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.273559366969494e-16,
+      "rms": [
+        5.175408541551325e-17,
+        5.175408541551325e-17
+      ],
+      "peak_dbfs": -305.55792321132276,
+      "rms_dbfs": -325.72110723495433,
+      "relative_rms_db": -301.642662715244,
+      "reference_rms": 0.06252846595309837,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.175408541551325e-17,
+        5.175408541551325e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "8c80022fa1e98aead55117e38e93d8878e248c85e3dece634eab33ec80b53fe1",
+      "candidate_sha256": "c0e8ab4828462fb8d6e9d3bb99926436e2013fd25536587fab85eed505bbfe5f",
+      "rms_channels_original": [
+        5.175408541551325e-17,
+        5.175408541551325e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compressor-chords",
+      "case": "compressor-chords",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 8.049116928532385e-16,
+      "rms": [
+        8.038190223654161e-17,
+        8.192883662881246e-17
+      ],
+      "peak_dbfs": -301.8850352724002,
+      "rms_dbfs": -321.81326034868323,
+      "relative_rms_db": -298.2669046886906,
+      "reference_rms": 0.0664786538988791,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        8.038190223654161e-17,
+        8.192883662881246e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "6cb489158200563985d915782bc08b5ac7acd577831d19a6c67deb49f430c0b8",
+      "candidate_sha256": "79f25d8f777bd04be8606a7bf12031fbcd23bb98da1d95598243c0ef4cfe3aed",
+      "rms_channels_original": [
+        8.038190223654161e-17,
+        8.192883662881246e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "delay-lead",
+      "case": "delay-lead",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.7755575615628914e-16,
+      "rms": [
+        3.5402664004427284e-17,
+        3.5402664004427284e-17
+      ],
+      "peak_dbfs": -311.1329952303793,
+      "rms_dbfs": -329.01928113299186,
+      "relative_rms_db": -309.7624297327998,
+      "reference_rms": 0.10893248976342491,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.5402664004427284e-17,
+        3.5402664004427284e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "6a81f05dbf3bbea8f7fb7860a58a1cd0c06feefc4295397e2b2a2b27c30bd065",
+      "candidate_sha256": "ed62ce39d5109fe7d780a2bbb09d17e1aca7295eeb96a13cea4ac13c4787d90f",
+      "rms_channels_original": [
+        3.5402664004427284e-17,
+        3.5402664004427284e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "ping-pong-keys",
+      "case": "ping-pong-keys",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.1290614301541062,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "92c5ea4182c95cbbda4771cbe6b7caef76b31367ab627af258ac28e6c3db0db3",
+      "candidate_sha256": "92c5ea4182c95cbbda4771cbe6b7caef76b31367ab627af258ac28e6c3db0db3",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "reverb-pad",
+      "case": "reverb-pad",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.551115123125783e-16,
+      "rms": [
+        6.002297436190969e-17,
+        6.075429723536012e-17
+      ],
+      "peak_dbfs": -305.1123953170997,
+      "rms_dbfs": -324.3807363932826,
+      "relative_rms_db": -310.5302872088424,
+      "reference_rms": 0.2029913541648707,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        6.002297436190969e-17,
+        6.075429723536012e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "a58e40ebefd179bdcb81017c2ce5cddd660ace6db6bb3157bc375bb7512f720e",
+      "candidate_sha256": "4ec7f4fecd98d5cdfff4da3b917ec69c20ba06ba674a0d49d0703e26fa514adb",
+      "rms_channels_original": [
+        6.002297436190969e-17,
+        6.075429723536012e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "chorus-pad",
+      "case": "chorus-pad",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.440892098500626e-16,
+      "rms": [
+        5.490780065558701e-17,
+        5.485104897045673e-17
+      ],
+      "peak_dbfs": -307.0505955772608,
+      "rms_dbfs": -325.2118078206005,
+      "relative_rms_db": -310.94778138809016,
+      "reference_rms": 0.1935524523869226,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.490780065558701e-17,
+        5.485104897045673e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "d5cd1a63c1de79bbe3fe6659db10345b667ca3b35b10dd7665d9fd7207fd6521",
+      "candidate_sha256": "d2776877db30e79f4b01edf9c0d9593a8d6f8e67de25f26612849d538cb98d73",
+      "rms_channels_original": [
+        5.490780065558701e-17,
+        5.485104897045673e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "flanger-lead",
+      "case": "flanger-lead",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.3306690738754696e-16,
+      "rms": [
+        3.63300757358111e-17,
+        3.6488839184375024e-17
+      ],
+      "peak_dbfs": -309.5493703094268,
+      "rms_dbfs": -328.77569520531574,
+      "relative_rms_db": -308.87099326818355,
+      "reference_rms": 0.10110320036197341,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.63300757358111e-17,
+        3.6488839184375024e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "4817289299f9b596c8545c23be33f82ab86875c6bcc394921e8066e74be22035",
+      "candidate_sha256": "78c93d741d87b1427fd57a61b46f5533811e98e6197d675c8e87aa891b675343",
+      "rms_channels_original": [
+        3.63300757358111e-17,
+        3.6488839184375024e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "phaser-keys",
+      "case": "phaser-keys",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.220446049250313e-15,
+      "rms": [
+        1.4968560215136795e-16,
+        1.5194800592385566e-16
+      ],
+      "peak_dbfs": -293.07119549054045,
+      "rms_dbfs": -316.430761015354,
+      "relative_rms_db": -299.86927391819233,
+      "reference_rms": 0.14856812594181631,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.4968560215136795e-16,
+        1.5194800592385566e-16
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "3b2378c4f013637bc513b45fc330923bfca19768ff865123ca2338f8dd27d611",
+      "candidate_sha256": "5ec8dfdad68e0ffa2af4bdd2a61c221bb077b90813121ee2948e1dd1b9648b2b",
+      "rms_channels_original": [
+        1.4968560215136795e-16,
+        1.5194800592385566e-16
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "eq-keys",
+      "case": "eq-keys",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.7763568394002505e-15,
+      "rms": [
+        7.687702978143366e-17,
+        7.604624979518525e-17
+      ],
+      "peak_dbfs": -295.0093957507016,
+      "rms_dbfs": -322.3309996728347,
+      "relative_rms_db": -309.88733883842934,
+      "reference_rms": 0.23868051062047824,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        7.687702978143366e-17,
+        7.604624979518525e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "7f74e0fa72b66f373f22028812f19b0e0623a7d1c9b324813a062ece1e1642b3",
+      "candidate_sha256": "566c06224624f2a2e3ab2ef878e7fc9faadd1eec932a43ddcbde3228e749129f",
+      "rms_channels_original": [
+        7.687702978143366e-17,
+        7.604624979518525e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "limiter-chords",
+      "case": "limiter-chords",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.3100631690576847e-14,
+      "rms": [
+        3.3546846886955233e-15,
+        3.3546572668195468e-15
+      ],
+      "peak_dbfs": -277.6541552576976,
+      "rms_dbfs": -289.4870013700446,
+      "relative_rms_db": -274.6243475716588,
+      "reference_rms": 0.18066220647470474,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.3546846886955233e-15,
+        3.3546572668195468e-15
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "ed4ab9aeb8af3d9e6e104925246bb1b564653ac39a96a53efe762ea53485088b",
+      "candidate_sha256": "75723ed82bf39b2bd36b280906a3361942513ce5d5fb6b06a484724c2283a73a",
+      "rms_channels_original": [
+        3.3546846886955233e-15,
+        3.3546572668195468e-15
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "chain-pad",
+      "case": "chain-pad",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.885780586188048e-16,
+      "rms": [
+        4.682775524578614e-17,
+        4.704173013776804e-17
+      ],
+      "peak_dbfs": -308.21043451681453,
+      "rms_dbfs": -326.57008860781457,
+      "relative_rms_db": -308.73469736360084,
+      "reference_rms": 0.12830111711660586,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.682775524578614e-17,
+        4.704173013776804e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e2a7ca6c7bdd8b25319d9939bc4a9d126447d4c285560297f3df4fefe08f2120",
+      "candidate_sha256": "e71c9ddb099f233910d9b5e1566a037e3db25bd2696ae2a33de6d032f5031b17",
+      "rms_channels_original": [
+        4.682775524578614e-17,
+        4.704173013776804e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "chain-lead",
+      "case": "chain-lead",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.7256197299152518e-11,
+      "rms": [
+        2.3171364047830036e-13,
+        2.3171364047830036e-13
+      ],
+      "peak_dbfs": -211.29069471411682,
+      "rms_dbfs": -252.70096798970795,
+      "relative_rms_db": -233.94712034554863,
+      "reference_rms": 0.11542705568018297,
+      "float32_max_abs": 1.4901161193847656e-08,
+      "float32_rms": 2.6885007981003772e-11,
+      "float32_peak_dbfs": -156.53559774527022,
+      "passed": true,
+      "rms_channels": [
+        2.3171364047830036e-13,
+        2.3171364047830036e-13
+      ],
+      "float32_rms_channels": [
+        2.6885007981003772e-11,
+        2.6885007981003772e-11
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "0788d210b1f0e55845d219a013e5d24666ad361c2fc0b9dc0889b07093b6edaa",
+      "candidate_sha256": "ed89a0c7788121ae7558898a41d3584fec9dc4da2c0c7c44859c7f0bd1998631",
+      "rms_channels_original": [
+        2.3171364047830036e-13,
+        2.3171364047830036e-13
+      ],
+      "f32_rms": [
+        2.6885007981003772e-11,
+        2.6885007981003772e-11
+      ]
+    },
+    {
+      "name": "release-tail",
+      "case": "release-tail",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.3306690738754696e-16,
+      "rms": [
+        1.4041971340325133e-17,
+        1.4359124896233447e-17
+      ],
+      "peak_dbfs": -309.5493703094268,
+      "rms_dbfs": -336.95335630993725,
+      "relative_rms_db": -309.4544412593132,
+      "reference_rms": 0.042174918058115435,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.4041971340325133e-17,
+        1.4359124896233447e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "e1d0a489440dd7293ad540555c40dd6d866f68c4698c8e26e899e018652dd06d",
+      "candidate_sha256": "645fb2fe3de5e462f37d2c282242bde7ff200a44b7a3b02dd7d30b3a94782a02",
+      "rms_channels_original": [
+        1.4041971340325133e-17,
+        1.4359124896233447e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "idle-pad",
+      "case": "idle-pad",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.0,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "b15b79e1f79b625b7be660d31da74943bff98b94eee89544d233aabfbb91d51a",
+      "candidate_sha256": "b15b79e1f79b625b7be660d31da74943bff98b94eee89544d233aabfbb91d51a",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-cutoff",
+      "case": "auto-cutoff",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.8721135752741702e-14,
+      "rms": [
+        4.108328880697838e-16,
+        4.112536557372702e-16
+      ],
+      "peak_dbfs": -274.55335615022085,
+      "rms_dbfs": -307.7222479839012,
+      "relative_rms_db": -294.6238181391397,
+      "reference_rms": 0.22134948086738665,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        4.108328880697838e-16,
+        4.112536557372702e-16
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "cc0db6ac46eba0513a64367867a78ea62018d38dcc95d98de9373c961ab4ad79",
+      "candidate_sha256": "d588a59609c45fd59fd360afa915db5ed603fc33d00bc0056e32b681929cb406",
+      "rms_channels_original": [
+        4.108328880697838e-16,
+        4.112536557372702e-16
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-resonance",
+      "case": "auto-resonance",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.275957200481571e-15,
+      "rms": [
+        1.7180976743334899e-16,
+        1.7748241982493873e-16
+      ],
+      "peak_dbfs": -292.856718182705,
+      "rms_dbfs": -315.15567717242817,
+      "relative_rms_db": -304.05157250368535,
+      "reference_rms": 0.2784804849494807,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.7180976743334899e-16,
+        1.7748241982493873e-16
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "b01e8460e0beb2b1f2cb56138fed95478b7f76b9cc784cb8445564067093aaa8",
+      "candidate_sha256": "0fed2a0adaec04bad57d2b0d7891e157d3e5effebc371423f89f923426f88097",
+      "rms_channels_original": [
+        1.7180976743334899e-16,
+        1.7748241982493873e-16
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-cutoff-amount",
+      "case": "auto-cutoff-amount",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.7364332194347298e-11,
+      "rms": [
+        1.5212471915814367e-13,
+        1.5267019254139868e-13
+      ],
+      "peak_dbfs": -215.20683828666915,
+      "rms_dbfs": -256.34043175288224,
+      "relative_rms_db": -243.8450326195756,
+      "reference_rms": 0.23726301416569004,
+      "float32_max_abs": 1.4551915228366852e-11,
+      "float32_rms": 1.6605025469748886e-14,
+      "float32_peak_dbfs": -216.74159687806647,
+      "passed": true,
+      "rms_channels": [
+        1.5212471915814367e-13,
+        1.5267019254139868e-13
+      ],
+      "float32_rms_channels": [
+        2.348305222286955e-14,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "48e9e3838607bdb91c6abb2cc9ac7f43ba56d30be154526e1f0d6aafb677ee42",
+      "candidate_sha256": "ad86cd7ef0406e657d8bfb887de8aa4acc376933a3cdbe3a6bdd9450630cf100",
+      "rms_channels_original": [
+        1.5212471915814367e-13,
+        1.5267019254139868e-13
+      ],
+      "f32_rms": [
+        2.348305222286955e-14,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-drive",
+      "case": "auto-drive",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.2874751265101736e-10,
+      "rms": [
+        7.129616389593987e-13,
+        5.391863595716863e-13
+      ],
+      "peak_dbfs": -197.8052230519292,
+      "rms_dbfs": -243.98463524625822,
+      "relative_rms_db": -232.65412648576967,
+      "reference_rms": 0.2713154729298861,
+      "float32_max_abs": 2.9802322387695312e-08,
+      "float32_rms": 4.8093290952436836e-11,
+      "float32_peak_dbfs": -150.5149978319906,
+      "passed": true,
+      "rms_channels": [
+        7.129616389593987e-13,
+        5.391863595716863e-13
+      ],
+      "float32_rms_channels": [
+        0.0,
+        6.801418432409144e-11
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "135333c37be7d443abcc4dad955a937639c1dfd8d4d7cbb3100495fee0acc134",
+      "candidate_sha256": "e9422d2b40c3a948d6106112d337e39d5073cdfa96faa67862e6f3b2a89734ef",
+      "rms_channels_original": [
+        7.129616389593987e-13,
+        5.391863595716863e-13
+      ],
+      "f32_rms": [
+        0.0,
+        6.801418432409144e-11
+      ]
+    },
+    {
+      "name": "auto-mix",
+      "case": "auto-mix",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.914939649187545e-10,
+      "rms": [
+        1.0666981733878002e-12,
+        3.4565889064261175e-13
+      ],
+      "peak_dbfs": -184.56099364340417,
+      "rms_dbfs": -242.01582423395007,
+      "relative_rms_db": -230.4299344038535,
+      "reference_rms": 0.2634544317231653,
+      "float32_max_abs": 7.450580596923828e-09,
+      "float32_rms": 8.50177304051143e-12,
+      "float32_peak_dbfs": -162.55619765854985,
+      "passed": true,
+      "rms_channels": [
+        1.0666981733878002e-12,
+        3.4565889064261175e-13
+      ],
+      "float32_rms_channels": [
+        1.2023322738109209e-11,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "a94b703d583b810419cf7311576c5d0d6a76d48c01b530607be5231a54da20ca",
+      "candidate_sha256": "bf062c8a9b12abf53cae2e6b218af17663faac217bf464fb00075624d0a5506e",
+      "rms_channels_original": [
+        1.0666981733878002e-12,
+        3.4565889064261175e-13
+      ],
+      "f32_rms": [
+        1.2023322738109209e-11,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-pan",
+      "case": "auto-pan",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.1102230246251565e-15,
+      "rms": [
+        5.86906796038217e-17,
+        5.782389912954137e-17
+      ],
+      "peak_dbfs": -299.0917954038201,
+      "rms_dbfs": -324.6927541853484,
+      "relative_rms_db": -312.06880475967444,
+      "reference_rms": 0.2337774024121771,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.86906796038217e-17,
+        5.782389912954137e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "f8c2a4efd9a16fd8710cc5d20235c701aa7105f36dc27248b453f297bf2eded8",
+      "candidate_sha256": "400d7c9f3c7515420e9a41ad4a4f814e1dde3ebddd95031f0dc802a99c40ad77",
+      "rms_channels_original": [
+        5.86906796038217e-17,
+        5.782389912954137e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-volume",
+      "case": "auto-volume",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 8.881784197001252e-16,
+      "rms": [
+        6.777105696273825e-17,
+        6.709459014680617e-17
+      ],
+      "peak_dbfs": -301.0299956639812,
+      "rms_dbfs": -323.42246384030085,
+      "relative_rms_db": -312.07442256762516,
+      "reference_rms": 0.2707683736219722,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        6.777105696273825e-17,
+        6.709459014680617e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "694aff25f692bedee69f36ad37b847bc8976514b5e4b596b6ca5d790d9967ff4",
+      "candidate_sha256": "f7dfc3f02ae850f4872d66d937ca69b71acd89b43d2d56b3c1eda45d63bef6ab",
+      "rms_channels_original": [
+        6.777105696273825e-17,
+        6.709459014680617e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-width",
+      "case": "auto-width",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.1102230246251565e-15,
+      "rms": [
+        5.83634069537083e-17,
+        5.866262859547877e-17
+      ],
+      "peak_dbfs": -299.0917954038201,
+      "rms_dbfs": -324.65492166404863,
+      "relative_rms_db": -312.02033216513496,
+      "reference_rms": 0.23349120423428063,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.83634069537083e-17,
+        5.866262859547877e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "6e0c3004a415181444d5b08ebb7a7d0adea4e1d477ac8000d70521930550baf1",
+      "candidate_sha256": "54c059b3de67286e6c972cc2eb4d8256b594e1b14fd023ae77ef76d2f20cf9d3",
+      "rms_channels_original": [
+        5.83634069537083e-17,
+        5.866262859547877e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-phase-mod",
+      "case": "auto-phase-mod",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 0.0,
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "peak_dbfs": null,
+      "rms_dbfs": null,
+      "relative_rms_db": null,
+      "reference_rms": 0.18023516523026567,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "9752d91854657113e35ba7d4f5a6de7bf1987e96243785e4083fb6e205b290b6",
+      "candidate_sha256": "9752d91854657113e35ba7d4f5a6de7bf1987e96243785e4083fb6e205b290b6",
+      "rms_channels_original": [
+        0.0,
+        0.0
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-pitch-bend",
+      "case": "auto-pitch-bend",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 3.3306690738754696e-16,
+      "rms": [
+        3.6450652768526766e-17,
+        3.6450652768526766e-17
+      ],
+      "peak_dbfs": -309.5493703094268,
+      "rms_dbfs": -328.7658937961763,
+      "relative_rms_db": -311.79850360054286,
+      "reference_rms": 0.14178506617082423,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.6450652768526766e-17,
+        3.6450652768526766e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "cf31722bf987a5832e330002e6edc7eb48440d05cd5b3210b7dbc22366de19dc",
+      "candidate_sha256": "2b602c603d099aadc07c645fb9e690d383df7a9f1ca9d4011ff7842d59ef25b4",
+      "rms_channels_original": [
+        3.6450652768526766e-17,
+        3.6450652768526766e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-eq-frequency",
+      "case": "auto-eq-frequency",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 1.3322676295501878e-15,
+      "rms": [
+        7.662273219252013e-17,
+        7.622736578646431e-17
+      ],
+      "peak_dbfs": -297.50817048286757,
+      "rms_dbfs": -322.3352564272512,
+      "relative_rms_db": -309.8712313760262,
+      "reference_rms": 0.2381215755533848,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        7.662273219252013e-17,
+        7.622736578646431e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "c85eaa23330538e33ae34da21975a768bec0e9062a6f645a77e0fd0e228b4d5b",
+      "candidate_sha256": "582fd5aefab9c33b485ba1223e8a09098b6fb9dfb96788eaca8003187cfe5f3c",
+      "rms_channels_original": [
+        7.662273219252013e-17,
+        7.622736578646431e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-delay-feedback",
+      "case": "auto-delay-feedback",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.7755575615628914e-16,
+      "rms": [
+        3.554492017191465e-17,
+        3.554492017191465e-17
+      ],
+      "peak_dbfs": -311.1329952303793,
+      "rms_dbfs": -328.9844491357825,
+      "relative_rms_db": -309.7279107092554,
+      "reference_rms": 0.10893641493588492,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        3.554492017191465e-17,
+        3.554492017191465e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "65d4f391c7466103eb9eb5829d65aa9c8abbe41c704f2508a7f792ecbcabc34b",
+      "candidate_sha256": "795feb851066b088de76ee3b418a9bb76cd2ad1da8936785761302efa2e9c88c",
+      "rms_channels_original": [
+        3.554492017191465e-17,
+        3.554492017191465e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-reverb-mix",
+      "case": "auto-reverb-mix",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 5.551115123125783e-16,
+      "rms": [
+        6.03550351346982e-17,
+        6.095160782828351e-17
+      ],
+      "peak_dbfs": -305.1123953170997,
+      "rms_dbfs": -324.3428031928567,
+      "relative_rms_db": -310.4909455490598,
+      "reference_rms": 0.20295844079562173,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        6.03550351346982e-17,
+        6.095160782828351e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "9182673d5750bb773013968892941c7ce9cd58aa1ea60c2e14ad7dde9392c473",
+      "candidate_sha256": "bda9ea5eeb157533586fe6cdc6084fe687889fb40993b1ed3f5bbca245fcfccb",
+      "rms_channels_original": [
+        6.03550351346982e-17,
+        6.095160782828351e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-chorus-depth",
+      "case": "auto-chorus-depth",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 4.440892098500626e-16,
+      "rms": [
+        5.493048977153878e-17,
+        5.5345746792867584e-17
+      ],
+      "peak_dbfs": -307.0505955772608,
+      "rms_dbfs": -325.17089960428154,
+      "relative_rms_db": -310.9851777844255,
+      "reference_rms": 0.195305246084587,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        5.493048977153878e-17,
+        5.5345746792867584e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "3eb93869830da2c178570a4822cb9203c6b577934235f9c94fb526598c751ccb",
+      "candidate_sha256": "3756988ae9c14f403206204e2f28c5904b287378165277e3e40017e161318f85",
+      "rms_channels_original": [
+        5.493048977153878e-17,
+        5.5345746792867584e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-phaser-center",
+      "case": "auto-phaser-center",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 2.3314683517128287e-15,
+      "rms": [
+        1.356201214705774e-16,
+        1.3743178373713853e-16
+      ],
+      "peak_dbfs": -292.64740950914165,
+      "rms_dbfs": -317.2955045118287,
+      "relative_rms_db": -300.0821152175358,
+      "reference_rms": 0.13782580421939147,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        1.356201214705774e-16,
+        1.3743178373713853e-16
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "102c348a188826c0dccabf8ab3c396ca5ab392f375e5d86961900705ad7c5903",
+      "candidate_sha256": "71c06f3245faf2bdebf70c2882aa3a0532de222c32a80266102e97db12d1284c",
+      "rms_channels_original": [
+        1.356201214705774e-16,
+        1.3743178373713853e-16
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "auto-compressor-threshold",
+      "case": "auto-compressor-threshold",
+      "rate": 96000,
+      "block": 256,
+      "seconds": 4,
+      "overrides": [],
+      "max_abs": 9.71445146547012e-16,
+      "rms": [
+        8.503356305552102e-17,
+        8.609617098721228e-17
+      ],
+      "peak_dbfs": -300.2516343433738,
+      "rms_dbfs": -321.3539229606637,
+      "relative_rms_db": -297.0918869660354,
+      "reference_rms": 0.06122068720564633,
+      "float32_max_abs": 0.0,
+      "float32_rms": 0.0,
+      "float32_peak_dbfs": null,
+      "passed": true,
+      "rms_channels": [
+        8.503356305552102e-17,
+        8.609617098721228e-17
+      ],
+      "float32_rms_channels": [
+        0.0,
+        0.0
+      ],
+      "peak_gate_passed": true,
+      "reference_sha256": "d8c6127053d7dd3f815fb0ed786e7460c620797fbfaa8b1cba1cc19e5ae05fdd",
+      "candidate_sha256": "9d732f462beb92da476bed9f9113641b44ec9abe5d3f987795b1643a2d8a5c4e",
+      "rms_channels_original": [
+        8.503356305552102e-17,
+        8.609617098721228e-17
+      ],
+      "f32_rms": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "maximum_rms": 9.645244894705685e-10
+}

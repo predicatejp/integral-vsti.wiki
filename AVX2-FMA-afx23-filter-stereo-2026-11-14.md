@@ -7,7 +7,7 @@
 各実行は準備音声2秒、演奏1周以上かつ実時間10ms以上のburn-in後に音声4秒分を生成する。ブロック内の前後×ケースを無作為化し、ブロック間5秒休止する。
 時間差は同じブロック内で対応付け、両側t検定と選択ケース全体のHolm補正（5%）を用いる。図の区間はケースごとの未補正95%信頼区間。差未検出は同等を意味しない。
 
-判定：exact候補。main+AVX2/FMAとの差を標準suiteで判断する。
+判定：不採用。全41ケースは2短縮15差未検出24悪化。独立Filterの静的命令削減がSynthの速度改善へ繋がらなかった。
 
 有意短縮 2、差未検出 15、有意悪化 24。
 変更後の最大ケース平均：298.340 ns／ステレオサンプル。200 ns以下は24/41ケース。
@@ -67,6 +67,8 @@ main/AFX22双方と270実行16,929,000frameでbit一致、単体Svf45実行2,821
 cgu1静的Filter命令数main360→AFX22 360→AFX23 347、branch55→58。単体Svf157は維持。
 
 通常Filterだけを使うcrateのdead-code lintも警告なし。本体と既存テスト参照の調整を含め+107/−53行、依存0。
+
+Saw Chords約+16ns、Slow Pad約+12.8ns、auto Pan約+24.5ns。実際の標準binaryのVoice生成関数をAFX22と比較している。
 
 [全統計量・構成・ハッシュ・計測時刻](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx23-filter-stereo/statistics.json)、[全測定順序・実行値](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/afx23-filter-stereo/measurements.csv)。
 音声fingerprint一致は数値比較の補助情報とし、数式変更の精度は波形のRMS誤差で別に検査する。

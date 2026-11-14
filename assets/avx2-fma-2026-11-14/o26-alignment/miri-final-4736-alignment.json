@@ -1,0 +1,27 @@
+{
+  "command": [
+    "cargo",
+    "+nightly-2026-10-18",
+    "miri",
+    "test",
+    "--offline",
+    "--manifest-path",
+    "<experiment>/miri-final-4736/Cargo.toml",
+    "oscillator::wavetable::tests::generated_table_positions_fit_fast_integer_conversion",
+    "--",
+    "--exact",
+    "--test-threads=1"
+  ],
+  "environment": {
+    "CARGO_HOME": "<cargo-home>",
+    "XDG_CACHE_HOME": "<cache-home>",
+    "MIRIFLAGS": "-Zmiri-no-extra-rounding-error",
+    "RUSTFLAGS": "-C target-feature=+avx2,+fma"
+  },
+  "source_commit": "4736ce6233de8d27d269f9c83d611aadffd61627",
+  "source_sha256": "319df7f556bb5c3035f8ee47ab1b013940204d40c0517df93e526a7d873bf9c7",
+  "started_unix_ns": 1794641985260851491,
+  "finished_unix_ns": 1794641986786108318,
+  "seconds": 1.525256827,
+  "exit_code": 0
+}

@@ -1,0 +1,73 @@
+{
+  "same_binary": true,
+  "c12_sha256": "bdad50bac376e8479268f9cbdc1c14782ed29858ef2631bd850886b2b9da6857",
+  "c13_sha256": "bdad50bac376e8479268f9cbdc1c14782ed29858ef2631bd850886b2b9da6857",
+  "implementations": {
+    "c12": {
+      "config": {
+        "name": "c12-envelope-series",
+        "tree": "./c12-envelope-series",
+        "flags": [
+          "-C",
+          "target-feature=+avx2,+fma"
+        ],
+        "harness_change": "Borrowed parameter arrays and known automation indices; same scenarios and timing."
+      },
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "benchmarks/standard.rs",
+        "-o",
+        "./binaries/c12-envelope-series/standard"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+      "commit": "ecfd262bdeaa691e3fd13f0fd6a08ea66bbea672",
+      "source_sha256": "015a8044eeb32f2080b480c23c12936bf9164c0650146ca95706604fd76db399",
+      "harness_sha256": "c15828908d4a317ced58939cdb3da7dbb285310001a1b3d6d84d360eaf6574f1",
+      "binary_sha256": "bdad50bac376e8479268f9cbdc1c14782ed29858ef2631bd850886b2b9da6857"
+    },
+    "c13": {
+      "config": {
+        "name": "c13-envelope-series-platform-inline",
+        "tree": "./c13-envelope-series-platform-inline",
+        "flags": [
+          "-C",
+          "target-feature=+avx2,+fma"
+        ],
+        "harness_change": "Borrowed parameter arrays and known automation indices; same scenarios and timing."
+      },
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "benchmarks/standard.rs",
+        "-o",
+        "./binaries/c13-envelope-series-platform-inline/standard"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+      "commit": "46f9f8146e38c932b07781486017921c05467c69",
+      "source_sha256": "a738be59a095176fa8ba29ef9b2a89de782eb4554489a2a1728025c4984002c2",
+      "harness_sha256": "c15828908d4a317ced58939cdb3da7dbb285310001a1b3d6d84d360eaf6574f1",
+      "binary_sha256": "bdad50bac376e8479268f9cbdc1c14782ed29858ef2631bd850886b2b9da6857"
+    }
+  }
+}

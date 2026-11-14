@@ -1,0 +1,458 @@
+[
+  {
+    "toolchain": "stable",
+    "target": "x86_64-unknown-linux-gnu",
+    "name": "a01-avx2-fma",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-C",
+      "target-feature=+avx2,+fma",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-x86_64-unknown-linux-gnu-a01-avx2-fma.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable \"probe-stack\"=\"inline-asm\" \"target-cpu\"=\"x86-64\" \"target-features\"=\"+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "stable",
+    "target": "x86_64-unknown-linux-gnu",
+    "name": "a11-tune-haswell",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-C",
+      "target-cpu=haswell",
+      "-C",
+      "target-feature=+avx2,+fma,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-xsave,-xsaveopt",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-x86_64-unknown-linux-gnu-a11-tune-haswell.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable \"probe-stack\"=\"inline-asm\" \"target-cpu\"=\"haswell\" \"target-features\"=\"+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-xsave,-xsavec,-xsaveopt,-xsaves,-xsaveopt\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "stable",
+    "target": "x86_64-unknown-linux-gnu",
+    "name": "a12-tune-skylake",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-C",
+      "target-cpu=skylake",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-x86_64-unknown-linux-gnu-a12-tune-skylake.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable \"probe-stack\"=\"inline-asm\" \"target-cpu\"=\"skylake\" \"target-features\"=\"+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-adx,-aes,-vaes,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves,-xsavec,-xsaveopt,-xsaves\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "stable",
+    "target": "x86_64-unknown-linux-gnu",
+    "name": "a13-tune-znver2",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-C",
+      "target-cpu=znver2",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-sha,-sse4a,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-x86_64-unknown-linux-gnu-a13-tune-znver2.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable \"probe-stack\"=\"inline-asm\" \"target-cpu\"=\"znver2\" \"target-features\"=\"+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-adx,-aes,-vaes,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-rdseed,-sha,-fma4,-sse4a,-xop,-xsave,-xsavec,-xsaveopt,-xsaves,-xsavec,-xsaveopt,-xsaves\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "stable",
+    "target": "x86_64-pc-windows-msvc",
+    "name": "a01-avx2-fma",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-C",
+      "target-feature=+avx2,+fma",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-x86_64-pc-windows-msvc-a01-avx2-fma.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"x86-64\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf,+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "stable",
+    "target": "x86_64-pc-windows-msvc",
+    "name": "a11-tune-haswell",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-C",
+      "target-cpu=haswell",
+      "-C",
+      "target-feature=+avx2,+fma,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-xsave,-xsaveopt",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-x86_64-pc-windows-msvc-a11-tune-haswell.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"haswell\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf,+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-xsave,-xsavec,-xsaveopt,-xsaves,-xsaveopt\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "stable",
+    "target": "x86_64-pc-windows-msvc",
+    "name": "a12-tune-skylake",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-C",
+      "target-cpu=skylake",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-x86_64-pc-windows-msvc-a12-tune-skylake.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"skylake\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf,+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-adx,-aes,-vaes,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves,-xsavec,-xsaveopt,-xsaves\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "stable",
+    "target": "x86_64-pc-windows-msvc",
+    "name": "a13-tune-znver2",
+    "command": [
+      "rustc",
+      "+stable",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-C",
+      "target-cpu=znver2",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-sha,-sse4a,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/stable-x86_64-pc-windows-msvc-a13-tune-znver2.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"znver2\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf,+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-adx,-aes,-vaes,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-rdseed,-sha,-fma4,-sse4a,-xop,-xsave,-xsavec,-xsaveopt,-xsaves,-xsavec,-xsaveopt,-xsaves\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "1.95.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "name": "a01-avx2-fma",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-C",
+      "target-feature=+avx2,+fma",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-x86_64-unknown-linux-gnu-a01-avx2-fma.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable \"probe-stack\"=\"inline-asm\" \"target-cpu\"=\"x86-64\" \"target-features\"=\"+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "1.95.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "name": "a11-tune-haswell",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-C",
+      "target-cpu=haswell",
+      "-C",
+      "target-feature=+avx2,+fma,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-xsave,-xsaveopt",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-x86_64-unknown-linux-gnu-a11-tune-haswell.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable \"probe-stack\"=\"inline-asm\" \"target-cpu\"=\"haswell\" \"target-features\"=\"+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-xsave,-xsavec,-xsaveopt,-xsaves,-xsaveopt\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "1.95.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "name": "a12-tune-skylake",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-C",
+      "target-cpu=skylake",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-x86_64-unknown-linux-gnu-a12-tune-skylake.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable \"probe-stack\"=\"inline-asm\" \"target-cpu\"=\"skylake\" \"target-features\"=\"+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-adx,-aes,-vaes,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves,-xsavec,-xsaveopt,-xsaves\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "1.95.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "name": "a13-tune-znver2",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-C",
+      "target-cpu=znver2",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-sha,-sse4a,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-x86_64-unknown-linux-gnu-a13-tune-znver2.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable \"probe-stack\"=\"inline-asm\" \"target-cpu\"=\"znver2\" \"target-features\"=\"+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-adx,-aes,-vaes,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-rdseed,-sha,-sse4a,-xop,-xsave,-xsavec,-xsaveopt,-xsaves,-xsavec,-xsaveopt,-xsaves\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "1.95.0",
+    "target": "x86_64-pc-windows-msvc",
+    "name": "a01-avx2-fma",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-C",
+      "target-feature=+avx2,+fma",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-x86_64-pc-windows-msvc-a01-avx2-fma.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"x86-64\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf,+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "1.95.0",
+    "target": "x86_64-pc-windows-msvc",
+    "name": "a11-tune-haswell",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-C",
+      "target-cpu=haswell",
+      "-C",
+      "target-feature=+avx2,+fma,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-xsave,-xsaveopt",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-x86_64-pc-windows-msvc-a11-tune-haswell.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"haswell\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf,+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-xsave,-xsavec,-xsaveopt,-xsaves,-xsaveopt\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "1.95.0",
+    "target": "x86_64-pc-windows-msvc",
+    "name": "a12-tune-skylake",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-C",
+      "target-cpu=skylake",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-x86_64-pc-windows-msvc-a12-tune-skylake.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"skylake\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf,+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-adx,-aes,-vaes,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-rdseed,-xsave,-xsavec,-xsaveopt,-xsaves,-xsavec,-xsaveopt,-xsaves\" }"
+    ],
+    "stderr": ""
+  },
+  {
+    "toolchain": "1.95.0",
+    "target": "x86_64-pc-windows-msvc",
+    "name": "a13-tune-znver2",
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--crate-type",
+      "lib",
+      "--emit",
+      "llvm-ir",
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-C",
+      "target-cpu=znver2",
+      "-C",
+      "target-feature=+avx2,+fma,-adx,-aes,-bmi1,-bmi2,-cmpxchg16b,-f16c,-lzcnt,-movbe,-pclmulqdq,-popcnt,-rdrand,-rdseed,-sha,-sse4a,-xsave,-xsavec,-xsaveopt,-xsaves",
+      "<experiment>/scheduler-isa-audit/probe.rs",
+      "-o",
+      "<experiment>/scheduler-isa-audit/1.95.0-x86_64-pc-windows-msvc-a13-tune-znver2.ll"
+    ],
+    "attributes": [
+      "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"znver2\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf,+avx,+avx2,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,+avx,+fma,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+crc32,+ssse3,-adx,-aes,-vaes,-bmi,-bmi2,-cx16,-avx10.1,-avx10.2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-f16c,-lzcnt,-movbe,-pclmul,-vpclmulqdq,-popcnt,-rdrnd,-rdseed,-sha,-sse4a,-xop,-xsave,-xsavec,-xsaveopt,-xsaves,-xsavec,-xsaveopt,-xsaves\" }"
+    ],
+    "stderr": ""
+  }
+]

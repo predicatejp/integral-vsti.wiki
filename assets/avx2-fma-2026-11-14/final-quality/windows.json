@@ -1,0 +1,75 @@
+{
+  "commit": "4736ce6233de8d27d269f9c83d611aadffd61627",
+  "platform": "windows",
+  "environment": {
+    "CARGO_TARGET_DIR": "<experiment>/cpu-gate-target",
+    "RUSTFLAGS": "-C target-feature=+crt-static,+avx2,+fma -C linker=<llvm>/bin/lld-link -C linker-flavor=lld-link -C link-arg=-nodefaultlib:ucrt -C link-arg=-defaultlib:libucrt -C link-arg=/ignore:4099 -Lnative=<windows-sdk>/crt/lib/x86_64 -Lnative=<windows-sdk>/sdk/lib/um/x86_64 -Lnative=<windows-sdk>/sdk/lib/ucrt/x86_64"
+  },
+  "checks": [
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "+stable",
+        "clippy",
+        "--target=x86_64-pc-windows-msvc",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641958371985974,
+      "finished_unix_ns": 1794641959426486009,
+      "log_sha256": "5e84338cffc8e54e5cacae91534f4ff3923c7f70ed748741f15fca841cfd4935",
+      "summary": [
+        "    Finished `dev` profile [unoptimized] target(s) in 1.03s"
+      ]
+    },
+    {
+      "name": "test-stable",
+      "command": [
+        "cargo",
+        "+stable",
+        "test",
+        "--target=x86_64-pc-windows-msvc",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641959426593155,
+      "finished_unix_ns": 1794641970839568739,
+      "log_sha256": "cd086f3cbe081c6d21e17d226be0c0aa1f4fd7da8c4e752efd845203907a27b6",
+      "summary": [
+        "test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.59s",
+        "    Finished `test` profile [unoptimized] target(s) in 1.58s"
+      ]
+    },
+    {
+      "name": "test-1.95.0",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--target=x86_64-pc-windows-msvc",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "returncode": 0,
+      "started_unix_ns": 1794641970839749011,
+      "finished_unix_ns": 1794641982744681599,
+      "log_sha256": "bb5becc6f80bd4949f46f5dfcf13406e6d334ea91830d94b63840ca2c2c5dabf",
+      "summary": [
+        "test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.99s",
+        "    Finished `test` profile [unoptimized] target(s) in 1.66s"
+      ]
+    }
+  ]
+}

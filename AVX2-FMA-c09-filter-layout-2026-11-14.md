@@ -7,7 +7,7 @@
 各実行は準備音声2秒、演奏1周以上かつ実時間10ms以上のburn-in後に音声4秒分を生成する。ブロック内の前後×ケースを無作為化し、ブロック間5秒休止する。
 時間差は同じブロック内で対応付け、両側t検定と選択ケース全体のHolm補正（5%）を用いる。図の区間はケースごとの未補正95%信頼区間。差未検出は同等を意味しない。
 
-判定：追加比較では10短縮29差未検出2悪化。mainとの比較とWindowsでも評価する。
+判定：C03比10短縮・29差未検出・2悪化。固定mainとの10ブロックではLinux38短縮・Windows34短縮、悪化0だった。この構成と同じWindows実行命令を持つ3e802dcの30ブロックでSquare LeadとHard Leadの悪化を確認したため、初期比較だけで全条件の退行解消とは判断しない。
 
 有意短縮 10、差未検出 29、有意悪化 2。
 変更後の最大ケース平均：247.057 ns／ステレオサンプル。200 ns以下は34/41ケース。
@@ -58,7 +58,7 @@
 | auto-phaser-center | 175.161 ± 0.851 | 174.473 ± 0.437 | -0.688 ± 0.935 | -2.327 | 9 | 1 | not_detected |
 | auto-compressor-threshold | 191.473 ± 0.300 | 192.114 ± 2.179 | 0.640 ± 2.159 | 0.938 | 9 | 1 | not_detected |
 
-C03にAFX24を追加。単独AFX24では25ケースで有意短縮し、有意悪化はなかった。 C03比ではSlow Pad −2.17 ns、Three Osc Keys −3.82 ns、Chain Pad −2.78 ns。一方Auto Pitch Bend +0.725 ns、Auto Delay Feedback +0.948 nsを検出した。
+C03にAFX24を追加。単独AFX24では25ケースで有意短縮し、有意悪化はなかった。 C03比ではSlow Pad −2.17 ns、Three Osc Keys −3.82 ns、Chain Pad −2.78 ns。一方Auto Pitch Bend +0.725 ns、Auto Delay Feedback +0.948 nsを検出した。 Windowsの実コード同一性と初回30ブロックの統計・頑健性は[独立レビュー](https://github.com/predicatejp/integral-vsti/wiki/AVX2-FMA-Initial30-Review-2026-11-14)を参照。
 
 [全統計量・構成・ハッシュ・計測時刻](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/c09-filter-layout/statistics.json)、[全測定順序・実行値](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/c09-filter-layout/measurements.csv)。
 音声fingerprint一致は数値比較の補助情報とし、数式変更の精度は波形のRMS誤差で別に検査する。

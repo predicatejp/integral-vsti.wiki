@@ -69,3 +69,5 @@ Filterの検証省略・段数特殊化・2Voice並列化は既存のA09/A10・A
 同じCallgrind環境の`dlsym`検証でlibmの0x71ac0が`tan`、0x393d0が`exp2`と一致した。C03の両条件にはtan 161.19、exp2 98.40命令/sampleが残る。libcの0x152a80はmemcpy/memmoveの共通入口であり、main auto-reverb-mixに134命令/sample、C03では0となった。
 
 4実行についてmain/C03の音声fingerprint・peak・RMSも一致した。[照合結果](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/profile/audio-fingerprints.json)、[アドレス確認結果](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/profile/libm-address.json)、[小さい確認コード](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/profile/libm-address.c)。
+
+[記録中のパス表記](AVX2-FMA-Reproduction-Paths-2026-11-14)。

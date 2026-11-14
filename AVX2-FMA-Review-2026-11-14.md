@@ -10,7 +10,7 @@
 | SIMD配置 | 4係数のloadとunpack/extractはc0=[a0,b0]、c1=[a1,b1]、c2=[a2,b2]、c3=[a3,b3]を作る。Hornerの演算順は元のまま。各32byteセルを範囲検査してからunaligned loadする。 |
 | Sineと位相更新 | 保持位相は有限の0〜1、4倍は0〜4でi32変換の範囲内。丸めによる位相1も対象とする。1発振器の位相更新は同じ加算・1周期減算で、他の位相を進めない。 |
 | Mod状態 | 初期値は全3発振器false。setterがOsc1/2のフラグを各depthの非零判定へ同期し、零/非零の切替時は従来と同じ準備失効を行う。Osc3はfalseを維持。Note・stop/reset・レート変更で設定は保たれ、Poly拡大時は現在のdepthを追加Voiceへ配送する。 |
-| パラメーター配送 | 処理開始時のsnapshotとProgram読込は全比較。通常のautomationだけ候補を比較し、Program/Pitch用2bitを除いて0〜133だけを渡す。同時刻ではProgram・Pitch・通常設定の後にNoteを処理する。 |
+| パラメーター配送 | 動作中の各process先頭のsnapshotとProgram読込は全比較。通常のautomationだけ候補を比較し、Program/Pitch用2bitを除いて0〜133だけを渡す。動作中の同時刻ではProgram・Pitch・通常設定の後にNoteを処理する。 |
 | 状態と精度 | 借用配列を呼出し後へ保持しない。NaNは変更、±0は数値同値という既存の比較規則を保持。追加のコンポーネントState・ロック・音声処理中の確保はない。 |
 | ベンチマーク | 旧APIへはowned_parameter_api、現行APIへは借用と既知indexだけを渡す。同じ音色・ノート・変更値・時刻を使用し、各側のcfgと実コンパイル引数をmetadataへ記録する。 |
 

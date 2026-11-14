@@ -1,0 +1,152 @@
+{
+  "reports": [
+    {
+      "kind": "coherent-pm",
+      "rate": 96000,
+      "conditions": {
+        "name": "coherent-low-pm32",
+        "case": "saw-bass",
+        "overrides": [
+          "0=0",
+          "6=1",
+          "7=0",
+          "8=32",
+          "9=0",
+          "12=1",
+          "13=0",
+          "22=0",
+          "24=0",
+          "25=-60",
+          "28=-60",
+          "30=0",
+          "34=0",
+          "42=0",
+          "43=0",
+          "44=0",
+          "108=0",
+          "131=0",
+          "23=2",
+          "29=200",
+          "layers=32"
+        ],
+        "block": 128,
+        "seconds": 4
+      },
+      "threshold": null,
+      "rms": [
+        0.021384543172910893,
+        0.021384543172910893
+      ],
+      "peak": [
+        1.4559372476414831,
+        1.4559372476414831
+      ],
+      "reference_rms": [
+        7.669044716708002,
+        7.669044716708002
+      ],
+      "reference_peak": [
+        17.903045129410362,
+        17.903045129410362
+      ],
+      "channel": 0,
+      "window_first_frame": 1088,
+      "window_frames": 256,
+      "analysis_seconds": 4,
+      "phase_alignment": false,
+      "spectral": {
+        "method": "Welch",
+        "window": "Hann",
+        "nperseg": 4096,
+        "noverlap": 2048,
+        "detrend": false,
+        "scaling": "density"
+      },
+      "source_hashes": [
+        "50b246af0d456c8cabfe20cd047e68c3579df133addd6f39765cb6a1213c56fb",
+        "19e4f98a41a3fbdb68781ddbcbf4cbf8c08d9b4b2d131b012655b3dc74b4f8a3"
+      ]
+    },
+    {
+      "kind": "compressor-boundary",
+      "rate": 44100,
+      "conditions": {
+        "name": "saw-bass-before-compressor",
+        "case": "saw-bass",
+        "overrides": [
+          "42=0",
+          "43=0",
+          "44=0",
+          "34=0",
+          "108=0",
+          "13=0"
+        ],
+        "block": 128,
+        "seconds": 4
+      },
+      "threshold": {
+        "rank": 5,
+        "source_frame": 30697,
+        "knee": 1e-200,
+        "threshold_normalized": 0.5320991961279383,
+        "threshold_db": -28.0740482323237,
+        "point_error": 0.039472793530201715,
+        "rms_l": 0.00018796997948747644,
+        "rms_r": 0.00018796997948747644,
+        "peak_l": 0.039472793530201715,
+        "peak_r": 0.039472793530201715,
+        "f32_rms_l": 0.0001879699735993403,
+        "f32_rms_r": 0.0001879699735993403,
+        "f32_peak_l": 0.0394727922976017,
+        "f32_peak_r": 0.0394727922976017
+      },
+      "rms": [
+        0.00018796997948747644,
+        0.00018796997948747644
+      ],
+      "peak": [
+        0.039472793530201715,
+        0.039472793530201715
+      ],
+      "reference_rms": [
+        0.05583278444851176,
+        0.05583278444851176
+      ],
+      "reference_peak": [
+        0.09147818469278536,
+        0.09147818469278536
+      ],
+      "channel": 0,
+      "window_first_frame": 30569,
+      "window_frames": 256,
+      "analysis_seconds": 4,
+      "phase_alignment": false,
+      "spectral": {
+        "method": "Welch",
+        "window": "Hann",
+        "nperseg": 4096,
+        "noverlap": 2048,
+        "detrend": false,
+        "scaling": "density"
+      },
+      "source_hashes": [
+        "6d95807b0e0d2c0913e72e5300f25887f6053a561b16cce196c78f8392ce73eb",
+        "102cba38287213e0a7ce637b96798bec52f8917d9def3474e81aa87ae3930598"
+      ]
+    }
+  ],
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "export_source_sha256": "285cc5065a5c882384b5301107334c594cd907058c7dada5a5a85ada0ca22d92",
+  "command": [
+    "rustc",
+    "--edition=2024",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "target-feature=+avx2,+fma",
+    "<experiment>/c10-boundary-export.rs",
+    "-o",
+    "<experiment>/c10-boundary-export"
+  ]
+}

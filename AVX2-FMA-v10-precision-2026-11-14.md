@@ -10,7 +10,7 @@ Voiceでは既存のPM系列に限ってこの入口を使う。通常の非PM�
 
 既定の浮動環境とFTZ/DAZの双方で15,156,550回の値・active状態比較がbit一致し、絶対RMS/peak差0。0〜33sampleの各段、長さ0/1/2/3/4/7/8/15/31/32/33/64の系列、Note On/Off/Stop・設定・レート・ピーク変更、不正設定からの復帰、u64時刻飽和、極小時間と最大10秒の境界近傍を含む。比較後の次sampleも検査して最終状態の一致を確かめた。Voiceの系列／単sample一致を含む168テストが成功した。
 
-可変長forのみの準備版はscalar除算のままだった。4値の固定array.mapと端数処理にすると、同じ絶対時刻式でYMMの`vdivpd`が生成された。動作中のcacheを持たず、パラメーター変更後の先読みの破棄は不要となる。速度は標準41ケースで別途判定する。
+可変長forのみの準備版はscalar除算のままだった。4値の固定array.mapと端数処理にすると、独立した`codegen-units=1`のASM probeでは同じ絶対時刻式でYMMの`vdivpd`が生成された。一方、実測した`codegen-units=16`の標準binaryではarray.mapのcallbackが4回の非inline呼出しとして残り、系列入口のpacked divは0だった。通常のEnvelope.update_sampleは基準と同じ65命令・309byteで追加callはなく、通常Voiceの単sample/系列も命令数・関数サイズ・stack確保が基準と同じだった。動作中のcacheを持たず、パラメーター変更後の先読みの破棄は不要となる。標準41ケースの比較結果を下記へまとめる。
 
 [実行条件・hash](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/metadata.json)、[群別の比較数](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/measurements.csv)、[候補patch](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/candidate.patch)、[比較ソース](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/check.rs)、[準備スクリプト](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/prepare.py)、[ASM probe](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/asm.rs)、[系列入口のASM](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/generate_samples.s)。
 
@@ -23,3 +23,14 @@ rustc --edition=2024 -C opt-level=3 -C codegen-units=16 -C target-feature=+avx2,
 ```
 
 [調査索引](AVX2-FMA-2026-11-14)
+
+標準41ケースは2短縮・35差未検出・4悪化。PhaseModBell−1.337nsに対しReverbPad+3.02ns、ChorusPad+2.95ns、ChainPad+2.67ns、AutoComp+2.24nsで、この形は採用しない。
+
+実行binaryの再点検（独立probeとの区別）：
+
+| 対象 | codegen-units | 4値の主経路 |
+|---|---:|---|
+| 独立ASM probe | 1 | packed除算 |
+| 標準の実測binary | 16 | 非inlineのarray.map callbackを4回呼出し |
+
+通常のupdate_sampleは基準と同じ65命令・309byte。通常Voiceの単sampleは1640命令・8342byte、系列は1689命令・8634byteで基準と同じだった。 独立probeだけを根拠に、実測の4値主経路がSIMD化したと扱うことはできない。[実測binaryの条件・関数集計](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/actual-codegen.json)、[実測binaryの対象ASM](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v10-precision/actual.asm)。

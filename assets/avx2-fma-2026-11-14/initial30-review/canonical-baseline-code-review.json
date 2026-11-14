@@ -1,0 +1,378 @@
+[
+  {
+    "platform": "linux",
+    "variants": [
+      {
+        "name": "a00-baseline",
+        "metadata": {
+          "config": {
+            "name": "a00-baseline",
+            "tree": "<experiment>/baseline",
+            "flags": []
+          },
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-D",
+            "warnings",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "panic=abort",
+            "-C",
+            "codegen-units=16",
+            "benchmarks/standard.rs",
+            "-o",
+            "<experiment>/binaries/a00-baseline/standard"
+          ],
+          "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+          "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+          "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+          "harness_sha256": "2ebb371535cd11df21a374caa99ab79c91c9c147da9289a82b24bf57d373ed92",
+          "binary_sha256": "a734cab8379cc51710d863d53b2e21c0794f2f67e01a8b5b57e2f57c34380dec"
+        },
+        "sections": {
+          ".rodata": {
+            "size": 49585332,
+            "address": 27200,
+            "offset": 27200,
+            "sha256": "6a9691dccda7a5fe699e5deb849c82dcce4479fa03e0525865501ec561c8375c"
+          },
+          ".eh_frame": {
+            "size": 28664,
+            "address": 49631352,
+            "offset": 49631352,
+            "sha256": "13aa002f2ca6a44fd0418d7d2f07257a50efac155efe01b92d2facea0ae59ca1"
+          },
+          ".text": {
+            "size": 432144,
+            "address": 49664112,
+            "offset": 49660016,
+            "sha256": "a21fca5915672a74a66a2ba94f11ba8061866794c5ae783184113e7ed5aed8a0"
+          },
+          ".data.rel.ro": {
+            "size": 11864,
+            "address": 50100520,
+            "offset": 50092328,
+            "sha256": "33dbc28e7a0cec7f10f76abbc54dbbc2bf6e476b9462dcb1f5a5edbc8527a5ab"
+          },
+          ".data": {
+            "size": 2640,
+            "address": 50119672,
+            "offset": 50107384,
+            "sha256": "d3610a68e573222aae0b8ecc35a99846ddf691b098ed30528d0aa43f614469ac"
+          }
+        }
+      },
+      {
+        "name": "common-main-linux",
+        "metadata": {
+          "config": {
+            "name": "common-main-linux",
+            "tree": "<experiment>/baseline",
+            "flags": [
+              "--cfg",
+              "owned_parameter_api"
+            ],
+            "harness_change": "Identical final harness; cfg selects the baseline owned parameter API."
+          },
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-D",
+            "warnings",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "panic=abort",
+            "-C",
+            "codegen-units=16",
+            "--cfg",
+            "owned_parameter_api",
+            "benchmarks/standard.rs",
+            "-o",
+            "<experiment>/binaries/common-main-linux/standard"
+          ],
+          "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+          "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+          "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+          "harness_sha256": "c626687e000cfc5f087e2aee239d4f447e0254fb1423b80399d1709a974d13b5",
+          "binary_sha256": "83ac2ea5d13f42d4d63787e8a101579d4ba48aff1900dda2db8dc0fc3ecd13d8"
+        },
+        "sections": {
+          ".rodata": {
+            "size": 49585332,
+            "address": 27200,
+            "offset": 27200,
+            "sha256": "6a9691dccda7a5fe699e5deb849c82dcce4479fa03e0525865501ec561c8375c"
+          },
+          ".eh_frame": {
+            "size": 28664,
+            "address": 49631352,
+            "offset": 49631352,
+            "sha256": "13aa002f2ca6a44fd0418d7d2f07257a50efac155efe01b92d2facea0ae59ca1"
+          },
+          ".text": {
+            "size": 432144,
+            "address": 49664112,
+            "offset": 49660016,
+            "sha256": "a21fca5915672a74a66a2ba94f11ba8061866794c5ae783184113e7ed5aed8a0"
+          },
+          ".data.rel.ro": {
+            "size": 11864,
+            "address": 50100520,
+            "offset": 50092328,
+            "sha256": "76038819467ae2cb12ea94a850de8179464e436711c4a51628eae790c59f426c"
+          },
+          ".data": {
+            "size": 2640,
+            "address": 50119672,
+            "offset": 50107384,
+            "sha256": "d3610a68e573222aae0b8ecc35a99846ddf691b098ed30528d0aa43f614469ac"
+          }
+        }
+      }
+    ],
+    "equal_sections": {
+      ".rodata": true,
+      ".eh_frame": true,
+      ".text": true,
+      ".data.rel.ro": false,
+      ".data": true
+    }
+  },
+  {
+    "platform": "windows",
+    "variants": [
+      {
+        "name": "a00-windows-baseline",
+        "metadata": {
+          "config": {
+            "name": "a00-windows-baseline",
+            "tree": "<experiment>/baseline",
+            "features": ""
+          },
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-D",
+            "warnings",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "panic=abort",
+            "-C",
+            "codegen-units=16",
+            "--target=x86_64-pc-windows-msvc",
+            "-C",
+            "target-feature=+crt-static",
+            "-C",
+            "linker=<toolchain>/llvm/root/usr/lib/llvm-19/bin/lld-link",
+            "-C",
+            "linker-flavor=lld-link",
+            "-C",
+            "link-arg=-nodefaultlib:ucrt",
+            "-C",
+            "link-arg=-defaultlib:libucrt",
+            "-C",
+            "link-arg=/ignore:4099",
+            "-Lnative=<toolchain>/xwin/crt/lib/x86_64",
+            "-Lnative=<toolchain>/xwin/sdk/lib/um/x86_64",
+            "-Lnative=<toolchain>/xwin/sdk/lib/ucrt/x86_64",
+            "benchmarks/standard.rs",
+            "-o",
+            "<experiment>/binaries/a00-windows-baseline/standard.exe"
+          ],
+          "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+          "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+          "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+          "harness_sha256": "2ebb371535cd11df21a374caa99ab79c91c9c147da9289a82b24bf57d373ed92",
+          "binary_sha256": "8e2382bad2009a111df0db5e59d6d8e3e3370a41cd40b7bbdfb6c6f3fdd1df78",
+          "wrapper_sha256": "adb8e704af67a7ff9051b7b1c1fb8ad8a50c016c4bafb0de8c281cff38757809",
+          "target": "x86_64-pc-windows-msvc"
+        },
+        "sections": {
+          ".text": {
+            "size": 390656,
+            "vsize": 390246,
+            "address": 4096,
+            "offset": 1024,
+            "sha256": "53b3f57cf9b3f27e2eb87b103ae480022aec4e5861923f73c7a867c207428ed8"
+          },
+          ".rdata": {
+            "size": 49654272,
+            "vsize": 49653972,
+            "address": 397312,
+            "offset": 391680,
+            "sha256": "e95ced0e48eda33c8b42984257a1a907adee4b572f78b443b254887406085e2f"
+          },
+          ".data": {
+            "size": 3072,
+            "vsize": 7240,
+            "address": 50053120,
+            "offset": 50045952,
+            "sha256": "f668b3edc7d7a17f1c31042563533f017957a1a585f3a6e43510f6c39c56b35b"
+          },
+          ".pdata": {
+            "size": 9728,
+            "vsize": 9684,
+            "address": 50061312,
+            "offset": 50049024,
+            "sha256": "67d2e029f200a438c3fcfcad3aff5d2b04f366779ca4dde06e9a297304cfb493"
+          },
+          ".gfids": {
+            "size": 512,
+            "vsize": 128,
+            "address": 50073600,
+            "offset": 50058752,
+            "sha256": "cf44e5e71fcf92293c506b6a8dfe56422c73beff56236652493b1ae58974e17c"
+          },
+          ".tls": {
+            "size": 512,
+            "vsize": 114,
+            "address": 50077696,
+            "offset": 50059264,
+            "sha256": "045ab5f9a1595ba05837dfe21ea39d010e84fab4eabc7ae730191e5ab9300320"
+          },
+          "_RDATA": {
+            "size": 512,
+            "vsize": 500,
+            "address": 50081792,
+            "offset": 50059776,
+            "sha256": "7a297ab51af261e0f9de536b323f1aa0b5ab2214250e35dffd6ac712e4d9aa87"
+          },
+          ".reloc": {
+            "size": 3072,
+            "vsize": 2796,
+            "address": 50085888,
+            "offset": 50060288,
+            "sha256": "75a5ed82d701576111001cd2d49a941d01acffa01e150bbdd36659bfab125458"
+          }
+        }
+      },
+      {
+        "name": "common-main-windows",
+        "metadata": {
+          "config": {
+            "name": "common-main-windows",
+            "tree": "<experiment>/baseline",
+            "features": "",
+            "flags": [
+              "--cfg",
+              "owned_parameter_api"
+            ],
+            "harness_change": "Identical final harness; cfg selects the baseline owned parameter API."
+          },
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "-D",
+            "warnings",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "panic=abort",
+            "-C",
+            "codegen-units=16",
+            "--target=x86_64-pc-windows-msvc",
+            "-C",
+            "target-feature=+crt-static",
+            "-C",
+            "linker=<toolchain>/llvm/root/usr/lib/llvm-19/bin/lld-link",
+            "-C",
+            "linker-flavor=lld-link",
+            "-C",
+            "link-arg=-nodefaultlib:ucrt",
+            "-C",
+            "link-arg=-defaultlib:libucrt",
+            "-C",
+            "link-arg=/ignore:4099",
+            "-Lnative=<toolchain>/xwin/crt/lib/x86_64",
+            "-Lnative=<toolchain>/xwin/sdk/lib/um/x86_64",
+            "-Lnative=<toolchain>/xwin/sdk/lib/ucrt/x86_64",
+            "--cfg",
+            "owned_parameter_api",
+            "benchmarks/standard.rs",
+            "-o",
+            "<experiment>/binaries/common-main-windows/standard.exe"
+          ],
+          "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+          "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+          "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+          "harness_sha256": "c626687e000cfc5f087e2aee239d4f447e0254fb1423b80399d1709a974d13b5",
+          "binary_sha256": "4afd961570424e8ea12ae0f296032f3d5b2deb7a786f58e7d0bb4cc41f523321",
+          "wrapper_sha256": "a46b922d0654f86b7988ec67da52c78c1333521186960a78e7e272cdf3b9223a",
+          "target": "x86_64-pc-windows-msvc"
+        },
+        "sections": {
+          ".text": {
+            "size": 390656,
+            "vsize": 390246,
+            "address": 4096,
+            "offset": 1024,
+            "sha256": "53b3f57cf9b3f27e2eb87b103ae480022aec4e5861923f73c7a867c207428ed8"
+          },
+          ".rdata": {
+            "size": 49654272,
+            "vsize": 49653972,
+            "address": 397312,
+            "offset": 391680,
+            "sha256": "205284be3477e8fe4ebcded32411918ff3431c3e41f6b869c48814c39d7abdf9"
+          },
+          ".data": {
+            "size": 3072,
+            "vsize": 7240,
+            "address": 50053120,
+            "offset": 50045952,
+            "sha256": "f668b3edc7d7a17f1c31042563533f017957a1a585f3a6e43510f6c39c56b35b"
+          },
+          ".pdata": {
+            "size": 9728,
+            "vsize": 9684,
+            "address": 50061312,
+            "offset": 50049024,
+            "sha256": "67d2e029f200a438c3fcfcad3aff5d2b04f366779ca4dde06e9a297304cfb493"
+          },
+          ".gfids": {
+            "size": 512,
+            "vsize": 128,
+            "address": 50073600,
+            "offset": 50058752,
+            "sha256": "cf44e5e71fcf92293c506b6a8dfe56422c73beff56236652493b1ae58974e17c"
+          },
+          ".tls": {
+            "size": 512,
+            "vsize": 114,
+            "address": 50077696,
+            "offset": 50059264,
+            "sha256": "045ab5f9a1595ba05837dfe21ea39d010e84fab4eabc7ae730191e5ab9300320"
+          },
+          "_RDATA": {
+            "size": 512,
+            "vsize": 500,
+            "address": 50081792,
+            "offset": 50059776,
+            "sha256": "7a297ab51af261e0f9de536b323f1aa0b5ab2214250e35dffd6ac712e4d9aa87"
+          },
+          ".reloc": {
+            "size": 3072,
+            "vsize": 2796,
+            "address": 50085888,
+            "offset": 50060288,
+            "sha256": "75a5ed82d701576111001cd2d49a941d01acffa01e150bbdd36659bfab125458"
+          }
+        }
+      }
+    ],
+    "equal_sections": {
+      ".text": true,
+      ".rdata": false,
+      ".data": true,
+      ".pdata": true,
+      ".gfids": true,
+      ".tls": true,
+      "_RDATA": true,
+      ".reloc": true
+    }
+  }
+]

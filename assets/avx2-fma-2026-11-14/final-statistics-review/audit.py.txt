@@ -1,0 +1,207 @@
+"""Independent arithmetic/plan audit of the two frozen 48 kHz comparisons."""
+import hashlib
+import argparse
+import json
+import math
+import random
+import statistics
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+from scipy import stats
+
+ROOT = Path('<experiment>')
+FINAL = '3e802dc0d967a1955db3d4e48cefe51feb1890c3'
+BASE = 'ba12d024181de0270be8b067b2f3d8b894181ebf'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source_hash(path):
+    digest = hashlib.sha256()
+    for file in sorted(path.rglob('*')):
+        if file.is_file():
+            digest.update(file.relative_to(path).as_posix().encode() + b'\0')
+            digest.update(file.read_bytes())
+    return digest.hexdigest()
+
+
+def close(a, b):
+    return math.isclose(a, b, rel_tol=2e-10, abs_tol=2e-10)
+
+
+def holm(p):
+    order = np.argsort(p, kind='stable')
+    values = np.asarray(p)[order] * np.arange(len(p), 0, -1)
+    adjusted = np.minimum(1, np.maximum.accumulate(values))
+    result = np.empty(len(p))
+    result[order] = adjusted
+    return result
+
+
+def verify(platform, path):
+    data = json.loads(path.read_text())
+    conditions, blocks = data['conditions'], data['blocks']
+    plan = conditions['config']
+    names = conditions['cases']
+    assert len(names) == 41 and len(set(names)) == 41 and len(blocks) == 30
+    assert plan.get('blocks') == 30 and plan.get('rate', 48000) == 48000
+    assert plan.get('buffer', 256) == 256 and plan.get('cooldown', 5) == 5
+    assert conditions['affinity'] == [0]
+    assert conditions['preparation_audio_seconds'] == 2
+    assert conditions['audio_seconds'] == 4 and conditions['burn_in_min_ms'] == 10
+    rng = random.Random(plan['seed'])
+    before, after = {n: [] for n in names}, {n: [] for n in names}
+    fingerprints = {}
+    rest = []
+    burn = []
+    cycles = []
+    order_counts = {name: 0 for name in names}
+    for i, block in enumerate(blocks):
+        assert block['number'] == i + 1
+        expected = [(name, side) for name in names for side in ('before', 'after')]
+        rng.shuffle(expected)
+        assert [(run['case'], run['side']) for run in block['runs']] == expected
+        assert len(block['runs']) == 82
+        if i:
+            rest.append((block['started_ns'] - blocks[i - 1]['finished_ns']) / 1e9)
+            assert rest[-1] >= 5
+        previous_end = block['started_ns']
+        positions = {key: index for index, key in enumerate(expected)}
+        for name in names:
+            order_counts[name] += positions[(name, 'after')] < positions[(name, 'before')]
+        for run in block['runs']:
+            assert previous_end <= run['started_ns'] <= run['finished_ns'] <= block['finished_ns']
+            previous_end = run['finished_ns']
+            assert run['burn_in_ns'] >= 10_000_000 and run['burn_in_cycles'] >= 1
+            assert abs(run['ns'] - run['measurement_ns'] / 192000) <= 1e-6
+            burn.append(run['burn_in_ns'] / 1e6)
+            cycles.append(run['burn_in_cycles'])
+            target = before if run['side'] == 'before' else after
+            target[run['case']].append(run['ns'])
+            key = (run['case'], run['side'])
+            value = (run['fingerprint'], run['peak'], run['rms'])
+            if key in fingerprints:
+                assert fingerprints[key] == value
+            fingerprints[key] = value
+    rows = []
+    for name in names:
+        b, a = np.asarray(before[name]), np.asarray(after[name])
+        difference = a - b
+        mean = statistics.mean(difference.tolist())
+        sd = statistics.stdev(difference.tolist())
+        se = sd / math.sqrt(30)
+        t = mean / se
+        p = 2 * stats.t.sf(abs(t), 29)
+        critical = stats.t.ppf(0.975, 29)
+        ci = [mean - critical * se, mean + critical * se]
+        record = data['results'][name]
+        assert record['blocks'] == 30 and record['df'] == 29
+        assert close(t, record['t']) and close(p, record['p'])
+        assert all(close(x, y) for x, y in zip(ci, record['ci95']))
+        for key, values in [('before', b), ('after', a), ('difference', difference)]:
+            plain = values.tolist()
+            expected = dict(mean=statistics.mean(plain), sd=statistics.stdev(plain),
+                            median=statistics.median(plain), min=min(plain), max=max(plain))
+            assert all(close(value, record[key][field]) for field, value in expected.items())
+        assert record['differences_ns'] == difference.tolist()
+        audio_same = fingerprints[(name, 'before')] == fingerprints[(name, 'after')]
+        assert record['audio_same'] == audio_same
+        signs = difference[difference != 0]
+        sign_p = stats.binomtest(int(np.sum(signs < 0)), len(signs), .5).pvalue
+        rows.append(dict(case=name, mean_before=float(b.mean()), mean_after=float(a.mean()),
+                         mean_difference=mean, t=t, p=float(p), ci95=ci,
+                         audio_same=audio_same, paired_median=float(np.median(difference)),
+                         negative_blocks=int(np.sum(difference < 0)),
+                         after_runs_first=order_counts[name], sign_p=float(sign_p),
+                         shapiro_p=float(stats.shapiro(difference).pvalue),
+                         lag1=float(np.corrcoef(difference[:-1], difference[1:])[0, 1])))
+    for row, adjusted, sign_adjusted in zip(rows, holm([r['p'] for r in rows]), holm([r['sign_p'] for r in rows])):
+        status = 'not_detected' if adjusted >= .05 else 'faster' if row['mean_difference'] < 0 else 'slower'
+        stored = data['results'][row['case']]
+        assert close(float(adjusted), stored['p_holm']) and status == stored['status']
+        assert close(row['shapiro_p'], stored['shapiro_p']) and close(row['lag1'], stored['lag1'])
+        row.update(p_holm=float(adjusted), status=status, sign_p_holm=float(sign_adjusted))
+    implementations = {}
+    for side in ('before', 'after'):
+        metadata = conditions['implementations'][side]
+        directory = ROOT / 'binaries' / metadata['config']['name']
+        binary = directory / ('standard.exe' if platform == 'windows' else 'standard')
+        harness = directory / 'benchmarks/standard.rs'
+        assert sha(binary) == metadata['binary_sha256']
+        assert sha(harness) == metadata['harness_sha256']
+        observed = source_hash(directory / 'src')
+        assert observed == metadata['source_sha256']
+        canonical = ROOT / ('baseline' if side == 'before' else 'final-startup/' + FINAL + '/source')
+        assert observed == source_hash(canonical / 'src')
+        # Exact source equality above also permits an immutable experiment commit
+        # whose DSP source was integrated unchanged into the public final commit.
+        if side == 'before':
+            assert metadata['commit'] == BASE
+        command = metadata['command']
+        assert 'opt-level=3' in command and 'codegen-units=16' in command and 'panic=abort' in command
+        assert not any(value.startswith('target-cpu=') for value in command)
+        features = ','.join(value.removeprefix('target-feature=') for value in command if value.startswith('target-feature='))
+        if side == 'after':
+            assert '+avx2' in features and '+fma' in features
+        else:
+            assert 'avx2' not in features and 'fma' not in features
+        if platform == 'windows':
+            assert '+crt-static' in features and '--target=x86_64-pc-windows-msvc' in command
+        text = harness.read_text()
+        scenarios = text[text.index('const BASE:'):text.index('struct PlaybackState')]
+        measured = text[text.index('fn fingerprint('):]
+        implementations[side] = dict(commit=metadata['commit'], source_sha256=observed,
+                                    binary_sha256=sha(binary), harness_sha256=sha(harness),
+                                    scenario_sha256=hashlib.sha256(scenarios.encode()).hexdigest(),
+                                    measurement_code_sha256=hashlib.sha256(measured.encode()).hexdigest(),
+                                    target_features=features, command=command)
+    assert implementations['before']['scenario_sha256'] == implementations['after']['scenario_sha256']
+    assert implementations['before']['measurement_code_sha256'] == implementations['after']['measurement_code_sha256']
+    # Leave-one-block-out is only a sensitivity diagnostic, not a replacement decision rule.
+    loo = Counter()
+    for omitted in range(30):
+        tvalues, means = [], []
+        for name in names:
+            difference = np.delete(np.asarray(after[name]) - np.asarray(before[name]), omitted)
+            mean = difference.mean()
+            tvalues.append(2 * stats.t.sf(abs(mean / (difference.std(ddof=1) / math.sqrt(29))), 28))
+            means.append(mean)
+        for name, p, mean in zip(names, holm(tvalues), means):
+            if p < .05 and mean > 0:
+                loo[name] += 1
+    result = dict(platform=platform, input_file=path.name, input_sha256=sha(path),
+                  commit=FINAL, blocks=30, cases=41, executions=2460, seed=plan['seed'],
+                  counts=dict(Counter(r['status'] for r in rows)),
+                  cooldown_seconds=dict(min=min(rest), max=max(rest)),
+                  burn_in_ms=dict(min=min(burn), median=statistics.median(burn), max=max(burn)),
+                  burn_in_cycles=dict(min=min(cycles), max=max(cycles)),
+                  mean_max_before=max(r['mean_before'] for r in rows),
+                  mean_max_after=max(r['mean_after'] for r in rows),
+                  within_200=sum(r['mean_after'] <= 200 for r in rows),
+                  shapiro_p_below_005=sum(r['shapiro_p'] < .05 for r in rows),
+                  max_abs_lag1=max(abs(r['lag1']) for r in rows),
+                  sign_faster=sum(r['sign_p_holm'] < .05 and r['paired_median'] < 0 for r in rows),
+                  sign_slower=sum(r['sign_p_holm'] < .05 and r['paired_median'] > 0 for r in rows),
+                  leave_one_out_slower=dict(loo), implementations=implementations, rows=rows)
+    print(platform, result['counts'], result['mean_max_after'], 'sign', result['sign_faster'], result['sign_slower'], flush=True)
+    return result
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--commit', default=FINAL)
+    parser.add_argument('--linux', type=Path)
+    parser.add_argument('--windows', type=Path)
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    FINAL = args.commit
+    args.linux = args.linux or ROOT / 'results' / f'final-{FINAL[:12]}-linux-48000.json'
+    args.windows = args.windows or ROOT / 'results' / f'final-{FINAL[:12]}-windows-48000.json'
+    args.output = args.output or ROOT / 'results' / f'final-statistical-review-{FINAL[:12]}.json'
+    results = [verify(platform, path) for platform, path in [('linux', args.linux), ('windows', args.windows)]]
+    args.output.write_text(json.dumps(results, indent=2, ensure_ascii=False) + '\n')

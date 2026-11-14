@@ -8,7 +8,12 @@
       "standard_cases": 123,
       "standard_passed": 123,
       "standard_max_rms": 1.013649288088603e-05,
+      "standard_max_peak": 0.00016681477427482605,
+      "coherent_max_peak": 1.4559372588992119,
+      "boundary_max_peak": 0.03981225565075874,
       "coherent_max_rms": 0.021384543431992246,
+      "coherent_reference_rms": 7.669044716708002,
+      "coherent_reference_peak": 17.903045129410362,
       "boundary_cases": 576,
       "boundary_failures": 19,
       "boundary_max_rms": 0.00018827758983362553,
@@ -39,7 +44,12 @@
       "standard_cases": 123,
       "standard_passed": 123,
       "standard_max_rms": 1.0136492880429666e-05,
+      "standard_max_peak": 0.00016681477427482605,
+      "coherent_max_peak": 1.4559372588992119,
+      "boundary_max_peak": 0.039809517562389374,
       "coherent_max_rms": 0.021384543431992246,
+      "coherent_reference_rms": 7.669044716708002,
+      "coherent_reference_peak": 17.903045129410362,
       "boundary_cases": 576,
       "boundary_failures": 19,
       "boundary_max_rms": 0.00018951214902636297,
@@ -70,7 +80,12 @@
       "standard_cases": 123,
       "standard_passed": 123,
       "standard_max_rms": 1.0753176248266498e-06,
+      "standard_max_peak": 1.956195991101653e-05,
+      "coherent_max_peak": 0.15776949036186183,
+      "boundary_max_peak": 0.03981049731373787,
       "coherent_max_rms": 0.0024299462673942544,
+      "coherent_reference_rms": 7.669044716708002,
+      "coherent_reference_peak": 17.903045129410362,
       "boundary_cases": 576,
       "boundary_failures": 21,
       "boundary_max_rms": 0.00018796573921884158,
@@ -101,7 +116,12 @@
       "standard_cases": 123,
       "standard_passed": 123,
       "standard_max_rms": 1.0753176248260669e-06,
+      "standard_max_peak": 1.956195991119694e-05,
+      "coherent_max_peak": 0.15776949036186183,
+      "boundary_max_peak": 0.03981062397360802,
       "coherent_max_rms": 0.002429946267394236,
+      "coherent_reference_rms": 7.669044716708002,
+      "coherent_reference_peak": 17.903045129410362,
       "boundary_cases": 576,
       "boundary_failures": 19,
       "boundary_max_rms": 0.00018882163355759507,
@@ -132,7 +152,12 @@
       "standard_cases": 123,
       "standard_passed": 123,
       "standard_max_rms": 1.0136492880429666e-05,
+      "standard_max_peak": 0.00016681477427482605,
+      "coherent_max_peak": 1.4559372588992119,
+      "boundary_max_peak": 0.03981225565075874,
       "coherent_max_rms": 0.021384543431992246,
+      "coherent_reference_rms": 7.669044716708002,
+      "coherent_reference_peak": 17.903045129410362,
       "boundary_cases": 576,
       "boundary_failures": 21,
       "boundary_max_rms": 0.00018796997948747644,
@@ -163,7 +188,12 @@
       "standard_cases": 123,
       "standard_passed": 123,
       "standard_max_rms": 1.013649288088603e-05,
+      "standard_max_peak": 0.00016681477427482605,
+      "coherent_max_peak": 1.4559372588992119,
+      "boundary_max_peak": 0.03981040045619011,
       "coherent_max_rms": 0.021384543431992246,
+      "coherent_reference_rms": 7.669044716708002,
+      "coherent_reference_peak": 17.903045129410362,
       "boundary_cases": 576,
       "boundary_failures": 19,
       "boundary_max_rms": 0.00018882597947432052,
@@ -191,25 +221,189 @@
   ],
   "timing": {
     "c07": {
+      "platform": "linux",
       "max_case": "auto-reverb-mix",
       "max_ns": 215.3916484,
       "faster": 40,
       "not_detected": 1,
-      "slower": 0
+      "slower": 0,
+      "within_target": 38,
+      "regressions": {}
     },
     "c08": {
+      "platform": "linux",
       "max_case": "auto-reverb-mix",
       "max_ns": 218.24512239999999,
       "faster": 39,
       "not_detected": 2,
-      "slower": 0
+      "slower": 0,
+      "within_target": 38,
+      "regressions": {}
     },
     "c10": {
+      "platform": "linux",
       "max_case": "auto-reverb-mix",
       "max_ns": 202.2791434,
       "faster": 40,
       "not_detected": 1,
-      "slower": 0
+      "slower": 0,
+      "within_target": 40,
+      "regressions": {}
+    },
+    "c10-windows": {
+      "platform": "windows",
+      "max_case": "auto-chorus-depth",
+      "max_ns": 212.6421876,
+      "faster": 36,
+      "not_detected": 2,
+      "slower": 3,
+      "within_target": 38,
+      "regressions": {
+        "square-lead": {
+          "blocks": 10,
+          "before": {
+            "mean": 34.8115106,
+            "sd": 3.2109049267659464,
+            "median": 34.990625,
+            "min": 30.028125,
+            "max": 38.741667
+          },
+          "after": {
+            "mean": 40.1720832,
+            "sd": 2.1712724298853376,
+            "median": 39.019531,
+            "min": 38.323958,
+            "max": 44.014063
+          },
+          "difference": {
+            "mean": 5.360572599999999,
+            "sd": 3.452738793622543,
+            "median": 6.131770500000002,
+            "min": -0.06979199999999963,
+            "max": 9.964061999999998
+          },
+          "differences_ns": [
+            6.376041999999998,
+            8.325520000000001,
+            8.582812,
+            0.663540999999995,
+            9.964061999999998,
+            -0.06979199999999963,
+            5.743749999999999,
+            1.7562499999999943,
+            6.039062000000001,
+            6.224479000000002
+          ],
+          "df": 9,
+          "t": 4.909615233565187,
+          "p": 0.0008364850819061894,
+          "ci95": [
+            2.8906320594692914,
+            7.830513140530707
+          ],
+          "shapiro_p": 0.24955967658974315,
+          "lag1": -0.5137146152950086,
+          "p_holm": 0.004182425409530947,
+          "audio_same": false,
+          "status": "slower"
+        },
+        "hard-lead": {
+          "blocks": 10,
+          "before": {
+            "mean": 31.55625,
+            "sd": 0.8740498567713392,
+            "median": 31.061718499999998,
+            "min": 30.919792,
+            "max": 33.573958
+          },
+          "after": {
+            "mean": 36.9623959,
+            "sd": 2.242034985884101,
+            "median": 36.276823,
+            "min": 34.507292,
+            "max": 40.580208
+          },
+          "difference": {
+            "mean": 5.4061459,
+            "sd": 2.389278985017187,
+            "median": 4.561979000000001,
+            "min": 2.6921880000000016,
+            "max": 9.040624999999999
+          },
+          "differences_ns": [
+            8.672915999999997,
+            3.5380210000000005,
+            3.5541669999999996,
+            4.039583,
+            8.510416999999997,
+            9.040624999999999,
+            2.6921880000000016,
+            4.474478999999999,
+            4.649479000000003,
+            4.889584000000003
+          ],
+          "df": 9,
+          "t": 7.155185524330011,
+          "p": 5.3362184317683087e-05,
+          "ci95": [
+            3.696958677777375,
+            7.1153331222226255
+          ],
+          "shapiro_p": 0.02804933301638267,
+          "lag1": 0.019498374260765797,
+          "p_holm": 0.0003735352902237816,
+          "audio_same": false,
+          "status": "slower"
+        },
+        "delay-lead": {
+          "blocks": 10,
+          "before": {
+            "mean": 33.6424479,
+            "sd": 0.21906386560465824,
+            "median": 33.578385,
+            "min": 33.322396,
+            "max": 33.974479
+          },
+          "after": {
+            "mean": 37.3804167,
+            "sd": 2.7967582528334103,
+            "median": 36.552604,
+            "min": 33.760417,
+            "max": 42.419792
+          },
+          "difference": {
+            "mean": 3.7379687999999995,
+            "sd": 2.7204745053519943,
+            "median": 2.8562499999999957,
+            "min": 0.19270899999999358,
+            "max": 8.763019999999997
+          },
+          "differences_ns": [
+            8.763019999999997,
+            3.021353999999995,
+            2.283332999999999,
+            2.5494800000000026,
+            0.19270899999999358,
+            2.6104170000000053,
+            3.351041000000002,
+            3.4718750000000043,
+            8.445312999999999,
+            2.6911459999999963
+          ],
+          "df": 9,
+          "t": 4.345012315826493,
+          "p": 0.001863773247186269,
+          "ci95": [
+            1.7918585750793221,
+            5.684079024920677
+          ],
+          "shapiro_p": 0.010427995583381006,
+          "lag1": 0.046297160582195455,
+          "p_holm": 0.005591319741558807,
+          "audio_same": false,
+          "status": "slower"
+        }
+      }
     }
   }
 }

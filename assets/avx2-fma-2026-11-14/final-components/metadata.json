@@ -1,0 +1,122 @@
+{
+  "baseline": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "final_commit": "4736ce6233de8d27d269f9c83d611aadffd61627",
+  "miri_tested_commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3",
+  "miri_applicability": "Both final component files have identical SHA-256 to the tested files.",
+  "source_sha256": {
+    "filter": "cb3c66164d4b66f2dd515095304e3c8d6a26eccd7697ebff0321a7abbc9573b5",
+    "envelope": "f91cedaa1e0254f88e5ab4fe22ac9aeb0402a176ecb5a19ae6d431c103403a06"
+  },
+  "diff": {
+    "filter": {
+      "all": {
+        "add": 107,
+        "delete": 51
+      },
+      "production": {
+        "add": 97,
+        "delete": 41
+      }
+    },
+    "envelope": {
+      "all": {
+        "add": 1,
+        "delete": 0
+      },
+      "production": {
+        "add": 1,
+        "delete": 0
+      }
+    }
+  },
+  "filter_bytes": {
+    "before": 256,
+    "after": 112
+  },
+  "svf_bytes": {
+    "before": 64,
+    "after": 64
+  },
+  "envelope_bytes": {
+    "before": 136,
+    "after": 136
+  },
+  "memory_saved_32_voices_bytes": 4608,
+  "miri": [
+    {
+      "command": [
+        "cargo",
+        "+nightly-2026-10-18",
+        "miri",
+        "test",
+        "--offline",
+        "--manifest-path",
+        "./miri-final-filter-envelope-final/Cargo.toml",
+        "packed_stereo_states_preserve_each_channel",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "source_commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3",
+      "source_sha256": {
+        "filter": "cb3c66164d4b66f2dd515095304e3c8d6a26eccd7697ebff0321a7abbc9573b5",
+        "envelope": "f91cedaa1e0254f88e5ab4fe22ac9aeb0402a176ecb5a19ae6d431c103403a06"
+      },
+      "probe_sha256": "b26458bf892d631b5a7889c991ed75c0429901058e8b1a0c15e72cb54d6c2cbe",
+      "started_utc": "2026-11-14T06:47:43.561597+00:00",
+      "finished_utc": "2026-11-14T06:47:44.638848+00:00",
+      "seconds": 1.0772850438952446,
+      "exit_code": 0,
+      "affinity": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "MIRIFLAGS": "-Zmiri-no-extra-rounding-error",
+      "RUSTFLAGS": "-C target-feature=+avx2,+fma"
+    },
+    {
+      "command": [
+        "cargo",
+        "+nightly-2026-10-18",
+        "miri",
+        "test",
+        "--offline",
+        "--manifest-path",
+        "./miri-final-filter-envelope-final/Cargo.toml",
+        "envelope_state_changes_match_scalar",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "source_commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3",
+      "source_sha256": {
+        "filter": "cb3c66164d4b66f2dd515095304e3c8d6a26eccd7697ebff0321a7abbc9573b5",
+        "envelope": "f91cedaa1e0254f88e5ab4fe22ac9aeb0402a176ecb5a19ae6d431c103403a06"
+      },
+      "probe_sha256": "b26458bf892d631b5a7889c991ed75c0429901058e8b1a0c15e72cb54d6c2cbe",
+      "started_utc": "2026-11-14T06:47:44.638990+00:00",
+      "finished_utc": "2026-11-14T06:47:45.176866+00:00",
+      "seconds": 0.5378870293498039,
+      "exit_code": 0,
+      "affinity": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "MIRIFLAGS": "-Zmiri-no-extra-rounding-error",
+      "RUSTFLAGS": "-C target-feature=+avx2,+fma"
+    }
+  ],
+  "review": "State ownership, coefficient reuse, reset/bypass/invalid input, scalar/stereo arithmetic order, and target-specific inline attribute reviewed; no required changes."
+}

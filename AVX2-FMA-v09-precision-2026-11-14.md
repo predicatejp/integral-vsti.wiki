@@ -10,7 +10,7 @@
 
 14,379,808回の出力・active状態比較でbit差0、絶対RMS/peak差0。対象は44.1/44.1005/96kHzの各段0〜9sample境界、毎sampleのパラメーター/ピーク/レート変更、Note On/Off/Stopと同時通知、不正入力後の復帰、u64時刻飽和近傍、極小時間と最大10秒の境界近傍。浮動小数環境は既定とFTZ/DAZを有効にする既存FloatModeの双方を使った。追加境界では48/192kHzと極端な有限レートも含む。既存単体テスト11件とコンポーネントのClippy全target（warnings拒否）が成功した。
 
-単純なslice prefixのforでは、各値の分岐とscalar除算が4回へ展開された。固定array.mapへの変更後は`update_sample`内にYMMの`vdivpd`が生成された。ASMの12個のpacked除算は複数分岐を足した静的な数であり、1回の実行命令数ではない。加算ランプ、逆数乗算、FMAへの式変形を導入しない。
+単純なslice prefixのforでは、各値の分岐とscalar除算が4回へ展開された。固定array.mapへの変更後、独立した`codegen-units=1`のASM probeでは`update_sample`内にYMMの`vdivpd`が生成された。音声比較と標準性能binaryは`codegen-units=16`であり、この独立probeの命令を実測binaryの命令と同一視しない。ASMの12個のpacked除算は複数分岐を足した静的な数であり、1回の実行命令数ではない。加算ランプ、逆数乗算、FMAへの式変形を導入しない。
 
 性能は通常の41ケースに加え、別fixtureでAmp/CutoffのAttack・Hold・Decay・Sustain・Releaseを毎sample変更する10ケースを比較する。毎sampleの変更でcacheが繰り返し失効し、先行計算が使われなくなる場合の不利も評価対象とする。追加fixtureは標準41ケースの演奏を変更せず、同じ10ブロック・10ms以上burn-in・5秒cooldown・対応比較の手順で追加10ケースだけを測る。
 
@@ -29,3 +29,12 @@ rustc --edition=2024 -C opt-level=3 -C codegen-units=16 -C target-feature=+avx2,
 性能比較では41ケース中、短縮0・差未検出5・悪化36となった。Padは約14〜16ns、Reverb Mixオートメーションは約18ns増加したため不採用とした。精度を保った4値先読みでも、追加Stateと値の出入りの負担を回収できなかった。
 
 追加のAHDSR連続更新10条件も全て有意に悪化し、時間差は30.45〜47.32nsだった。毎sampleの設定更新で先読みを失効させる場合の不利も確認した。全条件の音声fingerprintは一致した。
+
+実行binaryの再点検（独立probeとの区別）：
+
+| 対象 | codegen-units | 4値の主経路 |
+|---|---:|---|
+| 独立ASM probe | 1 | packed除算 |
+| 標準の実測binary | 16 | 非inlineのarray.map callbackを4回呼出し |
+
+CGU16のV09にもYMM div6命令があるが、これは補充残数1〜3の端数側に限られ、mask storeする。通常の4値補充はcallbackを4回呼ぶ。 独立probeだけを根拠に、実測の4値主経路がSIMD化したと扱うことはできない。[実測binaryの条件・関数集計](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v09-precision/actual-codegen.json)、[実測binaryの対象ASM](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v09-precision/actual.asm)。

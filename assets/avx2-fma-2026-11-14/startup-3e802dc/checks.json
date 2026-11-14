@@ -1,0 +1,976 @@
+[
+  {
+    "command": [
+      "python3",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so.audit.py"
+    ],
+    "returncode": 0,
+    "stdout": "00003204 0000000000000018 00003208 FDE cie=00000000 pc=00000000038cd7b0..00000000038cd7f8\n  DW_CFA_advance_loc: 1 to 00000000038cd7b1\n  DW_CFA_def_cfa_offset: 16\n  DW_CFA_offset: r3 (rbx) at cfa-16\n  DW_CFA_advance_loc1: 70 to 00000000038cd7f7\n  DW_CFA_def_cfa_offset: 8\n  DW_CFA_restore: r3 (rbx)\n  DW_CFA_nop\n\n00003964 0000000000000014 00003968 FDE cie=00000000 pc=00000000038d0120..00000000038d0137\n  DW_CFA_advance_loc: 4 to 00000000038d0124\n  DW_CFA_def_cfa_offset: 16\n  DW_CFA_advance_loc: 18 to 00000000038d0136\n  DW_CFA_def_cfa_offset: 8\n  DW_CFA_nop\n",
+    "stderr": "",
+    "started_unix_ns": 1794639026981694146,
+    "finished_unix_ns": 1794639027051635832,
+    "name": "unwind-metadata-audit",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3",
+    "auditor_sha256": "9bf703eced57635404bfe6144ff4e1a99ee8d90d7aa2a91872e994eaa013764b"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "core2duo",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "",
+    "started_unix_ns": 1794639027051867384,
+    "finished_unix_ns": 1794639027100095340,
+    "name": "load-core2duo",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Nehalem",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "",
+    "started_unix_ns": 1794639027100303528,
+    "finished_unix_ns": 1794639027126631038,
+    "name": "load-Nehalem",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "SandyBridge",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\n",
+    "started_unix_ns": 1794639027126820890,
+    "finished_unix_ns": 1794639027152787831,
+    "name": "load-SandyBridge",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-avx2",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027152938014,
+    "finished_unix_ns": 1794639027178903528,
+    "name": "load-Haswell,-avx2",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-fma",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027179124379,
+    "finished_unix_ns": 1794639027205529673,
+    "name": "load-Haswell,-fma",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-xsave",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027205753736,
+    "finished_unix_ns": 1794639027231848427,
+    "name": "load-Haswell,-xsave",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-avx",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027232082423,
+    "finished_unix_ns": 1794639027257516972,
+    "name": "load-Haswell,-avx",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,level=1",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027257713948,
+    "finished_unix_ns": 1794639027350330881,
+    "name": "load-Haswell,level=1",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-sse3",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027350657614,
+    "finished_unix_ns": 1794639027377417571,
+    "name": "load-Haswell,-sse3",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-ssse3",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027377702781,
+    "finished_unix_ns": 1794639027404730636,
+    "name": "load-Haswell,-ssse3",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-sse4.1",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027405053450,
+    "finished_unix_ns": 1794639027432361140,
+    "name": "load-Haswell,-sse4.1",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-sse4.2",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027432757832,
+    "finished_unix_ns": 1794639027459743274,
+    "name": "load-Haswell,-sse4.2",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "1"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=1 factory=1; expected=1\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639027460078918,
+    "finished_unix_ns": 1794639027486710814,
+    "name": "load-Haswell",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/abi",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "dev-3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+    ],
+    "returncode": 0,
+    "stdout": "Verified plug-in version: dev-3e802dc0d967a1955db3d4e48cefe51feb1890c3\nABI smoke test passed (100 instances, float32/64, notes, phase continuity, waveform automation, state, silence, lifecycle)\n",
+    "stderr": "",
+    "started_unix_ns": 1794639027487047824,
+    "finished_unix_ns": 1794639029197056514,
+    "name": "abi-supported",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "core2duo",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/abi",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-stable-3e802dc0d967.so",
+      "--unsupported-cpu"
+    ],
+    "returncode": 0,
+    "stdout": "Unsupported CPU rejected before factory creation\n",
+    "stderr": "",
+    "started_unix_ns": 1794639029197868518,
+    "finished_unix_ns": 1794639029229377068,
+    "name": "abi-unsupported",
+    "library": "linux-stable-3e802dc0d967.so",
+    "sha256": "22a345918c3bd3092185032eaf3a885d97e06e0151abda35ad66f07ab3f36de6",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "python3",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll.audit.py"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"dll_sha256\": \"36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4\",\n  \"image_base\": 6442450944,\n  \"entry_rva\": 3271604,\n  \"exports\": {\n    \"ExitDll\": 148880,\n    \"GetPluginFactory\": 148832,\n    \"InitDll\": 148864\n  },\n  \"gate_functions\": [\n    {\n      \"name\": \"factory\",\n      \"rva\": 148832,\n      \"end_rva\": 148855,\n      \"unwind_rva\": 62342856,\n      \"version\": 1,\n      \"prologue_bytes\": 4,\n      \"unwind_codes\": \"0442\",\n      \"code\": \"4883ec28e8d7c3010084c07405e88e1200004883c428c3\"\n    },\n    {\n      \"name\": \"supported\",\n      \"rva\": 264512,\n      \"end_rva\": 264584,\n      \"unwind_rva\": 62346900,\n      \"version\": 1,\n      \"prologue_bytes\": 1,\n      \"unwind_codes\": \"0130\",\n      \"code\": \"5331c00fa283f807723ab8010000000fa281e10112181c81f90112181c752531c90f01d083e00683f8067518b80700000031c90fa2f7c3200000007407b801000000eb0231c05bc3\"\n    }\n  ],\n  \"tls_callbacks\": []\n}\n",
+    "stderr": "",
+    "started_unix_ns": 1794639029289535827,
+    "finished_unix_ns": 1794639029375998135,
+    "name": "unwind-metadata-audit",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3",
+    "auditor_sha256": "c43d12b07e06aca61d82d4d0d063820b03de9efa5a73bdc484821d2a563bb556"
+  },
+  {
+    "command": [
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/abi.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll",
+      "dev-3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+    ],
+    "returncode": 0,
+    "stdout": "Verified plug-in version: dev-3e802dc0d967a1955db3d4e48cefe51feb1890c3\nABI smoke test passed (100 instances, float32/64, notes, phase continuity, waveform automation, state, silence, lifecycle)\n",
+    "stderr": "",
+    "started_unix_ns": 1794639029378341401,
+    "finished_unix_ns": 1794639036190902440,
+    "name": "abi-supported",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/unwind.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll"
+    ],
+    "returncode": 0,
+    "stdout": "unwind +0: stack 0, RBX preserved\nunwind +4: stack 40, RBX preserved\nunwind +9: stack 40, RBX preserved\nunwind +11: stack 40, RBX preserved\nunwind +13: stack 40, RBX preserved\nunwind +18: stack 40, RBX preserved\nunwind +22: stack 0, RBX preserved\nunwind +0: stack 0, RBX preserved\nunwind +1: stack 8, RBX preserved\nunwind +3: stack 8, RBX preserved\nunwind +5: stack 8, RBX preserved\nunwind +17: stack 8, RBX preserved\nunwind +31: stack 8, RBX preserved\nunwind +36: stack 8, RBX preserved\nunwind +44: stack 8, RBX preserved\nunwind +53: stack 8, RBX preserved\nunwind +61: stack 8, RBX preserved\nunwind +68: stack 8, RBX preserved\nunwind +70: stack 8, RBX preserved\nunwind +71: stack 0, RBX preserved\nCPU gate unwind passed\n",
+    "stderr": "",
+    "started_unix_ns": 1794639036192698224,
+    "finished_unix_ns": 1794639040536578191,
+    "name": "unwind",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "core2duo",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "",
+    "started_unix_ns": 1794639040538258413,
+    "finished_unix_ns": 1794639045108805682,
+    "name": "load-core2duo",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "SandyBridge",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\n",
+    "started_unix_ns": 1794639045110438441,
+    "finished_unix_ns": 1794639049750524195,
+    "name": "load-SandyBridge",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-avx2",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639049752242163,
+    "finished_unix_ns": 1794639054323280402,
+    "name": "load-Haswell,-avx2",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-fma",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639054325324790,
+    "finished_unix_ns": 1794639058901213221,
+    "name": "load-Haswell,-fma",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-xsave",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639058902869224,
+    "finished_unix_ns": 1794639065473357155,
+    "name": "load-Haswell,-xsave",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll",
+      "1"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=1 factory=1; expected=1\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639065475134121,
+    "finished_unix_ns": 1794639070127295769,
+    "name": "load-Haswell",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "core2duo",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/abi.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-stable-3e802dc0d967.dll",
+      "--unsupported-cpu"
+    ],
+    "returncode": 0,
+    "stdout": "Unsupported CPU rejected before factory creation\n",
+    "stderr": "",
+    "started_unix_ns": 1794639070129289756,
+    "finished_unix_ns": 1794639074706670811,
+    "name": "abi-unsupported",
+    "library": "windows-stable-3e802dc0d967.dll",
+    "sha256": "36f9df936d5dbc9ae0a28449988b564cbb77b3c65cc5465180f9af9e9dc511c4",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "python3",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so.audit.py"
+    ],
+    "returncode": 0,
+    "stdout": "0000326c 0000000000000018 00003270 FDE cie=00000000 pc=00000000038d8390..00000000038d83d8\n  DW_CFA_advance_loc: 1 to 00000000038d8391\n  DW_CFA_def_cfa_offset: 16\n  DW_CFA_offset: r3 (rbx) at cfa-16\n  DW_CFA_advance_loc1: 70 to 00000000038d83d7\n  DW_CFA_def_cfa_offset: 8\n  DW_CFA_restore: r3 (rbx)\n  DW_CFA_nop\n\n00003a9c 0000000000000014 00003aa0 FDE cie=00000000 pc=00000000038dab9c..00000000038dabb3\n  DW_CFA_advance_loc: 4 to 00000000038daba0\n  DW_CFA_def_cfa_offset: 16\n  DW_CFA_advance_loc: 18 to 00000000038dabb2\n  DW_CFA_def_cfa_offset: 8\n  DW_CFA_nop\n",
+    "stderr": "",
+    "started_unix_ns": 1794639074763618824,
+    "finished_unix_ns": 1794639074821391439,
+    "name": "unwind-metadata-audit",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3",
+    "auditor_sha256": "b9986e2a183da78af7af8790140e679e1b26944fa7f078931afedb4b97dbf04d"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "core2duo",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "",
+    "started_unix_ns": 1794639074821913878,
+    "finished_unix_ns": 1794639074846977268,
+    "name": "load-core2duo",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Nehalem",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "",
+    "started_unix_ns": 1794639074847439759,
+    "finished_unix_ns": 1794639074872054460,
+    "name": "load-Nehalem",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "SandyBridge",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\n",
+    "started_unix_ns": 1794639074872489644,
+    "finished_unix_ns": 1794639074897317266,
+    "name": "load-SandyBridge",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-avx2",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639074897733493,
+    "finished_unix_ns": 1794639074924760883,
+    "name": "load-Haswell,-avx2",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-fma",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639074925241940,
+    "finished_unix_ns": 1794639074951424718,
+    "name": "load-Haswell,-fma",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-xsave",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639074951942326,
+    "finished_unix_ns": 1794639074977589699,
+    "name": "load-Haswell,-xsave",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-avx",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639074978074255,
+    "finished_unix_ns": 1794639075003562860,
+    "name": "load-Haswell,-avx",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,level=1",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639075004016722,
+    "finished_unix_ns": 1794639075029077378,
+    "name": "load-Haswell,level=1",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-sse3",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639075029529468,
+    "finished_unix_ns": 1794639075055605032,
+    "name": "load-Haswell,-sse3",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-ssse3",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639075056163930,
+    "finished_unix_ns": 1794639075082705914,
+    "name": "load-Haswell,-ssse3",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-sse4.1",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639075083200004,
+    "finished_unix_ns": 1794639075108734422,
+    "name": "load-Haswell,-sse4.1",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-sse4.2",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639075109240261,
+    "finished_unix_ns": 1794639075133879241,
+    "name": "load-Haswell,-sse4.2",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "1"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=1 factory=1; expected=1\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639075134330556,
+    "finished_unix_ns": 1794639075159617392,
+    "name": "load-Haswell",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/abi",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "dev-3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+    ],
+    "returncode": 0,
+    "stdout": "Verified plug-in version: dev-3e802dc0d967a1955db3d4e48cefe51feb1890c3\nABI smoke test passed (100 instances, float32/64, notes, phase continuity, waveform automation, state, silence, lifecycle)\n",
+    "stderr": "",
+    "started_unix_ns": 1794639075160184094,
+    "finished_unix_ns": 1794639076947073269,
+    "name": "abi-supported",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "core2duo",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/abi",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/linux-1.95.0-3e802dc0d967.so",
+      "--unsupported-cpu"
+    ],
+    "returncode": 0,
+    "stdout": "Unsupported CPU rejected before factory creation\n",
+    "stderr": "",
+    "started_unix_ns": 1794639076947666458,
+    "finished_unix_ns": 1794639076977588901,
+    "name": "abi-unsupported",
+    "library": "linux-1.95.0-3e802dc0d967.so",
+    "sha256": "4469eb4d5bbf615d4434baf7becb34deb0588457ce2712c0f0b65a199dbc90a9",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "python3",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll.audit.py"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"dll_sha256\": \"9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b\",\n  \"image_base\": 6442450944,\n  \"entry_rva\": 3263924,\n  \"exports\": {\n    \"ExitDll\": 278944,\n    \"GetPluginFactory\": 3375152,\n    \"InitDll\": 3375176\n  },\n  \"gate_functions\": [\n    {\n      \"name\": \"factory\",\n      \"rva\": 3375152,\n      \"end_rva\": 3375175,\n      \"unwind_rva\": 62369540,\n      \"version\": 1,\n      \"prologue_bytes\": 4,\n      \"unwind_codes\": \"0442\",\n      \"code\": \"4883ec28e81700000084c07405e8beebd0ff4883c428c3\"\n    },\n    {\n      \"name\": \"supported\",\n      \"rva\": 3375184,\n      \"end_rva\": 3375256,\n      \"unwind_rva\": 62368480,\n      \"version\": 1,\n      \"prologue_bytes\": 1,\n      \"unwind_codes\": \"0130\",\n      \"code\": \"5331c00fa283f807723ab8010000000fa281e10112181c81f90112181c752531c90f01d083e00683f8067518b80700000031c90fa2f7c3200000007407b801000000eb0231c05bc3\"\n    }\n  ],\n  \"tls_callbacks\": [\n    738240\n  ]\n}\n",
+    "stderr": "",
+    "started_unix_ns": 1794639077032410739,
+    "finished_unix_ns": 1794639077111952048,
+    "name": "unwind-metadata-audit",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3",
+    "auditor_sha256": "17203b5686929fa4e061d75af11e0a5cbb9ead61d484f6cc4b2f45455dd32b3d"
+  },
+  {
+    "command": [
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/abi.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll",
+      "dev-3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+    ],
+    "returncode": 0,
+    "stdout": "Verified plug-in version: dev-3e802dc0d967a1955db3d4e48cefe51feb1890c3\nABI smoke test passed (100 instances, float32/64, notes, phase continuity, waveform automation, state, silence, lifecycle)\n",
+    "stderr": "",
+    "started_unix_ns": 1794639077114120246,
+    "finished_unix_ns": 1794639083863107084,
+    "name": "abi-supported",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/unwind.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll"
+    ],
+    "returncode": 0,
+    "stdout": "unwind +0: stack 0, RBX preserved\nunwind +4: stack 40, RBX preserved\nunwind +9: stack 40, RBX preserved\nunwind +11: stack 40, RBX preserved\nunwind +13: stack 40, RBX preserved\nunwind +18: stack 40, RBX preserved\nunwind +22: stack 0, RBX preserved\nunwind +0: stack 0, RBX preserved\nunwind +1: stack 8, RBX preserved\nunwind +3: stack 8, RBX preserved\nunwind +5: stack 8, RBX preserved\nunwind +17: stack 8, RBX preserved\nunwind +31: stack 8, RBX preserved\nunwind +36: stack 8, RBX preserved\nunwind +44: stack 8, RBX preserved\nunwind +53: stack 8, RBX preserved\nunwind +61: stack 8, RBX preserved\nunwind +68: stack 8, RBX preserved\nunwind +70: stack 8, RBX preserved\nunwind +71: stack 0, RBX preserved\nCPU gate unwind passed\n",
+    "stderr": "",
+    "started_unix_ns": 1794639083864891502,
+    "finished_unix_ns": 1794639088203875447,
+    "name": "unwind",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "core2duo",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "",
+    "started_unix_ns": 1794639088205840689,
+    "finished_unix_ns": 1794639092774954196,
+    "name": "load-core2duo",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "SandyBridge",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\n",
+    "started_unix_ns": 1794639092776907556,
+    "finished_unix_ns": 1794639097347928874,
+    "name": "load-SandyBridge",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-avx2",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639097349796257,
+    "finished_unix_ns": 1794639101916131652,
+    "name": "load-Haswell,-avx2",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-fma",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639101918010839,
+    "finished_unix_ns": 1794639106483378595,
+    "name": "load-Haswell,-fma",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell,-xsave",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=0 factory=0; expected=0\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639106485340824,
+    "finished_unix_ns": 1794639111059177839,
+    "name": "load-Haswell,-xsave",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "Haswell",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/loader.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll",
+      "1"
+    ],
+    "returncode": 0,
+    "stdout": "loaded; module=1 factory=1; expected=1\n",
+    "stderr": "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]\nqemu-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n",
+    "started_unix_ns": 1794639111061133795,
+    "finished_unix_ns": 1794639115631029743,
+    "name": "load-Haswell",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  },
+  {
+    "command": [
+      "<experiment>/cpu-gate-tools/root/usr/bin/qemu-x86_64",
+      "-cpu",
+      "core2duo",
+      "<experiment>/wine11/root/opt/wine-stable/bin/wine",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/abi.exe",
+      "<experiment>/final-startup/3e802dc0d967a1955db3d4e48cefe51feb1890c3/windows-1.95.0-3e802dc0d967.dll",
+      "--unsupported-cpu"
+    ],
+    "returncode": 0,
+    "stdout": "Unsupported CPU rejected before factory creation\n",
+    "stderr": "",
+    "started_unix_ns": 1794639115633212832,
+    "finished_unix_ns": 1794639120209214555,
+    "name": "abi-unsupported",
+    "library": "windows-1.95.0-3e802dc0d967.dll",
+    "sha256": "9f5dce2b3cfafce9cfe241ed215cd1c39184c3996850d4ac3bf6474d1763ea7b",
+    "commit": "3e802dc0d967a1955db3d4e48cefe51feb1890c3"
+  }
+]

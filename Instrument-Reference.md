@@ -2,7 +2,9 @@
 
 [Integral Wiki](Home) · [README](https://github.com/predicatejp/integral-vsti/blob/main/README.md)
 
-[現在のソース `213ac97`](https://github.com/predicatejp/integral-vsti/tree/213ac97)を基準とします。音色設定134個とProgram・Pitch Bendの計136パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
+[最適化候補 `4736ce6`](https://github.com/predicatejp/integral-vsti/tree/4736ce6233de8d27d269f9c83d611aadffd61627)を基準とします。採否は[最終測定結果](AVX2-FMA-Final-Results-2026-11-14)を参照してください。音色設定134個とProgram・Pitch Bendの計136パラメーターを公開します。日付付きの調査ページは、それぞれに記載した比較対象の記録です。
+
+Windows x86_64／Linux x86_64（GNU）では、AVX2・FMA3対応CPUとOSによるXMM/YMM状態の保存・復元を必要とします。起動時にCPU・OSを確認し、非対応環境ではVST3のロードを拒否します。
 
 - [ノート操作](#ノート操作)
 - [発音と位相](#発音と位相)
@@ -107,7 +109,7 @@ Triangle・Square・Sawtoothは帯域別テーブルで生成します。Detune�
 
 テーブルは最大16,384倍音・27帯域で共有し、Sawは半周期、Square・Triangleは四半周期だけを保存します。
 1周期あたり最低4,096区間、最高倍音あたり8区間以上とし、4点Lagrange補間の係数も事前計算します。
-データはlittle-endian float32で8,051,600バイト。音声処理中の生成・メモリ確保は行いません。
+係数はf32へ丸めた値をlittle-endian f64で保持し、サンプル読出し時の型変換を省きます。共有係数データの容量は16,103,200バイトで、32バイト境界に配置します。音声処理中の生成・メモリ確保は行いません。
 生成し直す場合は[性能検証用Python環境](https://github.com/predicatejp/integral-vsti/blob/main/benchmarks/README.md#準備実行)のNumPyを使い、
 `python scripts/generate-wavetables.py`を実行します。通常のビルドは格納済みデータを読み込みます。
 

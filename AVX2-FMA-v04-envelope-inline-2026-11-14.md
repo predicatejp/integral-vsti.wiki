@@ -7,7 +7,7 @@
 各実行は準備音声2秒、演奏1周以上かつ実時間10ms以上のburn-in後に音声4秒分を生成する。ブロック内の前後×ケースを無作為化し、ブロック間5秒休止する。
 時間差は同じブロック内で対応付け、両側t検定と選択ケース全体のHolm補正（5%）を用いる。図の区間はケースごとの未補正95%信頼区間。差未検出は同等を意味しない。
 
-判定：5短縮、36差未検出。追加Stateのない1行変更としてC03との組合せC06を測定する。
+判定：単独5短縮・36差未検出・悪化0。旧構成C06では4悪化となり、Filter配置を変更したC11ではLinux39短縮・悪化0を確認したためLinux限定で3e802dcへ適用した。WindowsのC11比較には2悪化があるが、属性を追加していないC09と同じコードの30ブロック比較でも両ケースが悪化したため、inline指定だけを原因とは扱わない。
 
 有意短縮 5、差未検出 36、有意悪化 0。
 変更後の最大ケース平均：282.213 ns／ステレオサンプル。200 ns以下は27/41ケース。
@@ -58,7 +58,7 @@
 | auto-phaser-center | 206.213 ± 1.689 | 205.910 ± 1.914 | -0.303 ± 2.140 | -0.4476 | 9 | 1 | not_detected |
 | auto-compressor-threshold | 223.081 ± 0.696 | 223.748 ± 1.900 | 0.667 ± 2.177 | 0.9686 | 9 | 1 | not_detected |
 
-単体版ではAuto Cutoff Amount −5.36ns、Auto Mix −4.25ns、Auto Mod −6.36ns。全41ケースの音声fingerprint一致。
+単体版ではAuto Cutoff Amount −5.36ns、Auto Mix −4.25ns、Auto Mod −6.36ns。全41ケースの音声fingerprint一致。 Windowsの実コード同一性と初回30ブロックの統計・頑健性は[独立レビュー](https://github.com/predicatejp/integral-vsti/wiki/AVX2-FMA-Initial30-Review-2026-11-14)を参照。
 
 [全統計量・構成・ハッシュ・計測時刻](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v04-envelope-inline/statistics.json)、[全測定順序・実行値](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/v04-envelope-inline/measurements.csv)。
 音声fingerprint一致は数値比較の補助情報とし、数式変更の精度は波形のRMS誤差で別に検査する。

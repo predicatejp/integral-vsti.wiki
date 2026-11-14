@@ -1,0 +1,214 @@
+"""Frozen-commit CPU startup and ABI verification; no performance measurements."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import time
+import tomllib
+from pathlib import Path
+
+ROOT = Path('<experiment>')
+LLVM = Path('<toolchain>/llvm/root/usr/lib/llvm-19/bin')
+XWIN = Path('<toolchain>/xwin/xwin')
+SDK = '<vst3-sdk>'
+QEMU = ROOT / 'cpu-gate-tools/root/usr/bin/qemu-x86_64'
+WINE = ROOT / 'wine11/root/opt/wine-stable/bin'
+LINUX_CPUS = [('core2duo', 0), ('Nehalem', 0), ('SandyBridge', 0),
+              ('Haswell,-avx2', 0), ('Haswell,-fma', 0), ('Haswell,-xsave', 0),
+              ('Haswell,-avx', 0), ('Haswell,level=1', 0), ('Haswell,-sse3', 0),
+              ('Haswell,-ssse3', 0), ('Haswell,-sse4.1', 0), ('Haswell,-sse4.2', 0), ('Haswell', 1)]
+WINDOWS_CPUS = [LINUX_CPUS[i] for i in [0, 2, 3, 4, 5, 12]]
+
+
+def capture(command, **kwargs):
+    return subprocess.check_output(command, text=True, **kwargs).strip()
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source_digest(tree):
+    h = hashlib.sha256()
+    for relative in sorted(capture(['git', 'ls-files'], cwd=tree).splitlines()):
+        h.update(relative.encode() + b'\0')
+        h.update((tree / relative).read_bytes())
+    return h.hexdigest()
+
+
+def run_record(command, env=None, cwd=None, timeout=None):
+    started = time.time_ns()
+    result = subprocess.run(command, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout)
+    return dict(command=[str(x) for x in command], returncode=result.returncode,
+                stdout=result.stdout, stderr=result.stderr, started_unix_ns=started,
+                finished_unix_ns=time.time_ns())
+
+
+def build(args, out):
+    tree = out / 'source'
+    with open(ROOT / 'measurement.lock', 'a') as gate, open(ROOT / 'build.lock', 'a') as lock:
+        fcntl.flock(gate, fcntl.LOCK_SH)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        assert capture(['git', 'rev-parse', args.commit], cwd=args.tree) == args.commit
+        if not tree.exists():
+            subprocess.run(['git', 'clone', '--shared', str(args.tree), str(tree)], check=True, capture_output=True)
+            subprocess.run(['git', 'checkout', '--detach', args.commit], cwd=tree, check=True, capture_output=True)
+        assert capture(['git', 'rev-parse', 'HEAD'], cwd=tree) == args.commit
+        subprocess.run(['git', 'diff', '--exit-code'], cwd=tree, check=True)
+        before = source_digest(tree)
+        targets = tomllib.loads((tree / '.cargo/config.toml').read_text())['target']
+        target = ROOT / 'cpu-gate-target'
+        common = os.environ | dict(CARGO_HOME='<cargo-home>', CARGO_TARGET_DIR=str(target),
+                                   CARGO_BUILD_JOBS='8', CARGO_INCREMENTAL='0')
+        common.pop('INTEGRAL_RELEASE_VERSION', None)
+        common.pop('INTEGRAL_COMMIT', None)
+        common.pop('CARGO_ENCODED_RUSTFLAGS', None)
+        records = []
+        for toolchain in ['stable', '1.95.0']:
+            for platform in ['linux', 'windows']:
+                suffix = '.so' if platform == 'linux' else '.dll'
+                name = f'{platform}-{toolchain}-{args.commit[:12]}'
+                triple = 'x86_64-unknown-linux-gnu' if platform == 'linux' else 'x86_64-pc-windows-msvc'
+                flags = list(targets[triple]['rustflags'])
+                command = ['cargo', '+' + toolchain, 'build', '--release', '--locked']
+                if platform == 'linux':
+                    env = common | dict(LIBRARY_PATH='<toolchain>/x11/root/usr/lib/x86_64-linux-gnu')
+                    original = target / 'release/libintegral.so'
+                else:
+                    flags += ['-C', f'linker={LLVM}/lld-link', '-C', 'linker-flavor=lld-link',
+                              '-C', 'link-arg=-nodefaultlib:ucrt', '-C', 'link-arg=-defaultlib:libucrt',
+                              '-C', 'link-arg=/ignore:4099']
+                    flags += ['-Lnative=' + str(XWIN / s) for s in ['crt/lib/x86_64', 'sdk/lib/um/x86_64', 'sdk/lib/ucrt/x86_64']]
+                    command += ['--target=x86_64-pc-windows-msvc']
+                    env = common | dict(LD_LIBRARY_PATH='<toolchain>/llvm/root/usr/lib/x86_64-linux-gnu')
+                    original = target / 'x86_64-pc-windows-msvc/release/integral.dll'
+                env['RUSTFLAGS'] = ' '.join(flags)
+                # Sharing the Cargo cache between clones must not reuse another clone's root artifact.
+                (tree / 'src/lib.rs').touch()
+                record = run_record(command, env=env, cwd=tree)
+                (out / (name + '.build.log')).write_text(record['stdout'] + record['stderr'])
+                assert record['returncode'] == 0, record['stderr']
+                artifact = out / (name + suffix)
+                shutil.copy2(original, artifact)
+                record.update(toolchain=toolchain, platform=platform, flags=flags, artifact=str(artifact),
+                              sha256=digest(artifact), source_sha256=before,
+                              rustc=capture(['rustc', '+' + toolchain, '--version', '--verbose']))
+                record.pop('stdout')
+                record.pop('stderr')
+                records.append(record)
+                (out / 'libraries.json').write_text(json.dumps(records, indent=2) + '\n')
+                print('BUILT', name, record['sha256'], flush=True)
+        assert before == source_digest(tree)
+        (out / 'identity.json').write_text(json.dumps(dict(commit=args.commit, source_sha256=before,
+                                                         version='dev-' + args.commit), indent=2) + '\n')
+        build_probes(tree, out)
+
+
+def build_probes(tree, out):
+    records = []
+    abi = tree / 'tests/abi-smoke.cpp'
+    linux = ['c++', '-std=c++17', '-O2', '-UNDEBUG', '-I' + SDK,
+             '-I<toolchain>/x11/root/usr/include', str(abi), '-ldl', '-lX11',
+             '-L<toolchain>/x11/root/usr/lib/x86_64-linux-gnu', '-o', str(out / 'abi')]
+    records.append(run_record(linux))
+    records.append(run_record(['cc', '-O2', '-UNDEBUG', str(ROOT / 'cpu-loader.c'), '-ldl', '-o', str(out / 'loader')]))
+    env = os.environ | dict(LD_LIBRARY_PATH='<toolchain>/llvm/root/usr/lib/x86_64-linux-gnu')
+    for name, source, cpp in [('abi', abi, True), ('loader', ROOT / 'cpu-loader.c', False),
+                              ('unwind', ROOT / 'cpu-unwind.c', False)]:
+        compiler = '<toolchain>/llvm/root/usr/bin/' + ('clang++-19' if cpp else 'clang-19')
+        command = [compiler, '--target=x86_64-pc-windows-msvc', '-O2', '-UNDEBUG', '-DNOMINMAX',
+                   '-D_CRT_USE_BUILTIN_OFFSETOF', '-Wno-nonportable-include-path', '-Wno-pragma-pack',
+                   '-fms-runtime-lib=static', '-fuse-ld=lld', '--ld-path=' + str(LLVM / 'lld-link'),
+                   str(source), '-o', str(out / (name + '.exe'))]
+        if cpp:
+            command += ['-std=c++17', '-I' + SDK]
+        command += ['-I' + str(XWIN / p) for p in ['crt/include', 'sdk/include/ucrt', 'sdk/include/shared', 'sdk/include/um']]
+        command += ['-L' + str(XWIN / p) for p in ['crt/lib/x86_64', 'sdk/lib/um/x86_64', 'sdk/lib/ucrt/x86_64']]
+        command += ['-Xlinker', '-nodefaultlib:ucrt', '-Xlinker', '-defaultlib:libucrt', '-luser32', '-lgdi32', '-lopengl32']
+        records.append(run_record(command, env=env))
+    (out / 'probe-build.json').write_text(json.dumps(records, indent=2) + '\n')
+    assert all(record['returncode'] == 0 for record in records)
+    sources = {str(p): digest(p) for p in [abi, ROOT / 'cpu-loader.c', ROOT / 'cpu-unwind.c']}
+    probes = {name: digest(out / name) for name in ['abi', 'loader', 'abi.exe', 'loader.exe', 'unwind.exe']}
+    (out / 'probe-hashes.json').write_text(json.dumps(dict(sources=sources, binaries=probes), indent=2) + '\n')
+
+
+def check(args, out):
+    with open(ROOT / 'measurement.lock', 'a') as gate:
+        fcntl.flock(gate, fcntl.LOCK_SH)
+        identity = json.loads((out / 'identity.json').read_text())
+        assert identity['commit'] == args.commit
+        assert source_digest(out / 'source') == identity['source_sha256']
+    records = []
+    qenv = os.environ | dict(LD_LIBRARY_PATH=str(ROOT / 'cpu-gate-tools/root/usr/lib/x86_64-linux-gnu'))
+    for library in json.loads((out / 'libraries.json').read_text()):
+        path = Path(library['artifact'])
+        with open(ROOT / 'measurement.lock', 'a') as gate:
+            fcntl.flock(gate, fcntl.LOCK_SH)
+            assert digest(path) == library['sha256']
+            # Reuse the already verified PE/ELF auditors, with artifact-specific input/output paths.
+            if library['platform'] == 'linux':
+                audit_source = (ROOT / 'audit-cpu-elf-cfi.py').read_text()
+                audit_source = audit_source.replace("lib=r/'cpu-gate-artifacts/global.so'", 'lib=Path(' + repr(str(path)) + ')')
+                audit_source = audit_source.replace("r/'cpu-gate-elf-cfi.txt'", 'Path(' + repr(str(path) + '.cfi.txt') + ')')
+            else:
+                audit_source = (ROOT / 'audit-cpu-gate.py').read_text()
+                audit_source = audit_source.replace("path=r/'cpu-gate-artifacts/global.dll'", 'path=Path(' + repr(str(path)) + ')')
+                audit_source = audit_source.replace("r/'cpu-gate-pe-audit.json'", 'Path(' + repr(str(path) + '.pe.json') + ')')
+            assert str(path) in audit_source and 'cpu-gate-artifacts/global.' not in audit_source
+            audit = out / (path.name + '.audit.py')
+            audit.write_text(audit_source)
+            record = run_record(['python3', str(audit)])
+            record.update(name='unwind-metadata-audit', library=path.name, sha256=library['sha256'],
+                          commit=args.commit, auditor_sha256=digest(audit))
+            records.append(record)
+            (out / 'checks.json').write_text(json.dumps(records, indent=2) + '\n')
+            assert record['returncode'] == 0, record['stdout'] + record['stderr']
+            commands = []
+            if library['platform'] == 'linux':
+                commands += [(f'load-{cpu}', [str(QEMU), '-cpu', cpu, str(out / 'loader'), str(path), str(expected)], qenv)
+                             for cpu, expected in LINUX_CPUS]
+                commands += [('abi-supported', [str(out / 'abi'), str(path), identity['version']], os.environ),
+                             ('abi-unsupported', [str(QEMU), '-cpu', 'core2duo', str(out / 'abi'), str(path), '--unsupported-cpu'], qenv)]
+            else:
+                runtime = out / 'wine-runtime'
+                runtime.mkdir(exist_ok=True, mode=0o700)
+                env = os.environ | dict(WINEPREFIX=str(ROOT / 'wine11-cpu-gate'), XDG_RUNTIME_DIR=str(runtime),
+                                        WINEDEBUG='-all', WINEDLLOVERRIDES='mscoree,mshtml=')
+                qwin = env | dict(LD_LIBRARY_PATH=qenv['LD_LIBRARY_PATH'], WINELOADERNOEXEC='1', WINESERVER=str(WINE / 'wineserver'))
+                commands += [('abi-supported', [str(WINE / 'wine'), str(out / 'abi.exe'), str(path), identity['version']], env),
+                             ('unwind', [str(WINE / 'wine'), str(out / 'unwind.exe'), str(path)], env)]
+                commands += [(f'load-{cpu}', [str(QEMU), '-cpu', cpu, str(WINE / 'wine'), str(out / 'loader.exe'), str(path), str(expected)], qwin)
+                             for cpu, expected in WINDOWS_CPUS]
+                commands += [('abi-unsupported', [str(QEMU), '-cpu', 'core2duo', str(WINE / 'wine'), str(out / 'abi.exe'), str(path), '--unsupported-cpu'], qwin)]
+            try:
+                for name, command, env in commands:
+                    if library['platform'] == 'windows':
+                        subprocess.run([str(WINE / 'wineserver'), '-k'], env=env, capture_output=True)
+                        subprocess.run([str(WINE / 'wineserver'), '-w'], env=env, capture_output=True)
+                    record = run_record(command, env=env, timeout=120)
+                    record.update(name=name, library=path.name, sha256=library['sha256'], commit=args.commit)
+                    records.append(record)
+                    (out / 'checks.json').write_text(json.dumps(records, indent=2) + '\n')
+                    print(path.name, name, record['returncode'], flush=True)
+                    assert record['returncode'] == 0, record['stdout'] + record['stderr']
+            finally:
+                if library['platform'] == 'windows':
+                    subprocess.run([str(WINE / 'wineserver'), '-k'], env=env, capture_output=True)
+                    subprocess.run([str(WINE / 'wineserver'), '-w'], env=env, capture_output=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('action', choices=['build', 'check'])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--commit', required=True)
+    args = parser.parse_args()
+    assert len(args.commit) == 40
+    os.sched_setaffinity(0, set(range(16, 32)))
+    out = ROOT / 'final-startup' / args.commit
+    out.mkdir(parents=True, exist_ok=True)
+    (build if args.action == 'build' else check)(args, out)
