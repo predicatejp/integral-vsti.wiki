@@ -1,0 +1,13 @@
+import collections,datetime as dt,json,subprocess
+from pathlib import Path
+R=Path('<experiment>');p=R/'results/final-additional-rates-plan.json';plan=json.loads(p.read_text());row=plan['comparisons'][-1];assert row['platform']=='windows' and row['rate']==96000 and row['status']=='not_started_deadline'
+now=dt.datetime.now(dt.timezone.utc);deadline=dt.datetime(2026,11,14,8,4,tzinfo=dt.timezone.utc)
+previous=json.loads((R/'results/final-4736-windows-44100.json').read_text())['conditions'];duration=(dt.datetime.fromisoformat(previous['finished_utc'])-dt.datetime.fromisoformat(previous['started_utc'])).total_seconds();estimate=45+max(0,duration-45)*(96000/44100)+20
+assert now.timestamp()+estimate<deadline.timestamp(),(now,estimate,deadline)
+plan['deadline_adjustments']=[dict(old_deadline=plan['deadline'],new_deadline=deadline.isoformat(),decision_utc=now.isoformat(),reason='Parent extended the auxiliary-run cutoff after final publication preparation completed; user deadline remains 08:09:26 UTC.')]
+plan['deadline']=deadline.isoformat();row['scheduling_history']=[dict(row)];row.update(status='running',decision_utc=now.isoformat(),estimated_seconds=estimate,estimate_source='Completed Windows 44.1 kHz 10-block duration: keep nine five-second rests, scale other work by 96000/44100, add 20 seconds.')
+p.write_text(json.dumps(plan,indent=2)+'\n');name=Path(row['config']).stem;print('START',name,'estimate',estimate,'at',now.isoformat(),flush=True)
+with (R/(name+'.log')).open('w') as log:result=subprocess.run(['<python-venv>/bin/python',str(R/'experiment-windows.py'),'run',str(R/row['config'])],stdout=log,stderr=subprocess.STDOUT)
+row['returncode']=result.returncode;row['finished_utc']=dt.datetime.now(dt.timezone.utc).isoformat()
+if result.returncode:row['status']='failed';p.write_text(json.dumps(plan,indent=2)+'\n');raise SystemExit(result.returncode)
+data=json.loads((R/'results'/(name+'.json')).read_text());row.update(status='complete',result_counts=dict(collections.Counter(x['status'] for x in data['results'].values())),maximum_after=max(x['after']['mean'] for x in data['results'].values()));p.write_text(json.dumps(plan,indent=2)+'\n');print('DONE',row['result_counts'],row['maximum_after'],row['finished_utc'],flush=True)

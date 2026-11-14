@@ -1,0 +1,47 @@
+"""Authorized auxiliary rate comparisons, using existing frozen binaries only."""
+import collections
+import datetime as dt
+import json
+import subprocess
+import time
+from pathlib import Path
+ROOT=Path('<experiment>')
+PYTHON='<python-venv>/bin/python'
+DEADLINE=dt.datetime(2026,11,14,8,2,tzinfo=dt.timezone.utc)
+FINAL='4736ce6233de8d27d269f9c83d611aadffd61627'
+plan=[]
+for i,(rate,platform) in enumerate([(44100,'linux'),(44100,'windows'),(96000,'linux'),(96000,'windows')]):
+ name=f'final-4736-{platform}-{rate}'
+ config=dict(name=name,before=f'common-main-{platform}',after=f'o26-aligned-table-{platform}',blocks=10,seed=202611144101+i,rate=rate)
+ if platform=='windows':config['runner']='windows'
+ path=ROOT/(name+'.json');path.write_text(json.dumps(config,indent=2)+'\n')
+ plan.append(dict(platform=platform,rate=rate,config=path.name,status='planned'))
+record=dict(final_commit=FINAL,deadline=DEADLINE.isoformat(),comparisons=plan)
+manifest=ROOT/'results/final-additional-rates-plan.json'
+def save():manifest.write_text(json.dumps(record,indent=2)+'\n')
+save()
+for comparison in plan:
+ platform,rate=comparison['platform'],comparison['rate']
+ base=json.loads((ROOT/'results'/f'o26-aligned-table-{platform}.json').read_text())['conditions']
+ duration=(dt.datetime.fromisoformat(base['finished_utc'])-dt.datetime.fromisoformat(base['started_utc'])).total_seconds()
+ # Keep 45 seconds of required rests; scale measured/burn-in work with audio rate.
+ estimate=45+max(0,duration-29*5)/3*(rate/48000)+30
+ now=dt.datetime.now(dt.timezone.utc)
+ comparison.update(estimated_seconds=estimate,decision_utc=now.isoformat())
+ if now.timestamp()+estimate>DEADLINE.timestamp():
+  comparison['status']='not_started_deadline';save();print('SKIP',comparison,flush=True);continue
+ name=Path(comparison['config']).stem
+ runner='experiment-windows.py' if platform=='windows' else 'experiment.py'
+ comparison['status']='running';save();print('START',name,'estimated',estimate,flush=True)
+ with (ROOT/(name+'.log')).open('w') as log:
+  completed=subprocess.run([PYTHON,str(ROOT/runner),'run',str(ROOT/comparison['config'])],stdout=log,stderr=subprocess.STDOUT)
+ comparison['returncode']=completed.returncode
+ comparison['finished_utc']=dt.datetime.now(dt.timezone.utc).isoformat()
+ if completed.returncode:
+  comparison['status']='failed';save();raise SystemExit(completed.returncode)
+ data=json.loads((ROOT/'results'/(name+'.json')).read_text())
+ comparison['status']='complete'
+ comparison['result_counts']=dict(collections.Counter(row['status'] for row in data['results'].values()))
+ comparison['maximum_after']=max(row['after']['mean'] for row in data['results'].values())
+ save();print('DONE',name,comparison['result_counts'],comparison['maximum_after'],flush=True)
+print('FINISHED',manifest,flush=True)

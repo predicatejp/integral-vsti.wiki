@@ -1,0 +1,54 @@
+"""Independently audit the auxiliary 10-block, 44.1/96 kHz comparisons."""
+import hashlib
+import json
+import math
+import random
+from collections import Counter
+from pathlib import Path
+import numpy as np
+from scipy import stats
+ROOT=Path('<experiment>')
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def holm(ps):
+ order=np.argsort(ps,kind='stable'); values=np.minimum(1,np.maximum.accumulate(np.asarray(ps)[order]*np.arange(len(ps),0,-1)));result=np.empty(len(ps));result[order]=values;return result
+def close(a,b):return math.isclose(a,b,rel_tol=2e-10,abs_tol=2e-10)
+reviews=[]
+plan=json.loads((ROOT/'results/final-additional-rates-plan.json').read_text())
+for item in plan['comparisons']:
+ if item['status']!='complete':continue
+ name=Path(item['config']).stem;path=ROOT/'results'/(name+'.json');data=json.loads(path.read_text());conditions=data['conditions'];cfg=conditions['config'];blocks=data['blocks'];cases=conditions['cases']
+ assert cfg['blocks']==10 and len(blocks)==10 and len(cases)==41 and len(set(cases))==41
+ assert cfg['rate'] in [44100,96000] and cfg.get('buffer',256)==256 and cfg.get('cooldown',5)==5
+ assert conditions['affinity']==[0] and conditions['burn_in_min_ms']==10 and conditions['preparation_audio_seconds']==2 and conditions['audio_seconds']==4
+ rng=random.Random(cfg['seed']);before={case:[] for case in cases};after={case:[] for case in cases};audio={};gaps=[];burn=[]
+ for index,block in enumerate(blocks):
+  assert block['number']==index+1
+  expected=[(case,side) for case in cases for side in ['before','after']];rng.shuffle(expected)
+  assert [(run['case'],run['side']) for run in block['runs']]==expected
+  if index:gaps.append((block['started_ns']-blocks[index-1]['finished_ns'])/1e9);assert gaps[-1]>=5
+  end=block['started_ns']
+  for run in block['runs']:
+   assert end<=run['started_ns']<=run['finished_ns']<=block['finished_ns'];end=run['finished_ns']
+   assert run['burn_in_ns']>=10_000_000 and run['burn_in_cycles']>=1;burn.append(run['burn_in_ns']/1e6)
+   assert abs(run['ns']-run['measurement_ns']/(cfg['rate']*4))<=1e-6
+   (before if run['side']=='before' else after)[run['case']].append(run['ns'])
+   key=(run['case'],run['side']);value=(run['fingerprint'],run['peak'],run['rms'])
+   if key in audio:assert audio[key]==value
+   audio[key]=value
+ rows=[]
+ for case in cases:
+  b,a=np.asarray(before[case]),np.asarray(after[case]);delta=a-b;mean=delta.mean();sd=delta.std(ddof=1);se=sd/math.sqrt(10);t=mean/se;p=2*stats.t.sf(abs(t),9);half=stats.t.ppf(.975,9)*se
+  saved=data['results'][case]
+  assert close(t,saved['t']) and close(p,saved['p']) and close(mean,saved['difference']['mean'])
+  assert close(mean-half,saved['ci95'][0]) and close(mean+half,saved['ci95'][1])
+  assert audio[(case,'before')]==audio[(case,'after')]
+  rows.append(dict(case=case,mean_before=float(b.mean()),mean_after=float(a.mean()),difference=float(mean),t=float(t),df=9,p=float(p),ci95=[float(mean-half),float(mean+half)],audio_equal=True))
+ for row,p in zip(rows,holm([r['p'] for r in rows])):
+  row['p_holm']=float(p);row['status']='not_detected' if p>=.05 else ('faster' if row['difference']<0 else 'slower')
+  assert close(p,data['results'][row['case']]['p_holm']) and row['status']==data['results'][row['case']]['status']
+ for side,metadata in conditions['implementations'].items():
+  directory=ROOT/'binaries'/metadata['config']['name'];binary=directory/('standard.exe' if item['platform']=='windows' else 'standard')
+  assert sha(binary)==metadata['binary_sha256'] and sha(directory/'benchmarks/standard.rs')==metadata['harness_sha256']
+ reviews.append(dict(name=name,platform=item['platform'],rate=cfg['rate'],seed=cfg['seed'],blocks=10,executions=820,input_sha256=sha(path),counts=dict(Counter(r['status'] for r in rows)),before_max=max(r['mean_before'] for r in rows),after_max=max(r['mean_after'] for r in rows),within_200=sum(r['mean_after']<=200 for r in rows),minimum_cooldown=min(gaps),minimum_burn_in_ms=min(burn),rows=rows))
+(ROOT/'results/final-additional-rates-audit.json').write_text(json.dumps(dict(commit=plan['final_commit'],comparisons=reviews),indent=2)+'\n')
+print('Audited',len(reviews),'auxiliary comparisons')
