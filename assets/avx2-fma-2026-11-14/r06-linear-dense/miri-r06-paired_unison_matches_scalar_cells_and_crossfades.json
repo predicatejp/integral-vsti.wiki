@@ -1,0 +1,36 @@
+{
+  "command": [
+    "cargo",
+    "+nightly-2026-10-18",
+    "miri",
+    "test",
+    "--offline",
+    "--manifest-path",
+    "<experiment>/miri-r06/Cargo.toml",
+    "oscillator::wavetable::tests::paired_unison_matches_scalar_cells_and_crossfades",
+    "--",
+    "--exact",
+    "--test-threads=1"
+  ],
+  "environment": {
+    "CARGO_HOME": "<cargo-cache>",
+    "XDG_CACHE_HOME": "<miri-cache>",
+    "MIRIFLAGS": "-Zmiri-no-extra-rounding-error",
+    "RUSTFLAGS": "-C target-feature=+avx2,+fma"
+  },
+  "source_commit": "4ca55d9817fcbae1e228c943f739ffe4b948ea56",
+  "started_utc": "2026-11-14T05:05:43.204958+00:00",
+  "finished_utc": "2026-11-14T05:05:49.133163+00:00",
+  "seconds": 5.92822140455246,
+  "exit_code": 0,
+  "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ]
+}

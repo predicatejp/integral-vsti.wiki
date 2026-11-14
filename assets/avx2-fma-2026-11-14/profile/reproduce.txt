@@ -1,0 +1,10 @@
+基点: ba12d024181de0270be8b067b2f3d8b894181ebf
+C03: db9baadf9b87620d77db353b82427387226daf5b
+
+1. 基点のcheckoutをmain用とC03用に用意し、C03側だけc03-source.patchをgit applyする。
+2. 両側のbenchmarks/standard.rsへstandard.rs.txtを配置する。harness SHA256はf892a26295bb4ebaf56f6758d59a19eed917832102da5c9fad949a29350f5641。
+3. metadata.jsonの各commandでビルドする。mainには--cfg owned_parameter_api、C03には-C target-feature=+avx2,+fmaを付ける。
+4. Valgrind3.19.0で --tool=callgrind --collect-atstart=no --toggle-collect=counted_region を指定し、標準ハーネスの引数 48000 256 4 auto-reverb-mix 10 と 48000 256 4 slow-pad 10 で実行する。
+5. sourceモジュール帰属を再現する場合はC03側へ--dump-instr=yesを追加し、inline-attribution.py.txtの方法でaddr2lineのinline chainを復元する。
+
+共通ハーネスはAPIの型と既知候補indexの適応以外で標準音色・ノート・オートメーションを変えない。burn-in（最低1演奏・10ms以上）と最終音源の準備2秒は収集外。本測定4秒だけをcounted_regionで囲む。calls欄は収集外の再利用callsiteも含むため集計しない。

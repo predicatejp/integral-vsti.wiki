@@ -1,0 +1,32 @@
+diff --git a/src/envelope.rs b/src/envelope.rs
+index 4758cdf..c53e489 100644
+--- a/src/envelope.rs
++++ b/src/envelope.rs
+@@ -87,8 +87,8 @@ fn value_validated(
+         parameters.decay_ms,
+     );
+     let release = ramp(elapsed_ms - off, parameters.release_ms);
+-    (start * (1.0 - attack) + peak * attack)
+-        * ((1.0 - decay) + parameters.sustain * decay)
++    (peak - start).mul_add(attack, start)
++        * (parameters.sustain - 1.0).mul_add(decay, 1.0)
+         * (1.0 - release)
+ }
+ 
+@@ -265,14 +265,14 @@ impl Envelope {
+         self.state.current_value = match self.state.segment {
+             Segment::Attack => {
+                 let attack = ramp(time, parameters.attack_ms);
+-                self.state.start_value * (1.0 - attack) + peak * attack
++                (peak - self.state.start_value).mul_add(attack, self.state.start_value)
+             }
+             Segment::Decay => {
+                 let decay = ramp(
+                     time - parameters.attack_ms - parameters.hold_ms,
+                     parameters.decay_ms,
+                 );
+-                self.state.segment_value * ((1.0 - decay) + parameters.sustain * decay)
++                self.state.segment_value * (parameters.sustain - 1.0).mul_add(decay, 1.0)
+             }
+             Segment::Release => {
+                 self.state.segment_value

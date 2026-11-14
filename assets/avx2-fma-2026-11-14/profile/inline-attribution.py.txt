@@ -1,0 +1,101 @@
+import fcntl
+import json
+import re
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path('/tmp/integral-avx-20261114')
+P = ROOT / 'profile-dispatch'
+
+
+def resolve_id(text, values):
+    match = re.match(r'\((\d+)\)(?: (.*))?$', text)
+    if not match:
+        return text
+    index = int(match[1])
+    if match[2] is not None:
+        values[index] = match[2]
+    return values[index]
+
+
+def costs(path):
+    functions, objects = {}, {}
+    current_function = current_object = ''
+    address = 0
+    arc = False
+    counts = defaultdict(int)
+    for line in path.read_text().splitlines():
+        if line.startswith(('ob=', 'cob=')):
+            value = resolve_id(line.split('=', 1)[1], objects)
+            if line.startswith('ob='):
+                current_object = value
+        elif line.startswith(('fn=', 'cfn=')):
+            value = resolve_id(line.split('=', 1)[1], functions)
+            if line.startswith('fn='):
+                current_function = value
+        elif line.startswith('calls='):
+            arc = True
+        elif line and line[0] in '0123456789+-*':
+            parts = line.split()
+            if len(parts) != 3:
+                continue
+            value = parts[0]
+            if value != '*':
+                address = address + int(value, 0) if value[0] in '+-' else int(value, 0)
+            if not arc and current_object == str(P / 'c03/standard') and 'voice::Voice>::generate_' in current_function:
+                counts[address] += int(parts[2])
+            arc = False
+    return counts
+
+
+with open(ROOT / 'measurement.lock', 'a') as gate:
+    fcntl.flock(gate, fcntl.LOCK_SH)
+    per_case = {case: costs(P / f'c03-{case}-instr.callgrind') for case in ['auto-reverb-mix', 'slow-pad']}
+    addresses = sorted(set().union(*[set(rows) for rows in per_case.values()]))
+    result = subprocess.run(['taskset', '-c', '8-15', 'addr2line', '-a', '-f', '-C', '-i',
+                             '-e', str(P / 'c03/standard')],
+                            input=''.join(f'0x{address:x}\n' for address in addresses),
+                            text=True, capture_output=True, check=True)
+    (P / 'voice-inline-addresses.txt').write_text(result.stdout)
+    chains = {}
+    current = None
+    pending = []
+    for line in result.stdout.splitlines():
+        if re.fullmatch(r'0x[0-9a-f]+', line):
+            if current is not None:
+                chains[current] = list(zip(pending[::2], pending[1::2]))
+            current = int(line, 16)
+            pending = []
+        else:
+            pending.append(line)
+    if current is not None:
+        chains[current] = list(zip(pending[::2], pending[1::2]))
+    report = {}
+    for case, rows in per_case.items():
+        modules = defaultdict(int)
+        source_lines = defaultdict(int)
+        for address, ir in rows.items():
+            chain = chains[address]
+            own = next(((fn, path) for fn, path in chain if '/src/' in path and str(P / 'c03') in path), None)
+            if own is None:
+                modules['unresolved'] += ir
+                continue
+            fn, source = own
+            source = source.split('/src/', 1)[1]
+            module = source.split(':', 1)[0]
+            modules[module] += ir
+            source_lines[(module, source, fn)] += ir
+        report[case] = dict(
+            total_voice_ir=sum(rows.values()),
+            modules=[dict(module=m, ir=n, ir_per_sample=n/192000) for m,n in sorted(modules.items(), key=lambda x:-x[1])],
+            lines=[dict(module=m, source=s, function=f, ir=n, ir_per_sample=n/192000)
+                   for (m,s,f),n in sorted(source_lines.items(), key=lambda x:-x[1])],
+        )
+        print(case, 'voice Ir', sum(rows.values()), 'symbols', len(addresses))
+        for item in report[case]['modules']:
+            print(item['module'], round(item['ir_per_sample'],3))
+        print('Top lines')
+        for item in report[case]['lines'][:20]:
+            print(item['source'], round(item['ir_per_sample'],3), item['function'])
+    (P / 'voice-inline.json').write_text(json.dumps(report, indent=2) + '\n')

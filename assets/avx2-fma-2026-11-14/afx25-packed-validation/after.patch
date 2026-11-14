@@ -1,0 +1,36 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 60b5160..22e4065 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -238,6 +238,22 @@ impl Svf {
+     }
+ }
+ 
++#[inline]
++fn valid_stereo_input(samples: [f64; 2], parameters: &FilterParameters, sample_rate: f64) -> bool {
++    // SAFETY: 配布対象はAVX2対応x86_64。入力4値をレジスタへ配置し、ポインター参照は行わない。
++    let finite = unsafe {
++        use std::arch::x86_64::*;
++        let values = _mm256_set_pd(samples[1], samples[0], sample_rate, parameters.cutoff_hz);
++        let magnitudes = _mm256_andnot_pd(_mm256_set1_pd(-0.0), values);
++        _mm256_movemask_pd(_mm256_cmp_pd(
++            magnitudes,
++            _mm256_set1_pd(f64::MAX),
++            _CMP_LE_OQ,
++        )) == 15
++    };
++    finite & (sample_rate >= MIN_SAMPLE_RATE) & (0.5..=10.0).contains(&parameters.resonance_q)
++}
++
+ fn valid_input(sample: f64, parameters: &FilterParameters, sample_rate: f64) -> bool {
+     sample.is_finite()
+         & parameters.is_valid()
+@@ -292,7 +308,7 @@ impl Filter {
+             }
+             return samples;
+         }
+-        if !(valid_input(samples[0], parameters, sample_rate) & samples[1].is_finite()) {
++        if !valid_stereo_input(samples, parameters, sample_rate) {
+             return [0.0; 2];
+         }
+         let kind = filter_type as usize - 1;

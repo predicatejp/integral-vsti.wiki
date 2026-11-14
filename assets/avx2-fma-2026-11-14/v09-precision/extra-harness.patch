@@ -1,0 +1,19 @@
+--- a/benchmarks/standard.rs
++++ b/benchmarks/standard.rs
+@@ -240,6 +240,16 @@
+     ];
+     // 操作されることの多い連続量を、個別に4秒周期で往復させる。
+     for (name, phrase, settings, extra, index, low, high) in [
++        ("extra-auto-amp-attack", Phrase::Chord, PAD, &[][..], 1, 20.0, 1000.0),
++        ("extra-auto-amp-hold", Phrase::Chord, PAD, &[][..], 2, 0.0, 200.0),
++        ("extra-auto-amp-decay", Phrase::Chord, PAD, &[][..], 3, 20.0, 1000.0),
++        ("extra-auto-amp-sustain", Phrase::Chord, PAD, &[][..], 4, 0.1, 0.9),
++        ("extra-auto-amp-release", Phrase::Chord, PAD, &[][..], 5, 20.0, 1000.0),
++        ("extra-auto-cutoff-attack", Phrase::Chord, PAD, &[][..], 14, 20.0, 1000.0),
++        ("extra-auto-cutoff-hold", Phrase::Chord, PAD, &[][..], 15, 0.0, 200.0),
++        ("extra-auto-cutoff-decay", Phrase::Chord, PAD, &[][..], 16, 20.0, 1000.0),
++        ("extra-auto-cutoff-sustain", Phrase::Chord, PAD, &[][..], 17, 0.1, 0.9),
++        ("extra-auto-cutoff-release", Phrase::Chord, PAD, &[][..], 18, 20.0, 1000.0),
+         ("auto-cutoff", Phrase::Chord, CHORD, &[][..], 10, 1200., 4800.),
+         ("auto-resonance", Phrase::Chord, CHORD, &[], 11, 0.7, 2.5),
+         ("auto-cutoff-amount", Phrase::Chord, CHORD, &[], 19, 0., 2400.),

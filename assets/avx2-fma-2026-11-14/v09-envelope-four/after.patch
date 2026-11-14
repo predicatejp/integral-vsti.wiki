@@ -1,0 +1,114 @@
+diff --git a/src/envelope.rs b/src/envelope.rs
+index 4758cdf..1dbc996 100644
+--- a/src/envelope.rs
++++ b/src/envelope.rs
+@@ -120,6 +120,12 @@ struct EnvelopeState {
+     release_start_ms: f64,
+     /// 次の段境界までのサンプル数。設定変更時の0は次回生成での再計算を表す。
+     remaining: u64,
++    /// 現在の線形区間の先行計算。段境界より前の最大4サンプルだけ保持する。
++    cached_values: [f64; 4],
++    /// 次に使う先行値の位置。
++    cache_cursor: u8,
++    /// 有効な先行値の数。
++    cache_count: u8,
+     /// 検証・値計算に使用した設定、レート、ピーク。変更時だけ再検証する。
+     input: Option<(EnvelopeParameters, f64, f64)>,
+     /// 直近のノートオン時の値。attack中は固定する。
+@@ -150,6 +156,9 @@ impl Envelope {
+                 segment_value: 0.0,
+                 release_start_ms: 0.0,
+                 remaining: 0,
++                cached_values: [0.0; 4],
++                cache_cursor: 0,
++                cache_count: 0,
+                 input: None,
+                 start_value: 0.0,
+                 elapsed_samples: 0,
+@@ -252,34 +261,55 @@ impl Envelope {
+         }
+     }
+ 
+-    /// 元のvalue_validatedと同じ演算順で、現在段の1つのランプだけを求める。
++    /// 元式の演算順を保ち、現在段の最大4サンプルを先行計算する。
+     #[inline]
+     fn update_segment_sample(&mut self) {
+         if self.state.segment == Segment::Constant {
+             return;
+         }
+-        let Some((parameters, sample_rate, peak)) = self.state.input else {
+-            return;
+-        };
+-        let time = self.state.elapsed_samples as f64 / sample_rate * 1000.0;
+-        self.state.current_value = match self.state.segment {
+-            Segment::Attack => {
+-                let attack = ramp(time, parameters.attack_ms);
+-                self.state.start_value * (1.0 - attack) + peak * attack
+-            }
+-            Segment::Decay => {
+-                let decay = ramp(
+-                    time - parameters.attack_ms - parameters.hold_ms,
+-                    parameters.decay_ms,
+-                );
+-                self.state.segment_value * ((1.0 - decay) + parameters.sustain * decay)
+-            }
+-            Segment::Release => {
+-                self.state.segment_value
+-                    * (1.0 - ramp(time - self.state.release_start_ms, parameters.release_ms))
++        if self.state.cache_cursor == self.state.cache_count {
++            let Some((parameters, sample_rate, peak)) = self.state.input else {
++                return;
++            };
++            let count = self.state.remaining.min(4) as usize;
++            let elapsed = self.state.elapsed_samples;
++            let segment = self.state.segment;
++            let start = self.state.start_value;
++            let segment_value = self.state.segment_value;
++            let release_start = self.state.release_start_ms;
++            let current = self.state.current_value;
++            let calculate = |offset| {
++                let time = elapsed.saturating_add(offset) as f64 / sample_rate * 1000.0;
++                match segment {
++                    Segment::Attack => {
++                        let attack = ramp(time, parameters.attack_ms);
++                        start * (1.0 - attack) + peak * attack
++                    }
++                    Segment::Decay => {
++                        let decay = ramp(
++                            time - parameters.attack_ms - parameters.hold_ms,
++                            parameters.decay_ms,
++                        );
++                        segment_value * ((1.0 - decay) + parameters.sustain * decay)
++                    }
++                    Segment::Release => {
++                        segment_value * (1.0 - ramp(time - release_start, parameters.release_ms))
++                    }
++                    Segment::Constant => current,
++                }
++            };
++            if count == 4 {
++                self.state.cached_values = [0, 1, 2, 3].map(calculate);
++            } else {
++                for offset in 0..count {
++                    self.state.cached_values[offset] = calculate(offset as u64);
++                }
+             }
+-            Segment::Constant => self.state.current_value,
+-        };
++            self.state.cache_cursor = 0;
++            self.state.cache_count = count as u8;
++        }
++        self.state.current_value = self.state.cached_values[self.state.cache_cursor as usize];
++        self.state.cache_cursor += 1;
+     }
+ 
+     pub fn is_active(&self) -> bool {
+@@ -287,6 +317,8 @@ impl Envelope {
+     }
+ 
+     fn refresh_value(&mut self) {
++        self.state.cache_cursor = 0;
++        self.state.cache_count = 0;
+         let Some((parameters, sample_rate, peak)) = self.state.input else {
+             return;
+         };

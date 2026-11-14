@@ -28,4 +28,6 @@ rustc --edition=2024 -C opt-level=3 -C codegen-units=16 -C target-feature=+avx2,
 rustc --edition=2024 -C opt-level=3 -C codegen-units=1 -C target-feature=+avx2,+fma --crate-type lib --emit=asm filter-stereo-asm.rs
 ```
 
+全41ケースの速度比較では2短縮・15差未検出・24悪化となり、不採用。Saw Chords約+16ns、Slow Pad約+12.8ns、auto Pan約+24.5ns。実際のVoice関数を確認すると、未使用段の`flatten()`走査がscalar iteratorとして残っていた。stack確保/参照の増大は認められなかった。[原因の命令比較とAFX24](AVX2-FMA-afx24-precision-2026-11-14)に抜粋を示す。
+
 [調査の索引](AVX2-FMA-2026-11-14)

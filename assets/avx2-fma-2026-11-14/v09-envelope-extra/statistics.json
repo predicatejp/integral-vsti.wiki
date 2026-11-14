@@ -1,0 +1,597 @@
+{
+  "conditions": {
+    "config": {
+      "name": "v09-envelope-extra",
+      "before": "v09-envelope-extra-before",
+      "after": "v09-envelope-extra-after",
+      "cases": [
+        "extra-auto-amp-attack",
+        "extra-auto-amp-hold",
+        "extra-auto-amp-decay",
+        "extra-auto-amp-sustain",
+        "extra-auto-amp-release",
+        "extra-auto-cutoff-attack",
+        "extra-auto-cutoff-hold",
+        "extra-auto-cutoff-decay",
+        "extra-auto-cutoff-sustain",
+        "extra-auto-cutoff-release"
+      ],
+      "blocks": 10,
+      "seed": 614509
+    },
+    "started_utc": "2026-11-14T05:53:49.386415+00:00",
+    "finished_utc": "2026-11-14T05:55:17.080529+00:00",
+    "platform": "Linux-6.1.0-41-amd64-x86_64-with-glibc2.36",
+    "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-14900K\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      52%\nCPU max MHz:                             6000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6374.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               896 KiB (24 instances)\nL1i cache:                               1.3 MiB (24 instances)\nL2 cache:                                32 MiB (12 instances)\nL3 cache:                                36 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+    "affinity": [
+      0
+    ],
+    "preparation_audio_seconds": 2,
+    "audio_seconds": 4,
+    "burn_in_min_ms": 10,
+    "scipy": "1.17.1",
+    "numpy": "2.4.6",
+    "cases": [
+      "extra-auto-amp-attack",
+      "extra-auto-amp-hold",
+      "extra-auto-amp-decay",
+      "extra-auto-amp-sustain",
+      "extra-auto-amp-release",
+      "extra-auto-cutoff-attack",
+      "extra-auto-cutoff-hold",
+      "extra-auto-cutoff-decay",
+      "extra-auto-cutoff-sustain",
+      "extra-auto-cutoff-release"
+    ],
+    "implementations": {
+      "before": {
+        "config": {
+          "name": "v09-envelope-extra-before",
+          "tree": "<experiment>/baseline",
+          "flags": [
+            "-C",
+            "target-feature=+avx2,+fma"
+          ]
+        },
+        "command": [
+          "rustc",
+          "--edition=2024",
+          "-D",
+          "warnings",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "panic=abort",
+          "-C",
+          "codegen-units=16",
+          "-C",
+          "target-feature=+avx2,+fma",
+          "benchmarks/standard.rs",
+          "-o",
+          "<experiment>/binaries/v09-envelope-extra-before/standard"
+        ],
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+        "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+        "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+        "harness_sha256": "33fdc872f081a837b42cf66596c2f5cc35f51b11e7f8d2a0e139949533e671ea",
+        "binary_sha256": "96e697af44c98656a15536f69e34dc784b9daa814c9f0c7ce192b77695c21d02",
+        "harness_note": "\u6a19\u6e9641\u30b1\u30fc\u30b9\u306e\u5b9a\u7fa9\u3092\u7dad\u6301\u3057\u305f\u5225fixture\u3078AHDSR\u6bcesample automation10\u30b1\u30fc\u30b9\u3092\u8ffd\u52a0\u3002\u6027\u80fd\u6bd4\u8f03\u306f\u8ffd\u52a010\u30b1\u30fc\u30b9\u3060\u3051\u3092\u9078\u3076\u3002"
+      },
+      "after": {
+        "config": {
+          "name": "v09-envelope-extra-after",
+          "tree": "<experiment>/effects-envelope-four",
+          "flags": [
+            "-C",
+            "target-feature=+avx2,+fma"
+          ]
+        },
+        "command": [
+          "rustc",
+          "--edition=2024",
+          "-D",
+          "warnings",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "panic=abort",
+          "-C",
+          "codegen-units=16",
+          "-C",
+          "target-feature=+avx2,+fma",
+          "benchmarks/standard.rs",
+          "-o",
+          "<experiment>/binaries/v09-envelope-extra-after/standard"
+        ],
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+        "commit": "8a68056f5c937bb1b233b64f81cc67f14e393c45",
+        "source_sha256": "b67dbdba434e853d5eaf65798888e81ee4bbfabfca9486683959d73d42ffc0a1",
+        "harness_sha256": "33fdc872f081a837b42cf66596c2f5cc35f51b11e7f8d2a0e139949533e671ea",
+        "binary_sha256": "192f7a3277a464da656d31ff9455feb4f3a4a0d5e0ec8194b58f9a9c121f9c57",
+        "harness_note": "\u6a19\u6e9641\u30b1\u30fc\u30b9\u306e\u5b9a\u7fa9\u3092\u7dad\u6301\u3057\u305f\u5225fixture\u3078AHDSR\u6bcesample automation10\u30b1\u30fc\u30b9\u3092\u8ffd\u52a0\u3002\u6027\u80fd\u6bd4\u8f03\u306f\u8ffd\u52a010\u30b1\u30fc\u30b9\u3060\u3051\u3092\u9078\u3076\u3002"
+      }
+    }
+  },
+  "results": {
+    "extra-auto-amp-attack": {
+      "blocks": 10,
+      "before": {
+        "mean": 359.1703188,
+        "sd": 0.6971150135839711,
+        "median": 359.1002995,
+        "min": 358.175073,
+        "max": 360.30201
+      },
+      "after": {
+        "mean": 406.4933981,
+        "sd": 3.8962158512897975,
+        "median": 404.8675445,
+        "min": 403.009073,
+        "max": 413.585172
+      },
+      "difference": {
+        "mean": 47.3230793,
+        "sd": 3.798421423327123,
+        "median": 45.52755449999998,
+        "min": 43.962537,
+        "max": 53.513442999999995
+      },
+      "differences_ns": [
+        43.962537,
+        46.123707999999965,
+        53.513442999999995,
+        46.44512500000002,
+        44.77902599999999,
+        44.92218300000002,
+        44.14547900000002,
+        53.283162000000004,
+        51.124729,
+        44.931400999999994
+      ],
+      "df": 9,
+      "t": 39.39760753289085,
+      "p": 2.174552348540061e-11,
+      "ci95": [
+        44.60585230303602,
+        50.04030629696398
+      ],
+      "shapiro_p": 0.008894374362743134,
+      "lag1": 0.007276665647271416,
+      "p_holm": 1.3047314091240368e-10,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-amp-hold": {
+      "blocks": 10,
+      "before": {
+        "mean": 358.8277276,
+        "sd": 1.3876202938683821,
+        "median": 358.56217200000003,
+        "min": 357.055245,
+        "max": 361.800115
+      },
+      "after": {
+        "mean": 405.2691171,
+        "sd": 11.262370411668874,
+        "median": 400.46529699999996,
+        "min": 398.910703,
+        "max": 431.305505
+      },
+      "difference": {
+        "mean": 46.4413895,
+        "sd": 11.28248980917389,
+        "median": 41.98229699999999,
+        "min": 37.137181999999996,
+        "max": 72.17325
+      },
+      "differences_ns": [
+        44.27655199999998,
+        37.137181999999996,
+        41.68573399999997,
+        38.821484,
+        61.729040999999995,
+        72.17325,
+        41.80662000000001,
+        43.72029200000003,
+        40.90576600000003,
+        42.15797399999997
+      ],
+      "df": 9,
+      "t": 13.01668080423301,
+      "p": 3.840461958304972e-07,
+      "ci95": [
+        38.37038249846381,
+        54.51239650153619
+      ],
+      "shapiro_p": 0.001343766528784722,
+      "lag1": 0.2724250931874877,
+      "p_holm": 1.7402509170430587e-06,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-amp-decay": {
+      "blocks": 10,
+      "before": {
+        "mean": 358.1375738,
+        "sd": 2.1196573714064035,
+        "median": 357.559789,
+        "min": 356.895594,
+        "max": 364.062187
+      },
+      "after": {
+        "mean": 398.3075572,
+        "sd": 1.0698480929319731,
+        "median": 398.1101195,
+        "min": 396.893948,
+        "max": 400.227479
+      },
+      "difference": {
+        "mean": 40.16998340000001,
+        "sd": 1.7827508018455316,
+        "median": 40.09067999999999,
+        "min": 36.16529200000002,
+        "max": 42.397828000000004
+      },
+      "differences_ns": [
+        38.98350000000005,
+        42.397828000000004,
+        40.69537500000001,
+        39.78385400000002,
+        40.19220899999999,
+        36.16529200000002,
+        39.85754700000001,
+        42.14187999999996,
+        39.98915099999999,
+        41.49319800000001
+      ],
+      "df": 9,
+      "t": 71.25428914891111,
+      "p": 1.06764064091071e-13,
+      "ci95": [
+        38.89468030227506,
+        41.44528649772495
+      ],
+      "shapiro_p": 0.25788871735266916,
+      "lag1": -0.058088162698098474,
+      "p_holm": 9.608765768196391e-13,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-amp-sustain": {
+      "blocks": 10,
+      "before": {
+        "mean": 358.16069,
+        "sd": 25.0483403308473,
+        "median": 349.963859,
+        "min": 348.956943,
+        "max": 429.346948
+      },
+      "after": {
+        "mean": 389.0173851,
+        "sd": 0.5807040202423769,
+        "median": 389.06316949999996,
+        "min": 387.946964,
+        "max": 389.745641
+      },
+      "difference": {
+        "mean": 30.856695099999985,
+        "sd": 25.153376426218145,
+        "median": 39.092817999999994,
+        "min": -40.55848400000002,
+        "max": 40.355489999999975
+      },
+      "differences_ns": [
+        34.345214,
+        40.355489999999975,
+        -40.55848400000002,
+        39.95530699999995,
+        37.75193200000001,
+        38.92960999999997,
+        38.73758899999996,
+        39.25602600000002,
+        40.10826099999997,
+        39.68600600000002
+      ],
+      "df": 9,
+      "t": 3.8792977900036143,
+      "p": 0.003735401448053489,
+      "ci95": [
+        12.863053565025119,
+        48.85033663497485
+      ],
+      "shapiro_p": 4.2801452957762453e-07,
+      "lag1": -0.15783245564364168,
+      "p_holm": 0.005040384058567252,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-amp-release": {
+      "blocks": 10,
+      "before": {
+        "mean": 336.52864900000003,
+        "sd": 1.8404689610379135,
+        "median": 335.6609975,
+        "min": 335.040313,
+        "max": 340.935203
+      },
+      "after": {
+        "mean": 366.9810115,
+        "sd": 0.8353179484002526,
+        "median": 366.9531225,
+        "min": 365.632505,
+        "max": 368.593401
+      },
+      "difference": {
+        "mean": 30.452362499999985,
+        "sd": 2.102982967988889,
+        "median": 30.794044500000012,
+        "min": 25.941869999999994,
+        "max": 33.20600499999995
+      },
+      "differences_ns": [
+        30.25912999999997,
+        25.941869999999994,
+        32.13606699999997,
+        30.29881800000004,
+        28.290239999999983,
+        33.20600499999995,
+        31.289270999999985,
+        31.687770999999998,
+        29.720150999999987,
+        31.694301999999993
+      ],
+      "df": 9,
+      "t": 45.79153854260224,
+      "p": 5.6518960245430444e-12,
+      "ci95": [
+        28.94797911071045,
+        31.95674588928952
+      ],
+      "shapiro_p": 0.4096018202562804,
+      "lag1": -0.2839902124711677,
+      "p_holm": 3.956327217180131e-11,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-cutoff-attack": {
+      "blocks": 10,
+      "before": {
+        "mean": 344.1865062,
+        "sd": 0.8422176366856768,
+        "median": 344.155359,
+        "min": 342.793094,
+        "max": 345.681552
+      },
+      "after": {
+        "mean": 385.1600983,
+        "sd": 9.800915109967265,
+        "median": 382.017216,
+        "min": 381.200234,
+        "max": 412.922885
+      },
+      "difference": {
+        "mean": 40.97359210000001,
+        "sd": 9.840765962475771,
+        "median": 38.29017500000003,
+        "min": 35.51868200000001,
+        "max": 68.77065099999999
+      },
+      "differences_ns": [
+        36.60650500000003,
+        38.28151100000002,
+        68.77065099999999,
+        39.28886399999999,
+        38.298839000000044,
+        35.51868200000001,
+        38.69577600000002,
+        37.46205199999997,
+        39.43683800000002,
+        37.37620300000003
+      ],
+      "df": 9,
+      "t": 13.166645304720166,
+      "p": 3.4805018340861174e-07,
+      "ci95": [
+        33.93393220870192,
+        48.013251991298105
+      ],
+      "shapiro_p": 2.4595402691894412e-06,
+      "lag1": -0.07168880126799893,
+      "p_holm": 1.7402509170430587e-06,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-cutoff-hold": {
+      "blocks": 10,
+      "before": {
+        "mean": 354.4050886,
+        "sd": 24.403865786728577,
+        "median": 346.60988299999997,
+        "min": 345.732281,
+        "max": 423.831026
+      },
+      "after": {
+        "mean": 387.4036558,
+        "sd": 2.2911566029864017,
+        "median": 386.544516,
+        "min": 385.394443,
+        "max": 392.813578
+      },
+      "difference": {
+        "mean": 32.998567200000004,
+        "sd": 25.203121466475373,
+        "median": 40.116262999999975,
+        "min": -38.436582999999985,
+        "max": 45.91451000000001
+      },
+      "differences_ns": [
+        39.974650999999994,
+        38.357083000000046,
+        -38.436582999999985,
+        45.91451000000001,
+        40.82472899999999,
+        41.149157,
+        38.63201600000002,
+        40.257874999999956,
+        39.71012999999999,
+        43.602104
+      ],
+      "df": 9,
+      "t": 4.1403852301759505,
+      "p": 0.002520192029283626,
+      "ci95": [
+        14.969340206939343,
+        51.027794193060664
+      ],
+      "shapiro_p": 9.876152843093496e-07,
+      "lag1": -0.16077506957647095,
+      "p_holm": 0.005040384058567252,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-cutoff-decay": {
+      "blocks": 10,
+      "before": {
+        "mean": 348.2721047,
+        "sd": 0.7080194344865749,
+        "median": 348.235643,
+        "min": 346.955047,
+        "max": 349.402573
+      },
+      "after": {
+        "mean": 388.5948136,
+        "sd": 1.951092709577448,
+        "median": 388.647758,
+        "min": 385.971943,
+        "max": 393.33587
+      },
+      "difference": {
+        "mean": 40.322708899999995,
+        "sd": 1.8549589089789984,
+        "median": 40.19340149999999,
+        "min": 36.98300499999999,
+        "max": 44.54191700000001
+      },
+      "differences_ns": [
+        39.49982799999998,
+        40.854134999999985,
+        40.52405699999997,
+        39.713156000000026,
+        40.394619999999975,
+        36.98300499999999,
+        40.873635999999976,
+        44.54191700000001,
+        39.85055199999999,
+        39.99218300000001
+      ],
+      "df": 9,
+      "t": 68.74093055901021,
+      "p": 1.4741831917389586e-13,
+      "ci95": [
+        38.99575123417006,
+        41.64966656582993
+      ],
+      "shapiro_p": 0.058852835996005076,
+      "lag1": -0.06940117107696407,
+      "p_holm": 1.179346553391167e-12,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-cutoff-sustain": {
+      "blocks": 10,
+      "before": {
+        "mean": 350.5489891,
+        "sd": 1.650472703745981,
+        "median": 350.1461225,
+        "min": 348.989766,
+        "max": 354.805016
+      },
+      "after": {
+        "mean": 391.419849,
+        "sd": 0.7192931748961795,
+        "median": 391.295841,
+        "min": 390.221474,
+        "max": 392.429151
+      },
+      "difference": {
+        "mean": 40.8708599,
+        "sd": 1.756045771887478,
+        "median": 41.3842995,
+        "min": 36.35262499999999,
+        "max": 42.74702100000002
+      },
+      "differences_ns": [
+        40.93821399999996,
+        42.07384400000001,
+        40.53728100000001,
+        41.565427,
+        42.74702100000002,
+        36.35262499999999,
+        41.53689099999997,
+        41.231708000000026,
+        40.088359000000025,
+        41.63722899999999
+      ],
+      "df": 9,
+      "t": 73.60002186886234,
+      "p": 7.980313085339483e-14,
+      "ci95": [
+        39.614660429879706,
+        42.12705937012029
+      ],
+      "shapiro_p": 0.007828798841330102,
+      "lag1": -0.4150783525395855,
+      "p_holm": 7.980313085339483e-13,
+      "audio_same": true,
+      "status": "slower"
+    },
+    "extra-auto-cutoff-release": {
+      "blocks": 10,
+      "before": {
+        "mean": 362.6295109,
+        "sd": 24.30889540250672,
+        "median": 354.947922,
+        "min": 354.289568,
+        "max": 431.796599
+      },
+      "after": {
+        "mean": 404.4766181,
+        "sd": 1.6767409116738132,
+        "median": 404.02576550000003,
+        "min": 402.527979,
+        "max": 408.010651
+      },
+      "difference": {
+        "mean": 41.847107199999996,
+        "sd": 25.039265985934662,
+        "median": 49.250463499999995,
+        "min": -29.26862,
+        "max": 52.45129700000001
+      },
+      "differences_ns": [
+        49.84281200000004,
+        49.05671799999999,
+        50.09127599999999,
+        47.33552100000003,
+        -29.26862,
+        48.58577599999995,
+        52.45129700000001,
+        48.58301,
+        52.349072999999976,
+        49.444209
+      ],
+      "df": 9,
+      "t": 5.284986082082695,
+      "p": 0.0005037653470965253,
+      "ci95": [
+        23.935095356525274,
+        59.75911904347472
+      ],
+      "shapiro_p": 4.983471151498952e-07,
+      "lag1": -0.07543271962678304,
+      "p_holm": 0.001511296041289576,
+      "audio_same": true,
+      "status": "slower"
+    }
+  }
+}

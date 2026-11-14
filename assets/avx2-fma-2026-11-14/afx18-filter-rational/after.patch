@@ -1,0 +1,29 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 60b5160..e93d593 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -147,7 +147,7 @@ impl Svf {
+                 }
+                 cached.g
+             }
+-            _ => (std::f64::consts::PI * (cutoff_hz / sample_rate)).tan(),
++            _ => prewarp(std::f64::consts::PI * (cutoff_hz / sample_rate)),
+         };
+         let damping = 1.0 / parameters.resonance_q;
+         let coefficients = SvfCoefficients {
+@@ -238,6 +238,15 @@ impl Svf {
+     }
+ }
+ 
++/// 5段の有限連分数を展開したtan近似。入力は0〜pi*20000/44100。
++#[inline]
++fn prewarp(x: f64) -> f64 {
++    let z = x * x;
++    let numerator = z.mul_add(1.0, -105.0).mul_add(z, 945.0);
++    let denominator = z.mul_add(15.0, -420.0).mul_add(z, 945.0);
++    x * numerator / denominator
++}
++
+ fn valid_input(sample: f64, parameters: &FilterParameters, sample_rate: f64) -> bool {
+     sample.is_finite()
+         & parameters.is_valid()

@@ -1,0 +1,41 @@
+{
+  "base": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+  "reviewed_commit": "2f5663e75e6a1d984da52cd17a966c3ee2584efe",
+  "source_sha256": {
+    "src/oscillator.rs": "0fed0e2dcb074ed97febc066a0e21fe74ea898f1ddba092e1e98d21173f8548a",
+    "src/oscillator/wavetable.rs": "6d21eaaf1e9217dca9c33e16142b570f0595cb2b19d970de005f832977cca900",
+    "src/voice.rs": "40246a490733c579ded1cdd40b6711e3c402a769923d3f11547abbd981310613",
+    "src/parameters.rs": "969ee9285ef257565fe1a98fa2a1f32f2cd99444baab0afebe697f3267a6f834",
+    "src/synth.rs": "59efa950a3aad71452dd2ecdbdb3d694915986eb56faf60ea85c1ca111feffda",
+    "src/plugin.rs": "72f160cdb1f94cc50a43e6e173c867620999341012cfc0b971ba0306e7a8e79b",
+    "benchmarks/standard.rs": "5670990d8adebe34bf5fa7237607e6df477f20044a0694941fc3621b23ba899d",
+    "scripts/bench-standard.py": "d62fcea120bc53be44d95cda592129825453a8f1fc1d195228966718ef3e65d0",
+    "scripts/generate-wavetables.py": "d9f50bfb6f6940d32798e960a510ecb333cc2ffdae6d30e7f09a3cd74a7d6638"
+  },
+  "findings": [],
+  "table_validation": {
+    "base": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+    "reviewed_commit": "2f5663e75e6a1d984da52cd17a966c3ee2584efe",
+    "coefficient_count": 2012900,
+    "old_bytes": 8051600,
+    "new_bytes": 16103200,
+    "bit_exact_widening": true,
+    "tables": 81,
+    "offsets_doubled": true,
+    "all_cell_bounds_match": true,
+    "base_blob_sha256": "6dc4bf38112bc132bc11e9356f32b7e55fa01c3b7409662717a8b544ff78ea45",
+    "reviewed_blob_sha256": "159297928423a32f09a91cc875405e4f003f2c485b44546a5a386899ad789158",
+    "all_coefficients_finite": true
+  },
+  "checks": [
+    "All 2012900 finite coefficients are the exact f64 widening of prior f32 values; 81 offsets and endpoints match the doubled stride.",
+    "AVX unpack/extract yields c0=[a0,b0],c1=[a1,b1],c2=[a2,b2],c3=[a3,b3]; original Horner operation order is retained.",
+    "phase_modulated writes occur in new(false) and set_phase_modulation only. Inputs0/1 match depths0/1; input2 stays false. Zero-crossing invalidation is retained.",
+    "NoteOn/Off, stop/reset, rate changes and Poly expansion preserve the input flag contract. Expanded voices receive current depths.",
+    "Full setters remain at processing entry and Program load; known-candidate setter sees only COUNT indices after stripping Program/Pitch bits.",
+    "Note boundaries refresh local snapshots; no-output/f32/f64/zero-sample paths share the same updater. Stopped flush still updates the stored controls before next full delivery.",
+    "Borrowed arrays are not retained. ParameterChanges preserves NaN inequality and signed-zero equality. No component State or synchronization is added.",
+    "Common benchmark adapter changes call types and passes existing scenario index only; note/automation timing and musical settings remain common. Each side cfg and compiler command are stored.",
+    "Benchmark owned_parameter_api compatibility is isolated to benchmark calls; all production callers use borrowed arrays and the selected candidate API."
+  ]
+}

@@ -1,0 +1,42 @@
+diff --git a/src/envelope.rs b/src/envelope.rs
+index 4758cdf..0d05287 100644
+--- a/src/envelope.rs
++++ b/src/envelope.rs
+@@ -122,6 +122,8 @@ struct EnvelopeState {
+     remaining: u64,
+     /// 検証・値計算に使用した設定、レート、ピーク。変更時だけ再検証する。
+     input: Option<(EnvelopeParameters, f64, f64)>,
++    /// Sample duration in milliseconds, refreshed with validated input.
++    milliseconds_per_sample: f64,
+     /// 直近のノートオン時の値。attack中は固定する。
+     start_value: f64,
+     /// 直近のノートオンから次サンプルまでのサンプル数。
+@@ -151,6 +153,7 @@ impl Envelope {
+                 release_start_ms: 0.0,
+                 remaining: 0,
+                 input: None,
++                milliseconds_per_sample: 0.0,
+                 start_value: 0.0,
+                 elapsed_samples: 0,
+                 note_off_sample: None,
+@@ -182,6 +185,7 @@ impl Envelope {
+             return false;
+         }
+         self.state.input = Some(input);
++        self.state.milliseconds_per_sample = 1000.0 / sample_rate;
+         true
+     }
+ 
+@@ -258,10 +262,10 @@ impl Envelope {
+         if self.state.segment == Segment::Constant {
+             return;
+         }
+-        let Some((parameters, sample_rate, peak)) = self.state.input else {
++        let Some((parameters, _, peak)) = self.state.input else {
+             return;
+         };
+-        let time = self.state.elapsed_samples as f64 / sample_rate * 1000.0;
++        let time = self.state.elapsed_samples as f64 * self.state.milliseconds_per_sample;
+         self.state.current_value = match self.state.segment {
+             Segment::Attack => {
+                 let attack = ramp(time, parameters.attack_ms);

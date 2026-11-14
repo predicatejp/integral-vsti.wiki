@@ -1,0 +1,40 @@
+diff --git a/src/chorus.rs b/src/chorus.rs
+index 1dc86dd..e82d8cc 100644
+--- a/src/chorus.rs
++++ b/src/chorus.rs
+@@ -160,7 +160,20 @@ impl Chorus {
+         self.state.cosine = [self.state.half[0][1], -self.state.half[1][1]];
+     }
+ 
++    #[inline(never)]
+     pub fn process_sample(&mut self, input: [f64; 2]) -> [f64; 2] {
++        self.process_one_sample(input)
++    }
++
++    /// 定常設定の系列だけ本体をloopへ展開し、状態・係数の再読込みを抑える。
++    pub fn process_samples(&mut self, samples: &mut [[f64; 2]]) {
++        for sample in samples {
++            *sample = self.process_one_sample(*sample);
++        }
++    }
++
++    #[inline(always)]
++    fn process_one_sample(&mut self, input: [f64; 2]) -> [f64; 2] {
+         debug_assert!(
+             self.state.sample_rate >= 44100.0,
+             "prepare before processing"
+diff --git a/src/effects.rs b/src/effects.rs
+index cce1326..02e135b 100644
+--- a/src/effects.rs
++++ b/src/effects.rs
+@@ -161,9 +161,7 @@ impl Effect {
+                 return;
+             }
+             EffectType::Chorus => {
+-                for sample in samples {
+-                    *sample = self.state.chorus.process_sample(*sample);
+-                }
++                self.state.chorus.process_samples(samples);
+                 self.state.started = true;
+                 return;
+             }

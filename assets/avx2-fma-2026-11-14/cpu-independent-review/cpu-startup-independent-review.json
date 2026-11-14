@@ -1,0 +1,22 @@
+{
+  "reviewed_commit": "a4b32e68dea2d222cd495cdde29d994061ce7429",
+  "reviewed_files": {
+    "src/cpu.rs": {
+      "sha256": "01e2aa25d51564534106b48280397c75bcc3a03e8c735720abf3b09eb68e7449",
+      "workspace_identical": true
+    },
+    "src/lib.rs": {
+      "sha256": "b6e8848d89ff71b05b9654e3ba8e357b6936ca54c2708cf23b3d2b2d5d1b6e3d",
+      "workspace_identical": true
+    }
+  },
+  "required_fixes": [],
+  "result": "検出前の命令、CPU/OS判定順、Linux/Windows ABI、unwind metadataと既存の全ライブラリロード結果が整合。修正が必要な不備なし。",
+  "evidence": "cpu-startup-independent-evidence.json",
+  "references": [
+    "https://doc.rust-lang.org/reference/inline-assembly.html#rules-for-naked-inline-assembly",
+    "https://blog.rust-lang.org/2025/07/03/stabilizing-naked-functions/",
+    "https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-170",
+    "https://learn.microsoft.com/en-us/cpp/build/prolog-and-epilog?view=msvc-170"
+  ]
+}

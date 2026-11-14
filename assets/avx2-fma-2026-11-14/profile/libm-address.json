@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/tmp/integral-avx-20261114/profiling-tools/valgrind/usr/bin/valgrind",
+    "--tool=callgrind",
+    "--collect-atstart=no",
+    "--callgrind-out-file=/tmp/integral-avx-20261114/profile-dispatch/libm-address.callgrind",
+    "/tmp/integral-avx-20261114/profile-dispatch/libm-address"
+  ],
+  "stdout": "tan /lib/x86_64-linux-gnu/libm.so.6 0x71ac0\nexp2 /lib/x86_64-linux-gnu/libm.so.6 0x393d0\nmemcpy /lib/x86_64-linux-gnu/libc.so.6 0x152a80\nmemmove /lib/x86_64-linux-gnu/libc.so.6 0x152a80\nmemset /lib/x86_64-linux-gnu/libc.so.6 0x153480\n",
+  "stderr": "==10== Callgrind, a call-graph generating cache profiler\n==10== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.\n==10== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info\n==10== Command: /tmp/integral-avx-20261114/profile-dispatch/libm-address\n==10== \n==10== For interactive control, run 'callgrind_control -h'.\n==10== \n==10== Events    : Ir\n==10== Collected : 0\n==10== \n==10== I   refs:      0\n",
+  "returncode": 0
+}

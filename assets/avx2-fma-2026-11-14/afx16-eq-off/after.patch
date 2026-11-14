@@ -1,0 +1,17 @@
+diff --git a/src/synth.rs b/src/synth.rs
+index 88d08c7..acc04e1 100644
+--- a/src/synth.rs
++++ b/src/synth.rs
+@@ -481,7 +481,11 @@ impl Synthesizer {
+         }
+         let sum = self.mix_sample();
+         let processed = self.state.effects.process_sample(sum);
+-        let equalized = self.state.eq.process_sample(processed);
++        let equalized = if self.state.eq.enabled() {
++            self.state.eq.process_sample(processed)
++        } else {
++            processed
++        };
+         self.state
+             .limiter
+             .process_sample(equalized)

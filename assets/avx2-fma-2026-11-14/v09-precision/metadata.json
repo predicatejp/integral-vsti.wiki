@@ -1,0 +1,100 @@
+{
+  "source_sha256": "2be3ee20d53d6524afba3355cbf8baa756fd6679196ee0ad26944cb4accfa79c",
+  "before_source_sha256": "c71d4de016a7d74e1818ef24abac5e7b926f3601f2861e3af92e8f20443e1819",
+  "probe_sha256": "c201b2b2b5ee0a3a004c3d26b113ffaa7c35756a12b373e70f8902b5f3767ae2",
+  "binary_sha256": "9f2b5f1806242eb37264f6cd7040a465a26ddb320ba9c83d641b68e584d40c7f",
+  "flags": [
+    "--edition=2024",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "codegen-units=16",
+    "-C",
+    "target-feature=+avx2,+fma"
+  ],
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "unit_test_count": 11,
+  "commit": "8a68056f5c937bb1b233b64f81cc67f14e393c45",
+  "summary": {
+    "comparisons": 14379808,
+    "bit_mismatches": 0,
+    "before_bytes": 136,
+    "after_bytes": 168
+  },
+  "assembly": {
+    "has_packed_div": true,
+    "packed_div_static": 12,
+    "scalar_div_static": 1,
+    "note": "各分岐の合計。実行1回の命令数ではない。"
+  },
+  "component_clippy": "standalone component + existing 11 tests, cargo clippy --all-targets -- -D warnings: passed",
+  "standard_harness": "通常の41ケースは変更しない。追加10ケースは別fixture・別結果として比較する。",
+  "extra_fixture": {
+    "before": {
+      "config": {
+        "name": "v09-envelope-extra-before",
+        "tree": "./baseline",
+        "flags": [
+          "-C",
+          "target-feature=+avx2,+fma"
+        ]
+      },
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "benchmarks/standard.rs",
+        "-o",
+        "./binaries/v09-envelope-extra-before/standard"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+      "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+      "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+      "harness_sha256": "33fdc872f081a837b42cf66596c2f5cc35f51b11e7f8d2a0e139949533e671ea",
+      "binary_sha256": "96e697af44c98656a15536f69e34dc784b9daa814c9f0c7ce192b77695c21d02",
+      "harness_note": "標準41ケースの定義を維持した別fixtureへAHDSR毎sample automation10ケースを追加。性能比較は追加10ケースだけを選ぶ。"
+    },
+    "after": {
+      "config": {
+        "name": "v09-envelope-extra-after",
+        "tree": "./effects-envelope-four",
+        "flags": [
+          "-C",
+          "target-feature=+avx2,+fma"
+        ]
+      },
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "benchmarks/standard.rs",
+        "-o",
+        "./binaries/v09-envelope-extra-after/standard"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+      "commit": "8a68056f5c937bb1b233b64f81cc67f14e393c45",
+      "source_sha256": "b67dbdba434e853d5eaf65798888e81ee4bbfabfca9486683959d73d42ffc0a1",
+      "harness_sha256": "33fdc872f081a837b42cf66596c2f5cc35f51b11e7f8d2a0e139949533e671ea",
+      "binary_sha256": "192f7a3277a464da656d31ff9455feb4f3a4a0d5e0ec8194b58f9a9c121f9c57",
+      "harness_note": "標準41ケースの定義を維持した別fixtureへAHDSR毎sample automation10ケースを追加。性能比較は追加10ケースだけを選ぶ。"
+    }
+  }
+}

@@ -7,12 +7,14 @@ absolute RMS −80 dBFS（1e−4）の条件を超えた高速化案を比較す
 | [O01: 通常波形のHorner FMA](AVX2-FMA-o01-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | auto-reverb-mix: 282.75→273.93 ns | 22/19/0 | 1.24499e-13 (-258.10 dBFS) | 0.000144901 (-76.78 dBFS) |
 | [O03: ADAA原始関数のHorner FMA](AVX2-FMA-o03-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | auto-phase-mod: 153.08→146.11 ns | 3/38/0 | 5.97483e-13 (-244.47 dBFS) | 0.000133408 (-77.50 dBFS) |
 | [R01: 厳密改善C01＋通常波形FMA](AVX2-FMA-r01-combination-2026-11-14) | Linux / C01から通常波形FMAだけ追加 | auto-reverb-mix: 264.45→258.37 ns | 16/25/0 | 1.24499e-13 (-258.10 dBFS) | 0.000144901 (-76.78 dBFS) |
-| [R02: AHDSR経過時間の逆数乗算](AVX2-FMA-r02-envelope-reciprocal-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | 集計待ち | — | 6.01166e-12 (-224.42 dBFS) | 0.000187966 (-74.52 dBFS) |
-| [R03: AHDSRランプのFMA](AVX2-FMA-r03-envelope-fma-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | 集計待ち | — | 9.83228e-13 (-240.15 dBFS) | 0.000187966 (-74.52 dBFS) |
+| [R02: AHDSR経過時間の逆数乗算](AVX2-FMA-r02-envelope-reciprocal-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | auto-reverb-mix: 284.48→282.77 ns | 6/35/0 | 6.01166e-12 (-224.42 dBFS) | 0.000187966 (-74.52 dBFS) |
+| [R03: AHDSRランプのFMA](AVX2-FMA-r03-envelope-fma-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | auto-reverb-mix: 282.37→282.42 ns | 0/41/0 | 9.83228e-13 (-240.15 dBFS) | 0.000187966 (-74.52 dBFS) |
 | [R04: 通常波形の同一密度・線形テーブル](AVX2-FMA-r04-linear-2026-11-14) | Linux / C01からcubic係数を線形2係数へ変更 | auto-reverb-mix: 264.32→249.48 ns | 34/7/0 | 1.01365e-05 (-99.88 dBFS) | 0.000668267 (-63.50 dBFS) |
-| [AFX3: Filter係数・状態更新のFMA](AVX2-FMA-afx3-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | 集計待ち | — | 集計待ち | 0.00013153 (-77.62 dBFS) |
-| [AFX18: プリワープの有理5段近似](AVX2-FMA-afx18-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | 集計待ち | — | 集計待ち | 151.827 (43.63 dBFS) |
-| [AFX19: プリワープの有理7段近似](AVX2-FMA-afx19-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | 集計待ち | — | 集計待ち | 0.0303809 (-30.35 dBFS) |
+| [R05: AHDSR時刻・区間長の逆数乗算](AVX2-FMA-r05-envelope-segment-reciprocal-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | auto-reverb-mix: 282.55→282.63 ns | 4/37/0 | 1.20233e-11 (-218.40 dBFS) | 0.000187966 (-74.52 dBFS) |
+| [R06: 通常波形の3倍密度・線形テーブル](AVX2-FMA-r06-linear-dense-2026-11-14) | Linux / C01から線形2係数・3倍格子へ変更 | auto-reverb-mix: 264.17→251.22 ns | 31/9/1 | 1.07532e-06 (-119.37 dBFS) | 0.00242995 (-52.29 dBFS) |
+| [AFX3: Filter係数・状態更新のFMA](AVX2-FMA-afx3-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | auto-reverb-mix: 283.36→269.68 ns | 32/9/0 | 集計待ち | 0.00013153 (-77.62 dBFS) |
+| [AFX18: プリワープの有理5段近似](AVX2-FMA-afx18-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | auto-reverb-mix: 282.49→266.01 ns | 15/26/0 | 集計待ち | 151.827 (43.63 dBFS) |
+| [AFX19: プリワープの有理7段近似](AVX2-FMA-afx19-precision-2026-11-14) | Linux / AVX2/FMA指定のmainからの単独変更 | auto-reverb-mix: 282.94→267.22 ns | 10/31/0 | 集計待ち | 0.0303809 (-30.35 dBFS) |
 | [AFX20: Windows Compressorのexp換算](AVX2-FMA-afx20-precision-2026-11-14) | Windows MSVC/Wine 11 / AVX2/FMA指定のmainからの単独変更 | auto-compressor-threshold: 257.79→238.66 ns | 4/37/0 | 集計待ち | 0.00642759 (-43.84 dBFS) |
 
 ![速度とRMS誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/avx2-fma-2026-11-14/error-tradeoffs.svg)
@@ -34,6 +36,10 @@ absolute RMS −80 dBFS（1e−4）の条件を超えた高速化案を比較す
 - **R03**: 連続した音源出力4秒→固定ThresholdのCompressor。44100 Hz・saw-bass・Threshold=-28.074048232323701 dB・Knee=1e-200 dB。
 
 - **R04**: 低音Saw BassフレーズをSineキャリアと無音Squareモジュレータで4秒生成。96000 Hz・MIDI 36〜43・Osc2 Square・Mod200%・Filter/FX/EQ/Limiter Off・Phase Zero。
+
+- **R05**: 連続した音源出力4秒→固定ThresholdのCompressor。44100 Hz・saw-bass・Threshold=-28.074048232323701 dB・Knee=1e-200 dB。
+
+- **R06**: 低音PMの4秒出力を同位相32ノートで合成。96000 Hz・MIDI36〜43・Osc2 Square・Mod200%・Poly32・layers32・Filter/FX/EQ/Limiter Off・Phase Zero。
 
 - **AFX3**: 997/1579 Hzのステレオ正弦入力をFilterへ1秒生成、別条件で後段Compressorへ入力。44100 Hz・LowPass1・cutoff1000 Hz/Q=.707・入力振幅.25・後段Knee1e−200 dB。
 

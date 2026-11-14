@@ -1,0 +1,95 @@
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path('/tmp/integral-avx-20261114')
+DEST = ROOT / 'profile-dispatch'
+TOOLS = ROOT / 'profiling-tools/valgrind'
+CASES = ['auto-reverb-mix', 'slow-pad']
+
+
+def capture(command, **kwargs):
+    return subprocess.check_output(command, text=True, **kwargs).strip()
+
+
+def digest_tree(directory):
+    h = hashlib.sha256()
+    for p in sorted(directory.rglob('*')):
+        if p.is_file():
+            h.update(p.relative_to(directory).as_posix().encode() + b'\0')
+            h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+def build():
+    with open(ROOT / 'measurement.lock', 'a') as gate, open(ROOT / 'build.lock', 'a') as lock:
+        fcntl.flock(gate, fcntl.LOCK_SH)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        # The sole shared harness adapts only the private setter API; musical inputs are unchanged.
+        harness = (ROOT / 'automation-benchmark-adapter/benchmarks/standard.rs').read_text()
+        old = '    let start = Instant::now();\n    playback.generate_samples(&scenario, block, &mut output);'
+        new = '    let start = Instant::now();\n    counted_region(&mut playback, &scenario, block, &mut output);'
+        assert harness.count(old) == 1
+        harness = harness.replace(old, new)
+        wrapper = '''#[inline(never)]
+#[unsafe(no_mangle)]
+fn counted_region(playback: &mut Playback, scenario: &Scenario, block: usize, output: &mut [[f64; 2]]) {
+    playback.generate_samples(scenario, block, output);
+}
+
+'''
+        harness = harness.replace('fn main() {', wrapper + 'fn main() {', 1)
+        for name, tree, extra in [
+            ('main', ROOT / 'baseline', ['--cfg', 'owned_parameter_api']),
+            ('c03', ROOT / 'c03-dispatch', ['-C', 'target-feature=+avx2,+fma']),
+        ]:
+            folder = DEST / name
+            folder.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(tree / 'src', folder / 'src', dirs_exist_ok=True)
+            (folder / 'benchmarks').mkdir(exist_ok=True)
+            (folder / 'benchmarks/standard.rs').write_text(harness)
+            command = ['rustc', '--edition=2024', '-D', 'warnings', '-C', 'opt-level=3', '-C',
+                       'panic=abort', '-C', 'codegen-units=16', '-C', 'debuginfo=2', '-C',
+                       'dwarf-version=4', *extra, 'benchmarks/standard.rs', '-o', str(folder / 'standard')]
+            subprocess.run(['taskset', '-c', '8-15', *command], cwd=folder, check=True)
+            metadata = dict(command=command, commit=capture(['git', 'rev-parse', 'HEAD'], cwd=tree),
+                            rustc=capture(['rustc', '--version', '--verbose']),
+                            source_sha256=digest_tree(folder / 'src'),
+                            harness_sha256=hashlib.sha256(harness.encode()).hexdigest(),
+                            binary_sha256=hashlib.sha256((folder / 'standard').read_bytes()).hexdigest())
+            (folder / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
+            print('BUILT', name, flush=True)
+
+
+def run(instructions=False):
+    env = os.environ | {'VALGRIND_LIB': str(TOOLS / 'usr/libexec/valgrind')}
+    for name in (['c03'] if instructions else ['main', 'c03']):
+        for case in CASES:
+            with open(ROOT / 'measurement.lock', 'a') as gate:
+                fcntl.flock(gate, fcntl.LOCK_SH)
+                stem = DEST / (f'{name}-{case}' + ('-instr' if instructions else ''))
+                command = ['taskset', '-c', '8-15', str(TOOLS / 'usr/bin/valgrind'),
+                           '--tool=callgrind', '--collect-atstart=no', '--toggle-collect=counted_region',
+                           *(['--dump-instr=yes'] if instructions else []),
+                           '--callgrind-out-file=' + str(stem.with_suffix('.callgrind')),
+                           str(DEST / name / 'standard'), '48000', '256', '4', case, '10']
+                result = subprocess.run(command, text=True, capture_output=True, env=env)
+                stem.with_suffix('.log').write_text(result.stdout + '\n' + result.stderr)
+                stem.with_suffix('.command.json').write_text(json.dumps(command, indent=2) + '\n')
+                assert result.returncode == 0, result.stderr
+                print('PROFILED', name, case, flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('action', choices=['build', 'run', 'instructions'])
+    action = parser.parse_args().action
+    if action == 'build':
+        build()
+    else:
+        run(instructions=action == 'instructions')

@@ -1,0 +1,143 @@
+{
+  "implementations": {
+    "reference": {
+      "target": "x86_64-unknown-linux-gnu",
+      "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+      "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+      "suite_sha256": "ba864c61f061492e3a00e6b4007249593e0bac1293ab5cce1b0543f2cb0a7540",
+      "harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d",
+      "compiled_harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d",
+      "api_adapters": [],
+      "random_initialization_sha256": "564bc9649162af0962cb79d1918cef6b023809fa2cd300810b446a93607cef6f",
+      "flags": [
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16"
+      ],
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "benchmarks/audio.rs",
+        "-o",
+        "<experiment>/final-audio/reference-linux-standard/audio"
+      ],
+      "binary_sha256": "72963ce6f91a436e050e519a5a855a0bbe5d932fffbcdd37e874bbb5e86656ae"
+    },
+    "candidate": {
+      "target": "x86_64-unknown-linux-gnu",
+      "commit": "7a91a7504609a908e5f905fff62d378fd516f5f2",
+      "source_sha256": "af22dcb6106042c973166cbac4d47dfe18c679e33e394639a82c8609b3890efb",
+      "suite_sha256": "ba864c61f061492e3a00e6b4007249593e0bac1293ab5cce1b0543f2cb0a7540",
+      "harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d",
+      "compiled_harness_sha256": "eaacd6cd06bd10fed398dc686e8b3cdd63b660b0439ce67fe0e8849cb19c5a53",
+      "api_adapters": [
+        {
+          "before": "synth.set_parameters(scenario.parameters);",
+          "after": "synth.set_parameters(&scenario.parameters);"
+        },
+        {
+          "before": "s.synth.set_parameters(black_box(s.parameters));",
+          "after": "{\n                                let mut candidates = [0; parameters::COUNT.div_ceil(64)];\n                                candidates[index / 64] = 1 << (index % 64);\n                                s.synth.set_automated_parameters(black_box(&s.parameters), candidates);\n                            }"
+        }
+      ],
+      "random_initialization_sha256": "564bc9649162af0962cb79d1918cef6b023809fa2cd300810b446a93607cef6f",
+      "flags": [
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma"
+      ],
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "benchmarks/audio.rs",
+        "-o",
+        "<experiment>/final-audio/c08-linux-standard/audio"
+      ],
+      "binary_sha256": "d28cfba15482b14f8cc8672b120ee56571ff3d9991dd52b1f63e2e20acad09b9"
+    }
+  },
+  "conditions": {
+    "name": "coherent-low-pm32",
+    "case": "saw-bass",
+    "overrides": [
+      "0=0",
+      "6=1",
+      "7=0",
+      "8=32",
+      "9=0",
+      "12=1",
+      "13=0",
+      "22=0",
+      "24=0",
+      "25=-60",
+      "28=-60",
+      "30=0",
+      "34=0",
+      "42=0",
+      "43=0",
+      "44=0",
+      "108=0",
+      "131=0",
+      "23=2",
+      "29=200",
+      "layers=32"
+    ],
+    "block": 128,
+    "seconds": 4
+  },
+  "rate": 96000,
+  "preparation_seconds": 2,
+  "phase_alignment": false,
+  "rms_channels": [
+    0.0024299462673942544,
+    0.0024299462673942544
+  ],
+  "rms32_channels": [
+    0.002429945732579335,
+    0.002429945732579335
+  ],
+  "peak_channels": [
+    0.15776949036186183,
+    0.15776949036186183
+  ],
+  "peak32_channels": [
+    0.15776944160461426,
+    0.15776944160461426
+  ],
+  "source_audio_hashes": [
+    "50b246af0d456c8cabfe20cd047e68c3579df133addd6f39765cb6a1213c56fb",
+    "6f3ba69fa85c880d7994fbe7ef31b4affa4994474e2e620a4883cfc3bc934f28"
+  ]
+}

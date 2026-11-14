@@ -1,0 +1,129 @@
+{
+  "conditions": {
+    "case": "saw-bass",
+    "rate": 96000,
+    "block": 128,
+    "preparation_seconds": 2,
+    "seconds": 4,
+    "overrides": [
+      "0=0",
+      "6=1",
+      "7=0",
+      "8=32",
+      "9=0",
+      "12=1",
+      "13=0",
+      "22=0",
+      "24=0",
+      "25=-60",
+      "28=-60",
+      "30=0",
+      "34=0",
+      "42=0",
+      "43=0",
+      "44=0",
+      "108=0",
+      "131=0",
+      "23=2",
+      "29=200",
+      "layers=32"
+    ],
+    "phase_alignment": false
+  },
+  "implementations": {
+    "before": {
+      "config": {
+        "name": "a01-avx2-fma",
+        "tree": "<experiment>/baseline",
+        "flags": [
+          "-C",
+          "target-feature=+avx2,+fma"
+        ]
+      },
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "<experiment>/binaries/a01-avx2-fma/benchmarks/audio.rs",
+        "-o",
+        "<experiment>/binaries/a01-avx2-fma/audio"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+      "commit": "ba12d024181de0270be8b067b2f3d8b894181ebf",
+      "source_sha256": "566ce58591831f5927fa0e0409f5482ddc4ba2b74d2fe23f90090527a2412655",
+      "harness_sha256": "2ebb371535cd11df21a374caa99ab79c91c9c147da9289a82b24bf57d373ed92",
+      "binary_sha256": "c34985822807886f16103c4151c535ee1368374abb06280c0e0b9fd5329b6c4b",
+      "audio_binary_sha256": "e1feafa3fe25beebab14795a6d8165330c5cb4c742dc295b1215527bd487cdd7",
+      "audio_harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d"
+    },
+    "after": {
+      "config": {
+        "name": "r06-linear-dense",
+        "tree": "<experiment>/osc-linear-dense",
+        "flags": [
+          "-C",
+          "target-feature=+avx2,+fma"
+        ]
+      },
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "target-feature=+avx2,+fma",
+        "<experiment>/binaries/r06-linear-dense/benchmarks/audio.rs",
+        "-o",
+        "<experiment>/binaries/r06-linear-dense/audio"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+      "commit": "4ca55d9817fcbae1e228c943f739ffe4b948ea56",
+      "source_sha256": "34d069d1c42ca94fb5662440b42ded19ad11030bf6df86b8db1adac91efc290e",
+      "harness_sha256": "2ebb371535cd11df21a374caa99ab79c91c9c147da9289a82b24bf57d373ed92",
+      "binary_sha256": "3338dde688255116253ef5de74dccb9604c3674505f6fd63eda2772030e1b9a5",
+      "audio_binary_sha256": "3100fc3e4013497818eab775a1d6fff38c5de5d6300d9e82d26f5fd7dfce417c",
+      "audio_harness_sha256": "cc3ba34a12c389885316eeb2e1d9f7b4277cda91dfd29b2a33a8028e93aa2c9d"
+    }
+  },
+  "rms": [
+    0.0024299462673942544,
+    0.0024299462673942544
+  ],
+  "peak": [
+    0.15776949036186183,
+    0.15776949036186183
+  ],
+  "rms32": [
+    0.002429945732579335,
+    0.002429945732579335
+  ],
+  "peak32": [
+    0.15776944160461426,
+    0.15776944160461426
+  ],
+  "reference_peak": [
+    17.903045129410362,
+    17.903045129410362
+  ],
+  "source_audio_hashes": [
+    "50b246af0d456c8cabfe20cd047e68c3579df133addd6f39765cb6a1213c56fb",
+    "6f3ba69fa85c880d7994fbe7ef31b4affa4994474e2e620a4883cfc3bc934f28"
+  ],
+  "started_unix_ns": 1794633368800957393,
+  "finished_unix_ns": 1794633370420080487
+}
