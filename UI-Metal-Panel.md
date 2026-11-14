@@ -8,9 +8,9 @@
 
 1076×768 pxの金属板へ、銀面と黒い外周を持つノブ、緑色LCDの選択欄、黒いラバー製ボタンを配置する。ロゴとグループ境界は浅い彫り込みとして描く。照明は上側に揃え、ノブとボタンの影は下方向へ落とす。
 
-![通常画面](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-panel.png)
+![通常画面](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/gui-panel.png)
 
-[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-choices.png) · [操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-overlay.png)
+[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/gui-choices.png) · [操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/gui-overlay.png)
 
 Master VolとPanはそれぞれ4.8物理px左へ移し、Limiterとの間隔を24pxとする。Offのエフェクトスロットでは薄いロゴ・Mix・区切り線を残す。Mixは0位置の表示専用で、各エフェクトの保存済みMixは保持する。
 
@@ -51,7 +51,7 @@ Master VolとPanはそれぞれ4.8物理px左へ移し、Limiterとの間隔を2
 
 環境はIntel Core i9-14900K、Linux、Rust 1.99.1のreleaseビルド、AVX2/FMA、1076×768 px。UIスレッドを論理CPU 2へ固定し、llvmpipeは1ワーカーを使う。Chorus・Delay・Compressorを表示し、Filter=LowPass2、EQ=Onとする。乱数seedは20261115。クールタイムだけで試行間の独立性が保証されるとは扱わず、実行順も無作為化した。
 
-![描画コスト比較](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/ui-cache-performance.svg)
+![描画コスト比較](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/ui-cache-performance.svg)
 
 各値は10ブロックの平均。1ブロックの標本は64フレームの平均値とし、個々のフレームを独立した標本として数えない。
 
@@ -71,6 +71,6 @@ Master VolとPanはそれぞれ4.8物理px左へ移し、Limiterとの間隔を2
 
 定常更新時の描画primitiveは42個から6個へ減った。固定メッシュのみの案は図形生成だけではさらに短いが、定常表示の全プロセスCPU時間はGPU案より長い。毎フレームの種類切替における両案の全プロセスCPU差は有意ではない。通常のメーター更新とノブ操作の結果から、GPU固定面を採用する。
 
-[90実行のブロック平均CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/ui-cache-blocks.csv) · [統計量JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/ui-cache-summary.json) · [条件とソースSHA](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/ui-cache-method.json)
+[90実行のブロック平均CSV](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/ui-cache-blocks.csv) · [統計量JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/ui-cache-summary.json) · [条件とソースSHA](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/ui-cache-method.json)
 
 測定版と最終版の差は、押下中のボタンを消す矩形を横2px・縦5pxへ絞った点。3測定条件はいずれもボタン非押下であり、測定経路は同じ。キャッシュ前のスナップショットも含め、比較する描画ソースのSHA256を条件JSONへ記録した。

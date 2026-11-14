@@ -646,9 +646,9 @@ Gain・Mixはホストから届いた変更点間をホストレートで補間�
 
 [初期値と基準目盛の検討](Control-Defaults-Review) · [全118ノブの設定一覧](Knob-Settings)
 
-![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-panel.png)
+![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/gui-panel.png)
 
-[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-choices.png) · [ノブ操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-overlay.png)
+[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/gui-choices.png) · [ノブ操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/metal-panel-ui/gui-overlay.png)
 
 Note・Amp・Filter・EQの見出しは、Osc1/2/3・Eff 1/2/3と同じ小さい薄字のスタイルです。Oscillator・Effectsの大見出しは置かず、全列を上部バーの下に配置します。
 
