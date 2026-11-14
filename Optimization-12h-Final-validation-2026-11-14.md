@@ -62,4 +62,4 @@ Linux stable/MSRVのtest・release、Windows向けMSVC stable/MSRVのtestは各1
 - [published-sha256.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/final-validation/published-sha256.json)。
 - [run-c36-local-checks.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/final-validation/run-c36-local-checks.py)。
 
-[Wikiのリンク・資料サイズ検証](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/final/final-wiki-audit.json)では、画像・資料リンク1,951件に欠落なし、最大ファイルは668,704 byteだった。
+[Wikiのリンク・資料サイズ検証](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/final/final-wiki-audit.json)では、画像・資料リンク1,952件に欠落なし、最大ファイルは668,704 byteだった。
