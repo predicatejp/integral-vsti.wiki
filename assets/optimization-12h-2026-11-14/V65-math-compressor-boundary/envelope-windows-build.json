@@ -1,0 +1,33 @@
+{
+  "commit": "01bc84a75b8c6cea33bea3a49bbe51f776bec08c",
+  "source_sha256": "cb6f322a30c937372d01c156eaa405aee30df511b561f5a1e62641fb6b8866d1",
+  "suite_sha256": "ba864c61f061492e3a00e6b4007249593e0bac1293ab5cce1b0543f2cb0a7540",
+  "harness_sha256": "4fd80565b5a49366d35e6da811889b141fbca1ccb9e8552627bfc11b10343ba7",
+  "random_initialization_sha256": "564bc9649162af0962cb79d1918cef6b023809fa2cd300810b446a93607cef6f",
+  "flags": [
+    "--edition=2024",
+    "-D",
+    "warnings",
+    "--target=x86_64-pc-windows-msvc",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-C",
+    "codegen-units=16",
+    "-C",
+    "target-feature=+crt-static",
+    "-C",
+    "linker=<llvm-root>/usr/lib/llvm-19/bin/lld-link",
+    "-C",
+    "linker-flavor=lld-link",
+    "-C",
+    "link-arg=-nodefaultlib:ucrt",
+    "-C",
+    "link-arg=-defaultlib:libucrt",
+    "-Lnative=<windows-sdk-root>/crt/lib/x86_64",
+    "-Lnative=<windows-sdk-root>/sdk/lib/um/x86_64",
+    "-Lnative=<windows-sdk-root>/sdk/lib/ucrt/x86_64"
+  ],
+  "binary_sha256": "898b8364ecccdeb4a70d2d46e9098fab95d64784a5e4ba1595027916cdaa1ebc"
+}

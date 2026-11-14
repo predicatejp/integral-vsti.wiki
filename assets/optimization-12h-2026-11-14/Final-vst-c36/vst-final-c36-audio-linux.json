@@ -1,0 +1,292 @@
+{
+  "implementations": {
+    "before": {
+      "tree": "<experiment>/baseline",
+      "commit": "d937f28ad00e755a1aefd7c0c01dd967464a630a",
+      "binary_sha256": "5494ee6c0566cced2088a1c1ac151b02c8337e794e4d25d17d034f764173be32"
+    },
+    "after": {
+      "tree": "<experiment>/snapshots/c36-miri-selectors",
+      "commit": "e3ac904cff7e3f5baf8b21e8d67f6bfdd148ce80",
+      "binary_sha256": "fd62b3fe6251f2bd764de4eff36b157d108e54cd20410ea82ef0c778cfccfbc6"
+    }
+  },
+  "conditions": {
+    "platform": "linux",
+    "rate": 48000,
+    "block": 256,
+    "preparation_seconds": 2,
+    "seconds": 4,
+    "full_scale": 1,
+    "criterion": "each channel absolute error RMS <= 1e-4; unaligned waveform at identical time",
+    "probe_sha256": "9728ed4069092a99ae6247f0c549411e54ec889f61d74a92212499086e1b7096",
+    "started_unix_ns": 1794614887478379799,
+    "finished_unix_ns": 1794614891522980108
+  },
+  "results": [
+    {
+      "case": "pitch-mono",
+      "precision": 32,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.3999923509536023,
+        0.3999923509536023
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "cbb202144de1539780e8738234bfda69f07a324a665e82f9a3e272aed0e735e1",
+        "after": "cbb202144de1539780e8738234bfda69f07a324a665e82f9a3e272aed0e735e1"
+      }
+    },
+    {
+      "case": "pitch-poly",
+      "precision": 32,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.7952576858959717,
+        0.7952576858959717
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "c92f8e7ba7e1dd3e60e069af1fe57c46ddf8df3430569f1e6c09babe25ac1e20",
+        "after": "c92f8e7ba7e1dd3e60e069af1fe57c46ddf8df3430569f1e6c09babe25ac1e20"
+      }
+    },
+    {
+      "case": "volume-mono",
+      "precision": 32,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.2647857390647179,
+        0.2647857390647179
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "29d6bcb55d5858054b38353c6da9f684898c5a1853b68000ddba36af8e29d03a",
+        "after": "29d6bcb55d5858054b38353c6da9f684898c5a1853b68000ddba36af8e29d03a"
+      }
+    },
+    {
+      "case": "pitch-volume",
+      "precision": 32,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.26478556252146956,
+        0.26478556252146956
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "7bed148657069daf8ed64384afc8df1692e20bdfac3191e9bc07463efa811e9c",
+        "after": "7bed148657069daf8ed64384afc8df1692e20bdfac3191e9bc07463efa811e9c"
+      }
+    },
+    {
+      "case": "reverb-mix",
+      "precision": 32,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.6128084143269202,
+        0.6397393448131606
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "38c40377bf93a8d93795881f1618a711b8312df774439199bd23eeac2416ee3e",
+        "after": "38c40377bf93a8d93795881f1618a711b8312df774439199bd23eeac2416ee3e"
+      }
+    },
+    {
+      "case": "constant-mono",
+      "precision": 32,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.39999967320837826,
+        0.39999967320837826
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "1fb4afb9e4feb0dc1d7935624e96ae52519ff3dc4fb4638b78f92bf9bfa1d30e",
+        "after": "1fb4afb9e4feb0dc1d7935624e96ae52519ff3dc4fb4638b78f92bf9bfa1d30e"
+      }
+    },
+    {
+      "case": "pitch-mono",
+      "precision": 64,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.39999235098288116,
+        0.39999235098288116
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "6cbe0c564cb93741a269e0c665af39060720de22071590da9ad76eb0ab508a1b",
+        "after": "6cbe0c564cb93741a269e0c665af39060720de22071590da9ad76eb0ab508a1b"
+      }
+    },
+    {
+      "case": "pitch-poly",
+      "precision": 64,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.7952576858275772,
+        0.7952576858275772
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "e1ef050a712574d0ee4e0fd70ad3b3a446c0e0b5ae3b3f0b808609fa5ffa1e4f",
+        "after": "e1ef050a712574d0ee4e0fd70ad3b3a446c0e0b5ae3b3f0b808609fa5ffa1e4f"
+      }
+    },
+    {
+      "case": "volume-mono",
+      "precision": 64,
+      "frames": 192000,
+      "rms_per_channel": [
+        2.0351640438737846e-17,
+        2.0351640438737846e-17
+      ],
+      "peak_per_channel": [
+        1.1102230246251565e-16,
+        1.1102230246251565e-16
+      ],
+      "reference_rms_per_channel": [
+        0.26478573910036257,
+        0.26478573910036257
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "1457b456190e54d1d2ad6aeab8a7d60288c5ca5e5760be92f369ce3c93c6ca79",
+        "after": "dbf15be2e061529b8a4c760b50677c7cd51edb3167cac04d2b162f845bd8a46e"
+      }
+    },
+    {
+      "case": "pitch-volume",
+      "precision": 64,
+      "frames": 192000,
+      "rms_per_channel": [
+        2.0379898128409196e-17,
+        2.0379898128409196e-17
+      ],
+      "peak_per_channel": [
+        1.1102230246251565e-16,
+        1.1102230246251565e-16
+      ],
+      "reference_rms_per_channel": [
+        0.2647855625008158,
+        0.2647855625008158
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "f073344a9d015e11040d9896ae5326822f101b0394da92ed760b0f283af532e9",
+        "after": "1d13c15f4194eb1cb3c3c5fca966b74f689587e7b83d1c3375ad2cf579a99abe"
+      }
+    },
+    {
+      "case": "reverb-mix",
+      "precision": 64,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.6128084142902599,
+        0.6397393448362787
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "460e06843cdbffd804ab6c3c38b17f6416fd3ed164d7d4ce9e0a51f5aa885d79",
+        "after": "460e06843cdbffd804ab6c3c38b17f6416fd3ed164d7d4ce9e0a51f5aa885d79"
+      }
+    },
+    {
+      "case": "constant-mono",
+      "precision": 64,
+      "frames": 192000,
+      "rms_per_channel": [
+        0.0,
+        0.0
+      ],
+      "peak_per_channel": [
+        0.0,
+        0.0
+      ],
+      "reference_rms_per_channel": [
+        0.3999996732261215,
+        0.3999996732261215
+      ],
+      "passed": true,
+      "audio_sha256": {
+        "before": "3f11f2c3c09d3f222d79f77d73170dc7fd0584c7163d715cdcb4d461cce13621",
+        "after": "3f11f2c3c09d3f222d79f77d73170dc7fd0584c7163d715cdcb4d461cce13621"
+      }
+    }
+  ]
+}

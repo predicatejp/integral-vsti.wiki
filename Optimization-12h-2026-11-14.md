@@ -1,31 +1,67 @@
 # 現行41ケースのDSP最適化（2026-11-14）
 
-調査期間：2026-11-13 23:58:47〜2026-11-14 11:58:47 JST。調査は進行中。
-固定比較元はmainの`d937f28ad00e755a1aefd7c0c01dd967464a630a`。
+作業開始：2026-11-13 23:58:47 JST。期限：2026-11-14 11:58:47 JST。最終集計：2026-11-14 09:47:37 JST。
+固定比較元はmainの`d937f28ad00e755a1aefd7c0c01dd967464a630a`。公開用コミットは`94aa1ab3cb7e8263e5b4f9422c38e535a8016528`。
 
-## 目標と判断方法
+## 最終結果
 
-標準性能回帰スイートの全41ケースで300 ns/stereo sample以下を目指す。計測区間の平均時間を対象とし、より小さい値を追求する。測定機はIntel Core i9-14900K、基準条件は48 kHz・256 samples/block。追加条件と最終確認は別の測定として記録する。
+標準41ケースを固定し、変更前後をブロック内で無作為順に比較した。基準条件48 kHz・256 samples/blockは30ブロック、追加条件は各10ブロック。測定値はIntel Core i9-14900KのCPU 0で得た。WindowsはMSVC生成コードをWine 11で実行した値。
 
-生成音声の差は同時刻・同チャンネルの値をそのまま比較する。ゲインや時刻は合わせ直さない。振幅1を0 dBFSとし、ケース・チャンネルごとの誤差RMSが1×10⁻⁴以下（−80 dBFS以下）であることを主判定とし、最大絶対差も併記する。[評価基準の解釈訂正](Optimization-12h-Precision-policy-2026-11-14)に経緯と根拠を記録した。float64とfloat32へ変換した出力を評価し、相対RMS誤差は参考値として併記する。乱数を使う確認では初期seedのみを共通化し、実際の生成アルゴリズムを保つ。
+| 環境 | Hz / buffer | ブロック数 | main 最大平均 ns | 最終 最大平均 ns | 最終の最大ブロック値 ns | 有意短縮 / 悪化 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [linux](Optimization-12h-final-linux-48000-256-2026-11-14) | 48,000 / 256 | 30 | 458.449 | 290.052 | 293.935 | 41 / 0 |
+| [windows](Optimization-12h-final-windows-48000-256-2026-11-14) | 48,000 / 256 | 30 | 515.486 | 286.828 | 328.033 | 41 / 0 |
+| [linux](Optimization-12h-final-linux-44100-64-2026-11-14) | 44,100 / 64 | 10 | 433.998 | 271.272 | 271.886 | 41 / 0 |
+| [windows](Optimization-12h-final-windows-44100-64-2026-11-14) | 44,100 / 64 | 10 | 491.824 | 269.726 | 281.516 | 41 / 0 |
+| [linux](Optimization-12h-final-linux-96000-512-2026-11-14) | 96,000 / 512 | 10 | 449.557 | 280.657 | 283.542 | 41 / 0 |
+| [windows](Optimization-12h-final-windows-96000-512-2026-11-14) | 96,000 / 512 | 10 | 516.162 | 286.183 | 286.872 | 41 / 0 |
 
-各候補は固定した共通の標準演奏ハーネスで比較する。最低10ブロック、ケースごとに10 ms以上かつ演奏1周のburn-in、ブロック間5秒の休止を置く。ブロック内のケース×変更前後を無作為に並べ、実行順序・seed・全測定を保存する。両側の対応t検定と選択ケース全体のHolm補正を使い、効果量と信頼区間も検討する。休止だけで独立性を保証したとは扱わず、有意な悪化を他のケースの改善で相殺しない。
+![全41ケース中の最大平均時間](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/final/performance-overview.svg)
 
-ソース差分・測定条件・結果・採否は各実験ページへ記録する。個別候補の改善率を合算せず、統合版は固定比較元との比較で判断する。
+ns/sampleは生成区間の経過時間をステレオサンプル数で割った値であり、個々のサンプル処理の最悪実行時間を表すものではない。全ブロック・各ケースの平均、SD、対応差、信頼区間、t値、p値は表のリンク先に記録した。外れ値の除外は行わない。Windows 48kHzでは1,230回の変更後測定中、Chorus Padの1回が328.03nsとなった。この値も平均・分散に含めた。
 
-## 直近の測定結果
+[実VST3経路の6条件比較](Optimization-12h-Final-vst-c36-2026-11-14)でも、Program/Pitch/Note Onとオートメーションを実際のABIで与えた結果を記録した。
 
-[C32 linux](Optimization-12h-C32-main-linux-2026-11-14)は固定mainに対して全41ケースで有意に短縮し、全平均と全ブロックが300ns未満だった。最大平均はauto-reverb-mix 289.458ns、全ブロックの最大は290.187ns。
+## 音声誤差
 
-[C32 windows](Optimization-12h-C32-main-windows-2026-11-14)は固定mainに対して全41ケースで有意に短縮し、全平均と全ブロックが300ns未満だった。最大平均はauto-reverb-mix 286.713ns、全ブロックの最大は287.349ns。 WindowsはMSVC生成コードをWine 11で実行した値。
+同時刻・同チャンネルの出力をそのまま比較し、時間・位相・音量を合わせ直さない。振幅1を0 dBFSとし、各条件・各チャンネルの絶対誤差RMSが1e−4以下（−80 dBFS以下）を主判定とする。ピーク差も独立に記録する。[評価基準の解釈訂正](Optimization-12h-Precision-policy-2026-11-14)に経緯を残した。
 
+| 環境 / 条件群 | 条件数 | 合格数 | f64 最大RMS | f32 最大RMS | f32 最大peak差 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| linux / standard | 123 | 123 | 6.4274e-17 | 0 | 0 |
+| linux / stress | 348 | 348 | 6.94189e-14 | 0 | 0 |
+| linux / effects | 270 | 270 | 9.74259e-17 | 0 | 0 |
+| linux / coherent | 90 | 90 | 9.33504e-12 | 0 | 0 |
+| windows / standard | 123 | 123 | 2.1005e-17 | 0 | 0 |
+| windows / stress | 348 | 348 | 6.96245e-14 | 0 | 0 |
+| windows / effects | 270 | 270 | 0 | 0 | 0 |
+| windows / coherent | 90 | 90 | 9.3363e-12 | 0 | 0 |
 
+標準演奏・急速なパラメータ変更・フィルタ/波形・全スロットのエフェクト・大振幅の計1,662条件。乱数は初期seedのみを共通化した。[最終音声の条件と全数値](Optimization-12h-V66-final-audio-2026-11-14)へ記録した。
 
-最終統合の候補にはVSTオートメーション配送の改善も加える。独立した30ブロックの標準比較と、44.1/96kHz・バッファ長変更を追加検証する。
+[Masterの丸め境界試験](Optimization-12h-R21-master-rounding-grid-2026-11-14)は10,720設定×48,000frame×6波形×両OSで、設定別RMSの最大はLinux−125.08／Windows−107.02 dBFS。f32ピーク差の最大はそれぞれ−78.27／−60.21 dBFS。[独立レビュー](Optimization-12h-Final-validation-2026-11-14)でも集計と判定を照合した。
 
+## 採用した処理
 
+- パラメーター変更位置をSSE2でまとめて判定し、各コンポーネントへ共有する。変更した実値と保存値だけを更新する。
+- 3台の発振器の呼出しを固定し、単一発振器の処理を短縮する。作業配列を共用し、通常ユニゾン波形の2読出しをSSE2で処理する。
+- 位相変調が無効な間のADAA表参照を省き、必要な時点で初期化する。原始関数セルの境界確認をまとめる。
+- フィルタ係数キャッシュを縮小し、Windowsでは同時刻のVoice間で同じcutoff倍率計算を共有する。
+- エフェクトの単独パラメーター更新、短ブロックの補償遅延、Limiter系列処理を短縮する。Masterの指数換算はプラットフォームごとに選ぶ。
+- VST3のPitchのみの区間を専用処理し、音色設定の複製を区間単位にまとめる。
 
-音声の追加検証では、Master換算の大振幅丸め試験もRMS基準を満たした。RMSを超過するCompressor指数置換は取り除いた。全ケースの結果と採否は下記へ保持する。
+数式を変える候補は大振幅と後段処理も検査した。Envelope・SVF・Compressorの一部置換は後段CompressorでRMS上限を超えるため採用せず、EQ近似は速度の悪化により採用しなかった。個々の候補の結果を合算せず、最終版を固定mainと比較している。
+
+## 検証と再現
+
+[ローカル検証と変更量](Optimization-12h-Final-validation-2026-11-14)：Linux/Windows向けstable・MSRVの各178試験、Clippy、doc、カバレッジ、依存監査、Miri、VST ABIの記録。製品ソースは純増577行、依存関係の追加は0。
+
+各ケースのburn-inは最低10msかつ演奏1周、準備音声2秒・測定音声4秒、ブロック間は5秒。ケース×変更前後を無作為に実行し、重い処理と排他的に測定した。両側の対応t検定と41ケース内のHolm補正（5%）を使用し、休止だけで独立性を保証したとは扱わない。有意な悪化を他ケースの改善で相殺しない。
+
+- [事前の最終測定計画](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/final/final-measurement-plan.json)。
+- [測定版と公開版のソース照合](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/final/final-source-mapping.json)。
+- [全体の集計JSON](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/final/summary.json)。
+- [測定品質と中断試行](Optimization-12h-Measurement-quality-2026-11-14)。
 
 ## 実験一覧
 
@@ -170,9 +206,12 @@
 | [E74-vst-borrowed-parameters-windows-clean：Windowsの参照設定配送を同条件で再測定](Optimization-12h-E74-vst-borrowed-parameters-windows-clean-2026-11-14) | 区間内で設定配列を保持しても、Synthへのby-value呼出し直前に1072byteのmemcpyが毎sample残る。 | 同じ6条件・seed2026111375・10blockの全計画を再測定した |
 | [E75-vst-borrowed-current：現行の疎保存とVST参照配送を組み合わせる](Optimization-12h-E75-vst-borrowed-current-2026-11-14) | 参照渡しのコピー省略と、現在の疎な設定保存を組み合わせた実VST処理の速度を確認する。 | C34基準の独立した固定比較は5短縮・1差未検出・0悪化 |
 | [E75-vst-borrowed-current-windows：現行のVST参照配送をWindowsで比較](Optimization-12h-E75-vst-borrowed-current-windows-2026-11-14) | 参照渡しのコピー省略と、現在の疎な設定保存を組み合わせた実VST処理の速度を確認する。 | C34基準の全6条件・10block比較は3短縮・2差未検出・1悪化 |
+| [E76-eq-prewarp：EQのプリワープをRMS基準で再評価](Optimization-12h-E76-eq-prewarp-2026-11-14) | 旧E24はRMS誤差を満たしていたが、追加のpeak条件だけで速度比較を行わずに保留していた。EQ係数更新のtanを有理式へ置き換える利益を現在の構成で確認する。 | 不採用 |
+| [E76-eq-prewarp-windows：WindowsでのEQ有理プリワープ比較](Optimization-12h-E76-eq-prewarp-windows-2026-11-14) | 旧E24はRMS誤差を満たしていたが、追加のpeak条件だけで速度比較を行わずに保留していた。EQ係数更新のtanを有理式へ置き換える利益を現在の構成で確認する。 | 不採用 |
 | [E8-eq-amplitude：EQのgain倍率を保持](Optimization-12h-E8-eq-amplitude-2026-11-14) | 周波数だけの変更でもgainの指数換算を繰り返す。 | 7ケースで有意な改善を検出せず、24 byteの状態追加を採用しない |
 | [E9-selective-conversion：未変更の種類とDelay換算を省く](Optimization-12h-E9-selective-conversion-2026-11-14) | 他のエフェクト設定の変更でslot種類とDelayも換算している。 | 統合候補 |
 | [Effects-RMS-audit：既存エフェクト精度実験をRMSで監査](Optimization-12h-Effects-RMS-audit-2026-11-14) | 保守的に追加したpeak条件と、ユーザー指定のRMS音声精度条件を区別して採否を訂正する。 | E24/E55/E58/E62/E63は既測定RMS条件を通過 |
+| [Final-vst-c36：最終実装の実VST3経路比較](Optimization-12h-Final-vst-c36-2026-11-14) | 実際のVST3キュー配送と出力書込みを含む最終版の性能・精度を固定mainに照合する。 | 両OSの実VST3出力は全24条件でRMS基準を通過 |
 | [M3-cutoff-compressor-boundary：Cutoff指数換算と後段Compressorの誤差増幅](Optimization-12h-M3-cutoff-compressor-boundary-2026-11-14) | 上流の微小誤差が後段Compressorの有効な極小Knee設定で増幅しないか確認する。 | 12条件の数値検証でRMS反例を確認 |
 | [P1-vst-pitch-only：Pitch専用キューで全パラメータ配送を省略](Optimization-12h-P1-vst-pitch-only-2026-11-14) | PitchのみのVST3オートメーションでも各sampleで134値のsnapshotをコピーし、変更されていない通常パラメータを比較していた。 | 標準41ケースとは別の実VST3 ABI 6条件を10ブロックで比較 |
 | [P2-vst-parameter-range：VST3オートメーション区間でパラメータsnapshotを保持](Optimization-12h-P2-vst-parameter-range-2026-11-14) | 通常パラメータを連続変更するVST3経路は、同じ区間内でも各sampleでSynthの134値snapshotを再取得していた。 | P1比の実VST3 ABI追加6条件で2短縮・4差未検出・0悪化、全60音声ペアbit一致 |
@@ -263,11 +302,19 @@
 | [V60-pm-single-series：位相変調の系列生成でOsc2/3を1発振器として特殊化する](Optimization-12h-V60-pm-single-series-2026-11-14) | 単サンプル入口には1発振器専用処理があるが、位相変調の系列入口ではOsc2/3も可変ユニゾン用処理を通る。 | Linux全41条件・10対応ブロックで2条件短縮、38条件差未検出、1条件悪化 |
 | [V61-pm-single-series-windows：Windowsでの位相変調系列の1発振器特殊化](Optimization-12h-V61-pm-single-series-windows-2026-11-14) | 単サンプル入口には1発振器専用処理があるが、位相変調の系列入口ではOsc2/3も可変ユニゾン用処理を通る。 | Windows全41条件・10対応ブロックで3条件短縮、38条件差未検出、悪化なし |
 | [V62-avx-fallback：AVX4の生成経路を既存SSE2 fallbackから分離する](Optimization-12h-V62-avx-fallback-2026-11-14) | AVX4の初回試作では3ユニゾン以下のSSE2経路にも可変offsetが混ざり、多数の条件が遅くなった。 | Linux全41条件・10対応ブロックで5条件短縮、16条件差未検出、20条件悪化 |
-| [V63-final-miri：最終DSP差分の重点Miri検証](Optimization-12h-V63-final-miri-2026-11-14) | 新しいSSE2・SINGLE・ADAAセル・Voice間cacheの境界とメモリ安全性を確認する。 | 5項目成功 |
+| [V63-final-miri：最終DSP差分の重点Miri検証](Optimization-12h-V63-final-miri-2026-11-14) | 新しいSSE2・SINGLE・ADAAセル・Voice間cacheの境界とメモリ安全性を確認する。 | 6項目成功 |
 | [V64-rms-policy-audit：Envelope・プリワープの誤差指標の再評価](Optimization-12h-V64-rms-policy-audit-2026-11-14) | 以前の追加peakゲートと、今回のabsolute RMS要件を区別する。 | この6比較のabsolute RMS超過は0件 |
+| [V65-math-compressor-boundary：Envelope・プリワープ変更の下流境界検査](Optimization-12h-V65-math-compressor-boundary-2026-11-14) | 通常波形では許容内の微小差が、後段の有効な設定で増幅されないか調べる。 | 両案とも最大RMS約1.89e−4で不採用 |
+| [V66-final-audio：最終C36の音声精度検証](Optimization-12h-V66-final-audio-2026-11-14) | 統合後DSPの波形誤差と静音を両対応OSで確認する。 | 1,662条件すべて成功 |
 | [V7-prewarp-hybrid：小さい引数のプリワープを短縮](Optimization-12h-V7-prewarp-hybrid-2026-11-14) | 小さい引数でも長い有理式を評価している。 | 6短縮、Sineが0.69 ns悪化 |
 | [V8-direct-output：発振器の出力配列への直接書込み](Optimization-12h-V8-direct-output-2026-11-14) | 波形ごとの生成結果からOscillatorSampleへの配列コピーがある。 | 17短縮、位相変調が2.24 ns悪化 |
 | [V9-direct-periodic：通常周期波だけ出力先を共通化](Optimization-12h-V9-direct-periodic-2026-11-14) | 直接書込みの位相変調経路への影響を切り分ける。 | 棄却 |
+| [final-linux-44100-64：最終版の標準41ケース比較：linux 44,100Hz / 64sample](Optimization-12h-final-linux-44100-64-2026-11-14) | 固定mainに対して全41ケースの生成時間300ns以下と、特定条件の速度悪化がないことを最終確認する。 | 41ケース中41短縮・0差未検出・0悪化 |
+| [final-linux-48000-256：最終版の標準41ケース比較：linux 48,000Hz / 256sample](Optimization-12h-final-linux-48000-256-2026-11-14) | 固定mainに対して全41ケースの生成時間300ns以下と、特定条件の速度悪化がないことを最終確認する。 | 41ケース中41短縮・0差未検出・0悪化 |
+| [final-linux-96000-512：最終版の標準41ケース比較：linux 96,000Hz / 512sample](Optimization-12h-final-linux-96000-512-2026-11-14) | 固定mainに対して全41ケースの生成時間300ns以下と、特定条件の速度悪化がないことを最終確認する。 | 41ケース中41短縮・0差未検出・0悪化 |
+| [final-windows-44100-64：最終版の標準41ケース比較：windows 44,100Hz / 64sample](Optimization-12h-final-windows-44100-64-2026-11-14) | 固定mainに対して全41ケースの生成時間300ns以下と、特定条件の速度悪化がないことを最終確認する。 | 41ケース中41短縮・0差未検出・0悪化 |
+| [final-windows-48000-256：最終版の標準41ケース比較：windows 48,000Hz / 256sample](Optimization-12h-final-windows-48000-256-2026-11-14) | 固定mainに対して全41ケースの生成時間300ns以下と、特定条件の速度悪化がないことを最終確認する。 | 41ケース中41短縮・0差未検出・0悪化 |
+| [final-windows-96000-512：最終版の標準41ケース比較：windows 96,000Hz / 512sample](Optimization-12h-final-windows-96000-512-2026-11-14) | 固定mainに対して全41ケースの生成時間300ns以下と、特定条件の速度悪化がないことを最終確認する。 | 41ケース中41短縮・0差未検出・0悪化 |
 
 [誤差評価の基準](Optimization-12h-Precision-policy-2026-11-14)／[音声誤差の追加検証](Optimization-12h-Audio-2026-11-14)／[大振幅の丸め誤差](Optimization-12h-Extreme-audio-2026-11-14)／[Windows cutoff換算の誤差](Optimization-12h-M2-audio-2026-11-14)／[指数換算の音声誤差](Optimization-12h-Exp-audio-2026-11-14)／[命令数の内訳](Optimization-12h-Profile-2026-11-14)／[測定品質と中断試行](Optimization-12h-Measurement-quality-2026-11-14)
 

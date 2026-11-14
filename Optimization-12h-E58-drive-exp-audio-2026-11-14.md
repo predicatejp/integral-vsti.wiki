@@ -6,7 +6,7 @@ Gainの10^(dB/20)をexpまたはexp2で計算したときの音声誤差を調�
 
 ![Gain換算の誤差](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E58-drive-exp-audio/effects-e58-drive-exp-eq-audio.svg)
 
-Soft/Hard、振幅0〜1e5、入力・Gain変化の144条件288万frameに加え、Soft→最大Gain EQ→Masterの24条件480万frameを検証した。後者は4sample rate（44.1/48/96/192kHz）×3つのEQ形状×2方式、Gainを0〜48dBへ連続変更。EQは全帯域+18dB、Mid Q=10、Master+12dB。resetも通した。
+Soft/Hard、振幅0〜1e5、入力・Gain変化を各方式144条件288万frameで比較した。さらにSoft→最大Gain EQ→Masterを2方式合計24条件480万frameで検証した。後者は4sample rate（44.1/48/96/192kHz）×3つのEQ形状×2方式、Gainを0〜48dBへ連続変更。EQは全帯域+18dB、Mid Q=10、Master+12dB。resetも通した。
 
 |方式|f64最大絶対誤差|f32最大絶対誤差|最大f32 RMS誤差|f32誤差1e−4超のchannel-sample数|
 |---|---:|---:|---:|---:|

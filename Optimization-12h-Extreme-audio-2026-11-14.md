@@ -41,7 +41,7 @@ E24は同じ近似をEQへ適用した候補。44.1／48／96／192 kHz、固定
 | 128 | 16 | 1 | 5.16047294e-09 | 0.000122070312 | 2.90684067e-07 |
 | 1024 | 16 | 1 | 4.12837835e-08 | 0.0009765625 | 2.32547253e-06 |
 
-全出力は有限値。入力倍率128／1024ではそれぞれ1 channel-sampleがピーク条件を超え、RMSは全条件で目標以下だった。この結果だけを理由に近似プリワープを除外しない。最終候補への移植、Limiterを含む精度、速度の比較をE76で別途評価する。
+全出力は有限値。入力倍率128／1024ではそれぞれ1 channel-sampleがピーク条件を超え、RMSは全条件で目標以下だった。この結果だけを理由に近似プリワープを除外しない。E76では最終候補への移植とLimiterを含む96条件でRMS基準を満たしたが、LinuxのEQ連続変更が1.267ns悪化したため採用しない。EnvelopeとSVFの式については[V65](Optimization-12h-V65-math-compressor-boundary-2026-11-14)の下流Compressor検査でRMS上限を超えたため元式を維持する。
 
 - [全48条件](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/effects-e24-eq-prewarp-audio.json)／[ソース・コンパイラ・バイナリの検証情報](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/extreme-audio/effects-e24-eq-prewarp-audio.metadata.json)。
 

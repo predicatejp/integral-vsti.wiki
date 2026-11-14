@@ -1,0 +1,247 @@
+{
+  "tree": "<experiment>/snapshots/c36-miri-selectors",
+  "commit": "e3ac904cff7e3f5baf8b21e8d67f6bfdd148ce80",
+  "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7",
+  "target_dir": "<experiment>/cargo-check",
+  "wine_prefix": "<experiment>/wine-c36-local-tests",
+  "jobs": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "+stable",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "windows": false,
+      "start_unix_ns": 1794614866176572200,
+      "finish_unix_ns": 1794614866384925522,
+      "elapsed_seconds": 0.208353322,
+      "exit_code": 0,
+      "log": "results/c36-fmt.log",
+      "log_sha256": "a491edeb18ef8f5abba6c571c1c2993df89589103520584034df0738a13af6fb",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "linux-stable-test",
+      "command": [
+        "cargo",
+        "+stable",
+        "test",
+        "--profile",
+        "test",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "windows": false,
+      "start_unix_ns": 1794614866391506283,
+      "finish_unix_ns": 1794614889300967270,
+      "elapsed_seconds": 22.909460987,
+      "exit_code": 0,
+      "log": "results/c36-linux-stable-test.log",
+      "log_sha256": "7792898a2337999bb8e91a25d00d4eca2d33724483abe68bbf7dc69b91bfd182",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "linux-stable-release",
+      "command": [
+        "cargo",
+        "+stable",
+        "test",
+        "--profile",
+        "release",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "windows": false,
+      "start_unix_ns": 1794614889307486211,
+      "finish_unix_ns": 1794614915416871553,
+      "elapsed_seconds": 26.109385342,
+      "exit_code": 0,
+      "log": "results/c36-linux-stable-release.log",
+      "log_sha256": "276386afde79e93b73e8d2b63e93d17ecc406e4a5b116665b67a1e4aa6df14ec",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "linux-1.95.0-test",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--profile",
+        "test",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "windows": false,
+      "start_unix_ns": 1794614915423413447,
+      "finish_unix_ns": 1794614940145641469,
+      "elapsed_seconds": 24.722228022,
+      "exit_code": 0,
+      "log": "results/c36-linux-1.95.0-test.log",
+      "log_sha256": "2f652befd034f18eb9c663fd76591013f3191c78f7a6a30db2b1eea8ea3797cf",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "linux-1.95.0-release",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--profile",
+        "release",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "windows": false,
+      "start_unix_ns": 1794614940152437113,
+      "finish_unix_ns": 1794614970607135405,
+      "elapsed_seconds": 30.454698292,
+      "exit_code": 0,
+      "log": "results/c36-linux-1.95.0-release.log",
+      "log_sha256": "a2413997f0ec6c59ba9aac64e2ca9a6a4c9fb9286ef4a71e34a94144577bfba4",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "windows-stable-test",
+      "command": [
+        "cargo",
+        "+stable",
+        "test",
+        "--profile",
+        "test",
+        "--target=x86_64-pc-windows-msvc",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "windows": true,
+      "start_unix_ns": 1794614970613750209,
+      "finish_unix_ns": 1794614994069800112,
+      "elapsed_seconds": 23.456049903,
+      "exit_code": 0,
+      "log": "results/c36-windows-stable-test.log",
+      "log_sha256": "789fb6580be9197ea033172ffafa8b23f56117e7195910cb212562183ae40010",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "windows-1.95.0-test",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--profile",
+        "test",
+        "--target=x86_64-pc-windows-msvc",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "windows": true,
+      "start_unix_ns": 1794614994076558862,
+      "finish_unix_ns": 1794615016768332918,
+      "elapsed_seconds": 22.691774056,
+      "exit_code": 0,
+      "log": "results/c36-windows-1.95.0-test.log",
+      "log_sha256": "43e994c31f2c1500cf187f0316ad822a2b81125f3669df81046e7e8f115ef0b8",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "linux-clippy",
+      "command": [
+        "cargo",
+        "+stable",
+        "clippy",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "windows": false,
+      "start_unix_ns": 1794615016774931468,
+      "finish_unix_ns": 1794615027107943564,
+      "elapsed_seconds": 10.333012096,
+      "exit_code": 0,
+      "log": "results/c36-linux-clippy.log",
+      "log_sha256": "5a3bc8a155037e82f76ecb0edaa8329adb89ba9033ad6af24496d22c2bca8766",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "windows-clippy",
+      "command": [
+        "cargo",
+        "+stable",
+        "clippy",
+        "--target=x86_64-pc-windows-msvc",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "windows": true,
+      "start_unix_ns": 1794615027114717990,
+      "finish_unix_ns": 1794615036515200874,
+      "elapsed_seconds": 9.400482884,
+      "exit_code": 0,
+      "log": "results/c36-windows-clippy.log",
+      "log_sha256": "248700de4b5cfddf4667859eddadf3daac834ca4394fd1993548e5557596881b",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    },
+    {
+      "name": "linux-doc",
+      "command": [
+        "cargo",
+        "+stable",
+        "doc",
+        "--locked",
+        "--workspace",
+        "--all-features",
+        "--no-deps"
+      ],
+      "windows": false,
+      "start_unix_ns": 1794615036521853972,
+      "finish_unix_ns": 1794615036990251397,
+      "elapsed_seconds": 0.468397425,
+      "exit_code": 0,
+      "log": "results/c36-linux-doc.log",
+      "log_sha256": "761c6ce183c14a67cb76d82d8c080befba9437fffb1a1ff80e1963b676dfc657",
+      "source_sha256": "63d8bf9c0d0af5867a23179f014c8363eec52355c6a16278692b5a3901a10eb7"
+    }
+  ],
+  "toolchains": {
+    "stable": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+    "1.95.0": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2"
+  },
+  "summary": {
+    "jobs": 10,
+    "failed": 0,
+    "total_command_seconds": 170.753842329,
+    "test_runs": 6,
+    "tests_per_run": 178,
+    "linux_test_profiles": [
+      "test",
+      "release"
+    ],
+    "windows_test_profiles": [
+      "test"
+    ],
+    "cargo_recompiled_source_in_all_jobs": true
+  }
+}

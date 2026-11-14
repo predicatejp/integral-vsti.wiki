@@ -1,0 +1,62 @@
+warning[duplicate]: found 2 duplicate entries for crate 'syn'
+   ┌─ <experiment>/snapshots/c36-miri-selectors/Cargo.lock:66:1
+   │  
+66 │ ╭ syn 2.0.119 registry+https://github.com/rust-lang/crates.io-index
+67 │ │ syn 3.0.9 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ syn v2.0.119
+     ├── windows-implement v0.60.2
+     │   └── windows-core v0.62.2
+     │       ├── baseview v0.4.2
+     │       │   └── integral v0.1.0
+     │       ├── windows v0.62.2
+     │       │   └── baseview v0.4.2 (*)
+     │       ├── windows-collections v0.3.2
+     │       │   └── windows v0.62.2 (*)
+     │       ├── windows-future v0.3.2
+     │       │   └── windows v0.62.2 (*)
+     │       └── windows-numerics v0.3.1
+     │           └── windows v0.62.2 (*)
+     └── windows-interface v0.59.3
+         └── windows-core v0.62.2 (*)
+   ├ syn v3.0.9
+     ├── bytemuck_derive v1.12.1
+     │   └── bytemuck v1.25.2
+     │       ├── baseview v0.4.2
+     │       │   └── integral v0.1.0
+     │       ├── color v0.3.3
+     │       │   └── peniko v0.6.1
+     │       │       └── vello_common v0.2.0
+     │       │           └── vello_cpu v0.2.0
+     │       │               └── epaint v0.37.0
+     │       │                   └── egui v0.37.0
+     │       │                       ├── egui_glow v0.37.0
+     │       │                       │   └── integral v0.1.0 (*)
+     │       │                       └── integral v0.1.0 (*)
+     │       ├── ecolor v0.37.0
+     │       │   └── epaint v0.37.0 (*)
+     │       ├── egui_glow v0.37.0 (*)
+     │       ├── emath v0.37.0
+     │       │   ├── ecolor v0.37.0 (*)
+     │       │   ├── egui v0.37.0 (*)
+     │       │   └── epaint v0.37.0 (*)
+     │       ├── epaint v0.37.0 (*)
+     │       ├── font-types v0.12.7
+     │       │   ├── epaint v0.37.0 (*)
+     │       │   └── read-fonts v0.41.0
+     │       │       ├── harfrust v0.12.0
+     │       │       │   └── epaint v0.37.0 (*)
+     │       │       └── skrifa v0.44.0
+     │       │           └── epaint v0.37.0 (*)
+     │       ├── harfrust v0.12.0 (*)
+     │       ├── peniko v0.6.1 (*)
+     │       ├── read-fonts v0.41.0 (*)
+     │       ├── skrifa v0.44.0 (*)
+     │       ├── vello_common v0.2.0 (*)
+     │       └── vello_cpu v0.2.0 (*)
+     └── thiserror-impl v2.0.21
+         └── thiserror v2.0.21
+             └── vello_common v0.2.0 (*)
+
+advisories ok, bans ok, licenses ok, sources ok

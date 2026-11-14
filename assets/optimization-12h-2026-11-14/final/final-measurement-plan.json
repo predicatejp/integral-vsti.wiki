@@ -1,0 +1,59 @@
+{
+  "baseline": "d937f28ad00e755a1aefd7c0c01dd967464a630a",
+  "suite_sha256": "ba864c61f061492e3a00e6b4007249593e0bac1293ab5cce1b0543f2cb0a7540",
+  "declared_utc": "2026-11-14T00:04:45.273656+00:00",
+  "cpu": 0,
+  "burn_in_ms": 10,
+  "minimum_complete_scenario_burn_in": 1,
+  "preparation_audio_seconds": 2,
+  "measurement_audio_seconds": 4,
+  "cooldown_seconds": 5,
+  "primary": [
+    {
+      "platform": "linux",
+      "rate": 48000,
+      "buffer": 256,
+      "blocks": 30,
+      "seed": 2026111461
+    },
+    {
+      "platform": "windows",
+      "rate": 48000,
+      "buffer": 256,
+      "blocks": 30,
+      "seed": 2026111462
+    }
+  ],
+  "supplement": [
+    {
+      "platform": "linux",
+      "rate": 44100,
+      "buffer": 64,
+      "blocks": 10,
+      "seed": 2026111463
+    },
+    {
+      "platform": "windows",
+      "rate": 44100,
+      "buffer": 64,
+      "blocks": 10,
+      "seed": 2026111464
+    },
+    {
+      "platform": "linux",
+      "rate": 96000,
+      "buffer": 512,
+      "blocks": 10,
+      "seed": 2026111465
+    },
+    {
+      "platform": "windows",
+      "rate": 96000,
+      "buffer": 512,
+      "blocks": 10,
+      "seed": 2026111466
+    }
+  ],
+  "statistics": "Within-block randomized before/after across all 41 cases; paired two-sided t test; Holm alpha 0.05 within each comparison; no outlier exclusion",
+  "target": "All 41 case mean ns/stereo sample <=300; also report block maxima and confidence intervals. Timing CPU/OS-specific, not sample-level WCET."
+}

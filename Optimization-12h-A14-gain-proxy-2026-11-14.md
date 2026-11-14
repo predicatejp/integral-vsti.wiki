@@ -8,7 +8,7 @@
 
 ## 結果
 
-Linuxではexp2、Windowsではexpが短い。Windowsのexp2は現行pow10より約17.5 ns遅く、OSによる違いが大きい。両OS共通の小さい変更として、expを使う候補を音源本体で検証する。
+Linuxではexp2、Windowsではexpが短い。Windowsのexp2は現行pow10より約17.5 ns遅く、OSによる違いが大きい。本体ではLinuxにexp2、Windowsにexpを使うA16を検証する。
 
 ![Master Gainの指数換算](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/A14-gain-proxy/master-gain-probe.svg)
 

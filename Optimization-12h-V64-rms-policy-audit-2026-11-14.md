@@ -4,7 +4,7 @@
 
 音声波形は、今回の目標である**絶対誤差RMSが−80 dBFS以下（1e−4以下）**で判定し、ピーク誤差を別に示す。以前の追加peakゲートによる判定を保存済みデータから監査した。基準波形は全件mainの`d937f28ad00e755a1aefd7c0c01dd967464a630a`。参照RMSで除した相対値への置換や、波形の正規化は行っていない。
 
-![絶対誤差RMSの再評価](assets/voice-rms-policy-audit.svg)
+![絶対誤差RMSの再評価](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/V64-rms-policy-audit/voice-rms-policy-audit.svg)
 
 | 比較 | 条件数 | f64最大RMS（dBFS） | f32出力最大RMS（dBFS） | f32最大peak（dBFS） | 旧peak超過 | RMS超過 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -29,6 +29,10 @@ C09は元のtanを使用しEnvelopeの傾き変更を含む統合版、C10はそ
 - **プリワープ9段有理式・追加条件**：候補`bd444e774f19354d24ae843fbe4c23ecb69b2c1d`、f32 RMS最大`envelope-0` / 44100 Hz、9.1058658519e-09。記録`prewarp-stress-audio.json`、SHA-256 `96f99a619c252cc5b65272603890b38d7a529cc82f0b6c72f04008af14208339`。
 - **プリワープ5/9段有理式・高振幅条件**：候補`29eda1570d1d843da424137b726b3dfc4b99e0cf`、f32 RMS最大`hp2-fixed` / 44100 Hz、6.23915352759e-05。記録`voice-prewarp-coherent.json`、SHA-256 `540d8a83846b1608dd2ea38340247f57f43dc2fe746ff239555ac61ec54c969b`。
 - **Windows cutoff exp・高振幅条件**：候補`c3c811bdc28ce348f9aa6a90c4ffcb990ee20f80`、f32 RMS最大`hp2-fixed-amount0.001` / 44100 Hz、5.36970116434e-06。記録`cutoff-exp-windows-coherent.json`、SHA-256 `bbfde6dca567717fbbc34d619c11d7888c972d324aecc0a19018381752ee520a`。
+
+上表のRMSは旧記録にある左右結合値である。チャンネル別RMSは結合RMSの√2倍以下なので、最大6.23915e−5から求まる上限8.82349e−5も1e−4未満となり、各チャンネルの条件も満たす。最終統合版はチャンネル別RMSを直接記録する。
+
+後段にCompressorを接続した新しい境界検査では、E1b・F1bとも別途RMS超過の反例が見つかった。この表は保存済みの比較条件における指標監査であり、近似式の最終採用を意味しない。
 
 元JSONの`passed`と`peak_limit`は初回の判定記録として保持した。再評価は`voice-rms-policy-audit.json`へ別保存し、入力ファイルのSHA-256・最大値・全超過条件を記録した。
 

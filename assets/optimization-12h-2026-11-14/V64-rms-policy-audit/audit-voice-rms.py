@@ -25,7 +25,7 @@ result={'criterion':'absolute RMS <= 1e-4 in f64 and f32-rounded outputs; peak r
 fig,axes=plt.subplots(1,2,figsize=(11,4),sharey=True)
 for ax,key,title in zip(axes,['rms','float32_rms'],['f64 absolute error RMS','After f32 output rounding']):
  vals=[max(-260,x['metrics'][key]['dbfs'] or -260) for x in rows]
- ax.barh([x['short']for x in rows],vals,left=0,color='#24769c');ax.invert_yaxis();ax.axvline(-80,color='#b33a3a',linestyle='--');ax.set_xlim(-265,-60);ax.set_xlabel('dBFS');ax.set_title(title);ax.grid(axis='x',alpha=.2)
+ ax.barh([x['short']for x in rows],[v+265 for v in vals],left=-265,color='#24769c');ax.invert_yaxis();ax.axvline(-80,color='#b33a3a',linestyle='--');ax.set_xlim(-265,-60);ax.set_xlabel('dBFS');ax.set_title(title);ax.grid(axis='x',alpha=.2)
  for i,(x,v) in enumerate(zip(rows,vals)):ax.text(v+2,i,'exact' if x['metrics'][key]['value']==0 else f'{v:.1f}',va='center',fontsize=9)
 fig.suptitle('Preserved audio records re-evaluated with absolute RMS');fig.tight_layout();fig.savefig(out/'voice-rms-policy-audit.svg');plt.close(fig)
 text='''# Envelope・プリワープの誤差指標の再評価
@@ -53,6 +53,10 @@ C09は元のtanを使用しEnvelopeの傾き変更を含む統合版、C10はそ
 for q in rows:
  m=q['metrics']['float32_rms'];text+=f"- **{q['label']}**：候補`{q['candidate_commit']}`、f32 RMS最大`{m['name']}` / {m['rate']} Hz、{m['value']:.12g}。記録`{q['file']}`、SHA-256 `{q['file_sha256']}`。\n"
 text+='''
+上表のRMSは旧記録にある左右結合値である。チャンネル別RMSは結合RMSの√2倍以下なので、最大6.23915e−5から求まる上限8.82349e−5も1e−4未満となり、各チャンネルの条件も満たす。最終統合版はチャンネル別RMSを直接記録する。
+
+後段にCompressorを接続した新しい境界検査では、E1b・F1bとも別途RMS超過の反例が見つかった。この表は保存済みの比較条件における指標監査であり、近似式の最終採用を意味しない。
+
 元JSONの`passed`と`peak_limit`は初回の判定記録として保持した。再評価は`voice-rms-policy-audit.json`へ別保存し、入力ファイルのSHA-256・最大値・全超過条件を記録した。
 '''
 (r/'reports/V64-rms-policy-audit.md').write_text(text)
