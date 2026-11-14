@@ -1,0 +1,1199 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index 5a5052c..60b5160 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -81,8 +81,8 @@ struct SvfCoefficients {
+ pub struct SvfState {
+     /// 台形積分器の履歴。[帯域通過側, 低域通過側]。設定変更時も保持する。
+     integrators: [f64; 2],
+-    /// 最後に使用した係数。未計算時はNone。
+-    coefficients: Option<(FilterParameters, f64, SvfCoefficients)>,
++    /// 最後に使用した係数。検証済み正レートのbitを非ゼロ整数で保持し、Noneの判別領域を共有する。
++    coefficients: Option<(FilterParameters, std::num::NonZeroU64, SvfCoefficients)>,
+ }
+ 
+ /// TPT SVFの処理。Stateは積分器の履歴と計算済み係数を保持する。
+@@ -123,7 +123,7 @@ impl Svf {
+     ) -> SvfCoefficients {
+         if let Some((previous, rate, cached)) = self.state.coefficients
+             && previous == *parameters
+-            && rate == sample_rate
++            && rate.get() == sample_rate.to_bits()
+         {
+             return cached;
+         }
+@@ -134,10 +134,15 @@ impl Svf {
+         // Qも同じなら全係数を再利用し、次回の高速判定用に要求値だけ更新する。
+         let g = match self.state.coefficients {
+             Some((previous, rate, cached))
+-                if previous.cutoff_hz.clamp(20.0, 20_000.0) == cutoff_hz && rate == sample_rate =>
++                if previous.cutoff_hz.clamp(20.0, 20_000.0) == cutoff_hz
++                    && rate.get() == sample_rate.to_bits() =>
+             {
+                 if previous.resonance_q == parameters.resonance_q {
+-                    self.state.coefficients = Some((*parameters, sample_rate, cached));
++                    self.state.coefficients = Some((
++                        *parameters,
++                        std::num::NonZeroU64::new(sample_rate.to_bits()).unwrap(),
++                        cached,
++                    ));
+                     return cached;
+                 }
+                 cached.g
+@@ -150,7 +155,11 @@ impl Svf {
+             damping_plus_g: damping + g,
+             inverse_denominator: 1.0 / (1.0 + g * (g + damping)),
+         };
+-        self.state.coefficients = Some((*parameters, sample_rate, coefficients));
++        self.state.coefficients = Some((
++            *parameters,
++            std::num::NonZeroU64::new(sample_rate.to_bits()).unwrap(),
++            coefficients,
++        ));
+         coefficients
+     }
+ 
+diff --git a/src/oscillator.rs b/src/oscillator.rs
+index 56547cf..527c9a5 100644
+--- a/src/oscillator.rs
++++ b/src/oscillator.rs
+@@ -127,7 +127,7 @@ pub struct OscillatorInput {
+     pub frequency_hz: f64,
+     /// 波形を読む位置への位相変調（周期単位）。有限のi32範囲を受け取り、保持位相には累積しない。
+     pub phase_modulation: f64,
+-    /// 位相変調が有効な周期波には2階ADAAを適用する。瞬間的に変調量0でも有効。
++    /// 位相変調を有効にし、周期波には2階ADAAを適用する。falseでは保持位相を直接読む。
+     pub phase_modulated: bool,
+     /// 音量AHDSRの発音期間。release中もtrue、終了・停止後はfalse。
+     pub active: bool,
+@@ -178,8 +178,8 @@ pub struct OscillatorState {
+     note_generation: u64,
+     /// 周波数倍率の計算に使った（ユニゾン数, Detune）。初期値の0音は未計算を表す。
+     unison_input: (u32, f64),
+-    /// 位相増分・帯域選択の計算に使った（基音Hz, サンプルレート, 波形）。初期レート0は未計算。
+-    frequency_input: (f64, f64, Waveform),
++    /// 位相増分・帯域選択を準備した（基音Hz, レート, 波形, 位相変調の有無）。初期レート0は未計算。
++    frequency_input: (f64, f64, Waveform, u8),
+     /// 各ユニゾンの帯域とクロスフェード係数。
+     bands: [wavetable::Selection; 7],
+     /// 各ユニゾンの基音に対する周波数倍率。入力の音程幅が変わったときだけ更新する。
+@@ -189,6 +189,7 @@ pub struct OscillatorState {
+ }
+ 
+ /// 同じサンプル時刻の、音量・定位適用前のユニゾン波形。
++#[allow(dead_code)] // 入力検証付きの単体入口。音源は出力配列を直接渡す。
+ pub struct OscillatorSample {
+     /// 理想波形のピーク振幅1を基準とする生波形。帯域制限のオーバーシュートを含み、未使用要素は0。
+     pub values: [f64; 7],
+@@ -216,7 +217,7 @@ impl Oscillator {
+                 noise: Random::new(),
+                 note_generation: 0,
+                 unison_input: (0, 0.0),
+-                frequency_input: (0.0, 0.0, Waveform::Sine),
++                frequency_input: (0.0, 0.0, Waveform::Sine, 0),
+                 bands: [wavetable::Selection::EMPTY; 7],
+                 frequency_ratios: [1.0; 7],
+                 phase_increments: [0.0; 7],
+@@ -271,7 +272,9 @@ impl Oscillator {
+         // SAFETY: 上の検証で入力とレートの全条件を満たすことを確認した。
+         unsafe {
+             self.prepare_sample(input, sample_rate);
+-            self.generate_prepared_sample::<OUTPUT>(input)
++            let mut values = [0.0; 7];
++            let count = self.generate_prepared_sample::<OUTPUT, false>(input, &mut values);
++            OscillatorSample { values, count }
+         }
+     }
+ 
+@@ -302,118 +305,112 @@ impl Oscillator {
+         }
+     }
+ 
+-    /// 反映済みの定常入力から1サンプルを生成する。
++    /// 反映済みの定常入力から1サンプルをvaluesへ生成し、有効な先頭要素数を返す。
++    /// 呼出し元は返された要素数だけを使用する。OUTPUT=falseでは状態だけを更新する。
+     ///
+     /// # Safety
+     /// 直前のprepare_sampleとwaveform・frequency_hz・unison_voices・
+     /// detune_cents・note_generation・phase_mode・phase_modulatedが同じこと。
+     /// activeがfalseからtrueへ変わる場合は、改めてprepare_sampleで準備すること。
+     /// phase_modulationは変化してよいが、有限のi32範囲内であること。
++    /// SINGLE=trueでは発音中の実発音数が1であること。
+     #[inline]
+-    pub(super) unsafe fn generate_prepared_sample<const OUTPUT: bool>(
++    pub(super) unsafe fn generate_prepared_sample<const OUTPUT: bool, const SINGLE: bool>(
+         &mut self,
+         input: &OscillatorInput,
+-    ) -> OscillatorSample {
++        values: &mut [f64; 7],
++    ) -> usize {
+         debug_assert!(input.is_valid());
+         if !input.active {
+             self.state.valid = false;
+-            return OscillatorSample {
+-                values: [0.; 7],
+-                count: 0,
+-            };
++            return 0;
+         }
+-        let sample = self.generate_waveform_sample::<OUTPUT>(input);
+-        self.update_sample();
+-        sample
++        debug_assert!(!SINGLE || self.state.rendered_count == 1);
++        self.generate_waveform_sample::<OUTPUT, SINGLE>(input, values);
++        self.update_sample::<SINGLE>();
++        if SINGLE { 1 } else { self.state.rendered_count }
+     }
+ 
+     /// 位相変調は読出し位置だけへ適用する。Noiseはユニゾンごとに乱数を一つ進める。
+     #[inline(always)]
+-    fn generate_waveform_sample<const OUTPUT: bool>(
++    fn generate_waveform_sample<const OUTPUT: bool, const SINGLE: bool>(
+         &mut self,
+         input: &OscillatorInput,
+-    ) -> OscillatorSample {
++        values: &mut [f64; 7],
++    ) {
+         match input.waveform {
+             Waveform::Noise => {
+                 self.state.valid = false;
+-                let count = self.state.rendered_count;
+-                let mut values = [0.0; 7];
++                let count = if SINGLE { 1 } else { self.state.rendered_count };
+                 for value in &mut values[..count] {
+-                    *value = 2.0 * self.state.noise.next_f64() - 1.0;
++                    let noise = self.state.noise.next_f64();
++                    if OUTPUT {
++                        *value = 2.0 * noise - 1.0;
++                    }
+                 }
+-                OscillatorSample { values, count }
+             }
+-            Waveform::Sine => self.generate_periodic_sample::<false, OUTPUT>(input),
+-            _ => self.generate_bandlimited_sample::<OUTPUT>(input),
++            Waveform::Sine => self.generate_periodic_sample::<false, OUTPUT, SINGLE>(input, values),
++            _ => self.generate_bandlimited_sample::<OUTPUT, SINGLE>(input, values),
+         }
+     }
+ 
+     // 帯域別のループを分離してSine/Noiseを小さく保ち、ユニゾンごとの関数呼出しを省く。
+     #[inline(never)]
+-    fn generate_bandlimited_sample<const OUTPUT: bool>(
++    fn generate_bandlimited_sample<const OUTPUT: bool, const SINGLE: bool>(
+         &mut self,
+         input: &OscillatorInput,
+-    ) -> OscillatorSample {
+-        self.generate_periodic_sample::<true, OUTPUT>(input)
++        values: &mut [f64; 7],
++    ) {
++        self.generate_periodic_sample::<true, OUTPUT, SINGLE>(input, values)
+     }
+ 
+     /// 波形別に展開する周期波の読出し。位相変調の処理は両経路で共通にする。
+     #[inline(always)]
+-    fn generate_periodic_sample<const BANDED: bool, const OUTPUT: bool>(
++    fn generate_periodic_sample<const BANDED: bool, const OUTPUT: bool, const SINGLE: bool>(
+         &mut self,
+         input: &OscillatorInput,
+-    ) -> OscillatorSample {
+-        let count = self.state.rendered_count;
+-        let mut values = [0.0; 7];
++        values: &mut [f64; 7],
++    ) {
++        let count = if SINGLE { 1 } else { self.state.rendered_count };
+         if input.phase_modulated {
+-            return self.generate_antialiased_sample::<OUTPUT>(input);
++            self.generate_antialiased_sample::<OUTPUT, SINGLE>(input, values);
++            return;
+         }
+         self.state.valid = false;
+         if !OUTPUT {
+-            return OscillatorSample { values, count };
++            return;
+         }
+-        // 整数周期を先に除き、±1/±2回転では元の位相を厳密に保持する。
+-        // SAFETY: generate_prepared_sampleの契約で、位相変調は有限のi32範囲内。
+-        let cycles = unsafe { input.phase_modulation.to_int_unchecked::<i32>() };
+-        let offset = input.phase_modulation - f64::from(cycles);
+-        if offset == 0.0 {
+-            for (k, (value, &phase)) in values[..count]
+-                .iter_mut()
+-                .zip(&self.state.phases)
+-                .enumerate()
+-            {
+-                *value = if BANDED {
+-                    self.state.bands[k].generate_sample(input.waveform, phase)
+-                } else {
+-                    sine_sample(phase)
+-                };
++        if BANDED {
++            let pairs = count / 2;
++            for pair in 0..pairs {
++                let k = pair * 2;
++                let sample = wavetable::Selection::generate_pair_sample(
++                    &self.state.bands[k],
++                    &self.state.bands[k + 1],
++                    input.waveform,
++                    [self.state.phases[k], self.state.phases[k + 1]],
++                );
++                values[k..k + 2].copy_from_slice(&sample);
++            }
++            if count % 2 != 0 {
++                let k = count - 1;
++                values[k] =
++                    self.state.bands[k].generate_sample(input.waveform, self.state.phases[k]);
+             }
+         } else {
+-            for (k, (value, &phase)) in values[..count]
+-                .iter_mut()
+-                .zip(&self.state.phases)
+-                .enumerate()
+-            {
+-                let position = phase + offset;
+-                let wrapped = position + f64::from((position < 0.0) as u8)
+-                    - f64::from((position >= 1.0) as u8);
+-                *value = if BANDED {
+-                    self.state.bands[k].generate_sample(input.waveform, wrapped)
+-                } else {
+-                    sine_sample(wrapped)
+-                };
++            for (value, &phase) in values[..count].iter_mut().zip(&self.state.phases) {
++                *value = sine_sample(phase);
+             }
+         }
+-        OscillatorSample { values, count }
+     }
+ 
+     #[inline(never)]
+-    fn generate_antialiased_sample<const OUTPUT: bool>(
++    fn generate_antialiased_sample<const OUTPUT: bool, const SINGLE: bool>(
+         &mut self,
+         input: &OscillatorInput,
+-    ) -> OscillatorSample {
+-        let count = self.state.rendered_count;
+-        let mut values = [0.; 7];
++        values: &mut [f64; 7],
++    ) {
++        let count = if SINGLE { 1 } else { self.state.rendered_count };
+         for (k, value) in values[..count].iter_mut().enumerate() {
+             let phase = self.state.phases[k];
+             let q = phase + input.phase_modulation;
+@@ -432,7 +429,6 @@ impl Oscillator {
+             self.state.history[k] = [q - wrap, b - wrap];
+         }
+         self.state.valid = true;
+-        OscillatorSample { values, count }
+     }
+ 
+     #[cfg(test)]
+@@ -461,7 +457,12 @@ impl Oscillator {
+             self.state.unison_input = unison;
+         }
+         let count = self.state.rendered_count;
+-        let frequency = (input.frequency_hz, sample_rate, input.waveform);
++        let frequency = (
++            input.frequency_hz,
++            sample_rate,
++            input.waveform,
++            u8::from(input.phase_modulated),
++        );
+         if changed || self.state.frequency_input != frequency {
+             if self.state.frequency_input.2 != input.waveform {
+                 self.state.valid = false;
+@@ -482,7 +483,10 @@ impl Oscillator {
+                         },
+                     );
+                 }
+-                self.state.bank[k] = adaa::Bank::new(input.waveform, (hz / sample_rate).min(1.0));
++                if input.phase_modulated {
++                    self.state.bank[k] =
++                        adaa::Bank::new(input.waveform, (hz / sample_rate).min(1.0));
++                }
+                 // 通常音程では剰余を省く。高周波では除算のオーバーフローを防ぐ。
+                 *increment = if hz < sample_rate {
+                     hz
+@@ -495,9 +499,10 @@ impl Oscillator {
+     }
+ 
+     /// 発音中のサンプル生成後に、定常入力を用いて内部状態を1サンプル分進める。
+-    fn update_sample(&mut self) {
++    fn update_sample<const SINGLE: bool>(&mut self) {
+         // generate_prepared_sampleが発音中であることを確認してから呼ぶ。
+-        for (phase, increment) in self.state.phases[..self.state.rendered_count]
++        let count = if SINGLE { 1 } else { self.state.rendered_count };
++        for (phase, increment) in self.state.phases[..count]
+             .iter_mut()
+             .zip(&self.state.phase_increments)
+         {
+@@ -514,6 +519,54 @@ mod tests {
+ 
+     const BANDLIMITED: [Waveform; 3] = [Waveform::Triangle, Waveform::Square, Waveform::Sawtooth];
+ 
++    #[test]
++    fn single_voice_path_preserves_samples_and_state_at_changes() {
++        for waveform in [
++            Waveform::Sine,
++            Waveform::Triangle,
++            Waveform::Square,
++            Waveform::Sawtooth,
++            Waveform::Noise,
++        ] {
++            let mut reference = Oscillator::new();
++            reference.state.phases = [1.0; 7];
++            let mut single = reference.clone();
++            let mut input = OscillatorInput {
++                waveform,
++                ..test_input()
++            };
++            for step in 0..384 {
++                let rate = [44100.0, 48000.0, 96000.0][step / 128];
++                input.frequency_hz = [0.0, 440.0, 20000.0, 96000.0][step % 4];
++                input.phase_mode = [PhaseMode::Keep, PhaseMode::Zero, PhaseMode::Random][step % 3];
++                input.note_generation = (step / 17 + 1) as u64;
++                input.active = step % 19 != 0;
++                input.phase_modulated = step / 31 % 2 == 0;
++                input.phase_modulation = (step % 23) as f64 / 5.0 - 2.0;
++                let expected = reference.generate_sample(&input, rate);
++                let mut values = [f64::NAN; 7];
++                // SAFETY: inputとrateは有効で、実発音数は常に1。
++                let count = unsafe {
++                    single.prepare_sample(&input, rate);
++                    single.generate_prepared_sample::<true, true>(&input, &mut values)
++                };
++                assert_eq!(count, expected.count);
++                for (a, b) in values[..count].iter().zip(&expected.values) {
++                    assert_eq!(a.to_bits(), b.to_bits());
++                }
++                assert_eq!(single.state.phases, reference.state.phases);
++                assert_eq!(single.state.history, reference.state.history);
++                assert_eq!(single.state.valid, reference.state.valid);
++                // 出力しない場合も、位相・ADAA履歴・Noise列は同じだけ進む。
++                reference.advance_sample(&input, rate);
++                // SAFETY: 直前から同じ定常入力を保ち、実発音数も1。
++                unsafe {
++                    single.generate_prepared_sample::<false, true>(&input, &mut values);
++                }
++            }
++        }
++    }
++
+     #[test]
+     #[cfg_attr(miri, ignore)] // 多数のFourier係数との数値照合は通常のCPUテストで行う。
+     fn bandlimited_samples_match_retained_fourier_harmonics() {
+@@ -690,7 +743,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn phase_modulation_wraps_without_changing_stored_phase() {
++    fn disabled_modulation_reads_held_phase_without_changing_it() {
+         for wave in [
+             Waveform::Sine,
+             Waveform::Triangle,
+@@ -725,8 +778,7 @@ mod tests {
+                 let result = oscillator.generate_sample(&input, 48000.0);
+                 assert_eq!(result.count, 7);
+                 for (k, phase) in before.into_iter().enumerate() {
+-                    let expected =
+-                        oscillator.read_sample(wave, (phase + offset).rem_euclid(1.0), k);
++                    let expected = oscillator.read_sample(wave, phase, k);
+                     assert_eq!(result.values[k], expected);
+                     assert!(result.values[k].is_finite());
+                     assert_eq!(
+@@ -1077,6 +1129,43 @@ mod tests {
+         assert_eq!(oscillator.state.random, random);
+     }
+ 
++    #[test]
++    fn enabling_modulation_uses_the_current_frequency_band() {
++        for wave in [
++            Waveform::Sine,
++            Waveform::Triangle,
++            Waveform::Square,
++            Waveform::Sawtooth,
++        ] {
++            for rate in [44100.0, 96000.0] {
++                for hz in [55.0, 1900.0, 21000.0] {
++                    let mut oscillator = Oscillator::new();
++                    let mut input = OscillatorInput {
++                        waveform: wave,
++                        unison_voices: 7,
++                        detune_cents: 25.0,
++                        frequency_hz: 440.0,
++                        ..test_input()
++                    };
++                    oscillator.generate_sample(&input, rate);
++                    input.frequency_hz = hz;
++                    oscillator.generate_sample(&input, rate);
++                    input.phase_modulated = true;
++                    input.phase_modulation = 0.234;
++                    let expected: [f64; 7] = std::array::from_fn(|k| {
++                        let q = oscillator.state.phases[k] + input.phase_modulation;
++                        let inc = oscillator.state.phase_increments[k];
++                        let bank =
++                            adaa::Bank::new(wave, (hz * input.frequency_ratio(k) / rate).min(1.0));
++                        bank.generate_sample(q, q - inc, q - 2.0 * inc)
++                    });
++                    let actual = oscillator.generate_sample(&input, rate);
++                    assert_eq!(actual.values.map(f64::to_bits), expected.map(f64::to_bits));
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn smoothing_tracks_unwrapped_phase_and_resets_new_unison_slots() {
+         let mut oscillator = Oscillator::new();
+@@ -1332,13 +1421,13 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn frequency_changes_preserve_phase_and_modulation_is_not_accumulated() {
++    fn frequency_changes_preserve_phase_and_disabled_modulation_is_ignored() {
+         let mut oscillator = sustained();
+         let mut input = test_input();
+         assert_eq!(oscillator.generate_sample(&input, 4.0).values[0], 0.0);
+         input.frequency_hz = 2.0;
+         input.phase_modulation = 0.25;
+-        assert_eq!(oscillator.generate_sample(&input, 8.0).values[0], 0.0);
++        assert_eq!(oscillator.generate_sample(&input, 8.0).values[0], 1.0);
+         input.phase_modulation = 0.0;
+         assert_eq!(oscillator.generate_sample(&input, 8.0).values[0], 0.0);
+         assert_eq!(oscillator.generate_sample(&input, 8.0).values[0], -1.0);
+diff --git a/src/oscillator/adaa.rs b/src/oscillator/adaa.rs
+index 7da3ec1..dc2c0e1 100644
+--- a/src/oscillator/adaa.rs
++++ b/src/oscillator/adaa.rs
+@@ -110,14 +110,16 @@ impl Table {
+         // Each table includes its endpoint cell.
+         let i = unsafe { x.to_int_unchecked::<i32>() };
+         (
+-            i as usize,
++            i as u32 as usize,
+             x - f64::from(i),
+             if FOLDED { 1.0_f64.copysign(phase) } else { 1.0 },
+         )
+     }
+     #[inline]
+     fn coefficients(self, i: usize) -> [f64; 6] {
+-        read_coefficients(SECOND, self.offset + 6 * i)
++        let at = (self.offset + 6 * i) * 8;
++        let bytes = &SECOND[at..at + 48];
++        std::array::from_fn(|k| f64::from_le_bytes(bytes[k * 8..k * 8 + 8].try_into().unwrap()))
+     }
+     fn p1<const FOLDED: bool>(self, q: f64) -> f64 {
+         let (i, t, _) = self.loc::<FOLDED>(q);
+@@ -183,20 +185,32 @@ impl Table {
+     }
+ }
+ 
+-#[inline]
+-fn read_coefficients<const N: usize>(data: &[u8], offset: usize) -> [f64; N] {
+-    std::array::from_fn(|i| {
+-        let at = (offset + i) * 8;
+-        f64::from_le_bytes(data[at..at + 8].try_into().unwrap())
+-    })
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+     use crate::oscillator::Waveform;
+     use std::f64::consts::TAU;
+ 
++    #[test]
++    fn all_primitive_tables_include_the_endpoint_cell() {
++        for table in tables::SINE
++            .iter()
++            .chain(&tables::TRIANGLE)
++            .chain(&tables::SQUARE)
++            .chain(&tables::SAW)
++        {
++            let cells = if table.n == 4096. {
++                table.n
++            } else {
++                table.n * 0.5
++            } as usize;
++            assert!((table.offset + (cells + 1) * 6) * 8 <= SECOND.len());
++            for i in [0, cells / 2, cells] {
++                assert!(table.coefficients(i).iter().all(|value| value.is_finite()));
++            }
++        }
++    }
++
+     #[test]
+     fn sine_divided_differences_match_analytic_primitives() {
+         let bank = Bank::new(Waveform::Sine, 0.02);
+diff --git a/src/oscillator/wavetable.rs b/src/oscillator/wavetable.rs
+index 4afa136..223e52e 100644
+--- a/src/oscillator/wavetable.rs
++++ b/src/oscillator/wavetable.rs
+@@ -27,13 +27,51 @@ impl Table {
+         // 生成済みテーブルのlengthは最大131072なのでpositionは有限の[0,65536]。
+         let index = unsafe { position.to_int_unchecked::<i32>() };
+         let t = position - f64::from(index);
+-        let at = self.offset + index as usize * 16;
++        let at = self.offset + index as u32 as usize * 16;
+         let bytes: &[u8; 16] = COEFFICIENTS[at..at + 16].try_into().unwrap();
+         let coefficient = |i| f64::from(f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()));
+         coefficient(0) + t * (coefficient(4) + t * (coefficient(8) + t * coefficient(12)))
+     }
+ }
+ 
++/// 同一時刻の2ユニゾンを同じHorner順で評価する。
++#[inline]
++fn read_pair_sample(
++    a: &Table,
++    b: &Table,
++    phase: std::arch::x86_64::__m128d,
++) -> std::arch::x86_64::__m128d {
++    use std::arch::x86_64::*;
++    // SAFETY: x86_64必須のSSE2だけを使う。位相の折返しと生成済みlengthから
++    // positionは有限の[0,65536]。各読出しは範囲検査済みの16byteセル内。
++    unsafe {
++        let position = _mm_mul_pd(phase, _mm_set_pd(b.length, a.length));
++        let indexes = _mm_cvttpd_epi32(position);
++        let i = _mm_cvtsi128_si32(indexes) as u32 as usize;
++        let j = _mm_cvtsi128_si32(_mm_shuffle_epi32::<0x55>(indexes)) as u32 as usize;
++        let at_a = a.offset + i * 16;
++        let at_b = b.offset + j * 16;
++        let bytes_a = &COEFFICIENTS[at_a..at_a + 16];
++        let bytes_b = &COEFFICIENTS[at_b..at_b + 16];
++        let a = _mm_loadu_ps(bytes_a.as_ptr().cast::<f32>());
++        let b = _mm_loadu_ps(bytes_b.as_ptr().cast::<f32>());
++        let lo = _mm_unpacklo_ps(a, b);
++        let hi = _mm_unpackhi_ps(a, b);
++        let c0 = _mm_cvtps_pd(lo);
++        let c1 = _mm_cvtps_pd(_mm_movehl_ps(lo, lo));
++        let c2 = _mm_cvtps_pd(hi);
++        let c3 = _mm_cvtps_pd(_mm_movehl_ps(hi, hi));
++        let t = _mm_sub_pd(position, _mm_cvtepi32_pd(indexes));
++        _mm_add_pd(
++            c0,
++            _mm_mul_pd(
++                t,
++                _mm_add_pd(c1, _mm_mul_pd(t, _mm_add_pd(c2, _mm_mul_pd(t, c3)))),
++            ),
++        )
++    }
++}
++
+ fn tables(wave: Waveform) -> &'static [Table] {
+     match wave {
+         Waveform::Sawtooth => &data::SAW,
+@@ -88,6 +126,41 @@ impl Selection {
+         }
+     }
+ 
++    /// 同一時刻の2ユニゾンを並列に読む。各位相は有限の[0,1]。
++    #[inline(always)]
++    pub fn generate_pair_sample(a: &Self, b: &Self, wave: Waveform, phases: [f64; 2]) -> [f64; 2] {
++        use std::arch::x86_64::*;
++        // SAFETY: x86_64必須のSSE2。load/storeは2要素の配列内。
++        unsafe {
++            let phase = _mm_loadu_pd(phases.as_ptr());
++            let half_cycle = _mm_set1_pd(0.5);
++            let sign_bit = _mm_set1_pd(-0.0);
++            let half = _mm_sub_pd(
++                half_cycle,
++                _mm_andnot_pd(sign_bit, _mm_sub_pd(phase, half_cycle)),
++            );
++            let folded = if wave == Waveform::Sawtooth {
++                half
++            } else {
++                let quarter = _mm_set1_pd(0.25);
++                _mm_sub_pd(quarter, _mm_andnot_pd(sign_bit, _mm_sub_pd(half, quarter)))
++            };
++            let mut value = read_pair_sample(a.hi, b.hi, folded);
++            if a.mix != 0.0 || b.mix != 0.0 {
++                let mix = _mm_set_pd(b.mix, a.mix);
++                let low = read_pair_sample(a.lo, b.lo, folded);
++                let blended = _mm_add_pd(value, _mm_mul_pd(_mm_sub_pd(low, value), mix));
++                let changed = _mm_cmpneq_pd(mix, _mm_setzero_pd());
++                value = _mm_or_pd(_mm_and_pd(changed, blended), _mm_andnot_pd(changed, value));
++            }
++            let signs = _mm_and_pd(sign_bit, _mm_sub_pd(half_cycle, phase));
++            let gain = _mm_or_pd(_mm_set_pd(b.gain, a.gain), signs);
++            let mut result = [0.0; 2];
++            _mm_storeu_pd(result.as_mut_ptr(), _mm_mul_pd(value, gain));
++            result
++        }
++    }
++
+     /// phaseは発振器の保持位相または変調後の、有限の[0,1]。
+     #[inline(always)] // 帯域別のユニゾンループ内へ展開し、サンプルごとの呼出しを省く。
+     pub fn generate_sample(&self, wave: Waveform, phase: f64) -> f64 {
+@@ -139,6 +212,31 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn paired_unison_matches_scalar_cells_and_crossfades() {
++        for wave in [Waveform::Sawtooth, Waveform::Square, Waveform::Triangle] {
++            for table in tables(wave) {
++                for factor in [0.88, 0.91, 0.95, 0.999, 1.01] {
++                    let a = Selection::new(wave, factor * 0.5 / table.harmonic);
++                    let b = Selection::new(wave, factor * 0.5 / (table.harmonic * 1.013));
++                    let steps = if cfg!(miri) { 4 } else { 1024 };
++                    for n in 0..=steps {
++                        let phases = [
++                            f64::from(n) / f64::from(steps),
++                            f64::from((n * 137) % (steps + 1)) / f64::from(steps),
++                        ];
++                        let actual = Selection::generate_pair_sample(&a, &b, wave, phases);
++                        let expected = [
++                            a.generate_sample(wave, phases[0]),
++                            b.generate_sample(wave, phases[1]),
++                        ];
++                        assert_eq!(actual.map(f64::to_bits), expected.map(f64::to_bits));
++                    }
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn generated_table_positions_fit_fast_integer_conversion() {
+         for wave in [Waveform::Sawtooth, Waveform::Square, Waveform::Triangle] {
+diff --git a/src/voice.rs b/src/voice.rs
+index 1a79375..a599172 100644
+--- a/src/voice.rs
++++ b/src/voice.rs
+@@ -19,6 +19,42 @@ pub struct Note {
+     pub pitch: i16,
+ }
+ 
++/// 同じcent値に対する計算結果。サンプルレートとノート情報から独立する。
++#[derive(Clone, Copy)]
++struct CutoffRatioCacheState {
++    /// 最後に換算した変調量（cent）。
++    cents: f64,
++    /// 既存のpowf式で得た周波数倍率。
++    ratio: f64,
++}
++
++/// 親が所有し、同じ時刻のVoice間でカットオフ倍率の計算結果を共用する。
++#[derive(Clone, Copy)]
++pub(super) struct CutoffRatioCache {
++    state: CutoffRatioCacheState,
++}
++
++impl CutoffRatioCache {
++    #[cfg(any(windows, test))]
++    pub fn new() -> Self {
++        Self {
++            state: CutoffRatioCacheState {
++                cents: 0.0,
++                ratio: 1.0,
++            },
++        }
++    }
++
++    #[inline]
++    fn ratio(&mut self, cents: f64) -> f64 {
++        if cents != self.state.cents {
++            self.state.cents = cents;
++            self.state.ratio = 2.0_f64.powf(cents / 1200.0);
++        }
++        self.state.ratio
++    }
++}
++
+ /// 同時発音の1枠。入力・内部状態・ノートの対応を他の枠から独立させる。
+ #[cfg_attr(test, derive(Clone))]
+ pub struct VoiceState {
+@@ -321,6 +357,11 @@ impl Voice {
+         self.state
+             .cutoff_envelope
+             .set_input(&parameters, self.state.sample_rate, 1.0);
++        self.set_cutoff_amount(amount_cents);
++    }
++
++    /// Amountだけの変更では、AHDSRの入力と時間履歴を保持する。
++    pub fn set_cutoff_amount(&mut self, amount_cents: f64) {
+         self.state.cutoff_amount_cents = amount_cents;
+         self.refresh_cutoff_amount();
+     }
+@@ -405,7 +446,20 @@ impl Voice {
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
+     ) -> [f64; 2] {
+-        self.generate_one_sample::<false>(sample_rate, gains, mono_gains)
++        self.generate_one_sample::<false>(sample_rate, gains, mono_gains, None)
++    }
++
++    /// 親の単サンプル合成で、同じカットオフ変調量の倍率だけを他Voiceと共用する。
++    #[cfg(any(windows, test))]
++    #[inline(always)]
++    pub(super) fn generate_cached_sample(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++        cache: &mut CutoffRatioCache,
++    ) -> [f64; 2] {
++        self.generate_one_sample::<false>(sample_rate, gains, mono_gains, Some(cache))
+     }
+ 
+     /// 定常入力が同じ区間の先頭で必要な準備を済ませ、残りのサンプルを生成する。
+@@ -439,11 +493,66 @@ impl Voice {
+             if self.state.oscillator_inputs[0].phase_modulated
+                 || self.state.oscillator_inputs[1].phase_modulated
+             {
+-                self.generate_pipeline_samples(sample_rate, gains, mono_gains, rest);
++                self.generate_pipeline_samples(
++                    sample_rate,
++                    gains,
++                    mono_gains,
++                    rest,
++                    #[cfg(any(windows, test))]
++                    None,
++                );
+                 return;
+             }
+             for value in rest {
+-                *value = self.generate_one_sample::<true>(sample_rate, gains, mono_gains);
++                *value = self.generate_one_sample::<true>(sample_rate, gains, mono_gains, None);
++            }
++        }
++    }
++
++    /// 最大32サンプルについて、同じ時刻のカットオフ倍率を他Voiceと共用する。
++    #[cfg(any(windows, test))]
++    pub(super) fn generate_cached_samples(
++        &mut self,
++        sample_rate: f64,
++        gains: &PanningGains,
++        mono_gains: &[f64; 2],
++        output: &mut [[f64; 2]],
++        caches: &mut [CutoffRatioCache; 32],
++    ) {
++        let caches = &mut caches[..output.len()];
++        if let Some((first, rest)) = output.split_first_mut() {
++            let (first_cache, rest_caches) = caches.split_first_mut().unwrap();
++            *first = self.generate_cached_sample(sample_rate, gains, mono_gains, first_cache);
++            if matches!(self.state.filter_type, FilterType::None)
++                && !self.state.oscillator_inputs[0].active
++                && !self.state.envelope.is_active()
++                && !self.state.cutoff_envelope.is_active()
++            {
++                std::hint::cold_path();
++                rest.fill([0.0; 2]);
++                return;
++            }
++            if self.state.oscillators_prepared != 0b111 {
++                for (value, cache) in rest.iter_mut().zip(rest_caches) {
++                    *value = self.generate_cached_sample(sample_rate, gains, mono_gains, cache);
++                }
++                return;
++            }
++            if self.state.oscillator_inputs[0].phase_modulated
++                || self.state.oscillator_inputs[1].phase_modulated
++            {
++                self.generate_pipeline_samples(
++                    sample_rate,
++                    gains,
++                    mono_gains,
++                    rest,
++                    Some(rest_caches),
++                );
++                return;
++            }
++            for (value, cache) in rest.iter_mut().zip(rest_caches) {
++                *value =
++                    self.generate_one_sample::<true>(sample_rate, gains, mono_gains, Some(cache));
+             }
+         }
+     }
+@@ -456,6 +565,7 @@ impl Voice {
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
+         output: &mut [[f64; 2]],
++        #[cfg(any(windows, test))] mut shared_cutoffs: Option<&mut [CutoffRatioCache]>,
+     ) {
+         if !(sample_rate.is_finite() && sample_rate > 0.0) {
+             output.fill([0.0; 2]);
+@@ -476,37 +586,38 @@ impl Voice {
+                 self.state.cutoff_envelope.update_sample();
+             }
+             rest.fill([0.0; 2]);
+-            let mono = [*mono_gains; 7];
++            let mono = std::slice::from_ref(mono_gains);
++            let mut values = [0.0; 7];
+             let depths = [0.0, self.state.phase_depths[0], self.state.phase_depths[1]];
+             // 変調配列をOsc3→Osc2→Osc1の順に上書きし、同じ順で音声へ加算する。
+             for i in (0..3).rev() {
+                 let gain = self.state.oscillator_gains[i];
+-                let pans = if i == 0 { gains } else { &mono };
++                let pans: &[[f64; 2]] = if i == 0 { gains } else { mono };
+                 let input = &mut self.state.oscillator_inputs[i];
+                 if gain == 0.0 && depths[i] == 0.0 {
+                     for phase_modulation in &mut modulation[..active_count] {
+                         input.phase_modulation = *phase_modulation;
++                        debug_assert!(input.phase_modulated || input.phase_modulation == 0.0);
+                         // SAFETY: 区間の先頭で同じ定常入力を反映済み。
+                         // activeはtrue→falseだけ、変調は有限のi32範囲内。
+                         unsafe {
+-                            self.state.oscillators[i].generate_prepared_sample::<false>(input);
++                            self.state.oscillators[i]
++                                .generate_prepared_sample::<false, false>(input, &mut values);
+                         }
+                         *phase_modulation = 0.0;
+                     }
+                 } else {
+                     for n in 0..active_count {
+                         input.phase_modulation = modulation[n];
++                        debug_assert!(input.phase_modulated || input.phase_modulation == 0.0);
+                         // SAFETY: 上と同じ準備済みの定常入力と発音期間を使う。
+-                        let current = unsafe {
+-                            self.state.oscillators[i].generate_prepared_sample::<true>(input)
++                        let count = unsafe {
++                            self.state.oscillators[i]
++                                .generate_prepared_sample::<true, false>(input, &mut values)
+                         };
+-                        modulation[n] = current.values[0] * depths[i];
++                        modulation[n] = values[0] * depths[i];
+                         if gain != 0.0 {
+-                            let audio = volume::process_sample(
+-                                &current.values[..current.count],
+-                                pans,
+-                                gain,
+-                            );
++                            let audio = volume::process_sample(&values[..count], pans, gain);
+                             rest[n][0] += audio[0];
+                             rest[n][1] += audio[1];
+                         }
+@@ -526,7 +637,15 @@ impl Voice {
+             for (n, sample) in rest.iter_mut().enumerate() {
+                 let cents = cutoffs[n];
+                 if cents != self.state.cutoff_modulation.0 {
+-                    self.state.cutoff_modulation = (cents, 2.0_f64.powf(cents / 1200.0));
++                    #[cfg(any(windows, test))]
++                    let ratio = match shared_cutoffs.as_deref_mut() {
++                        // 共有入口の区間は32サンプル以下で、先頭分を除いた同じ長さ。
++                        Some(caches) => caches[n].ratio(cents),
++                        None => 2.0_f64.powf(cents / 1200.0),
++                    };
++                    #[cfg(not(any(windows, test)))]
++                    let ratio = 2.0_f64.powf(cents / 1200.0);
++                    self.state.cutoff_modulation = (cents, ratio);
+                 }
+                 *sample = self.state.filter.process_sample(
+                     sample.map(|value| value * amplitudes[n]),
+@@ -544,12 +663,71 @@ impl Voice {
+         }
+     }
+ 
+-    #[inline]
++    /// 配送先が固定の3発振器を同じ処理で生成し、次の発振器への変調を返す。
++    #[inline(always)]
++    fn generate_oscillator_sample<const I: usize, const PREPARED: bool>(
++        &mut self,
++        sample_rate: f64,
++        panning: &[[f64; 2]],
++        modulation: f64,
++        values: &mut [f64; 7],
++        sample: &mut [f64; 2],
++    ) -> f64 {
++        let depth = if I == 0 {
++            0.0
++        } else {
++            self.state.phase_depths[I - 1]
++        };
++        let input = &mut self.state.oscillator_inputs[I];
++        input.active = true;
++        input.phase_modulation = modulation;
++        input.phase_modulated = I < 2 && self.state.phase_depths[I] != 0.0;
++        debug_assert!(input.phase_modulated || input.phase_modulation == 0.0);
++        // SAFETY: 定常入力は親とVoiceで検証済み。設定・ノート変更で準備を失効させる。
++        if !PREPARED && self.state.oscillators_prepared & (1 << I) == 0 {
++            unsafe { self.state.oscillators[I].prepare_sample(input, sample_rate) };
++        }
++        if self.state.oscillator_gains[I] == 0.0 && depth == 0.0 {
++            // SAFETY: 同じ定常入力を上記か前サンプルで反映済み。
++            unsafe {
++                if I == 0 {
++                    self.state.oscillators[I]
++                        .generate_prepared_sample::<false, false>(input, values);
++                } else {
++                    self.state.oscillators[I]
++                        .generate_prepared_sample::<false, true>(input, values);
++                }
++            };
++            return 0.0;
++        }
++        // SAFETY: 上記と同じ準備済み入力。再発音はNote Onを通る。
++        // Osc2/3のUnisonは常に1として設定する。
++        let count = unsafe {
++            if I == 0 {
++                self.state.oscillators[I].generate_prepared_sample::<true, false>(input, values)
++            } else {
++                self.state.oscillators[I].generate_prepared_sample::<true, true>(input, values)
++            }
++        };
++        let modulation = values[0] * depth;
++        if self.state.oscillator_gains[I] != 0.0 {
++            let audio =
++                volume::process_sample(&values[..count], panning, self.state.oscillator_gains[I]);
++            sample[0] += audio[0];
++            sample[1] += audio[1];
++        }
++        modulation
++    }
++
++    // Windowsの共有入口追加で本体がoutlineされるのを防ぐ。Linuxの既存属性は維持する。
++    #[cfg_attr(windows, inline(always))]
++    #[cfg_attr(not(windows), inline)]
+     fn generate_one_sample<const PREPARED: bool>(
+         &mut self,
+         sample_rate: f64,
+         gains: &PanningGains,
+         mono_gains: &[f64; 2],
++        shared_cutoff: Option<&mut CutoffRatioCache>,
+     ) -> [f64; 2] {
+         if sample_rate != self.state.sample_rate {
+             if !(sample_rate.is_finite() & (sample_rate > 0.0)) {
+@@ -578,50 +756,39 @@ impl Voice {
+         if !matches!(self.state.filter_type, FilterType::None)
+             && cents != self.state.cutoff_modulation.0
+         {
+-            self.state.cutoff_modulation = (cents, 2.0_f64.powf(cents / 1200.0));
++            let ratio = match shared_cutoff {
++                Some(cache) => cache.ratio(cents),
++                None => 2.0_f64.powf(cents / 1200.0),
++            };
++            self.state.cutoff_modulation = (cents, ratio);
+         }
+         let active = self.state.envelope.is_active();
+-        let mono = [*mono_gains; 7];
++        let mono = std::slice::from_ref(mono_gains);
+         let mut sample = [0.0; 2];
++        let mut values = [0.0; 7];
+         if active {
+-            let prepared = self.state.oscillators_prepared;
+-            let depths = [0.0, self.state.phase_depths[0], self.state.phase_depths[1]];
+-            let mut modulation = 0.0;
+             // 同じサンプル時刻の生波形をOsc3→Osc2→Osc1へ渡す。
+-            for i in (0..3).rev() {
+-                self.state.oscillator_inputs[i].active = true;
+-                let input = &mut self.state.oscillator_inputs[i];
+-                input.phase_modulation = modulation;
+-                input.phase_modulated = i < 2 && self.state.phase_depths[i] != 0.0;
+-                // SAFETY: 定常設定・周波数・レートは親とVoiceで検証済み。
+-                // 設定・ノート変更は各入口で対応する準備済みビットを失効させる。
+-                // 変調入力は有限の生波形と0〜2周期の深度から生成する。
+-                if !PREPARED && prepared & (1 << i) == 0 {
+-                    unsafe { self.state.oscillators[i].prepare_sample(input, sample_rate) };
+-                }
+-                if self.state.oscillator_gains[i] == 0.0 && depths[i] == 0.0 {
+-                    // SAFETY: 同じ定常入力を上記の入口か前サンプルで反映済み。
+-                    unsafe {
+-                        self.state.oscillators[i].generate_prepared_sample::<false>(input);
+-                    }
+-                    modulation = 0.0;
+-                    continue;
+-                }
+-                // SAFETY: 上記と同じ準備済み入力。再発音はNote Onを通る。
+-                let current =
+-                    unsafe { self.state.oscillators[i].generate_prepared_sample::<true>(input) };
+-                modulation = current.values[0] * depths[i];
+-                if self.state.oscillator_gains[i] != 0.0 {
+-                    // 無音の変調源はrawだけを使い、音声用の定位・加算を省く。
+-                    let audio = volume::process_sample(
+-                        &current.values[..current.count],
+-                        if i == 0 { gains } else { &mono },
+-                        self.state.oscillator_gains[i],
+-                    );
+-                    sample[0] += audio[0];
+-                    sample[1] += audio[1];
+-                }
+-            }
++            let modulation = self.generate_oscillator_sample::<2, PREPARED>(
++                sample_rate,
++                mono,
++                0.0,
++                &mut values,
++                &mut sample,
++            );
++            let modulation = self.generate_oscillator_sample::<1, PREPARED>(
++                sample_rate,
++                mono,
++                modulation,
++                &mut values,
++                &mut sample,
++            );
++            self.generate_oscillator_sample::<0, PREPARED>(
++                sample_rate,
++                gains,
++                modulation,
++                &mut values,
++                &mut sample,
++            );
+             if !PREPARED {
+                 self.state.oscillators_prepared = 0b111;
+             }
+@@ -657,6 +824,143 @@ impl Voice {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn shared_cutoff_series_preserves_prepared_and_modulated_audio() {
++        for modulation in [0.0, 0.5] {
++            for glide in [0.0, 1.0] {
++                let mut voices: [Voice; 3] = std::array::from_fn(|i| {
++                    let mut voice = Voice::new();
++                    voice.set_parameters(
++                        Waveform::Sawtooth,
++                        DEFAULT_ENVELOPE,
++                        3,
++                        25.0,
++                        PhaseMode::Zero,
++                    );
++                    voice.set_filter(FilterType::LowPass2, 1200.0, 3.0);
++                    voice.set_cutoff_envelope(DEFAULT_ENVELOPE, 4800.0);
++                    voice.set_phase_modulation([modulation; 2]);
++                    voice.set_portamento(glide);
++                    assert!(voice.note_on(
++                        Note {
++                            id: i as i32,
++                            channel: 0,
++                            pitch: 48 + i as i16 * 7
++                        },
++                        0.0,
++                        0.8
++                    ));
++                    voice
++                });
++                let mut reference = voices.clone();
++                for pass in 0..12 {
++                    for length in [0, 1, 7, 31, 32] {
++                        let mut caches = [CutoffRatioCache::new(); 32];
++                        for i in 0..3 {
++                            if pass == 3 && length == 7 {
++                                for voice in [&mut voices[i], &mut reference[i]] {
++                                    assert!(voice.note_on(
++                                        Note {
++                                            id: i as i32,
++                                            channel: 0,
++                                            pitch: 60 + i as i16 * 7
++                                        },
++                                        0.0,
++                                        0.6
++                                    ));
++                                }
++                            }
++                            if pass == 5 && length == 7 {
++                                for voice in [&mut voices[i], &mut reference[i]] {
++                                    voice.set_cutoff_envelope(
++                                        DEFAULT_ENVELOPE,
++                                        -2400.0 + i as f64 * 800.0,
++                                    );
++                                }
++                            }
++                            if pass == 8 && length == 7 {
++                                for voice in [&mut voices[i], &mut reference[i]] {
++                                    voice.note_off(Note {
++                                        id: i as i32,
++                                        channel: 0,
++                                        pitch: 60 + i as i16 * 7,
++                                    });
++                                }
++                            }
++                            let rate = if pass < 6 { 48000.0 } else { 96000.0 };
++                            let mut actual = [[0.0; 2]; 32];
++                            let mut expected = actual;
++                            voices[i].generate_cached_samples(
++                                rate,
++                                &[[1.0; 2]; 7],
++                                &[1.0; 2],
++                                &mut actual[..length],
++                                &mut caches,
++                            );
++                            reference[i].generate_samples(
++                                rate,
++                                &[[1.0; 2]; 7],
++                                &[1.0; 2],
++                                &mut expected[..length],
++                            );
++                            assert_eq!(
++                                actual.map(|v| v.map(f64::to_bits)),
++                                expected.map(|v| v.map(f64::to_bits))
++                            );
++                        }
++                    }
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn shared_cutoff_ratios_preserve_independent_voice_audio() {
++        let mut voices: [Voice; 4] = std::array::from_fn(|i| {
++            let mut voice = Voice::new();
++            voice.set_filter(FilterType::LowPass2, 1200.0, 3.0);
++            voice.set_cutoff_envelope(DEFAULT_ENVELOPE, 4800.0);
++            assert!(voice.note_on(
++                Note {
++                    id: i as i32,
++                    channel: 0,
++                    pitch: 48 + i as i16 * 7
++                },
++                0.0,
++                0.8
++            ));
++            voice
++        });
++        let mut reference = voices.clone();
++        let mut cache = CutoffRatioCache::new();
++        for n in 0..1600 {
++            for i in 0..4 {
++                if n == 700 + i * 19 {
++                    let note = Note {
++                        id: i as i32,
++                        channel: 0,
++                        pitch: 48 + i as i16 * 7,
++                    };
++                    voices[i].note_off(note);
++                    reference[i].note_off(note);
++                }
++                if n == 900 {
++                    let amount = -2400.0 + i as f64 * 800.0;
++                    voices[i].set_cutoff_envelope(DEFAULT_ENVELOPE, amount);
++                    reference[i].set_cutoff_envelope(DEFAULT_ENVELOPE, amount);
++                }
++                let actual = voices[i].generate_cached_sample(
++                    48_000.0,
++                    &[[1.0; 2]; 7],
++                    &[1.0; 2],
++                    &mut cache,
++                );
++                let expected = reference[i].generate_sample(48_000.0, &[[1.0; 2]; 7], &[1.0; 2]);
++                assert_eq!(actual.map(f64::to_bits), expected.map(f64::to_bits));
++            }
++        }
++    }
++
+     #[test]
+     fn portamento_tracks_cents_retargets_and_starts_silent_notes_immediately() {
+         for rate in [44100.0, 48000.0, 96000.0] {
+diff --git a/src/volume.rs b/src/volume.rs
+index 6d5b42a..3b222ea 100644
+--- a/src/volume.rs
++++ b/src/volume.rs
+@@ -3,7 +3,7 @@
+ 
+ //! 発振器の生波形に対する実効値補正・ユニゾン合成・Vol・定位。
+ 
+-use crate::oscillator::{PanningGains, Waveform};
++use crate::oscillator::Waveform;
+ 
+ /// 波形の実効値補正とユニゾン補正にVolの線形倍率を掛ける。設定変更時に計算する。
+ /// countは検証済みの実発音数（1〜7）。
+@@ -19,7 +19,7 @@ pub fn gain(waveform: Waveform, count: usize, volume: f64) -> f64 {
+ /// 同時刻のユニゾン波形を定位・加算し、計算済みの音量倍率を適用する。
+ /// valuesは最大7要素。空の場合は無音。
+ #[inline]
+-pub fn process_sample(values: &[f64], panning: &PanningGains, gain: f64) -> [f64; 2] {
++pub fn process_sample(values: &[f64], panning: &[[f64; 2]], gain: f64) -> [f64; 2] {
+     let mut sum = [0.0; 2];
+     for (&value, gains) in values.iter().zip(panning) {
+         sum[0] += value * gains[0];

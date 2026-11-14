@@ -43,4 +43,5 @@ Master VolumeのpowfをLinuxのexp2／Windowsのexpへ置換すると設定操�
 - [prepare-master-rounding-grid.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R21-master-rounding-grid/prepare-master-rounding-grid.py)。
 - [audio-main.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R21-master-rounding-grid/audio-main.rs)。
 - [prepare-master-rounding-report.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R21-master-rounding-grid/prepare-master-rounding-report.py)。
+- [prepare-rms-policy.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R21-master-rounding-grid/prepare-rms-policy.py)。
 - [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/R21-master-rounding-grid/published-source-sha256.json)。import先・入出力の作業用ルートを相対表記またはプレースホルダーへ置き換え、実測時の元ソースhashは測定JSONへ保存。

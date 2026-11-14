@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests ../snapshots/c32-adaa-cells/benchmarks/standard.rs (<experiment>/miri-c32-voice/target/miri/x86_64-unknown-linux-gnu/debug/build/integral-dsp-safety-validation/ee9ce0deb5b46ca4/out/integral_dsp_safety_validation-ee9ce0deb5b46ca4)
+
+running 1 test
+test voice::tests::shared_cutoff_series_preserves_prepared_and_modulated_audio ... FAILED
+
+failures:
+
+---- voice::tests::shared_cutoff_series_preserves_prepared_and_modulated_audio stdout ----
+
+thread 'voice::tests::shared_cutoff_series_preserves_prepared_and_modulated_audio' (1001) panicked at ../snapshots/c32-adaa-cells/benchmarks/../src/voice.rs:906:29:
+assertion `left == right` failed
+  left: [[13686493660337130120, 13686493660337130120], [13701140538487991004, 13701140538487991004], [13711669114988002646, 13711669114988002646], [13719784042497257313, 13719784042497257313], [13726726455586408298, 13726726455586408298], [13732133159976510958, 13732133159976510958], [13736875443084701649, 13736875443084701649], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+ right: [[13686493660337130128, 13686493660337130128], [13701140538487991025, 13701140538487991025], [13711669114988002656, 13711669114988002656], [13719784042497257321, 13719784042497257321], [13726726455586408302, 13726726455586408302], [13732133159976510956, 13732133159976510956], [13736875443084701645, 13736875443084701645], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have an effect
+
+
+failures:
+    voice::tests::shared_cutoff_series_preserves_prepared_and_modulated_audio
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 163 filtered out; finished in 2.34s
+
+error: test failed, to rerun pass `--lib`

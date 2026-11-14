@@ -7,7 +7,7 @@
 
 標準性能回帰スイートの全41ケースで300 ns/stereo sample以下を目指す。計測区間の平均時間を対象とし、より小さい値を追求する。測定機はIntel Core i9-14900K、基準条件は48 kHz・256 samples/block。追加条件と最終確認は別の測定として記録する。
 
-生成音声の差は同時刻・同チャンネルの値をそのまま比較する。ゲインや時刻は合わせ直さない。振幅1を0 dBFSとし、最大絶対差とRMS差の両方を1×10⁻⁴以下（−80 dBFS以下）で確認する。float64とfloat32へ変換した出力を評価し、相対RMS誤差は参考値として併記する。乱数を使う確認では初期seedのみを共通化し、実際の生成アルゴリズムを保つ。
+生成音声の差は同時刻・同チャンネルの値をそのまま比較する。ゲインや時刻は合わせ直さない。振幅1を0 dBFSとし、ケース・チャンネルごとの誤差RMSが1×10⁻⁴以下（−80 dBFS以下）であることを主判定とし、最大絶対差も併記する。[評価基準の解釈訂正](Optimization-12h-Precision-policy-2026-11-14)に経緯と根拠を記録した。float64とfloat32へ変換した出力を評価し、相対RMS誤差は参考値として併記する。乱数を使う確認では初期seedのみを共通化し、実際の生成アルゴリズムを保つ。
 
 各候補は固定した共通の標準演奏ハーネスで比較する。最低10ブロック、ケースごとに10 ms以上かつ演奏1周のburn-in、ブロック間5秒の休止を置く。ブロック内のケース×変更前後を無作為に並べ、実行順序・seed・全測定を保存する。両側の対応t検定と選択ケース全体のHolm補正を使い、効果量と信頼区間も検討する。休止だけで独立性を保証したとは扱わず、有意な悪化を他のケースの改善で相殺しない。
 
@@ -15,11 +15,17 @@
 
 ## 直近の測定結果
 
-C24は固定mainとの比較で41ケースすべてが有意に短縮し、全41の平均と各ブロックの生成時間が300 ns未満となった。最大平均はReverb Mix296.92 ns（最大ブロック298.39 ns）、Chorus Depth291.51 ns、Sine13.71 ns。境界に近い条件の余裕を増やす改善を続ける。
+[C32 linux](Optimization-12h-C32-main-linux-2026-11-14)は固定mainに対して全41ケースで有意に短縮し、全平均と全ブロックが300ns未満だった。最大平均はauto-reverb-mix 289.458ns、全ブロックの最大は290.187ns。
 
-Windows MSVCコードのC23をWine 11で実行した比較も全41ケースが有意に短縮した。4ケースは300 nsを超え、最大はReverb Mix345.79 nsだった。Windows向けの生成コードと、同じカットオフ計算をボイス間で共有する方式を引き続き調べる。
+[C32 windows](Optimization-12h-C32-main-windows-2026-11-14)は固定mainに対して全41ケースで有意に短縮し、全平均と全ブロックが300ns未満だった。最大平均はauto-reverb-mix 286.713ns、全ブロックの最大は287.349ns。 WindowsはMSVC生成コードをWine 11で実行した値。
 
-C16の標準演奏123条件・全スロット270条件・追加348条件は、固定mainとfloat64・float32の両方が一致した。各測定の条件と全データは下記の個別ページに記録する。
+
+
+最終統合の候補にはVSTオートメーション配送の改善も加える。独立した30ブロックの標準比較と、44.1/96kHz・バッファ長変更を追加検証する。
+
+
+
+音声の追加検証では、Master換算の大振幅丸め試験もRMS基準を満たした。RMSを超過するCompressor指数置換は取り除いた。全ケースの結果と採否は下記へ保持する。
 
 ## 実験一覧
 
@@ -144,7 +150,7 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [E59-delay-bounded-cast：Delay読出し位置の限定範囲キャスト](Optimization-12h-E59-delay-bounded-cast-2026-11-14) | 有限かつ2^22以下の遅延位置でも、毎sampleのfloat→u32変換に飽和処理が残る。 | 不採用 |
 | [E6-slots-borrow：slot定義配列のコピーを省く](Optimization-12h-E6-slots-borrow-2026-11-14) | setter内で720 byteの定数表をコピーしている。 | 単独採用しない |
 | [E60-compressor-windows-exp：WindowsのCompressorゲイン復元にexpを使う](Optimization-12h-E60-compressor-windows-exp-2026-11-14) | Windowsの標準数学関数ではexp2による圧縮ゲイン復元が毎sampleの固定費となる。単体比較はexp2約27.4ns、exp約2.93nsだった。 | 不採用 |
-| [E61-compressor-boundary：E61: 微小Kneeでlog2換算の丸め差が増幅される](Optimization-12h-E61-compressor-boundary-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 本文の精度結果によって判断する |
+| [E61-compressor-boundary：E61: 微小Kneeでlog2換算の丸め差が増幅される](Optimization-12h-E61-compressor-boundary-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 微小Kneeの連続128サンプルで絶対誤差RMS8.66385e−4となり、−80 dBFS条件を超えるため不採用 |
 | [E61-compressor-linux-log2：Compressorの検出レベルをlog2へ置き換える比較](Optimization-12h-E61-compressor-linux-log2-2026-11-14) | Linuxのlog10換算はlog2より約1.8ns高価だったが、丸め誤差がsoft Kneeの境界へ影響する可能性がある。 | 不採用 |
 | [E62-reverb-balanced-audio：E62: Reverbの帰還加算木と丸め誤差](Optimization-12h-E62-reverb-balanced-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 全64条件でabsolute RMS条件を通過 |
 | [E63-reverb-mix-audio：E63: ReverbのMix差分形と丸め誤差](Optimization-12h-E63-reverb-mix-audio-2026-11-14) | 計算式の変更が音声へ与える誤差を確認する。 | 全64条件でabsolute RMS条件を通過 |
@@ -166,6 +172,8 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [E75-vst-borrowed-current-windows：現行のVST参照配送をWindowsで比較](Optimization-12h-E75-vst-borrowed-current-windows-2026-11-14) | 参照渡しのコピー省略と、現在の疎な設定保存を組み合わせた実VST処理の速度を確認する。 | C34基準の全6条件・10block比較は3短縮・2差未検出・1悪化 |
 | [E8-eq-amplitude：EQのgain倍率を保持](Optimization-12h-E8-eq-amplitude-2026-11-14) | 周波数だけの変更でもgainの指数換算を繰り返す。 | 7ケースで有意な改善を検出せず、24 byteの状態追加を採用しない |
 | [E9-selective-conversion：未変更の種類とDelay換算を省く](Optimization-12h-E9-selective-conversion-2026-11-14) | 他のエフェクト設定の変更でslot種類とDelayも換算している。 | 統合候補 |
+| [Effects-RMS-audit：既存エフェクト精度実験をRMSで監査](Optimization-12h-Effects-RMS-audit-2026-11-14) | 保守的に追加したpeak条件と、ユーザー指定のRMS音声精度条件を区別して採否を訂正する。 | E24/E55/E58/E62/E63は既測定RMS条件を通過 |
+| [M3-cutoff-compressor-boundary：Cutoff指数換算と後段Compressorの誤差増幅](Optimization-12h-M3-cutoff-compressor-boundary-2026-11-14) | 上流の微小誤差が後段Compressorの有効な極小Knee設定で増幅しないか確認する。 | 12条件の数値検証でRMS反例を確認 |
 | [P1-vst-pitch-only：Pitch専用キューで全パラメータ配送を省略](Optimization-12h-P1-vst-pitch-only-2026-11-14) | PitchのみのVST3オートメーションでも各sampleで134値のsnapshotをコピーし、変更されていない通常パラメータを比較していた。 | 標準41ケースとは別の実VST3 ABI 6条件を10ブロックで比較 |
 | [P2-vst-parameter-range：VST3オートメーション区間でパラメータsnapshotを保持](Optimization-12h-P2-vst-parameter-range-2026-11-14) | 通常パラメータを連続変更するVST3経路は、同じ区間内でも各sampleでSynthの134値snapshotを再取得していた。 | P1比の実VST3 ABI追加6条件で2短縮・4差未検出・0悪化、全60音声ペアbit一致 |
 | [P3-vst-automation-dispatch：VST3の無変更区間とオートメーション配送を整理](Optimization-12h-P3-vst-automation-dispatch-2026-11-14) | VST3の連続変更では各sampleで134値snapshotを取り直し、Pitchだけでも通常設定の比較へ配送していた。無変更区間への余分な判定も避けたい。 | C25を基準とした追加VST3 ABI6条件の10ブロック比較は6短縮・0悪化、全60音声ペアbit一致 |
@@ -186,6 +194,8 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [R19-numeric-snapshot-multi-linux：変更値だけの設定保存で複数操作を比較](Optimization-12h-R19-numeric-snapshot-multi-linux-2026-11-14) | 疎な設定保存が同時に複数の設定群を動かす場合にも有効か確かめる。 | 追加5条件で3短縮・2差未検出・悪化0、全50音声ペア一致 |
 | [R19-numeric-snapshot-multi-windows：変更値だけの設定保存で複数操作を比較（Windows）](Optimization-12h-R19-numeric-snapshot-multi-windows-2026-11-14) | 疎な設定保存が同時に複数の設定群を動かす場合にも有効か確かめる。 | Windows MSVC/Wine 11の追加5条件で3短縮・2差未検出・悪化0、全50音声ペア一致 |
 | [R2-single-oscillator：単一発振器の経路を定数で指定](Optimization-12h-R2-single-oscillator-2026-11-14) | Osc2/3の1発振器経路でも一般のユニゾン数の判定が残る。 | C15との全41比較で11ケース短縮・有意な悪化0 |
+| [R20-limiter-bounded-size-linux：Limiter履歴長の整数変換を狭める（linux）](Optimization-12h-R20-limiter-bounded-size-linux-2026-11-14) | 最大65536の履歴長をusizeからf64へ毎sample換算している。 | 採用保留 |
+| [R20-limiter-bounded-size-windows：Limiter履歴長の整数変換を狭める（windows）](Optimization-12h-R20-limiter-bounded-size-windows-2026-11-14) | 最大65536の履歴長をusizeからf64へ毎sample換算している。 | 採用保留 |
 | [R21-master-rounding-grid：Master指数換算とfloat32丸め境界](Optimization-12h-R21-master-rounding-grid-2026-11-14) | 音量係数の微小差が大振幅のfloat32丸めで絶対誤差上限を超えないか確認する。 | RMS精度条件に合格 |
 | [R3-voice-stereo-return：Voiceのステレオ戻り値をレジスターへ移す](Optimization-12h-R3-voice-stereo-return-2026-11-14) | 配列の戻り値の受渡しに間接書込みと読出しが発生している。 | 全41ケースで短縮0・差未検出27・悪化14 |
 | [R4-codegen1：コード生成単位を1つへまとめる](Optimization-12h-R4-codegen1-2026-11-14) | コード生成単位の分割を減らすことで、呼出しや最適化境界が改善するか調べる。 | 全41で5短縮・20差未検出・16悪化 |
@@ -253,6 +263,8 @@ C16の標準演奏123条件・全スロット270条件・追加348条件は、�
 | [V60-pm-single-series：位相変調の系列生成でOsc2/3を1発振器として特殊化する](Optimization-12h-V60-pm-single-series-2026-11-14) | 単サンプル入口には1発振器専用処理があるが、位相変調の系列入口ではOsc2/3も可変ユニゾン用処理を通る。 | Linux全41条件・10対応ブロックで2条件短縮、38条件差未検出、1条件悪化 |
 | [V61-pm-single-series-windows：Windowsでの位相変調系列の1発振器特殊化](Optimization-12h-V61-pm-single-series-windows-2026-11-14) | 単サンプル入口には1発振器専用処理があるが、位相変調の系列入口ではOsc2/3も可変ユニゾン用処理を通る。 | Windows全41条件・10対応ブロックで3条件短縮、38条件差未検出、悪化なし |
 | [V62-avx-fallback：AVX4の生成経路を既存SSE2 fallbackから分離する](Optimization-12h-V62-avx-fallback-2026-11-14) | AVX4の初回試作では3ユニゾン以下のSSE2経路にも可変offsetが混ざり、多数の条件が遅くなった。 | Linux全41条件・10対応ブロックで5条件短縮、16条件差未検出、20条件悪化 |
+| [V63-final-miri：最終DSP差分の重点Miri検証](Optimization-12h-V63-final-miri-2026-11-14) | 新しいSSE2・SINGLE・ADAAセル・Voice間cacheの境界とメモリ安全性を確認する。 | 5項目成功 |
+| [V64-rms-policy-audit：Envelope・プリワープの誤差指標の再評価](Optimization-12h-V64-rms-policy-audit-2026-11-14) | 以前の追加peakゲートと、今回のabsolute RMS要件を区別する。 | この6比較のabsolute RMS超過は0件 |
 | [V7-prewarp-hybrid：小さい引数のプリワープを短縮](Optimization-12h-V7-prewarp-hybrid-2026-11-14) | 小さい引数でも長い有理式を評価している。 | 6短縮、Sineが0.69 ns悪化 |
 | [V8-direct-output：発振器の出力配列への直接書込み](Optimization-12h-V8-direct-output-2026-11-14) | 波形ごとの生成結果からOscillatorSampleへの配列コピーがある。 | 17短縮、位相変調が2.24 ns悪化 |
 | [V9-direct-periodic：通常周期波だけ出力先を共通化](Optimization-12h-V9-direct-periodic-2026-11-14) | 直接書込みの位相変調経路への影響を切り分ける。 | 棄却 |

@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "default",
+    "flags": "",
+    "command": [
+      "cargo",
+      "+nightly-2026-10-18",
+      "miri",
+      "test",
+      "--manifest-path",
+      "<experiment>/miri-float-probe/Cargo.toml",
+      "--",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.3773612454533577,
+    "output": "\nrunning 1 test\ntest tests::repeated_inputs ... powf: distinct=9, ulp_span=8, min_bits=0x3ff16dec5da816ca, max_bits=0x3ff16dec5da816d2\ntan: distinct=9, ulp_span=8, min_bits=0x3fd8d2c002a8a45d, max_bits=0x3fd8d2c002a8a465\nmultiply: distinct=1, ulp_span=0, min_bits=0x3fe663c31df761cb, max_bits=0x3fe663c31df761cb\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Compiling miri-float-repeatability-probe v0.0.0 (<experiment>/miri-float-probe)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s\n     Running unittests lib.rs (<experiment>/miri-float-probe/target/miri/x86_64-unknown-linux-gnu/debug/build/miri-float-repeatability-probe/6b5f349e9c9adddd/out/miri_float_repeatability_probe-6b5f349e9c9adddd)\n   Doc-tests miri_float_repeatability_probe\n"
+  },
+  {
+    "mode": "no-extra-rounding-error",
+    "flags": "-Zmiri-no-extra-rounding-error",
+    "command": [
+      "cargo",
+      "+nightly-2026-10-18",
+      "miri",
+      "test",
+      "--manifest-path",
+      "<experiment>/miri-float-probe/Cargo.toml",
+      "--",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.1579810678958893,
+    "output": "\nrunning 1 test\ntest tests::repeated_inputs ... powf: distinct=1, ulp_span=0, min_bits=0x3ff16dec5da816ce, max_bits=0x3ff16dec5da816ce\ntan: distinct=1, ulp_span=0, min_bits=0x3fd8d2c002a8a461, max_bits=0x3fd8d2c002a8a461\nmultiply: distinct=1, ulp_span=0, min_bits=0x3fe663c31df761cb, max_bits=0x3fe663c31df761cb\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n     Running unittests lib.rs (<experiment>/miri-float-probe/target/miri/x86_64-unknown-linux-gnu/debug/build/miri-float-repeatability-probe/6b5f349e9c9adddd/out/miri_float_repeatability_probe-6b5f349e9c9adddd)\n   Doc-tests miri_float_repeatability_probe\n"
+  }
+]

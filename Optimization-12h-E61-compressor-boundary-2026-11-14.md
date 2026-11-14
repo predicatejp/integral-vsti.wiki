@@ -21,6 +21,8 @@ FTZ/DAZを実DSPと同様に有効化した。Knee=1e−200はnormalな有限値
 
 図とCSVは、全探索で最初に見つかった20件を示す。全400004件の集計はlogへ記録し、都合のよい条件だけを採否に使っていない。
 
+連続音声でも同じ反例を確認した。128サンプルのうち16〜111を上表の入力値、残りを0とすると、絶対誤差RMSはf64で8.663844156715694e−4（約−61.25 dBFS）、f32で8.663844600459512e−4となる。主判定である1e−4（−80 dBFS）を超えるため、不採用はpeak条件だけによるものではない。全ケースのRMS監査は[精度監査](Optimization-12h-Effects-RMS-audit-2026-11-14)へ記録した。
+
 ## 再現資料
 
 - [全測定値・環境・ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/measurements.json)。
@@ -28,4 +30,8 @@ FTZ/DAZを実DSPと同様に有効化した。Knee=1e−200はnormalな有限値
 - [plot-compressor-boundary.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/plot-compressor-boundary.py)。
 - [effects-e61-compressor-boundary.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/effects-e61-compressor-boundary.csv)。
 - [effects-e61-compressor-boundary.log](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/effects-e61-compressor-boundary.log)。
+- [compressor-log2-boundary-wave.rs](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/compressor-log2-boundary-wave.rs)。
+- [check-compressor-log2-boundary-wave-limited.py](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/check-compressor-log2-boundary-wave-limited.py)。
+- [effects-e61-compressor-boundary-wave-limited.csv](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/effects-e61-compressor-boundary-wave-limited.csv)。
+- [effects-e61-compressor-boundary-wave-limited.metadata.json](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/effects-e61-compressor-boundary-wave-limited.metadata.json)。
 - [公開用ソースhash](https://github.com/predicatejp/integral-vsti/wiki/assets/optimization-12h-2026-11-14/E61-compressor-boundary/published-source-sha256.json)。import先・入出力の作業用ルートを相対表記またはプレースホルダーへ置き換え、実測時の元ソースhashは測定JSONへ保存。
