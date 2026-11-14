@@ -3,6 +3,7 @@
 - [音源仕様・操作](Instrument-Reference)
 - [全ノブの設定・目盛検証](Knob-Settings-Audit)
 - [ビルド・検証・開発](Development)
+- [金属パネルGUI・描画負荷](UI-Metal-Panel)
 - [AVX2・FMA必須環境の最適化](AVX2-FMA-2026-11-14)
 - [現行41ケースのDSP最適化](Optimization-12h-2026-11-14)
 - [標準性能回帰スイート：41ケース](Standard-performance-suite-2026-11-13)

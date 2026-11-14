@@ -188,7 +188,7 @@ Amountは10 cent刻みの整数ノブで操作します。
 
 ## リミッタ
 
-EQ → Limiter → Master Volumeの順に処理します。上部バーの **Limiter** ボタンでOff／Onを切り替えます。Onでは押下状態を表示します。初期値はOffです。
+EQ → Limiter → Master Volumeの順に処理します。上部バーの **Limiter** ボタンでOff／Onを切り替えます。Onでは緑色の光バーを点灯します。初期値はOffです。
 左右のサンプルピークを共通検出し、同じ倍率を両チャンネルへ適用します。プリゲインは0 dB、シーリングは0 dBFS、Releaseの時定数は100 ms、先読みは5 msに固定します。
 Master VolumeはLimiterの後に作用するため、正のMaster設定では最終出力が0 dBFSを超えます。
 
@@ -642,29 +642,29 @@ Gain・Mixはホストから届いた変更点間をホストレートで補間�
 
 ## GUI
 
-[GUI実装 `213ac97`](https://github.com/predicatejp/integral-vsti/tree/213ac97)の操作と描画です。
+外観と描画の構成は[金属パネルGUI](UI-Metal-Panel)を参照してください。
 
 [初期値と基準目盛の検討](Control-Defaults-Review) · [全118ノブの設定一覧](Knob-Settings)
 
-![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-panel.png)
+![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-panel.png)
 
-[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-choices.png) · [ノブ操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/integral/gui-overlay.png)
+[選択状態](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-choices.png) · [ノブ操作中](https://github.com/predicatejp/integral-vsti/wiki/assets/ui-metal-panel/gui-overlay.png)
 
 Note・Amp・Filter・EQの見出しは、Osc1/2/3・Eff 1/2/3と同じ小さい薄字のスタイルです。Oscillator・Effectsの大見出しは置かず、全列を上部バーの下に配置します。
 
-上部バーはVol → Pan → Limiter → Resetの順です。LimiterはOn時に淡い緑で表示します。押下中に移動・長押ししてもボタン内で離せば切り替わり、外側で離すとキャンセルします。LimiterとResetは同じ76.8×38.4pxで隣接させ、その右にピークメーターと発音数インジケーターを置きます。両メーターは14.4px高で、間隔を9.6pxに揃えます。VolとPanは名前をノブの左に表示し、文字の右端と実際のガイド・目盛りの左端を4.8px空けて揃えます。Vol／Panの操作領域とLimiterの間に19.2pxの間隔を取ります。上部バーは下の3列と揃え、1列目にIntegral、2列目にVol・Pan・Limiter・Reset、3列目に両インジケーターを収めます。**Reset**ボタンは、音色パラメーター・サンプルレート・テンポを保ったまま、発音中ノート・エンベロープ・発振器位相・位相変調履歴・乱数列・全エフェクト／EQ／Limiterの履歴を初期化します。次のVoice割当は0へ戻ります。GUIはatomicで要求を渡し、次のVST3 `process`（0サンプルのフラッシュを含む）で初期化します。初期化時にメモリ確保や乱数のシード取得は行いません。
+上部バーはVol → Pan → Limiter → Resetの順です。Limiterは黒いラバーボタンで、On時には上部の緑色の光バーが点灯します。押下中に移動・長押ししてもボタン内で離せば切り替わり、外側で離すとキャンセルします。LimiterとResetは同じ76.8×38.4pxで隣接させ、その右にピークメーターと発音数インジケーターを置きます。両メーターを304.8×38.4pxの共通LCD面へ収め、表示の高さを各10.8px、段間を7.2px、周囲の余白を4.8pxに揃えます。VolとPanは名前をノブの左に表示し、文字の右端とノブ・目盛りの左端を4.8px空けて揃えます。Vol／Panの操作領域とLimiterの間に24pxの間隔を取ります。上部バーは下の3列と揃え、1列目にIntegral、2列目にVol・Pan・Limiter・Reset、3列目に両インジケーターを収めます。**Reset**ボタンは、音色パラメーター・サンプルレート・テンポを保ったまま、発音中ノート・エンベロープ・発振器位相・位相変調履歴・乱数列・全エフェクト／EQ／Limiterの履歴を初期化します。次のVoice割当は0へ戻ります。GUIはatomicで要求を渡し、次のVST3 `process`（0サンプルのフラッシュを含む）で初期化します。初期化時にメモリ確保や乱数のシード取得は行いません。
 
-ホストのプラグイン画面に、ライトテーマの操作盤を表示します。全幅の上部にタイトルバーを配置し、Integralと、発音数を示す32枠の点灯インジケーターを表示します。
-左のOscillatorセクションにOsc1/2/3を縦にまとめ、その右の422.4px幅の列にNote・Amp・カットオフAHDSRを統合したFilterを上から順に配置し、右端列に3スロットをまとめたEffectsパネルを配置します。EQは左2列の下に横長で配置します。Ampのタイトルは他のパネルと同じ左上位置に固定し、その下にA・H・D・S・R・Sensの6ノブを横一列に均等配置します。上下・行間は標準の9.6pxに揃えます。FilterはF・Res・Amt・Sensを同じ行に並べます。Waveformは各Oscの行見出し、Filterはタイトルの右にドロップダウンを置きます。各エフェクタスロットはタイトル・種類の選択欄・↑／↓の交換ボタンを同じ行に置き、交換ボタンは右端に配置しX座標を3スロットで揃えます。DistortionはClipper選択欄とGain・Mixを同じ行に配置します。Delayは左にStereo方式の選択欄、中央にTime・Fdbkの縦列、右端に共通位置のMixを配置します。内部選択欄は縦方向の中央に置きます。選択欄の直上にタイトルを中央揃えで表示します。Timeは32物理pxの移動で音価を1段階変更します。Timeの各段階に目盛りを表示し、操作中のオーバーレイに音価名を表示します。EQはLow・Mid・Highの順に7ノブを横一列で均等配置します。Osc1/2/3の間は水平線、EQのLow/Mid/Highの間は垂直線で区切り、色と太さはパネルの枠線に揃えます。Phase・Clipper・Stereoのタイトルは共通の描画処理で、選択欄の直上に中央揃え・同じ文字サイズ・同じ間隔で表示します。淡いグリーンと白を基調とし、文字・指針・目盛りを濃い色で表示します。
+ホストのプラグイン画面に、淡い青灰色のヘアライン金属板を模した操作盤を表示します。全幅の上部にタイトルバーを配置し、Integralと、発音数を示す32枠の点灯インジケーターを表示します。
+左のOscillatorセクションにOsc1/2/3を縦にまとめ、その右の422.4px幅の列にNote・Amp・カットオフAHDSRを統合したFilterを上から順に配置し、右端列に3スロットをまとめたEffectsパネルを配置します。EQは左2列の下に横長で配置します。Ampのタイトルは他のパネルと同じ左上位置に固定し、その下にA・H・D・S・R・Sensの6ノブを横一列に均等配置します。上下・行間は標準の9.6pxに揃えます。FilterはF・Res・Amt・Sensを同じ行に並べます。Waveformは各Oscの行見出し、Filterはタイトルの右にドロップダウンを置きます。各エフェクタスロットはタイトル・種類の選択欄・↑／↓の交換ボタンを同じ行に置き、交換ボタンは右端に配置しX座標を3スロットで揃えます。DistortionはClipper選択欄とGain・Mixを同じ行に配置します。Delayは左にStereo方式の選択欄、中央にTime・Fdbkの縦列、右端に共通位置のMixを配置します。内部選択欄は縦方向の中央に置きます。選択欄の直上にタイトルを中央揃えで表示します。Timeは32物理pxの移動で音価を1段階変更します。Timeの各段階に目盛りを表示し、操作中のオーバーレイに音価名を表示します。EQはLow・Mid・Highの順に7ノブを横一列で均等配置します。Osc1/2/3の間は水平線、EQのLow/Mid/Highの間は垂直線で区切り、いずれも上方からの照明に合わせた彫り込み線で表現します。Phase・Clipper・Stereoのタイトルは共通の描画処理で、選択欄の直上に中央揃え・同じ文字サイズ・同じ間隔で表示します。製品ロゴも金属面の彫り込みとして表示します。LCDは黒緑の表示面と薄い金属ベゼル、文字と下向き三角は明るい緑、ボタンは黒いラバーの丸面取りで表現します。
 発音数は音量AHDSRのリリース中を含むVoice数です。ユニゾンやOsc1〜3の個数は加算しません。音声ブロック末尾にatomic値を更新し、GUIの既存タイマーで表示へ反映します。処理停止時は0に戻ります。
-タイトルバーの発音数インジケータの上に、同じ幅の出力ピークメータを表示します。Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFSで表示します。0 dBFSまでの部分は明るい緑、0 dBFSを超えた部分は明るい赤とし、0 dBFSの境界線を示します。描画間のピークを保持し、未点灯部分は白に近い色にします。表示は48 dB/秒で減衰します。
+タイトルバーの発音数インジケータの上に、同じ幅の出力ピークメータを表示します。Master音量適用後の左右最大サンプルピークを−60〜＋12 dBFSで表示します。0 dBFSまでの部分は明るい緑、0 dBFSを超えた部分は明るい赤とし、0 dBFSの境界線を示します。描画間のピークを保持し、未点灯部分は暗い緑、周囲は黒緑のガラス面とし、点灯部分に弱い発光を重ねます。表示は48 dB/秒で減衰します。
 
 Osc1にはWaveform・Unison・Detune・Width・Vol、Osc2/3にはWaveform・Tune・Vol・Mod、Noteには共通Phase・Polyphony・Portamento・Pitch、上部バーにはVolume・Pan・Limiter・Resetを配置します。
-ノブは行内を均等割りします。ノブ行は76.8px高、外周・グループ間・枠内の左右余白は9.6pxで統一します。左列はタイトルバー直下からOscillator、中央列はNote・Amp・Filterを縦に配置し、EQを左2列の最下段に配置します。Effectsもタイトルバーの下から配置します。見出しの下に残る高さは上余白・行間・下余白へ均等配分します。EffectsはOscillatorと共通の枠・見出しで描画し、同じ高さの3スロットを水平の区切り線で分けます。Effectsでは全種類のMixを右端中央の同じ位置へ固定し、他のコントロールとの間をパネル枠と同じ色・太さの縦線で区切ります。縦線の両側に9.6物理pxずつの余白を確保し、左側のコントロールは残りの領域を均等割りします。その他のノブは左側の最大3列・2段へ配置し、行ごとのノブ数に応じて均等割りします。Chorusは遅延設定とLFO設定、Compressorは圧縮特性と時間・補正ゲインを同じ行にまとめます。Reverbは左側のSize・Dec・Dampを等間隔に並べます。EffectsはEQと下端を揃えます。見出し行とドロップダウンは33.6px高です。
-ノブは直径約43.3pxとし、下に省略名A/H/D/S/R・Uni・Det・Poly・Vol・F・Res・Amtを表示します。
-Waveform・Filter・Phase・EQ On/Off・エフェクト種類・Clipper・DelayのStereo方式はドロップダウンで選択します。リストは全選択肢が収まる高さとし、スクロールバーを表示しません。数値とDelayの音価はノブで操作します。機能を無効にする選択肢は「Off」に統一します。エフェクタ一覧はOffを先頭とし、各エフェクト名をアルファベット順に並べます。スロットがOffのときは種類選択と右端の交換ボタンだけを表示し、内部の選択欄・ノブ・ラベルを表示しません。Filter・EQ・エフェクトスロットがOffのときは種類の選択リストと交換ボタンを通常表示とし、枠・見出し・ノブとそのラベルを描画した後、グループ全体を画面背景と50%で合成します。Off中もノブは編集でき、操作中の値は通常のオーバーレイで表示します。ノブの円弧と目盛りが設定位置を示し、Cutoff・Tune・Cutoff Amount・Pan・EQ Gainの円弧はゼロ、Reverb Sizeは100%を起点に伸びます。Volumeの円弧は無音を起点に伸びます。
+ノブは行内を均等割りします。ノブ行は76.8px高、外周・グループ間・枠内の左右余白は9.6pxで統一します。左列はタイトルバー直下からOscillator、中央列はNote・Amp・Filterを縦に配置し、EQを左2列の最下段に配置します。Effectsもタイトルバーの下から配置します。見出しの下に残る高さは上余白・行間・下余白へ均等配分します。EffectsはOscillatorと共通の見出し・彫り込み境界で描画し、同じ高さの3スロットを水平の彫り込み線で分けます。Effectsでは全種類のMixを右端中央の同じ位置へ固定し、他のコントロールとの間を共通の縦の彫り込み線で区切ります。縦線の両側に9.6物理pxずつの余白を確保し、左側のコントロールは残りの領域を均等割りします。その他のノブは左側の最大3列・2段へ配置し、行ごとのノブ数に応じて均等割りします。Chorusは遅延設定とLFO設定、Compressorは圧縮特性と時間・補正ゲインを同じ行にまとめます。Reverbは左側のSize・Dec・Dampを等間隔に並べます。EffectsはEQと下端を揃えます。見出し行とドロップダウンは33.6px高です。
+ノブは直径約48.6pxの銀面と黒い外周の二段構造です。銀面は旋盤加工の放射状反射と面取り、黒い外周は下方向の落ち影で立体感を示します。黒い針と緑色の発光弧で現在値を表示し、ノブ名と目盛りは濃い青黒で揃えます。下部の省略名A/H/D/S/R・Uni・Det・Poly・Vol・F・Res・Amtは影から離して配置します。
+Waveform・Filter・Phase・EQ On/Off・エフェクト種類・Clipper・DelayのStereo方式はドロップダウンで選択します。リストは全選択肢が収まる高さとし、スクロールバーを表示しません。数値とDelayの音価はノブで操作します。機能を無効にする選択肢は「Off」に統一します。エフェクタ一覧はOffを先頭とし、各エフェクト名をアルファベット順に並べます。スロットがOffのときは種類選択と右端の交換ボタンを通常表示し、中央にロゴ、右側に0位置のMixと区切り線を表示し、見出しとともに画面背景へ50%で合成します。このMixは表示専用で、保存済みの値を変更しません。Filter・EQがOffのときは種類の選択リストを通常表示し、見出し・ノブ・ラベル・彫り込み線を画面背景と50%で合成します。Filter・EQのノブはOff中も編集でき、操作中の値は通常のオーバーレイで表示します。ノブの円弧と目盛りが設定位置を示し、Cutoff・Tune・Cutoff Amount・Pan・EQ Gainの円弧はゼロ、Reverb Sizeは100%を起点に伸びます。Volumeの円弧は無音を起点に伸びます。
 ノブを左ボタンで押し、上へ動かすと増加、下へ動かすと減少します。1tickに必要な移動量は、Cutoff・Resonance・Cutoff Amount・各Volが2物理px、時間（A/H/D/R/Porta）・Tune・Distortion Gainが3物理px、その他が4物理pxです。Uniは32物理px、Polyは8物理pxです。各エフェクトのノブは専用の感度を持ち、`KNOB_PIXELS_PER_TICK`で定義します。1tick未満の移動量は次の操作へ持ち越します。吸着中は0〜80物理pxの内部位置を保持します。小さい値側から進入したら0、大きい値側から進入したら80、吸着点からドラッグを開始したら40に初期化します。増加方向で80へ到達すると大きい側、減少方向で0へ到達すると小さい側へ抜けます。進入直後に方向を戻すと、その側へすぐ抜けます。最大・最小値は通常動作です。吸着対象はCutoff・Tune・Cutoff Amountの1200 cent刻み、Master・Osc1/2/3のVolの6 dB刻み、Panの中央、EQ Low/Mid/High GainとCompressor Makeupの6 dB刻みです。上下どちらにも適用し、大きな移動でも途中の吸着値で必要な距離を消費します。
-目盛り位置は`src/editor.rs`の`knob_marks`でノブごとに整数tickとして定義し、吸着も同じ定義を参照します。目盛りは円弧ガイドから直接伸ばし、中立値と両端はガイドと同じ色・太さの長い線で示します。目盛間のガイド上の弧長は6物理px以上です。初期値だけを理由に強調しません。
+目盛り位置は`src/editor.rs`の`knob_marks`でノブごとに整数tickとして定義し、吸着も同じ定義を参照します。ガイド線を省き、目盛りだけを描きます。中立値と両端は同じ色の長い線で示し、目盛り位置の円周に沿った間隔を6物理px以上に保ちます。初期値だけを理由に強調しません。
 
 | ノブ | 目盛りの値 | 内側の長い目盛 |
 | --- | --- | --- |
@@ -692,7 +692,7 @@ Windowsではノブ操作の開始・終了でキーボードフォーカスを�
 選択肢・単位・整数tickの換算は`src/parameters.rs`で定義し、GUIとVST3 Controllerが共用します。
 VST3の `IPlugView` を直接実装し、WindowsではHWND、LinuxではX11EmbedWindowIDへ埋め込みます。
 Linuxではホストが `IPlugFrame` 経由で `Linux::IRunLoop` を提供する必要があります。Waylandへの直接埋め込みは未対応です。
-サイズは1076×768物理ピクセルで固定です。タイトルバーは67.2px高、EQは左2列の下段に配置しています。標準フォントとセクション見出しは19.2px、上部の製品名は26.4pxです。
+サイズは1076×768物理ピクセルで固定です。タイトルバーは67.2px高、EQは左2列の下段に配置しています。標準フォントとセクション見出しは19.2pxです。上部の製品ロゴとOffスロットのロゴは、1pxの陰影を保つよう物理ピクセル等倍で表示します。
 `python3 scripts/check-abi.py --gui`では、実ウィンドウを撮影した通常画面・選択状態・操作中・発音中の画像を`target/gui-panel.png`、`target/gui-choices.png`、`target/gui-overlay.png`、`target/gui-voices.png`へ保存します。
 Windowsでは、描画中に再描画と編集配送タイマーを意図的に再入させ、描画の延期と、描画終了後の編集通知を検証します。
 画面作成・描画・破棄と作成失敗時に、ホストのOpenGLコンテキストと描画先が復元されることも検証します。
@@ -724,4 +724,4 @@ EQの8設定はVST3の変更キューと状態保存へ接続し、内蔵Sineで
 - [Voice合成後の処理順・遅延](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/synth.rs)、[スロットの処理と固定遅延](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/effects.rs)
 - [Voice内の発振器・音量・フィルタ](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/voice.rs)
 - [VST3のライフサイクル・イベント・状態同期](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/plugin.rs)
-- [UIの配置・選択肢・目盛り・操作量](https://github.com/predicatejp/integral-vsti/blob/213ac97/src/editor.rs)
+- [UIの外観・固定面と動的表示・実装参照](UI-Metal-Panel)

@@ -159,6 +159,8 @@ Integralの操作・音源仕様、開発手順、技術調査をまとめてい
 
 ## 操作画面
 
+- [金属パネルGUI・固定表示の再利用と描画性能](UI-Metal-Panel)
+
 - [ノブの縮小とOff状態の表示（2026-11-07）](UI-Knob-Size-and-Off-State-2026-11-07)
 
 - [Oscillatorセクションの統合とエフェクト列（2026-11-08）](UI-Oscillator-Effects-Columns-2026-11-08)

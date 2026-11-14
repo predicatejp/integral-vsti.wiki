@@ -7,6 +7,7 @@
 - [ビルド](#ビルド)
 - [バージョン情報](#バージョン情報)
 - [生成物と実験記録の保管](#生成物と実験記録の保管)
+- [GUI素材と描画](#gui素材と描画)
 - [検証](#検証)
 - [PRのテスト用ZIP](#prのテスト用zip)
 - [開発フロー](#開発フロー)
@@ -101,6 +102,26 @@ Wikiへのpushと保存内容の確認後、一時プログラム、比較用コ
 `target/`は作業中の生成先です。作業完了時には、ユーザーへ渡す最新の配布ZIP（`target/dist/`）と最新のGUI描画PNGだけを残します。
 旧版ZIP、展開済みバンドル、実験データ、ビルド・検証の中間生成物とキャッシュは削除します。次回の検証では必要なものを再生成します。
 削除前に残す成果物を特定し、他の進行中作業のファイルを保護します。
+
+## GUI素材と描画
+
+[金属パネルGUIの外観・実装・測定](UI-Metal-Panel)を参照してください。素材の生成プログラムは`scripts/textures/`、生成済みPNGとRGB/RGBAデータは`src/editor/`で管理します。プラグインは生成済みデータを埋め込みます。
+
+リポジトリのルートで次のコマンドを実行すると、金属板・ロゴ・ノブ・LCD・ラバーボタンを再生成します。
+
+```sh
+python3 scripts/textures/generate-panel.py
+python3 scripts/textures/generate-logo.py
+python3 scripts/textures/generate-knob.py
+python3 scripts/textures/generate-lcd.py
+python3 scripts/textures/generate-button.py
+```
+
+生成器はPython標準ライブラリを使い、SVGロゴのラスタライズ時だけImageMagickの`convert`を呼び出します。GUI素材とキャッシュの実装には既存のegui・egui_glow・baseviewを使い、本体の依存クレートを追加しません。LCDとボタンは96×40px、外周12pxを固定した9分割伸縮とし、ノブとロゴは物理ピクセル等倍で表示します。
+
+描画は背景と前景の2枚の固定面へ分けます。背景には金属板・ロゴ・彫り込み線・ノブ本体・目盛り・ラベル、前景にはOff表示の50%合成・LCD・ボタン・メーターの消灯面を保持します。配置・エフェクト種類・Off状態・フォント画像の大きさが変わると固定面を更新します。ノブの針と発光弧は整数tick・位置・表示倍率ごとにメッシュを再利用し、選択値・メーターの点灯・押下表示・操作中のオーバーレイを動的に重ねます。
+
+固定面は同じOpenGLコンテキスト内のFBOでRGBA8画像へ描き、画像を再利用します。FBOを利用できない場合は同じ位置へ固定メッシュを描きます。GL資源の作成・更新・解放はUIスレッドで専用コンテキストを有効にした範囲へ限定し、FBOの描画先を戻してから画面へ描画します。Windowsでは処理後にホストのコンテキストを復元し、画面を閉じる際はFBO、Painterが所有する画像の順に解放します。
 
 ## 検証
 
@@ -310,7 +331,12 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `src/plugin/programs.rs`: VST3のルートユニットと内蔵プログラム一覧。
 - `src/plugin.rs`: インスタンス、バス、イベント・パラメーター処理、音声出力、Controller。
 - `src/gui.rs`: VST3画面の直接実装とホストへの編集通知。
-- `src/editor.rs`: カテゴリ別ノブ・ドロップダウンの入力とegui/OpenGL描画。`src/editor/edits.rs`は編集通知キュー、`src/editor/pointer.rs`はOS別のカーソル操作、`src/editor/gl_context.rs`はOpenGLコンテキストの保存・復元。
+- `src/editor.rs`: カテゴリ別ノブ・ドロップダウンの入力とegui/OpenGL描画。[GUIの構成](UI-Metal-Panel)も参照。
+- `src/editor/fixed.rs` / `surfaces.rs`: 固定面の記録・更新とFBO、固定メッシュへのフォールバック。
+- `src/editor/indicator.rs`: ノブの針・発光弧のメッシュ再利用。
+- `src/editor/lcd.rs` / `skin.rs`: LCDの選択欄、ラバーボタン、メーター、生成素材の9分割描画。
+- `src/editor/edits.rs` / `pointer.rs` / `gl_context.rs`: 編集通知キュー、OS別のカーソル操作、OpenGLコンテキストの保存・復元。
+- `scripts/textures/`: 金属板・ロゴ・ノブ・LCD・ボタンの素材生成。SVGロゴの原版は`artwork/`。
 - `src/host.rs`: UIスレッドに限定したホスト参照管理。
 - `src/parameters.rs`: 全パラメーターの選択肢・単位・値変換、VST3変更キューとIBStreamの読み書き。
 - `src/volume.rs`: 生波形の実効値補正・ユニゾン合成・Vol・定位。

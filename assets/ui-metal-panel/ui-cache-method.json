@@ -1,0 +1,62 @@
+{
+  "base_commit": "720e6f91c4426b25914598f7b0c9ff6a46da5bf6",
+  "comparison": "Same new visual appearance before and after fixed/dynamic rendering separation",
+  "before_sha256": {
+    "src/editor.rs": "41642bcc85c4aaf56a03d47c31a498920d0cb14eab4779b40047568cc073400b",
+    "src/editor/skin.rs": "05c8c83c25b541086ab68a7af3c6d9b931949b7a56e7597fd1e9df8b2c260453",
+    "src/editor/lcd.rs": "0a75563f399879ac181a0c7edf0e2857bd14d68cd8637374017703f4445f4ecb",
+    "Cargo.lock": "9cdbc7ed54edd270dcdffb382a1362ac84c9e56df6e6d41d70e477c9e9c7b8d1"
+  },
+  "after_sha256": {
+    "src/editor.rs": "4c43e39a4a1bb9bc81cf1edda42c40384c45fae528b837e10b0291a79c638f6a",
+    "src/editor/skin.rs": "ea8a0a5207705e4579fe1522e84af21a44aa0a0c95f6612d3c5ced3f1de17ad1",
+    "src/editor/lcd.rs": "03dc5ce9ee5b24b4fdbd963ed922839872132360cdf247380fadc057b5d77d6e",
+    "src/editor/fixed.rs": "2c4d9977ac393e5eabcbb7822cc86dcb230ba921a7a886bc3654c0fe56dff20b",
+    "src/editor/surfaces.rs": "8bf8da6bcf86f186528d88aeb2efd4196d610d731520c0c9a0faa03b209a3a31",
+    "src/editor/indicator.rs": "29cd7b95b124194d4a1f892f7e357870b09ed88f52cbd060b248edbdabd47a87",
+    "Cargo.lock": "9cdbc7ed54edd270dcdffb382a1362ac84c9e56df6e6d41d70e477c9e9c7b8d1"
+  },
+  "cpu": "Intel Core i9-14900K",
+  "ui_thread_affinity": "logical CPU 2",
+  "renderer": "Mesa llvmpipe, LIBGL_ALWAYS_SOFTWARE=1, LP_NUM_THREADS=1",
+  "rustc": "1.99.1 (58cf8f9c3 2026-10-13)",
+  "build": "cargo build --release --offline; target-feature=+avx2,+fma",
+  "window_pixels": [
+    1076,
+    768
+  ],
+  "variants": {
+    "before": "Pre-cache new appearance",
+    "after": "Two GPU fixed surfaces and knob indicator mesh cache",
+    "fallback": "Same after build; FBO creation skipped once at editor construction, cached meshes drawn directly"
+  },
+  "blocks": 10,
+  "burn_in_seconds": 3,
+  "measured_frames_per_run": 64,
+  "cooldown_seconds_between_blocks": 3,
+  "random_seed": 20261115,
+  "order": "Randomize case order and all three implementations within each case for every block",
+  "cases": {
+    "meters": "Change peak level -48..+11 dB and active voices 0..31 each frame; all controls unchanged",
+    "knob": "Same meter changes; Master Volume changes by 0.1 dB per frame from -24.0 to -0.1 dB, repeating",
+    "layout": "Same meter changes; effect slot 1 alternates Chorus/Phaser every frame"
+  },
+  "common_parameters": "Effect slots = Chorus, Delay, Compressor; Filter = LowPass2; EQ = On; other parameters = defaults",
+  "timers": {
+    "geometry": "CLOCK_THREAD_CPUTIME_ID surrounding run_ui + main tessellation + fixed-surface tessellation. Changed knob mesh tessellation occurs within run_ui.",
+    "thread_cpu": "CLOCK_THREAD_CPUTIME_ID from UI layout preparation to completion of buffer swap/current-context release",
+    "process_cpu": "CLOCK_PROCESS_CPUTIME_ID over same redraw interval, including software renderer worker threads",
+    "wall": "std::time::Instant over same redraw interval"
+  },
+  "analysis": "Mean of 64 frames per run; statistics over 10 block means; two-sided paired t-test with df=9, difference = after-before; 95% CI; SciPy 1.17.1",
+  "primitive_counts": {
+    "before": 42,
+    "after_steady": 6,
+    "after_layout_rebuild_average": 135,
+    "fallback_steady": 134,
+    "fallback_layout_average": 133
+  },
+  "extra_gpu_texture_bytes": 6610944,
+  "final_skin_sha256": "6cc98ba842f3290a7d420c170a081c8a218e1c5f76ad46e3fca8e04f550e47f4",
+  "final_source_difference": "Only button-pressed clear rectangle: measured snapshot uses expand(6 / UI_SCALE), final uses expand2((2, 5) / UI_SCALE). The three timed cases render unpressed buttons."
+}
