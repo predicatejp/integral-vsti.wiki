@@ -302,8 +302,8 @@ PR対象の検査・テスト・静的解析・Coverage・監査は並列に開�
 テストとCIの実行時間は可能な限り短く保ちます。並列実行とキャッシュを使用し、不要な重複処理を避けます。walltimeを合否条件にせず、Rust CI・VST3 Buildともワークフロー独自の経過時間制限や`timeout-minutes`を設定しません。
 現時点ではカバレッジ率の最低値は設けていません。
 
-Rust CIのTestと、独立したVST3 Buildのbundleでは、Cargoの取得済み依存とビルド結果を
-GitHub公式の`actions/cache` v4.3.0（MIT、コミット固定）で再利用します。
+Rust CIとVST3 Buildは、Node.js 24を使用するGitHub公式の`actions/checkout` v7.0.1、`actions/cache` v6.1.0（MIT）、`actions/upload-artifact` v7.0.2をコミットSHAで固定しています。
+Rust CIのTestと、独立したVST3 Buildのbundleでは、Cargoの取得済み依存とビルド結果を`actions/cache`で再利用します。
 キャッシュはOS・ジョブ・Rustコンパイラー・Cargo.lock・ビルド設定ごとに分け、Testではtest/releaseプロファイルもキーへ含めます。
 Linuxの`cargo-deny`と`cargo-llvm-cov`は、公式リリースのビルド済みx86_64 muslバイナリを取得します。バージョンとSHA-256を`scripts/ci-versions.sh`で固定し、検証に成功した実行ファイルだけを`${CARGO_HOME:-$HOME/.cargo}/bin`へ導入します。初回からソースのコンパイルは不要です。
 依存変更時も同じコンパイラーのキャッシュから再利用できる分を復元し、Cargoが変更分を再ビルドします。
