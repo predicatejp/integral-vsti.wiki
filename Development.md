@@ -10,6 +10,7 @@
 - [GUI素材と描画](#gui素材と描画)
 - [検証](#検証)
 - [PRのテスト用ZIP](#prのテスト用zip)
+- [リリース](#リリース)
 - [開発フロー](#開発フロー)
 - [Rust CI](#rust-ci)
 - [構成](#構成)
@@ -84,11 +85,14 @@ Windowsではバイナリの位置が `Contents/x86_64-win/Integral.vst3` にな
 - 正式リリース版: `Cargo.toml` の `version` に指定したSemantic Versioning（例: `0.1.0`）。
 
 `cargo build --release` の最適化指定だけでは正式リリース版になりません。
-正式版は `INTEGRAL_RELEASE_VERSION=0.1.0` を明示してビルドします。
-値がCargo.tomlと異なる場合、またはGitの作業ツリーに変更がある場合は失敗します。
-CIでは `v0.1.0` のようなタグを指定して手動起動すると正式版を生成し、タグとCargo.tomlの一致を検証します。
+正式版は `INTEGRAL_RELEASE_VERSION=v0.1.0` のようにタグ名を指定してビルドします。
+先頭の`v`を除いた値がCargo.tomlと異なる場合、またはGitの作業ツリーに変更がある場合は失敗します。
+`v[0-9]*`タグのpushでVST3 Buildを起動し、タグ名をこの環境変数へ渡します。
 
-`Contents/Resources/build-info.json` にバージョン、完全なコミットID、変更の有無、ターゲットを記録します。
+GUIのロゴ右下には指定文字列をそのまま表示します（例: `v0.1.0`）。未指定・空文字なら`dev`です。
+build.rsが`INTEGRAL_DISPLAY_VERSION`へ埋め込み、環境変数の変更時にはCargoが表示文字列を更新します。
+
+`Contents/Resources/build-info.json` にホスト向けの`version`、GUI用の`display_version`、完全なコミットID、変更の有無、ターゲットを記録します。
 ローカルの未コミット変更は `dirty: true` で識別し、CIでは変更のないチェックアウトだけを配布します。
 Git情報のないソースからビルドする場合は、出典の完全なIDを `INTEGRAL_COMMIT` に指定してください。
 Gitチェックアウトでこの値を指定した場合、HEADとの不一致は拒否します。
@@ -222,6 +226,25 @@ PRでは先頭コミットを明示的にチェックアウトします。ZIP名
 `build-info.json` は同じコミットを指します。ZIPを展開すると `Integral.vst3` が得られます。
 ダウンロードにはGitHubへのログインとリポジトリの読み取り権限が必要です。
 
+## リリース
+
+Cargo.tomlのバージョンを更新して`main`へ統合したコミットに、対応する`v[0-9]*`タグを付けてpushします。
+たとえばCargo.tomlが`0.1.0`なら、次のタグを使います。
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+[VST3 Build](https://github.com/predicatejp/integral-vsti/actions/workflows/vst3.yml)がタグのコミットをチェックアウトし、
+Linux x86_64とWindows x86_64の配布ZIPを生成します。両方のビルドが成功し、ZIPが2つ揃った後にGitHub Releaseを公開します。
+ReleaseのタイトルとGUIの表示はタグ名とし、ホスト向けバージョンは先頭の`v`を除いたSemantic Versioningです。
+例では`Integral-linux-x86_64-0.1.0.zip`と`Integral-windows-x86_64-0.1.0.zip`が添付されます。
+
+リリースノートは[`gh release create --generate-notes`](https://cli.github.com/manual/gh_release_create)で自動生成します。
+`--verify-tag`で既存タグを確認し、公開ジョブだけに`contents: write`と成果物取得用の`actions: read`を付与します。
+手動起動の`workflow_dispatch`では配布用Artifactを生成します。Releaseの作成はタグpushで行います。
+
 ## 開発フロー
 
 trunk-based developmentを採用し、`main`を唯一のトランク・統合先とします。
@@ -244,7 +267,7 @@ PRのマージ先・先頭コミット・先頭ブランチをRust CIの`PR targ
 
 ## Rust CI
 
-CIはユーザーの明示的な操作・実行指示で起動します。エージェントが検証目的で独自に起動・再実行することは禁止します。起動経路は`workflow_dispatch`だけです。
+Rust CIはユーザーの明示的な操作・実行指示で起動します。エージェントが検証目的で独自に起動・再実行することは禁止します。Rust CIの起動経路は`workflow_dispatch`だけです。
 
 [ActionsのRust CI](https://github.com/predicatejp/integral-vsti/actions/workflows/rust.yml)を開き、「Run workflow」でPRの先頭ブランチと`pr_number`を指定します。PR本文にもこの手動実行画面へのリンクを置けます。
 
@@ -253,11 +276,11 @@ CIはユーザーの明示的な操作・実行指示で起動します。エー
 gh workflow run rust.yml --ref feat/change-name -f pr_number=123
 # バンドル生成は必要な場合だけ別途起動する。
 gh workflow run vst3.yml --ref feat/change-name -f pr_number=123
-# 正式版のバンドルはタグを指定する。
+# タグを指定して配布用Artifactだけを生成する場合。
 gh workflow run vst3.yml --ref v0.1.0
 ```
 
-push・PR作成／更新・コメント・タグ作成・定期実行による起動は行いません。
+Rust CIはpush・PR作成／更新・コメント・タグ作成・定期実行では起動しません。リリース用タグのpushは、上記のVST3 Buildを起動します。
 同じブランチで再度起動すると、進行中の古いRust CIをキャンセルして最新の実行を優先します。
 
 [通常検証とバンドル生成を分離するPR #100](https://github.com/predicatejp/integral-vsti/pull/100)の`.github/workflows/rust.yml`では以下を検証します。
