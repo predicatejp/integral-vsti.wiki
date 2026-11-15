@@ -89,7 +89,7 @@ Windowsではバイナリの位置が `Contents/x86_64-win/Integral.vst3` にな
 先頭の`v`を除いた値がCargo.tomlと異なる場合、またはGitの作業ツリーに変更がある場合は失敗します。
 `v[0-9]*`タグのpushでVST3 Buildを起動し、タグ名をこの環境変数へ渡します。
 
-GUIのロゴ右下には指定文字列をそのまま表示します（例: `v0.1.0`）。未指定・空文字なら`dev`です。
+GUIのロゴ右側には指定文字列をそのまま表示します（例: `v0.1.0`）。未指定・空文字なら`dev`です。
 build.rsが`INTEGRAL_DISPLAY_VERSION`へ埋め込み、環境変数の変更時にはCargoが表示文字列を更新します。
 
 `Contents/Resources/build-info.json` にホスト向けの`version`、GUI用の`display_version`、完全なコミットID、変更の有無、ターゲットを記録します。
