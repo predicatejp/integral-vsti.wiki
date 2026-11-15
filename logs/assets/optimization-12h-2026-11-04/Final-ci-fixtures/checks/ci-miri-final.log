@@ -1,0 +1,509 @@
+﻿2026-11-04T08:43:39.2079097Z Current runner version: '2.338.2'
+2026-11-04T08:43:39.2108694Z ##[group]Runner Image Provisioner
+2026-11-04T08:43:39.2109759Z Hosted Compute Agent
+2026-11-04T08:43:39.2110437Z Version: 20261021.618
+2026-11-04T08:43:39.2111288Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-04T08:43:39.2112434Z Build Date: 2026-10-21T00:45:21Z
+2026-11-04T08:43:39.2113418Z Worker ID: {a23f10b0-8a1b-4f50-af70-2a10f3f23cf3}
+2026-11-04T08:43:39.2114305Z Region: westus3
+2026-11-04T08:43:39.2114956Z Cloud: Azure
+2026-11-04T08:43:39.2115812Z ##[endgroup]
+2026-11-04T08:43:39.2117571Z ##[group]Operating System
+2026-11-04T08:43:39.2118450Z Ubuntu
+2026-11-04T08:43:39.2119127Z 24.04.5
+2026-11-04T08:43:39.2119768Z LTS
+2026-11-04T08:43:39.2120471Z ##[endgroup]
+2026-11-04T08:43:39.2121204Z ##[group]Runner Image
+2026-11-04T08:43:39.2122337Z Image: ubuntu-24.04
+2026-11-04T08:43:39.2123072Z Version: 20261025.353.1
+2026-11-04T08:43:39.2124697Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-04T08:43:39.2126764Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+2026-11-04T08:43:39.2128055Z ##[endgroup]
+2026-11-04T08:43:39.2129453Z ##[group]GITHUB_TOKEN Permissions
+2026-11-04T08:43:39.2132042Z Contents: read
+2026-11-04T08:43:39.2132828Z Metadata: read
+2026-11-04T08:43:39.2133568Z ##[endgroup]
+2026-11-04T08:43:39.2136066Z Secret source: Actions
+2026-11-04T08:43:39.2137236Z Cache mode: write
+2026-11-04T08:43:39.2138640Z Prepare workflow directory
+2026-11-04T08:43:39.2954606Z Prepare all required actions
+2026-11-04T08:43:39.3012541Z Getting action download info
+2026-11-04T08:43:39.6245266Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-04T08:43:39.8256083Z Complete job name: Miri
+2026-11-04T08:43:39.8964154Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-11-04T08:43:39.8964955Z with:
+2026-11-04T08:43:39.8965352Z   persist-credentials: false
+2026-11-04T08:43:39.8965807Z   ref: 4aa7f97eb39324644ef9dd13d0eba16ff00f8f51
+2026-11-04T08:43:39.8966315Z   repository: predicatejp/sample-vsti
+2026-11-04T08:43:39.8969280Z   token: ***
+2026-11-04T08:43:39.8969644Z   ssh-strict: true
+2026-11-04T08:43:39.8970006Z   ssh-user: git
+2026-11-04T08:43:39.8970350Z   clean: true
+2026-11-04T08:43:39.8970716Z   sparse-checkout-cone-mode: true
+2026-11-04T08:43:39.8971135Z   fetch-depth: 1
+2026-11-04T08:43:39.8971490Z   fetch-tags: false
+2026-11-04T08:43:39.8972086Z   show-progress: true
+2026-11-04T08:43:39.8972465Z   lfs: false
+2026-11-04T08:43:39.8972812Z   submodules: false
+2026-11-04T08:43:39.8973182Z   set-safe-directory: true
+2026-11-04T08:43:39.8973591Z   allow-unsafe-pr-checkout: false
+2026-11-04T08:43:39.8974193Z env:
+2026-11-04T08:43:39.8974533Z   CARGO_TERM_COLOR: always
+2026-11-04T08:43:39.8974964Z   CARGO_INCREMENTAL: 0
+2026-11-04T08:43:39.8975338Z   RUST_BACKTRACE: 1
+2026-11-04T08:43:39.8975800Z   SAMPLE_VSTI_COMMIT: 4aa7f97eb39324644ef9dd13d0eba16ff00f8f51
+2026-11-04T08:43:39.8976349Z   SAMPLE_VSTI_RELEASE_VERSION: 
+2026-11-04T08:43:39.8976749Z ##[endgroup]
+2026-11-04T08:43:40.1513603Z Syncing repository: predicatejp/sample-vsti
+2026-11-04T08:43:40.1515934Z ##[group]Getting Git version info
+2026-11-04T08:43:40.1516794Z Working directory is '<runner-home>/work/sample-vsti/sample-vsti'
+2026-11-04T08:43:40.1518002Z [command]/usr/bin/git version
+2026-11-04T08:43:40.1852171Z git version 2.56.0
+2026-11-04T08:43:40.1856511Z ##[endgroup]
+2026-11-04T08:43:40.1877490Z Temporarily overriding HOME='<runner-home>/work/_temp/2ea2c029-a76b-43aa-8408-533cd68e52f2' before making global git config changes
+2026-11-04T08:43:40.1892774Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-04T08:43:40.1914184Z [command]/usr/bin/git config --global --add safe.directory <runner-home>/work/sample-vsti/sample-vsti
+2026-11-04T08:43:40.1976442Z Deleting the contents of '<runner-home>/work/sample-vsti/sample-vsti'
+2026-11-04T08:43:40.1978655Z ##[group]Initializing the repository
+2026-11-04T08:43:40.1979787Z [command]/usr/bin/git init <runner-home>/work/sample-vsti/sample-vsti
+2026-11-04T08:43:40.2083200Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-04T08:43:40.2084873Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-04T08:43:40.2094617Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-04T08:43:40.2095872Z hint: call:
+2026-11-04T08:43:40.2096593Z hint:
+2026-11-04T08:43:40.2112674Z hint: 	git config --global init.defaultBranch <name>
+2026-11-04T08:43:40.2124650Z hint:
+2026-11-04T08:43:40.2125676Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-04T08:43:40.2143956Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-04T08:43:40.2145273Z hint:
+2026-11-04T08:43:40.2146308Z hint: 	git branch -m <name>
+2026-11-04T08:43:40.2172511Z hint:
+2026-11-04T08:43:40.2192955Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-04T08:43:40.2201218Z Initialized empty Git repository in <runner-home>/work/sample-vsti/sample-vsti/.git/
+2026-11-04T08:43:40.2224298Z [command]/usr/bin/git remote add origin https://github.com/predicatejp/integral-vsti
+2026-11-04T08:43:40.2237166Z ##[endgroup]
+2026-11-04T08:43:40.2238355Z ##[group]Disabling automatic garbage collection
+2026-11-04T08:43:40.2239659Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-04T08:43:40.2242767Z ##[endgroup]
+2026-11-04T08:43:40.2244148Z ##[group]Setting up auth
+2026-11-04T08:43:40.2245522Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-04T08:43:40.2249891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-04T08:43:40.3273983Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-04T08:43:40.3278748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-04T08:43:40.3283538Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T08:43:40.3288078Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-04T08:43:40.3504297Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-04T08:43:40.3548830Z ##[endgroup]
+2026-11-04T08:43:40.3550486Z ##[group]Fetching the repository
+2026-11-04T08:43:40.3559150Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 4aa7f97eb39324644ef9dd13d0eba16ff00f8f51
+2026-11-04T08:43:46.7817559Z From https://github.com/predicatejp/integral-vsti
+2026-11-04T08:43:46.7821523Z  * branch            4aa7f97eb39324644ef9dd13d0eba16ff00f8f51 -> FETCH_HEAD
+2026-11-04T08:43:46.7824584Z ##[endgroup]
+2026-11-04T08:43:46.7825362Z ##[group]Determining the checkout info
+2026-11-04T08:43:46.7826183Z ##[endgroup]
+2026-11-04T08:43:46.7832577Z [command]/usr/bin/git sparse-checkout disable
+2026-11-04T08:43:46.7886475Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-04T08:43:46.7932854Z ##[group]Checking out the ref
+2026-11-04T08:43:46.7935805Z [command]/usr/bin/git checkout --progress --force 4aa7f97eb39324644ef9dd13d0eba16ff00f8f51
+2026-11-04T08:43:46.9786679Z Note: switching to '4aa7f97eb39324644ef9dd13d0eba16ff00f8f51'.
+2026-11-04T08:43:46.9789058Z 
+2026-11-04T08:43:46.9789768Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-04T08:43:46.9790765Z changes and commit them, and you can discard any commits you make in this
+2026-11-04T08:43:46.9791840Z state without impacting any branches by switching back to a branch.
+2026-11-04T08:43:46.9792981Z 
+2026-11-04T08:43:46.9793490Z If you want to create a new branch to retain commits you create, you may
+2026-11-04T08:43:46.9794379Z do so (now or later) by using -c with the switch command. Example:
+2026-11-04T08:43:46.9794933Z 
+2026-11-04T08:43:46.9795264Z   git switch -c <new-branch-name>
+2026-11-04T08:43:46.9795704Z 
+2026-11-04T08:43:46.9796044Z Or undo this operation with:
+2026-11-04T08:43:46.9796420Z 
+2026-11-04T08:43:46.9796777Z   git switch -
+2026-11-04T08:43:46.9797441Z 
+2026-11-04T08:43:46.9798061Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-04T08:43:46.9798725Z 
+2026-11-04T08:43:46.9799413Z HEAD is now at 4aa7f97 Skip inactive voice sample series after state synchronization
+2026-11-04T08:43:46.9801494Z ##[endgroup]
+2026-11-04T08:43:46.9848985Z [command]/usr/bin/git log -1 --format=%H
+2026-11-04T08:43:46.9881875Z 4aa7f97eb39324644ef9dd13d0eba16ff00f8f51
+2026-11-04T08:43:46.9894276Z ##[group]Removing auth
+2026-11-04T08:43:46.9895052Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-04T08:43:46.9960154Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-04T08:43:47.0171217Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-04T08:43:47.0202717Z http.https://github.com/.extraheader
+2026-11-04T08:43:47.0210417Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-04T08:43:47.0258048Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-04T08:43:47.0457741Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T08:43:47.0492230Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-04T08:43:47.0696239Z ##[endgroup]
+2026-11-04T08:43:47.0887428Z ##[group]Run sh scripts/install-ci-tools.sh miri
+2026-11-04T08:43:47.0887858Z [36;1msh scripts/install-ci-tools.sh miri[0m
+2026-11-04T08:43:47.0909395Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-04T08:43:47.0909743Z env:
+2026-11-04T08:43:47.0909965Z   CARGO_TERM_COLOR: always
+2026-11-04T08:43:47.0910217Z   CARGO_INCREMENTAL: 0
+2026-11-04T08:43:47.0910450Z   RUST_BACKTRACE: 1
+2026-11-04T08:43:47.0910746Z   SAMPLE_VSTI_COMMIT: 4aa7f97eb39324644ef9dd13d0eba16ff00f8f51
+2026-11-04T08:43:47.0911089Z   SAMPLE_VSTI_RELEASE_VERSION: 
+2026-11-04T08:43:47.0911339Z ##[endgroup]
+2026-11-04T08:43:47.1280635Z info: syncing channel updates for nightly-2026-10-18-x86_64-unknown-linux-gnu
+2026-11-04T08:43:47.3114128Z info: latest update on 2026-10-18 for version 1.101.0-nightly (8006091eb 2026-10-17)
+2026-11-04T08:43:47.3116837Z info: downloading 5 components
+2026-11-04T08:43:56.0075483Z 
+2026-11-04T08:43:56.0138719Z   nightly-2026-10-18-x86_64-unknown-linux-gnu installed - rustc 1.101.0-nightly (8006091eb 2026-10-17)
+2026-11-04T08:43:56.0139466Z 
+2026-11-04T08:43:56.0700925Z Preparing a sysroot for Miri (target: x86_64-unknown-linux-gnu)...
+2026-11-04T08:43:56.1081698Z [1m[92m    Updating[0m crates.io index
+2026-11-04T08:43:56.2154816Z [1m[92m Downloading[0m crates ...
+2026-11-04T08:43:56.2491672Z [1m[92m  Downloaded[0m adler2 v2.0.1
+2026-11-04T08:43:56.2531647Z [1m[92m  Downloaded[0m cfg-if v1.0.4
+2026-11-04T08:43:56.2540007Z [1m[92m  Downloaded[0m rustc-literal-escaper v0.0.8
+2026-11-04T08:43:56.2553726Z [1m[92m  Downloaded[0m rustc-demangle v0.1.28
+2026-11-04T08:43:56.2582861Z [1m[92m  Downloaded[0m foldhash v0.2.0
+2026-11-04T08:43:56.2602340Z [1m[92m  Downloaded[0m addr2line v0.27.1
+2026-11-04T08:43:56.2622307Z [1m[92m  Downloaded[0m getopts v0.2.24
+2026-11-04T08:43:56.2623026Z [1m[92m  Downloaded[0m miniz_oxide v0.9.1
+2026-11-04T08:43:56.2642376Z [1m[92m  Downloaded[0m memchr v2.8.3
+2026-11-04T08:43:56.2685614Z [1m[92m  Downloaded[0m hashbrown v0.17.1
+2026-11-04T08:43:56.2726802Z [1m[92m  Downloaded[0m gimli v0.34.0
+2026-11-04T08:43:56.2788568Z [1m[92m  Downloaded[0m object v0.39.1
+2026-11-04T08:43:56.2874710Z [1m[92m  Downloaded[0m libc v0.2.189
+2026-11-04T08:43:56.3597133Z [1m[92m   Compiling[0m compiler_builtins v0.1.160 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+2026-11-04T08:43:56.3599481Z [1m[92m   Compiling[0m core v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+2026-11-04T08:43:56.5372858Z [1m[92m   Compiling[0m libc v0.2.189
+2026-11-04T08:43:56.6983145Z [1m[92m   Compiling[0m object v0.39.1
+2026-11-04T08:43:56.7933544Z [1m[92m   Compiling[0m std v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+2026-11-04T08:43:56.8804712Z [1m[92m   Compiling[0m test v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test)
+2026-11-04T08:44:06.7648565Z [1m[92m   Compiling[0m rustc-std-workspace-core v1.99.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+2026-11-04T08:44:06.7877304Z [1m[92m   Compiling[0m alloc v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+2026-11-04T08:44:07.5955861Z [1m[92m   Compiling[0m unwind v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+2026-11-04T08:44:07.6243202Z [1m[92m   Compiling[0m memchr v2.8.3
+2026-11-04T08:44:07.9583781Z [1m[92m   Compiling[0m adler2 v2.0.1
+2026-11-04T08:44:07.9993262Z [1m[92m   Compiling[0m rustc-demangle v0.1.28
+2026-11-04T08:44:08.2012771Z [1m[92m   Compiling[0m cfg-if v1.0.4
+2026-11-04T08:44:08.2243349Z [1m[92m   Compiling[0m rustc-literal-escaper v0.0.8
+2026-11-04T08:44:08.9466635Z [1m[92m   Compiling[0m rustc-std-workspace-alloc v1.99.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+2026-11-04T08:44:08.9666088Z [1m[92m   Compiling[0m gimli v0.34.0
+2026-11-04T08:44:10.9487800Z [1m[92m   Compiling[0m addr2line v0.27.1
+2026-11-04T08:44:11.2203442Z [1m[92m   Compiling[0m std_detect v0.1.5 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+2026-11-04T08:44:11.2952966Z [1m[92m   Compiling[0m miniz_oxide v0.9.1
+2026-11-04T08:44:11.4384814Z [1m[92m   Compiling[0m hashbrown v0.17.1
+2026-11-04T08:44:11.9319137Z [1m[92m   Compiling[0m panic_abort v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+2026-11-04T08:44:11.9508209Z [1m[92m   Compiling[0m panic_unwind v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+2026-11-04T08:44:13.9791936Z [1m[92m   Compiling[0m rustc-std-workspace-std v1.99.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-std)
+2026-11-04T08:44:13.9793965Z [1m[92m   Compiling[0m proc_macro v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+2026-11-04T08:44:14.0033847Z [1m[92m   Compiling[0m getopts v0.2.24
+2026-11-04T08:44:14.8454272Z [1m[92m   Compiling[0m sysroot v0.0.0 (<runner-home>/.rustup/toolchains/nightly-2026-10-18-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/sysroot)
+2026-11-04T08:44:14.8648214Z [1m[92m   Compiling[0m custom-local-sysroot v0.0.0 (/tmp/rustc-build-sysroot-2GpUuH)
+2026-11-04T08:44:14.8801540Z [1m[92m    Finished[0m `custom_sysroot` profile [optimized] target(s) in 18.80s
+2026-11-04T08:44:14.9421433Z A sysroot for Miri is now available in `<runner-home>/.cache/miri`.
+2026-11-04T08:44:14.9463666Z ##[group]Run source scripts/ci-versions.sh
+2026-11-04T08:44:14.9463951Z [36;1msource scripts/ci-versions.sh[0m
+2026-11-04T08:44:14.9464366Z [36;1mMIRIFLAGS=-Zmiri-no-extra-rounding-error cargo +"$CI_NIGHTLY" miri test --locked --lib[0m
+2026-11-04T08:44:14.9484170Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-04T08:44:14.9484455Z env:
+2026-11-04T08:44:14.9484622Z   CARGO_TERM_COLOR: always
+2026-11-04T08:44:14.9484818Z   CARGO_INCREMENTAL: 0
+2026-11-04T08:44:14.9484992Z   RUST_BACKTRACE: 1
+2026-11-04T08:44:14.9485222Z   SAMPLE_VSTI_COMMIT: 4aa7f97eb39324644ef9dd13d0eba16ff00f8f51
+2026-11-04T08:44:14.9485510Z   SAMPLE_VSTI_RELEASE_VERSION: 
+2026-11-04T08:44:14.9485708Z ##[endgroup]
+2026-11-04T08:44:15.0458918Z [1m[92m    Updating[0m crates.io index
+2026-11-04T08:44:15.3563559Z [1m[92m Downloading[0m crates ...
+2026-11-04T08:44:15.4038637Z [1m[92m  Downloaded[0m autocfg v1.5.1
+2026-11-04T08:44:15.4085325Z [1m[92m  Downloaded[0m accesskit v0.25.1
+2026-11-04T08:44:15.4177385Z [1m[92m  Downloaded[0m ahash v0.8.12
+2026-11-04T08:44:15.4182656Z [1m[92m  Downloaded[0m arrayvec v0.7.8
+2026-11-04T08:44:15.4222420Z [1m[92m  Downloaded[0m as-raw-xcb-connection v1.0.1
+2026-11-04T08:44:15.4222950Z [1m[92m  Downloaded[0m font-types v0.12.7
+2026-11-04T08:44:15.4260836Z [1m[92m  Downloaded[0m skrifa v0.44.0
+2026-11-04T08:44:15.4472566Z [1m[92m  Downloaded[0m proc-macro2 v1.0.107
+2026-11-04T08:44:15.4532453Z [1m[92m  Downloaded[0m unicode-properties v0.1.4
+2026-11-04T08:44:15.4616977Z [1m[92m  Downloaded[0m polycool v0.4.0
+2026-11-04T08:44:15.4642403Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2026-11-04T08:44:15.4662444Z [1m[92m  Downloaded[0m parking_lot_core v0.9.12
+2026-11-04T08:44:15.4682360Z [1m[92m  Downloaded[0m cfg-if v1.0.5
+2026-11-04T08:44:15.4712407Z [1m[92m  Downloaded[0m profiling v1.0.18
+2026-11-04T08:44:15.4729332Z [1m[92m  Downloaded[0m version_check v0.9.5
+2026-11-04T08:44:15.4730074Z [1m[92m  Downloaded[0m gethostname v1.1.0
+2026-11-04T08:44:15.4730733Z [1m[92m  Downloaded[0m linebender_resource_handle v0.1.1
+2026-11-04T08:44:15.4749072Z [1m[92m  Downloaded[0m percent-encoding v2.3.2
+2026-11-04T08:44:15.4772493Z [1m[92m  Downloaded[0m quote v1.0.47
+2026-11-04T08:44:15.4789362Z [1m[92m  Downloaded[0m scopeguard v1.2.0
+2026-11-04T08:44:15.4789815Z [1m[92m  Downloaded[0m xcursor v0.3.11
+2026-11-04T08:44:15.4812489Z [1m[92m  Downloaded[0m xkbcommon-dl v0.4.2
+2026-11-04T08:44:15.4832769Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2026-11-04T08:44:15.4852243Z [1m[92m  Downloaded[0m ecolor v0.37.0
+2026-11-04T08:44:15.4863994Z [1m[92m  Downloaded[0m emath v0.37.0
+2026-11-04T08:44:15.4880647Z [1m[92m  Downloaded[0m bytemuck_derive v1.12.1
+2026-11-04T08:44:15.4891524Z [1m[92m  Downloaded[0m dlib v0.5.3
+2026-11-04T08:44:15.4898963Z [1m[92m  Downloaded[0m nohash-hasher v0.2.0
+2026-11-04T08:44:15.4906126Z [1m[92m  Downloaded[0m dpi v0.1.2
+2026-11-04T08:44:15.4914243Z [1m[92m  Downloaded[0m errno v0.3.14
+2026-11-04T08:44:15.4925822Z [1m[92m  Downloaded[0m libloading v0.8.9
+2026-11-04T08:44:15.4943565Z [1m[92m  Downloaded[0m lock_api v0.4.14
+2026-11-04T08:44:15.4954000Z [1m[92m  Downloaded[0m peniko v0.6.1
+2026-11-04T08:44:15.4964924Z [1m[92m  Downloaded[0m pkg-config v0.3.34
+2026-11-04T08:44:15.4976884Z [1m[92m  Downloaded[0m polling v3.11.0
+2026-11-04T08:44:15.5000173Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2026-11-04T08:44:15.5011568Z [1m[92m  Downloaded[0m egui_glow v0.37.0
+2026-11-04T08:44:15.5026430Z [1m[92m  Downloaded[0m either v1.19.0
+2026-11-04T08:44:15.5038405Z [1m[92m  Downloaded[0m guillotiere v0.7.0
+2026-11-04T08:44:15.5048496Z [1m[92m  Downloaded[0m raw-window-handle v0.6.2
+2026-11-04T08:44:15.5062399Z [1m[92m  Downloaded[0m self_cell v1.3.0
+2026-11-04T08:44:15.5070643Z [1m[92m  Downloaded[0m slab v0.4.12
+2026-11-04T08:44:15.5080734Z [1m[92m  Downloaded[0m smallvec v1.16.3
+2026-11-04T08:44:15.5091856Z [1m[92m  Downloaded[0m tracing-core v0.1.36
+2026-11-04T08:44:15.5112137Z [1m[92m  Downloaded[0m bitflags v2.13.2
+2026-11-04T08:44:15.5145898Z [1m[92m  Downloaded[0m keyboard-types v0.8.3
+2026-11-04T08:44:15.5169434Z [1m[92m  Downloaded[0m log v0.4.34
+2026-11-04T08:44:15.5188426Z [1m[92m  Downloaded[0m parking_lot v0.12.5
+2026-11-04T08:44:15.5210748Z [1m[92m  Downloaded[0m pin-project-lite v0.2.17
+2026-11-04T08:44:15.5260550Z [1m[92m  Downloaded[0m serde_core v1.0.229
+2026-11-04T08:44:15.5281903Z [1m[92m  Downloaded[0m unicode-general-category v1.1.0
+2026-11-04T08:44:15.5294208Z [1m[92m  Downloaded[0m unicode-ident v1.0.27
+2026-11-04T08:44:15.5315041Z [1m[92m  Downloaded[0m color v0.3.3
+2026-11-04T08:44:15.5337273Z [1m[92m  Downloaded[0m num-traits v0.2.19
+2026-11-04T08:44:15.5357707Z [1m[92m  Downloaded[0m serde_derive v1.0.229
+2026-11-04T08:44:15.5380988Z [1m[92m  Downloaded[0m uuid v1.28.0
+2026-11-04T08:44:15.5404722Z [1m[92m  Downloaded[0m x11-dl v2.21.0
+2026-11-04T08:44:15.5428963Z [1m[92m  Downloaded[0m bytemuck v1.25.2
+2026-11-04T08:44:15.5452843Z [1m[92m  Downloaded[0m calloop v0.14.4
+2026-11-04T08:44:15.5479712Z [1m[92m  Downloaded[0m glifo v0.3.0
+2026-11-04T08:44:15.5496447Z [1m[92m  Downloaded[0m serde v1.0.229
+2026-11-04T08:44:15.5523601Z [1m[92m  Downloaded[0m vello_cpu v0.2.0
+2026-11-04T08:44:15.5562126Z [1m[92m  Downloaded[0m euclid v0.22.14
+2026-11-04T08:44:15.5587700Z [1m[92m  Downloaded[0m vello_common v0.2.0
+2026-11-04T08:44:15.5620374Z [1m[92m  Downloaded[0m xkeysym v0.2.1
+2026-11-04T08:44:15.5643306Z [1m[92m  Downloaded[0m baseview v0.4.2
+2026-11-04T08:44:15.5708823Z [1m[92m  Downloaded[0m unicode-segmentation v1.13.3
+2026-11-04T08:44:15.5732226Z [1m[92m  Downloaded[0m fearless_simd v0.4.1
+2026-11-04T08:44:15.5787873Z [1m[92m  Downloaded[0m epaint v0.37.0
+2026-11-04T08:44:15.5832277Z [1m[92m  Downloaded[0m glow v0.17.0
+2026-11-04T08:44:15.5870207Z [1m[92m  Downloaded[0m itertools v0.15.0
+2026-11-04T08:44:15.5926443Z [1m[92m  Downloaded[0m kurbo v0.13.1
+2026-11-04T08:44:15.5966887Z [1m[92m  Downloaded[0m x11rb v0.13.2
+2026-11-04T08:44:15.6030130Z [1m[92m  Downloaded[0m syn v3.0.9
+2026-11-04T08:44:15.6113060Z [1m[92m  Downloaded[0m harfrust v0.12.0
+2026-11-04T08:44:15.6179843Z [1m[92m  Downloaded[0m zerocopy v0.8.63
+2026-11-04T08:44:15.6385629Z [1m[92m  Downloaded[0m rustix v1.1.5
+2026-11-04T08:44:15.6586751Z [1m[92m  Downloaded[0m x11rb-protocol v0.13.2
+2026-11-04T08:44:15.6716342Z [1m[92m  Downloaded[0m tracing v0.1.44
+2026-11-04T08:44:15.6899872Z [1m[92m  Downloaded[0m egui v0.37.0
+2026-11-04T08:44:15.7062485Z [1m[92m  Downloaded[0m read-fonts v0.41.0
+2026-11-04T08:44:15.7201423Z [1m[92m  Downloaded[0m epaint_default_fonts v0.37.0
+2026-11-04T08:44:15.7268268Z [1m[92m  Downloaded[0m libc v0.2.191
+2026-11-04T08:44:15.7617851Z [1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+2026-11-04T08:44:15.9183151Z [1m[92m   Compiling[0m proc-macro2 v1.0.107
+2026-11-04T08:44:15.9183910Z [1m[92m   Compiling[0m quote v1.0.47
+2026-11-04T08:44:16.0471970Z [1m[92m   Compiling[0m unicode-ident v1.0.27
+2026-11-04T08:44:16.1142226Z [1m[92m   Compiling[0m libc v0.2.191
+2026-11-04T08:44:16.6283017Z [1m[92m   Compiling[0m syn v3.0.9
+2026-11-04T08:44:17.5599497Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-11-04T08:44:17.5863409Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-11-04T08:44:17.6882939Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-11-04T08:44:17.7982877Z [1m[92m   Compiling[0m autocfg v1.5.1
+2026-11-04T08:44:18.1549157Z [1m[92m   Compiling[0m smallvec v1.16.3
+2026-11-04T08:44:18.2792902Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-11-04T08:44:18.3663565Z [1m[92m   Compiling[0m log v0.4.34
+2026-11-04T08:44:18.5169067Z [1m[92m   Compiling[0m arrayvec v0.7.8
+2026-11-04T08:44:18.6354005Z [1m[92m   Compiling[0m polycool v0.4.0
+2026-11-04T08:44:18.9689468Z [1m[92m   Compiling[0m bytemuck_derive v1.12.1
+2026-11-04T08:44:19.2523022Z [1m[92m   Compiling[0m rustix v1.1.5
+2026-11-04T08:44:19.4676854Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-11-04T08:44:19.7506943Z [1m[92m   Compiling[0m euclid v0.22.14
+2026-11-04T08:44:19.9933167Z [1m[92m   Compiling[0m bytemuck v1.25.2
+2026-11-04T08:44:20.1613131Z [1m[92m   Compiling[0m color v0.3.3
+2026-11-04T08:44:20.2123106Z [1m[92m   Compiling[0m font-types v0.12.7
+2026-11-04T08:44:20.4783092Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-11-04T08:44:20.5213056Z [1m[92m   Compiling[0m kurbo v0.13.1
+2026-11-04T08:44:21.2323014Z [1m[92m   Compiling[0m errno v0.3.14
+2026-11-04T08:44:21.2843657Z [1m[92m   Compiling[0m linux-raw-sys v0.12.1
+2026-11-04T08:44:21.7213330Z [1m[92m   Compiling[0m parking_lot_core v0.9.12
+2026-11-04T08:44:21.8403440Z [1m[92m   Compiling[0m zerocopy v0.8.63
+2026-11-04T08:44:22.2035820Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-11-04T08:44:22.7122873Z [1m[92m   Compiling[0m linebender_resource_handle v0.1.1
+2026-11-04T08:44:22.7549338Z [1m[92m   Compiling[0m peniko v0.6.1
+2026-11-04T08:44:22.7592647Z [1m[92m   Compiling[0m ahash v0.8.12
+2026-11-04T08:44:22.9303571Z [1m[92m   Compiling[0m read-fonts v0.41.0
+2026-11-04T08:44:25.9873032Z [1m[92m   Compiling[0m guillotiere v0.7.0
+2026-11-04T08:44:26.1143093Z [1m[92m   Compiling[0m unicode-general-category v1.1.0
+2026-11-04T08:44:26.3633195Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-11-04T08:44:26.4306427Z [1m[92m   Compiling[0m fearless_simd v0.4.1
+2026-11-04T08:44:28.7023113Z [1m[92m   Compiling[0m scopeguard v1.2.0
+2026-11-04T08:44:28.7357148Z [1m[92m   Compiling[0m lock_api v0.4.14
+2026-11-04T08:44:28.9104242Z [1m[92m   Compiling[0m hashbrown v0.17.1
+2026-11-04T08:44:29.3803308Z [1m[92m   Compiling[0m vello_common v0.2.0
+2026-11-04T08:44:30.1893061Z [1m[92m   Compiling[0m emath v0.37.0
+2026-11-04T08:44:30.4112375Z [1m[92m   Compiling[0m libloading v0.8.9
+2026-11-04T08:44:30.4995902Z [1m[92m   Compiling[0m pkg-config v0.3.34
+2026-11-04T08:44:30.9953289Z [1m[92m   Compiling[0m x11-dl v2.21.0
+2026-11-04T08:44:31.1057734Z [1m[92m   Compiling[0m ecolor v0.37.0
+2026-11-04T08:44:31.2202922Z [1m[92m   Compiling[0m vello_cpu v0.2.0
+2026-11-04T08:44:32.7533061Z [1m[92m   Compiling[0m parking_lot v0.12.5
+2026-11-04T08:44:33.4046480Z [1m[92m   Compiling[0m skrifa v0.44.0
+2026-11-04T08:44:33.6284412Z [1m[92m   Compiling[0m harfrust v0.12.0
+2026-11-04T08:44:35.4953259Z [1m[92m   Compiling[0m tracing-core v0.1.36
+2026-11-04T08:44:35.7673108Z [1m[92m   Compiling[0m either v1.19.0
+2026-11-04T08:44:35.9031409Z [1m[92m   Compiling[0m unicode-properties v0.1.4
+2026-11-04T08:44:35.9632933Z [1m[92m   Compiling[0m self_cell v1.3.0
+2026-11-04T08:44:35.9992881Z [1m[92m   Compiling[0m uuid v1.28.0
+2026-11-04T08:44:36.0623132Z [1m[92m   Compiling[0m pin-project-lite v0.2.17
+2026-11-04T08:44:36.0952967Z [1m[92m   Compiling[0m epaint_default_fonts v0.37.0
+2026-11-04T08:44:36.1372926Z [1m[92m   Compiling[0m nohash-hasher v0.2.0
+2026-11-04T08:44:36.1512300Z [1m[92m   Compiling[0m profiling v1.0.18
+2026-11-04T08:44:36.1716629Z [1m[92m   Compiling[0m unicode-segmentation v1.13.3
+2026-11-04T08:44:36.1777267Z [1m[92m   Compiling[0m accesskit v0.25.1
+2026-11-04T08:44:36.4643537Z [1m[92m   Compiling[0m tracing v0.1.44
+2026-11-04T08:44:36.4783065Z [1m[92m   Compiling[0m epaint v0.37.0
+2026-11-04T08:44:36.5946656Z [1m[92m   Compiling[0m itertools v0.15.0
+2026-11-04T08:44:37.9339876Z [1m[92m   Compiling[0m dlib v0.5.3
+2026-11-04T08:44:37.9613477Z [1m[92m   Compiling[0m gethostname v1.1.0
+2026-11-04T08:44:37.9856031Z [1m[92m   Compiling[0m polling v3.11.0
+2026-11-04T08:44:38.0593200Z [1m[92m   Compiling[0m xcursor v0.3.11
+2026-11-04T08:44:38.1693059Z [1m[92m   Compiling[0m slab v0.4.12
+2026-11-04T08:44:38.1727538Z [1m[92m   Compiling[0m xkeysym v0.2.1
+2026-11-04T08:44:38.2480567Z [1m[92m   Compiling[0m as-raw-xcb-connection v1.0.1
+2026-11-04T08:44:38.2796603Z [1m[92m   Compiling[0m x11rb-protocol v0.13.2
+2026-11-04T08:44:38.6513406Z [1m[92m   Compiling[0m xkbcommon-dl v0.4.2
+2026-11-04T08:44:38.8193339Z [1m[92m   Compiling[0m calloop v0.14.4
+2026-11-04T08:44:41.1863067Z [1m[92m   Compiling[0m egui v0.37.0
+2026-11-04T08:44:43.4391451Z [1m[92m   Compiling[0m x11rb v0.13.2
+2026-11-04T08:44:44.6620813Z [1m[92m   Compiling[0m keyboard-types v0.8.3
+2026-11-04T08:44:44.8763017Z [1m[92m   Compiling[0m raw-window-handle v0.6.2
+2026-11-04T08:44:44.9864505Z [1m[92m   Compiling[0m glow v0.17.0
+2026-11-04T08:44:45.6116699Z [1m[92m   Compiling[0m dpi v0.1.2
+2026-11-04T08:44:45.7123156Z [1m[92m   Compiling[0m percent-encoding v2.3.2
+2026-11-04T08:44:45.7883409Z [1m[92m   Compiling[0m sample-vsti v0.1.0 (<runner-home>/work/sample-vsti/sample-vsti)
+2026-11-04T08:44:46.7555165Z [1m[92m   Compiling[0m egui_glow v0.37.0
+2026-11-04T08:44:46.9353124Z [1m[92m   Compiling[0m baseview v0.4.2
+2026-11-04T08:44:47.5020010Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 32.48s
+2026-11-04T08:44:47.5330482Z [1m[92m     Running[0m unittests src/lib.rs (target/miri/x86_64-unknown-linux-gnu/debug/build/sample-vsti/9bfd3874ee1592e1/out/sample_vsti-9bfd3874ee1592e1)
+2026-11-04T08:44:48.8973635Z 
+2026-11-04T08:44:48.8974312Z running 109 tests
+2026-11-04T08:44:49.1240420Z test distortion::tests::direct_and_constant_inputs_match_the_clipper ... ok
+2026-11-04T08:44:49.7082696Z test distortion::tests::linear_response_gain_history_and_reset ... ok
+2026-11-04T08:44:50.6009414Z test distortion::tests::matching_channels_preserve_history_when_stereo_returns ... ok
+2026-11-04T08:44:50.7528806Z test distortion::tests::second_order_near_equal_and_crossing_inputs_match_high_precision_reference ... ok
+2026-11-04T08:44:50.8592897Z test editor::edits::tests::full_queue_keeps_end_and_final_value ... ok
+2026-11-04T08:44:51.9218871Z test editor::tests::detent_position_tracks_entry_direction_and_reversal ... ok
+2026-11-04T08:45:01.7340272Z test editor::tests::detents_are_limited_to_pitch_volume_and_centers ... ok
+2026-11-04T08:45:13.5605523Z test editor::tests::every_knob_tick_is_reachable_in_both_directions ... ok
+2026-11-04T08:45:13.6391089Z test editor::tests::overlay_stays_inside_viewport_at_every_edge ... ok
+2026-11-04T08:45:13.7093279Z test envelope::tests::cached_value_tracks_parameters_rate_peak_and_note_boundaries ... ok
+2026-11-04T08:45:13.8766069Z test envelope::tests::fractional_sample_rate_preserves_zero_decay_boundary ... ok
+2026-11-04T08:45:14.0111427Z test envelope::tests::invalid_parameters_and_times_return_zero ... ok
+2026-11-04T08:45:14.0927619Z test envelope::tests::linear_stages_and_boundaries ... ok
+2026-11-04T08:46:24.4424548Z test envelope::tests::linear_updates_follow_exact_formula_across_fractional_boundaries ... ok
+2026-11-04T08:46:24.5633892Z test envelope::tests::note_off_releases_from_each_stage_without_jumping ... ok
+2026-11-04T08:46:24.6796288Z test envelope::tests::parameter_endpoints_and_zero_hold ... ok
+2026-11-04T08:46:24.7697405Z test envelope::tests::retrigger_uses_full_attack_time_and_zero_stages_finish_immediately ... ok
+2026-11-04T08:46:24.8506771Z test envelope::tests::signed_zero_and_subnormal_durations_have_exact_boundaries ... ok
+2026-11-04T08:46:24.9149051Z test envelope::tests::simultaneous_stop_and_note_order_preserves_attack_and_release ... ok
+2026-11-04T08:47:35.9449073Z test envelope::tests::tiny_positive_decay_does_not_hold_the_peak_past_the_boundary ... ok
+2026-11-04T08:47:36.0344849Z test filter::tests::bypass_is_exact_and_drops_old_tail ... ok
+2026-11-04T08:47:41.7385429Z test filter::tests::cached_coefficients_match_direct_calculation_during_modulation ... ok
+2026-11-04T08:48:06.8794223Z test filter::tests::extremes_and_modulation_remain_finite ... ok
+2026-11-04T08:48:41.7583003Z test filter::tests::frequencies_are_clamped_inside_filter_without_changing_input ... ok
+2026-11-04T08:48:41.8424414Z test filter::tests::invalid_values_do_not_poison_state ... ok
+2026-11-04T08:48:41.8736718Z test filter::tests::responses_match_analog_transfer_with_bilinear_warping ... ignored
+2026-11-04T08:48:41.9671496Z test filter::tests::silence_keeps_tails_and_clears_unused_stages ... ok
+2026-11-04T08:48:42.0520307Z test filter::tests::state_survives_parameter_changes_and_unused_stage_is_cleared ... ok
+2026-11-04T08:48:46.9540686Z test filter::tests::stereo_channels_share_coefficients_but_not_history ... ok
+2026-11-04T08:48:47.0917048Z test filter::tests::svf_outputs_share_state_and_accept_samplewise_modulation ... ok
+2026-11-04T08:48:47.1285306Z test oscillator::adaa::tests::close_points_across_symmetry_folds_preserve_divided_differences ... ignored
+2026-11-04T08:48:48.4086606Z test oscillator::adaa::tests::folded_lookup_covers_valid_phase_endpoints ... ok
+2026-11-04T08:49:17.9130850Z test oscillator::adaa::tests::primitive_derivatives_and_repeated_points_preserve_band_waveforms ... ok
+2026-11-04T08:49:19.3178387Z test oscillator::adaa::tests::sine_divided_differences_match_analytic_primitives ... ok
+2026-11-04T08:50:04.9415872Z test oscillator::tests::advancing_without_output_preserves_phase_noise_and_adaa_history ... ok
+2026-11-04T08:50:04.9744133Z test oscillator::tests::bandlimited_output_rejects_nonharmonic_energy ... ignored
+2026-11-04T08:50:05.0020274Z test oscillator::tests::bandlimited_samples_match_retained_fourier_harmonics ... ignored
+2026-11-04T08:50:05.0355419Z test oscillator::tests::bands_crossfade_before_nyquist_without_discontinuities ... ignored
+2026-11-04T08:50:06.7124767Z test oscillator::tests::cached_increments_follow_samplewise_input_changes_without_resetting_phase ... ok
+2026-11-04T08:50:06.8224288Z test oscillator::tests::frequency_changes_preserve_phase_and_modulation_is_not_accumulated ... ok
+2026-11-04T08:50:06.8480104Z test oscillator::tests::frequency_sweeps_cross_bands_without_holding_the_old_table ... ignored
+2026-11-04T08:50:06.9865958Z test oscillator::tests::inactive_samples_preserve_phase_and_silent_active_samples_advance ... ok
+2026-11-04T08:50:09.7405571Z test oscillator::tests::interpolation_preserves_integer_boundaries_and_fractional_positions ... ok
+2026-11-04T08:50:10.9287555Z test oscillator::tests::invalid_inputs_preserve_state_and_never_emit_nonfinite_samples ... ok
+2026-11-04T08:50:10.9588147Z test oscillator::tests::lookup_error_bounds_and_uncorrected_rms ... ignored
+2026-11-04T08:50:21.2913430Z test oscillator::tests::noise_controls_preserve_sequence_and_stop_when_inactive ... ok
+2026-11-04T08:50:21.4223884Z test oscillator::tests::noise_is_unit_amplitude_and_phase_modulation_preserves_its_sequence ... ok
+2026-11-04T08:50:21.4496486Z test oscillator::tests::noise_rms_mean_and_correlation_follow_unison_panning ... ignored
+2026-11-04T08:50:32.4698720Z test oscillator::tests::panning_lookup_bounds_and_exact_endpoints ... ok
+2026-11-04T08:50:32.6255764Z test oscillator::tests::phase_modes_apply_only_at_note_on_and_cover_all_unison_phases ... ok
+2026-11-04T08:50:35.0522047Z test oscillator::tests::phase_modulation_wraps_without_changing_stored_phase ... ok
+2026-11-04T08:50:35.2751064Z test oscillator::tests::phase_wraps_at_and_above_the_sample_rate ... ok
+2026-11-04T08:50:44.3895001Z test oscillator::tests::smoothing_tracks_unwrapped_phase_and_resets_new_unison_slots ... ok
+2026-11-04T08:50:46.5173349Z test oscillator::tests::stereo_panning_matches_equal_power_and_preserves_phase ... ok
+2026-11-04T08:50:46.6642961Z test oscillator::tests::table_endpoints_and_quadrant_edges_are_continuous ... ok
+2026-11-04T08:50:53.5524284Z test oscillator::tests::unison_selects_each_band_after_detune_and_refreshes_on_input_changes ... ok
+2026-11-04T08:50:55.4411163Z test oscillator::tests::unison_spreads_pitch_and_preserves_each_phase ... ok
+2026-11-04T08:50:55.5513641Z test oscillator::tests::waveform_changes_and_gate_preserve_phase ... ok
+2026-11-04T08:50:55.5812830Z test oscillator::wavetable::tests::band_id_lookup_matches_binary_search ... ignored
+2026-11-04T08:50:55.9733365Z test oscillator::wavetable::tests::generated_table_positions_fit_fast_integer_conversion ... ok
+2026-11-04T08:50:58.4454571Z test parameters::tests::controls_cover_all_steps_and_defaults ... ok
+2026-11-04T08:50:58.5234426Z test parameters::tests::polyphony_integer_control_round_trips_all_values ... ok
+2026-11-04T08:50:58.5923021Z test parameters::tests::sample_positions_interpolate_only_known_continuous_intervals ... ok
+2026-11-04T08:51:11.3990680Z test parameters::tests::state_stream_handles_short_transfers_and_rejects_truncation ... ok
+2026-11-04T08:51:12.3899473Z test parameters::tests::time_axes_have_zero_endpoint_and_one_decade_per_hundred_ticks ... ok
+2026-11-04T08:51:12.4698579Z test parameters::tests::unison_and_detune_integer_controls_round_trip ... ok
+2026-11-04T08:51:12.5341397Z test parameters::tests::volume_minimum_is_silence_and_next_tick_is_minus_59_9_db ... ok
+2026-11-04T08:51:12.6040060Z test parameters::tests::waveform_values_round_trip_and_reject_invalid_values ... ok
+2026-11-04T08:51:17.5560676Z test plugin::meter_tests::output_peak_matches_master_output_and_holds_until_consumed ... ok
+2026-11-04T08:51:17.6297150Z test random::tests::matches_reference_sequence_and_replays_from_state ... ok
+2026-11-04T08:51:17.9350737Z test random::tests::zero_seed_does_not_lock_generator_and_output_stays_in_range ... ok
+2026-11-04T08:51:17.9614343Z test synth::distortion_tests::adaa2_keeps_dry_exact_and_mixes_at_the_output_time ... ignored
+2026-11-04T08:52:25.6590544Z test synth::distortion_tests::clipper_switches_do_not_fade_or_reset_dry ... ok
+2026-11-04T08:54:04.6329505Z test synth::distortion_tests::distortion_is_applied_per_voice_before_summing ... ok
+2026-11-04T08:54:51.6402843Z test synth::distortion_tests::live_switch_preserves_note_time_and_converges_to_the_requested_clipper ... ok
+2026-11-04T08:55:09.6973543Z test synth::distortion_tests::native_output_has_fixed_latency_and_stop_clears_history ... ok
+2026-11-04T08:55:09.7218498Z test synth::tests::constant_input_series_matches_sample_processing_across_boundaries ... ignored
+2026-11-04T08:55:09.7564456Z test synth::tests::every_waveform_has_expected_sustain_rms ... ignored
+2026-11-04T08:55:09.8094930Z test synth::tests::increasing_polyphony_synchronizes_settings_changed_while_disabled ... ignored
+2026-11-04T08:55:09.8360723Z test synth::tests::individual_parameter_updates_reach_current_and_future_voices ... ignored
+2026-11-04T08:56:20.1922747Z test synth::tests::master_volume_scales_the_sum_of_filtered_voices_and_their_tails ... ok
+2026-11-04T08:58:04.7008124Z test synth::tests::maximum_phase_modulation_stays_finite_with_high_notes_and_all_waveforms ... ok
+2026-11-04T08:58:07.8527979Z test synth::tests::missing_note_ids_match_channel_and_pitch_and_invalid_notes_are_ignored ... ok
+2026-11-04T08:59:38.6004675Z test synth::tests::polyphony_cycles_all_counts_and_sums_independent_notes ... ok
+2026-11-04T08:59:54.0120147Z test synth::tests::polyphony_envelopes_and_unison_match_independent_oscillators ... ok
+2026-11-04T08:59:56.4093459Z test synth::tests::polyphony_note_off_matches_ids_and_missing_id_channel_pitch ... ok
+2026-11-04T08:59:58.9784219Z test synth::tests::polyphony_resize_stops_removed_notes_and_bounds_next_id ... ok
+2026-11-04T09:00:02.4887456Z test synth::tests::retrigger_release_and_stop_preserve_amplitude_and_phase ... ok
+2026-11-04T09:00:04.8765990Z test synth::tests::reused_envelopes_preserve_initial_conversion_and_expansion ... ok
+2026-11-04T09:00:32.4465090Z test synth::tests::shared_panning_follows_unison_detune_and_inactive_settings ... ok
+2026-11-04T09:01:06.5673203Z test synth::tests::unused_stop_is_consumed_only_after_a_valid_sample ... ok
+2026-11-04T09:01:35.2693150Z test synth::tests::voice_count_tracks_allocation_release_limits_and_stop ... ok
+2026-11-04T09:01:37.4264873Z test tests::editor_owns_controller_and_has_fixed_size ... ok
+2026-11-04T09:01:39.5760498Z test tests::gui_gesture_keeps_handler_alive_during_reentrant_replacement ... ok
+2026-11-04T09:01:41.7458388Z test tests::interfaces_share_identity_and_own_the_instance ... ok
+2026-11-04T09:01:41.8604959Z test tests::parameter_queues_are_enumerated_once_and_keep_the_first_duplicate ... ok
+2026-11-04T09:01:53.3602479Z test tests::processes_host_events_and_preserves_phase_through_retrigger ... ok
+2026-11-04T09:02:05.0478054Z test tests::processes_host_events_without_event_bus_activation ... ok
+2026-11-04T09:02:05.1390440Z test tests::rejects_unknown_identifiers_and_clears_output ... ok
+2026-11-04T09:02:05.2143090Z test tests::x86_64_layout ... ok
+2026-11-04T09:02:12.4652233Z test voice::tests::cutoff_envelope_modulates_cents_and_retriggers_from_its_current_value ... ok
+2026-11-04T09:02:53.2268216Z test voice::tests::cutoff_tracks_note_tuning_and_filters_after_unison ... ok
+2026-11-04T09:02:58.1034194Z test voice::tests::enabling_filter_uses_the_envelope_advanced_during_bypass ... ok
+2026-11-04T09:03:06.7028513Z test voice::tests::invalid_series_rate_preserves_voice_state ... ok
+2026-11-04T09:03:09.3893687Z test voice::tests::muted_oscillators_keep_phase_and_tune_changes_do_not_restart_it ... ok
+2026-11-04T09:03:09.4380727Z test voice::tests::phase_modulation_chain_matches_same_sample_raw_waveforms ... ignored
+2026-11-04T09:03:22.5556409Z test voice::tests::square_modulator_retains_amplitude_above_one ... ok
+2026-11-04T09:05:09.7802657Z test voice::tests::three_oscillators_share_envelope_and_phase_and_sum_before_filter ... ok
+2026-11-04T09:05:10.3422216Z test volume::tests::volume_is_independent_of_raw_samples_and_scales_after_unison ... ok
+2026-11-04T09:05:10.3614337Z 
+2026-11-04T09:05:10.4002837Z test result: ok. 94 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 1920.83s
+2026-11-04T09:05:10.4003688Z 
+2026-11-04T09:05:10.5264270Z Post job cleanup.
+2026-11-04T09:05:10.6093263Z [command]/usr/bin/git version
+2026-11-04T09:05:10.6152266Z git version 2.56.0
+2026-11-04T09:05:10.6219162Z Temporarily overriding HOME='<runner-home>/work/_temp/00baeb84-25d1-4ff9-9a95-d35b880f1047' before making global git config changes
+2026-11-04T09:05:10.6220372Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-04T09:05:10.6221437Z [command]/usr/bin/git config --global --add safe.directory <runner-home>/work/sample-vsti/sample-vsti
+2026-11-04T09:05:10.6262986Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-04T09:05:10.6306384Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-04T09:05:10.6613663Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-04T09:05:10.6664364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-04T09:05:10.7004169Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T09:05:10.7072820Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-04T09:05:10.7590853Z Cleaning up orphan processes
+2026-11-04T09:05:10.7858363Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

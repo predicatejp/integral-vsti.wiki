@@ -1,0 +1,19 @@
+from pathlib import Path
+import json,zipfile
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'results'/'listening';j=json.loads((OUT/'listening.json').read_text())
+lines=['# Compressor / Limiter: 同じ平均減衰量で聴く','','[調査索引](https://github.com/predicatejp/integral-vsti/wiki/Effects-2026-11-05) / [Compressor](https://github.com/predicatejp/integral-vsti/wiki/Effects-Compressor-2026-11-05) / [Limiter](https://github.com/predicatejp/integral-vsti/wiki/Effects-Limiter-2026-11-05)','','同じ合成プラック・持続コード・低音を、Dryと7つの処理へ通した。音のある区間の平均gain reductionを6dBへ校正し、検出・回復曲線による違いを聴けるようにした。全WAVは48kHz・stereo・32bit float、16.75秒。','','## 聴取ファイル','','[8本まとめてダウンロード](../../results/listening/listening-wav.zip)','','| ファイル | 処理 | 校正した値 | 出力側補正 |','|---|---|---:|---:|']
+labels={'dry':'原音','peaklog':'Peak / dB gain reduction AR','peaklinear':'Peak / linear detector AR','rmsiir':'RMS IIR / max-after','rmswindow':'RMS 20ms窓 / max-after','decoupled':'Peak / dB decoupled','box':'Limiter / amplitude Box','invbox':'Limiter / inverse-amplitude Box'}
+for a in j['audio']:
+ name=a['name'];m=next((r for r in j['methods']if r['name']==name),None)
+ control='—'if m is None else(f"Input Gain {m['input_gain_db']:.6f}dB"if name in ['box','invbox']else f"Threshold {m['threshold_db']:.6f}dB")
+ correction='0dB'if m is None else f"{m['output_correction_db']:+.6f}dB"
+ lines.append(f"| [{name}](../../results/listening/{a['file']}) | {labels[name]} | {control} | {correction} |")
+lines+=['','全8本の最後に共通で'+f"{j['common_output_trim_db']:.6f}dB"+'のtrimを掛け、最大sample peakを0.8へ置いた。各ファイルを個別のRMSやpeakで正規化していない。','','## 区間と揃えた条件','','| 区間 | 開始 | 終了 |','|---|---:|---:|']
+for s in j['sections']:lines.append(f"| {s['name']} | {s['start_frame']/j['sample_rate']:.2f}s | {s['end_frame']/j['sample_rate']:.2f}s |")
+lines+=['','Compressorはratio4、knee6dB、attack10ms、release100ms、makeup0を共通とし、Thresholdだけを調整した。RMSは左右を別々に検出した後で最大値を選ぶ。Peak方式は検出前に左右最大値を選ぶ。Limiterはceiling−1dB、先読み5ms、release100msを共通とし、Input Gainだけを調整した。','','5msごとの入力RMSが−45dBFS以上の区間をactiveとし、その区間の`−20log10(gain)`の算術平均を6dBへ合わせた。22回の二分探索を行い、今回の平均GRの最大校正誤差は'+f"{max(abs(r['mean_gr_db']-6)for r in j['methods']):.3g}dB"+'だった。','','Wetには共通+6dBを補い、Limiterでは先に加えたInput Gainを出力側で相殺した。聴取時だけ整数遅延を補正してDryと時間を揃えた。共通入力は1本のNPZへ分離し、各方式のNPZには元の遅延付き出力と左右共通gain1列を保持する。補正後の波形は設定倍率と整数遅延から復元できる。','','## 聴き比べる観点','','![時間ごとの減衰](../../results/listening/gain-reduction.png)','','プラックの立ち上がり、次の音までの回復、持続コードの揺れ、低音の周期に伴う変化を比較できる。同じattack/releaseのノブ値でも、平滑化する量や段数が違うと同じ応答にはならない。Limiterは無限ratioの上限制御なので、Compressorと同じ曲線を得る設定ではない。','','![RMSとpeak](../../results/listening/levels.png)','','平均GRを揃えても、音が強い時刻にどれだけ減衰するかでRMSは変わる。この校正は聴感上の音量一致を保証せず、聴取結果の優劣を先に決めるものではない。','','## 再現資料','','[全設定・校正過程・区間別RMS/peak・WAV hash](../../results/listening/listening.json)、[事前方針](../../listening/PLAN.md)、[音源生成・校正・WAV作成](../../listening/render_listening.py)、[手順](../../listening/README.md)、[本文と配布ZIPの生成](../../listening/publish_summary.py)、[圧縮したf64資料から全WAVを復元照合するコード](../../listening/check_reconstruction.py)、[全8本のbit一致結果](../../results/listening/reconstruction-check.json)。','','Rust coreは[Compressor](../../stereo-link/dynamics.rs)と[Limiter](../../inverse-limiter/dynamics.rs)。既存CLIを使用し、入力生成と校正は処理外で実施した。','','共通入力: [input](../../results/listening/input.npz)。各処理後波形: '+ '、'.join(f'[{r["name"]}](../../results/listening/{r["name"]}.npz)'for r in j['methods'])+'。']
+(ROOT/'manuscripts'/'compressor'/'Listening.md').write_text('\n'.join(lines)+'\n')
+with zipfile.ZipFile(OUT/'listening-wav.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
+ for a in j['audio']:z.write(OUT/a['file'],a['file'])
+ z.write(OUT/'listening.json','listening.json')
+ z.writestr('README.txt','48 kHz stereo float32 WAV. Same three input segments, mean active gain reduction calibrated to 6 dB. Common final trim; no per-file RMS normalization. See listening.json and the accompanying Wiki page for all settings.\n')
+print(json.dumps({'zip_bytes':(OUT/'listening-wav.zip').stat().st_size}))
