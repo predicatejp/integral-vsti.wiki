@@ -261,6 +261,16 @@ PRのマージ先・先頭コミット・先頭ブランチをRust CIの`PR targ
 
 Rust CIは`workflow_dispatch`で手動実行します。
 
+PR画面からの`/check`起動は[PR #113](https://github.com/predicatejp/integral-vsti/pull/113)で追加します。`main`へマージされた後、リポジトリのwrite・maintain・admin権限を持つユーザーが、対象PRのConversationへ次の1行だけを新規コメントしてください。
+
+```text
+/check
+```
+
+`PR check command`が投稿者の権限と、open・`main`向け・同一リポジトリのPRであることを確認し、先頭ブランチとPR番号を指定してRust CIを起動します。`PR target`と`CI result`の進行・結果はPR画面のチェック欄で確認できます。再実行する場合も新しい`/check`コメントを投稿してください。コメントの編集、差分行へのレビューコメント、Botによる投稿は受付対象外です。
+
+受付ジョブは組み込みの`GITHUB_TOKEN`でdispatchし、PRのコードを取得・実行しません。コマンド文字列は大文字小文字も含めて完全一致とし、引用・追加の引数・通常の会話ではRust CIを起動しません。権限・PR条件・API呼び出しで失敗した場合は[PR check commandの実行ログ](https://github.com/predicatejp/integral-vsti/actions/workflows/check.yml)を確認してください。`issue_comment`はデフォルトブランチのワークフローを実行するため、導入PR自身の初回CIは下記の手動操作で起動します。[GitHub公式のイベント仕様](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#issue_comment)も参照してください。
+
 [ActionsのRust CI](https://github.com/predicatejp/integral-vsti/actions/workflows/rust.yml)を開き、「Run workflow」でPRの先頭ブランチと`pr_number`を指定します。
 
 ```sh
@@ -272,7 +282,7 @@ gh workflow run vst3.yml --ref feat/change-name -f pr_number=123
 gh workflow run vst3.yml --ref v0.1.0
 ```
 
-Rust CIはpush・PR作成／更新・コメント・タグ作成・定期実行では起動しません。リリース用タグのpushは、上記のVST3 Buildを起動します。
+Rust CIの起動は、上記の明示的な手動操作または`/check`に限定します。リリース用タグのpushは、上記のVST3 Buildを起動します。
 同じブランチで再度起動すると、進行中の古いRust CIをキャンセルして最新の実行を優先します。
 
 現在の`.github/workflows/rust.yml`では以下を検証します。
