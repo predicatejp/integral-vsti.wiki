@@ -125,7 +125,7 @@ python3 scripts/textures/generate-button.py
 
 固定面は同じOpenGLコンテキスト内のFBOでRGBA8画像へ描き、画像を再利用します。FBOを利用できない場合は同じ位置へ固定メッシュを描きます。GL資源の作成・更新・解放はUIスレッドで専用コンテキストを有効にした範囲へ限定し、FBOの描画先を戻してから画面へ描画します。Windowsでは処理後にホストのコンテキストを復元し、画面を閉じる際はFBO、Painterが所有する画像の順に解放します。
 
-Windowsの空矩形更新への対処は[PR #111](https://github.com/predicatejp/integral-vsti/pull/111)で提案中です。Integralの子ウィンドウで既存の`WM_PAINT`処理後も「更新あり・空矩形」が残る場合、`BeginPaint` / `EndPaint`で要求を完了させます。非空の更新領域は次の描画へ残し、subclassはウィンドウ破棄とEditorの解放時に解除します。[原因と検証条件](Windows-Empty-Paint-2026-11-17)はGUIログを参照してください。
+Windowsの空矩形更新への対処は[PR #111](https://github.com/predicatejp/integral-vsti/pull/111)で導入しています。Integralの子ウィンドウで既存の`WM_PAINT`処理後も「更新あり・空矩形」が残る場合、`BeginPaint` / `EndPaint`で要求を完了させます。非空の更新領域は次の描画へ残し、subclassはウィンドウ破棄とEditorの解放時に解除します。[原因と検証条件](Windows-Empty-Paint-2026-11-17)はGUIログを参照してください。
 
 ## 検証
 
@@ -339,6 +339,8 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 
 ## 構成
 
+パラメーター定義の集約、ホスト連携の分割、エフェクト設定の責務整理は[PR #112](https://github.com/predicatejp/integral-vsti/pull/112)で提案中です。下記のパラメーターモジュールの分割はその構成を示します。[点検結果・互換性・性能比較](Library-Rationalization-2026-11-17)を参照してください。
+
 - `build.rs`: Gitコミットと正式版指定からバージョン・ビルド情報を生成。
 - `src/abi.rs`: 必要なABI型、OS別のID表現・戻り値、vtable定義。
 - `src/lib.rs`: モジュールの公開関数とファクトリー。
@@ -353,7 +355,9 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `src/editor/edits.rs` / `pointer.rs` / `gl_context.rs`: 編集通知キュー、OS別のカーソル操作、OpenGLコンテキストの保存・復元。
 - `scripts/textures/`: 金属板・ロゴ・ノブ・LCD・ボタンの素材生成。SVGロゴの原版は`artwork/`。
 - `src/host.rs`: UIスレッドに限定したホスト参照管理。
-- `src/parameters.rs`: 全パラメーターの選択肢・単位・値変換、VST3変更キューとIBStreamの読み書き。
+- `src/parameters.rs`: 全パラメーターのID・名称・初期値の共通表、選択肢・単位・値変換、共有値。
+- `src/parameters/automation.rs`: process中の変更キューの借用、変更点の読み出しと補間。
+- `src/parameters/state.rs`: IBStreamの読み書きと固定長の音色保存形式。
 - `src/volume.rs`: 生波形の実効値補正・ユニゾン合成・Vol・定位。
 - `src/oscillator.rs`: 定常入力 `OscillatorInput` と内部状態 `OscillatorState` を分離した5波形オシレータ。
 - `src/envelope.rs`: 音量とカットオフで共用する正規化AHDSR計算と経過時間・再トリガー管理。
@@ -363,7 +367,7 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `src/delay.rs`: テンポ同期ステレオディレイと読出し位置のクロスフェード。
 - `src/compressor.rs`: 左右ピーク連動のsoft knee・Attack/ReleaseとWet/Dry混合。
 - `src/phaser.rs`: 6段正規化ラティスallpass、共通LFOと帰還によるPhaser。
-- `src/effects.rs`: 3スロットの直列処理、個別のDry/Mix・切り替え、全体の固定遅延。
+- `src/effects.rs`: 各Effectの設定更新・Dry/Mix・切り替えと、親Effectsによる3スロットの直列処理・全体の固定遅延。
 - `src/distortion.rs`: プリゲイン・クリップ・2階ADAA。`src/distortion/`はSoft用の原始関数と共有テーブル。
 - `src/eq.rs`: TPT SVFによるLow shelf・Peak・High shelfの3帯域EQ。
 - `src/limiter.rs`: 5 ms先読み・100 ms Release・左右連動の固定シーリングと純遅延。
