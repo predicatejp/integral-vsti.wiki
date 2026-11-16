@@ -8,9 +8,9 @@
 
 1076×768 pxの金属板へ、銀面と黒い外周を持つノブ、緑色LCDの選択欄、黒いラバー製ボタンを配置する。ロゴとグループ境界は浅い彫り込みとして描く。照明は上側に揃え、ノブとボタンの影は下方向へ落とす。
 
-![通常画面](https://github.com/predicatejp/integral-vsti/wiki/docs/assets/metal-panel-ui/gui-panel.png)
+![通常画面](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/docs/assets/metal-panel-ui/gui-panel.png)
 
-[選択状態](https://github.com/predicatejp/integral-vsti/wiki/docs/assets/metal-panel-ui/gui-choices.png) · [操作中](https://github.com/predicatejp/integral-vsti/wiki/docs/assets/metal-panel-ui/gui-overlay.png)
+[選択状態](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/docs/assets/metal-panel-ui/gui-choices.png) · [操作中](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/docs/assets/metal-panel-ui/gui-overlay.png)
 
 Vol／Panの操作領域とLimiterの間隔は24物理pxとする。Offのエフェクトスロットでは薄いロゴ・Mix・区切り線を残す。Mixは0位置の表示専用で、各エフェクトの保存済みMixは保持する。
 
@@ -20,7 +20,7 @@ Vol／Panの操作領域とLimiterの間隔は24物理pxとする。Offのエフ
 
 ノブの値表示と選択リストは、不透明度80%の青緑色背景と白文字を共用する。選択リストには枠線と影を付けず、選択欄と幅を揃える。現在値とマウスが重なった行は背景の明度で区別する。
 
-![選択リスト](https://github.com/predicatejp/integral-vsti/wiki/docs/assets/metal-panel-ui/gui-dropdown.png)
+![選択リスト](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/docs/assets/metal-panel-ui/gui-dropdown.png)
 
 | 状態と操作 | 結果 |
 | --- | --- |

@@ -18,15 +18,17 @@
 ```text
 docs/                     現行の技術資料
 docs/assets/              技術資料用の図・画面・設定表
-logs/reports/<分類>/       過去の調査ページ
+logs/Reports/<分類>/       過去の調査ページ
 logs/assets/<実験名>/      測定値・図・実行ログ・再現コード
 ```
 
-Wikiのページへのリンクはページ名を使います。添付ファイルへのリンクは保存パスを使います。添付用Markdownは`.md.txt`として保存し、同名のREADMEやstatisticsがWikiページ名と衝突しないようにしています。
+Wikiのページへのリンクはページ名を使います。添付ファイルへのリンクは`https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/`に保存パスを続け、Wikiのページ検索を経由せず取得します。添付用Markdownは`.md.txt`として保存し、同名のREADMEやstatisticsがWikiページ名と衝突しないようにしています。
+
+調査ページは`logs/Reports/`に置き、添付データの`logs/assets/`より先に列挙される構成にしています。GitHub Wikiには[全ファイル合計5,000件のソフト上限](https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis)があり、超過すると一部のページを表示できなくなります。ページの追加・移動後は、Gitへの保存だけでなくGitHub上で本文が表示されることを確認してください。
 
 ## 再現と原記録
 
-数値・条件・比較コミットを保持して分類を整理しました。旧リポジトリURLは現在のURLへ統一し、個人のホームディレクトリは`<home>`へ置き換えています。過去のハッシュ目録は作成当時の内容を検証するものです。表記を整理した添付ファイルは[移動・表記変更の記録](https://github.com/predicatejp/integral-vsti/wiki/logs/organization-2026-11-15.json)で識別できます。
+数値・条件・比較コミットを保持して分類を整理しました。旧リポジトリURLは現在のURLへ統一し、個人のホームディレクトリは`<home>`へ置き換えています。過去のハッシュ目録は作成当時の内容を検証するものです。表記を整理した添付ファイルは[移動・表記変更の記録](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/logs/organization-2026-11-15.json)で識別できます。
 
 旧パスを前提とする再現・目録照合コードを使う場合は、整理前のWikiリビジョン `afbe22ed410716eb595f4566f66f97c01c72b312` を別の作業ディレクトリへチェックアウトします。そのコードが指定する音源側のコミットと依存関係も合わせて使用してください。測定結果と、資料の配置・公開操作を行うコードは区別します。
 

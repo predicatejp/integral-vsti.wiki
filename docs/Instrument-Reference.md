@@ -204,9 +204,9 @@ VST3 ParamIDは`0x4c490000`、正規化値0がOff、1がOnです。オートメ�
 
 全段をホストのサンプルレートで処理します。
 
-![Integralのモジュール構成と信号経路](https://github.com/predicatejp/integral-vsti/wiki/docs/assets/integral/module-diagram.svg)
+![Integralのモジュール構成と信号経路](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/docs/assets/integral/module-diagram.svg)
 
-[SVGを開く](https://github.com/predicatejp/integral-vsti/wiki/docs/assets/integral/module-diagram.svg)
+[SVGを開く](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/docs/assets/integral/module-diagram.svg)
 
 上段はSynthesizer全体、下段は各Voiceの内部です。緑の実線は音声、紫の実線は音量処理前の生波形による位相変調、橙の破線は制御信号を示します。
 
@@ -642,7 +642,7 @@ Gain・Mixはホストから届いた変更点間をホストレートで補間�
 
 ## GUI
 
-![Integralの操作画面](https://github.com/predicatejp/integral-vsti/wiki/docs/assets/metal-panel-ui/gui-panel.png)
+![Integralの操作画面](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/docs/assets/metal-panel-ui/gui-panel.png)
 
 画面は1076×768物理ピクセルの固定サイズです。左列にOsc1〜3、中央列にNote・Amp・Filter、右列に3つのエフェクト、左2列の下にEQを配置します。
 

@@ -14,7 +14,7 @@
 - 吸着は全91箇所。80 pxの内部区間へ下側から0、上側から80、吸着点から開始した場合は40で入り、対応する端から抜けます。端点は吸着しません。
 - 対数ノブは少数の整数tickと実値の対応点を定義し、区間内を対数補間します。[4種類の対応表と式](Knob-Scales#対数ノブの整数tick換算)を参照してください。
 
-[全設定TSV](https://github.com/predicatejp/integral-vsti/wiki/docs/assets/integral/knob-settings-current.tsv) · [検証記録](Knob-Validation-2026-11-13)
+[全設定TSV](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/docs/assets/integral/knob-settings-current.tsv) · [検証記録](Knob-Validation-2026-11-13)
 
 ## 全118ノブの対応
 
