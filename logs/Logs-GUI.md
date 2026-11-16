@@ -10,6 +10,10 @@
 - [ノブ目盛・換算・基準点の修正案](Knob-Scale-Proposal)
 - [全ノブの設定一覧と目盛の検証](Knob-Settings-Audit)
 
+## 2026-11-17
+
+- [Windowsの空矩形更新による画面停止](Windows-Empty-Paint-2026-11-17)
+
 ## 2026-11-15
 
 - [GUI描画・操作の検証記録（2026-11-15）](GUI-Rendering-Validation-2026-11-15)

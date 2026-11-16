@@ -125,6 +125,8 @@ python3 scripts/textures/generate-button.py
 
 固定面は同じOpenGLコンテキスト内のFBOでRGBA8画像へ描き、画像を再利用します。FBOを利用できない場合は同じ位置へ固定メッシュを描きます。GL資源の作成・更新・解放はUIスレッドで専用コンテキストを有効にした範囲へ限定し、FBOの描画先を戻してから画面へ描画します。Windowsでは処理後にホストのコンテキストを復元し、画面を閉じる際はFBO、Painterが所有する画像の順に解放します。
 
+Windowsの空矩形更新への対処は[PR #111](https://github.com/predicatejp/integral-vsti/pull/111)で提案中です。Integralの子ウィンドウで既存の`WM_PAINT`処理後も「更新あり・空矩形」が残る場合、`BeginPaint` / `EndPaint`で要求を完了させます。非空の更新領域は次の描画へ残し、subclassはウィンドウ破棄とEditorの解放時に解除します。[原因と検証条件](Windows-Empty-Paint-2026-11-17)はGUIログを参照してください。
+
 ## 検証
 
 Rust側のレイアウト・識別子・参照管理のテストと静的解析:
