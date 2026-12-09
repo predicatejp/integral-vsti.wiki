@@ -2,16 +2,16 @@
 
 [Integral Wiki](Home) · [技術資料](Technical-Guide)
 
-比較実験、試作、測定値、再現コード、障害調査を保存しています。各記録の対象コミット・環境・条件を確認してください。途中案、未採用案、過去の「現行」設定を含みます。
+過去の設計判断や測定値を調べるときは、以下の分類から対象の調査を選んでください。各記録の「採用」「最終」は、記載されたコミットと実験条件での判断です。
 
-| 分類 | 内容 |
-| --- | --- |
-| [CPU・AVX2/FMA](Logs-CPU) | CPU命令、起動検証、精度、最適化の比較 |
-| [DSP最適化](Logs-Optimization) | 個別候補、組合せ、最終比較、統計レビュー |
-| [エフェクト](Logs-Effects) | 方式調査、試作、スロット採用、音響特性、性能 |
-| [音源・波形・測定方法](Logs-Synthesis) | 発振器、ADAA、フィルタ、定位、測定規約 |
-| [GUI・操作](Logs-GUI) | 配置、ノブ設計、描画、入力と資源管理 |
-| [CI・検証](Logs-Validation) | ビルド、CI障害、待機条件、実行時間 |
+| 分類索引 | 主な調査 | 代表的な記録 |
+| --- | --- | --- |
+| [DSP最適化](Logs-Optimization) | 設定更新・波形生成・エフェクトの最適化、OS別の最終比較 | [11月14日の標準41ケース](Optimization-12h-2026-11-14)、[11月4日の標準演奏・追加条件](Optimization-12h-2026-11-04) |
+| [CPU・AVX2/FMA](Logs-CPU) | 起動時のCPU・OS検査、命令セットによる速度と音声精度の比較 | [AVX2・FMA最適化の総括](AVX2-FMA-2026-11-14) |
+| [エフェクト](Logs-Effects) | エフェクト別の方式比較、試作、スロットへの導入 | [方式の比較](Effects-2026-11-05)、[8種類の試作の性能比較](Effects-Optimization-2026-11-07) |
+| [音源・波形・測定方法](Logs-Synthesis) | 発振器・位相変調、フィルタ・定位、性能測定法 | [位相変調のエイリアス抑制](Phase-modulation-antialiasing-2026-11-03)、[標準性能スイートの構成と検証](Standard-performance-suite-2026-11-13) |
+| [GUI・操作](Logs-GUI) | ノブの目盛、パネル配置、描画とホスト連携 | [ノブ設定の検証](Knob-Validation-2026-11-13)、[GUI描画・操作の検証](GUI-Rendering-Validation-2026-11-15) |
+| [CI・検証](Logs-Validation) | CI障害の原因と修正、リリース時の互換性確認 | [CI・GUI検証の調査](CI-Investigations-2026-11-13)、[音色・パラメーターの互換性確認](Library-Rationalization-2026-11-17) |
 
 ## 保存場所
 

@@ -1,53 +1,38 @@
 # GUI・操作のログ
 
-[全ログ](Logs) · [技術資料](Technical-Guide)
+[調査・実験ログ](Logs) · [技術資料](Technical-Guide)
 
-各記録は比較対象のコミットと測定条件を確認して参照してください。
+## パネル配置と表示
 
-## 日付なしの設計記録
+現在の配置と表示は[GUIの配置と入力](GUI-Layout)で確認できます。
+
+- [Effectsパネルの統合と2段のノブ配置（2026-11-11）](UI-Shared-Effects-Panel-2026-11-11)
+- [Oscillatorセクションの統合とエフェクト列（2026-11-08）](UI-Oscillator-Effects-Columns-2026-11-08)
+- [ノブの縮小とOff状態の表示（2026-11-07）](UI-Knob-Size-and-Off-State-2026-11-07)
+- [Mod表示と出力ピークメータ（2026-11-03）](Mod-peak-meter-2026-11-03)
+
+## ノブの設定と目盛
+
+現在の設定値は[全ノブ設定](Knob-Settings)、目盛の計算は[目盛と値の換算](Knob-Scales)にあります。
 
 - [初期値とノブの基準目盛](Control-Defaults-Review)
 - [ノブ目盛・換算・基準点の修正案](Knob-Scale-Proposal)
 - [全ノブの設定一覧と目盛の検証](Knob-Settings-Audit)
-
-## 2026-11-17
-
-- [Windowsの空矩形更新による画面停止](Windows-Empty-Paint-2026-11-17)
-
-## 2026-11-15
-
-- [GUI描画・操作の検証記録（2026-11-15）](GUI-Rendering-Validation-2026-11-15)
-
-## 2026-11-13
-
 - [ノブ設定の検証記録（2026-11-13）](Knob-Validation-2026-11-13)
 
-## 2026-11-12
+## 選択とボタン操作
 
-- [小さい見出しへの統一とDSPリセット](UI-DSP-Reset-2026-11-12)
+現在の操作は[音源仕様のGUI節](Instrument-Reference#gui)で確認できます。
 
-## 2026-11-11
+- [小さい見出しへの統一とDSPリセット（2026-11-12）](UI-DSP-Reset-2026-11-12)
+- [エフェクタの選択・非表示・交換ボタン（2026-11-11）](UI-Effect-Slots-2026-11-11)
 
-- [エフェクタの選択・非表示・交換ボタン](UI-Effect-Slots-2026-11-11)
-- [Effectsパネルの統合と2段のノブ配置](UI-Shared-Effects-Panel-2026-11-11)
+## 描画とホスト連携
 
-## 2026-11-08
+現在の描画構成は[金属パネルGUI](UI-Metal-Panel)、ホストとの入力・編集通知は[GUIの配置と入力](GUI-Layout)を参照してください。
 
-- [Oscillatorセクションの統合とエフェクト列](UI-Oscillator-Effects-Columns-2026-11-08)
-
-## 2026-11-07
-
-- [ノブの縮小とOff状態の表示](UI-Knob-Size-and-Off-State-2026-11-07)
-
-## 2026-11-03
-
-- [Mod表示と出力ピークメータ（2026-11-03）](Mod-peak-meter-2026-11-03)
-
-## 2026-11-01
-
+- [Windowsの空矩形更新による画面停止（2026-11-17）](Windows-Empty-Paint-2026-11-17)
+- [GUI描画・操作の検証記録（2026-11-15）](GUI-Rendering-Validation-2026-11-15)
 - [ホストのOpenGLコンテキスト復元（2026-11-01）](GUI-GL-context-2026-11-01)
 - [GUI描画の再入防止（2026-11-01）](GUI-draw-reentry-2026-11-01)
-
-## 2026-10-31
-
 - [Windows GUIのタイマーリーク修正と再試験（2026-10-31）](Windows-GUI-timer-leak-2026-10-31)
