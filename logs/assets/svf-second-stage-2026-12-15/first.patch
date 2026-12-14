@@ -1,0 +1,16 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index cc5a8759d0a569d3e65cc5c3a4e28be765615930..6a17d55ab32656085a1d671d401b9094af0c2d6f 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -438,9 +438,6 @@ impl Filter {
+         let count = 1 + (kind & 1);
+         let output_index = kind / 2;
+-        let keep_second = 0_u64.wrapping_sub((count - 1) as u64);
+-        for integrators in &mut self.state.stages[1].state.integrators {
+-            for value in integrators {
+-                *value = f64::from_bits(value.to_bits() & keep_second);
+-            }
++        if count == 1 {
++            self.state.stages[1].state.integrators = [[0.0; 2]; 2];
+         }
+         if samples == [0.0; 2]

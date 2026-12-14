@@ -1,0 +1,30 @@
+diff --git a/src/filter.rs b/src/filter.rs
+index cc5a8759d0a569d3e65cc5c3a4e28be765615930..470a117007cbf2787d2d70d79a4193b937e44e13 100644
+--- a/src/filter.rs
++++ b/src/filter.rs
+@@ -365,8 +365,11 @@ impl Filter {
+         if history(self) == previous {
+             rest.fill(*first);
+-        } else {
++        } else if let Some(prepared) = self.prepare_fixed(filter_type, parameters, sample_rate) {
++            // 先頭で未使用段を消去済み。残響の間は同じ段数と係数を使う。
+             for sample in rest {
+-                *sample = self.process_sample([0.0; 2], filter_type, parameters, sample_rate);
++                *sample = self.process_prepared_sample([0.0; 2], &prepared);
+             }
++        } else {
++            rest.fill([0.0; 2]);
+         }
+     }
+@@ -438,9 +441,6 @@ impl Filter {
+         let count = 1 + (kind & 1);
+         let output_index = kind / 2;
+-        let keep_second = 0_u64.wrapping_sub((count - 1) as u64);
+-        for integrators in &mut self.state.stages[1].state.integrators {
+-            for value in integrators {
+-                *value = f64::from_bits(value.to_bits() & keep_second);
+-            }
++        if count == 1 {
++            self.state.stages[1].state.integrators = [[0.0; 2]; 2];
+         }
+         if samples == [0.0; 2]
