@@ -4,6 +4,7 @@
 
 | 調査日 | 総括 | 条件別の記録 |
 | --- | --- | --- |
+| 2026-12-14 | [音程とカットオフが一定の区間でフィルタ係数と段数をまとめて選ぶ](Fixed-filter-coefficients-2026-12-14) | [固定演奏31ケースと波形98条件](Fixed-filter-coefficients-2026-12-14#測定結果) |
 | 2026-12-14 | [発音終了後のVoiceのフィルタ処理を省略できる条件](Silent-filtered-voices-2026-12-14) | [固定演奏31ケースと波形98条件](Silent-filtered-voices-2026-12-14#測定結果) |
 | 2026-12-14 | [VST3の最終変更点を処理した後に一括生成へ戻す](VST3-batch-after-automation-2026-12-14) | [5ケースの速度と20条件の波形比較](VST3-batch-after-automation-2026-12-14#測定結果) |
 | 2026-12-14 | [VST3のオートメーション対象をブロックごとに判定する](VST3-automation-mask-2026-12-14) | [VST3の5ケースと波形比較](VST3-automation-mask-2026-12-14#測定結果) |
