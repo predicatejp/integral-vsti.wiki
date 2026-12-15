@@ -205,6 +205,9 @@ Linuxでの確認済み環境: Linux x86_64、Rust 1.95.0 / 1.99.1、GCC 12.2、
 FL Studioで発音とGUI操作の動作報告があります。
 GUIの自動検証にはLinuxのXvfbとMesaを使用します。
 演奏・オートメーション57ケースとVST3処理5ケースに加え、[4c7a8a3](https://github.com/predicatejp/integral-vsti/commit/4c7a8a3972a3820053412d64dede27660905a35d) ではMaster音量単独とFX・EQ同時操作の連続補間2ケースをVST3処理で測定できます。VST3のイベントと変更キューの処理に絞るには `--case vst3-` を指定します。
+
+[mNRT対応版](https://github.com/predicatejp/integral-vsti/blob/02a1a94b2a971093b8865e0db64f12d75717f9f6/scripts/bench-standard.py)では、ステレオ1サンプル当たりの平均処理時間（秒）にサンプリング周波数（Hz）を掛けた値をNRT（normalized response time）とし、1000倍したmNRTで集計します。変更前後で1回でも1000 mNRTを超えると不合格です。[測定例](Postmix-Automation-2026-12-15#測定結果)では全実行の最大値と各ケースの平均差を確認できます。
+
 検証用Python環境を準備し、`scripts/bench-standard.py --before <変更前worktree> --after <変更後worktree>`で実行します。ビルドは比較する各ツリーのCPU命令設定を使用し、借用型へのAPI差だけを同一ハーネスへ適応します。実際のハーネスと設定は測定情報へ記録します。無作為化ブロックによる対応比較・統計検定とDSP単体の測定手順は[benchmarks/README.md](https://github.com/predicatejp/integral-vsti/blob/main/benchmarks/README.md)、比較実験の結果は[Wiki](https://github.com/predicatejp/integral-vsti/wiki)にまとめています。
 
 ## PRのテスト用ZIP
