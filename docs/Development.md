@@ -83,15 +83,15 @@ Windowsではバイナリの位置が `Contents/x86_64-win/Integral.vst3` にな
 
 ホストへ返す `PClassInfo2.version` は次の形式です。
 
-- 開発版: `dev-<40桁のコミットID>`。GitのHEADを使用します。
-- 正式リリース版: `Cargo.toml` の `version` に指定したSemantic Versioning（例: `0.1.0`）。
+- 開発版は Git の HEAD から `dev-<40桁のコミットID>` を生成します。
+- 正式版はリリースタグの先頭の `v` を除いた値を使います。たとえば `v1.2.3` なら `1.2.3` です。
 
-`cargo build --release` の最適化指定だけでは正式リリース版になりません。
-正式版は `INTEGRAL_RELEASE_VERSION=v0.1.0` のようにタグ名を指定してビルドします。
-先頭の`v`を除いた値がCargo.tomlと異なる場合、またはGitの作業ツリーに変更がある場合は失敗します。
-`v[0-9]*`タグのpushでVST3 Buildを起動し、タグ名をこの環境変数へ渡します。
+Integral の `Cargo.toml` では `[package]` の `version` を省略します。Cargo が `Cargo.lock` に記録する `0.0.0` は内部用です。
+タグを指定しないビルドは `cargo build --release` でも開発版になります。
+リリースタグで起動した VST3 Build は、タグ名を `INTEGRAL_RELEASE_VERSION` に渡します。
+先頭の `v` を除いた値が Semantic Versioning の形式に合わない場合や、Git の作業ツリーに変更がある場合はビルドが失敗します。
 
-GUIのロゴ右側には指定文字列をそのまま表示します（例: `v0.1.0`）。未指定・空文字なら`dev`です。
+GUI のロゴ右側にはタグ名をそのまま表示します。タグ名が未指定または空の場合は `dev` です。
 build.rsが`INTEGRAL_DISPLAY_VERSION`へ埋め込み、環境変数の変更時にはCargoが表示文字列を更新します。
 
 `Contents/Resources/build-info.json` にホスト向けの`version`、GUI用の`display_version`、完全なコミットID、変更の有無、ターゲットを記録します。
@@ -224,18 +224,19 @@ PRでは先頭コミットを明示的にチェックアウトします。ZIP名
 
 ## リリース
 
-Cargo.tomlのバージョンを更新して`main`へ統合したコミットに、対応する`v[0-9]*`タグを付けてpushします。
-たとえばCargo.tomlが`0.1.0`なら、次のタグを使います。
+リリース対象の `main` のコミットに `v` とバージョン番号を組み合わせたタグを付けて push します。
+版を更新するためのコミットは不要です。次の例では `v1.2.3` を公開します。
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git fetch origin main
+git tag v1.2.3 origin/main
+git push origin refs/tags/v1.2.3
 ```
 
 [VST3 Build](https://github.com/predicatejp/integral-vsti/actions/workflows/vst3.yml)がタグのコミットをチェックアウトし、
 Linux x86_64とWindows x86_64の配布ZIPを生成します。両方のビルドが成功し、ZIPが2つ揃った後にGitHub Releaseを公開します。
 ReleaseのタイトルとGUIの表示はタグ名とし、ホスト向けバージョンは先頭の`v`を除いたSemantic Versioningです。
-例では`Integral-linux-x86_64-0.1.0.zip`と`Integral-windows-x86_64-0.1.0.zip`が添付されます。
+例では`Integral-linux-x86_64-1.2.3.zip`と`Integral-windows-x86_64-1.2.3.zip`が添付されます。
 
 リリースノートは[`gh release create --generate-notes`](https://cli.github.com/manual/gh_release_create)で自動生成します。
 `--verify-tag`で既存タグを確認し、公開ジョブだけに`contents: write`と成果物取得用の`actions: read`を付与します。
