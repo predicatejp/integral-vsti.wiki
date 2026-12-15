@@ -390,9 +390,9 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `src/voice.rs`: Voiceごとのノート照合と3発振器加算 → 共通音量AHDSR → ステレオFilterの処理パイプライン。
 - `src/float_mode.rs`: 音声処理中の非正規化数処理モードの保存・切り替え・復元。
 - `src/random.rs`: 位相とNoiseで共用するxoshiro256+乱数生成器。
-- `src/oscillator_tables.rs`: Detune倍率と四半周期正弦波の固定テーブル。
-- `src/oscillator/adaa.rs`: 位相変調の2階ADAA。`adaa_data.rs`と`f2.bin`は共有の原始関数データ。
-- `src/oscillator/wavetable.rs`: 周期波の帯域選択と補間。`wavetable.bin`・`wavetable_data.rs`は生成済みの係数と帯域情報、`reference.rs`は回帰試験用のFourier級数。
+- [`src/oscillator/generate.rs`（042aa1f）](https://github.com/predicatejp/integral-vsti/blob/042aa1fc921e1bd9247265234a37d56c8fdcba2f/src/oscillator/generate.rs) は初回の音源作成時に Detune 倍率、四半周期の正弦波、帯域別の補間係数、位相変調用の原始関数を生成する。生成した表は同じモジュールの全インスタンスで共有し、音声処理中は読み取りだけを行う。[生成時間と演奏中の負荷](Wavetable-Startup-2026-12-16)を参照。
+- `src/oscillator/spectrum.rs` は三角波、矩形波、ノコギリ波の各帯域の標本をフーリエ級数から生成する。`reference.rs` は回帰テスト用に同じ級数を直接評価する。
+- `src/oscillator/wavetable.rs` は周期波の帯域選択と補間を行う。`adaa.rs` は同じ帯域の原始関数を使って位相変調に2階ADAAを適用する。
 - `src/tests.rs`: Rust側のABIレイアウトと参照管理のテスト。各コンポーネントの回帰テストは各モジュール内に配置。
 - `benchmarks/`: 継続利用するDSPの速度測定。
 - `tests/gui-smoke.h`: 埋め込み画面とマウス操作の検証専用コード。
