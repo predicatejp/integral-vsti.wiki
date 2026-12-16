@@ -370,13 +370,13 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `src/editor/edits.rs` / `pointer.rs` / `gl_context.rs`: 編集通知キュー、OS別のカーソル操作、OpenGLコンテキストの保存・復元。
 - `scripts/textures/`: 金属板・ロゴ・ノブ・LCD・ボタンの素材生成。SVGロゴの原版は`artwork/`。
 - `src/host.rs`: UIスレッドに限定したホスト参照管理。
-- `src/parameters.rs`: 全パラメーターのID・名称・初期値の共通表、選択肢・単位・値変換、共有値。
+- `src/parameters.rs`: 全パラメーターのID・名称・初期値の共通表、選択肢・単位・値変換、共有値。ホストへの初期値の通知と音源作成には同じ正規化処理を使う。
 - `src/parameters/automation.rs`: process中の変更キューの借用、変更点の読み出しと補間。
 - `src/parameters/state.rs`: IBStreamの読み書きと固定長の音色保存形式。
 - `src/volume.rs`: 生波形の実効値補正・ユニゾン合成・Vol・定位。
 - `src/oscillator.rs`: 定常入力 `OscillatorInput` と内部状態 `OscillatorState` を分離した5波形オシレータ。
 - `src/envelope.rs`: 音量とカットオフで共用する正規化AHDSR計算と経過時間・再トリガー管理。
-- `src/filter.rs`: TPT SVFの3出力と、フィルタタイプによる出力選択・多段化。
+- `src/filter.rs`: TPT SVFの3出力と、フィルタタイプによる出力選択・多段化。VST3と音源各部の処理設定で使うサンプルレート検査も定義する。
 - `src/chorus.rs`: 左右の可変遅延・独立LFO・帰還を持つChorus／Flanger。
 - `src/reverb.rs`: 8線のHouseholder FDNと帰還LPF。
 - `src/delay.rs`: テンポ同期ステレオディレイと読出し位置のクロスフェード。
@@ -386,11 +386,11 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 - `src/distortion.rs`: プリゲイン・クリップ・2階ADAA。`src/distortion/`はSoft用の原始関数と共有テーブル。
 - `src/eq.rs`: TPT SVFによるLow shelf・Peak・High shelfの3帯域EQ。
 - `src/limiter.rs`: 5 ms先読み・100 ms Release・左右連動の固定シーリングと純遅延。
-- `src/synth.rs`: Voiceの循環割り当て・共通の定位係数と、全Voice加算 → Effector 1 → 2 → 3 → EQ → Limiter → Master Volumeの処理パイプライン。
+- `src/synth.rs`: Voiceの循環割り当て・共通の定位係数と、全Voice加算 → Effector 1 → 2 → 3 → EQ → Limiter → Master Volumeの処理パイプライン。音源作成時は[初期値と波形表の準備](Audio-Initialization-2026-12-16)を1回にまとめ、各Voiceとエフェクトへ必要な情報を渡す。
 - `src/voice.rs`: Voiceごとのノート照合と3発振器加算 → 共通音量AHDSR → ステレオFilterの処理パイプライン。
 - `src/float_mode.rs`: 音声処理中の非正規化数処理モードの保存・切り替え・復元。
 - `src/random.rs`: 位相とNoiseで共用するxoshiro256+乱数生成器。
-- [`src/oscillator/generate.rs`（e73468e）](https://github.com/predicatejp/integral-vsti/blob/e73468e53c9d1cde1f4be0c5a4fe68bb7ce9d665/src/oscillator/generate.rs) は初回の音源作成時に Detune 倍率、四半周期の正弦波、帯域別の補間係数、位相変調用の原始関数を生成する。生成した表は固定長配列に置き、同じモジュールの全インスタンスで共有する。音声処理中は初期化済みの配列を直接読み出す。[生成時間と演奏中の負荷](Wavetable-Startup-2026-12-16)を参照。
+- [`src/oscillator/generate.rs`（0152760）](https://github.com/predicatejp/integral-vsti/blob/0152760c1850674fadfbffefe5336455e033cdcc/src/oscillator/generate.rs) は初回の音源作成時に Detune 倍率、四半周期の正弦波、帯域別の補間係数、位相変調用の原始関数を生成する。通常波形と位相変調の表は共通の帯域定義から作る。生成した表は固定長配列に置き、同じモジュールの全インスタンスで共有する。音声処理中は初期化済みの配列を直接読み出す。[生成時間と演奏中の負荷](Wavetable-Startup-2026-12-16)を参照。
 - `src/oscillator/spectrum.rs` は三角波、矩形波、ノコギリ波の各帯域の標本をフーリエ級数から生成する。`reference.rs` は回帰テスト用に同じ級数を直接評価する。
 - `src/oscillator/wavetable.rs` は周期波の帯域選択と補間を行う。`adaa.rs` は同じ帯域の原始関数を使って位相変調に2階ADAAを適用する。
 - `src/tests.rs`: Rust側のABIレイアウトと参照管理のテスト。各コンポーネントの回帰テストは各モジュール内に配置。
