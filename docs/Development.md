@@ -354,46 +354,77 @@ GUI・ウィンドウ・描画・フォントの依存ライセンスは `deny.t
 
 ## 構成
 
-パラメーター定義の集約、ホスト連携の分割、エフェクト設定の責務整理は[PR #112](https://github.com/predicatejp/integral-vsti/pull/112)で提案中です。下記のパラメーターモジュールの分割はその構成を示します。[点検結果・互換性・性能比較](Library-Rationalization-2026-11-17)を参照してください。
+ホストから受け取ったノートや設定が出力へ届くまでを追うには、次の順で読むと処理の境界が分かります。表のパスは `src/` からの相対パスです。
 
-- `build.rs`: Gitコミットと正式版指定からバージョン・ビルド情報を生成。
-- `src/abi.rs`: 必要なABI型、OS別のID表現・戻り値、vtable定義。
-- `src/lib.rs`: モジュールの公開関数とファクトリー。
-- `src/cpu.rs`: AVX2・FMAとOSの状態保存対応を検証する起動入口。
-- `src/plugin/programs.rs`: VST3のルートユニットと内蔵プログラム一覧。
-- `src/plugin.rs`: インスタンス、バス、イベント・パラメーター処理、音声出力、Controller。
-- `src/gui.rs`: VST3画面の直接実装とホストへの編集通知。
-- `src/editor.rs`: カテゴリ別ノブ・ドロップダウンの入力とegui/OpenGL描画。[GUIの構成](UI-Metal-Panel)も参照。
+| 追いたい処理 | 入口と呼び出し先 |
+| --- | --- |
+| ノートの発音・停止 | `plugin/processor.rs` の `process` → `synth.rs` の `note_on` / `note_off` → `voice.rs` |
+| オートメーション | `parameters/automation.rs` で変更点を補間 → `parameters/changes.rs` で更新対象を判定 → `synth/controls.rs` で各部に反映 |
+| 音声生成 | `synth.rs` から `voice/samples.rs` を呼び、合成した出力をエフェクト3段、EQ、Limiter、Master Volumeの順に処理 |
+| GUI操作 | `editor/window.rs` が入力を受け、編集結果を `editor/edits.rs` のキューに入れる。UIスレッドでホストへ通知し、音源にはホストの変更キューから反映する |
+
+### VST3とホスト連携
+
+- `src/lib.rs` にプラグインのファクトリー、`src/abi.rs` にABI型、OS別のIDと戻り値、vtableを定義する。
+- `src/cpu.rs` は起動時に AVX2・FMA と OS の状態保存への対応を検査する。
+- `src/plugin.rs` はインスタンスの所有と寿命を管理し、各インターフェースを公開する。
+- `src/plugin/component.rs` はバス構成、有効化、音色の保存・復元を担当する。
+- `src/plugin/processor.rs` は処理設定、ノートとパラメーターの適用順、音声出力を扱う。
+- `src/plugin/controller.rs` はパラメーターの照会・編集、ピッチベンドの割り当て、GUIの作成を担当する。
+- `src/plugin/programs.rs` はルートユニットと内蔵プログラム一覧を提供する。
+- `src/host.rs` は UI スレッドでホストへの参照を管理する。
+
+### 設定と音声生成
+
+- `src/parameters.rs` に全パラメーターのID・表示名・初期値・選択肢、正規化値と実単位や目盛りとの変換、共有値をまとめる。
+- `src/parameters/automation.rs` はホストのキューから変更点を読み出し、補間する。
+- `src/parameters/changes.rs` は値が変わった項目を記録し、Voiceの入力に影響するかを判定する。
+- `src/parameters/dsp.rs` は正規化値から各エフェクト、EQ、エンベロープの設定を組み立てる。
+- `src/parameters/state.rs` は音色を固定長形式で IBStream から読み書きする。
+- `src/synth.rs` は[音源の初期化](Audio-Initialization-2026-12-16)、ノートの循環割り当て、最大32 Voiceの合成と出力を担当する。
+- `src/synth/controls.rs` は設定の差分を各 Voice と合成後の処理に反映する。発音枠を増やすときは追加した枠も同期する。
+- `src/voice.rs` は1 Voiceのノート照合、音高の推移、発振器やフィルタの設定を扱う。
+- `src/voice/samples.rs` は発振器3基の出力を加算し、音量AHDSRとステレオフィルタを適用する。1サンプルずつ処理する経路と、入力が一定の区間をまとめて処理する経路がある。
+- `src/oscillator.rs` は5波形の発振器の入力、位相、乱数の状態を管理する。
+- `src/oscillator/generate.rs` は初回の音源作成時に各波形の表を生成する。生成した表を全インスタンスで共有する。[生成時間と演奏中の負荷](Wavetable-Startup-2026-12-16)を参照。
+- `src/oscillator/spectrum.rs` は三角波、矩形波、ノコギリ波の各帯域の標本をフーリエ級数から生成する。`reference.rs` は回帰テスト用に同じ級数を直接評価する。
+- `src/oscillator/wavetable.rs` は周期波の帯域選択と補間を行う。`adaa.rs` は同じ帯域の原始関数を使って位相変調に2階ADAAを適用する。
+- `src/random.rs`: 位相とNoiseで共用するxoshiro256+乱数生成器。
+- `src/volume.rs`: 生波形の実効値補正・ユニゾン合成・Vol・定位。
+- `src/envelope.rs`: 音量とカットオフで共用する正規化AHDSR計算と経過時間・再トリガー管理。
+- `src/filter.rs`: TPT SVFの3出力と、フィルタタイプによる出力選択・多段化。VST3と音源各部の処理設定で使うサンプルレート検査も定義する。
+- `src/float_mode.rs`: 音声処理中の非正規化数処理モードの保存・切り替え・復元。
+
+### 全 Voice 合成後の処理
+
+- `src/effects.rs`: 各Effectの設定更新・Dry/Mix・切り替えと、親Effectsによる3スロットの直列処理・全体の固定遅延。
+- `src/chorus.rs`: 左右の可変遅延・独立LFO・帰還を持つChorus／Flanger。
+- `src/compressor.rs`: 左右ピーク連動のsoft knee・Attack/ReleaseとWet/Dry混合。
+- `src/delay.rs`: テンポ同期ステレオディレイと読出し位置のクロスフェード。
+- `src/distortion.rs`: プリゲイン・クリップ・2階ADAA。`src/distortion/`はSoft用の原始関数と共有テーブル。
+- `src/phaser.rs`: 6段正規化ラティスallpass、共通LFOと帰還によるPhaser。
+- `src/reverb.rs`: 8線のHouseholder FDNと帰還LPF。
+- `src/eq.rs`: TPT SVFによるLow shelf・Peak・High shelfの3帯域EQ。
+- `src/limiter.rs`: 5 ms先読み・100 ms Release・左右連動の固定シーリングと純遅延。
+
+### GUIと編集通知
+
+- `src/gui.rs` は VST3 の画面をホストに接続し、編集を通知する。
+- `src/editor.rs` にエディターの初期化と破棄、ノブの表示名・目盛り・吸着位置をまとめる。[GUIの構成](UI-Metal-Panel)も参照。
+- `src/editor/window.rs` は再描画、タイマー、入力イベントを扱う。
+- `src/editor/panel.rs` は全体とタイトルバーを、`src/editor/group.rs` は各セクションを配置する。
+- `src/editor/effects.rs` は全スロットで共通の配置を定義し、種類の切り替えで操作中のノブが隠れるかを判定する。
+- `src/editor/knob.rs` はノブの描画、ドラッグと値の表示を担当する。
 - `src/editor/fixed.rs` / `surfaces.rs`: 固定面の記録・更新とFBO、固定メッシュへのフォールバック。
 - `src/editor/indicator.rs`: ノブの針・発光弧のメッシュ再利用。
 - `src/editor/lcd.rs` / `skin.rs`: LCDの選択欄、ラバーボタン、メーター、生成素材の9分割描画。
 - `src/editor/edits.rs` / `pointer.rs` / `gl_context.rs`: 編集通知キュー、OS別のカーソル操作、OpenGLコンテキストの保存・復元。
 - `scripts/textures/`: 金属板・ロゴ・ノブ・LCD・ボタンの素材生成。SVGロゴの原版は`artwork/`。
-- `src/host.rs`: UIスレッドに限定したホスト参照管理。
-- `src/parameters.rs`: 全パラメーターのID・名称・初期値の共通表、選択肢・単位・値変換、共有値。ホストへの初期値の通知と音源作成には同じ正規化処理を使う。
-- `src/parameters/automation.rs`: process中の変更キューの借用、変更点の読み出しと補間。
-- `src/parameters/state.rs`: IBStreamの読み書きと固定長の音色保存形式。
-- `src/volume.rs`: 生波形の実効値補正・ユニゾン合成・Vol・定位。
-- `src/oscillator.rs`: 定常入力 `OscillatorInput` と内部状態 `OscillatorState` を分離した5波形オシレータ。
-- `src/envelope.rs`: 音量とカットオフで共用する正規化AHDSR計算と経過時間・再トリガー管理。
-- `src/filter.rs`: TPT SVFの3出力と、フィルタタイプによる出力選択・多段化。VST3と音源各部の処理設定で使うサンプルレート検査も定義する。
-- `src/chorus.rs`: 左右の可変遅延・独立LFO・帰還を持つChorus／Flanger。
-- `src/reverb.rs`: 8線のHouseholder FDNと帰還LPF。
-- `src/delay.rs`: テンポ同期ステレオディレイと読出し位置のクロスフェード。
-- `src/compressor.rs`: 左右ピーク連動のsoft knee・Attack/ReleaseとWet/Dry混合。
-- `src/phaser.rs`: 6段正規化ラティスallpass、共通LFOと帰還によるPhaser。
-- `src/effects.rs`: 各Effectの設定更新・Dry/Mix・切り替えと、親Effectsによる3スロットの直列処理・全体の固定遅延。
-- `src/distortion.rs`: プリゲイン・クリップ・2階ADAA。`src/distortion/`はSoft用の原始関数と共有テーブル。
-- `src/eq.rs`: TPT SVFによるLow shelf・Peak・High shelfの3帯域EQ。
-- `src/limiter.rs`: 5 ms先読み・100 ms Release・左右連動の固定シーリングと純遅延。
-- `src/synth.rs`: Voiceの循環割り当て・共通の定位係数と、全Voice加算 → Effector 1 → 2 → 3 → EQ → Limiter → Master Volumeの処理パイプライン。音源作成時は[初期値と波形表の準備](Audio-Initialization-2026-12-16)を1回にまとめ、各Voiceとエフェクトへ必要な情報を渡す。
-- `src/voice.rs`: Voiceごとのノート照合と3発振器加算 → 共通音量AHDSR → ステレオFilterの処理パイプライン。
-- `src/float_mode.rs`: 音声処理中の非正規化数処理モードの保存・切り替え・復元。
-- `src/random.rs`: 位相とNoiseで共用するxoshiro256+乱数生成器。
-- [`src/oscillator/generate.rs`（0152760）](https://github.com/predicatejp/integral-vsti/blob/0152760c1850674fadfbffefe5336455e033cdcc/src/oscillator/generate.rs) は初回の音源作成時に Detune 倍率、四半周期の正弦波、帯域別の補間係数、位相変調用の原始関数を生成する。通常波形と位相変調の表は共通の帯域定義から作る。生成した表は固定長配列に置き、同じモジュールの全インスタンスで共有する。音声処理中は初期化済みの配列を直接読み出す。[生成時間と演奏中の負荷](Wavetable-Startup-2026-12-16)を参照。
-- `src/oscillator/spectrum.rs` は三角波、矩形波、ノコギリ波の各帯域の標本をフーリエ級数から生成する。`reference.rs` は回帰テスト用に同じ級数を直接評価する。
-- `src/oscillator/wavetable.rs` は周期波の帯域選択と補間を行う。`adaa.rs` は同じ帯域の原始関数を使って位相変調に2階ADAAを適用する。
-- `src/tests.rs`: Rust側のABIレイアウトと参照管理のテスト。各コンポーネントの回帰テストは各モジュール内に配置。
+
+### ビルドと検証
+
+- `build.rs` はコミットとリリースタグからバージョン・ビルド情報を生成する。
+- `src/tests.rs` でABIレイアウトと参照管理を検証する。各部の長い単体テストは `src/synth/tests.rs` など、対応するモジュールの下に置く。`src/synth/distortion_tests.rs` は音源全体を通して Distortion を検証する。
 - `benchmarks/`: 継続利用するDSPの速度測定。
 - `tests/gui-smoke.h`: 埋め込み画面とマウス操作の検証専用コード。
 - `tests/gui-reentry.h`: Windowsの描画・タイマー再入を再現する回帰試験。
