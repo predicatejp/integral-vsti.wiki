@@ -1,6 +1,6 @@
 # コードの構成整理に伴う動作と処理時間の比較
 
-比較元は main の `a08e52779d20727a6c779c7257fca1ba42c6c357`、整理後は `5f9f81586fd7ff0007b79fc62167540f1ea9a5c9`。
+[開発資料](Development#構成) · [最適化の記録](Logs-Optimization) · [整理前の main（a08e527）](https://github.com/predicatejp/integral-vsti/commit/a08e52779d20727a6c779c7257fca1ba42c6c357) · [整理後（5f9f815）](https://github.com/predicatejp/integral-vsti/commit/5f9f81586fd7ff0007b79fc62167540f1ea9a5c9)
 
 VST3 のインターフェースごとにホストとのやり取りを分けた。音源では設定の差分を反映する処理と、各 Voice でサンプルを生成する処理を切り出した。GUI ではエフェクトの配置と、種類を切り替えたときにドラッグを終了する判定が同じ表示項目を参照する。
 
@@ -14,13 +14,13 @@ VST3 のインターフェースごとにホストとのやり取りを分けた
 
 標準の性能回帰試験は合格した。
 
-全64ケースで有意な延長を検出しなかった。短縮を検出した3件はいずれもオートメーションで、音量エンベロープの Attack が0.2224 mNRT、カットオフエンベロープの Attack が0.1925 mNRT、位相変調量が0.0541 mNRT 短縮した。残る61件は有意差を検出しなかった。これは処理時間の同等性を示すものではない。
+全64ケースのうち、オートメーションの3件で処理時間が有意に短縮した。平均の短縮幅は、音量エンベロープの Attack で0.2224 mNRT、カットオフエンベロープの Attack で0.1925 mNRT、位相変調量で0.0541 mNRT だった。有意な延長はなかった。残る61件では有意差を検出しなかったが、同等性までは判断できない。
 
 ステレオ1サンプル当たりの平均処理時間（秒）にサンプリング周波数（Hz）と1,000を掛けた値を mNRT で示す。計1,280回の測定で最大値は整理前が 17.0463 mNRT、整理後が 16.4486 mNRT だった。すべての実行で1,000 mNRTを下回った。
 
 図は短縮を検出した3件、固定設定の演奏2件、最大の mNRT を記録した位相変調中のピッチベンド、VST3 のオートメーション処理2件を示す。点は各ブロックの対応差、ひし形は平均、横線は95%信頼区間を表す。
 
-![整理前後の処理時間差を比較した8ケース](../../assets/code-organization-2026-12-16/timing.svg)
+![整理前後の処理時間差を比較した8ケース](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/logs/assets/code-organization-2026-12-16/timing.svg)
 
 ### 測定条件
 
@@ -33,7 +33,7 @@ VST3 のインターフェースごとにホストとのやり取りを分けた
 
 ### 測定記録
 
-[測定条件・実行順・各実行の時刻と測定値・統計量](../../assets/code-organization-2026-12-16/paired.json) · [CPU 負荷集計](../../assets/code-organization-2026-12-16/cpu.json) · [音声のハッシュと誤差](../../assets/code-organization-2026-12-16/audio.json)
+[測定条件・実行順・各実行の時刻と測定値・統計量](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/logs/assets/code-organization-2026-12-16/paired.json) · [CPU 負荷集計](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/logs/assets/code-organization-2026-12-16/cpu.json) · [音声のハッシュと誤差](https://raw.githubusercontent.com/wiki/predicatejp/integral-vsti/logs/assets/code-organization-2026-12-16/audio.json)
 
 ## 全64ケースの測定結果
 
